@@ -80,9 +80,9 @@ export function ReseauxDepartementaux() {
         même façon, sans nom et sans compter dans aucun pourcentage.
       </li>
       <li>
-        Dans l’Allier, le <strong>réseau balisé du Département</strong> dans son état de
-        2020 ({PLAN}, <Producteur credit={DEPARTEMENT_ALLIER} />) est dessiné en fond de
-        la même façon.
+        Dans l’Allier, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
+        <Producteur credit={DEPARTEMENT_ALLIER} />) est dessiné en fond de la même façon,
+        d’après la copie de janvier 2020 que Madada a obtenue du Département et publiée.
       </li>
     </>
   )

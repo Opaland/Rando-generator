@@ -224,7 +224,8 @@ export const DEPARTEMENT_SAVOIE: Credit = {
  * Département, obtenue par une demande CADA et publiée par Madada sur
  * data.gouv.fr en Licence Ouverte 2.0 — la licence est posée par Madada, pas
  * par le Département ; Cédric l'a retenue le 02/12. L'année dans le `qui`
- * dit que le réseau peint est celui de 2020.
+ * est celle de la copie (« pdipr202001.zip », janvier 2020) ; son contenu
+ * date de 2019 (`PDIPR_CD03_2019`, dernière délibération le 05/11/2019).
  */
 export const DEPARTEMENT_ALLIER: Credit = {
   quoi: 'Réseau balisé',

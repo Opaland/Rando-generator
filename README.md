@@ -120,7 +120,7 @@ par le CLI Playwright.
    ≥ 80 % par OpenStreetMap, mesuré le 10/11). En **Haute-Savoie**, le
    réseau balisé du Département s'ajoute de même, en tronçons dessinés sans
    le nom de leur itinéraire ; en **Savoie** aussi, en lignes sans nom, et
-   dans l'**Allier**, dans l'état de 2020. Ou
+   dans l'**Allier**, d'après la copie de janvier 2020 publiée par Madada. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),

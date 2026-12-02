@@ -204,8 +204,8 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     (GR, GRP, « Sans label »…). Tout est montré, sans règle `retenir`, y
     compris 79 tronçons dont **tous** les itinéraires se disent « Projet … »
     (74) ou « … Hors PDIPR » (5) ; 66 autres en portent un aussi, à côté d'un
-    itinéraire inscrit. Mesuré le 23/11 ; Cédric les garde (02/12, sur la
-    question posée dans #699).
+    itinéraire inscrit. Mesuré le 23/11 ; Cédric les garde (02/12, réponse
+    à la question posée dans #699, consignée sur #87).
   */
   'haute-savoie': {
     fichier: 'data/pdipr-haute-savoie.json',
