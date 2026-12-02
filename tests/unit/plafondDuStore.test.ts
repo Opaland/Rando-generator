@@ -89,8 +89,15 @@ const PLAFONDS: Record<string, number> = {
     de repli sur cache (#404, troisième chemin) est sortie dans
     `messageDeRepliSurCache` (`core/messageDeZone.ts`), qui porte déjà la
     même responsabilité pour les deux autres chemins. 473 lignes après.
+
+    Relevé de 480 à 485 le 02/12 (#700) : `loadZone` demande le réseau du
+    Département au choix de la zone, l'abandonne si la zone ne s'affiche
+    pas, et l'annulation y revient. Trois appels et un import, dans
+    l'entonnoir du choix de zone, le seul endroit d'où tous les chemins y
+    passent (§4) ; la règle elle-même vit dans `reseauDeFond.ts`. 484
+    lignes.
   */
-  'trancheZone.ts': 480,
+  'trancheZone.ts': 485,
   /*
     Sorti de `trancheZone.ts` le 16/09 en écrivant le GR Nord : 85 lignes.
     Le plafond laissait la place d'une troisième source (Ain, Isère — #87)
@@ -105,7 +112,11 @@ const PLAFONDS: Record<string, number> = {
   'sourcesLocales.ts': 110,
   // 64 lignes : le réseau de fond PDIPR et ses deux lecteurs (carte,
   // légende). La place d'un second département, pas d'une tranche.
-  'reseauDeFond.ts': 80,
+  // Relevé de 80 à 110 le 02/12 (#700) : le réseau suit la zone
+  // **demandée**, et `abandonnerLeReseauDe` dit quand il revient à la zone
+  // affichée — une règle sur le même état, pas une tranche. 102 lignes,
+  // dont la moitié du neuf en commentaire de décision (Cédric, 02/12).
+  'reseauDeFond.ts': 110,
   // 39 lignes : ce qui désigne un itinéraire perso sans en faire partie
   // (#549). La place d'une quatrième référence, pas d'une tranche.
   'referencesPerso.ts': 55,
