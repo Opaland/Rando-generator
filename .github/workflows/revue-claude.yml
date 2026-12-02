@@ -1,0 +1,121 @@
+# La relecture adverse par Claude, à la demande (issue #714).
+#
+# Modèle : `docs/ETUDE_NETATMO_10_11.md`, option A. Ce qui en fait une
+# bonne pratique, et qu'il faut garder tel quel :
+#
+#   - lancée **à la main** seulement, avec le numéro de la PR ;
+#   - **aucun code de la PR ne s'exécute** : son diff et la liste de ses
+#     fichiers sont lus par l'API de GitHub, comme du texte. Les scripts qui
+#     tournent viennent de `main` — **gardé** : les deux jobs refusent de
+#     tourner depuis une autre ref (`if:` ci-dessous). Sans cette garde, le
+#     choisir depuis une branche dans « Use workflow from » exécutait le
+#     `relire.mjs` de la branche avec la clé (relecture adverse de #714) ;
+#   - **un seul secret**, `ANTHROPIC_API_KEY` (posé par Cédric le 02/12, clé
+#     dédiée avec une limite de dépense), donné à **une seule étape** ;
+#   - le modèle n'a **aucun outil** : un seul appel, une sortie au format
+#     imposé. Ce qu'un diff piégé lui ferait dire ne peut rien exécuter ;
+#   - le commentaire est posté par un **second job, sans le modèle ni la
+#     clé**, qui valide chaque constat (`scripts/revue/constats.ts`).
+#
+# Coût : estimé à un à quelques dollars par passage dans l'étude du 10/11,
+# non mesuré ; chaque commentaire porte le coût réel.
+
+name: Relecture Claude
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Numéro de la PR à relire
+        required: true
+        type: number
+
+permissions: {}
+
+concurrency:
+  group: revue-claude-${{ inputs.pr }}
+  cancel-in-progress: false
+
+jobs:
+  relire:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer (depuis main)
+        run: npm ci --ignore-scripts
+
+      - name: Lire la PR comme du texte
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          DEPOT: ${{ github.repository }}
+        run: |
+          # Un numéro, rien d'autre : il entre dans un chemin d'API.
+          [[ "$PR" =~ ^[0-9]+$ ]] || { echo "Numéro de PR invalide"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/revue"
+          # Au-delà d'une certaine taille, GitHub refuse de rendre le diff :
+          # un diff vide, que `relire.mjs` dit sans appeler le modèle.
+          gh api "repos/$DEPOT/pulls/$PR" -H "Accept: application/vnd.github.diff" > "$RUNNER_TEMP/revue/diff.txt" \
+            || : > "$RUNNER_TEMP/revue/diff.txt"
+          : > "$RUNNER_TEMP/revue/fichiers.txt"
+          for page in $(seq 1 30); do
+            lot=$(gh api "repos/$DEPOT/pulls/$PR/files?per_page=100&page=$page" --jq '.[].filename')
+            [ -z "$lot" ] && break
+            printf '%s\n' "$lot" >> "$RUNNER_TEMP/revue/fichiers.txt"
+          done
+          wc -l "$RUNNER_TEMP/revue/fichiers.txt"
+
+      - name: Relire (seule étape qui reçoit la clé)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/revue/relire.mjs "$RUNNER_TEMP/revue/diff.txt" "$RUNNER_TEMP/revue/fichiers.txt" "$RUNNER_TEMP/revue/resultat.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: revue
+          path: |
+            ${{ runner.temp }}/revue/resultat.json
+            ${{ runner.temp }}/revue/fichiers.txt
+          retention-days: 7
+
+  publier:
+    needs: relire
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: revue
+          path: ${{ runner.temp }}/revue
+
+      - name: Valider les constats et poster le commentaire (sans clé)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          DEPOT: ${{ github.repository }}
+        run: |
+          [[ "$PR" =~ ^[0-9]+$ ]] || { echo "Numéro de PR invalide"; exit 1; }
+          node scripts/revue/publier.mjs "$RUNNER_TEMP/revue/resultat.json" "$RUNNER_TEMP/revue/fichiers.txt" "$PR" "$RUNNER_TEMP/revue/commentaire.md"
+          gh api "repos/$DEPOT/issues/$PR/comments" -F "body=@$RUNNER_TEMP/revue/commentaire.md" --jq .html_url
