@@ -19,7 +19,7 @@ tant que Cédric n'a pas répondu sur l'issue.
 | — | `puy-de-dome` | livré | 1 | #672 | #87, #668, #674, #675, #676 | 11/11, WFS du CRAIG, 442 itinéraires, LO 1.0, mention « CD63-2026 » ; VTT et équestre gardés (Cédric, 18/11) |
 | 5 | `haute-loire` | bloqué | 0 | | #682 | 12/11 : rien d'ouvert ; portail Geotrek du Département sans licence |
 | 6 | `cantal` | bloqué | 0 | | #682 | 12/11 : rien au CRAIG ni sur data.gouv.fr |
-| — | `allier` | livré | 0 | | #683, #772 | 02/12 : copie 2020 (Madada, data.gouv.fr, LO 2.0) retenue par Cédric ; shapefile L93, 6 280 lignes |
+| — | `allier` | livré | 0 | #773 | #683, #772, #774 | 02/12 : copie 2020 (Madada, data.gouv.fr, LO 2.0) retenue par Cédric ; shapefile L93, 6 280 lignes |
 | 8 | `vosges` | bloqué | 0 | | #682 | 12/11 : aucun PDIPR départemental ouvert (data.gouv.fr, DataGrandEst) |
 | 9 | `haut-rhin` | bloqué | 0 | | #682 | 12/11 : aucun PDIPR départemental ouvert (data.gouv.fr, DataGrandEst) |
 | 10 | `bas-rhin` | bloqué | 0 | | #682 | 12/11 : aucun PDIPR départemental ouvert (data.gouv.fr, DataGrandEst) |
@@ -59,4 +59,4 @@ Une ligne par passage : `AAAA-MM-JJ — zone — tentative n — résultat — P
 - 2026-11-30 — file sans zone à faire — `main` vert ; attend toujours Cédric : #702, #674, #694, #683 ; rien sur Drive ni sur les issues — arrêt.
 - 2026-12-01 — file sans zone à faire — `main` vert ; attend toujours Cédric : #702, #674, #694, #683 ; rien sur Drive ni sur les issues — arrêt.
 - 2026-12-02 — Cédric tranche : Savoie (#702) et Haute-Savoie (question de #699) gardées telles quelles ; Allier (#683) par la copie 2020 de Madada en LO 2.0. **Correction** : du 24/11 au 01/12, ce journal citait « #674 » pour la question de la Haute-Savoie ; c'était #699 (#674 parle du crédit déplié).
-- 2026-12-02 — allier — tentative 1 — shapefile 2020 intégré, projection recoupée par un calcul IGN ALG0004 indépendant (0,02 mm) ; question #772 (`INSCRIPTIO` : 76 « A déclasser », 1 « A inscrire »).
+- 2026-12-02 — allier — tentative 1 — shapefile 2020 intégré, projection recoupée par un calcul IGN ALG0004 indépendant (0,02 mm) ; question #772 (`INSCRIPTIO` : 76 « A déclasser », 1 « A inscrire ») ; relecture adverse (Madada nommé, « copie de janvier 2020 ») ; `parcours` (Jeanine, Bernard) : tout ce qui est propre à l'Allier est peint, et #774 (la carte ne se cadre qu'à la réponse d'Overpass, toutes zones) — #773.
