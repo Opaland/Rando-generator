@@ -663,6 +663,13 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   l'hôte et la raison**. La troisième classe « ignorée », avec son motif,
   une source injoignable ou surchargée : on ne conclut pas d'une absence de
   mesure.
+- **La relecture adverse par Claude, à la demande** (flux « Relecture Claude »,
+  #714) : lancée à la main avec un numéro de PR, elle soumet le diff à
+  Claude avec les consignes de l'agent `relecteur-adverse`. Aucun code de la
+  PR ne s'exécute, la clé (`ANTHROPIC_API_KEY`, secret du dépôt) ne sert qu'à
+  une étape, et le commentaire est posté par un second job sans clé, qui
+  valide chaque constat (`scripts/revue/constats.ts`). Le modèle ne voit que
+  le diff : ses constats sont à vérifier.
 - **Tests unitaires du store** (`tests/unit/appStore.test.ts`) : cache de zone,
   forçage, repli sur un cache périmé, séquencement de deux chargements
   concurrents, dédoublonnage à l'import, bornage de la tolérance. Une fabrique
