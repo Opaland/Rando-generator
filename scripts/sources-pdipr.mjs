@@ -81,6 +81,19 @@ export const SOURCES_PDIPR = {
     source: "Département de la Savoie — PDIPR73, Licence Ouverte 1.0",
     nom: "Savoie",
   },
+  /*
+    L'Allier, le 02/12 : la copie 2020 du jeu du Département, obtenue par une
+    demande CADA et publiée par Madada sur data.gouv.fr en Licence Ouverte 2.0
+    (« pdipr202001.zip ») — retenue par Cédric le 02/12 (#683) ; le jeu 2024
+    du CRAIG interdit l'usage commercial. Le zip n'est pas une adresse que
+    `exportBrut` sait lire : on l'ouvre, et le `.shp` se donne sur la ligne de
+    commande, comme le Rhône et la Haute-Savoie.
+  */
+  allier: {
+    shapefile: "Lambert-93",
+    source: "Département de l'Allier — PDIPR 2020 (copie Madada, data.gouv.fr), Licence Ouverte 2.0",
+    nom: "Allier",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

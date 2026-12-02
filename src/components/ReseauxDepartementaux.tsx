@@ -1,5 +1,6 @@
 import {
   DEPARTEMENT_AIN,
+  DEPARTEMENT_ALLIER,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_ISERE,
   DEPARTEMENT_PUY_DE_DOME,
@@ -77,6 +78,11 @@ export function ReseauxDepartementaux() {
         En Savoie, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
         <Producteur credit={DEPARTEMENT_SAVOIE} />) est dessiné en fond de la
         même façon, sans nom et sans compter dans aucun pourcentage.
+      </li>
+      <li>
+        Dans l’Allier, le <strong>réseau balisé du Département</strong> dans son état de
+        2020 ({PLAN}, <Producteur credit={DEPARTEMENT_ALLIER} />) est dessiné en fond de
+        la même façon.
       </li>
     </>
   )

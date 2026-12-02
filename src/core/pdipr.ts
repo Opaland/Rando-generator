@@ -3,6 +3,7 @@ import { isWgs84Coordinate } from './geo.ts'
 import type { LonLat } from './types.ts'
 import {
   DEPARTEMENT_AIN,
+  DEPARTEMENT_ALLIER,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_ISERE,
   DEPARTEMENT_PUY_DE_DOME,
@@ -113,6 +114,17 @@ const EMPRISE_HAUTE_SAVOIE: Emprise = { ouest: 5.74, est: 7.05, sud: 45.63, nord
 const EMPRISE_SAVOIE: Emprise = { ouest: 5.55, est: 7.22, sud: 45.0, nord: 45.99 }
 
 /**
+ * L'emprise de l'Allier, à environ 5 km près.
+ *
+ * Mesurée le 02/12 sur le shapefile 2020 (Lambert-93, reprojeté par
+ * `core/lambert93.ts` et recoupé par un calcul indépendant selon l'algorithme
+ * IGN ALG0004 : écart de 0,02 mm au plus sur 17 points) : les 6 280 lignes
+ * s'étendent de 2,277 à 3,999° E et de 45,935 à 46,804° N, toutes valides.
+ * Garde, pas filtre.
+ */
+const EMPRISE_ALLIER: Emprise = { ouest: 2.21, est: 4.07, sud: 45.89, nord: 46.85 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -142,7 +154,8 @@ interface JeuPdipr {
  * L'Isère depuis le 18/10 ; l'Ain depuis le 21/10, quand data.gouv.fr a de
  * nouveau répondu (il coupait les connexions le 18 — on n'embarque pas un
  * jeu qu'on n'a pas lu) ; le Rhône depuis le 09/11 ; le Puy-de-Dôme depuis le
- * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11.
+ * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11 ; l'Allier depuis le
+ * 02/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -191,8 +204,8 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     (GR, GRP, « Sans label »…). Tout est montré, sans règle `retenir`, y
     compris 79 tronçons dont **tous** les itinéraires se disent « Projet … »
     (74) ou « … Hors PDIPR » (5) ; 66 autres en portent un aussi, à côté d'un
-    itinéraire inscrit. Mesuré le 23/11, question posée à Cédric (§2 :
-    écarter change ce qui est peint).
+    itinéraire inscrit. Mesuré le 23/11 ; Cédric les garde (02/12, sur la
+    question posée dans #699).
   */
   'haute-savoie': {
     fichier: 'data/pdipr-haute-savoie.json',
@@ -204,14 +217,29 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     (`scripts/sources-pdipr.mjs`). 1 196 objets, tous `Type = PDIPR`, dont
     65 sans géométrie ; aucun champ de diffusion. `Entretenu` vaut « non »
     sur 15 d'entre eux : ils sont montrés avec le reste, sans règle
-    `retenir` — c'est le fichier que le Département diffuse (« diffpub »),
-    et écarter change ce qui est peint (§2) : question posée à Cédric le
-    23/11 (#702).
+    `retenir` — c'est le fichier que le Département diffuse (« diffpub ») ;
+    Cédric les garde (02/12, #702).
   */
   savoie: {
     fichier: 'data/pdipr-savoie.json',
     emprise: EMPRISE_SAVOIE,
     credit: DEPARTEMENT_SAVOIE,
+  },
+  /*
+    L'Allier depuis le 02/12 : la copie 2020 du shapefile du Département,
+    obtenue par une demande CADA et publiée par Madada sur data.gouv.fr en
+    Licence Ouverte 2.0 — le jeu 2024 du CRAIG interdit l'usage commercial.
+    Choix de Cédric le 02/12 (#683). Des tronçons nommés par commune
+    (`NOM`, `COMMUNE`), noms perdus à la préparation. `INSCRIPTIO` classe
+    les 6 149 objets : 6 072 « Inscrit », 76 « A déclasser », 1 « A
+    inscrire ». Tout est montré, sans règle `retenir`, comme Cédric l'a
+    décidé pour la Savoie et la Haute-Savoie ; la question lui est posée
+    quand même (#772 ; §2 : écarter change ce qui est peint).
+  */
+  allier: {
+    fichier: 'data/pdipr-allier.json',
+    emprise: EMPRISE_ALLIER,
+    credit: DEPARTEMENT_ALLIER,
   },
 }
 
