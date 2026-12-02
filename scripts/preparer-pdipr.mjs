@@ -13,6 +13,9 @@
                              publié sur data.gouv.fr)
     npm run pdipr -- savoie  (la Savoie, depuis le 23/11 : le KML publié sur
                              data.gouv.fr, lu par `core/kml.ts`)
+    npm run pdipr -- allier chemin/PDIPR_CD03_2019.shp
+                             (l'Allier, depuis le 02/12 : le .shp du zip 2020
+                             publié par Madada sur data.gouv.fr)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de
   diffusion de son jeu (`retenir`, `core/pdipr.ts`) : seules les boucles que

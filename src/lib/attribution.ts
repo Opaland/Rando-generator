@@ -219,6 +219,21 @@ export const DEPARTEMENT_SAVOIE: Credit = {
   lien: 'https://www.data.gouv.fr/datasets/pdipr73-plan-departemental-des-itineraires-de-promenade-et-de-randonnee',
 }
 
+/**
+ * Le PDIPR de l'Allier (#87, #683, 02/12) : la copie 2020 du jeu du
+ * Département, obtenue par une demande CADA et publiée par Madada sur
+ * data.gouv.fr en Licence Ouverte 2.0 — la licence est posée par Madada, pas
+ * par le Département ; Cédric l'a retenue le 02/12. L'année dans le `qui`
+ * est celle de la copie (« pdipr202001.zip », janvier 2020) ; son contenu
+ * date de 2019 (`PDIPR_CD03_2019`, dernière délibération le 05/11/2019).
+ */
+export const DEPARTEMENT_ALLIER: Credit = {
+  quoi: 'Réseau balisé',
+  qui: 'Département de l’Allier (2020)',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/plan-departemental-des-itineraires-de-promenades-et-de-randonnees-du-departement-de-lallier',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

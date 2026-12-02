@@ -51,7 +51,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   (Licence Ouverte 1.0, PDIPR, publié par le CRAIG) et réseau balisé de la
   Haute-Savoie © Département de la Haute-Savoie (Licence Ouverte 2.0, PDIPR
   2023) et réseau balisé de la Savoie © Département de la Savoie (Licence
-  Ouverte 1.0, PDIPR73), dessinés en fond sans
+  Ouverte 1.0, PDIPR73) et réseau balisé de l'Allier © Département de
+  l'Allier (Licence Ouverte 2.0, PDIPR 2020, copie publiée par Madada),
+  dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -117,7 +119,8 @@ par le CLI Playwright.
    l'Ain, dessinés sans leur nom et pas comptés (317 sont déjà couverts à
    ≥ 80 % par OpenStreetMap, mesuré le 10/11). En **Haute-Savoie**, le
    réseau balisé du Département s'ajoute de même, en tronçons dessinés sans
-   le nom de leur itinéraire ; en **Savoie** aussi, en lignes sans nom. Ou
+   le nom de leur itinéraire ; en **Savoie** aussi, en lignes sans nom, et
+   dans l'**Allier**, d'après la copie de janvier 2020 publiée par Madada. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
@@ -501,7 +504,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, LO) : montrés, jamais comptés
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, LO) : montrés, jamais comptés
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
