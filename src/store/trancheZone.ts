@@ -56,6 +56,7 @@ import { fetchPois } from '../core/poi.ts'
 import { reponseTronquee } from '../core/poisDeZone.ts'
 import { itineraryCoords } from '../core/mapdata.ts'
 import { sourcesLocalesPour } from './sourcesLocales.ts'
+import { abandonnerLeReseauDe, chargerReseauDeFond } from './reseauDeFond.ts'
 import {
   zoneUtilisable,
   SCHEMA_ZONE,
@@ -388,7 +389,10 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       const zone = ZONES.find((z) => z.id === zoneId)
       if (!zone) return
       const force = options.force ?? false
+      // Le réseau du Département sans attendre Overpass (#700, reseauDeFond.ts).
+      void chargerReseauDeFond(zoneId)
       await loadFromOverpass(zoneId, zone.label, buildZoneQuery(zoneId), force)
+      void abandonnerLeReseauDe(zoneId, deps.etat().zoneKey)
       await mergeLocalBoucles(zoneId)
     },
 
@@ -439,6 +443,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       // (le cache en profitera si elle aboutit) mais ne touchera plus l'UI.
       zoneLoadSequence += 1
       deps.set({ zoneLoading: false, zoneLoadStage: null, zoneLoadBytes: 0 })
+      void chargerReseauDeFond(deps.etat().zoneKey) // revient à la zone affichée (#700)
     },
 
     async loadAutour(lieu, options = {}) {

@@ -5,7 +5,8 @@ import { attributionHtml } from '../lib/attribution.ts'
 import { memoriserJson } from './sourcesLocales.ts'
 
 /**
- * Le réseau de fond PDIPR de la zone affichée (#87).
+ * Le réseau de fond PDIPR de la zone **demandée** (#87) : affichée, ou
+ * choisie et en cours de chargement (#700, voir `abandonnerLeReseauDe`).
  *
  * ## Pourquoi un store à part
  *
@@ -71,4 +72,31 @@ export async function chargerReseauDeFond(zoneKey: string | null): Promise<void>
   const attribution =
     jeu !== null && reseau.features.length > 0 ? attributionHtml(jeu.credit) : null
   useReseauDeFond.setState({ reseau, attribution })
+}
+
+/**
+ * Rend la main à la zone affichée quand la zone choisie ne s'affiche pas.
+ *
+ * Depuis #700 (décision de Cédric, 02/12), `loadZone` demande le réseau au
+ * **choix** de la zone, sans attendre Overpass : le fichier est embarqué, il
+ * arrive en moins d'une seconde, quand Overpass mettait jusqu'à 127 s
+ * (mesuré le 23/11). Mais si la zone choisie ne s'affiche jamais — Overpass
+ * en échec sans copie en cache, ou chargement dépassé par un autre —, son
+ * réseau restait peint, et la légende comme le crédit nommaient un
+ * Département dont la zone n'était pas à l'écran (relecture adverse :
+ * la Loire affichée, l'Isère créditée). Cédric a tranché (02/12) : on
+ * revient à la zone affichée, comme quand on annule.
+ *
+ * Seulement si la zone abandonnée est encore la dernière demandée : sinon,
+ * revenir défairait un choix plus récent (l'Ain choisi pendant que l'Isère
+ * attendait encore Overpass).
+ */
+export async function abandonnerLeReseauDe(
+  zoneChoisie: string,
+  zoneAffichee: string | null,
+): Promise<void> {
+  // La zone choisie et affichée à la fois n'a pas besoin d'exception :
+  // `chargerReseauDeFond` ne l'efface pas, puisqu'elle est déjà demandée.
+  if (zoneDemandee !== zoneChoisie) return
+  await chargerReseauDeFond(zoneAffichee)
 }

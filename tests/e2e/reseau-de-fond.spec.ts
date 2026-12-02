@@ -55,6 +55,57 @@ test('l’Isère montre son réseau balisé, la Loire non', async ({ page }) => 
 })
 
 /*
+  #700, mesuré le 23/11 : le réseau du Département ne partait qu'après la
+  réponse d'Overpass — 127 s plus tard sur un miroir lent —, alors que le
+  fichier est embarqué avec le site. Décision de Cédric (02/12) : le peindre
+  sans attendre Overpass. Overpass est ici retenu sans réponse : le réseau de
+  l'Isère doit arriver quand même, et la légende le nommer.
+*/
+test('l’Isère montre son réseau balisé sans attendre Overpass', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await mockTilesOk(page)
+  // Enregistrée après celle de `mockExternalNetwork` : la plus récente gagne.
+  // Sans `fulfill` ni `abort`, la requête reste pendante.
+  await page.route('**/api/interpreter', () => undefined)
+  await page.goto('/')
+  test.skip(!(await hasMap(page)), 'WebGL indisponible dans ce navigateur headless')
+  await fermerLeGuide(page)
+
+  await page.getByTestId('zone-isere').click()
+  await expect.poll(() => tronconsPeints(page), { timeout: 15_000 }).toBeGreaterThan(10_000)
+  await expect
+    .poll(() => estAlEcran(page, 'legende-reseau-de-fond'), { timeout: 5_000 })
+    .toBe(true)
+})
+
+/*
+  Second volet de la même décision (Cédric, 02/12) : si la zone choisie ne
+  s'affiche pas — Overpass en échec, aucune copie —, réseau, légende et
+  crédit reviennent à la zone affichée. Sans cela, la relecture adverse a
+  mesuré l'Isère peinte et créditée sous une carte restée ailleurs.
+
+  Ce test ne peut pas passer par une absence précoce : on attend le message
+  d'échec, puis on laisse au fichier de l'Isère le temps d'arriver (il en met
+  moins d'une seconde en local). Sans l'abandon, il serait peint à ce
+  moment-là — vérifié en retirant l'appel (§1).
+*/
+test('Overpass en échec : le réseau de la zone choisie ne reste pas peint', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await mockTilesOk(page)
+  await page.route('**/api/interpreter', (route) => route.abort('connectionrefused'))
+  await page.goto('/')
+  test.skip(!(await hasMap(page)), 'WebGL indisponible dans ce navigateur headless')
+  await fermerLeGuide(page)
+
+  await page.getByTestId('zone-isere').click()
+  await expect(page.getByTestId('zone-error')).toBeVisible({ timeout: 15_000 })
+  await page.waitForTimeout(2_000)
+  expect(await tronconsPeints(page)).toBe(0)
+  await expect(page.getByTestId('legende-reseau-de-fond')).toHaveCount(0)
+  expect(await creditDeLaCarte(page)).not.toContain('Isère')
+})
+
+/*
   #668, le 11/11 : le crédit d'un Département suit son réseau. Écrits en dur
   dans l'attribution de la carte, les quatre PDIPR faisaient recouvrir
   « Ma position » par le crédit déplié au téléphone en gros texte
