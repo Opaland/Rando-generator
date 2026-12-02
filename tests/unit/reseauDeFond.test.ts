@@ -367,4 +367,71 @@ describe('le jeu embarqué de la Savoie', () => {
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département de la Savoie.*Licence Ouverte 1\.0/)
   })
+
+  /*
+    #700, décision de Cédric du 02/12 : le réseau part au choix de la zone,
+    sans attendre Overpass. Si la zone choisie ne s'affiche pas (Overpass en
+    échec sans copie, chargement dépassé par un autre), réseau, légende et
+    crédit reviennent à la zone affichée : l'écran ne nomme jamais un
+    Département dont la zone n'est pas à l'écran (mesuré par la relecture :
+    la Loire affichée, l'Isère créditée).
+  */
+  it('revient à la zone affichée quand la zone choisie ne s’affiche pas', async () => {
+    fetchQuiRend(UN_TRONCON)
+    const { chargerReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
+    await chargerReseauDeFond('loire')
+    await chargerReseauDeFond('isere')
+    expect(useReseauDeFond.getState().attribution).toContain("Département de l'Isère")
+    await abandonnerLeReseauDe('isere', 'loire')
+    expect(useReseauDeFond.getState().reseau.features).toEqual([])
+    expect(useReseauDeFond.getState().attribution).toBeNull()
+  })
+
+  it('ne touche à rien quand la zone choisie est celle qui s’affiche', async () => {
+    fetchQuiRend(UN_TRONCON)
+    const { chargerReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
+    await chargerReseauDeFond('isere')
+    await abandonnerLeReseauDe('isere', 'isere')
+    expect(useReseauDeFond.getState().reseau.features).toHaveLength(1)
+  })
+
+  it('ne défait pas une demande plus récente que la zone abandonnée', async () => {
+    // L'Isère est dépassée par l'Ain avant qu'Overpass ne réponde pour
+    // elle : revenir à la Loire effacerait l'Ain, qu'on vient de choisir.
+    // Un tronçon par jeu, chacun dans son emprise, que le filtre garde ;
+    // celui de l'Ain diffusable, sa règle `retenir` ne jouant qu'à la
+    // préparation (`core/pdipr.ts`).
+    const tronconDe = (lon: number, lat: number) => ({
+      ...UN_TRONCON,
+      features: [
+        {
+          ...UN_TRONCON.features[0],
+          geometry: {
+            type: 'MultiLineString',
+            coordinates: [
+              [
+                [lon, lat],
+                [lon + 0.01, lat + 0.01],
+              ],
+            ],
+          },
+        },
+      ],
+    })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) =>
+        Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve(url.includes('ain') ? tronconDe(5.3, 46.1) : tronconDe(5.7, 45.1)),
+        } as Response),
+      ),
+    )
+    const { chargerReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
+    await chargerReseauDeFond('isere')
+    await chargerReseauDeFond('ain')
+    await abandonnerLeReseauDe('isere', 'loire')
+    expect(useReseauDeFond.getState().attribution).toContain("Département de l'Ain")
+  })
 })
