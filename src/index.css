@@ -461,6 +461,17 @@ button {
   cursor: pointer;
 }
 
+/* Cases, boutons radio et curseurs aux couleurs de l'application, pas au
+   bleu du navigateur (#727, audit design du 02/12, D6). La valeur est celle
+   que Réglages posait déjà sur son curseur, la seule de l'application : la
+   question de ce que veut dire le rouge reste ouverte (#732), et se
+   tranchera ici, en un seul endroit. */
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+  accent-color: var(--rouge-balisage-lisible);
+}
+
 input,
 select {
   font: inherit;

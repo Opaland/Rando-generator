@@ -72,7 +72,12 @@ export function ReglageClaude() {
             adresse (opaland.github.io) pourraient la lire : sans cette case,
             elle est oubliée à la fermeture de l’onglet.
           </label>
-          <button type="submit" disabled={!saisie.trim()} data-testid="claude-poser">
+          <button
+            type="submit"
+            className="btn-secondary"
+            disabled={!saisie.trim()}
+            data-testid="claude-poser"
+          >
             Utiliser cette clé
           </button>
         </form>
