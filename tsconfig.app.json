@@ -28,7 +28,7 @@
   // `scripts/sources/verdict.ts` (#669) et `scripts/revue/constats.ts`
   // (#714) : parties pures de deux scripts, sans Node, testées dans
   // tests/unit (sourcesReelles, revueClaude).
-  "include": ["src", "tests/unit", "tests/fixtures", "scripts/sources/verdict.ts", "scripts/revue/constats.ts", "scripts/claude-reel/verdict.ts"],
+  "include": ["src", "tests/unit", "tests/fixtures", "scripts/sources/verdict.ts", "scripts/revue/constats.ts", "scripts/claude-reel/verdict.ts", "scripts/budget/plafond.ts"],
   // Les deux seuls fichiers de ces dossiers qui touchent au disque : ils
   // vivent dans tsconfig.node.json, qui a les types de Node (#612).
   "exclude": [

@@ -36,7 +36,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Le plafond de la clé du dépôt (#724) : 10 passages par jour (Cédric,
+  # 02/12), comptés avant tout appel, dans un job qui n'a pas la clé.
+  plafond:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compter les passages du jour (sans clé)
+        id: compte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/budget/plafond-ci.mjs
+      - name: Ouvrir ou commenter l'issue d'alerte
+        if: failure() && steps.compte.outputs.depasse != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEPASSE: ${{ steps.compte.outputs.depasse }}
+          EXECUTION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titre="[Claude] Plafond de la clé du dépôt atteint"
+          printf 'Plafond atteint : %s passages aujourd’hui (UTC). Aucun appel à Claude : %s\n' "$DEPASSE" "$EXECUTION" > corps.md
+          numero=$(gh issue list --state open --search "in:title $titre" --json number,title \
+            --jq "map(select(.title == \"$titre\")) | .[0].number // empty")
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --body-file corps.md
+          else
+            gh issue create --title "$titre" --body-file corps.md
+          fi
+
   appeler:
+    needs: plafond
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
