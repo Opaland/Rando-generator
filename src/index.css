@@ -477,6 +477,24 @@ select {
   font: inherit;
 }
 
+/* Les champs de saisie aux couleurs de l'application, et non à celles du
+   navigateur : en thème sombre, Chromium leur donnait un fond #3b3b3b et un
+   texte d'exemple gris, tous deux hors palette — 2,43:1 à 3,32:1 pour le
+   seul indice d'usage de ces champs (#755, audit du 02/12, A11). Fond de
+   surface et encre douce : 7,13:1 en sombre, mesuré dans la note des
+   jetons ; en clair, le blanc de carte est déjà celui du navigateur. */
+input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+select,
+textarea {
+  background-color: var(--blanc-carte);
+  color: var(--encre);
+}
+
+::placeholder {
+  color: var(--encre-douce);
+  opacity: 1;
+}
+
 button:focus-visible,
 input:focus-visible,
 a:focus-visible,
