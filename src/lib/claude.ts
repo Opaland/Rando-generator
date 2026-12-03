@@ -1,4 +1,4 @@
-import { MODELE_CLAUDE, coutEnDollars } from '../core/redactionClaude.ts'
+import { coutEnDollars, parametresClaude } from '../core/redactionClaude.ts'
 
 /**
  * L'appel à Claude (issue #673), avec la clé de l'utilisateur.
@@ -11,10 +11,11 @@ import { MODELE_CLAUDE, coutEnDollars } from '../core/redactionClaude.ts'
  * clé est celle de la personne qui tient le navigateur, et ne va que chez
  * Anthropic — c'est le cas que l'option existe pour permettre.
  *
- * Repli côté serveur (`fallbacks: 'default'`) : si Claude Opus 5.5 décline,
- * Anthropic relance la même demande sur un autre modèle, dans le même appel.
- * Le modèle qui a réellement répondu est rendu, et son coût n'est affiché que
- * s'il a un tarif connu (`coutEnDollars`).
+ * Les paramètres de l'appel — modèle, repli côté serveur, effort — sont
+ * dans `parametresClaude()` (`core/redactionClaude.ts`), la source que le
+ * contrôle réel envoie aussi à la vraie API (#719). Le modèle qui a
+ * réellement répondu est rendu, et son coût n'est affiché que s'il a un
+ * tarif connu (`coutEnDollars`).
  */
 
 interface Redaction {
@@ -36,11 +37,7 @@ export async function rediger(
   let reponse
   try {
     reponse = await client.beta.messages.create({
-      model: MODELE_CLAUDE,
-      max_tokens: 2000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      output_config: { effort: 'medium' },
+      ...parametresClaude(),
       system: consigne,
       messages: [{ role: 'user', content: message }],
     })
@@ -102,11 +99,7 @@ export async function repondre(
     let reponse
     try {
       reponse = await client.beta.messages.create({
-        model: MODELE_CLAUDE,
-        max_tokens: 2000,
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
-        output_config: { effort: 'medium' },
+        ...parametresClaude(),
         system: consigne,
         tools: [...outils],
         messages,

@@ -1,0 +1,111 @@
+import { describe, it, expect } from 'vitest'
+import claudeTs from '../../src/lib/claude.ts?raw'
+import controle from '../../scripts/claude-reel.mjs?raw'
+import { verdictDe, etatGlobal } from '../../scripts/claude-reel/verdict.ts'
+import { parametresClaude, MODELE_CLAUDE, coutEnDollars } from '../../src/core/redactionClaude.ts'
+
+/*
+  #719 — le contrôle réel des appels à Claude. Deux choses à garder : que
+  le contrôle envoie **les paramètres mêmes** de l'application (sinon il
+  éprouverait une autre requête que celle des gens), et qu'il trie juste ce
+  que l'API rend.
+*/
+/** Le code sans ses commentaires : un appel cité dans un commentaire ne compte pas. */
+const sansCommentaires = (source: string) =>
+  source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+
+describe('une seule source pour les paramètres des appels (§4ter)', () => {
+  it('l’application les prend dans parametresClaude, pour ses deux usages', () => {
+    expect(sansCommentaires(claudeTs).match(/\.\.\.parametresClaude\(\)/g)).toHaveLength(2)
+    // Aucune copie restée en dur à côté.
+    expect(claudeTs).not.toMatch(/betas:|fallbacks:|output_config:|max_tokens:|model:/)
+  })
+
+  it('le contrôle réel les prend au même endroit', () => {
+    expect(sansCommentaires(controle)).toMatch(/messages\.create\(\s*\{\s*\.\.\.parametresClaude\(\),/)
+    expect(controle).not.toMatch(/betas:|fallbacks:|output_config:|max_tokens:|model:/)
+  })
+
+  it('demande le modèle dont le tarif est connu', () => {
+    const p = parametresClaude()
+    expect(p.model).toBe(MODELE_CLAUDE)
+    expect(coutEnDollars(p.model, { input_tokens: 1 })).not.toBeNull()
+  })
+
+  it('rend un objet neuf à chaque appel : un usage ne modifie pas l’autre', () => {
+    const a = parametresClaude()
+    a.betas.push('autre')
+    expect(parametresClaude().betas).not.toContain('autre')
+  })
+})
+
+const reussi = {
+  stopReason: 'end_turn',
+  arretsAttendus: ['end_turn'],
+  texte: 'Prêt.',
+  modele: MODELE_CLAUDE,
+  cout: 0.001,
+}
+
+describe('verdictDe', () => {
+  it('vert quand l’appel aboutit avec un texte, un modèle et un tarif', () => {
+    expect(verdictDe(reussi).etat).toBe('vert')
+  })
+
+  it('vert pour un appel d’outil quand c’est l’arrêt attendu', () => {
+    const outil = { ...reussi, stopReason: 'tool_use', arretsAttendus: ['tool_use', 'end_turn'], texte: '', appelsDOutil: 1 }
+    expect(verdictDe(outil).etat).toBe('vert')
+  })
+
+  it('ignore une API surchargée ou injoignable : elle ne dit rien de la requête', () => {
+    for (const statut of [429, 500, 529]) expect(verdictDe({ statut, arretsAttendus: [] }).etat).toBe('ignore')
+    expect(verdictDe({ erreur: 'ETIMEDOUT', arretsAttendus: [] }).etat).toBe('ignore')
+  })
+
+  it('rouge quand l’API refuse la requête : bêta, paramètre, modèle ou clé', () => {
+    for (const statut of [400, 401, 403, 404]) {
+      const v = verdictDe({ statut, arretsAttendus: [] })
+      expect(v.etat).toBe('rouge')
+      expect(v.motif).toContain(String(statut))
+    }
+  })
+
+  it('rouge sur un arrêt inattendu, et le nomme', () => {
+    const v = verdictDe({ ...reussi, stopReason: 'max_tokens' })
+    expect(v.etat).toBe('rouge')
+    expect(v.motif).toContain('max_tokens')
+  })
+
+  /*
+    Relecture adverse de #719 : une clé absente, ou une réponse que le code
+    ne lit plus, passaient pour une panne de réseau — le contrôle restait
+    « incomplet », vert et sans issue, chaque lundi.
+  */
+  it('rouge sur un défaut qui n’est pas le réseau : clé absente, réponse illisible', () => {
+    const v = verdictDe({ defaut: 'clé ANTHROPIC_API_KEY absente', arretsAttendus: [] })
+    expect(v.etat).toBe('rouge')
+    expect(v.motif).toContain('clé')
+  })
+
+  it('ignore un refus du modèle : la requête, elle, a été acceptée', () => {
+    expect(verdictDe({ ...reussi, stopReason: 'refusal' }).etat).toBe('ignore')
+  })
+
+  it('rouge sans texte ni appel d’outil', () => {
+    expect(verdictDe({ ...reussi, texte: '  ' }).etat).toBe('rouge')
+  })
+
+  it('rouge quand le modèle qui a répondu n’a pas de tarif connu', () => {
+    const v = verdictDe({ ...reussi, modele: 'claude-autre', cout: null })
+    expect(v.etat).toBe('rouge')
+    expect(v.motif).toContain('claude-autre')
+  })
+})
+
+describe('etatGlobal', () => {
+  it('rouge l’emporte, puis un appel ignoré rend le passage incomplet', () => {
+    expect(etatGlobal([{ etat: 'vert' }, { etat: 'rouge' }, { etat: 'ignore' }])).toBe('rouge')
+    expect(etatGlobal([{ etat: 'vert' }, { etat: 'ignore' }])).toBe('incomplet')
+    expect(etatGlobal([{ etat: 'vert' }, { etat: 'vert' }])).toBe('vert')
+  })
+})
