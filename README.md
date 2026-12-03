@@ -660,6 +660,14 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
     l'application**, et dit laquelle a changé de forme. Le flux « Sources
     publiques », chaque lundi et à la demande, en fait une issue qui se
     referme d'elle-même au premier passage où toutes ont répondu (#669).
+  - le flux « Appels Claude réels » (#719) fait, chaque lundi et à la
+    demande, un appel minuscule par usage de `src/lib/claude.ts` avec les
+    paramètres mêmes de l'application (`parametresClaude()`), avec la clé du
+    dépôt et sur `main` seulement : si Anthropic refuse la requête, une
+    issue s'ouvre, qui se referme au premier passage réussi. Il n'éprouve
+    que le premier tour, avec un outil d'essai et non les outils de
+    l'application, et ne remplace pas l'essai au téléphone avec la clé
+    d'une personne.
 
   Les deux premières sont sautées par défaut et le disent dans chaque
   rapport ; quand un miroir ne rend rien, elles le sautent **en nommant
