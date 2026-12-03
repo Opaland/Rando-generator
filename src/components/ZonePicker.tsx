@@ -48,6 +48,9 @@ export function ZonePicker() {
   const alerteZone = useDefilerVersAlerte<HTMLParagraphElement>(
     zoneError !== null,
   )
+  // Les suggestions de ville aussi : au téléphone, la première s'ouvrait
+  // sous la barre d'onglets, et rien ne bougeait (#740, audit du 02/12, U2).
+  const suggestions = useDefilerVersAlerte<HTMLUListElement>(lieux.length > 0, lieux)
 
   // Le fondu du bas de la liste ne se peint que s'il reste à défiler (#585).
   const { ref: refListe, reste: resteSousLaListe } = useResteADefiler<HTMLDivElement>()
@@ -195,7 +198,7 @@ export function ZonePicker() {
       )}
 
       {lieux.length > 0 && (
-        <ul className={styles.lieux} data-testid="lieu-results">
+        <ul ref={suggestions} className={styles.lieux} data-testid="lieu-results">
           {lieux.map((lieu) => (
             <li key={`${lieu.label}-${lieu.center.join(',')}`}>
               <button

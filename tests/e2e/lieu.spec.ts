@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { afficherTousLesReseaux, mockExternalNetwork, mockGeocode, pilatGrOnly } from './helpers.ts'
+import { afficherTousLesReseaux, mockBoucles, mockExternalNetwork, mockGeocode, pilatGrOnly } from './helpers.ts'
 
 /**
  * Recherche par nom de lieu (issue #131).
@@ -124,4 +124,41 @@ test('un service de recherche en panne renvoie vers les zones de la liste', asyn
     timeout: 15_000,
   })
   await afficherTousLesReseaux(page)
+})
+
+/*
+  #740 (audit du 02/12, U2) : au téléphone, la première suggestion
+  s'ouvrait à y = 788 sur 844 — son centre peint par la barre d'onglets.
+  Rien ne bougeait à l'écran : Jeanine croyait que la recherche n'avait
+  rien donné. On mesure ce qui est **peint** au centre de la première
+  suggestion (§1bis), après la fin du défilement.
+*/
+test.describe('au téléphone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test('la première suggestion de ville se voit, au-dessus de la barre d’onglets', async ({
+    page,
+  }) => {
+    // Le parcours de l'audit : l'exemple d'abord, comme le guide le
+    // propose — son bandeau pousse le formulaire vers le bas.
+    await mockExternalNetwork(page)
+    await mockBoucles(page)
+    await mockGeocode(page)
+    await page.goto('/')
+    await page.getByTestId('voir-un-exemple').click()
+    await expect(page.getByTestId('demo-banner')).toHaveCount(1, { timeout: 10_000 })
+    await page.getByTestId('lieu-input').fill('Saint-Étienne')
+    await page.getByTestId('lieu-submit').click()
+    const premiere = page.getByTestId('lieu-results').locator('li').first().getByRole('button')
+    await expect(premiere).toHaveCount(1)
+    await expect
+      .poll(() =>
+        premiere.evaluate((el) => {
+          const r = el.getBoundingClientRect()
+          const peint = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+          return peint !== null && (el === peint || el.contains(peint))
+        }),
+      )
+      .toBe(true)
+  })
 })
