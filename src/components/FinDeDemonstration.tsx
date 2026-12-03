@@ -18,7 +18,7 @@ export function FinDeDemonstration() {
   const avis = useDefilerVersAlerte<HTMLDivElement>(true)
   return (
     <div ref={avis} className={styles.bandeau} role="status" data-testid="demo-terminee">
-      <p className={styles.texte}>Démonstration terminée : les sorties fictives sont retirées.</p>
+      <p className={styles.texte} data-testid="demo-terminee-texte">Démonstration terminée : les sorties fictives sont retirées.</p>
       <button
         type="button"
         className={styles.quitter}
