@@ -765,7 +765,10 @@ label:has(> input[type="radio"]) {
 }
 
 .acc-summary::after {
+  /* Décoratif : le texte alternatif vide le tait au lecteur d'écran, qui
+     disait « ▾ » à chaque titre de section (#757). */
   content: "▾";
+  content: "▾" / "";
   flex: none;
   font-size: var(--texte-mention);
   color: var(--encre-douce);
