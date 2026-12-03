@@ -51,6 +51,17 @@ describe('passagesDuJour', () => {
     expect(passagesDuJour([p(2, { path: '.github/workflows/claude-reel.yml@refs/heads/main' })], JOUR, 99)).toBe(1)
   })
 
+  /*
+    Revue de passage du 03/12 : « Relancer les jobs échoués » relance le
+    job à clé sans relancer le job `plafond` réussi, et garde le même
+    identifiant de passage. Chaque tentative appelle Claude : chacune
+    compte, celles du passage en cours comprises.
+  */
+  it('compte chaque tentative d’un passage relancé', () => {
+    expect(passagesDuJour([p(1, { run_attempt: 4 }), p(2)], JOUR, 99)).toBe(5)
+    expect(passagesDuJour([p(1, { run_attempt: 3 })], JOUR, 1, 3)).toBe(2)
+  })
+
   it('compte un passage en cours ou en échec : il a pu appeler Claude', () => {
     expect(passagesDuJour([p(1, { conclusion: null }), p(2, { conclusion: 'failure' })], JOUR, 99)).toBe(2)
   })
@@ -91,6 +102,11 @@ describe('chaque flux à clé passe par le plafond', () => {
       expect(plafond).not.toContain('ANTHROPIC_API_KEY')
       for (const job of jobs.filter((j) => j.includes('secrets.ANTHROPIC_API_KEY'))) {
         expect(job).toMatch(/^ {4}needs: \[?[^\n]*\bplafond\b/m)
+        // Et dans le job même, avant l'étape qui reçoit la clé : une relance
+        // des jobs échoués ne repasse pas par le job `plafond`.
+        const verif = job.indexOf('plafond-ci.mjs')
+        expect(verif, 'le job à clé ne vérifie pas le plafond lui-même').toBeGreaterThan(-1)
+        expect(verif).toBeLessThan(job.indexOf('secrets.ANTHROPIC_API_KEY'))
       }
     })
   }

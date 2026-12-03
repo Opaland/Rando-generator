@@ -16,6 +16,8 @@ export const FLUX_A_CLE = ['.github/workflows/revue-claude.yml', '.github/workfl
 
 export interface Passage {
   id: number
+  /** Le numéro de tentative : une relance garde l'identifiant du passage. */
+  run_attempt?: number
   head_branch: string | null
   path: string
   created_at: string
@@ -28,16 +30,29 @@ export interface Passage {
  * n'a rien coûté ; celui en cours n'est pas compté. Le chemin est lu sans
  * l'éventuel suffixe `@ref` (relecture adverse de #724).
  */
-export function passagesDuJour(passages: readonly Passage[], jourUtc: string, courant: number): number {
-  return passages.filter(
-    (p) =>
-      p.id !== courant &&
-      p.head_branch === 'main' &&
-      (FLUX_A_CLE as readonly string[]).includes(p.path.split('@')[0] ?? '') &&
-      p.created_at.startsWith(jourUtc) &&
-      p.conclusion !== 'cancelled' &&
-      p.conclusion !== 'skipped',
-  ).length
+export function passagesDuJour(
+  passages: readonly Passage[],
+  jourUtc: string,
+  courant: number,
+  tentativeCourante = 1,
+): number {
+  /*
+    Chaque tentative compte (revue de passage du 03/12) : « Relancer les
+    jobs échoués » rappelle Claude sous le même identifiant de passage. Les
+    tentatives précédentes du passage en cours comptent aussi.
+  */
+  const autres = passages
+    .filter(
+      (p) =>
+        p.id !== courant &&
+        p.head_branch === 'main' &&
+        (FLUX_A_CLE as readonly string[]).includes(p.path.split('@')[0] ?? '') &&
+        p.created_at.startsWith(jourUtc) &&
+        p.conclusion !== 'cancelled' &&
+        p.conclusion !== 'skipped',
+    )
+    .reduce((n, p) => n + (p.run_attempt ?? 1), 0)
+  return autres + (tentativeCourante - 1)
 }
 
 export function depasse(compte: number): boolean {

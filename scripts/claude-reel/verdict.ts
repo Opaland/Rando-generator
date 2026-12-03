@@ -55,7 +55,11 @@ export function verdictDe(a: Appel): { etat: Etat; motif: string } {
   if (!a.stopReason || !a.arretsAttendus.includes(a.stopReason)) {
     problemes.push(`arrêt « ${String(a.stopReason)} », attendu ${a.arretsAttendus.join(' ou ')}`)
   }
-  if (!a.texte?.trim() && !a.appelsDOutil) problemes.push('ni texte ni appel d’outil')
+  // `pause_turn` : le serveur rend la main en cours de tour, souvent sans
+  // contenu — la requête a été acceptée (revue de passage du 03/12).
+  if (a.stopReason !== 'pause_turn' && !a.texte?.trim() && !a.appelsDOutil) {
+    problemes.push('ni texte ni appel d’outil')
+  }
   if (!a.modele) problemes.push('aucun modèle nommé')
   /*
     Un modèle sans tarif connu : l'application n'affiche alors pas le coût
