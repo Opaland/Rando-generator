@@ -126,7 +126,7 @@ export function DiscoveryFiltersPanel({
             }}
           />
         </label>
-        <button type="submit" data-testid="list-question-ok">
+        <button type="submit" className="btn-secondary" data-testid="list-question-ok">
           Appliquer
         </button>
       </form>

@@ -647,11 +647,9 @@ const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
  * Les boutons tolérés **par leur nom**, hors des familles, et pourquoi.
  * Le style natif du navigateur (bord `outset`) n'est une famille de
  * personne : il est exclu de la liste ci-dessus, et chaque bouton qui le
- * porte encore est nommé ici jusqu'à son correctif.
+ * porterait serait nommé ici jusqu'à son correctif. Vide depuis #727.
  */
-const EXCEPTIONS_DE_BOUTONS: Readonly<Record<string, string>> = {
-  'list-question-ok': 'bouton natif du navigateur, corrigé par #727',
-}
+const EXCEPTIONS_DE_BOUTONS: Readonly<Record<string, string>> = {}
 
 /** Les boutons peints (mesure de la question 4) et leur signature. */
 async function boutonsPeints(page: Page): Promise<{ quoi: string; cle: string }[]> {
