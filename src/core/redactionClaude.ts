@@ -12,6 +12,27 @@ import { nombresInconnus } from './nombresDuTexte.ts'
 export const MODELE_CLAUDE = 'claude-opus-5-5'
 
 /**
+ * Les paramètres de chaque appel de l'application à Claude (#673), **une
+ * fois** : `src/lib/claude.ts` les envoie pour ses deux usages, et le
+ * contrôle réel (`scripts/claude-reel.mjs`, #719) les envoie tels quels à la
+ * vraie API — sans quoi il éprouverait une autre requête que celle des gens
+ * (§4ter). Un objet neuf à chaque appel : aucun usage ne modifie l'autre.
+ *
+ * Repli côté serveur (`fallbacks: 'default'`, bêta
+ * `server-side-fallback-2026-07-01`) : si le modèle décline, Anthropic
+ * relance la demande sur un autre, dans le même appel.
+ */
+export function parametresClaude() {
+  return {
+    model: MODELE_CLAUDE,
+    max_tokens: 2000,
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default' as const,
+    output_config: { effort: 'medium' as const },
+  }
+}
+
+/**
  * Tarifs publics, en dollars par million de jetons (entrée, sortie), relevés
  * le 11/11/2026 dans la référence de l'API. La lecture du cache coûte 0,1×
  * l'entrée, son écriture 1,25×.
