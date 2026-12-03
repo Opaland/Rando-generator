@@ -53,6 +53,8 @@ function telecharger(zoneKey: string | null): Promise<FeatureCollection<LineStri
 
 /** La dernière zone demandée : une réponse lente pour une zone quittée ne s'applique pas. */
 let zoneDemandee: string | null = null
+/** Le numéro de la dernière demande, même zone comprise (#717). */
+let derniereDemande = 0
 
 /**
  * Charge le réseau de fond de cette zone — vide quand aucun département ne
@@ -60,6 +62,7 @@ let zoneDemandee: string | null = null
  * l'application.
  */
 export async function chargerReseauDeFond(zoneKey: string | null): Promise<void> {
+  derniereDemande += 1 // avant tout `await` : `demanderReseauDeFond` le lit aussitôt
   // Changer de zone efface tout de suite l'ancien réseau : l'Isère ne doit
   // pas rester peinte sous la Loire le temps d'un téléchargement.
   if (zoneDemandee !== zoneKey) {
@@ -80,23 +83,27 @@ export async function chargerReseauDeFond(zoneKey: string | null): Promise<void>
  * Depuis #700 (décision de Cédric, 02/12), `loadZone` demande le réseau au
  * **choix** de la zone, sans attendre Overpass : le fichier est embarqué, il
  * arrive en moins d'une seconde, quand Overpass mettait jusqu'à 127 s
- * (mesuré le 23/11). Mais si la zone choisie ne s'affiche jamais — Overpass
- * en échec sans copie en cache, ou chargement dépassé par un autre —, son
- * réseau restait peint, et la légende comme le crédit nommaient un
- * Département dont la zone n'était pas à l'écran (relecture adverse :
- * la Loire affichée, l'Isère créditée). Cédric a tranché (02/12) : on
- * revient à la zone affichée, comme quand on annule.
+ * (mesuré le 23/11). Si la zone choisie ne s'affiche jamais (Overpass en
+ * échec sans copie, chargement dépassé par un autre), légende et crédit
+ * nommaient un Département absent de l'écran : on revient à la zone
+ * affichée, comme quand on annule (Cédric, 02/12).
  *
- * Seulement si la zone abandonnée est encore la dernière demandée : sinon,
- * revenir défairait un choix plus récent (l'Ain choisi pendant que l'Isère
- * attendait encore Overpass).
+ * Seulement si **cette demande** est encore la dernière (#717) : un choix plus
+ * récent — l'Ain après l'Isère, ou l'Isère re-choisie après une annulation —
+ * ne doit pas être défait par la réponse périmée d'avant. Un autre chargement
+ * qui ne demande pas de réseau (`loadRef`, `loadAutour`) ne compte pas : s'il
+ * échoue, le retour à la zone affichée a toujours lieu.
  */
 export async function abandonnerLeReseauDe(
-  zoneChoisie: string,
+  demande: number,
   zoneAffichee: string | null,
 ): Promise<void> {
-  // La zone choisie et affichée à la fois n'a pas besoin d'exception :
-  // `chargerReseauDeFond` ne l'efface pas, puisqu'elle est déjà demandée.
-  if (zoneDemandee !== zoneChoisie) return
+  if (demande !== derniereDemande) return
   await chargerReseauDeFond(zoneAffichee)
+}
+
+/** Demande le réseau de cette zone et rend le numéro de la demande. */
+export function demanderReseauDeFond(zoneKey: string): number {
+  void chargerReseauDeFond(zoneKey)
+  return derniereDemande
 }

@@ -11,18 +11,25 @@ import { trancheZone, type DependancesZone } from '../../src/store/trancheZone.t
   ne partirait jamais, et le test le verrait.
 */
 const demandes: (string | null)[] = []
-const abandons: [string, string | null][] = []
+const abandons: [number, string | null][] = []
 vi.mock('../../src/store/reseauDeFond.ts', () => ({
   chargerReseauDeFond: (zoneKey: string | null) => {
     demandes.push(zoneKey)
     return Promise.resolve()
   },
-  abandonnerLeReseauDe: (choisie: string, affichee: string | null) => {
-    abandons.push([choisie, affichee])
+  // Le numéro rendu est la position de la demande : 1 pour la première.
+  demanderReseauDeFond: (zoneKey: string) => demandes.push(zoneKey),
+  abandonnerLeReseauDe: (demande: number, affichee: string | null) => {
+    abandons.push([demande, affichee])
     return Promise.resolve()
   },
 }))
-const overpass = { echoue: false }
+const overpass = {
+  echoue: false,
+  /** Rempli quand `differe` : chaque appel attend qu'on le rejette à la main. */
+  differe: false,
+  enAttente: [] as ((e: Error) => void)[],
+}
 vi.mock('../../src/core/overpass.ts', async () => {
   const vrai = await vi.importActual<typeof import('../../src/core/overpass.ts')>(
     '../../src/core/overpass.ts',
@@ -30,7 +37,11 @@ vi.mock('../../src/core/overpass.ts', async () => {
   return {
     ...vrai,
     fetchOverpass: () =>
-      overpass.echoue ? Promise.reject(new Error('injoignable')) : new Promise(() => undefined),
+      overpass.differe
+        ? new Promise((_, rejeter) => overpass.enAttente.push(rejeter))
+        : overpass.echoue
+          ? Promise.reject(new Error('injoignable'))
+          : new Promise(() => undefined),
   }
 })
 
@@ -58,6 +69,8 @@ describe('le réseau de fond au choix d’une zone (#700)', () => {
     demandes.length = 0
     abandons.length = 0
     overpass.echoue = false
+    overpass.differe = false
+    overpass.enAttente.length = 0
   })
 
   it('est demandé dès le choix, sans attendre la réponse d’Overpass', async () => {
@@ -85,6 +98,6 @@ describe('le réseau de fond au choix d’une zone (#700)', () => {
     overpass.echoue = true
     const actions = tranche('loire')
     await actions.loadZone('isere')
-    expect(abandons).toEqual([['isere', 'loire']])
+    expect(abandons).toEqual([[1, 'loire']])
   })
 })

@@ -380,6 +380,35 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    L'Allier, le 02/12 : la copie 2020 du jeu du Département, obtenue par
+    une demande CADA et publiée par Madada sur data.gouv.fr en Licence
+    Ouverte 2.0 — retenue par Cédric le 02/12 (#683). Shapefile
+    Lambert-93, 6 149 objets (6 280 lignes).
+  */
+  it('désigne le jeu de l’Allier pour la zone Allier', () => {
+    expect(jeuPdiprPour('allier')?.fichier).toBe('data/pdipr-allier.json')
+    expect(jeuPdiprPour('allier')?.credit.qui).toBe('Département de l’Allier (2020)')
+  })
+
+  it('garde dans l’emprise de l’Allier les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('allier')
+    expect(jeu).not.toBeNull()
+    // Relevés le 02/12 sur le shapefile reprojeté, avant simplification :
+    // le plus au sud, au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [3.68935, 45.93501],
+      [2.96764, 46.80408],
+      [2.27677, 46.42486],
+      [3.99903, 46.3261],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [3.2, 46.4]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

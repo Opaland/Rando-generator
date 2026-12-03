@@ -5,6 +5,7 @@ import jeuRhone from '../../public/data/pdipr-rhone.json?raw'
 import jeuPuyDeDome from '../../public/data/pdipr-puy-de-dome.json?raw'
 import jeuHauteSavoie from '../../public/data/pdipr-haute-savoie.json?raw'
 import jeuSavoie from '../../public/data/pdipr-savoie.json?raw'
+import jeuAllier from '../../public/data/pdipr-allier.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
 import { parseGrNordGeoJSON } from '../../src/core/grNord.ts'
@@ -378,20 +379,45 @@ describe('le jeu embarqué de la Savoie', () => {
   */
   it('revient à la zone affichée quand la zone choisie ne s’affiche pas', async () => {
     fetchQuiRend(UN_TRONCON)
-    const { chargerReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
+    const { chargerReseauDeFond, demanderReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } =
+      await moduleFrais()
     await chargerReseauDeFond('loire')
-    await chargerReseauDeFond('isere')
-    expect(useReseauDeFond.getState().attribution).toContain("Département de l'Isère")
-    await abandonnerLeReseauDe('isere', 'loire')
+    const demande = demanderReseauDeFond('isere')
+    await vi.waitFor(() => {
+      expect(useReseauDeFond.getState().attribution).toContain("Département de l'Isère")
+    })
+    await abandonnerLeReseauDe(demande, 'loire')
     expect(useReseauDeFond.getState().reseau.features).toEqual([])
     expect(useReseauDeFond.getState().attribution).toBeNull()
   })
 
   it('ne touche à rien quand la zone choisie est celle qui s’affiche', async () => {
     fetchQuiRend(UN_TRONCON)
-    const { chargerReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
-    await chargerReseauDeFond('isere')
-    await abandonnerLeReseauDe('isere', 'isere')
+    const { demanderReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
+    const demande = demanderReseauDeFond('isere')
+    await vi.waitFor(() => {
+      expect(useReseauDeFond.getState().reseau.features).toHaveLength(1)
+    })
+    await abandonnerLeReseauDe(demande, 'isere')
+    expect(useReseauDeFond.getState().reseau.features).toHaveLength(1)
+  })
+
+  /*
+    #717 : la même zone re-choisie est une demande plus récente, elle aussi.
+    Une garde qui comparait les zones laissait la réponse périmée de la
+    première demande effacer la seconde.
+  */
+  it('ne défait pas la même zone re-choisie depuis', async () => {
+    fetchQuiRend(UN_TRONCON)
+    const { chargerReseauDeFond, demanderReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } =
+      await moduleFrais()
+    const premiere = demanderReseauDeFond('isere')
+    await chargerReseauDeFond('loire')
+    demanderReseauDeFond('isere')
+    await vi.waitFor(() => {
+      expect(useReseauDeFond.getState().reseau.features).toHaveLength(1)
+    })
+    await abandonnerLeReseauDe(premiere, 'loire')
     expect(useReseauDeFond.getState().reseau.features).toHaveLength(1)
   })
 
@@ -428,10 +454,46 @@ describe('le jeu embarqué de la Savoie', () => {
         } as Response),
       ),
     )
-    const { chargerReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
-    await chargerReseauDeFond('isere')
-    await chargerReseauDeFond('ain')
-    await abandonnerLeReseauDe('isere', 'loire')
+    const { demanderReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
+    const isere = demanderReseauDeFond('isere')
+    demanderReseauDeFond('ain')
+    await vi.waitFor(() => {
+      expect(useReseauDeFond.getState().attribution).toContain("Département de l'Ain")
+    })
+    await abandonnerLeReseauDe(isere, 'loire')
     expect(useReseauDeFond.getState().attribution).toContain("Département de l'Ain")
+  })
+})
+
+describe('le jeu embarqué de l’Allier', () => {
+  /*
+    La copie 2020 du shapefile du Département (data.gouv.fr, publiée par
+    Madada en LO 2.0), le 02/12 : 6 280 lignes. L'emprise dit qu'il a été
+    reprojeté — une coordonnée restée en mètres Lambert serait écartée.
+  */
+  const brut = JSON.parse(jeuAllier) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('allier')
+    expect(jeu, 'la zone Allier ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes, par milliers', () => {
+    expect(lire().features.length).toBeGreaterThan(6_000)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département de l'Allier.*2020.*Licence Ouverte 2\.0/)
   })
 })

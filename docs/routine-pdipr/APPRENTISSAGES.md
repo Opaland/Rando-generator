@@ -184,3 +184,13 @@ ne s'efface pas (CLAUDE.md §4bis).
   écrasé le jeu embarqué) → un lecteur neuf écrit pour **un** fichier se
   relit contre le format, pas contre ce fichier ; et `preparer-pdipr.mjs`
   refuse désormais d'écrire un réseau vide, pour toutes les zones.
+- 2026-12-02 — Haute-Savoie — la question des 79 tronçons « Projet » / « Hors
+  PDIPR » n'avait pas d'issue (elle était dans le corps de #699), et le
+  journal l'a citée huit soirs de suite sous « #674 », un autre sujet ;
+  Cédric a répondu sur le mauvais numéro → toute question à Cédric a **sa
+  propre issue**, et un numéro se vérifie (`gh api …/issues/<n> --jq .title`)
+  avant d'être recopié dans un bilan.
+- 2026-12-02 — Allier — l'archive n'avait pas de KML pour recouper la
+  projection → l'algorithme IGN ALG0004 réécrit en Python (constantes de
+  Lambert-93 publiées par l'IGN) sert de seconde conversion indépendante :
+  un échantillon d'un point sur 5 000, écart maximal attendu sous le mm.

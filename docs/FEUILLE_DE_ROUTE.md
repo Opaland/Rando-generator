@@ -206,6 +206,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
   - **Puy-de-Dôme** — **livré le 10/11** par la routine quotidienne
     (`docs/routine-pdipr/`), en réseau de fond : 442 itinéraires (nommés à
     la source, dessinés sans leur nom ; 317 déjà dans OSM à ≥ 80 %), WFS public du CRAIG, Licence Ouverte 1.0, mention « CD63-2026 » ;
+  - **Allier** — **livré le 02/12** (#683), en réseau de fond : le jeu
+    2024 du CRAIG interdit l'usage commercial ; Cédric a retenu la copie
+    2020 publiée par Madada sur data.gouv.fr en Licence Ouverte 2.0 ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

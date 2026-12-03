@@ -1,0 +1,93 @@
+# Les appels de l'application à Claude, éprouvés contre la vraie API (#719).
+#
+# `src/lib/claude.ts` n'est testé que contre une API simulée. Ce flux fait
+# un appel minuscule par usage, avec les paramètres mêmes de l'application
+# (`parametresClaude()`), et dit si Anthropic les refuse
+# (`scripts/claude-reel.mjs`). Mêmes règles d'issue que « Sources
+# publiques » (#669) :
+#
+#   - une API surchargée ou injoignable est ignorée ;
+#   - un refus, un arrêt inattendu ou un modèle sans tarif connu rend le
+#     contrôle rouge, et **une** issue s'ouvre — commentée, pas doublée ;
+#   - elle se referme au premier passage où chaque appel a abouti.
+#
+# Ce qui en fait un usage sûr de la clé du dépôt, comme « Relecture Claude »
+# (#714) : jamais sur une PR (une PR choisit son code) ; le job refuse de
+# tourner depuis une autre ref que `main` ; la clé n'est donnée qu'à
+# l'étape qui appelle ; l'issue est écrite par une autre étape, sans clé.
+#
+# Coût : deux appels de quelques dizaines de jetons, de l'ordre du centime
+# par passage — estimé, non mesuré ; chaque rapport porte le coût réel.
+#
+# Chaque lundi, après les sources publiques, et à la main (onglet Actions).
+# 04:41 UTC : une minute autre que :00, pour la même raison que `sources.yml`.
+
+name: Appels Claude réels
+
+on:
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: claude-reel
+  cancel-in-progress: false
+
+jobs:
+  appeler:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer
+        run: npm ci --ignore-scripts
+
+      - name: Appeler Claude (seule étape qui reçoit la clé)
+        id: controle
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/claude-reel.mjs --rapport rapport.md
+
+      - name: Ouvrir, commenter ou fermer l'issue (sans clé)
+        if: always() && steps.controle.outputs.etat != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ETAT: ${{ steps.controle.outputs.etat }}
+          EXECUTION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titre="[Claude] Un appel de l'application à Claude est refusé"
+          numero=$(gh issue list --state open --search "in:title $titre" --json number,title \
+            --jq "map(select(.title == \"$titre\")) | .[0].number // empty")
+          case "$ETAT" in
+            rouge)
+              { echo "Le contrôle des appels à Claude est rouge : $EXECUTION"; echo; cat rapport.md; } > corps.md
+              if [ -n "$numero" ]; then
+                gh issue comment "$numero" --body-file corps.md
+              else
+                gh issue create --title "$titre" --body-file corps.md
+              fi
+              ;;
+            vert)
+              if [ -n "$numero" ]; then
+                { echo "Chaque appel a abouti : $EXECUTION"; echo; cat rapport.md; } > corps.md
+                gh issue comment "$numero" --body-file corps.md
+                gh issue close "$numero" --reason completed
+              fi
+              ;;
+            *)
+              echo "Contrôle incomplet (un appel ignoré) : l'issue éventuelle reste en l'état."
+              ;;
+          esac
