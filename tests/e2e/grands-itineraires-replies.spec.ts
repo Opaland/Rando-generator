@@ -174,3 +174,20 @@ test('l’unique GR d’une zone est montré dès le premier écran', async ({ p
     .toBe(true)
   await expect(page.getByTestId('list-masques')).toHaveCount(0)
 })
+
+/*
+  #754 (audit d'accessibilité du 02/12, A8) : le nom accessible d'une case
+  était le texte de son badge — « ? » pour le réseau non déclaré, « INTER »
+  pour l'international. « Case à cocher, point d'interrogation, cochée » :
+  on ne savait pas ce qu'on filtrait. Le badge reste peint ; le nom dit le
+  réseau en toutes lettres (NETWORK_LABELS).
+*/
+test('chaque case de réseau porte un nom qui dit le réseau', async ({ page }) => {
+  await chargerLePilat(page)
+  const groupe = page.getByRole('group', { name: 'Filtrer par réseau' })
+  await expect(groupe.getByRole('checkbox', { name: 'Réseau non déclaré', exact: true })).toHaveCount(1)
+  await expect(groupe.getByRole('checkbox', { name: 'Itinéraire international', exact: true })).toHaveCount(1)
+  const noms = [...(await groupe.ariaSnapshot()).matchAll(/checkbox "([^"]*)"/g)].map((m) => m[1])
+  expect(noms.length).toBeGreaterThan(3)
+  expect(noms.filter((n) => n.length < 2), `noms trop courts : ${JSON.stringify(noms)}`).toEqual([])
+})

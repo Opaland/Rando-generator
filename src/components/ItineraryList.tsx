@@ -29,7 +29,7 @@ import {
   formatKm,
   formatPct,
 } from '../lib/format.ts'
-import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
+import { NETWORK_BADGES, NETWORK_LABELS } from '../lib/networkDisplay.ts'
 import { detoursParItineraire, type DetoursPoi } from '../core/poisDeZone.ts'
 import { lireIntention, type Fragment } from '../core/intention.ts'
 import { RESEAUX_FILTRABLES } from '../core/reseaux.ts'
@@ -383,8 +383,12 @@ export function ItineraryList() {
         >
           {RESEAUX_FILTRABLES.map((network) => (
             <label key={network} className={styles.networkToggle}>
+              {/* Le nom dit le réseau en toutes lettres ; le sigle reste
+                  peint. « ? » ou « INTER » ne disaient rien à un lecteur
+                  d'écran (#754). */}
               <input
                 type="checkbox"
+                aria-label={NETWORK_LABELS[network]}
                 checked={networks.has(network)}
                 onChange={() => {
                   basculerReseau(network)
