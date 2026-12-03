@@ -70,3 +70,40 @@ test('un bouton désactivé ne se peint comme aucune action', async ({ page }) =
   const opacite = await chercher.evaluate((e) => getComputedStyle(e).opacity)
   expect(Number(opacite)).toBe(1)
 })
+
+/*
+  #727 (audit design du 02/12, D3 et D6) : deux boutons gardaient le dessin
+  natif du navigateur — fond gris, bord `outset` —, et les cases et boutons
+  radio le bleu de Chromium (`accent-color: auto`), hors de la palette.
+  Mesuré sur ce qui est calculé, pas sur une capture.
+*/
+test('aucun bouton ne garde le dessin natif du navigateur', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await page.goto('/')
+  await fermerLeGuide(page)
+
+  // « Utiliser cette clé », dans Réglages.
+  await ouvrirOnglet(page, 'reglages')
+  const reglages = page.getByTestId('settings')
+  if ((await reglages.getAttribute('open')) === null) {
+    await reglages.locator('summary').first().click()
+  }
+  await page.getByTestId('claude-cle').fill('sk-ant-essai-bouton')
+  const bord = (id: string) => page.getByTestId(id).evaluate((e) => getComputedStyle(e).borderStyle)
+  expect(await bord('claude-poser'), '« Utiliser cette clé » a le bord natif').not.toBe('outset')
+})
+
+test('les cases à cocher ne sont pas au bleu du navigateur', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await page.goto('/')
+  await fermerLeGuide(page)
+  await ouvrirOnglet(page, 'reglages')
+  const reglages = page.getByTestId('settings')
+  if ((await reglages.getAttribute('open')) === null) {
+    await reglages.locator('summary').first().click()
+  }
+  const accent = await page
+    .getByTestId('claude-garder')
+    .evaluate((e) => getComputedStyle(e).accentColor)
+  expect(accent, 'la case garde la couleur du navigateur').not.toBe('auto')
+})
