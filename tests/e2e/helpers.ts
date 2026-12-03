@@ -1213,3 +1213,23 @@ export async function ouvrirLaFicheDuGr7(page: Page, compact: boolean): Promise<
     )
     .toBe(true)
 }
+
+/** Boucles locales servies à la place du jeu réel (568 ko en production). */
+export async function mockBoucles(page: Page): Promise<void> {
+  const features = [1, 2, 3, 4, 5].map((gid) => ({
+    type: 'Feature',
+    properties: { gid, nom: `Boucle ${String(gid)}`, commune_depart: 'Lyon' },
+    geometry: {
+      type: 'MultiLineString',
+      coordinates: [
+        Array.from({ length: 30 }, (_, i) => [
+          4.8 + i * 0.001,
+          45.7 + gid * 0.02,
+        ]),
+      ],
+    },
+  }))
+  await page.route('**/data/boucles-metropole-lyon.json', (route) =>
+    route.fulfill({ json: { type: 'FeatureCollection', features } }),
+  )
+}

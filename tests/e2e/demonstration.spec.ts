@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { afficherTousLesReseaux, buildGpx, estAlEcran, mockExternalNetwork, ouvrirOnglet } from './helpers.ts'
+import { afficherTousLesReseaux, buildGpx, estAlEcran, mockBoucles, mockExternalNetwork, ouvrirOnglet } from './helpers.ts'
 import type { Page } from '@playwright/test'
 
 /**
@@ -9,26 +9,6 @@ import type { Page } from '@playwright/test'
  * de vrai, données réelles pour les itinéraires, et surtout aucune trace
  * laissée dans la base de l'utilisateur.
  */
-
-/** Boucles locales servies à la place du jeu réel (568 ko en production). */
-async function mockBoucles(page: Page): Promise<void> {
-  const features = [1, 2, 3, 4, 5].map((gid) => ({
-    type: 'Feature',
-    properties: { gid, nom: `Boucle ${String(gid)}`, commune_depart: 'Lyon' },
-    geometry: {
-      type: 'MultiLineString',
-      coordinates: [
-        Array.from({ length: 30 }, (_, i) => [
-          4.8 + i * 0.001,
-          45.7 + gid * 0.02,
-        ]),
-      ],
-    },
-  }))
-  await page.route('**/data/boucles-metropole-lyon.json', (route) =>
-    route.fulfill({ json: { type: 'FeatureCollection', features } }),
-  )
-}
 
 test('« Voir un exemple » remplit le tableau de bord sans rien demander', async ({
   page,
