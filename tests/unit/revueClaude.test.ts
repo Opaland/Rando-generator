@@ -6,6 +6,7 @@ import {
   consigneDeLongueur,
   LONGUEUR_DEMANDEE,
   TEXTE_MAX,
+  CONSTATS_MAX,
   type Constat,
 } from '../../scripts/revue/constats.ts'
 
@@ -216,5 +217,22 @@ describe('consigneDeLongueur', () => {
     const gabarit = /const systeme = `[^`]*\$\{consigneDeLongueur\(\)\}[^`]*`;/
     expect(relire).toMatch(gabarit)
     expect(relire).toMatch(/^\s*system: systeme,$/m)
+  })
+})
+
+/*
+  Revue de passage du 03/12 : la consigne autorise 15 constats de deux
+  textes de 2 500 caractères — environ 75 000 caractères —, et relire.mjs
+  demandait 16 000 jetons, réflexion comprise. Une réponse coupée
+  (`max_tokens`) est entièrement jetée par publier.mjs : on payait pour
+  rien. Le budget se lit dans relire.mjs et se compare à la consigne.
+*/
+describe('le budget de sortie de la relecture', () => {
+  it('tient la longueur que la consigne autorise, avec la réflexion', () => {
+    const budget = Number(/max_tokens:\s*([\d_]+)/.exec(relire)?.[1]?.replaceAll('_', ''))
+    // Trois caractères par jeton au plus en français (prudent), et autant
+    // de jetons encore pour la réflexion : un ordre de grandeur, au jugement.
+    const sortieMax = Math.ceil((CONSTATS_MAX * 2 * LONGUEUR_DEMANDEE) / 3)
+    expect(budget).toBeGreaterThanOrEqual(sortieMax * 2)
   })
 })

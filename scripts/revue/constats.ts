@@ -38,7 +38,7 @@ export interface Constat {
   #718) : un modèle compte mal ses caractères, et un texte visé juste sous la
   borne ne doit pas être jeté pour quelques caractères. Marge au jugement.
 */
-const CONSTATS_MAX = 15
+export const CONSTATS_MAX = 15
 export const TEXTE_MAX = 3000
 export const LONGUEUR_DEMANDEE = 2500
 

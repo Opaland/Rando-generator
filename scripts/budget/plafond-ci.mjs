@@ -11,8 +11,11 @@
   refusé ici compte lui aussi : le plafond se tient plus tôt, jamais plus
   tard.
 
-  Variables : `GH_TOKEN`, `GITHUB_REPOSITORY`, `GITHUB_RUN_ID` (posées par
-  Actions).
+  Variables : `GH_TOKEN`, `GITHUB_REPOSITORY`, `GITHUB_RUN_ID`,
+  `GITHUB_RUN_ATTEMPT` (posées par Actions). Lancé deux fois : dans le job
+  `plafond`, qui ouvre l'issue d'alerte, et dans le job à clé lui-même,
+  avant l'étape qui la reçoit — une relance des jobs échoués ne repasse
+  pas par le premier (revue de passage du 03/12).
 */
 import { appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -20,20 +23,21 @@ import { PLAFOND_CI, depasse, passagesDuJour } from "./plafond.ts";
 
 const depot = process.env.GITHUB_REPOSITORY;
 const courant = Number(process.env.GITHUB_RUN_ID);
+const tentative = Number(process.env.GITHUB_RUN_ATTEMPT ?? 1);
 const jour = new Date().toISOString().slice(0, 10);
 const passages = [];
 for (let page = 1; page <= 10; page++) {
   const lot = JSON.parse(
     execFileSync(
       "gh",
-      ["api", `repos/${depot}/actions/runs?created=>=${jour}&per_page=100&page=${page}`, "--jq", ".workflow_runs | map({id, head_branch, path, created_at, conclusion})"],
+      ["api", `repos/${depot}/actions/runs?created=>=${jour}&per_page=100&page=${page}`, "--jq", ".workflow_runs | map({id, run_attempt, head_branch, path, created_at, conclusion})"],
       { encoding: "utf8" },
     ),
   );
   passages.push(...lot);
   if (lot.length < 100) break;
 }
-const compte = passagesDuJour(passages, jour, courant);
+const compte = passagesDuJour(passages, jour, courant, tentative);
 console.log(`${compte} passage(s) des flux à clé aujourd'hui (${jour}, UTC), plafond ${PLAFOND_CI}.`);
 if (depasse(compte)) {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `depasse=${compte}\n`);

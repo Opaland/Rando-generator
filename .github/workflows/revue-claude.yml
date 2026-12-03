@@ -85,6 +85,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -116,6 +117,14 @@ jobs:
             printf '%s\n' "$lot" >> "$RUNNER_TEMP/revue/fichiers.txt"
           done
           wc -l "$RUNNER_TEMP/revue/fichiers.txt"
+
+      - name: Revérifier le plafond (sans clé)
+        # Une relance des jobs échoués ne repasse pas par le job `plafond` :
+        # la vérification est refaite ici, avant l'étape qui a la clé
+        # (revue de passage du 03/12).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/budget/plafond-ci.mjs
 
       - name: Relire (seule étape qui reçoit la clé)
         env:

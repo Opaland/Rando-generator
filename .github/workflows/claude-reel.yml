@@ -83,6 +83,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read
       issues: write
     steps:
       - uses: actions/checkout@v4
@@ -94,6 +95,14 @@ jobs:
           cache: npm
       - name: Installer
         run: npm ci --ignore-scripts
+
+      - name: Revérifier le plafond (sans clé)
+        # Une relance des jobs échoués ne repasse pas par le job `plafond` :
+        # la vérification est refaite ici, avant l'étape qui a la clé
+        # (revue de passage du 03/12).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/budget/plafond-ci.mjs
 
       - name: Appeler Claude (seule étape qui reçoit la clé)
         id: controle

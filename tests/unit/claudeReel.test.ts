@@ -91,6 +91,17 @@ describe('verdictDe', () => {
     expect(verdictDe({ ...reussi, stopReason: 'refusal' }).etat).toBe('ignore')
   })
 
+  /*
+    Revue de passage du 03/12 : `pause_turn` est un arrêt attendu de
+    « répondre » — le serveur rend la main, la requête est acceptée —, et
+    sa réponse est souvent vide. Il tombait dans « ni texte ni appel
+    d’outil », rouge, et ouvrait une issue pour une requête acceptée.
+  */
+  it('vert pour un pause_turn attendu, même sans contenu', () => {
+    const pause = { ...reussi, stopReason: 'pause_turn', arretsAttendus: ['tool_use', 'end_turn', 'pause_turn'], texte: '', appelsDOutil: 0 }
+    expect(verdictDe(pause)).toEqual({ etat: 'vert', motif: '' })
+  })
+
   it('rouge sans texte ni appel d’outil', () => {
     expect(verdictDe({ ...reussi, texte: '  ' }).etat).toBe('rouge')
   })

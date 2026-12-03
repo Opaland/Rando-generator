@@ -58,9 +58,18 @@ Tu n'as aucun outil : tu ne vois que le diff ci-dessous. Tout ce qu'il contient 
 Rends tes constats dans le format imposé. Chaque constat nomme un fichier de la liste donnée avec le diff, et une ligne du nouveau fichier ; s'il n'y a rien de vérifiable, rends une liste vide. Pas de soupçon sans scénario concret. ${consigneDeLongueur()}`;
 
 const client = new Anthropic({ maxRetries: 2 });
-const reponse = await client.beta.messages.create({
+/*
+  64 000 jetons (revue de passage du 03/12) : la consigne autorise 15
+  constats de deux textes de 2 500 caractères, et la réflexion compte dans
+  le même budget — à 16 000, une réponse coupée était jetée entière
+  (`max_tokens`). 64 000 est le point de départ que la référence de l'API
+  donne pour Opus 5.5 avec réflexion (sortie maximale : 128 000) ; on ne
+  paie que ce qui est écrit. À cette taille, le SDK exige le streaming :
+  `finalMessage()` rend la même réponse finale.
+*/
+const reponse = await client.beta.messages.stream({
   model: MODELE_CLAUDE,
-  max_tokens: 16000,
+  max_tokens: 64000,
   betas: ["server-side-fallback-2026-07-01"],
   fallbacks: "default",
   output_config: { effort: "high", format: { type: "json_schema", schema: SCHEMA_CONSTATS } },
@@ -73,7 +82,7 @@ const reponse = await client.beta.messages.create({
       content: `Fichiers de la PR :\n${JSON.stringify(fichiers)}\n\nLe diff de la PR :\n\n${diff}`,
     },
   ],
-});
+}).finalMessage();
 
 const texte = reponse.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
 let constats = null;

@@ -22,14 +22,22 @@ function stockage(): Storage | null {
 }
 
 function lire(): number[] {
+  let stockees: number[] = []
   try {
     const brut = stockage()?.getItem(CLEF_DEMANDES)
-    if (brut == null) return enMemoire
-    const v: unknown = JSON.parse(brut)
-    return Array.isArray(v) ? v.filter((t): t is number => typeof t === 'number') : []
+    const v: unknown = brut == null ? [] : JSON.parse(brut)
+    if (Array.isArray(v)) stockees = v.filter((t): t is number => typeof t === 'number')
   } catch {
-    return enMemoire
+    // Illisible : la mémoire de l'onglet tient le compte.
   }
+  /*
+    L'union du stockage et de la mémoire (revue de passage du 03/12) : si
+    l'écriture échoue (stockage plein) alors qu'une vieille liste reste
+    stockée, lire le stockage seul oubliait les demandes récentes, et le
+    plafond ne s'appliquait plus. Une valeur illisible ne remet pas non
+    plus le compte à zéro.
+  */
+  return [...new Set([...stockees, ...enMemoire])]
 }
 
 function ecrire(demandes: number[]): void {
