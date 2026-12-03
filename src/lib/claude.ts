@@ -1,4 +1,5 @@
 import { coutEnDollars, parametresClaude } from '../core/redactionClaude.ts'
+import { PlafondAtteint, reserverUneDemande } from './demandesClaude.ts'
 
 /**
  * L'appel à Claude (issue #673), avec la clé de l'utilisateur.
@@ -32,6 +33,7 @@ export async function rediger(
   consigne: string,
   message: string,
 ): Promise<Redaction> {
+  reserver()
   const { default: Anthropic } = await import('@anthropic-ai/sdk')
   const client = new Anthropic({ apiKey: cle, dangerouslyAllowBrowser: true, maxRetries: 1 })
   let reponse
@@ -57,6 +59,20 @@ export async function rediger(
     texte,
     modele: reponse.model,
     coutDollars: coutEnDollars(reponse.model, reponse.usage),
+  }
+}
+
+/**
+ * Le plafond des demandes (#724), avant tout envoi et avant même de charger
+ * le SDK : une demande au-delà ne coûte rien. Une par geste — une question
+ * qui appelle des outils en fait plusieurs à l'API, et n'en compte qu'une.
+ */
+function reserver(): void {
+  try {
+    reserverUneDemande()
+  } catch (e) {
+    if (e instanceof PlafondAtteint) throw new ErreurClaude(e.message)
+    throw e
   }
 }
 
@@ -89,6 +105,7 @@ export async function repondre(
   }[],
   executer: (nom: string, entree: unknown) => unknown,
 ): Promise<Reponse> {
+  reserver()
   const { default: Anthropic } = await import('@anthropic-ai/sdk')
   const client = new Anthropic({ apiKey: cle, dangerouslyAllowBrowser: true, maxRetries: 1 })
   type Message = Parameters<typeof client.beta.messages.create>[0]['messages'][number]
