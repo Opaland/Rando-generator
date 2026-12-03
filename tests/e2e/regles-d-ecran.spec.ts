@@ -617,6 +617,69 @@ async function debordementsEnLargeur(page: Page) {
   })
 }
 
+/**
+ * Les familles de boutons peints, par leur signature : fond, style de bord,
+ * rayon (#726). Mesurées le 03/12 sur les onze états aux quatre largeurs,
+ * thème clair — treize signatures, dont une native. Les noms sont donnés au
+ * jugement ; les signatures, elles, sont mesurées.
+ *
+ * Cette liste ne doit que **décroître** : la consolidation (#728, #729,
+ * #730) en retire, une famille neuve est une décision écrite ici. Les six
+ * dernières sont celles que la consolidation doit résorber (#729).
+ */
+const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
+  'rgb(200, 16, 46) | solid | 6px': 'action principale',
+  'rgb(231, 233, 228) | solid | 6px': 'action secondaire',
+  'rgb(255, 255, 255) | solid | 6px': 'ligne de liste ou bouton de fiche',
+  'rgba(0, 0, 0, 0) | none | 0px': 'onglet',
+  'rgba(0, 0, 0, 0) | none | 6px': 'discret (fermer, actualiser, parcourir)',
+  'rgb(250, 247, 242) | none | 14px 14px 0px 0px': 'poignée de feuille',
+  'rgb(250, 247, 242) | solid | 22px': 'flottant de carte',
+  // À résorber (#729) : variantes d'une des familles ci-dessus.
+  'rgba(0, 0, 0, 0) | solid | 4px': 'contour, rayon 4 (objectif, partager)',
+  'rgba(0, 0, 0, 0) | solid | 6px': 'contour, rayon 6 (À propos)',
+  'rgb(250, 247, 242) | none | 6px': 'replier le panneau',
+  'rgb(255, 255, 255) | solid | 4px': 'ligne, rayon 4 (points d’intérêt)',
+  'rgb(252, 253, 252) | solid | 6px': 'secondaire pâle (tracer sur la carte)',
+}
+
+/**
+ * Les boutons tolérés **par leur nom**, hors des familles, et pourquoi.
+ * Le style natif du navigateur (bord `outset`) n'est une famille de
+ * personne : il est exclu de la liste ci-dessus, et chaque bouton qui le
+ * porte encore est nommé ici jusqu'à son correctif.
+ */
+const EXCEPTIONS_DE_BOUTONS: Readonly<Record<string, string>> = {
+  'list-question-ok': 'bouton natif du navigateur, corrigé par #727',
+}
+
+/** Les boutons peints (mesure de la question 4) et leur signature. */
+async function boutonsPeints(page: Page): Promise<{ quoi: string; cle: string }[]> {
+  return page.evaluate(() => {
+    const trouves: { quoi: string; cle: string }[] = []
+    const selecteur = 'button, [role="button"], input[type="submit"], input[type="button"]'
+    for (const el of document.querySelectorAll<HTMLElement>(selecteur)) {
+      // Les commandes de MapLibre ne sont pas les nôtres (A2, #749).
+      if (el.closest('.maplibregl-ctrl')) continue
+      // Un bouton désactivé se peint à part, et c'est voulu (boutons.spec.ts).
+      if ((el as HTMLButtonElement).disabled) continue
+      const r = el.getBoundingClientRect()
+      if (r.width === 0 || r.height === 0) continue
+      const x = r.left + r.width / 2
+      const y = r.top + r.height / 2
+      if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue
+      const dessus = document.elementFromPoint(x, y)
+      if (!dessus || !(el === dessus || el.contains(dessus))) continue
+      const st = getComputedStyle(el)
+      trouves.push({
+        quoi: el.getAttribute('data-testid') ?? `${el.tagName.toLowerCase()}.${el.className.slice(0, 30)}`,
+        cle: [st.backgroundColor, st.borderStyle, st.borderRadius].join(' | '),
+      })
+    }
+    return trouves
+  })
+}
+
 for (const vue of LARGEURS) {
   for (const etat of ETATS) {
     test.describe(`règles d’écran — ${vue.nom}, ${etat}`, () => {
@@ -902,6 +965,29 @@ for (const vue of LARGEURS) {
               .soft(
                 resultat.notres,
                 `cibles sous ${String(plancherHaut)} px : ${JSON.stringify(resultat.notres)}`,
+              )
+              .toEqual([])
+          },
+        )
+        await test.step(
+          'chaque bouton peint appartient à une famille connue',
+          async () => {
+            /*
+              #726 (audit design du 02/12, constat D1) : les jetons sont
+              gardés par `jetons.test.ts`, la couche au-dessus ne l'était
+              par rien — 19 familles de boutons étaient nées ainsi. Ici,
+              chaque bouton **peint** (même mesure que la question 4) doit
+              tomber dans `FAMILLES_DE_BOUTONS`. Une famille neuve est une
+              décision : elle s'écrit dans la liste, ou elle ne passe pas.
+            */
+            const peints = await boutonsPeints(page)
+            const inconnus = peints.filter(
+              (b) => !(b.cle in FAMILLES_DE_BOUTONS) && !(b.quoi in EXCEPTIONS_DE_BOUTONS),
+            )
+            expect
+              .soft(
+                inconnus,
+                `boutons hors des familles connues (tests/e2e/regles-d-ecran.spec.ts, FAMILLES_DE_BOUTONS) : ${JSON.stringify(inconnus)}`,
               )
               .toEqual([])
           },
