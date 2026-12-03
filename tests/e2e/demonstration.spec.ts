@@ -373,6 +373,15 @@ test.describe('au téléphone (#657)', () => {
     // Peint, et non seulement présent ; dans un poll, le défilement est animé
     // (§1bis).
     await expect.poll(() => estAlEcran(page, 'demo-terminee')).toBe(true)
+    /*
+      #739 (audit du 02/12, U1) : le centre du bandeau tombait sur
+      « Compris », peint — mais le texte, lui, était sous l'en-tête collant
+      de la feuille : `scrollIntoView({ block: 'nearest' })` alignait
+      l'avis sur le haut du défileur, sans compter la poignée collante. Le
+      test ci-dessus passait pour une autre raison que la sienne. On mesure
+      donc **la phrase**.
+    */
+    await expect.poll(() => estAlEcran(page, 'demo-terminee-texte')).toBe(true)
   })
 })
 
