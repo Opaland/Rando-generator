@@ -123,6 +123,13 @@
   align-content: start;
   border-right: 1px solid var(--gris-vert-clair);
   background: var(--papier);
+  /* Le haut du défileur est occupé par un élément collant — « Replier »
+     ici, la poignée au téléphone. `scrollIntoView` (useDefilerVersAlerte)
+     aligne sur le bord du défileur sans le savoir : l'alerte ramenée se
+     logeait **sous** lui (#739, audit du 02/12, U1). La marge réservée est
+     celle de l'élément collant ; `scroll-padding` est lu par
+     `scrollIntoView`, et par lui seul ici. */
+  scroll-padding-top: 44px;
 }
 
 .main {
@@ -344,6 +351,10 @@
        l'utilisateur referme ce qui ne l'intéresse pas plutôt que de subir
        un défilement interne trop serré. */
     transition: max-height 0.2s ease;
+  }
+
+  .sidebar {
+    scroll-padding-top: var(--hauteur-poignee);
   }
 
   .repliee {
