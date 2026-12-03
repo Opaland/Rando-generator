@@ -28,17 +28,17 @@ const meta = {
 
 let corps;
 if (resultat.diff_vide === true) {
-  corps = commentaire([], 0, meta).replace(
+  corps = commentaire([], {}, meta).replace(
     "Aucun constat.",
     "Pas de relecture : GitHub n'a pas rendu de diff pour cette PR (trop gros, ou vide).",
   );
 } else if (typeof resultat.trop_gros === "number") {
-  corps = commentaire([], 0, meta).replace(
+  corps = commentaire([], {}, meta).replace(
     "Aucun constat.",
     `Pas de relecture : le diff fait ${resultat.trop_gros} caractères, au-delà de la borne de coût (\`relire.mjs\`).`,
   );
 } else if (resultat.stop_reason === "refusal" || resultat.stop_reason === "max_tokens") {
-  corps = commentaire([], 0, meta).replace(
+  corps = commentaire([], {}, meta).replace(
     "Aucun constat.",
     `Pas de relecture exploitable (arrêt « ${resultat.stop_reason} »).`,
   );
