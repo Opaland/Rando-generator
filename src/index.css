@@ -234,7 +234,11 @@
 
      Les deux jetons portent donc leur emploi dans leur nom, et
      `tests/unit/jetonsDeFocus.test.ts` refuse qu'on les échange. */
-  --contour-focus: 2px solid var(--rouge-balisage);
+  /* La couleur du liseré de focus, une fois pour toutes ses formes (#748) :
+     le rouge balisage en clair, le rouge lisible en sombre, où le premier ne
+     tient que 2,94:1 contre le papier — sous les 3:1 de WCAG 1.4.11. */
+  --couleur-focus: var(--rouge-balisage);
+  --contour-focus: 2px solid var(--couleur-focus);
   /* Le liseré de la ligne **choisie** dans une liste — ni un focus, ni un
      survol. Il portait le nom du focus sans jamais servir au focus. */
   --anneau-selection: 0 0 0 1px var(--rouge-balisage);
@@ -481,7 +485,7 @@ button:focus-visible,
 input:focus-visible,
 a:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid var(--rouge-balisage);
+  outline: 3px solid var(--couleur-focus);
   outline-offset: 2px;
   /* Le liseré de focus reprend le rouge des tracés parcourus : posé sur la
      carte, il pouvait se confondre avec eux. Un halo clair comble le décalage
@@ -1100,6 +1104,9 @@ aside :is(button, label, p, li, h2, h3, span, output) {
     --orange-grp-lisible: #eba063;
     /* Le rouge d'action : 2,94:1 en balisage sur ce fond, 7,16:1 ici. */
     --rouge-balisage-lisible: #ff8087;
+    /* Le liseré de focus suit : 2,94:1 en balisage, sous le seuil de 3:1
+       d'un indicateur non textuel (#748). */
+    --couleur-focus: var(--rouge-balisage-lisible);
     /* Le papier, en composantes, pour les fonds translucides : les panneaux
        qui flottent au-dessus de la carte portent de l'encre, et l'encre
        s'éclaircit ici. Un panneau resté crème les rendrait illisibles —
