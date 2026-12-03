@@ -34,6 +34,7 @@ const code = suivis.filter((f) => /^(src|scripts)\/.*\.(ts|tsx|mjs|js)$/.test(f)
 const POINTS_D_APPEL = {
   "src/lib/claude.ts": "l'application, avec la clé de l'utilisateur (#673)",
   "scripts/revue/relire.mjs": "la relecture en CI, avec la clé du dépôt (#714)",
+  "scripts/claude-reel.mjs": "le contrôle réel des appels de l'application, avec la clé du dépôt (#719)",
 };
 const APPEL = /['"]@anthropic-ai\/sdk['"]|https?:\/\/api\.anthropic\.com/;
 for (const f of code) {
@@ -76,8 +77,15 @@ for (const f of suivis.filter((x) => /^\.github\/workflows\/.*\.ya?ml$/.test(x))
   const lignes = lire(f).split("\n");
   const usages = lignes.flatMap((l, i) => (l.includes(SECRET) ? [i] : []));
   if (usages.length === 0) continue;
-  const declencheurs = lire(f).split(/\njobs:/)[0];
-  if (/^\s*(pull_request|pull_request_target)\s*:/m.test(declencheurs)) {
+  // Tout ce qui précède `jobs:`, commentaires retirés : `on: pull_request`,
+  // `on: [pull_request]` et la forme en bloc disent la même chose
+  // (relecture adverse de #723).
+  const declencheurs = lire(f)
+    .split(/\njobs:/)[0]
+    .split("\n")
+    .map((l) => l.replace(/#.*$/, ""))
+    .join("\n");
+  if (/\bpull_request(_target)?\b/.test(declencheurs)) {
     echouer(
       `${f} donne ${SECRET} à un flux déclenché par une PR.\n  → une PR` +
         ` choisit son code : ce flux ne doit partir que par workflow_dispatch` +
@@ -104,7 +112,9 @@ for (const f of suivis.filter((x) => /^\.github\/workflows\/.*\.ya?ml$/.test(x))
     const debutJob = lignes.slice(0, i).map((l, n) => [l, n]).reverse().find(([l]) => /^ {2}[\w-]+:\s*$/.test(l));
     const finJob = lignes.findIndex((l, n) => n > i && /^ {2}[\w-]+:\s*$/.test(l));
     const job = lignes.slice(debutJob?.[1] ?? 0, finJob === -1 ? undefined : finJob).join("\n");
-    if (!/if:\s*github\.ref\s*==\s*'refs\/heads\/main'/.test(job)) {
+    // Ancré sur une ligne entière : une garde mise en commentaire, ou suivie
+    // d'un `|| …`, ne garde plus rien (relecture adverse de #723).
+    if (!/^\s*if:\s*github\.ref\s*==\s*'refs\/heads\/main'\s*$/m.test(job)) {
       echouer(
         `${f}:${String(i + 1)} : le job qui reçoit ${SECRET} n'est pas gardé par` +
           ` if: github.ref == 'refs/heads/main'.\n  → lancé depuis une branche,` +
@@ -120,7 +130,9 @@ for (const f of suivis.filter((x) => /^\.github\/workflows\/.*\.ya?ml$/.test(x))
   variable de build.
 */
 for (const f of code.filter((x) => x.startsWith("src/"))) {
-  const trouve = /\b(VITE_\w*KEY\w*|import\.meta\.env\.\w*KEY\w*)/.exec(lire(f));
+  // Pas seulement « KEY » : `VITE_ANTHROPIC` ou `VITE_CLAUDE_TOKEN` seraient
+  // tout aussi publics (relecture adverse de #723).
+  const trouve = /\b(?:import\.meta\.env\.)?VITE_\w*(?:KEY|TOKEN|SECRET|ANTHROPIC|CLAUDE)\w*/.exec(lire(f));
   if (trouve) {
     echouer(
       `${f} lit ${trouve[0]} : une variable de build finit dans le site public.` +
@@ -174,7 +186,9 @@ const csp = lire("deploy/csp.conf").split("\n").filter((l) => !l.trimStart().sta
 if (!/api\\\.anthropic\\\.com/.test(journal)) {
   echouer("src/core/journalSortant.ts ne déclare plus api.anthropic.com : un envoi à Claude ne serait plus montré dans « Ce qui sort » (#723).");
 }
-const hotesAnthropic = csp.match(/https:\/\/[\w.-]*anthropic\.com/g) ?? [];
+// `*` compris : `https://*.anthropic.com` ouvrirait tous les hôtes
+// d'Anthropic (relecture adverse de #723).
+const hotesAnthropic = csp.match(/https:\/\/[\w.*-]*anthropic\.com/g) ?? [];
 if (!hotesAnthropic.includes("https://api.anthropic.com") || hotesAnthropic.some((h) => h !== "https://api.anthropic.com")) {
   echouer(
     `deploy/csp.conf autorise ${JSON.stringify(hotesAnthropic)} : attendu` +
@@ -196,8 +210,11 @@ const INTERDITS = [
 ];
 for (const f of suivis.filter((x) => /^\.claude\/agents\/[^/]+\.md$/.test(x))) {
   const texte = lire(f);
-  const outils = /^tools:\s*(.*)$/m.exec(texte)?.[1] ?? "";
-  if (!/\bBash\b/.test(outils)) continue;
+  // Sans ligne `tools:`, un agent hérite de tous les outils, Bash compris
+  // (relecture adverse de #723). Une liste YAML sur plusieurs lignes est
+  // lue jusqu'à la clé suivante.
+  const bloc = /^tools:(.*(?:\n\s+-.*)*)/m.exec(texte);
+  if (bloc && !/\bBash\b/.test(bloc[1])) continue;
   const manquants = INTERDITS.filter(([motif]) => !motif.test(texte)).map(([, nom]) => nom);
   if (manquants.length > 0) {
     echouer(
@@ -207,5 +224,23 @@ for (const f of suivis.filter((x) => /^\.claude\/agents\/[^/]+\.md$/.test(x))) {
   }
 }
 
+/*
+  Limites, écrites plutôt que tues (relecture adverse de #723). Ces règles
+  lisent du texte : elles gardent les écritures ordinaires, pas un
+  contournement voulu. Ne sont pas vus aujourd'hui :
+  - règle 1 : un appel hors de `src/` et `scripts/` (workflow, `tests/`,
+    `vite.config.ts`), un import en gabarit, un sous-chemin du SDK, une URL
+    sans schéma ou construite — la CSP n'autorise de toute façon que
+    `api.anthropic.com` ;
+  - règle 2 : un identifiant sans guillemets, en gabarit, ou de l'ancien
+    nommage (`claude-3-5-…`) ;
+  - règle 3 : `workflow_run`, `issue_comment`, `push` ; la clé lue par
+    `secrets[...]`, `toJSON(secrets)` ou `secrets: inherit` ; une seconde
+    étape qui la reçoit ;
+  - règle 6 : un appelant hors de `src/components/`, ou un
+    `verdictDuTexte(` présent seulement en commentaire ;
+  - règle 8 : les quatre interdits nommés dans une phrase qui ne les
+    interdit pas.
+*/
 export const resume =
   "le harnais Claude : points d'appel, modèle unique, clé du dépôt confinée, ni clé ni secret publiés, nombres vérifiés, sorties déclarées, interdits des agents";
