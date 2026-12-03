@@ -65,6 +65,8 @@ centaines de milliers de jetons, soit un à quelques dollars par passage.
 
 ### B. Un bilan de saison écrit par Claude — utile, mais contre la promesse actuelle
 
+> **Dépassé par #673 (12/11)** : Claude, avec la clé de l'utilisateur et à sa demande, écrit le bilan de saison, le récit d'une sortie et les réponses aux questions. Ce qui part, et vers où, est dit dans « Ce qui sort » (`src/components/CeQuiSort.tsx`). Le texte ci-dessous est gardé pour l'historique de la décision (#722).
+
 Netatmo : collector/insights.py. Son principe est exactement le §2 de
 CLAUDE.md appliqué à un modèle : **le code calcule chaque nombre, le modèle
 n'écrit que le texte autour, et chaque nombre du texte est revérifié contre
@@ -139,7 +141,8 @@ voulu et écrit (`tests/e2e/monkey.spec.ts` : « exploratoire, hors CI »).
 
 1. La revue par agents dans la CI (A) : la mettre en place, avec un secret
    neuf ? — **oui** / non / plus tard.
-2. Le bilan écrit par Claude (B) : ouvrir une exception à « rien ne sort »,
+2. *(Dépassé : #673 a livré l'option « oui » le 12/11, avec la clé de
+   chacun — voir le §B.)* Le bilan écrit par Claude (B) : ouvrir une exception à « rien ne sort »,
    avec la clé de chacun ? — non, garder la promesse (**recommandé tant que
    personne ne l'a demandé**) / oui, en option désactivée par défaut.
 3. Dependabot (4, #663) : une PR de dépendances par semaine ? — oui / non.

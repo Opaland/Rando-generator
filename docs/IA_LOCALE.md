@@ -36,6 +36,8 @@ Or l'en-tête de Sentiers dit sur grand écran, et « À propos » au téléphon
 > « Vos traces ne quittent jamais votre navigateur — aucun compte, aucun
 > serveur, aucune télémétrie. »
 
+> **Dépassé par #673 (12/11)** : Claude, avec la clé de l'utilisateur et à sa demande, écrit le bilan de saison, le récit d'une sortie et les réponses aux questions. Ce qui part, et vers où, est dit dans « Ce qui sort » (`src/components/CeQuiSort.tsx`). Le texte ci-dessous est gardé pour l'historique de la décision (#722).
+
 **Il n'y a donc pas de version « on appelle une API » de cette
 fonctionnalité.** Ce n'est pas une préférence : c'est la seule promesse que
 l'application fasse, elle est écrite en haut de l'écran, et la trahir une
@@ -223,6 +225,8 @@ un sentier, on suit ce que l'écran dit.
 ---
 
 ## 6. Ce qui est déjà décidé
+
+> **Dépassé par #673 (12/11)** : Claude, avec la clé de l'utilisateur et à sa demande, écrit le bilan de saison, le récit d'une sortie et les réponses aux questions. Ce qui part, et vers où, est dit dans « Ce qui sort » (`src/components/CeQuiSort.tsx`). Le texte ci-dessous est gardé pour l'historique de la décision (#722).
 
 - **Aucun appel réseau vers un service d'IA.** Jamais, quelle que soit la
   qualité du modèle. C'est la promesse de Sentiers.
