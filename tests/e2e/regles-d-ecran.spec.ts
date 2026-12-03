@@ -621,10 +621,12 @@ async function debordementsEnLargeur(page: Page) {
  * Les familles de boutons peints, par leur signature : fond, style de bord,
  * rayon (#726). Mesurées le 03/12 sur les onze états aux quatre largeurs,
  * thème clair — treize signatures, dont une native. Les noms sont donnés au
- * jugement ; les signatures, elles, sont mesurées.
+ * jugement ; les signatures, elles, sont mesurées. Il en reste douze depuis
+ * #785 : le « secondaire pâle » `rgb(252, 253, 252)` était une teinte de
+ * transition de survol, relevée par une mesure unique.
  *
  * Cette liste ne doit que **décroître** : la consolidation (#728, #729,
- * #730) en retire, une famille neuve est une décision écrite ici. Les six
+ * #730) en retire, une famille neuve est une décision écrite ici. Les quatre
  * dernières sont celles que la consolidation doit résorber (#729).
  */
 const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
@@ -640,7 +642,6 @@ const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
   'rgba(0, 0, 0, 0) | solid | 6px': 'contour, rayon 6 (À propos)',
   'rgb(250, 247, 242) | none | 6px': 'replier le panneau',
   'rgb(255, 255, 255) | solid | 4px': 'ligne, rayon 4 (points d’intérêt)',
-  'rgb(252, 253, 252) | solid | 6px': 'secondaire pâle (tracer sur la carte)',
 }
 
 /**
@@ -978,15 +979,23 @@ for (const vue of LARGEURS) {
               tomber dans `FAMILLES_DE_BOUTONS`. Une famille neuve est une
               décision : elle s'écrit dans la liste, ou elle ne passe pas.
             */
-            const peints = await boutonsPeints(page)
-            const inconnus = peints.filter(
-              (b) => !(b.cle in FAMILLES_DE_BOUTONS) && !(b.quoi in EXCEPTIONS_DE_BOUTONS),
-            )
-            expect
-              .soft(
-                inconnus,
-                `boutons hors des familles connues (tests/e2e/regles-d-ecran.spec.ts, FAMILLES_DE_BOUTONS) : ${JSON.stringify(inconnus)}`,
+            /*
+              Convergence, pas une photo (#785, §6ter) : un bouton qu'on
+              vient de toucher est en transition de couleur (survol, 0,15 s),
+              et une mesure unique relevait ses teintes intermédiaires. Une
+              famille réellement neuve est permanente : elle survit à toutes
+              les tentatives, et la convergence échoue en la nommant.
+            */
+            const horsFamille = async () =>
+              (await boutonsPeints(page)).filter(
+                (b) => !(b.cle in FAMILLES_DE_BOUTONS) && !(b.quoi in EXCEPTIONS_DE_BOUTONS),
               )
+            await expect
+              .soft.poll(horsFamille, {
+                message:
+                  'boutons hors des familles connues (tests/e2e/regles-d-ecran.spec.ts, FAMILLES_DE_BOUTONS)',
+                timeout: 5_000,
+              })
               .toEqual([])
           },
         )
