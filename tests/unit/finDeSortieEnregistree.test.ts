@@ -60,13 +60,17 @@ describe('les écritures de reprise passent vraiment par la base', () => {
     useAppStore.getState().demarrerSortie()
     // `ecrireEntete` est lancé sans l'attendre (`void`), derrière une file
     // d'écriture (`enfiler`) qui passe par une vraie transaction
-    // IndexedDB : une poignée de microtâches ne suffit pas à la laisser
-    // finir, il faut un vrai tour de boucle d'événements.
-    await new Promise((resolve) => setTimeout(resolve, 10))
-
+    // IndexedDB. Un délai fixe de 10 ms suffisait au repos et pas sous la
+    // charge de la CI (main rouge le 03/12, run 47145021175) : on converge
+    // sur l'état voulu au lieu de deviner quand il est établi (§6ter). Une
+    // écriture qui ne se fait jamais échoue toujours, au bout du délai.
     const db = useAppStore.getState().db
-    const tete = await db?.lireEntete()
-    expect(tete).not.toBeUndefined()
+    await vi.waitFor(
+      async () => {
+        expect(await db?.lireEntete()).not.toBeUndefined()
+      },
+      { timeout: 5_000, interval: 20 },
+    )
   })
 })
 
