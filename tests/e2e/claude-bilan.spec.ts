@@ -284,3 +284,41 @@ test('une réponse à une question devient caduque quand les sorties changent', 
   await expect(page.getByTestId('questions-caduque')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('questions-reponse')).toHaveCount(0)
 })
+
+/*
+  #724 — le plafond des demandes, compté dans le navigateur (Cédric, 02/12 :
+  10 par heure, 30 par jour). Au-delà, **rien ne part** : la requête n'est
+  même pas émise, et l'écran dit pourquoi et jusqu'à quand.
+*/
+async function demandesRecentes(page: Page, n: number): Promise<void> {
+  await page.evaluate((n) => {
+    const maintenant = Date.now()
+    const demandes = Array.from({ length: n }, (_, i) => maintenant - (i + 1) * 60_000)
+    localStorage.setItem('sentiers.claude.demandes', JSON.stringify(demandes))
+  }, n)
+}
+
+test('au plafond de l’heure, rien ne part et l’écran dit jusqu’à quand', async ({ page }) => {
+  const recues = await simulerClaude(page, () => 'Trois sorties cette saison.')
+  await importerTroisSorties(page)
+  await poserLaCle(page, false)
+  await demandesRecentes(page, 10)
+  await page.getByTestId('bilan-demander').click()
+  await expect(page.getByTestId('bilan-erreur')).toContainText('Plafond atteint')
+  await expect(page.getByTestId('bilan-erreur')).toContainText('Rien n’a été envoyé')
+  expect(recues).toHaveLength(0)
+})
+
+test('sous le plafond, la demande part et compte', async ({ page }) => {
+  const recues = await simulerClaude(page, () => 'Trois sorties cette saison.')
+  await importerTroisSorties(page)
+  await poserLaCle(page, false)
+  await demandesRecentes(page, 9)
+  await page.getByTestId('bilan-demander').click()
+  await expect(page.getByTestId('bilan-texte')).toBeVisible()
+  expect(recues).toHaveLength(1)
+  const compte = await page.evaluate(
+    () => (JSON.parse(localStorage.getItem('sentiers.claude.demandes') ?? '[]') as unknown[]).length,
+  )
+  expect(compte).toBe(10)
+})

@@ -38,7 +38,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   code calcule chaque nombre, Claude n'écrit que le texte, et un texte qui
   porterait un nombre absent de vos sorties n'est pas affiché. La clé reste
   en mémoire pour l'onglet, ou sur l'appareil si vous le demandez ; elle
-  n'entre dans aucune sauvegarde.
+  n'entre dans aucune sauvegarde. Pour protéger votre crédit, au plus
+  10 demandes par heure et 30 par 24 heures, comptées dans votre navigateur
+  (#724) : au-delà, rien ne part, et l'écran dit jusqu'à quand.
 - **Données ouvertes uniquement** : itinéraires © les contributeurs
   OpenStreetMap (ODbL) via l'API Overpass ; boucles locales de la Métropole
   de Lyon © Métropole de Lyon (Licence Ouverte 2.0, jeu « Boucles communales
@@ -681,6 +683,12 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   une étape, et le commentaire est posté par un second job sans clé, qui
   valide chaque constat (`scripts/revue/constats.ts`). Le modèle ne voit que
   le diff : ses constats sont à vérifier.
+- **Un plafond pour la clé du dépôt** (#724) : les flux qui la reçoivent
+  (« Relecture Claude », « Appels Claude réels ») ne passent pas au-delà de
+  10 passages par jour (UTC), tous confondus. Un job sans clé les compte
+  avant chaque appel (`scripts/budget/plafond-ci.mjs`) et, au-delà, refuse
+  et ouvre une issue d'alerte. La limite de dépense de la console Anthropic
+  reste la dernière ligne.
 - **Tests unitaires du store** (`tests/unit/appStore.test.ts`) : cache de zone,
   forçage, repli sur un cache périmé, séquencement de deux chargements
   concurrents, dédoublonnage à l'import, bornage de la tolérance. Une fabrique
