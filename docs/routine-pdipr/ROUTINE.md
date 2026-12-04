@@ -41,6 +41,10 @@ CLAUDE.md et AGENTS.md s'appliquent en entier : une issue = une PR depuis
    l'Isère, au Rhône.
 4. **Intégrer comme le Rhône** (#664, le modèle le plus récent : `git log
    -- public/data/pdipr-rhone.json`) :
+   - si le département n'est pas encore une **zone** de l'application
+     (`src/core/overpass.ts`, `src/core/emprisesDeZone.donnees.ts`), la
+     créer d'abord, sur le modèle de la Meurthe-et-Moselle (#693) — dans le
+     même passage, et dans la même PR ;
    - la source dans `scripts/sources-pdipr.mjs` (une adresse, ou un
      shapefile lu par `exportBrut`). Une adresse y suffit pour que
      `npm run sources` la contrôle avec les autres sources publiques (#669) :
