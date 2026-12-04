@@ -209,3 +209,13 @@ ne s'efface pas (CLAUDE.md §4bis).
   depuis le 29/12/2025 un jeu en `lov2` → un statut `bloqué` se revérifie
   à chaque recensement : la cause d'un blocage peut disparaître sans que
   personne ne le dise.
+- 2026-12-04 — Drôme — le recensement par `web-fetch` disait `lov2`, la
+  fiche relevée le 10/11 disait `notspecified` : les deux étaient vrais, la
+  licence a changé le 18/11 (`last_modified`) → un champ lu dans un
+  **résumé** se relit sur la fiche exacte avant de compter ; et une fiche
+  relue plus tard peut avoir changé : noter la date de lecture.
+- 2026-12-04 — tous — un même soir, quatre hôtes publics français fermaient
+  le tunnel du conteneur alors que l'environnement est « sans restriction » :
+  ce n'est pas une politique réseau à modifier, c'est le chemin de sortie →
+  tester deux ou trois autres hôtes (`curl -w %{http_code}`) avant de
+  conclure, et ne pas proposer de changer l'environnement pour ça.
