@@ -178,6 +178,27 @@ générée une fois avec la clé du dépôt, publiée comme donnée.
 
 ---
 
+## Décision de Cédric, 04/12
+
+Cédric veut que Claude serve **tout le monde**, et non plus seulement qui a sa
+propre clé. Une clé dans l'application étant publique (§0), deux formes ont
+été proposées : un relais qui garde la clé, ou le modèle de l'application
+Netatmo (`Opaland/Netatmo`, `collector/claude.py`), où la clé reste un secret
+GitHub et où Claude écrit **la nuit, en CI**, des textes que l'application
+affiche. **Cédric a retenu le modèle Netatmo seul** : pas de serveur, la
+promesse ne change pas.
+
+- Budget : **0,50 $ par jour** pour ces textes (Cédric, 04/12).
+- Ce qui s'ouvre : textes générés la nuit sur des données publiques — fiche
+  d'itinéraire (piste D, relevée de « déconseillée » par cette décision, sous
+  réserve de la question d'attribution), GR raconté en étapes (version
+  publique de la piste B), présentation de zone. Epic #798 ; issues #794 à
+  #797.
+- Ce qui reste avec la clé de chacun : bilan, récit, questions (#673), et la
+  piste A si elle est ouverte un jour — elle répond en direct, ce qu'aucun
+  texte écrit la nuit ne peut faire.
+- La piste « relais avec la clé de Cédric » reste écartée.
+
 ## 4. Ce qui est à Cédric
 
 1. Quelles pistes ouvrir en issues : **A** est recommandée, **B** ensuite ;
