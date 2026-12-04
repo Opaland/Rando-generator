@@ -194,3 +194,18 @@ ne s'efface pas (CLAUDE.md §4bis).
   projection → l'algorithme IGN ALG0004 réécrit en Python (constantes de
   Lambert-93 publiées par l'IGN) sert de seconde conversion indépendante :
   un échantillon d'un point sur 5 000, écart maximal attendu sous le mm.
+- 2026-12-04 — tous — la file n'avait été remplie qu'autour des zones de
+  l'application (Auvergne-Rhône-Alpes, Grand Est), et s'est épuisée trois
+  semaines alors que des PDIPR ouverts existaient ailleurs ; Cédric l'a
+  relevé → la file couvre **toute la France et l'Outre-mer** ; un
+  département sans zone n'est pas bloqué, sa zone se crée dans la PR du
+  PDIPR (`ROUTINE.md` §1.4). Quand la file se vide, refaire un recensement
+  national avant de conclure « rien à faire ».
+- 2026-12-04 — tous — data.gouv.fr coupait toutes les connexions du
+  conteneur (`ws_closed_mid_exchange`, huit essais) → l'agent `web-fetch`
+  lit la même API par un autre chemin ; ses réponses longues sont
+  **tronquées** : garder `page_size` petit et nommer ce qui n'a pas été lu.
+- 2026-12-04 — Drôme — classée « sans licence » le 10/11, elle publie
+  depuis le 29/12/2025 un jeu en `lov2` → un statut `bloqué` se revérifie
+  à chaque recensement : la cause d'un blocage peut disparaître sans que
+  personne ne le dise.

@@ -14,7 +14,7 @@ tant que Cédric n'a pas répondu sur l'issue.
 | — | `ain` | livré | — | #574 | #87 | 21/10, boucles diffusables, LO 2.0 |
 | — | `rhone` | livré | — | #664 | #20, #87 | courriel du Département, shapefile L93, LO 2.0 |
 | 1 | `loire` | bloqué | 0 | | #666 | 10/11 : rien sur data.gouv.fr ni au wiki OSM ; datARA injoignable (502) |
-| 2 | `drome` | bloqué | 0 | | #666 | 10/11 : jeu sur data.gouv.fr sans licence, portail `infogeo.ladrome.fr` injoignable |
+| 2 | `drome` | à faire | 0 | | #666 | 10/11 : jeu sur data.gouv.fr sans licence, portail `infogeo.ladrome.fr` injoignable. **04/12** : data.gouv.fr montre « PDIPR de la Drôme », publié par La Drôme en `lov2` (mis à jour le 29/12/2025, shapefile) — licence à relire sur la fiche au passage |
 | 3 | `ardeche` | bloqué | 0 | | #666 | 10/11 : rien sur data.gouv.fr ; datARA injoignable (502) |
 | — | `puy-de-dome` | livré | 1 | #672 | #87, #668, #674, #675, #676 | 11/11, WFS du CRAIG, 442 itinéraires, LO 1.0, mention « CD63-2026 » ; VTT et équestre gardés (Cédric, 18/11) |
 | 5 | `haute-loire` | bloqué | 0 | | #682 | 12/11 : rien d'ouvert ; portail Geotrek du Département sans licence |
@@ -28,6 +28,16 @@ tant que Cédric n'a pas répondu sur l'issue.
 | 13 | `meurthe-et-moselle` | bloqué | 0 | | #682, #694 | 19/11 : zone ajoutée (#693) ; LO 1.0 nommée par le producteur ; serveur `webcarto.infogeo54.fr` refuse les robots (403 « ogo ») : attend le shapefile téléchargé à la main |
 | — | `savoie` | livré | 0 | #703 | #87, #702, #704 (corrigée, #706) | 23/11 : remise dans la file par Cédric ; « PDIPR73 » publié par le Département sur data.gouv.fr en LO 1.0 (`fr-lo`), en KML seulement : lecteur `core/kml.ts` ; 4 289 lignes |
 | — | `haute-savoie` | livré | 0 | #699 | #87, #700, #701 | 23/11, shapefile 2023 du Département (data.gouv.fr), LO 2.0, 14 617 lignes ; 7 897 déjà dans OSM à ≥ 80 % |
+| 15 | `gard` | à faire | 0 | | #87 | 04/12 : trois jeux du Département sur data.gouv.fr, `lov2` (PR, GRP, GR ; GeoJSON) — **zone à créer** |
+| 16 | `haute-garonne` | à faire | 0 | | #87 | 04/12 : PDIPR du Conseil départemental sur data.gouv.fr, `lov2` (GeoJSON) — **zone à créer** |
+| 17 | `calvados` | à faire | 0 | | #87 | 04/12 : « PDIPR – Département du Calvados », `lov2` (GeoJSON, GeoPackage) — **zone à créer** |
+| 18 | `gers` | à faire | 0 | | #87 | 04/12 : itinéraires inscrits au PDIPR du Gers, Département, `lov2` — **zone à créer** |
+| 19 | `dordogne` | à faire | 0 | | #87 | 04/12 : boucles inscrites au PDIPR, Conseil départemental, `lov2` (KML, GeoPackage) — **zone à créer** |
+| 20 | `loiret` | à faire | 0 | | #87 | 04/12 : PR du PDIPR et chemins ruraux inscrits, Département, `lov2` (zip) — **zone à créer** |
+| 21 | `alpes-de-haute-provence` | à faire | 0 | | #87 | 04/12 : parcours du PDIPR, Département, `lov2` (shapefile, WFS) — **zone à créer** |
+| 22 | `guyane` | à faire | 0 | | #87 | 04/12 : PDIPR de la Collectivité territoriale de Guyane, `lov2` (shapefile, WFS) — Outre-mer, **zone à créer** |
+| 23 | `doubs` | à faire | 0 | | #87 | 04/12 : sentiers inscrits au PDIPR, Département, **ODbL** — une couche à part, jamais mêlée à la LO (`ROUTINE.md` §1.2) — **zone à créer** |
+| 24 | `pas-de-calais` | attend Cédric | — | | #87 | 04/12 : seule une copie publiée par Madada (`fr-lo`, 2021), comme l'Allier : la licence est posée par un tiers, la décision de l'Allier ne vaut pas pour un autre jeu |
 
 ## Journal
 
@@ -61,3 +71,4 @@ Une ligne par passage : `AAAA-MM-JJ — zone — tentative n — résultat — P
 - 2026-12-02 — Cédric tranche : Savoie (#702) et Haute-Savoie (question de #699) gardées telles quelles ; Allier (#683) par la copie 2020 de Madada en LO 2.0. **Correction** : du 24/11 au 01/12, ce journal citait « #674 » pour la question de la Haute-Savoie ; c'était #699 (#674 parle du crédit déplié).
 - 2026-12-02 — allier — tentative 1 — shapefile 2020 intégré, projection recoupée par un calcul IGN ALG0004 indépendant (0,02 mm) ; question #772 (`INSCRIPTIO` : 76 « A déclasser », 1 « A inscrire ») ; relecture adverse (Madada nommé, « copie de janvier 2020 ») ; `parcours` (Jeanine, Bernard) : tout ce qui est propre à l'Allier est peint, et #774 (la carte ne se cadre qu'à la réponse d'Overpass, toutes zones) — #773.
 - 2026-12-03 — file sans zone à faire — `main` vert ; attend Cédric : #772 (Allier, « A déclasser »), fichier de la Meurthe-et-Moselle (#694) ; rien sur Drive ni sur les issues — arrêt.
+- 2026-12-04 — **file étendue à toute la France et à l'Outre-mer** (demande de Cédric) : recensement des PDIPR sur data.gouv.fr — partiel, les réponses de l'API étaient tronquées, et data.gouv.fr coupait le conteneur (lu par l'agent `web-fetch`). Dix départements ajoutés (15 à 24), la Drôme débloquée (jeu en `lov2` depuis le 29/12/2025). À compléter : Réunion, Martinique, Guadeloupe, Mayotte, et les départements que les recherches tronquées n'ont pas montrés.
