@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   ONGLETS,
+  ANCRE_AFFICHAGE,
   ancreDeLOnglet,
   sectionsDeLOnglet,
 } from '../../src/core/maquetteOnglets.ts'
@@ -31,6 +32,12 @@ describe('ancreDeLOnglet', () => {
     // « Progression » commence par le tableau de bord, pas par les objectifs.
     expect(sectionsDeLOnglet('progression')[0]).toBe('tableauDeBord')
     expect(ancreDeLOnglet('progression')).toBe('tableau-de-bord')
+  })
+
+  it('« Réglages » vise « Affichage », rendu juste avant ses sections (#576, #741)', () => {
+    // Au téléphone, l'onglet s'ouvre sur « Affichage » ; au PC, le saut
+    // atterrissait sous lui, gros texte hors de l'écran (audit du 02/12, U6).
+    expect(ancreDeLOnglet('reglages')).toBe(ANCRE_AFFICHAGE)
   })
 
   it('donne un repère distinct par onglet', () => {

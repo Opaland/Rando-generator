@@ -158,8 +158,21 @@ const ANCRES: Record<SectionApp, string> = {
   sauvegarde: 'sauvegarde',
 }
 
-/** Le repère à atteindre quand on choisit cet onglet. */
+/**
+ * Le repère de « Affichage » (`ModeSwitch`). Il n'est la section d'aucun
+ * onglet : il est rendu hors de toute condition, juste avant les sections
+ * de « Réglages » (#576), pour rester visible dans les deux modes.
+ */
+export const ANCRE_AFFICHAGE = 'affichage'
+
+/**
+ * Le repère à atteindre quand on choisit cet onglet : sa première section,
+ * sauf pour « Réglages », qui s'ouvre sur « Affichage » à toutes les
+ * largeurs — au PC, viser la section « reglages » faisait sauter le gros
+ * texte hors de l'écran (audit du 02/12, U6, #741).
+ */
 export function ancreDeLOnglet(onglet: Onglet): string {
+  if (onglet === 'reglages') return ANCRE_AFFICHAGE
   const premiere = sectionsDeLOnglet(onglet)[0]
   return premiere ? ANCRES[premiere] : ''
 }
