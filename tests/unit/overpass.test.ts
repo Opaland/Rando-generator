@@ -84,8 +84,8 @@ describe('buildZoneQuery', () => {
   })
 
   /*
-    La Haute-Garonne, le 07/12 : la première zone hors d'Auvergne-Rhône-Alpes
-    et du massif vosgien, ajoutée pour son PDIPR (Licence Ouverte 2.0) quand
+    La Haute-Garonne, le 07/12 : le premier département hors
+    d'Auvergne-Rhône-Alpes et du massif vosgien, ajouté pour son PDIPR (Licence Ouverte 2.0) quand
     Cédric a étendu la routine à toute la France (04/12). Sa limite OSM est la
     relation 7413, `admin_level=6`, mesurée sur Nominatim avant ce test.
   */

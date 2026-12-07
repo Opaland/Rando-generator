@@ -130,7 +130,10 @@ const EMPRISE_ALLIER: Emprise = { ouest: 2.21, est: 4.07, sud: 45.89, nord: 46.8
  *
  * Mesurée le 07/12 sur l'export GeoJSON du portail du Conseil départemental
  * (WGS84, rien à reprojeter) : les 2 478 lignes s'étendent de 0,490 à
- * 2,053° E et de 42,693 à 43,889° N, toutes valides. Garde, pas filtre.
+ * 2,053° E et de 42,693 à 43,889° N, toutes valides — l'est dépasse de
+ * quelque 330 m la limite OSM du département (2,048° E, relation 7413) :
+ * des tronçons du Département sortent du département, comme dans le
+ * Puy-de-Dôme. Garde, pas filtre.
  */
 const EMPRISE_HAUTE_GARONNE: Emprise = { ouest: 0.43, est: 2.12, sud: 42.64, nord: 43.94 }
 
