@@ -31,6 +31,7 @@ import {
   OVERPASS_MIRRORS,
   buildAroundQuery,
   estUnEchecDeserveur,
+  estUnePageDErreurOverpass,
   parseOverpassResponse,
 } from "../src/core/overpass.ts";
 import { buildElevationLineUrl, parseElevationResponse } from "../src/core/elevation.ts";
@@ -75,11 +76,16 @@ function champsDe(feature) {
 
 /**
  * Lit la réponse par `analyser` (du JSON par défaut ; un PDIPR passe par
- * `lireReponse`, qui sait aussi le KML), puis la donne au lecteur.
+ * `lireReponse`, qui sait aussi le KML), puis la donne au lecteur — sauf
+ * quand `panne` y reconnaît la page d'erreur du serveur lui-même (Overpass,
+ * #813) : la source est alors ignorée, pas rouge.
  */
-function verifierJson(lire, analyser = JSON.parse, format = "JSON") {
+function verifierJson(lire, analyser = JSON.parse, format = "JSON", panne = () => false) {
   return async (reponse) => {
     const texte = await reponse.text();
+    // Une page d'erreur du serveur lui-même dit qu'il est en panne, pas que
+    // son format a changé (#813) : ignorée, comme une source injoignable.
+    if (panne(texte)) return { problemes: [], passager: "page d'erreur du serveur", mesure: "" };
     let donnees;
     try {
       donnees = await analyser(texte);
@@ -120,7 +126,7 @@ const SOURCES = [
           `${String(donnees.elements.length)} éléments, ${String(traces.length)} itinéraires tracés` +
           (donnees.remark === undefined ? "" : " ; résultat partiel (remark)"),
       };
-    }),
+    }, JSON.parse, "JSON", estUnePageDErreurOverpass),
   })),
   {
     nom: "IGN, fond de carte (WMTS)",
