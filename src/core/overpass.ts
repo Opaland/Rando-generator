@@ -381,6 +381,17 @@ export function estUnEchecDeserveur(data: OverpassResponse): boolean {
 }
 
 /**
+ * La même panne, quand Overpass la rend en HTML plutôt qu'en JSON : une page
+ * « OSM3S Response » qui porte une erreur en gras. `overpass.kumi.systems`
+ * l'a rendue le 07/12 avec un statut 200, sa base absente (« runtime error:
+ * open64 … osm3s_osm_base », #813). Les deux marques sont exigées : une
+ * autre page HTML qui parlerait d'erreur n'est pas une panne d'Overpass.
+ */
+export function estUnePageDErreurOverpass(texte: string): boolean {
+  return /<title>\s*OSM3S Response\s*<\/title>/.test(texte) && /<strong[^>]*>\s*Error\s*<\/strong>/.test(texte)
+}
+
+/**
  * Convertit une réponse Overpass (relations avec `out geom`) en itinéraires.
  * Les membres non-way ou sans géométrie sont ignorés, les ways répétés dans
  * une relation sont dédupliqués, les relations sans géométrie sont écartées.

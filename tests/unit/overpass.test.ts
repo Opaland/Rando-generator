@@ -13,6 +13,7 @@ import {
   OverpassError,
   OVERPASS_MIRRORS,
   delaiDeReessai,
+  estUnePageDErreurOverpass,
   type FetchLike,
 } from '../../src/core/overpass.ts'
 import pilatFixture from '../fixtures/overpass/pilat.json'
@@ -1440,3 +1441,43 @@ describe('relationsPerdues', () => {
     expect(perdues).toEqual([])
   })
 })
+
+/*
+  La page d'erreur d'Overpass (#813) : `overpass.kumi.systems` a répondu le
+  07/12 un 200 en HTML, sa base absente. Le contrôle des sources la prenait
+  pour un format changé.
+*/
+describe('estUnePageDErreurOverpass', () => {
+  const page = (corps: string) =>
+    '<?xml version="1.0" encoding="UTF-8"?>\n<html><head><title>OSM3S Response</title></head><body>\n' +
+    '<p>The data included in this document is from www.openstreetmap.org.</p>\n' +
+    corps +
+    '\n</body></html>'
+
+  it('reconnaît la page d’erreur rendue le 07/12, base absente', () => {
+    expect(
+      estUnePageDErreurOverpass(
+        page(
+          '<p><strong style="color:#FF0000">Error</strong>: runtime error: open64: 2 No such file or directory /opt/osm/db//osm3s_osm_base Unix_Socket::7 </p>',
+        ),
+      ),
+    ).toBe(true)
+  })
+
+  it('ne prend pas pour une panne une page Overpass sans erreur', () => {
+    expect(estUnePageDErreurOverpass(page('<p>Rien à signaler.</p>'))).toBe(false)
+  })
+
+  it('ne prend pas pour une panne une autre page HTML qui parlerait d’erreur', () => {
+    expect(
+      estUnePageDErreurOverpass(
+        '<html><head><title>Maintenance</title></head><body><strong>Error</strong>: runtime error</body></html>',
+      ),
+    ).toBe(false)
+  })
+
+  it('ne prend pas pour une panne une réponse JSON', () => {
+    expect(estUnePageDErreurOverpass('{"version":0.6,"elements":[]}')).toBe(false)
+  })
+})
+

@@ -687,9 +687,22 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   une étape, et le commentaire est posté par un second job sans clé, qui
   valide chaque constat (`scripts/revue/constats.ts`). Le modèle ne voit que
   le diff : ses constats sont à vérifier.
+- **Les textes de la nuit** (flux « Textes de la nuit », #794) : chaque nuit,
+  Claude écrit des textes sur des faits **publics** — un itinéraire balisé,
+  ses étapes, une zone —, jamais sur rien d'un utilisateur, avec la clé du
+  dépôt et sur `main` seulement, dans la limite de **0,50 $ par jour**
+  (décision du 04/12). Seules les fonctions déclarées dans
+  `scripts/claude-nuit/registre.ts` écrivent ; un texte n'est publié que si
+  chacun de ses nombres vient des faits, et l'application ne l'affichera
+  qu'après l'avoir revérifié contre les faits qu'elle calcule, pour l'objet
+  affiché et avec ses sources (`texteAMontrer` ; le premier affichage arrive
+  avec #796). Les textes et le journal des dépenses vivent sur la branche
+  `donnees-claude`, poussée par un job sans clé ; le déploiement ne joint au
+  site que les textes. La clé n'entre jamais dans l'application.
 - **Un plafond pour la clé du dépôt** (#724) : les flux qui la reçoivent
-  (« Relecture Claude », « Appels Claude réels ») ne passent pas au-delà de
-  10 passages par jour (UTC), tous confondus. Un job sans clé les compte
+  (« Relecture Claude », « Appels Claude réels », « Textes de la nuit ») ne
+  passent pas au-delà de 10 passages par jour (UTC), tous confondus. Un job
+  sans clé les compte
   avant chaque appel (`scripts/budget/plafond-ci.mjs`) et, au-delà, refuse
   et ouvre une issue d'alerte. La limite de dépense de la console Anthropic
   reste la dernière ligne.

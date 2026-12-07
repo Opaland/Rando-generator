@@ -35,6 +35,7 @@ const POINTS_D_APPEL = {
   "src/lib/claude.ts": "l'application, avec la clé de l'utilisateur (#673)",
   "scripts/revue/relire.mjs": "la relecture en CI, avec la clé du dépôt (#714)",
   "scripts/claude-reel.mjs": "le contrôle réel des appels de l'application, avec la clé du dépôt (#719)",
+  "scripts/claude-nuit.mjs": "les textes de la nuit, sur des faits publics, avec la clé du dépôt (#794)",
 };
 const APPEL = /['"]@anthropic-ai\/sdk['"]|https?:\/\/api\.anthropic\.com/;
 for (const f of code) {
