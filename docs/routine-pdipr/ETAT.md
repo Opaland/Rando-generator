@@ -29,7 +29,7 @@ tant que Cédric n'a pas répondu sur l'issue.
 | — | `savoie` | livré | 0 | #703 | #87, #702, #704 (corrigée, #706) | 23/11 : remise dans la file par Cédric ; « PDIPR73 » publié par le Département sur data.gouv.fr en LO 1.0 (`fr-lo`), en KML seulement : lecteur `core/kml.ts` ; 4 289 lignes |
 | — | `haute-savoie` | livré | 0 | #699 | #87, #700, #701 | 23/11, shapefile 2023 du Département (data.gouv.fr), LO 2.0, 14 617 lignes ; 7 897 déjà dans OSM à ≥ 80 % |
 | 15 | `gard` | à faire | 0 | | #87 | 04/12 : trois jeux du Département sur data.gouv.fr, `lov2` confirmé (PR 2,4 Mo, GRP 0,7 Mo, GR 4,3 Mo, GeoJSON sur `static.data.gouv.fr`, mis à jour le 31/12/2025) — **zone à créer** |
-| — | `haute-garonne` | livré | 0 | | #87 | 07/12 : export GeoJSON du portail du Département (LO 2.0), 2 478 lignes ; zone créée (groupe « Occitanie », relation OSM 7413) |
+| — | `haute-garonne` | livré | 0 | #812 | #87, #815, #816 | 07/12 : export GeoJSON du portail du Département (LO 2.0), 2 478 lignes ; zone créée (groupe « Occitanie », relation OSM 7413) |
 | 17 | `calvados` | à faire | 0 | | #87 | 04/12 : « PDIPR – Département du Calvados », `lov2` (GeoJSON, GeoPackage) — **zone à créer** |
 | 18 | `gers` | à faire | 0 | | #87 | 04/12 : itinéraires inscrits au PDIPR du Gers, Département, `lov2` — **zone à créer** |
 | 19 | `dordogne` | à faire | 0 | | #87 | 04/12 : boucles inscrites au PDIPR, Conseil départemental, `lov2` (KML, GeoPackage) — **zone à créer** |
@@ -75,4 +75,4 @@ Une ligne par passage : `AAAA-MM-JJ — zone — tentative n — résultat — P
 - 2026-12-04 — drome, puis gard — rien de téléchargé : `www.data.gouv.fr`, `static.data.gouv.fr`, `geoflux.ladrome.fr` et `sig.gard.fr` ferment le tunnel du conteneur (`ws_closed_mid_exchange`) alors que d'autres sites répondent ; réseau de l'environnement sans restriction. Licences relues par l'agent `web-fetch` (Drôme et Gard en `lov2`) — portail injoignable, pas un échec ; la Drôme reste première au prochain passage.
 - 2026-12-05, 2026-12-06 — passages non traités le soir même (session indisponible), rattrapés le 07/12.
 - 2026-12-07 — drome, gard — toujours injoignables depuis le conteneur (data.gouv.fr, `geoflux.ladrome.fr`, `sig.gard.fr`) — pas un échec, ils gardent leur rang.
-- 2026-12-07 — haute-garonne — tentative 1 — export GeoJSON du portail du Département (joignable, lui), LO 2.0 lue sur sa fiche ; zone créée dans la même PR (groupe « Occitanie »).
+- 2026-12-07 — haute-garonne — tentative 1 — export GeoJSON du portail du Département (joignable, lui), LO 2.0 lue sur sa fiche ; zone créée dans la même PR (groupe « Occitanie ») ; porte verte, relecture adverse (« premier département », pas « première zone »), `parcours` (Jeanine, Bernard) : #815 (le « + » sort de la zone au téléphone), #816 (« Autour de <ville> » sans réseau de fond) ; CI `sources` rouge à cause d'une page d'erreur d'Overpass (#813, corrigé par #817) — #812.

@@ -230,3 +230,9 @@ ne s'efface pas (CLAUDE.md §4bis).
   (`src/components/zoneGroupes.ts`), sinon il ne s'affiche pas ; les deux
   scripts `emprises-de-zone.mjs` et `contours-de-zone.mjs` se relancent, et
   on vérifie que seule la nouvelle zone a changé dans leurs sorties.
+- 2026-12-07 — Haute-Garonne — j'ai fusionné #817 sur une CI verte, mais
+  `main` avait reçu #814 entre-temps et je ne l'avais pas ramené dans la
+  branche (AGENTS.md, « juste avant de fusionner ») → `git fetch && git log
+  HEAD..origin/main` **juste avant** l'appel de fusion, pas seulement à
+  l'ouverture de la PR ; si la liste n'est pas vide, fusionner `main` et
+  attendre la CI sur ce commit.
