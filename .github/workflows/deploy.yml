@@ -29,6 +29,16 @@ jobs:
         run: npm ci
       - name: Build de production
         run: npm run build
+      - name: Joindre les textes de la nuit (branche donnees-claude)
+        # Écrits par « Textes de la nuit » (#794) sur leur propre branche ;
+        # absents tant qu'aucun n'a été écrit. L'application revérifie
+        # chaque texte à l'affichage (`texteAMontrer`). Seul le dossier des
+        # textes est copié : le journal des dépenses reste sur la branche.
+        run: |
+          if git fetch --depth=1 origin donnees-claude 2>/dev/null; then
+            mkdir -p dist/data
+            git archive FETCH_HEAD textes-claude | tar -x -C dist/data || true
+          fi
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
       - name: Publier l'artefact du site

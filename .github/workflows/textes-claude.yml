@@ -1,0 +1,191 @@
+# Les textes de la nuit (#794, décision de Cédric du 04/12 : le modèle
+# Netatmo). Claude écrit, en CI et avec la clé du dépôt, sur des faits
+# publics ; l'application n'affiche que des textes déjà écrits, revérifiés
+# contre les faits qu'elle calcule (`texteAMontrer`).
+#
+# Trois jobs, pour que la clé ne côtoie jamais un droit d'écriture :
+#
+#   - `plafond` : 10 passages par jour pour toute la clé (#724), sans clé ;
+#   - `ecrire` : lit la branche `donnees-claude` (textes et journal des
+#     dépenses), appelle Claude (`scripts/claude-nuit.mjs`, 0,50 $ par
+#     jour au plus), et rend les deux en artefact — lecture seule sur le
+#     dépôt ;
+#   - `publier` : sans clé, pousse l'artefact sur `donnees-claude` et
+#     relance le déploiement, qui copie ces fichiers dans le site.
+#
+# Les données vivent sur leur propre branche, jamais sur `main` : aucun
+# commit direct sur `main` (AGENTS.md), et l'historique du code n'enfle pas
+# chaque nuit.
+#
+# Chaque nuit à 03:23 UTC (une minute autre que :00, comme `sources.yml`),
+# et à la main (onglet Actions).
+
+name: Textes de la nuit
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: textes-claude
+  cancel-in-progress: false
+
+jobs:
+  plafond:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compter les passages du jour (sans clé)
+        id: compte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/budget/plafond-ci.mjs
+      - name: Ouvrir ou commenter l'issue d'alerte
+        if: failure() && steps.compte.outputs.depasse != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEPASSE: ${{ steps.compte.outputs.depasse }}
+          EXECUTION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titre="[Claude] Plafond de la clé du dépôt atteint"
+          printf 'Plafond atteint : %s passages aujourd’hui (UTC). Aucun appel à Claude : %s\n' "$DEPASSE" "$EXECUTION" > corps.md
+          numero=$(gh issue list --state open --search "in:title $titre" --json number,title \
+            --jq "map(select(.title == \"$titre\")) | .[0].number // empty")
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --body-file corps.md
+          else
+            gh issue create --title "$titre" --body-file corps.md
+          fi
+
+  ecrire:
+    needs: plafond
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer
+        run: npm ci --ignore-scripts
+
+      - name: Lire les textes et le journal (branche donnees-claude)
+        # Une branche absente (premier passage) n'est pas une lecture
+        # ratée : seule la première vaut « rien d'écrit, rien dépensé ».
+        # Toute autre erreur arrête le flux avant l'appel — sinon le journal
+        # manquant remettrait le plafond du jour à zéro (relecture adverse
+        # de #794).
+        run: |
+          mkdir -p donnees/textes-claude
+          set +e
+          git ls-remote --exit-code --heads origin donnees-claude > /dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            git fetch --depth=1 origin donnees-claude
+            git archive FETCH_HEAD | tar -x -C donnees
+          elif [ "$code" -ne 2 ]; then
+            echo "Lecture de donnees-claude impossible (code $code)." >&2
+            exit 1
+          fi
+
+      - name: Revérifier le plafond (sans clé)
+        # Une relance des jobs échoués ne repasse pas par le job `plafond`
+        # (revue de passage du 03/12).
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/budget/plafond-ci.mjs
+
+      - name: Écrire les textes (seule étape qui reçoit la clé)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/claude-nuit.mjs --dossier donnees/textes-claude --journal donnees/journal.json
+
+      - name: Rendre le dossier
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: textes-claude
+          path: |
+            donnees/textes-claude
+            donnees/journal.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+  publier:
+    needs: ecrire
+    # Même quand `ecrire` est rouge : les textes écrits avant l'échec, et
+    # surtout la dépense du jour, doivent être gardés.
+    if: always() && github.ref == 'refs/heads/main' && needs.ecrire.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/download-artifact@v4
+        id: artefact
+        continue-on-error: true
+        with:
+          name: textes-claude
+          path: nouveaux
+      - name: Pousser sur donnees-claude et redéployer
+        if: steps.artefact.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEPOT: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          git init -q donnees && cd donnees
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "$DEPOT"
+          git config http.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          # Même distinction qu'à la lecture : seule une branche absente
+          # part d'une branche vide ; une erreur ne remplace rien.
+          set +e
+          git ls-remote --exit-code --heads origin donnees-claude > /dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            git fetch -q --depth=1 origin donnees-claude
+            git checkout -q -b donnees-claude FETCH_HEAD
+          elif [ "$code" -eq 2 ]; then
+            git checkout -q --orphan donnees-claude
+          else
+            echo "Lecture de donnees-claude impossible (code $code)." >&2
+            exit 1
+          fi
+          # L'artefact porte l'état complet que le passage a lu puis écrit.
+          rm -rf textes-claude journal.json
+          cp -r ../nouveaux/. .
+          git add -A textes-claude journal.json
+          if git diff --cached --quiet; then
+            echo "Rien de neuf."
+            exit 0
+          fi
+          git commit -q -m "Textes de la nuit du $(date -u +%d/%m)"
+          git push -q origin HEAD:donnees-claude
+          gh workflow run deploy.yml --ref main

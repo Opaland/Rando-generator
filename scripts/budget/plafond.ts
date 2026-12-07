@@ -12,7 +12,11 @@
 export const PLAFOND_CI = 10
 
 /** Les flux qui reçoivent `ANTHROPIC_API_KEY`, par chemin. */
-export const FLUX_A_CLE = ['.github/workflows/revue-claude.yml', '.github/workflows/claude-reel.yml'] as const
+export const FLUX_A_CLE = [
+  '.github/workflows/revue-claude.yml',
+  '.github/workflows/claude-reel.yml',
+  '.github/workflows/textes-claude.yml',
+] as const
 
 export interface Passage {
   id: number
