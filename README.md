@@ -54,8 +54,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   Haute-Savoie © Département de la Haute-Savoie (Licence Ouverte 2.0, PDIPR
   2023) et réseau balisé de la Savoie © Département de la Savoie (Licence
   Ouverte 1.0, PDIPR73) et réseau balisé de l'Allier © Département de
-  l'Allier (Licence Ouverte 2.0, PDIPR 2020, copie publiée par Madada),
-  dessinés en fond sans
+  l'Allier (Licence Ouverte 2.0, PDIPR 2020, copie publiée par Madada) et
+  réseau balisé de la Haute-Garonne © Département de la Haute-Garonne
+  (Licence Ouverte 2.0, PDIPR), dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -103,7 +104,9 @@ par le CLI Playwright.
 1. **Charger une zone** : Rhône + Métropole de Lyon, Loire, PNR du Pilat, les
    trois, **n'importe quel département d'Auvergne-Rhône-Alpes**, le massif
    vosgien département par département (Meurthe-et-Moselle comprise, pour
-   son plan départemental de randonnée ouvert), ou la **Nouvelle-Calédonie**
+   son plan départemental de randonnée ouvert), la **Haute-Garonne** (la
+   première zone d'Occitanie, venue pour son réseau balisé ouvert), ou la
+   **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
    Nord** © Province Nord ajoutées automatiquement ; sans profil
    altimétrique, le MNT de l'IGN ne la couvre pas — la fiche le dit). En
@@ -122,7 +125,8 @@ par le CLI Playwright.
    ≥ 80 % par OpenStreetMap, mesuré le 10/11). En **Haute-Savoie**, le
    réseau balisé du Département s'ajoute de même, en tronçons dessinés sans
    le nom de leur itinéraire ; en **Savoie** aussi, en lignes sans nom, et
-   dans l'**Allier**, d'après la copie de janvier 2020 publiée par Madada. Ou
+   dans l'**Allier**, d'après la copie de janvier 2020 publiée par Madada,
+   et en **Haute-Garonne**, en tronçons sans nom. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
@@ -506,7 +510,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, LO) : montrés, jamais comptés
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, LO) : montrés, jamais comptés
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
