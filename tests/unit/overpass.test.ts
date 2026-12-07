@@ -83,6 +83,21 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    La Haute-Garonne, le 07/12 : la première zone hors d'Auvergne-Rhône-Alpes
+    et du massif vosgien, ajoutée pour son PDIPR (Licence Ouverte 2.0) quand
+    Cédric a étendu la routine à toute la France (04/12). Sa limite OSM est la
+    relation 7413, `admin_level=6`, mesurée sur Nominatim avant ce test.
+  */
+  it('propose la Haute-Garonne dans un groupe Occitanie, par sa limite départementale', () => {
+    const zone = ZONES.find((z) => z.id === 'haute-garonne')
+    expect(zone?.group).toBe('occitanie')
+    expect(zone?.label).toBe('Haute-Garonne')
+    const q = buildZoneQuery('haute-garonne')
+    expect(q).toContain('"name"="Haute-Garonne"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

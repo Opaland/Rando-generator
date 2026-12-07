@@ -18,7 +18,7 @@ export const OVERPASS_MIRRORS = [
 const OVERPASS_TIMEOUT_MS = 180_000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -118,6 +118,18 @@ const NOUVELLE_CALEDONIE_SELECTORS = [
   'area["boundary"="administrative"]["admin_level"="3"]["name"="Nouvelle-Calédonie"]',
 ]
 
+/**
+ * L'Occitanie, département par département — pour l'instant la seule
+ * Haute-Garonne, ajoutée le 07/12 pour son PDIPR en Licence Ouverte 2.0,
+ * quand Cédric a étendu la routine PDIPR à toute la France (04/12). Les
+ * autres départements de la région arrivent avec le leur, un par un : une
+ * zone sans réseau de fond n'apporterait rien que la recherche par lieu ne
+ * donne déjà (#504).
+ */
+const OCCITANIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'haute-garonne', label: 'Haute-Garonne', name: 'Haute-Garonne' },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -156,6 +168,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'vosges' as const,
+  })),
+  ...OCCITANIE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'occitanie' as const,
   })),
   {
     id: 'nouvelle-caledonie',

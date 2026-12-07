@@ -219,3 +219,14 @@ ne s'efface pas (CLAUDE.md §4bis).
   ce n'est pas une politique réseau à modifier, c'est le chemin de sortie →
   tester deux ou trois autres hôtes (`curl -w %{http_code}`) avant de
   conclure, et ne pas proposer de changer l'environnement pour ça.
+- 2026-12-07 — Haute-Garonne — data.gouv.fr restait fermé au conteneur
+  trois jours, mais plusieurs Départements servent leurs fichiers depuis
+  **leur propre portail** (Opendatasoft, datasud, guyane-sig…), que le
+  conteneur atteint → relever par `web-fetch` l'adresse des ressources de
+  chaque jeu de la file, tester les hôtes (`curl -w %{http_code}`), et
+  prendre le premier joignable plutôt que d'attendre le premier de la file.
+- 2026-12-07 — Haute-Garonne — première zone hors des groupes existants :
+  un groupe s'ajoute à `ZoneGroup` **et** à `GROUPES`
+  (`src/components/zoneGroupes.ts`), sinon il ne s'affiche pas ; les deux
+  scripts `emprises-de-zone.mjs` et `contours-de-zone.mjs` se relancent, et
+  on vérifie que seule la nouvelle zone a changé dans leurs sorties.

@@ -209,6 +209,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
   - **Allier** — **livré le 02/12** (#683), en réseau de fond : le jeu
     2024 du CRAIG interdit l'usage commercial ; Cédric a retenu la copie
     2020 publiée par Madada sur data.gouv.fr en Licence Ouverte 2.0 ;
+  - **Haute-Garonne** — **livrée le 07/12**, en réseau de fond, avec sa
+    zone (groupe « Occitanie ») : la première hors d'Auvergne-Rhône-Alpes
+    et du Grand Est, depuis que la file couvre toute la France (04/12) ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

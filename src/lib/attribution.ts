@@ -234,6 +234,19 @@ export const DEPARTEMENT_ALLIER: Credit = {
   lien: 'https://www.data.gouv.fr/datasets/plan-departemental-des-itineraires-de-promenades-et-de-randonnees-du-departement-de-lallier',
 }
 
+/**
+ * Le PDIPR de la Haute-Garonne (#87, 07/12), publié par le Conseil
+ * départemental sur son portail en Licence Ouverte 2.0 (fiche moissonnée par
+ * data.gouv.fr) : des tronçons, peints en fond sans compter. Le premier
+ * département hors d'Auvergne-Rhône-Alpes et du Grand Est.
+ */
+export const DEPARTEMENT_HAUTE_GARONNE: Credit = {
+  quoi: 'Réseau balisé',
+  qui: 'Département de la Haute-Garonne',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data.haute-garonne.fr/explore/dataset/itineraires-promenades-randonnees-haute-garonne/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

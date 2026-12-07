@@ -16,6 +16,9 @@
     npm run pdipr -- allier chemin/PDIPR_CD03_2019.shp
                              (l'Allier, depuis le 02/12 : le .shp du zip 2020
                              publié par Madada sur data.gouv.fr)
+    npm run pdipr -- haute-garonne
+                             (la Haute-Garonne, depuis le 07/12 : l'export
+                             GeoJSON du portail du Département)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de
   diffusion de son jeu (`retenir`, `core/pdipr.ts`) : seules les boucles que
