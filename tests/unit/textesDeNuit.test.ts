@@ -3,8 +3,10 @@ import {
   PLAFOND_DOLLARS_JOUR,
   aEcrire,
   depenseDuJour,
+  fichierPubliable,
   ajouterDepense,
   jsonStable,
+  journalApresArret,
   lireJournal,
   nomDeFonctionValide,
   peutDepenser,
@@ -84,8 +86,37 @@ describe('lireJournal', () => {
   it('un journal lisible rend sa dépense', () => {
     expect(depenseDuJour(lireJournal('{"jour":"2026-12-07","depense":0.2}'), '2026-12-07')).toBe(0.2)
   })
+  it("un journal qui ne contient que null n'est pas un journal absent (revue du 07/12)", () => {
+    expect(peutDepenser(depenseDuJour(lireJournal('null'), '2026-12-07'))).toBe(false)
+    expect(peutDepenser(depenseDuJour(lireJournal('[]'), '2026-12-07'))).toBe(false)
+  })
   it('un journal tronqué vaut un plafond atteint, pas zéro (relecture adverse de #794)', () => {
     expect(peutDepenser(depenseDuJour(lireJournal('{"jour":"2026-12-07","depense":0.4'), '2026-12-07'))).toBe(false)
+  })
+})
+
+describe('journalApresArret', () => {
+  it("date un journal illisible du jour : le lendemain repart, au lieu d'être bloqué pour toujours (revue du 07/12)", () => {
+    const illisible = lireJournal('{"jour":')
+    const apres = journalApresArret(illisible, '2026-12-07')
+    expect(peutDepenser(depenseDuJour(apres, '2026-12-07'))).toBe(false)
+    expect(peutDepenser(depenseDuJour(apres, '2026-12-08'))).toBe(true)
+  })
+  it('laisse intact un journal lisible', () => {
+    const j = { jour: '2026-12-07', depense: 0.5 }
+    expect(journalApresArret(j, '2026-12-07')).toBe(j)
+  })
+})
+
+describe('fichierPubliable', () => {
+  it("ne laisse passer qu'un fichier de textes nommé par une fonction (revue du 07/12)", () => {
+    expect(fichierPubliable('gr-en-etapes.json')).toBe(true)
+    expect(fichierPubliable('x.html')).toBe(false)
+    expect(fichierPubliable('x.js')).toBe(false)
+    expect(fichierPubliable('journal.json')).toBe(false)
+    expect(fichierPubliable('.json')).toBe(false)
+    expect(fichierPubliable('a.json.html')).toBe(false)
+    expect(fichierPubliable('A.json')).toBe(false)
   })
 })
 
