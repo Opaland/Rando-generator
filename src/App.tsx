@@ -38,6 +38,7 @@ import {
 } from './core/affichage.ts'
 import { BarreOnglets } from './components/BarreOnglets.tsx'
 import {
+  ANCRE_AFFICHAGE,
   ancreDeLOnglet,
   ancreDeSection,
   contenuHorsDAtteinte,
@@ -333,8 +334,22 @@ function App() {
     const ancre = ancreVisee.current
     if (ancre === null) return
     if (panneauLarge && panneauReplie) return
-    const cible = panneauRef.current?.querySelector(`[data-ancre="${ancre}"]`)
-    cible?.scrollIntoView({ block: 'start' })
+    // Le panneau seul défile. `scrollIntoView` faisait défiler aussi la
+    // page, dès qu'une sortie dépliée la rendait plus haute que l'écran :
+    // l'en-tête sortait de l'écran au PC (audit du 02/12, U5, #741). La
+    // marge haute (`scroll-padding-top`) reste celle que le CSS lui donne.
+    const panneau = panneauRef.current
+    const cible = panneau?.querySelector(`[data-ancre="${ancre}"]`)
+    if (panneau && cible) {
+      const marge = Number.parseFloat(getComputedStyle(panneau).scrollPaddingTop) || 0
+      panneau.scrollTo({
+        top:
+          panneau.scrollTop +
+          cible.getBoundingClientRect().top -
+          panneau.getBoundingClientRect().top -
+          marge,
+      })
+    }
     ancreVisee.current = null
   }, [demandeDAncre, panneauLarge, panneauReplie])
 
@@ -559,7 +574,9 @@ function App() {
               Sur les autres onglets, il reste au bas du panneau — déplié
               lui aussi, sous le contenu de l'onglet.
             */}
-            <ModeSwitch />
+            <div data-ancre={ANCRE_AFFICHAGE}>
+              <ModeSwitch />
+            </div>
             {sections.reglages && visible('reglages') && (
               <Ancre section="reglages">
                 <Settings />
