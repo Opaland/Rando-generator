@@ -32,13 +32,27 @@ jobs:
       - name: Joindre les textes de la nuit (branche donnees-claude)
         # Écrits par « Textes de la nuit » (#794) sur leur propre branche ;
         # absents tant qu'aucun n'a été écrit. L'application revérifie
-        # chaque texte à l'affichage (`texteAMontrer`). Seul le dossier des
-        # textes est copié : le journal des dépenses reste sur la branche.
+        # chaque texte à l'affichage (`texteAMontrer`). Seuls les fichiers
+        # JSON nommés par une fonction déclarée passent
+        # (`textes-publiables.mjs`) : tout autre fichier serait servi sur l'origine du site, sans CSP (revue du
+        # 07/12). Une branche absente n'est pas une erreur ; une lecture
+        # ratée en est une — sinon le site partirait sans ses textes.
         run: |
-          if git fetch --depth=1 origin donnees-claude 2>/dev/null; then
-            mkdir -p dist/data
-            git archive FETCH_HEAD textes-claude | tar -x -C dist/data || true
+          set +e
+          git ls-remote --exit-code --heads origin donnees-claude > /dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "Aucun texte de la nuit (branche absente)."
+            exit 0
+          elif [ "$code" -ne 0 ]; then
+            echo "Lecture de donnees-claude impossible (code $code)." >&2
+            exit 1
           fi
+          git fetch --depth=1 origin donnees-claude
+          mkdir -p "$RUNNER_TEMP/donnees"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/donnees"
+          node scripts/claude-nuit/textes-publiables.mjs "$RUNNER_TEMP/donnees/textes-claude" dist/data/textes-claude
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
       - name: Publier l'artefact du site

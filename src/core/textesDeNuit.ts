@@ -87,10 +87,29 @@ export function depenseDuJour(journal: unknown, jour: string): number | null {
 export function lireJournal(contenu: string | null): unknown {
   if (contenu === null) return null
   try {
-    return JSON.parse(contenu) as unknown
+    const lu = JSON.parse(contenu) as unknown
+    // `null` ou un tableau écrits dans le fichier ne sont pas un fichier
+    // absent : les confondre remettait le plafond à zéro (revue du 07/12).
+    return lu !== null && typeof lu === 'object' && !Array.isArray(lu) ? lu : ILLISIBLE
   } catch {
-    return { jour: null, depense: null }
+    return ILLISIBLE
   }
+}
+
+const ILLISIBLE = { jour: null, depense: null } as const
+
+/**
+ * Le journal à réécrire quand le passage s'arrête sur une dépense inconnue :
+ * un journal illisible, qui n'a pas de jour, bloquerait sinon **toutes** les
+ * nuits suivantes, puisque aucun appel ne le réécrit (revue du 07/12). Daté
+ * du jour, il bloque ce jour-là et laisse repartir le lendemain.
+ */
+export function journalApresArret(journal: unknown, jour: string): unknown {
+  return journal !== null &&
+    typeof journal === 'object' &&
+    typeof (journal as Record<string, unknown>).jour === 'string'
+    ? journal
+    : { jour, depense: null }
 }
 
 /** Le journal après un appel : un coût inconnu rend la dépense du jour inconnue. */
@@ -143,4 +162,18 @@ export function texteAMontrer(
   if (!sources.every((s): s is string => typeof s === 'string' && s.trim() !== '')) return null
   const verdict = verdictDuTexte(e.texte, faitsCalcules)
   return verdict.montrable ? { texte: verdict.texte, sources } : null
+}
+
+/**
+ * Un fichier de la branche `donnees-claude` peut-il partir sur le site ?
+ * Seulement un fichier JSON nommé par une fonction déclarée : tout autre
+ * fichier (un `.html`, un `.js`) serait servi sur l'origine de
+ * l'application, sans CSP — GitHub Pages n'envoie aucun en-tête — et
+ * pourrait lire ses données (revue du 07/12).
+ * Appelée par le déploiement et par le job `publier`, via
+ * `scripts/claude-nuit/textes-publiables.mjs`.
+ */
+export function fichierPubliable(nomDeFichier: string): boolean {
+  const m = /^(.+)\.json$/.exec(nomDeFichier)
+  return m?.[1] !== undefined && nomDeFonctionValide(m[1])
 }

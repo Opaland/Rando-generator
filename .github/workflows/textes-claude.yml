@@ -145,6 +145,13 @@ jobs:
       contents: write
       actions: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: code
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - uses: actions/download-artifact@v4
         id: artefact
         continue-on-error: true
@@ -179,9 +186,17 @@ jobs:
             exit 1
           fi
           # L'artefact porte l'état complet que le passage a lu puis écrit.
+          # Seuls les fichiers de textes et le journal y retournent
+          # (`textes-publiables.mjs`, revue du 07/12) ; `git add -A .` ne
+          # dépend pas de l'existence du journal, absent tant qu'aucun appel
+          # n'a abouti.
+          git rm -rq --ignore-unmatch .
           rm -rf textes-claude journal.json
-          cp -r ../nouveaux/. .
-          git add -A textes-claude journal.json
+          node ../code/scripts/claude-nuit/textes-publiables.mjs ../nouveaux/textes-claude textes-claude
+          if [ -f ../nouveaux/journal.json ] && [ ! -L ../nouveaux/journal.json ]; then
+            cp ../nouveaux/journal.json journal.json
+          fi
+          git add -A .
           if git diff --cached --quiet; then
             echo "Rien de neuf."
             exit 0

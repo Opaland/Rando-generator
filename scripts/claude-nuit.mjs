@@ -28,6 +28,7 @@ import {
   aEcrire,
   ajouterDepense,
   depenseDuJour,
+  journalApresArret,
   lireJournal,
   nomDeFonctionValide,
   peutDepenser,
@@ -98,6 +99,15 @@ fonctions: for (const fonction of REGISTRE) {
   for (const c of aEcrire(candidats, existants, fonction.version)) {
     if (!peutDepenser(depenseDuJour(journal, jour()))) {
       arret = "plafond du jour atteint";
+      // Une dépense inconnue (journal illisible, coût sans tarif) bloque ce
+      // jour-là seulement : le journal est daté, le lendemain repart, et le
+      // passage est rouge pour qu'on le voie (revue du 07/12).
+      if (depenseDuJour(journal, jour()) === null) {
+        journal = journalApresArret(journal, jour());
+        ecrireJson(cheminJournal, journal);
+        arret = "dépense du jour inconnue (journal illisible ou coût sans tarif)";
+        process.exitCode = 1;
+      }
       ecrireJson(chemin, publies);
       break fonctions;
     }
