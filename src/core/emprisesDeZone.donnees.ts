@@ -1,4 +1,4 @@
-// Fichier généré par scripts/emprises-de-zone.mjs le 2026-11-19 — ne pas
+// Fichier généré par scripts/emprises-de-zone.mjs le 2026-12-07 — ne pas
 // éditer à la main. Boîtes englobantes des limites OSM de chaque zone
 // prédéfinie — hors celles que le script laisse sans emprise, et dit pourquoi —
 // en [ouest, sud, est, nord], arrondies à 1e-4 degré (~10 m).
@@ -47,4 +47,6 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'haute-saone': [5.367, 47.2526, 6.8255, 48.0241],
   // relation 51856
   'meurthe-et-moselle': [5.4261, 48.3489, 7.1232, 49.5633],
+  // relation 7413
+  'haute-garonne': [0.4419, 42.6892, 2.0483, 43.9216],
 }

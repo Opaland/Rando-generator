@@ -409,6 +409,34 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    La Haute-Garonne, le 07/12 : le PDIPR du Conseil départemental, publié
+    sur son portail Opendatasoft en Licence Ouverte 2.0. 2 425 objets
+    (2 478 lignes), en WGS84.
+  */
+  it('désigne le jeu de la Haute-Garonne pour la zone Haute-Garonne', () => {
+    expect(jeuPdiprPour('haute-garonne')?.fichier).toBe('data/pdipr-haute-garonne.json')
+    expect(jeuPdiprPour('haute-garonne')?.credit.qui).toBe('Département de la Haute-Garonne')
+  })
+
+  it('garde dans l’emprise de la Haute-Garonne les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('haute-garonne')
+    expect(jeu).not.toBeNull()
+    // Relevés le 07/12 sur l'export GeoJSON, avant simplification : le plus
+    // au sud, au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [0.64106, 42.69279],
+      [1.50663, 43.88862],
+      [0.49041, 42.74526],
+      [2.05257, 43.42468],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [1.3, 43.3]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

@@ -1,6 +1,7 @@
 import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALLIER,
+  DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_ISERE,
   DEPARTEMENT_PUY_DE_DOME,
@@ -84,6 +85,11 @@ export function ReseauxDepartementaux() {
         <Producteur credit={DEPARTEMENT_ALLIER} />) est dessiné en fond, sans nom et sans
         compter dans aucun pourcentage, d’après la copie de janvier 2020 que Madada a
         obtenue du Département et publiée.
+      </li>
+      <li>
+        En Haute-Garonne, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
+        <Producteur credit={DEPARTEMENT_HAUTE_GARONNE} />) est dessiné en fond, sans nom et
+        sans compter dans aucun pourcentage.
       </li>
     </>
   )

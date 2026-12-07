@@ -94,6 +94,19 @@ export const SOURCES_PDIPR = {
     source: "Département de l'Allier — PDIPR 2020 (copie Madada, data.gouv.fr), Licence Ouverte 2.0",
     nom: "Allier",
   },
+  /*
+    La Haute-Garonne, le 07/12 : le Conseil départemental publie son PDIPR
+    sur son portail Opendatasoft, en Licence Ouverte 2.0 (`license` de la
+    fiche du portail, lue le 07/12 ; data.gouv.fr la moissonne en `lov2`).
+    L'export GeoJSON est en WGS84 : le chemin `url`, comme l'Isère.
+  */
+  "haute-garonne": {
+    url:
+      "https://data.haute-garonne.fr/api/explore/v2.1/catalog/datasets/" +
+      "itineraires-promenades-randonnees-haute-garonne/exports/geojson",
+    source: "Département de la Haute-Garonne — PDIPR, Licence Ouverte 2.0",
+    nom: "Haute-Garonne",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */
