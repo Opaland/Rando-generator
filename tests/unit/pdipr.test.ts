@@ -437,6 +437,34 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    Le Gers, le 08/12 : les itinéraires inscrits au PDIPR, publiés par le
+    Département sur son portail Opendatasoft en Licence Ouverte 2.0. 706
+    objets, dont 4 sans géométrie (714 lignes), en WGS84.
+  */
+  it('désigne le jeu du Gers pour la zone Gers', () => {
+    expect(jeuPdiprPour('gers')?.fichier).toBe('data/pdipr-gers.json')
+    expect(jeuPdiprPour('gers')?.credit.qui).toBe('Département du Gers')
+  })
+
+  it('garde dans l’emprise du Gers les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('gers')
+    expect(jeu).not.toBeNull()
+    // Relevés le 08/12 sur l'export GeoJSON, avant simplification : le plus
+    // au sud, au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [0.1328, 43.49422],
+      [0.60128, 44.07801],
+      [-0.2456, 43.7037],
+      [1.19078, 43.60424],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [0.6, 43.7]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

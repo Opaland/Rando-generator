@@ -212,6 +212,8 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
   - **Haute-Garonne** — **livrée le 07/12**, en réseau de fond, avec sa
     zone (groupe « Occitanie ») : le premier département hors
     d'Auvergne-Rhône-Alpes et du Grand Est, depuis que la file couvre toute la France (04/12) ;
+  - **Gers** — **livré le 08/12**, en réseau de fond, avec sa zone
+    (groupe « Occitanie ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

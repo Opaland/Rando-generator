@@ -7,6 +7,7 @@ import jeuHauteSavoie from '../../public/data/pdipr-haute-savoie.json?raw'
 import jeuSavoie from '../../public/data/pdipr-savoie.json?raw'
 import jeuAllier from '../../public/data/pdipr-allier.json?raw'
 import jeuHauteGaronne from '../../public/data/pdipr-haute-garonne.json?raw'
+import jeuGers from '../../public/data/pdipr-gers.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
 import { parseGrNordGeoJSON } from '../../src/core/grNord.ts'
@@ -528,5 +529,37 @@ describe('le jeu embarqué de la Haute-Garonne', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département de la Haute-Garonne.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué du Gers', () => {
+  /*
+    L'export GeoJSON du portail du Département (LO 2.0), le 08/12 : 714
+    lignes. L'emprise dit qu'aucun point n'a été lu de travers.
+  */
+  const brut = JSON.parse(jeuGers) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('gers')
+    expect(jeu, 'la zone Gers ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes, par centaines', () => {
+    expect(lire().features.length).toBeGreaterThan(600)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département du Gers.*Licence Ouverte 2\.0/)
   })
 })

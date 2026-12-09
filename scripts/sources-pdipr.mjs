@@ -107,6 +107,19 @@ export const SOURCES_PDIPR = {
     source: "Département de la Haute-Garonne — PDIPR, Licence Ouverte 2.0",
     nom: "Haute-Garonne",
   },
+  /*
+    Le Gers, le 08/12 : le Département publie les itinéraires inscrits à son
+    PDIPR sur son portail Opendatasoft, en Licence Ouverte 2.0 (`license` de
+    la fiche du portail, lue le 08/12). Export GeoJSON en WGS84 : le chemin
+    `url`.
+  */
+  gers: {
+    url:
+      "https://data.gers.fr/api/explore/v2.1/catalog/datasets/" +
+      "itineraires-de-randonnee-inscrits-au-plan-departemental-des-itineraires-de-prome/exports/geojson",
+    source: "Département du Gers — PDIPR, Licence Ouverte 2.0",
+    nom: "Gers",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

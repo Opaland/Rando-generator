@@ -19,6 +19,7 @@
     npm run pdipr -- haute-garonne
                              (la Haute-Garonne, depuis le 07/12 : l'export
                              GeoJSON du portail du Département)
+    npm run pdipr -- gers    (le Gers, depuis le 08/12 : même chemin)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de
   diffusion de son jeu (`retenir`, `core/pdipr.ts`) : seules les boucles que
@@ -113,9 +114,13 @@ const lus = parseReseauPdipr(brut, JEU.emprise, JEU.retenir);
 const brutes = (brut.features ?? []).reduce(
   (total, f) =>
     total +
+    // Un objet sans géométrie n'est pas une ligne : le compter ferait croire
+    // à des lignes écartées (« 714 retenues sur 718 » pour le Gers, 08/12).
     (f.geometry?.type === "MultiLineString"
       ? f.geometry.coordinates.length
-      : 1),
+      : f.geometry
+        ? 1
+        : 0),
   0,
 );
 const lignesSimplifiees = [];

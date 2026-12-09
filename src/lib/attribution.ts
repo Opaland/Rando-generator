@@ -247,6 +247,17 @@ export const DEPARTEMENT_HAUTE_GARONNE: Credit = {
   lien: 'https://data.haute-garonne.fr/explore/dataset/itineraires-promenades-randonnees-haute-garonne/',
 }
 
+/**
+ * Le PDIPR du Gers (#87, 08/12), publié par le Département sur son portail
+ * en Licence Ouverte 2.0 : des tronçons, peints en fond sans compter.
+ */
+export const DEPARTEMENT_GERS: Credit = {
+  quoi: 'Réseau balisé',
+  qui: 'Département du Gers',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data.gers.fr/explore/dataset/itineraires-de-randonnee-inscrits-au-plan-departemental-des-itineraires-de-prome/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

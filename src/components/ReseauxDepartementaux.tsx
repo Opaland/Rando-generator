@@ -1,6 +1,7 @@
 import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALLIER,
+  DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_ISERE,
@@ -39,6 +40,20 @@ function Producteur({ credit }: { credit: CreditDepartemental }) {
 
 const PLAN = 'son plan des itinéraires de promenade et de randonnée'
 
+/**
+ * Les départements dont le réseau se dit par la même phrase : des tronçons
+ * sans nom, sans compter. Une ligne par département plutôt qu'un `<li>`
+ * recopié — la troisième copie avait porté le composant au-dessus de son
+ * plafond (`plafondDesComposants.test.ts`, 08/12).
+ */
+const TRONCONS_SANS_NOM: readonly { ou: string; credit: CreditDepartemental }[] = [
+  { ou: 'Dans le Rhône', credit: DEPARTEMENT_RHONE },
+  { ou: 'En Haute-Savoie', credit: DEPARTEMENT_HAUTE_SAVOIE },
+  { ou: 'En Savoie', credit: DEPARTEMENT_SAVOIE },
+  { ou: 'En Haute-Garonne', credit: DEPARTEMENT_HAUTE_GARONNE },
+  { ou: 'Dans le Gers', credit: DEPARTEMENT_GERS },
+]
+
 export function ReseauxDepartementaux() {
   return (
     <>
@@ -58,27 +73,10 @@ export function ReseauxDepartementaux() {
         pourcentage tant qu’on ne sait pas les distinguer.
       </li>
       <li>
-        Dans le Rhône, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
-        <Producteur credit={DEPARTEMENT_RHONE} />) est dessiné en fond comme
-        celui de l’Isère&nbsp;: des tronçons sans nom, qui ne comptent dans
-        aucun pourcentage.
-      </li>
-      <li>
         Dans le Puy-de-Dôme, les <strong>itinéraires du Département</strong> ({PLAN},{' '}
         <Producteur credit={DEPARTEMENT_PUY_DE_DOME} />) sont dessinés en fond
         comme les boucles de l’Ain, sans leur nom&nbsp;: la plupart existent
         déjà dans OpenStreetMap, et ils ne comptent dans aucun pourcentage.
-      </li>
-      <li>
-        En Haute-Savoie, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
-        <Producteur credit={DEPARTEMENT_HAUTE_SAVOIE} />) est dessiné en fond
-        comme celui de l’Isère&nbsp;: des tronçons sans nom, qui ne comptent
-        dans aucun pourcentage.
-      </li>
-      <li>
-        En Savoie, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
-        <Producteur credit={DEPARTEMENT_SAVOIE} />) est dessiné en fond de la
-        même façon, sans nom et sans compter dans aucun pourcentage.
       </li>
       <li>
         Dans l’Allier, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
@@ -86,11 +84,13 @@ export function ReseauxDepartementaux() {
         compter dans aucun pourcentage, d’après la copie de janvier 2020 que Madada a
         obtenue du Département et publiée.
       </li>
-      <li>
-        En Haute-Garonne, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
-        <Producteur credit={DEPARTEMENT_HAUTE_GARONNE} />) est dessiné en fond, sans nom et
-        sans compter dans aucun pourcentage.
-      </li>
+      {TRONCONS_SANS_NOM.map(({ ou, credit }) => (
+        <li key={credit.qui}>
+          {ou}, le <strong>réseau balisé du Département</strong> ({PLAN},{' '}
+          <Producteur credit={credit} />) est dessiné en fond, sans nom et sans compter dans
+          aucun pourcentage.
+        </li>
+      ))}
     </>
   )
 }
