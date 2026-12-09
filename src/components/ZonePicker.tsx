@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState, type FormEvent } from 'react'
 import { FEATURED_ROUTES, ZONES } from '../core/overpass.ts'
 import { formatOctets } from '../lib/format.ts'
+import { rendreLeFocusAuDepart } from '../lib/focusSuivant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useResteADefiler } from '../lib/useResteADefiler.ts'
 import { useAppStore } from '../store/appStore.ts'
@@ -97,7 +98,13 @@ export function ZonePicker() {
   const deplie = ouvert ?? (!zoneRestoredAtStartup || zoneError !== null)
 
   return (
-    <section className={styles.section} aria-labelledby="zone-title">
+    <section
+      className={styles.section}
+      aria-labelledby="zone-title"
+      // Désactivé pendant un chargement, ce qui l'a lancé retrouve le focus (#752).
+      onClickCapture={rendreLeFocusAuDepart}
+      onSubmitCapture={rendreLeFocusAuDepart}
+    >
       {/*
         Section entièrement contrôlée : le navigateur émet un événement
         `toggle` au montage quand l'élément démarre ouvert, ce qui figerait
