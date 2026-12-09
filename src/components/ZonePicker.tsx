@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState, type FormEvent } from 'react'
 import { FEATURED_ROUTES, ZONES } from '../core/overpass.ts'
 import { formatOctets } from '../lib/format.ts'
-import { rendreLeFocusAuDepart } from '../lib/focusSuivant.ts'
+import { garderLeFocusDuChoixDeZone } from '../lib/focusSuivant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useResteADefiler } from '../lib/useResteADefiler.ts'
 import { useAppStore } from '../store/appStore.ts'
@@ -101,9 +101,9 @@ export function ZonePicker() {
     <section
       className={styles.section}
       aria-labelledby="zone-title"
-      // Désactivé pendant un chargement, ce qui l'a lancé retrouve le focus (#752).
-      onClickCapture={rendreLeFocusAuDepart}
-      onSubmitCapture={rendreLeFocusAuDepart}
+      // Désactivé ou retiré par un chargement, ce qui l'a lancé retrouve le focus (#752).
+      onClickCapture={garderLeFocusDuChoixDeZone}
+      onSubmitCapture={garderLeFocusDuChoixDeZone}
     >
       {/*
         Section entièrement contrôlée : le navigateur émet un événement
