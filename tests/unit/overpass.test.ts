@@ -99,6 +99,20 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    Le Gers, le 08/12 : venu pour son PDIPR (Licence Ouverte 2.0), dans le
+    groupe Occitanie ouvert par la Haute-Garonne. Sa limite OSM est la
+    relation 7422, `admin_level=6`, mesurée sur Nominatim avant ce test.
+  */
+  it('propose le Gers dans le groupe Occitanie, par sa limite départementale', () => {
+    const zone = ZONES.find((z) => z.id === 'gers')
+    expect(zone?.group).toBe('occitanie')
+    expect(zone?.label).toBe('Gers')
+    const q = buildZoneQuery('gers')
+    expect(q).toContain('"name"="Gers"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

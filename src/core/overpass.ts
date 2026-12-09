@@ -119,15 +119,16 @@ const NOUVELLE_CALEDONIE_SELECTORS = [
 ]
 
 /**
- * L'Occitanie, département par département — pour l'instant la seule
- * Haute-Garonne, ajoutée le 07/12 pour son PDIPR en Licence Ouverte 2.0,
- * quand Cédric a étendu la routine PDIPR à toute la France (04/12). Les
+ * L'Occitanie, département par département — la Haute-Garonne (07/12) et
+ * le Gers (08/12), chacun ajouté pour son PDIPR en Licence Ouverte 2.0,
+ * depuis que Cédric a étendu la routine PDIPR à toute la France (04/12). Les
  * autres départements de la région arrivent avec le leur, un par un : une
  * zone sans réseau de fond n'apporterait rien que la recherche par lieu ne
  * donne déjà (#504).
  */
 const OCCITANIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'haute-garonne', label: 'Haute-Garonne', name: 'Haute-Garonne' },
+  { id: 'gers', label: 'Gers', name: 'Gers' },
 ]
 
 /** Zones prédéfinies proposées dans l'UI. */

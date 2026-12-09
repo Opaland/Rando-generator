@@ -4,6 +4,7 @@ import type { LonLat } from './types.ts'
 import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALLIER,
+  DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_ISERE,
@@ -138,6 +139,15 @@ const EMPRISE_ALLIER: Emprise = { ouest: 2.21, est: 4.07, sud: 45.89, nord: 46.8
 const EMPRISE_HAUTE_GARONNE: Emprise = { ouest: 0.43, est: 2.12, sud: 42.64, nord: 43.94 }
 
 /**
+ * L'emprise du Gers, à environ 5 km près.
+ *
+ * Mesurée le 08/12 sur l'export GeoJSON du portail du Département (WGS84,
+ * rien à reprojeter) : les 714 lignes s'étendent de 0,246° O à 1,191° E et
+ * de 43,494 à 44,078° N, toutes valides. Garde, pas filtre.
+ */
+const EMPRISE_GERS: Emprise = { ouest: -0.31, est: 1.26, sud: 43.44, nord: 44.13 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -168,7 +178,8 @@ interface JeuPdipr {
  * nouveau répondu (il coupait les connexions le 18 — on n'embarque pas un
  * jeu qu'on n'a pas lu) ; le Rhône depuis le 09/11 ; le Puy-de-Dôme depuis le
  * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11 ; l'Allier depuis le
- * 02/12 ; la Haute-Garonne depuis le 07/12.
+ * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
+ * depuis le 08/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -245,9 +256,8 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     Choix de Cédric le 02/12 (#683). Des tronçons nommés par commune
     (`NOM`, `COMMUNE`), noms perdus à la préparation. `INSCRIPTIO` classe
     les 6 149 objets : 6 072 « Inscrit », 76 « A déclasser », 1 « A
-    inscrire ». Tout est montré, sans règle `retenir`, comme Cédric l'a
-    décidé pour la Savoie et la Haute-Savoie ; la question lui est posée
-    quand même (#772 ; §2 : écarter change ce qui est peint).
+    inscrire ». Tout est montré, sans règle `retenir` : Cédric les garde
+    (08/12, #772).
   */
   allier: {
     fichier: 'data/pdipr-allier.json',
@@ -268,6 +278,20 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-haute-garonne.json',
     emprise: EMPRISE_HAUTE_GARONNE,
     credit: DEPARTEMENT_HAUTE_GARONNE,
+  },
+  /*
+    Le Gers depuis le 08/12, par l'export GeoJSON du portail du Département
+    (`scripts/sources-pdipr.mjs`). 706 tronçons, dont 4 sans géométrie,
+    numérotés par sentier et par commune (`sentier`, `nom_comm`, perdus à la
+    préparation). Aucun champ de diffusion. Un champ `autre` vaut « OK »
+    (521), « RI » (94) ou « RD » (88), et la fiche n'en donne pas le sens :
+    tout est montré, sans règle `retenir`, comme Cédric l'a décidé chaque
+    fois qu'un jeu portait un classement (Savoie, Haute-Savoie, Allier).
+  */
+  gers: {
+    fichier: 'data/pdipr-gers.json',
+    emprise: EMPRISE_GERS,
+    credit: DEPARTEMENT_GERS,
   },
 }
 

@@ -236,3 +236,14 @@ ne s'efface pas (CLAUDE.md §4bis).
   HEAD..origin/main` **juste avant** l'appel de fusion, pas seulement à
   l'ouverture de la PR ; si la liste n'est pas vide, fusionner `main` et
   attendre la CI sur ce commit.
+- 2026-12-08 — Gers — `contours-de-zone.mjs` régénère **toutes** les zones :
+  le Bas-Rhin et la Moselle avaient dérivé dans OSM depuis le 07/12, et
+  Nominatim a rendu un 503 au premier essai → relancer en cas de 503, puis
+  ne garder que la zone nouvelle (reprendre les autres contours de la
+  version d'avant) et vérifier que le format du fichier est inchangé.
+- 2026-12-08 — Gers — le dixième département dans « Données et licences »
+  a dépassé le plafond du composant (106 lignes pour 100) → les départements
+  qui se disent par la même phrase sont une **liste**
+  (`TRONCONS_SANS_NOM`), un département de plus y est une ligne ; seuls ceux
+  qui ont quelque chose de propre à dire (Isère, Ain, Puy-de-Dôme, Allier)
+  gardent leur paragraphe.
