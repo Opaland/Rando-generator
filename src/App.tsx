@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
 import { useRetourFermeLaFiche } from './lib/retourFermeLaFiche.ts'
 import { About } from './components/About.tsx'
 import { Backup } from './components/Backup.tsx'
@@ -658,6 +659,8 @@ function App() {
               className={styles.rappelGuide}
               data-testid="onboarding-rouvrir"
               onClick={() => {
+                // Le rappel part, le guide revient : le focus va à son « × » (#752).
+                rendreLeFocusA(parTestId('onboarding-fermer'))
                 void setGuideFerme(false)
               }}
             >

@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState, type FormEvent } from 'react'
 import { FEATURED_ROUTES, ZONES } from '../core/overpass.ts'
 import { formatOctets } from '../lib/format.ts'
+import { parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useResteADefiler } from '../lib/useResteADefiler.ts'
 import { useAppStore } from '../store/appStore.ts'
@@ -271,7 +272,10 @@ export function ZonePicker() {
                   aria-pressed={zoneKey === zone.id}
                   data-testid={`zone-${zone.id}`}
                   disabled={zoneLoading}
-                  onClick={() => void loadZone(zone.id)}
+                  onClick={() => {
+                    rendreLeFocusA(parTestId(`zone-${zone.id}`)) // désactivé au chargement (#752)
+                    void loadZone(zone.id)
+                  }}
                 >
                   {zone.label}
                 </button>

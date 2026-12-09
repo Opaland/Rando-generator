@@ -84,3 +84,87 @@ export function fermerEnRendantLeFocus(
     cible?.focus()
   })
 }
+
+/**
+ * Combien de temps attendre la cible. **Jugement**, pas mesure : une zone
+ * lente met une trentaine de secondes à venir d'Overpass ; au-delà d'une
+ * minute, rendre le focus surprendrait plus qu'il n'aiderait. Ne change
+ * aucun calcul, seulement la durée de l'attente (§2).
+ */
+const ATTENTE_MAX_MS = 60_000
+
+/** La cible repérée par son `data-testid`, celui que les tests visent aussi. */
+export const parTestId = (id: string) => (): HTMLElement | null =>
+  document.querySelector<HTMLElement>(`[data-testid="${id}"]`)
+
+/** Dans le document, et pas désactivé. */
+const activable = (el: Element): el is HTMLElement =>
+  el instanceof HTMLElement && el.isConnected && !(el as HTMLButtonElement).disabled
+
+/**
+ * Rend le focus à la première des cibles que rendent `cibles`, si le geste
+ * qui vient d'avoir lieu l'a perdu (#752, audit du 02/12, A6).
+ *
+ * La sœur de `fermerEnRendantLeFocus` pour les cas où l'on sait **où**
+ * aller : le bouton qui rouvre le guide qu'on vient de fermer, celui qui
+ * ferme le guide qu'on vient d'ouvrir, « Tracer sur la carte » quand on
+ * quitte le tracé, la zone qu'on vient de charger.
+ *
+ * - Le focus est **perdu** quand il est sur `BODY`, ou sur un élément
+ *   désactivé ou retiré : Chrome laisse parfois `activeElement` sur le
+ *   bouton de zone qu'on vient de désactiver.
+ * - Une cible peut ne pas exister encore (rendu à venir), être désactivée
+ *   (zone qui charge) ou refuser le focus (dans une feuille repliée, au
+ *   téléphone) : on passe à la suivante, et on attend en observant le
+ *   document que l'une d'elles le prenne **vraiment**.
+ * - On ne prend rien à qui a bougé : tant que le focus est sur l'élément de
+ *   départ encore activable, on attend ; ailleurs, on renonce.
+ */
+export function rendreLeFocusA(...cibles: (() => HTMLElement | null)[]): void {
+  const depart = document.activeElement
+  let fini = false
+  const essayer = () => {
+    if (fini) return
+    const actif = document.activeElement
+    const perdu = actif === null || actif === document.body || !activable(actif)
+    if (!perdu && actif !== depart) {
+      arreter()
+      return
+    }
+    for (const trouver of cibles) {
+      const cible = trouver()
+      if (!cible || !activable(cible)) continue
+      // Déjà sur la cible : fini, sauf si c'est le bouton de départ, qui va
+      // peut-être encore perdre le focus (la zone, désactivée au rendu
+      // suivant) — on continue alors d'observer.
+      if (cible === actif) {
+        if (actif !== depart) arreter()
+        return
+      }
+      if (!perdu) return
+      cible.focus()
+      if (document.activeElement === cible) {
+        arreter()
+        return
+      }
+    }
+  }
+  const observateur = new MutationObserver(essayer)
+  const delai = setTimeout(() => {
+    arreter()
+  }, ATTENTE_MAX_MS)
+  function arreter() {
+    fini = true
+    observateur.disconnect()
+    clearTimeout(delai)
+  }
+  observateur.observe(document.body, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ['disabled', 'hidden', 'inert', 'class', 'style', 'data-position'],
+  })
+  // Le geste a souvent déjà fait perdre le focus ; sinon le rendu à venir
+  // le fera, et l'observateur le verra.
+  queueMicrotask(essayer)
+}
