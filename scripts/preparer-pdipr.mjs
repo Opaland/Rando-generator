@@ -114,9 +114,13 @@ const lus = parseReseauPdipr(brut, JEU.emprise, JEU.retenir);
 const brutes = (brut.features ?? []).reduce(
   (total, f) =>
     total +
+    // Un objet sans géométrie n'est pas une ligne : le compter ferait croire
+    // à des lignes écartées (« 714 retenues sur 718 » pour le Gers, 08/12).
     (f.geometry?.type === "MultiLineString"
       ? f.geometry.coordinates.length
-      : 1),
+      : f.geometry
+        ? 1
+        : 0),
   0,
 );
 const lignesSimplifiees = [];

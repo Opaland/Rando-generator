@@ -284,7 +284,8 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     (`scripts/sources-pdipr.mjs`). 706 tronçons, dont 4 sans géométrie,
     numérotés par sentier et par commune (`sentier`, `nom_comm`, perdus à la
     préparation). Aucun champ de diffusion. Un champ `autre` vaut « OK »
-    (521), « RI » (94) ou « RD » (88), et la fiche n'en donne pas le sens :
+    (521), « RI » (94), « RD » (88) ou rien (3), et la fiche n'en donne pas
+    le sens :
     tout est montré, sans règle `retenir`, comme Cédric l'a décidé chaque
     fois qu'un jeu portait un classement (Savoie, Haute-Savoie, Allier).
   */

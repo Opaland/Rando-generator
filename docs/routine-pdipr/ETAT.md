@@ -31,7 +31,7 @@ tant que Cédric n'a pas répondu sur l'issue.
 | 15 | `gard` | à faire | 0 | | #87 | 04/12 : trois jeux du Département sur data.gouv.fr, `lov2` confirmé (PR 2,4 Mo, GRP 0,7 Mo, GR 4,3 Mo, GeoJSON sur `static.data.gouv.fr`, mis à jour le 31/12/2025) — **zone à créer** |
 | — | `haute-garonne` | livré | 0 | #812 | #87, #815, #816 | 07/12 : export GeoJSON du portail du Département (LO 2.0), 2 478 lignes ; zone créée (groupe « Occitanie », relation OSM 7413) |
 | 17 | `calvados` | à faire | 0 | | #87 | 04/12 : « PDIPR – Département du Calvados », `lov2` (GeoJSON, GeoPackage) — **zone à créer** |
-| — | `gers` | livré | 0 | | #87 | 08/12 : export GeoJSON du portail du Département (LO 2.0), 714 lignes ; zone créée (Occitanie, relation OSM 7422) ; champ `autre` (OK, RI, RD) sans sens donné : tout montré |
+| — | `gers` | livré | 0 | | #87 | 08/12 : export GeoJSON du portail du Département (LO 2.0), 714 lignes ; zone créée (Occitanie, relation OSM 7422) ; champ `autre` (OK, RI, RD, ou vide sur 3) sans sens donné : tout montré |
 | 19 | `dordogne` | à faire | 0 | | #87 | 04/12 : boucles inscrites au PDIPR, Conseil départemental, `lov2` (KML, GeoPackage) — **zone à créer** |
 | 20 | `loiret` | à faire | 0 | | #87 | 04/12 : PR du PDIPR et chemins ruraux inscrits, Département, `lov2` (zip) — **zone à créer** |
 | 21 | `alpes-de-haute-provence` | à faire | 0 | | #87 | 04/12 : parcours du PDIPR, Département, `lov2` (shapefile, WFS) — **zone à créer** |

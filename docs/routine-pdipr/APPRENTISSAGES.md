@@ -241,8 +241,8 @@ ne s'efface pas (CLAUDE.md §4bis).
   Nominatim a rendu un 503 au premier essai → relancer en cas de 503, puis
   ne garder que la zone nouvelle (reprendre les autres contours de la
   version d'avant) et vérifier que le format du fichier est inchangé.
-- 2026-12-08 — Gers — le dixième département dans « Données et licences »
-  a dépassé le plafond du composant (106 lignes pour 100) → les départements
+- 2026-12-08 — Gers — le neuvième département dans « Données et licences »
+  a fait dépasser au composant son plafond de 100 lignes → les départements
   qui se disent par la même phrase sont une **liste**
   (`TRONCONS_SANS_NOM`), un département de plus y est une ligne ; seuls ceux
   qui ont quelque chose de propre à dire (Isère, Ain, Puy-de-Dôme, Allier)
