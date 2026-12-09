@@ -147,7 +147,9 @@ export function rendreLeFocusA(...cibles: (() => HTMLElement | null)[]): void {
         return
       }
       if (!perdu) return
-      cible.focus()
+      // Sans défiler : la vue reste sur ce que le geste a montré — un avis
+      // ramené dans le champ ne doit pas en ressortir (#657, porte de #752).
+      cible.focus({ preventScroll: true })
       if (document.activeElement === cible) {
         arreter()
         return
