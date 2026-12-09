@@ -1,6 +1,14 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { afficherTousLesReseaux, mockExternalNetwork, ouvrirOnglet } from './helpers.ts'
+import {
+  afficherTousLesReseaux,
+  clickOnMap,
+  hasMap,
+  mockElevation,
+  mockExternalNetwork,
+  mockGeocode,
+  ouvrirOnglet,
+} from './helpers.ts'
 
 /**
  * Issue #752 (audit du 02/12, A6, WCAG 2.4.3) : après une activation au
@@ -52,10 +60,26 @@ for (const largeur of [390, 1280]) {
       await activerAuClavier(page, 'featured-gr65')
       await expect(page.getByTestId('zone-meta')).toContainText('3 itinéraires', { timeout: 15_000 })
       await expect.poll(() => focusSur(page)).toBe('featured-gr65')
-      // Une ref tapée, validée par Entrée dans le champ.
+      // Une ref tapée, validée par Entrée dans le champ : le champ,
+      // désactivé pendant le chargement, retrouve le focus.
       await page.getByTestId('ref-input').fill('GR 7')
       await page.getByTestId('ref-input').press('Enter')
-      await expect(page.getByTestId('zone-meta')).toBeVisible({ timeout: 15_000 })
+      await expect(page.getByTestId('ref-input')).toBeDisabled()
+      await expect(page.getByTestId('ref-input')).toBeEnabled({ timeout: 15_000 })
+      await expect.poll(() => focusSur(page)).toBe('ref-input')
+    })
+
+    test('une suggestion de ville, qui ne revient pas, rend le focus à la zone choisie (revue du 09/12)', async ({ page }) => {
+      await mockExternalNetwork(page)
+      await mockGeocode(page)
+      await page.goto('/')
+      await page.getByTestId('onboarding-fermer').click()
+      await page.getByTestId('lieu-input').fill('Saint-Étienne')
+      await page.getByTestId('lieu-submit').click()
+      const suggestion = page.getByTestId('lieu-results').locator('li').first().getByRole('button')
+      await suggestion.focus()
+      await page.keyboard.press('Enter')
+      await expect(page.getByTestId('zone-meta')).toContainText('3 itinéraires', { timeout: 15_000 })
       await expect.poll(() => focusSur(page)).not.toBe('BODY')
     })
 
@@ -77,3 +101,26 @@ for (const largeur of [390, 1280]) {
     })
   })
 }
+
+test.describe('à 1280 px, enregistrer un tracé', () => {
+  test.use({ viewport: { width: 1280, height: 800 } })
+
+  test('« Enregistrer » ferme le panneau et rend le focus à « Tracer sur la carte » (revue du 09/12)', async ({ page }) => {
+    await mockExternalNetwork(page)
+    await mockElevation(page)
+    await page.goto('/')
+    test.skip(!(await hasMap(page)), 'WebGL indisponible dans ce navigateur headless')
+    await page.getByTestId('onboarding-fermer').click()
+    await page.getByTestId('zone-pilat').click()
+    await expect(page.getByTestId('zone-meta')).toContainText('3 itinéraires', { timeout: 15_000 })
+    await afficherTousLesReseaux(page)
+    await page.getByTestId('custom-draw').click()
+    await clickOnMap(page, 4.5, 45.4)
+    await clickOnMap(page, 4.53, 45.4)
+    await expect(page.getByTestId('route-drawer-stats')).toContainText('2 étapes')
+    await page.getByTestId('route-drawer-name').fill('Essai')
+    await activerAuClavier(page, 'route-drawer-save')
+    await expect(page.getByTestId('route-drawer')).toHaveCount(0)
+    await expect.poll(() => focusSur(page)).toBe('custom-draw')
+  })
+})

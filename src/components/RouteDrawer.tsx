@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
-import { parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
+import { parTestId, rendreLeFocusAuDepart } from '../lib/focusSuivant.ts'
 import { polylineLengthMeters } from '../core/sampling.ts'
 import { formatDenivele, formatKm } from '../lib/format.ts'
 import styles from './RouteDrawer.module.css'
@@ -35,6 +35,12 @@ export function RouteDrawer() {
       className={styles.panel}
       aria-label="Tracer un itinéraire"
       data-testid="route-drawer"
+      // « × » ou « Enregistrer » : le panneau part avec le bouton. Le focus
+      // revient à « Tracer sur la carte », ou au téléphone, où le tracé a
+      // replié la feuille, à la poignée qui la rouvre (#752, revue du 09/12).
+      onClickCapture={() => {
+        rendreLeFocusAuDepart(parTestId('custom-draw'), parTestId('sheet-handle'))
+      }}
     >
       <header className={styles.header}>
         <h3 className={styles.title}>Tracer un itinéraire</h3>
@@ -43,13 +49,7 @@ export function RouteDrawer() {
           className="btn-icon-close"
           aria-label="Quitter le mode tracé"
           data-testid="route-drawer-close"
-          onClick={() => {
-            // Le panneau part avec ce bouton : le focus revient à
-            // « Tracer sur la carte », qui l'avait ouvert — ou, au téléphone,
-            // où le tracé a replié la feuille, à la poignée qui la rouvre (#752).
-            rendreLeFocusA(parTestId('custom-draw'), parTestId('sheet-handle'))
-            toggleDrawMode()
-          }}
+          onClick={toggleDrawMode}
         >
           ×
         </button>

@@ -76,6 +76,61 @@ describe('rendreLeFocusA', () => {
     })
   })
 
+  it("ne reprend pas un focus que la personne a posé sur BODY, même si le départ est désactivé ensuite (revue du 09/12)", async () => {
+    document.body.insertAdjacentHTML('beforeend', '<input id="champ" /><button id="cible">c</button>')
+    const champ = document.getElementById('champ') as HTMLInputElement
+    champ.focus()
+    rendreLeFocusA(parId('champ'))
+    await Promise.resolve()
+    champ.blur() // la personne quitte le champ
+    document.body.insertAdjacentHTML('beforeend', '<i></i>') // une mutation quelconque
+    await new Promise((r) => setTimeout(r, 10))
+    champ.disabled = true // un chargement, plus tard
+    await new Promise((r) => setTimeout(r, 10))
+    champ.disabled = false
+    await new Promise((r) => setTimeout(r, 20))
+    expect(document.activeElement).toBe(document.body)
+  })
+
+  it('un focus posé sur un SVG (le profil) est un focus déplacé, pas perdu (revue du 09/12)', async () => {
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<button id="zone">z</button><svg id="profil" tabindex="0"></svg><button id="cible">c</button>',
+    )
+    const zone = document.getElementById('zone') as HTMLButtonElement
+    zone.focus()
+    rendreLeFocusA(parId('cible'))
+    await Promise.resolve()
+    ;(document.getElementById('profil') as unknown as SVGElement).focus()
+    zone.remove()
+    await new Promise((r) => setTimeout(r, 20))
+    expect(document.activeElement?.id).toBe('profil')
+  })
+
+  it('rendreLeFocusAuDepart retrouve une commande remontée sous le même data-testid (revue du 09/12)', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<p id="meta"><button data-testid="zone-refresh">r</button></p>')
+    ;(document.querySelector('[data-testid="zone-refresh"]') as HTMLElement).focus()
+    rendreLeFocusAuDepart()
+    const meta = document.getElementById('meta') as HTMLElement
+    meta.innerHTML = ''
+    await new Promise((r) => setTimeout(r, 10))
+    meta.innerHTML = '<button data-testid="zone-refresh">r</button>'
+    await vi.waitFor(() => {
+      expect(document.activeElement?.getAttribute('data-testid')).toBe('zone-refresh')
+    })
+  })
+
+  it('rendreLeFocusAuDepart passe au repli quand la commande ne revient pas (revue du 09/12)', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<ul><li><button id="suggestion">s</button></li></ul><input id="lieu" />')
+    const suggestion = document.getElementById('suggestion') as HTMLElement
+    suggestion.focus()
+    rendreLeFocusAuDepart(parId('lieu'))
+    suggestion.remove()
+    await vi.waitFor(() => {
+      expect(document.activeElement?.id).toBe('lieu')
+    })
+  })
+
   it('ne prend pas le focus à qui l’a déjà déplacé', async () => {
     rendreLeFocusA(parId('cible'))
     document.getElementById('ailleurs')?.focus()
