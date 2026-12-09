@@ -44,7 +44,22 @@ for (const largeur of [390, 1280]) {
       await expect.poll(() => focusSur(page)).toBe('zone-pilat')
     })
 
-    test('quitter le mode tracé rend le focus à « Tracer sur la carte »', async ({ page }) => {
+    test('toute commande du choix de zone retrouve le focus après le chargement (§4)', async ({ page }) => {
+      await mockExternalNetwork(page)
+      await page.goto('/')
+      await page.getByTestId('onboarding-fermer').click()
+      // Un grand itinéraire mis en avant, chargé par sa ref.
+      await activerAuClavier(page, 'featured-gr65')
+      await expect(page.getByTestId('zone-meta')).toContainText('3 itinéraires', { timeout: 15_000 })
+      await expect.poll(() => focusSur(page)).toBe('featured-gr65')
+      // Une ref tapée, validée par Entrée dans le champ.
+      await page.getByTestId('ref-input').fill('GR 7')
+      await page.getByTestId('ref-input').press('Enter')
+      await expect(page.getByTestId('zone-meta')).toBeVisible({ timeout: 15_000 })
+      await expect.poll(() => focusSur(page)).not.toBe('BODY')
+    })
+
+    test('quitter le mode tracé rend le focus à ce qui le rouvre', async ({ page }) => {
       await mockExternalNetwork(page)
       await page.goto('/')
       await page.getByTestId('onboarding-fermer').click()

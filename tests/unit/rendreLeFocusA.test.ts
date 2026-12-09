@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { rendreLeFocusA } from '../../src/lib/focusSuivant.ts'
+import { parTestId, rendreLeFocusA, rendreLeFocusAuDepart } from '../../src/lib/focusSuivant.ts'
 
 /**
  * Issue #752 (audit du 02/12, A6) — après une activation au clavier qui
@@ -48,6 +48,33 @@ describe('rendreLeFocusA', () => {
   // focus sur un bouton désactivé et laisse focaliser un élément caché — un
   // test y serait vert pour rien (§1bis). `tests/e2e/focus-rendu.spec.ts` les
   // garde dans Chromium.
+
+  it("ne vole pas le focus quand le bouton de départ n'a jamais été perdu (relecture adverse de #752)", async () => {
+    document.body.insertAdjacentHTML('beforeend', '<button data-testid="zone-a">A</button><div id="carte"></div>')
+    const a = document.querySelector<HTMLElement>('[data-testid="zone-a"]')
+    a?.focus()
+    rendreLeFocusA(parTestId('zone-a'))
+    await new Promise((r) => setTimeout(r, 20))
+    a?.blur() // un clic dans le vide : BODY, de la main de la personne
+    const carte = document.getElementById('carte')
+    if (carte) carte.style.opacity = '0.5' // la carte change un style
+    await new Promise((r) => setTimeout(r, 30))
+    expect(document.activeElement).toBe(document.body)
+  })
+
+  it('rendreLeFocusAuDepart rend le focus au bouton activé, une fois retiré puis remis', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<div id="boite"><button id="b">b</button></div>')
+    document.getElementById('b')?.focus()
+    rendreLeFocusAuDepart()
+    const boite = document.getElementById('boite') as HTMLElement
+    const b = document.getElementById('b') as HTMLElement
+    b.remove()
+    await new Promise((r) => setTimeout(r, 20))
+    boite.append(b)
+    await vi.waitFor(() => {
+      expect(document.activeElement?.id).toBe('b')
+    })
+  })
 
   it('ne prend pas le focus à qui l’a déjà déplacé', async () => {
     rendreLeFocusA(parId('cible'))

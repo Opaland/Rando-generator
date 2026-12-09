@@ -108,37 +108,42 @@ const activable = (el: Element): el is HTMLElement =>
  * La sœur de `fermerEnRendantLeFocus` pour les cas où l'on sait **où**
  * aller : le bouton qui rouvre le guide qu'on vient de fermer, celui qui
  * ferme le guide qu'on vient d'ouvrir, « Tracer sur la carte » quand on
- * quitte le tracé, la zone qu'on vient de charger.
+ * quitte le tracé.
  *
+ * - On n'agit que si **l'élément de départ** a été perdu : retiré du
+ *   document, ou désactivé. Un focus que la personne pose elle-même sur
+ *   `BODY` (un clic dans le vide) n'est pas à rendre : la première version
+ *   le reprenait au premier changement de style de la carte (relecture
+ *   adverse de #752).
  * - Le focus est **perdu** quand il est sur `BODY`, ou sur un élément
- *   désactivé ou retiré : Chrome laisse parfois `activeElement` sur le
- *   bouton de zone qu'on vient de désactiver.
+ *   désactivé ou retiré.
  * - Une cible peut ne pas exister encore (rendu à venir), être désactivée
  *   (zone qui charge) ou refuser le focus (dans une feuille repliée, au
- *   téléphone) : on passe à la suivante, et on attend en observant le
- *   document que l'une d'elles le prenne **vraiment**.
- * - On ne prend rien à qui a bougé : tant que le focus est sur l'élément de
- *   départ encore activable, on attend ; ailleurs, on renonce.
+ *   téléphone, `inert`) : on passe à la suivante, et on attend en observant
+ *   le document que l'une d'elles le prenne **vraiment**.
+ * - On ne prend rien à qui a bougé : le focus ailleurs que sur le départ,
+ *   et pas perdu, arrête tout.
  */
 export function rendreLeFocusA(...cibles: (() => HTMLElement | null)[]): void {
   const depart = document.activeElement
+  // Un départ déjà sur BODY : le geste a déjà fait perdre le focus.
+  let departPerdu = depart === null || depart === document.body || !activable(depart)
   let fini = false
   const essayer = () => {
     if (fini) return
+    if (!departPerdu && depart !== null && !activable(depart)) departPerdu = true
     const actif = document.activeElement
     const perdu = actif === null || actif === document.body || !activable(actif)
     if (!perdu && actif !== depart) {
       arreter()
       return
     }
+    if (!departPerdu) return
     for (const trouver of cibles) {
       const cible = trouver()
       if (!cible || !activable(cible)) continue
-      // Déjà sur la cible : fini, sauf si c'est le bouton de départ, qui va
-      // peut-être encore perdre le focus (la zone, désactivée au rendu
-      // suivant) — on continue alors d'observer.
       if (cible === actif) {
-        if (actif !== depart) arreter()
+        arreter()
         return
       }
       if (!perdu) return
@@ -167,4 +172,18 @@ export function rendreLeFocusA(...cibles: (() => HTMLElement | null)[]): void {
   // Le geste a souvent déjà fait perdre le focus ; sinon le rendu à venir
   // le fera, et l'observateur le verra.
   queueMicrotask(essayer)
+}
+
+/**
+ * Rend le focus à l'élément qui l'a en ce moment — le bouton ou le champ
+ * qu'on vient d'activer — quand il revient après avoir été désactivé ou
+ * retiré. C'est le cas de toutes les commandes du choix de zone, désactivées
+ * pendant le chargement : une seule garde, posée en capture sur la section
+ * (`ZonePicker.tsx`), plutôt qu'une par bouton (§4, relecture adverse de
+ * #752).
+ */
+export function rendreLeFocusAuDepart(): void {
+  const depart = document.activeElement
+  if (!(depart instanceof HTMLElement) || depart === document.body) return
+  rendreLeFocusA(() => (depart.isConnected ? depart : null))
 }
