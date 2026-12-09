@@ -86,7 +86,12 @@ jobs:
   # proxy, Chromium rend ERR_CONNECTION_RESET).
   verifier-la-page-deployee:
     needs: deploy
-    runs-on: ubuntu-latest
+    # Fixé sur 24.04, pas `ubuntu-latest` (#825, 09/12) : `ubuntu-latest` est
+    # passé à 26.04, où `playwright install --with-deps chromium` réclame deux
+    # paquets de polices absents (`fonts-tlwg-loma-otf`, `fonts-freefont-ttf`)
+    # et échoue à chaque essai. À rouvrir quand Playwright s'installera sur
+    # 26.04 — les autres jobs, sans dépendances système, restent en latest.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
