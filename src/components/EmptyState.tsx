@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
+import { parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
 import styles from './EmptyState.module.css'
 
 /** Guide de premier lancement, affiché tant qu'aucune donnée n'est chargée. */
@@ -24,6 +25,9 @@ export function EmptyState() {
           data-testid="onboarding-fermer"
           aria-label="Fermer le guide de démarrage"
           onClick={() => {
+            // Le guide part avec ce bouton : le focus va au rappel qui le
+            // rouvre (#752).
+            rendreLeFocusA(parTestId('onboarding-rouvrir'))
             void fermerGuide()
           }}
         >

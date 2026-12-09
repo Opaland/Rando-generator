@@ -84,3 +84,147 @@ export function fermerEnRendantLeFocus(
     cible?.focus()
   })
 }
+
+/**
+ * Combien de temps attendre au plus. **Jugement**, pas mesure : le choix de
+ * zone annonce lui-même « jusqu'à 3 minutes selon la charge des serveurs »
+ * (`ZonePicker.tsx`), et le repli sur le second serveur peut s'y ajouter ;
+ * cinq minutes couvrent ce pire cas annoncé. La première version disait
+ * « une trentaine de secondes » et s'arrêtait à 60 — avant la fin d'un
+ * chargement lent (revue du 09/12). Ne change aucun calcul (§2).
+ */
+const ATTENTE_MAX_MS = 300_000
+
+/** La cible repérée par un sélecteur. */
+export const parSelecteur = (selecteur: string) => (): HTMLElement | null =>
+  document.querySelector<HTMLElement>(selecteur)
+
+/** La cible repérée par son `data-testid`, celui que les tests visent aussi. */
+export const parTestId = (id: string) => parSelecteur(`[data-testid="${id}"]`)
+
+/**
+ * Le focus est-il tenu par cet élément ? Dans le document, pas `BODY`, pas
+ * désactivé — un SVG compris : le profil altimétrique se parcourt au
+ * clavier, et le prendre pour un focus perdu le volait (revue du 09/12).
+ */
+const tientLeFocus = (el: Element | null): boolean =>
+  el !== null && el !== document.body && el.isConnected && !el.matches(':disabled')
+
+/** Une cible à qui donner le focus. */
+const activable = (el: HTMLElement): boolean => el.isConnected && !el.matches(':disabled')
+
+/**
+ * Rend le focus à la première des cibles que rendent `cibles`, si le geste
+ * qui vient d'avoir lieu l'a perdu (#752, audit du 02/12, A6).
+ *
+ * La sœur de `fermerEnRendantLeFocus` pour les cas où l'on sait **où**
+ * aller. Les règles, dans l'ordre où elles sont tenues :
+ *
+ * - le focus ailleurs que sur le départ, et tenu (un bouton, un champ, le
+ *   profil SVG) : la personne a bougé, on renonce ;
+ * - le départ retiré ou désactivé : le focus est perdu **par le geste**, on
+ *   le rend ;
+ * - le focus perdu alors que le départ est encore là et activable : c'est la
+ *   personne qui l'a posé sur `BODY` (un clic dans le vide), on renonce —
+ *   la première version le reprenait plus tard (relectures de #752) ;
+ * - sinon le focus est encore sur le départ : on attend le rendu.
+ *
+ * Une cible peut ne pas exister encore, être désactivée ou refuser le focus
+ * (feuille repliée, `inert`) : on passe à la suivante, et on observe le
+ * document jusqu'à ce que l'une le prenne **vraiment**, sans défiler. La
+ * cible qui l'a pris devient le départ : si le même geste la désactive à son
+ * tour, le focus lui revient encore.
+ */
+export function rendreLeFocusA(...cibles: (() => HTMLElement | null)[]): void {
+  let depart = document.activeElement
+  // Retenu une fois constaté : un départ retiré puis remis (une zone
+  // rechargée) reste un départ perdu par le geste.
+  let departPerdu = false
+  let fini = false
+  const essayer = () => {
+    if (fini) return
+    const actif = document.activeElement
+    if (actif !== depart && tientLeFocus(actif)) {
+      arreter()
+      return
+    }
+    if (!departPerdu) {
+      if (tientLeFocus(depart)) {
+        // Focus encore sur le départ : attendre. Sur BODY de la main de la
+        // personne, départ intact : renoncer, pour de bon.
+        if (actif !== depart) arreter()
+        return
+      }
+      departPerdu = true
+    }
+    for (const trouver of cibles) {
+      const cible = trouver()
+      if (!cible || !activable(cible)) continue
+      // Sans défiler : la vue reste sur ce que le geste a montré — un avis
+      // ramené dans le champ ne doit pas en ressortir (#657, porte de #752).
+      cible.focus({ preventScroll: true })
+      if (document.activeElement === cible) {
+        // La cible devient le départ, et l'on continue d'observer : choisir
+        // une suggestion retire la liste **puis** désactive le champ du lieu
+        // pendant le chargement — s'arrêter ici rendait le focus à un champ
+        // qui le reperdait aussitôt (revue du 09/12). Les mêmes règles
+        // arrêtent ensuite l'observation : la personne bouge, ou le délai.
+        depart = cible
+        departPerdu = false
+        return
+      }
+    }
+  }
+  const observateur = new MutationObserver(essayer)
+  const delai = setTimeout(() => {
+    arreter()
+  }, ATTENTE_MAX_MS)
+  function arreter() {
+    fini = true
+    observateur.disconnect()
+    clearTimeout(delai)
+  }
+  observateur.observe(document.body, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ['disabled', 'hidden', 'inert', 'class', 'style', 'data-position'],
+  })
+  // Le geste a souvent déjà fait perdre le focus ; sinon le rendu à venir
+  // le fera, et l'observateur le verra.
+  queueMicrotask(essayer)
+}
+
+/**
+ * Rend le focus à la commande qu'on vient d'activer quand le geste l'a
+ * retirée ou désactivée : elle-même si elle revient (zone réactivée après
+ * le chargement), sinon celle qui porte son `data-testid` (« Actualiser »,
+ * remonté comme un nœud neuf), sinon les `replis` dans l'ordre (une
+ * suggestion de ville, qui ne revient pas).
+ *
+ * Posée en capture sur un conteneur — le choix de zone, le panneau de tracé
+ * — elle garde toutes ses commandes d'un coup (§4) : la première version
+ * n'en gardait qu'une par appel, et en oubliait (revue du 09/12).
+ */
+export function rendreLeFocusAuDepart(...replis: (() => HTMLElement | null)[]): void {
+  const depart = document.activeElement
+  if (!(depart instanceof HTMLElement) || depart === document.body) return
+  const id = depart.dataset['testid']
+  rendreLeFocusA(
+    () => (depart.isConnected ? depart : null),
+    ...(id ? [parTestId(id)] : []),
+    ...replis,
+  )
+}
+
+/**
+ * La garde du choix de zone (`ZonePicker.tsx`, en capture) : la commande
+ * activée, sinon — une suggestion de ville, qui ne revient pas — la zone
+ * choisie, puis le champ du lieu (#752, revue du 09/12).
+ */
+export function garderLeFocusDuChoixDeZone(): void {
+  rendreLeFocusAuDepart(
+    parSelecteur('[data-testid="zone-liste"] [aria-pressed="true"]'),
+    parTestId('lieu-input'),
+  )
+}

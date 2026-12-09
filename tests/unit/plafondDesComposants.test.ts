@@ -37,7 +37,11 @@ const PLAFONDS: Record<string, number> = {
   'PoiSection.tsx': 250,
   'TrackManager.tsx': 580,
   'ElevationChart.tsx': 495,
-  'ZonePicker.tsx': 400,
+  // 407 le 09/12 : les commandes du choix de zone se désactivent pendant un
+  // chargement et perdaient le focus (#752). La garde se pose une fois, en
+  // capture sur la section, pour toutes (§4) : sept lignes, pas un
+  // sous-composant.
+  'ZonePicker.tsx': 407,
   // « Données et licences » sortie dans DonneesEtLicences.tsx le 18/10 : le
   // PDIPR de l'Isère (#87) portait About.tsx à 342 lignes. Redescendu de 325
   // à 270 (253 après) : un plafond qu'on ne redescend pas après un découpage
