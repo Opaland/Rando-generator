@@ -57,7 +57,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   l'Allier (Licence Ouverte 2.0, PDIPR 2020, copie publiée par Madada) et
   réseau balisé de la Haute-Garonne © Département de la Haute-Garonne
   (Licence Ouverte 2.0, PDIPR) et réseau balisé du Gers © Département du
-  Gers (Licence Ouverte 2.0, PDIPR), dessinés en fond sans
+  Gers (Licence Ouverte 2.0, PDIPR) et itinéraires du Loiret © Département
+  du Loiret (Licence Ouverte 2.0, PDIPR), dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -106,7 +107,8 @@ par le CLI Playwright.
    trois, **n'importe quel département d'Auvergne-Rhône-Alpes**, le massif
    vosgien département par département (Meurthe-et-Moselle comprise, pour
    son plan départemental de randonnée ouvert), la **Haute-Garonne** et le
-   **Gers** (en Occitanie, venus pour leur réseau balisé ouvert), ou la
+   **Gers** (en Occitanie), le **Loiret** (en Centre-Val de Loire) — venus
+   pour leur réseau balisé ouvert —, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
    Nord** © Province Nord ajoutées automatiquement ; sans profil
@@ -127,7 +129,8 @@ par le CLI Playwright.
    réseau balisé du Département s'ajoute de même, en tronçons dessinés sans
    le nom de leur itinéraire ; en **Savoie** aussi, en lignes sans nom, et
    dans l'**Allier**, d'après la copie de janvier 2020 publiée par Madada,
-   et en **Haute-Garonne** et dans le **Gers**, en tronçons sans nom. Ou
+   et en **Haute-Garonne**, dans le **Gers** et dans le **Loiret**, en
+   tronçons sans nom. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
@@ -511,7 +514,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, LO) : montrés, jamais comptés
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, LO) : montrés, jamais comptés
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres

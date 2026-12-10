@@ -113,6 +113,20 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    Le Loiret, le 10/12 : venu pour son PDIPR (Licence Ouverte 2.0), il ouvre
+    un groupe Centre-Val de Loire. Sa limite OSM est la relation 7440,
+    `admin_level=6`, mesurée sur Nominatim avant ce test.
+  */
+  it('propose le Loiret dans un groupe Centre-Val de Loire, par sa limite départementale', () => {
+    const zone = ZONES.find((z) => z.id === 'loiret')
+    expect(zone?.group).toBe('centre-val-de-loire')
+    expect(zone?.label).toBe('Loiret')
+    const q = buildZoneQuery('loiret')
+    expect(q).toContain('"name"="Loiret"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

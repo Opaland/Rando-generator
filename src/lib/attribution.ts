@@ -258,6 +258,17 @@ export const DEPARTEMENT_GERS: Credit = {
   lien: 'https://data.gers.fr/explore/dataset/itineraires-de-randonnee-inscrits-au-plan-departemental-des-itineraires-de-prome/',
 }
 
+/**
+ * Le PDIPR du Loiret (#87, 10/12) : les itinéraires de petite randonnée,
+ * publiés par le Département sur data.gouv.fr en Licence Ouverte 2.0.
+ */
+export const DEPARTEMENT_LOIRET: Credit = {
+  quoi: 'Réseau balisé',
+  qui: 'Département du Loiret',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/itineraires-de-petites-randonnees-du-pdipr-departement-du-loiret-1',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

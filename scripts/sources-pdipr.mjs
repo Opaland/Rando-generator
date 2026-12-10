@@ -120,6 +120,18 @@ export const SOURCES_PDIPR = {
     source: "Département du Gers — PDIPR, Licence Ouverte 2.0",
     nom: "Gers",
   },
+  /*
+    Le Loiret, le 10/12 : le Département publie les itinéraires de petite
+    randonnée de son PDIPR sur data.gouv.fr, en Licence Ouverte 2.0 (`lov2`,
+    et « Licence Ouverte v2.0 » dans le DCAT du Département). La ressource est
+    un zip de shapefile Lambert-93, servi par un serveur DCAT : on l'ouvre, et
+    le `.shp` se donne sur la ligne de commande, comme le Rhône.
+  */
+  loiret: {
+    shapefile: "Lambert-93",
+    source: "Département du Loiret — PDIPR (itinéraires de petite randonnée), Licence Ouverte 2.0",
+    nom: "Loiret",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */
