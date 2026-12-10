@@ -33,7 +33,7 @@ tant que Cédric n'a pas répondu sur l'issue.
 | 17 | `calvados` | à faire | 0 | | #87 | 04/12 : « PDIPR – Département du Calvados », `lov2` (GeoJSON, GeoPackage) — **zone à créer** |
 | — | `gers` | livré | 0 | | #87 | 08/12 : export GeoJSON du portail du Département (LO 2.0), 714 lignes ; zone créée (Occitanie, relation OSM 7422) ; champ `autre` (OK, RI, RD, ou vide sur 3) sans sens donné : tout montré |
 | 19 | `dordogne` | à faire | 0 | | #87 | 04/12 : boucles inscrites au PDIPR, Conseil départemental, `lov2` (KML, GeoPackage) — **zone à créer** |
-| 20 | `loiret` | à faire | 0 | | #87 | 04/12 : PR du PDIPR et chemins ruraux inscrits, Département, `lov2` (zip) — **zone à créer** |
+| — | `loiret` | livré | 0 | | #87 | 10/12 : shapefile L93 des PR du PDIPR (data.gouv.fr, servi par le DCAT du Département, LO 2.0), 475 lignes ; zone créée (Centre-Val de Loire, relation 7440) ; métadonnées « qualité très moyenne » ; les chemins ruraux inscrits (second jeu) non pris |
 | 21 | `alpes-de-haute-provence` | à faire | 0 | | #87 | 04/12 : parcours du PDIPR, Département, `lov2` (shapefile, WFS) — **zone à créer** |
 | 22 | `guyane` | à faire | 0 | | #87 | 04/12 : PDIPR de la Collectivité territoriale de Guyane, `lov2` (shapefile, WFS) — Outre-mer, **zone à créer** |
 | 23 | `doubs` | à faire | 0 | | #87 | 04/12 : sentiers inscrits au PDIPR, Département, **ODbL** — une couche à part, jamais mêlée à la LO (`ROUTINE.md` §1.2) — **zone à créer** |
@@ -79,3 +79,5 @@ Une ligne par passage : `AAAA-MM-JJ — zone — tentative n — résultat — P
 - 2026-12-08 — Cédric tranche : Allier (#772) gardé tel quel ; Pas-de-Calais accepté par la copie Madada, passe `à faire`.
 - 2026-12-08 — drome, gard, calvados — injoignables depuis le conteneur (data.gouv.fr, `geoflux.ladrome.fr`, `sig.gard.fr`, `data.calvados.fr`) — pas un échec.
 - 2026-12-08 — gers — tentative 1 — export GeoJSON du portail du Département (LO 2.0) ; zone créée (Occitanie) ; « Données et licences » factorisé (cinq départements dits par la même phrase) pour tenir sous son plafond.
+- 2026-12-09 — drome, gard, calvados — toujours injoignables depuis le conteneur — pas un échec.
+- 2026-12-09/10 — loiret — tentative 1 — shapefile intégré le 09/12 au soir, perdu avant d'être poussé (conteneur remplacé), refait le 10/12 ; zone créée (Centre-Val de Loire).

@@ -20,6 +20,9 @@
                              (la Haute-Garonne, depuis le 07/12 : l'export
                              GeoJSON du portail du Département)
     npm run pdipr -- gers    (le Gers, depuis le 08/12 : même chemin)
+    npm run pdipr -- loiret chemin/PDIPR_ITINERAIRES.shp
+                             (le Loiret, depuis le 09/12 : le .shp du zip
+                             publié sur data.gouv.fr)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de
   diffusion de son jeu (`retenir`, `core/pdipr.ts`) : seules les boucles que

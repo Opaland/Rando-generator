@@ -8,6 +8,7 @@ import jeuSavoie from '../../public/data/pdipr-savoie.json?raw'
 import jeuAllier from '../../public/data/pdipr-allier.json?raw'
 import jeuHauteGaronne from '../../public/data/pdipr-haute-garonne.json?raw'
 import jeuGers from '../../public/data/pdipr-gers.json?raw'
+import jeuLoiret from '../../public/data/pdipr-loiret.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
 import { parseGrNordGeoJSON } from '../../src/core/grNord.ts'
@@ -561,5 +562,38 @@ describe('le jeu embarqué du Gers', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département du Gers.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué du Loiret', () => {
+  /*
+    Le shapefile du Département (data.gouv.fr, LO 2.0), le 09/12 : 475
+    lignes. L'emprise dit qu'il a été reprojeté — une coordonnée restée en
+    mètres Lambert serait écartée.
+  */
+  const brut = JSON.parse(jeuLoiret) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('loiret')
+    expect(jeu, 'la zone Loiret ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes, par centaines', () => {
+    expect(lire().features.length).toBeGreaterThan(400)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département du Loiret.*Licence Ouverte 2\.0/)
   })
 })

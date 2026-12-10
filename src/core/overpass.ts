@@ -18,7 +18,7 @@ export const OVERPASS_MIRRORS = [
 const OVERPASS_TIMEOUT_MS = 180_000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -131,6 +131,14 @@ const OCCITANIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'gers', label: 'Gers', name: 'Gers' },
 ]
 
+/**
+ * Le Centre-Val de Loire, département par département — le Loiret (09/12),
+ * venu pour son PDIPR en Licence Ouverte 2.0, comme ceux de l'Occitanie.
+ */
+const CENTRE_VAL_DE_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'loiret', label: 'Loiret', name: 'Loiret' },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -175,6 +183,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'occitanie' as const,
+  })),
+  ...CENTRE_VAL_DE_LOIRE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'centre-val-de-loire' as const,
   })),
   {
     id: 'nouvelle-caledonie',

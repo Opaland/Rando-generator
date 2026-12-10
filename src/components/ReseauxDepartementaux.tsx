@@ -3,6 +3,7 @@ import {
   DEPARTEMENT_ALLIER,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
+  DEPARTEMENT_LOIRET,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_ISERE,
   DEPARTEMENT_PUY_DE_DOME,
@@ -52,6 +53,7 @@ const TRONCONS_SANS_NOM: readonly { ou: string; credit: CreditDepartemental }[] 
   { ou: 'En Savoie', credit: DEPARTEMENT_SAVOIE },
   { ou: 'En Haute-Garonne', credit: DEPARTEMENT_HAUTE_GARONNE },
   { ou: 'Dans le Gers', credit: DEPARTEMENT_GERS },
+  { ou: 'Dans le Loiret', credit: DEPARTEMENT_LOIRET },
 ]
 
 export function ReseauxDepartementaux() {

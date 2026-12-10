@@ -465,6 +465,34 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    Le Loiret, le 09/12 : les itinéraires de petite randonnée du PDIPR,
+    publiés par le Département (data.gouv.fr, Licence Ouverte 2.0), en
+    shapefile Lambert-93. 405 itinéraires (475 lignes).
+  */
+  it('désigne le jeu du Loiret pour la zone Loiret', () => {
+    expect(jeuPdiprPour('loiret')?.fichier).toBe('data/pdipr-loiret.json')
+    expect(jeuPdiprPour('loiret')?.credit.qui).toBe('Département du Loiret')
+  })
+
+  it('garde dans l’emprise du Loiret les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('loiret')
+    expect(jeu).not.toBeNull()
+    // Relevés le 09/12 sur le shapefile reprojeté, avant simplification : le
+    // plus au sud, au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [2.66302, 47.49088],
+      [2.41852, 48.26359],
+      [1.68821, 47.79616],
+      [3.11171, 47.95978],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [2.4, 47.9]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

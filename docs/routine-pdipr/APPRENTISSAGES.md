@@ -247,3 +247,8 @@ ne s'efface pas (CLAUDE.md §4bis).
   (`TRONCONS_SANS_NOM`), un département de plus y est une ligne ; seuls ceux
   qui ont quelque chose de propre à dire (Isère, Ain, Puy-de-Dôme, Allier)
   gardent leur paragraphe.
+- 2026-12-09 — Loiret — le conteneur a été remplacé au milieu du passage :
+  l'intégration, faite mais jamais commitée ni poussée, a disparu avec le
+  dossier de travail (et le scratchpad a changé de chemin) → commiter et
+  **pousser la branche dès que les tests passent**, avant la porte et les
+  agents ; une branche poussée survit à un redémarrage, un arbre local non.
