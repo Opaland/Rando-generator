@@ -114,7 +114,7 @@ describe('buildZoneQuery', () => {
   })
 
   /*
-    Le Loiret, le 09/12 : venu pour son PDIPR (Licence Ouverte 2.0), il ouvre
+    Le Loiret, le 10/12 : venu pour son PDIPR (Licence Ouverte 2.0), il ouvre
     un groupe Centre-Val de Loire. Sa limite OSM est la relation 7440,
     `admin_level=6`, mesurée sur Nominatim avant ce test.
   */

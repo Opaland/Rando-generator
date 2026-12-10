@@ -121,7 +121,7 @@ export const SOURCES_PDIPR = {
     nom: "Gers",
   },
   /*
-    Le Loiret, le 09/12 : le Département publie les itinéraires de petite
+    Le Loiret, le 10/12 : le Département publie les itinéraires de petite
     randonnée de son PDIPR sur data.gouv.fr, en Licence Ouverte 2.0 (`lov2`,
     et « Licence Ouverte v2.0 » dans le DCAT du Département). La ressource est
     un zip de shapefile Lambert-93, servi par un serveur DCAT : on l'ouvre, et

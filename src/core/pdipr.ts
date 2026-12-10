@@ -151,7 +151,7 @@ const EMPRISE_GERS: Emprise = { ouest: -0.31, est: 1.26, sud: 43.44, nord: 44.13
 /**
  * L'emprise du Loiret, à environ 5 km près.
  *
- * Mesurée le 09/12 sur le shapefile du Département (Lambert-93, reprojeté
+ * Mesurée le 10/12 sur le shapefile du Département (Lambert-93, reprojeté
  * par `core/lambert93.ts` et recoupé par un calcul indépendant selon
  * l'algorithme IGN ALG0004 : 0,02 mm au plus sur 18 points) : les 475
  * lignes s'étendent de 1,688 à 3,112° E et de 47,491 à 48,264° N, toutes
@@ -191,7 +191,7 @@ interface JeuPdipr {
  * jeu qu'on n'a pas lu) ; le Rhône depuis le 09/11 ; le Puy-de-Dôme depuis le
  * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11 ; l'Allier depuis le
  * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
- * depuis le 08/12 ; le Loiret depuis le 09/12.
+ * depuis le 08/12 ; le Loiret depuis le 10/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -307,9 +307,9 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     credit: DEPARTEMENT_GERS,
   },
   /*
-    Le Loiret depuis le 09/12 : le shapefile des itinéraires de petite
+    Le Loiret depuis le 10/12 : le shapefile des itinéraires de petite
     randonnée du PDIPR, publié par le Département (data.gouv.fr,
-    `scripts/sources-pdipr.mjs`). 405 itinéraires codés (`ITINERAIRE` :
+    `scripts/sources-pdipr.mjs`). 405 tracés pour 397 itinéraires codés (`ITINERAIRE` :
     « D20 », « L12 variante »…), perdus à la préparation ; aucun champ de
     diffusion. Les métadonnées du fichier (2016) avertissent : « qualité très
     moyenne, à utiliser avec précaution » — le réseau n'est qu'un fond,

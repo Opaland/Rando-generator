@@ -259,7 +259,7 @@ export const DEPARTEMENT_GERS: Credit = {
 }
 
 /**
- * Le PDIPR du Loiret (#87, 09/12) : les itinéraires de petite randonnée,
+ * Le PDIPR du Loiret (#87, 10/12) : les itinéraires de petite randonnée,
  * publiés par le Département sur data.gouv.fr en Licence Ouverte 2.0.
  */
 export const DEPARTEMENT_LOIRET: Credit = {

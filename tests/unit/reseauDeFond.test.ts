@@ -567,7 +567,7 @@ describe('le jeu embarqué du Gers', () => {
 
 describe('le jeu embarqué du Loiret', () => {
   /*
-    Le shapefile du Département (data.gouv.fr, LO 2.0), le 09/12 : 475
+    Le shapefile du Département (data.gouv.fr, LO 2.0), le 10/12 : 475
     lignes. L'emprise dit qu'il a été reprojeté — une coordonnée restée en
     mètres Lambert serait écartée.
   */
