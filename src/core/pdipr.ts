@@ -3,6 +3,7 @@ import { isWgs84Coordinate } from './geo.ts'
 import type { LonLat } from './types.ts'
 import {
   DEPARTEMENT_AIN,
+  DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   DEPARTEMENT_ALLIER,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
@@ -160,6 +161,15 @@ const EMPRISE_GERS: Emprise = { ouest: -0.31, est: 1.26, sud: 43.44, nord: 44.13
 const EMPRISE_LOIRET: Emprise = { ouest: 1.62, est: 3.18, sud: 47.44, nord: 48.31 }
 
 /**
+ * L'emprise des Alpes-de-Haute-Provence, à environ 5 km près.
+ *
+ * Mesurée le 10/12 sur l'export WFS de datasud (EPSG:4326, reprojeté par le
+ * serveur depuis le Lambert-93 du jeu) : les 88 parcours s'étendent de 5,581
+ * à 6,934° E et de 43,693 à 44,594° N, tous valides. Garde, pas filtre.
+ */
+const EMPRISE_ALPES_DE_HAUTE_PROVENCE: Emprise = { ouest: 5.52, est: 7.0, sud: 43.64, nord: 44.64 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -191,7 +201,8 @@ interface JeuPdipr {
  * jeu qu'on n'a pas lu) ; le Rhône depuis le 09/11 ; le Puy-de-Dôme depuis le
  * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11 ; l'Allier depuis le
  * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
- * depuis le 08/12 ; le Loiret depuis le 10/12.
+ * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
+ * Alpes-de-Haute-Provence depuis le 10/12 au soir.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -319,6 +330,21 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-loiret.json',
     emprise: EMPRISE_LOIRET,
     credit: DEPARTEMENT_LOIRET,
+  },
+  /*
+    Les Alpes-de-Haute-Provence depuis le 10/12 : non pas le réseau entier,
+    mais une **sélection** de 88 parcours du PDIPR (2018), nommés et décrits
+    (durée, difficulté…), servie en WFS par datasud
+    (`scripts/sources-pdipr.mjs`). Comme les itinéraires du Puy-de-Dôme, le
+    nom ne survit pas à la préparation. `pratique` : 68 pédestres, 11 VTT,
+    4 vélo, 3 équestres, 2 trail — tous montrés, comme Cédric a gardé les
+    boucles VTT et équestres du Puy-de-Dôme (18/11) ; le vélo et le trail lui
+    sont signalés.
+  */
+  'alpes-de-haute-provence': {
+    fichier: 'data/pdipr-alpes-de-haute-provence.json',
+    emprise: EMPRISE_ALPES_DE_HAUTE_PROVENCE,
+    credit: DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   },
 }
 

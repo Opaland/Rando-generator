@@ -132,6 +132,22 @@ export const SOURCES_PDIPR = {
     source: "Département du Loiret — PDIPR (itinéraires de petite randonnée), Licence Ouverte 2.0",
     nom: "Loiret",
   },
+  /*
+    Les Alpes-de-Haute-Provence, le 10/12 : une sélection de 88 parcours du
+    PDIPR (2018), publiée par le Département sur data.gouv.fr en Licence
+    Ouverte 2.0 (`lov2`, organisation du Département ; la fiche datasud
+    demande une connexion) et servie en WFS public par datasud, reprojetée en
+    WGS84 par le serveur : le chemin `url`, comme le Puy-de-Dôme.
+  */
+  "alpes-de-haute-provence": {
+    url:
+      "https://www.datasud.fr/geoserver/conseil-departemental-des-alpes-de-haute-provence/ows" +
+      "?service=WFS&version=1.0.0&request=GetFeature" +
+      "&typeName=conseil-departemental-des-alpes-de-haute-provence:cd04_selection-parcours_pdipr__2018.zip" +
+      "&outputFormat=application/json&srsName=EPSG:4326",
+    source: "Département des Alpes-de-Haute-Provence — PDIPR (sélection de parcours, 2018), Licence Ouverte 2.0",
+    nom: "Alpes-de-Haute-Provence",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

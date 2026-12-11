@@ -9,6 +9,7 @@ import jeuAllier from '../../public/data/pdipr-allier.json?raw'
 import jeuHauteGaronne from '../../public/data/pdipr-haute-garonne.json?raw'
 import jeuGers from '../../public/data/pdipr-gers.json?raw'
 import jeuLoiret from '../../public/data/pdipr-loiret.json?raw'
+import jeuAlpesDeHauteProvence from '../../public/data/pdipr-alpes-de-haute-provence.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
 import { parseGrNordGeoJSON } from '../../src/core/grNord.ts'
@@ -595,5 +596,37 @@ describe('le jeu embarqué du Loiret', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département du Loiret.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué des Alpes-de-Haute-Provence', () => {
+  /*
+    L'export WFS de datasud (EPSG:4326, LO 2.0), le 10/12 : 88 parcours, une
+    ligne chacun. L'emprise dit qu'aucun point n'a été lu de travers.
+  */
+  const brut = JSON.parse(jeuAlpesDeHauteProvence) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('alpes-de-haute-provence')
+    expect(jeu, 'la zone Alpes-de-Haute-Provence ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes, par dizaines', () => {
+    expect(lire().features.length).toBeGreaterThan(80)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département des Alpes-de-Haute-Provence.*Licence Ouverte 2\.0/)
   })
 })

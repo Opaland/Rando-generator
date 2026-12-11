@@ -127,6 +127,21 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    Les Alpes-de-Haute-Provence, le 10/12 : venues pour les parcours du
+    PDIPR (Licence Ouverte 2.0), elles ouvrent un groupe
+    Provence-Alpes-Côte d'Azur. Leur limite OSM est la relation 7380,
+    `admin_level=6`, mesurée sur Nominatim avant ce test.
+  */
+  it('propose les Alpes-de-Haute-Provence dans un groupe Provence-Alpes-Côte d’Azur', () => {
+    const zone = ZONES.find((z) => z.id === 'alpes-de-haute-provence')
+    expect(zone?.group).toBe('paca')
+    expect(zone?.label).toBe('Alpes-de-Haute-Provence')
+    const q = buildZoneQuery('alpes-de-haute-provence')
+    expect(q).toContain('"name"="Alpes-de-Haute-Provence"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

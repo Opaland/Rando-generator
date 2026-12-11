@@ -216,6 +216,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
     (groupe « Occitanie ») ;
   - **Loiret** — **livré le 10/12**, en réseau de fond, avec sa zone
     (groupe « Centre-Val de Loire ») ;
+  - **Alpes-de-Haute-Provence** — **livrées le 11/12**, en réseau de fond
+    (88 parcours sélectionnés), avec leur zone (groupe « Provence-Alpes-Côte
+    d'Azur ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.
