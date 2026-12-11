@@ -1,6 +1,7 @@
 import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALLIER,
+  DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   DEPARTEMENT_ISERE,
   DEPARTEMENT_PUY_DE_DOME,
 } from '../lib/attribution.ts'
@@ -65,6 +66,13 @@ export function ReseauxDepartementaux() {
         <Producteur credit={DEPARTEMENT_ALLIER} />) est dessiné en fond, sans nom et sans
         compter dans aucun pourcentage, d’après la copie de janvier 2020 que Madada a
         obtenue du Département et publiée.
+      </li>
+      <li>
+        Dans les Alpes-de-Haute-Provence, une <strong>sélection de 88 parcours du
+        Département</strong> ({PLAN},{' '}
+        <Producteur credit={DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE} />) est dessinée en fond,
+        sans leur nom et sans compter dans aucun pourcentage&nbsp;: le Département ne
+        publie pas son réseau entier.
       </li>
       {TRONCONS_SANS_NOM.map(({ ou, credit }) => (
         <li key={credit.qui}>

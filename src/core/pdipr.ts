@@ -202,7 +202,7 @@ interface JeuPdipr {
  * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11 ; l'Allier depuis le
  * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
  * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
- * Alpes-de-Haute-Provence depuis le 10/12 au soir.
+ * Alpes-de-Haute-Provence depuis le 11/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -332,7 +332,7 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     credit: DEPARTEMENT_LOIRET,
   },
   /*
-    Les Alpes-de-Haute-Provence depuis le 10/12 : non pas le réseau entier,
+    Les Alpes-de-Haute-Provence depuis le 11/12 (mesurées le 10/12) : non pas le réseau entier,
     mais une **sélection** de 88 parcours du PDIPR (2018), nommés et décrits
     (durée, difficulté…), servie en WFS par datasud
     (`scripts/sources-pdipr.mjs`). Comme les itinéraires du Puy-de-Dôme, le
