@@ -252,3 +252,17 @@ ne s'efface pas (CLAUDE.md §4bis).
   dossier de travail (et le scratchpad a changé de chemin) → commiter et
   **pousser la branche dès que les tests passent**, avant la porte et les
   agents ; une branche poussée survit à un redémarrage, un arbre local non.
+- 2026-12-10 — Alpes-de-Haute-Provence — le composant « Données et
+  licences » a de nouveau touché son plafond deux jours après sa
+  factorisation : chaque département y ajoutait encore un import et une
+  ligne → la liste vit dans `src/components/reseauxDepartementaux.donnees.ts` ;
+  un département qui se dit par la phrase commune s'ajoute **là**, le
+  composant ne change plus.
+- 2026-12-10 — Alpes-de-Haute-Provence — un jeu « PDIPR » peut n'être
+  qu'une **sélection** de parcours promus (88 ici), pas le réseau → le dire
+  dans le crédit (`quoi: 'Parcours balisés'`), le PRD et le README, et
+  compter les pratiques (`pratique` : vélo, trail…) pour les signaler à
+  Cédric quand elles sortent de ce qu'il a déjà décidé.
+- 2026-12-10 — tous — une zone neuve sans son contour fait rougir
+  `lieuxDeTrace.test.ts` au commit : régénérer emprise **et** contour
+  avant le premier commit, pas après.

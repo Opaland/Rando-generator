@@ -493,6 +493,38 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    Les Alpes-de-Haute-Provence, le 10/12 : une sélection de 88 parcours du
+    PDIPR (2018), publiée par le Département (data.gouv.fr, Licence Ouverte
+    2.0) et servie en WFS par datasud, en WGS84. 88 lignes.
+  */
+  it('désigne le jeu des Alpes-de-Haute-Provence pour leur zone', () => {
+    expect(jeuPdiprPour('alpes-de-haute-provence')?.fichier).toBe(
+      'data/pdipr-alpes-de-haute-provence.json',
+    )
+    expect(jeuPdiprPour('alpes-de-haute-provence')?.credit.qui).toBe(
+      'Département des Alpes-de-Haute-Provence',
+    )
+  })
+
+  it('garde dans l’emprise des Alpes-de-Haute-Provence les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('alpes-de-haute-provence')
+    expect(jeu).not.toBeNull()
+    // Relevés le 10/12 sur l'export WFS, avant simplification : le plus au
+    // sud, au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [6.03501, 43.69349],
+      [6.8515, 44.59436],
+      [5.58114, 43.92789],
+      [6.93358, 44.4264],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [6.2, 44.1]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

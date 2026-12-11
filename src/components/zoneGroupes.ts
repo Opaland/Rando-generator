@@ -26,5 +26,6 @@ export const GROUPES: { id: ZoneGroup; titre: string }[] = [
   { id: 'vosges', titre: 'Massif vosgien, par département' },
   { id: 'occitanie', titre: 'Occitanie, par département' },
   { id: 'centre-val-de-loire', titre: 'Centre-Val de Loire, par département' },
+  { id: 'paca', titre: 'Provence-Alpes-Côte d’Azur, par département' },
   { id: 'nc', titre: 'Nouvelle-Calédonie' },
 ]
