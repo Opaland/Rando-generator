@@ -269,6 +269,18 @@ export const DEPARTEMENT_LOIRET: Credit = {
   lien: 'https://www.data.gouv.fr/datasets/itineraires-de-petites-randonnees-du-pdipr-departement-du-loiret-1',
 }
 
+/**
+ * Les parcours du PDIPR des Alpes-de-Haute-Provence (#87, 10/12), publiés par
+ * le Département sur data.gouv.fr en Licence Ouverte 2.0 et servis par
+ * datasud.
+ */
+export const DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE: Credit = {
+  quoi: 'Parcours balisés',
+  qui: 'Département des Alpes-de-Haute-Provence',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/selection-parcours-randonnee-plan-departemental-des-itineraires-promenade-et-randonnee',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

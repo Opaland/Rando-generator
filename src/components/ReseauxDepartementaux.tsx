@@ -1,15 +1,11 @@
 import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALLIER,
-  DEPARTEMENT_GERS,
-  DEPARTEMENT_HAUTE_GARONNE,
-  DEPARTEMENT_LOIRET,
-  DEPARTEMENT_HAUTE_SAVOIE,
+  DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   DEPARTEMENT_ISERE,
   DEPARTEMENT_PUY_DE_DOME,
-  DEPARTEMENT_RHONE,
-  DEPARTEMENT_SAVOIE,
 } from '../lib/attribution.ts'
+import { TRONCONS_SANS_NOM } from './reseauxDepartementaux.donnees.ts'
 
 /**
  * Les PDIPR départementaux dans « Données et licences » (#87) : un par
@@ -21,7 +17,7 @@ import {
  * licence viennent du crédit de la carte (`lib/attribution.ts`) : écrits une
  * seconde fois ici, ils divergeraient (CLAUDE.md §4ter).
  */
-interface CreditDepartemental {
+export interface CreditDepartemental {
   readonly qui: string
   readonly licence?: string
   readonly lien: string
@@ -40,21 +36,6 @@ function Producteur({ credit }: { credit: CreditDepartemental }) {
 }
 
 const PLAN = 'son plan des itinéraires de promenade et de randonnée'
-
-/**
- * Les départements dont le réseau se dit par la même phrase : des tronçons
- * sans nom, sans compter. Une ligne par département plutôt qu'un `<li>`
- * recopié — la troisième copie avait porté le composant au-dessus de son
- * plafond (`plafondDesComposants.test.ts`, 08/12).
- */
-const TRONCONS_SANS_NOM: readonly { ou: string; credit: CreditDepartemental }[] = [
-  { ou: 'Dans le Rhône', credit: DEPARTEMENT_RHONE },
-  { ou: 'En Haute-Savoie', credit: DEPARTEMENT_HAUTE_SAVOIE },
-  { ou: 'En Savoie', credit: DEPARTEMENT_SAVOIE },
-  { ou: 'En Haute-Garonne', credit: DEPARTEMENT_HAUTE_GARONNE },
-  { ou: 'Dans le Gers', credit: DEPARTEMENT_GERS },
-  { ou: 'Dans le Loiret', credit: DEPARTEMENT_LOIRET },
-]
 
 export function ReseauxDepartementaux() {
   return (
@@ -85,6 +66,13 @@ export function ReseauxDepartementaux() {
         <Producteur credit={DEPARTEMENT_ALLIER} />) est dessiné en fond, sans nom et sans
         compter dans aucun pourcentage, d’après la copie de janvier 2020 que Madada a
         obtenue du Département et publiée.
+      </li>
+      <li>
+        Dans les Alpes-de-Haute-Provence, une <strong>sélection de 88 parcours du
+        Département</strong> ({PLAN},{' '}
+        <Producteur credit={DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE} />) est dessinée en fond,
+        sans leur nom et sans compter dans aucun pourcentage&nbsp;: le Département ne
+        publie pas son réseau entier.
       </li>
       {TRONCONS_SANS_NOM.map(({ ou, credit }) => (
         <li key={credit.qui}>

@@ -34,7 +34,7 @@ tant que Cédric n'a pas répondu sur l'issue.
 | — | `gers` | livré | 0 | | #87 | 08/12 : export GeoJSON du portail du Département (LO 2.0), 714 lignes ; zone créée (Occitanie, relation OSM 7422) ; champ `autre` (OK, RI, RD, ou vide sur 3) sans sens donné : tout montré |
 | 19 | `dordogne` | à faire | 0 | | #87 | 04/12 : boucles inscrites au PDIPR, Conseil départemental, `lov2` (KML, GeoPackage) — **zone à créer** |
 | — | `loiret` | livré | 0 | | #87 | 10/12 : shapefile L93 des PR du PDIPR (data.gouv.fr, servi par le DCAT du Département, LO 2.0), 475 lignes ; zone créée (Centre-Val de Loire, relation 7440) ; métadonnées « qualité très moyenne » ; les chemins ruraux inscrits (second jeu) non pris |
-| 21 | `alpes-de-haute-provence` | à faire | 0 | | #87 | 04/12 : parcours du PDIPR, Département, `lov2` (shapefile, WFS) — **zone à créer** |
+| — | `alpes-de-haute-provence` | livré | 0 | | #87 | 10/12 : WFS datasud (EPSG:4326), sélection 2018 de 88 parcours, LO 2.0 (fiche data.gouv.fr du Département ; datasud demande une connexion) ; zone créée (PACA, relation 7380) ; vélo et trail signalés à Cédric |
 | 22 | `guyane` | à faire | 0 | | #87 | 04/12 : PDIPR de la Collectivité territoriale de Guyane, `lov2` (shapefile, WFS) — Outre-mer, **zone à créer** |
 | 23 | `doubs` | à faire | 0 | | #87 | 04/12 : sentiers inscrits au PDIPR, Département, **ODbL** — une couche à part, jamais mêlée à la LO (`ROUTINE.md` §1.2) — **zone à créer** |
 | 24 | `pas-de-calais` | à faire | 0 | | #87 | 04/12 : seule une copie publiée par Madada (`fr-lo`, 2021), comme l'Allier. **08/12** : acceptée par Cédric — **zone à créer** |
@@ -81,3 +81,6 @@ Une ligne par passage : `AAAA-MM-JJ — zone — tentative n — résultat — P
 - 2026-12-08 — gers — tentative 1 — export GeoJSON du portail du Département (LO 2.0) ; zone créée (Occitanie) ; « Données et licences » factorisé (cinq départements dits par la même phrase) pour tenir sous son plafond.
 - 2026-12-09 — drome, gard, calvados — toujours injoignables depuis le conteneur — pas un échec.
 - 2026-12-09/10 — loiret — tentative 1 — shapefile intégré le 09/12 au soir, perdu avant d'être poussé (conteneur remplacé), refait le 10/12 ; zone créée (Centre-Val de Loire).
+- 2026-12-10 — loiret — #827 fusionnée ; `parcours` : #828 (le (i) recouvre la fin du lien du crédit au téléphone, toutes zones).
+- 2026-12-10 — drome, gard, calvados — toujours injoignables depuis le conteneur — pas un échec.
+- 2026-12-10/11 — alpes-de-haute-provence — tentative 1 — WFS de datasud ; zone créée (PACA) ; la liste `TRONCONS_SANS_NOM` sort du composant (`reseauxDepartementaux.donnees.ts`) pour qu'il cesse de grossir. Session suspendue près de vingt heures entre le premier commit refusé (contour manquant) et sa reprise.

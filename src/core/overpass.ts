@@ -18,7 +18,7 @@ export const OVERPASS_MIRRORS = [
 const OVERPASS_TIMEOUT_MS = 180_000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -139,6 +139,19 @@ const CENTRE_VAL_DE_LOIRE_DEPARTEMENTS: { id: string; label: string; name: strin
   { id: 'loiret', label: 'Loiret', name: 'Loiret' },
 ]
 
+/**
+ * Provence-Alpes-Côte d'Azur, département par département — les
+ * Alpes-de-Haute-Provence (10/12), venues pour les parcours de leur PDIPR en
+ * Licence Ouverte 2.0.
+ */
+const PACA_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  {
+    id: 'alpes-de-haute-provence',
+    label: 'Alpes-de-Haute-Provence',
+    name: 'Alpes-de-Haute-Provence',
+  },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -189,6 +202,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'centre-val-de-loire' as const,
+  })),
+  ...PACA_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'paca' as const,
   })),
   {
     id: 'nouvelle-caledonie',

@@ -23,6 +23,8 @@
     npm run pdipr -- loiret chemin/PDIPR_ITINERAIRES.shp
                              (le Loiret, depuis le 10/12 : le .shp du zip
                              publié sur data.gouv.fr)
+    npm run pdipr -- alpes-de-haute-provence
+                             (depuis le 10/12 : le WFS de datasud)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de
   diffusion de son jeu (`retenir`, `core/pdipr.ts`) : seules les boucles que
