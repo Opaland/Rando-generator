@@ -50,13 +50,49 @@ async function preparer(page: Page): Promise<void> {
  * tout ce qui dépasse. Le contraste de l'indicateur, l'autre moitié du
  * critère, est gardé par `focus-contraste.spec.ts`.
  */
-async function pixelsAuFocus(page: Page, selecteur: string): Promise<{ n: number; minimum: number }> {
+/** Les deux captures, décodées par le navigateur : le dépôt n'a pas de lecteur PNG. */
+async function decoder(page: Page, images: string[]): Promise<number[][]> {
+  return page.evaluate(async (liste) => {
+    const charger = (b64: string) =>
+      new Promise<HTMLImageElement>((ok) => {
+        const i = new Image()
+        i.onload = () => {
+          ok(i)
+        }
+        i.src = `data:image/png;base64,${b64}`
+      })
+    const lire = (i: HTMLImageElement) => {
+      const c = document.createElement('canvas')
+      c.width = i.width
+      c.height = i.height
+      const g = c.getContext('2d')
+      g?.drawImage(i, 0, 0)
+      return [...(g?.getImageData(0, 0, i.width, i.height).data ?? [])]
+    }
+    return (await Promise.all(liste.map(charger))).map(lire)
+  }, images)
+}
+
+interface Mesure {
+  n: number
+  minimum: number
+  /** Pixels de la capture avec focus, ligne par ligne (RGBA). */
+  avec: number[]
+  largeur: number
+}
+
+/**
+ * Les pixels qui changent au focus, **dans** la boîte de l'élément.
+ *
+ * Une mesure n'est retenue que si deux captures **sans** focus, prises de part
+ * et d'autre de la capture avec focus, sont identiques : une carte qui se
+ * recadre encore, un pourcentage qui change sur la poignée changeraient des
+ * milliers de pixels et rendraient le test vert sans liseré (revue du 11/12,
+ * §6ter). On recommence jusqu'à ce que la page se tienne.
+ */
+async function pixelsAuFocus(page: Page, selecteur: string): Promise<Mesure> {
   const el = page.locator(selecteur).first()
-  // Une touche d'abord : le focus posé ensuite est « au clavier »
-  // (`:focus-visible`), comme celui de la personne qui tabule.
-  await page.keyboard.press('Shift')
-  await el.focus()
-  await expect.poll(() => el.evaluate((e) => e === document.activeElement)).toBe(true)
+  const vue = page.viewportSize() ?? { width: 390, height: 844 }
   const r = await el.evaluate((e) => {
     const b = e.getBoundingClientRect()
     return { x: b.x, y: b.y, w: b.width, h: b.height }
@@ -66,46 +102,45 @@ async function pixelsAuFocus(page: Page, selecteur: string): Promise<{ n: number
   const clip = {
     x,
     y,
-    width: Math.min(390 - x, Math.floor(r.w)),
-    height: Math.min(844 - y, Math.floor(r.h)),
+    width: Math.min(vue.width, Math.floor(r.x + r.w)) - x,
+    height: Math.min(vue.height, Math.floor(r.y + r.h)) - y,
   }
-  const avec = (await page.screenshot({ clip })).toString('base64')
-  await el.evaluate((e) => {
-    ;(e as HTMLElement).blur()
-  })
-  const sans = (await page.screenshot({ clip })).toString('base64')
-  // Décodées par le navigateur : le dépôt n'a pas de lecteur PNG.
-  const n = await page.evaluate(async ([a, b]) => {
-    const charger = (s: string) =>
-      new Promise<HTMLImageElement>((ok) => {
-        const i = new Image()
-        i.onload = () => {
-          ok(i)
+  const flou = () =>
+    el.evaluate((e) => {
+      ;(e as HTMLElement).blur()
+    })
+  const resultat: { mesure?: Mesure } = {}
+  await expect
+    .poll(
+      async () => {
+        await flou()
+        const avant = (await page.screenshot({ clip })).toString('base64')
+        // Une touche d'abord : le focus posé ensuite est « au clavier »
+        // (`:focus-visible`), comme celui de la personne qui tabule.
+        await page.keyboard.press('Shift')
+        await el.focus()
+        const avec = (await page.screenshot({ clip })).toString('base64')
+        await flou()
+        const apres = (await page.screenshot({ clip })).toString('base64')
+        if (avant !== apres) return false
+        const [da = [], db = []] = await decoder(page, [avec, apres])
+        let n = 0
+        for (let k = 0; k < da.length; k += 4) {
+          if (da[k] !== db[k] || da[k + 1] !== db[k + 1] || da[k + 2] !== db[k + 2]) n++
         }
-        i.src = `data:image/png;base64,${s}`
-      })
-    const lire = (i: HTMLImageElement) => {
-      const c = document.createElement('canvas')
-      c.width = i.width
-      c.height = i.height
-      const g = c.getContext('2d')
-      g?.drawImage(i, 0, 0)
-      return g?.getImageData(0, 0, i.width, i.height).data ?? new Uint8ClampedArray()
-    }
-    const [da, db] = (await Promise.all([charger(a), charger(b)])).map(lire)
-    let compte = 0
-    for (let k = 0; k < da.length; k += 4) {
-      if (da[k] !== db[k] || da[k + 1] !== db[k + 1] || da[k + 2] !== db[k + 2]) compte++
-    }
-    return compte
-  }, [avec, sans] as const)
-  // Contour de 2 px autour de la boîte visible : 2 × 2 × (largeur + hauteur),
-  // moins les quatre coins comptés deux fois.
-  const minimum = 4 * (clip.width + clip.height) - 16
-  return { n, minimum }
+        // Contour de 2 px autour de la boîte visible : 2 × 2 × (largeur +
+        // hauteur), moins les quatre coins comptés deux fois.
+        resultat.mesure = { n, minimum: 4 * (clip.width + clip.height) - 16, avec: da, largeur: clip.width }
+        return true
+      },
+      { timeout: 15_000, message: 'la page ne se tient pas entre deux captures sans focus' },
+    )
+    .toBe(true)
+  if (!resultat.mesure) throw new Error('aucune mesure')
+  return resultat.mesure
 }
 
-const auMoins = (m: { n: number; minimum: number }) => m.n >= m.minimum
+const auMoins = (m: Mesure) => m.n >= m.minimum
 
 test('poignée de la feuille repliée, fiche ouverte : le focus se voit', async ({ page }) => {
   await preparer(page)
@@ -129,6 +164,31 @@ test('poignée de la feuille repliée, tracé ouvert : le focus se voit', async 
 test('canevas de carte : le focus se voit', async ({ page }) => {
   await preparer(page)
   await ouvrirOnglet(page, 'carte')
+  await expect(page.getByTestId('sidebar')).toHaveAttribute('data-position', 'repliee')
   const mesure = await pixelsAuFocus(page, '.maplibregl-canvas')
   expect(auMoins(mesure), `${mesure.n} pixels changent, ${mesure.minimum} demandés`).toBe(true)
+})
+
+/**
+ * Le liseré du canevas garde son halo : clair contre le bord, puis rouge.
+ *
+ * Posé sur la carte, un trait rouge seul se confond avec les tracés
+ * parcourus, du même rouge — c'est pour cela que la règle globale l'entoure
+ * de clair et de sombre (`src/index.css`). Sur le canevas, cette ombre est
+ * extérieure et le conteneur l'écrêtait : il ne restait que le rouge (revue
+ * du 11/12). On lit la couleur au bord gauche, au tiers de la hauteur, là
+ * où la carte n'est recouverte de rien.
+ */
+test('canevas de carte : le liseré garde son halo clair', async ({ page }) => {
+  await preparer(page)
+  await ouvrirOnglet(page, 'carte')
+  await expect(page.getByTestId('sidebar')).toHaveAttribute('data-position', 'repliee')
+  const m = await pixelsAuFocus(page, '.maplibregl-canvas')
+  const papier = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue('--papier-rvb').split(',').map(Number),
+  )
+  const ligne = Math.floor(m.avec.length / 4 / m.largeur / 3)
+  const pixel = (col: number) => m.avec.slice((ligne * m.largeur + col) * 4, (ligne * m.largeur + col) * 4 + 3)
+  const proche = (a: number[], b: number[]) => a.every((v, k) => Math.abs(v - (b[k] ?? 0)) <= 8)
+  expect(proche(pixel(0), papier), `bord du canevas : ${pixel(0).join(',')} au lieu du papier ${papier.join(',')}`).toBe(true)
 })

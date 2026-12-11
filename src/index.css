@@ -521,11 +521,34 @@ a:focus-visible,
   d'un panneau qui l'est aussi : posé à 2 px au-dehors, le liseré ne
   laissait voir que les coins arrondis — 41 pixels sur la poignée, 82 sur le
   canevas, quand WCAG 2.4.13 en demande l'aire d'un contour de 2 px
-  (`tests/e2e/focus-poignee-canevas.spec.ts`). La poignée a la même règle,
-  sur sa classe, dans `App.module.css`.
+  (`tests/e2e/focus-poignee-canevas.spec.ts`). La poignée a sa règle, sur
+  sa classe, dans `App.module.css`.
+*/
+
+/*
+  Le canevas, lui, perd aussi le halo : l'ombre de la règle globale est
+  extérieure, donc écrêtée, et il ne restait qu'un trait rouge posé sur la
+  carte — du rouge des tracés parcourus, avec lequel il se confondait
+  (revue du 11/12). Une ombre intérieure ne se voit pas sur un `<canvas>` :
+  son image la recouvre. L'anneau entier — clair, rouge, sombre, la même
+  séquence que la règle globale — est donc peint par une couche posée sur
+  le conteneur de la carte, au-dessus du canevas et sous les commandes.
 */
 .maplibregl-canvas:focus-visible {
-  outline-offset: -5px;
+  outline: none;
+  box-shadow: none;
+}
+
+.maplibregl-map:has(.maplibregl-canvas:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 2px var(--papier),
+    inset 0 0 0 5px var(--couleur-focus),
+    inset 0 0 0 11px rgba(30, 43, 35, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {
