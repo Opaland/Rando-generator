@@ -415,6 +415,12 @@
     font-weight: 600;
     font-size: var(--texte-secondaire);
   }
+  /* Le liseré à l'intérieur : la feuille repliée écrête l'extérieur (#750,
+     même règle que le canevas dans index.css). */
+  .poignee:focus-visible {
+    outline-offset: -5px;
+  }
+
 
   .poigneeBarre {
     position: absolute;

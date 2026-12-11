@@ -514,6 +514,20 @@ a:focus-visible,
     0 0 0 8px rgba(30, 43, 35, 0.4);
 }
 
+/*
+  Le liseré à l'intérieur, là où l'écrin écrête l'extérieur (#750, audit du
+  02/12, A3 et A4). Le canevas de carte remplit un conteneur en
+  `overflow: hidden`, et la poignée de la feuille repliée est collée au bord
+  d'un panneau qui l'est aussi : posé à 2 px au-dehors, le liseré ne
+  laissait voir que les coins arrondis — 41 pixels sur la poignée, 82 sur le
+  canevas, quand WCAG 2.4.13 en demande l'aire d'un contour de 2 px
+  (`tests/e2e/focus-poignee-canevas.spec.ts`). La poignée a la même règle,
+  sur sa classe, dans `App.module.css`.
+*/
+.maplibregl-canvas:focus-visible {
+  outline-offset: -5px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
