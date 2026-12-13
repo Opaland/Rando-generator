@@ -2,6 +2,7 @@ import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALLIER,
   DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
+  DEPARTEMENT_DOUBS,
   DEPARTEMENT_ISERE,
   DEPARTEMENT_PUY_DE_DOME,
 } from '../lib/attribution.ts'
@@ -73,6 +74,11 @@ export function ReseauxDepartementaux() {
         <Producteur credit={DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE} />) est dessinée en fond,
         sans leur nom et sans compter dans aucun pourcentage&nbsp;: le Département ne
         publie pas son réseau entier.
+      </li>
+      <li>
+        Dans le Doubs, les <strong>sentiers inscrits par le Département</strong> ({PLAN},{' '}
+        <Producteur credit={DEPARTEMENT_DOUBS} />) sont dessinés en fond, sans compter dans
+        aucun pourcentage&nbsp;: ceux de quatre territoires et d’un réseau équestre, pas le département entier.
       </li>
       {TRONCONS_SANS_NOM.map(({ ou, credit }) => (
         <li key={credit.qui}>
