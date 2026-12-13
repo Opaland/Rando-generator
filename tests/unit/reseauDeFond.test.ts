@@ -10,6 +10,7 @@ import jeuHauteGaronne from '../../public/data/pdipr-haute-garonne.json?raw'
 import jeuGers from '../../public/data/pdipr-gers.json?raw'
 import jeuLoiret from '../../public/data/pdipr-loiret.json?raw'
 import jeuAlpesDeHauteProvence from '../../public/data/pdipr-alpes-de-haute-provence.json?raw'
+import jeuDoubs from '../../public/data/pdipr-doubs.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
 import { parseGrNordGeoJSON } from '../../src/core/grNord.ts'
@@ -628,5 +629,38 @@ describe('le jeu embarqué des Alpes-de-Haute-Provence', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département des Alpes-de-Haute-Provence.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué du Doubs', () => {
+  /*
+    L'export GeoJSON du portail du Département (WGS84, ODbL), le 11/12 :
+    cinq objets, 1 721 lignes. L'emprise dit qu'aucun point n'a été lu de
+    travers.
+  */
+  const brut = JSON.parse(jeuDoubs) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('doubs')
+    expect(jeu, 'la zone Doubs ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes, par centaines', () => {
+    expect(lire().features.length).toBeGreaterThan(1500)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient, et sous quelle licence', () => {
+    expect(brut.source).toMatch(/Département du Doubs.*ODbL/)
   })
 })

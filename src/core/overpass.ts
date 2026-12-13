@@ -18,7 +18,7 @@ export const OVERPASS_MIRRORS = [
 const OVERPASS_TIMEOUT_MS = 180_000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -152,6 +152,14 @@ const PACA_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   },
 ]
 
+/**
+ * Bourgogne-Franche-Comté, département par département — le Doubs (12/12),
+ * venu pour les sentiers inscrits à son PDIPR, publiés en ODbL.
+ */
+const BOURGOGNE_FRANCHE_COMTE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'doubs', label: 'Doubs', name: 'Doubs' },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -208,6 +216,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'paca' as const,
+  })),
+  ...BOURGOGNE_FRANCHE_COMTE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'bourgogne-franche-comte' as const,
   })),
   {
     id: 'nouvelle-caledonie',

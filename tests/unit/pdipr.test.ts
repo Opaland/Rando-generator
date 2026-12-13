@@ -525,6 +525,36 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    Le Doubs, le 11/12 : les sentiers inscrits au PDIPR, publiés par le
+    Département sur son portail en ODbL — la seule licence de la file qui
+    ne soit pas la Licence Ouverte. 1 721 lignes en cinq objets.
+  */
+  it('désigne le jeu du Doubs pour sa zone, en ODbL', () => {
+    const jeu = jeuPdiprPour('doubs')
+    expect(jeu?.fichier).toBe('data/pdipr-doubs.json')
+    expect(jeu?.credit.qui).toBe('Département du Doubs')
+    expect(jeu?.credit.licence).toBe('ODbL')
+  })
+
+  it('garde dans l’emprise du Doubs les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('doubs')
+    expect(jeu).not.toBeNull()
+    // Relevés le 11/12 sur l'export, avant simplification : le plus au sud,
+    // au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [6.32738, 46.70983],
+      [6.39042, 47.40932],
+      [5.7135, 47.25498],
+      [6.91367, 47.22518],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [6.3, 47.1]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

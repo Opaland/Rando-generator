@@ -5,6 +5,7 @@ import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   DEPARTEMENT_ALLIER,
+  DEPARTEMENT_DOUBS,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_LOIRET,
@@ -170,6 +171,15 @@ const EMPRISE_LOIRET: Emprise = { ouest: 1.62, est: 3.18, sud: 47.44, nord: 48.3
 const EMPRISE_ALPES_DE_HAUTE_PROVENCE: Emprise = { ouest: 5.52, est: 7.0, sud: 43.64, nord: 44.64 }
 
 /**
+ * L'emprise du Doubs, à environ 5 km près.
+ *
+ * Mesurée le 11/12 sur l'export GeoJSON du portail du Département (WGS84) :
+ * les 1 721 lignes s'étendent de 5,714 à 6,914° E et de 46,710 à 47,409° N,
+ * toutes valides. Garde, pas filtre.
+ */
+const EMPRISE_DOUBS: Emprise = { ouest: 5.65, est: 6.98, sud: 46.66, nord: 47.46 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -202,7 +212,7 @@ interface JeuPdipr {
  * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11 ; l'Allier depuis le
  * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
  * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
- * Alpes-de-Haute-Provence depuis le 11/12.
+ * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -345,6 +355,19 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-alpes-de-haute-provence.json',
     emprise: EMPRISE_ALPES_DE_HAUTE_PROVENCE,
     credit: DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
+  },
+  /*
+    Le Doubs depuis le 13/12 (mesuré le 11/12) : le seul jeu de la file en
+    **ODbL**, et une couverture **partielle** — cinq objets, les sentiers de
+    quatre territoires (`sentier` : CCPHD, CCVM, CCDB, CCM2L — des
+    communautés de communes, d'après leurs codes ; la source ne le dit pas) et
+    un réseau équestre, 1 721 lignes en tout. Tous montrés, comme les boucles
+    équestres du Puy-de-Dôme (Cédric, 18/11).
+  */
+  doubs: {
+    fichier: 'data/pdipr-doubs.json',
+    emprise: EMPRISE_DOUBS,
+    credit: DEPARTEMENT_DOUBS,
   },
 }
 
