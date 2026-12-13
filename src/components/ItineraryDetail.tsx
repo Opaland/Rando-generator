@@ -29,9 +29,8 @@ import { itineraryFacts, libelleEffort } from '../core/discovery.ts'
 import { mentionPoisEmportes } from '../core/poisEmportes.ts'
 import {
   DEFAULT_STAGE_METERS,
-  buildStages,
-  calerSurCouchages,
   couchagesLeLongDuTrace,
+  etapesCalees,
   waypointsDesEtapes,
 } from '../core/stages.ts'
 import { assessItinerary } from '../core/dataQuality.ts'
@@ -238,12 +237,8 @@ export function ItineraryDetail() {
     « calée sur un refuge » aurait été faux à chaque coupure.
   */
   const couchages = couchagesLeLongDuTrace(poisBruts, itineraryCoords(itin))
-  const etapes = calerSurCouchages(
-    buildStages(itin, relevantMatching?.samples ?? []),
-    couchages,
-    DEFAULT_STAGE_METERS,
-  )
-  const etapesCalees = etapes.filter((e) => e.couchage !== null).length
+  const etapes = etapesCalees(itin, relevantMatching?.samples ?? [], couchages, DEFAULT_STAGE_METERS)
+  const nombreDeCoupuresCalees = etapes.filter((e) => e.couchage !== null).length
   // Une relation trouée produit un pourcentage faux sans le dire : le
   // signaler ne répare rien, mais rend le chiffre lisible.
   const qualite = assessItinerary(itin, new Date().toISOString())
@@ -630,12 +625,12 @@ export function ItineraryDetail() {
             Étapes
           </h4>
           <p className={styles.hint} data-testid="etapes-explication">
-            {etapesCalees > 0
+            {nombreDeCoupuresCalees > 0
               ? `Découpage calculé en tranches d’environ ${String(
                   Math.round(DEFAULT_STAGE_METERS / 1_000),
                 )} km, ${
-                  etapesCalees > 1
-                    ? `dont ${String(etapesCalees)} coupures calées`
+                  nombreDeCoupuresCalees > 1
+                    ? `dont ${String(nombreDeCoupuresCalees)} coupures calées`
                     : 'dont une coupure calée'
                 } sur un couchage — ce ne sont pas les étapes d’un topo-guide.`
               : poisLoading

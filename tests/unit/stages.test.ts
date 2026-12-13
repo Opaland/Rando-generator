@@ -3,6 +3,7 @@ import {
   DEFAULT_STAGE_METERS,
   MIN_STAGED_METERS,
   buildStages,
+  etapesCalees,
 } from '../../src/core/stages.ts'
 import { distanceMeters } from '../../src/core/geo.ts'
 import type { Itinerary, LonLat, Sample, TrailWay } from '../../src/core/types.ts'
@@ -181,5 +182,59 @@ describe('buildStages', () => {
     })
     const [sudOuest, nordEst] = etapes[0]?.bounds as [LonLat, LonLat]
     expect(sudOuest[1]).toBeLessThan(nordEst[1])
+  })
+})
+
+/**
+ * #834 (revue globale du 12/12) : une étape calée sur un couchage gardait
+ * le pourcentage, l'arrivée et le cadrage de la tranche d'avant. Une
+ * étape « 0 → 12 km » s'affichait faite à 100 % alors que seuls ses
+ * 12 premiers km l'étaient — les 8 suivants, parcourus, n'étaient comptés
+ * nulle part.
+ */
+describe('etapesCalees : un couchage déplace aussi ce qu’on a fait (#834)', () => {
+  // 60 km vers le nord ; les 20 premiers parcourus.
+  const itin = itinerary([way(10, 0, 60_000)], 60_000)
+  const echantillons = samplesFor(10, 0, 60_000, (i) => i < 200)
+  const refuge = { nom: 'Refuge', metresLeLongDuTrace: 12_000, detourMetres: 50 }
+
+  it('l’étape raccourcie est faite à 100 %, la suivante compte les km parcourus', () => {
+    const etapes = etapesCalees(itin, echantillons, [refuge], DEFAULT_STAGE_METERS)
+    const [premiere, deuxieme] = etapes
+    expect(premiere?.couchage?.nom).toBe('Refuge')
+    expect(premiere?.endMeters).toBe(12_000)
+    expect(premiere?.pct).toBeCloseTo(100, 0)
+    expect(premiere?.doneMeters).toBeLessThanOrEqual(premiere?.meters ?? 0)
+    // 8 des 28 km de l'étape 2 (12 → 40) sont faits.
+    expect(deuxieme?.pct).toBeCloseTo((8_000 / 28_000) * 100, 0)
+  })
+
+  it('l’arrivée et le cadrage suivent la nouvelle coupure', () => {
+    const [premiere] = etapesCalees(itin, echantillons, [refuge], DEFAULT_STAGE_METERS)
+    const nordDuRefuge = LAT + 12_000 * M
+    // L'arrivée est au refuge (à un pas d'échantillon près), pas au km 20.
+    expect(Math.abs((premiere?.end[1] ?? 0) - nordDuRefuge)).toBeLessThan(STEP_METERS * M * 1.5)
+    expect(premiere?.bounds[1][1]).toBeLessThan(nordDuRefuge + STEP_METERS * M * 1.5)
+  })
+
+  it('sans couchage, rend le découpage de buildStages', () => {
+    const sans = etapesCalees(itin, echantillons, [], DEFAULT_STAGE_METERS)
+    const brut = buildStages(itin, echantillons)
+    expect(sans.map((e) => e.couchage)).toEqual(brut.map(() => null))
+    expect(sans.map((e) => ({ ...e, couchage: undefined }))).toEqual(brut.map((e) => ({ ...e, couchage: undefined })))
+  })
+
+  it('un couchage à moins d’un pas de l’arrivée ne laisse pas une étape avec les mesures d’avant (relecture de #834)', () => {
+    const court = itinerary([way(20, 0, 30_000)], 30_000)
+    const ech = samplesFor(20, 0, 30_000, (i) => i >= 290)
+    const etapes = etapesCalees(court, ech, [{ nom: 'Bout', metresLeLongDuTrace: 29_960, detourMetres: 10 }], DEFAULT_STAGE_METERS)
+    const derniere = etapes[etapes.length - 1]
+    expect(derniere?.startMeters).toBe(29_960)
+    expect(derniere?.doneMeters).toBeLessThanOrEqual(STEP_METERS)
+  })
+
+  it('doneMeters compte les échantillons faits, sans repasser par le pourcentage', () => {
+    const [premiere] = etapesCalees(itin, echantillons, [{ nom: 'Refuge', metresLeLongDuTrace: 12_040, detourMetres: 10 }], DEFAULT_STAGE_METERS)
+    expect(premiere?.doneMeters).toBe(12_000)
   })
 })
