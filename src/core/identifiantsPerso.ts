@@ -1,6 +1,17 @@
 import type { Itinerary } from './types.ts'
 
 /**
+ * Un numéro perso : un entier sûr, négatif. Une sauvegarde abîmée ou forgée
+ * peut porter `-1e999` (relu `-Infinity`) ou rien du tout : marqué, il
+ * figeait le distributeur, et chaque nouvel itinéraire recevait le même
+ * numéro (#835, revue globale du 12/12). Refusé, il est remplacé par un
+ * numéro neuf.
+ */
+function estUnNumeroPerso(id: unknown): id is number {
+  return Number.isSafeInteger(id) && (id as number) < 0
+}
+
+/**
  * Le seul distributeur des numéros d'itinéraires et de chemins perso (#543).
  *
  * Les itinéraires perso portent des numéros négatifs, pour ne jamais croiser
@@ -62,25 +73,25 @@ export class AllocateurPerso {
    * qui conserve les numéros qu'elle apporte tant qu'ils ne gênent personne.
    */
   reserverRelation(id: number): boolean {
-    if (id >= 0 || this.relations.has(id)) return false
+    if (!estUnNumeroPerso(id) || this.relations.has(id)) return false
     this.marquerRelation(id)
     return true
   }
 
   reserverChemin(id: number): boolean {
-    if (id >= 0 || this.chemins.has(id)) return false
+    if (!estUnNumeroPerso(id) || this.chemins.has(id)) return false
     this.marquerChemin(id)
     return true
   }
 
   private marquerRelation(id: number): void {
-    if (id >= 0) return
+    if (!estUnNumeroPerso(id)) return
     this.relations.add(id)
     this.plusBasseRelation = Math.min(this.plusBasseRelation, id)
   }
 
   private marquerChemin(id: number): void {
-    if (id >= 0) return
+    if (!estUnNumeroPerso(id)) return
     this.chemins.add(id)
     this.plusBasChemin = Math.min(this.plusBasChemin, id)
   }
