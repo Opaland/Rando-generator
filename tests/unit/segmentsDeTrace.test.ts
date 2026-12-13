@@ -146,4 +146,9 @@ describe('assemblerPourLAppariement, des horodatages mal formés (#835, point 3)
     expect(() => assemblerPourLAppariement([a])).not.toThrow()
     expect(assemblerPourLAppariement([a]).trackTimes).toEqual([null, null])
   })
+
+  it('un `times` en chaîne ne glisse pas de caractères dans les horodatages', () => {
+    const a = { id: 'a', filename: 'a.gpx', points: pts(3, 45), times: 'abc' } as unknown as Track
+    expect(assemblerPourLAppariement([a]).trackTimes).toEqual([null, null, null])
+  })
 })

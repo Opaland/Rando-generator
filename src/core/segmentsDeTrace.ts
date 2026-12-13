@@ -77,7 +77,10 @@ export function assemblerPourLAppariement(tracks: readonly Track[]): {
     // calculait (#836, revue globale du 12/12).
     for (let i = 0; i < track.points.length; i++) {
       trackPoints.push(track.points[i] as LonLat)
-      trackTimes.push(track.times?.[i] ?? null)
+      // Un nombre, ou rien : une sauvegarde bricolée peut porter une chaîne,
+      // dont `?.[i]` rendrait un caractère (relecture adverse de #836).
+      const t: unknown = Array.isArray(track.times) ? track.times[i] : null
+      trackTimes.push(typeof t === 'number' ? t : null)
     }
   }
   return { trackPoints, trackTimes, coupures }
