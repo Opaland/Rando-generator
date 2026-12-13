@@ -346,6 +346,28 @@ describe('importerSauvegarde', () => {
     ])
   })
 
+  it('la déclaration d’un itinéraire perso renuméroté le suit, sans se coller à celui de l’appareil (#835)', async () => {
+    const perso = (id: number, name: string, lon: number): Itinerary => ({
+      osmRelationId: id,
+      ref: null,
+      name,
+      network: 'PERSO',
+      ways: [{ osmWayId: id * 1000, coords: [[lon, 45.4], [lon + 0.01, 45.4]] }],
+      totalMeters: 700,
+      fetchedAt: '2026-01-01T00:00:00Z',
+    })
+    const { deps, etat } = banc({ ...etatInitial(), customItineraries: [perso(-1, 'Boucle du lac', 4.5)] })
+    await trancheSauvegarde(deps).importerSauvegarde(
+      await archive({
+        customItineraries: [perso(-1, 'Crêtes', 4.6)],
+        parcoursDeclares: [{ itineraryId: -1, date: null, declareLe: '2026-12-01T10:00:00Z' }],
+      }),
+    )
+    const cretes = etat().customItineraries.find((i) => i.name === 'Crêtes')
+    expect(cretes?.osmRelationId).not.toBe(-1)
+    expect(etat().parcoursDeclares.map((d) => d.itineraryId)).toEqual([cretes?.osmRelationId])
+  })
+
   /*
     Ce test disait l'inverse jusqu'au 20/10 : « ne reprend un réglage que
     s'il est dans la sauvegarde ». Restaurer remettait alors la tolérance et

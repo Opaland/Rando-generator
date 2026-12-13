@@ -3,6 +3,7 @@ import {
   backupFilename,
   buildBackup,
   compresserBackup,
+  declarationsAImporter,
   fusionnerItineraires,
   fusionnerTraces,
   lireArchiveBackup,
@@ -192,9 +193,11 @@ export function trancheSauvegarde(
         déclaration faite depuis l'export, exactement comme cela arrivait
         aux traces avant qu'on le corrige.
       */
-      const neufsDeclares = backup.parcoursDeclares.filter(
-        (d) =>
-          !avant.parcoursDeclares.some((deja) => deja.itineraryId === d.itineraryId),
+      const neufsDeclares = declarationsAImporter(
+        avant.parcoursDeclares,
+        backup.parcoursDeclares,
+        backup.customItineraries,
+        persos.renumerotes,
       )
       // Ce que la base a reçu, et seulement cela (#559, point 5).
       const ecrit = await ecrireLaRestauration(

@@ -400,6 +400,12 @@ interface FusionItineraires {
   itineraries: Itinerary[]
   ajoutes: number
   ignores: number
+  /**
+   * Numéro d'origine → numéro gardé, pour chaque itinéraire entrant —
+   * renuméroté, ou écarté comme doublon d'un itinéraire déjà là. Les
+   * déclarations de la sauvegarde le suivent (#835).
+   */
+  renumerotes: Map<number, number>
 }
 
 /** Signature de contenu d'un itinéraire perso, indépendante de son numéro. */
@@ -436,16 +442,18 @@ export function fusionnerItineraires(
   allocateur: AllocateurPerso = new AllocateurPerso(),
 ): FusionItineraires {
   allocateur.observer(existants)
-  const signatures = new Set(existants.map(signature))
   const itineraries = [...existants]
   let ajoutes = 0
   let ignores = 0
+  const renumerotes = new Map<number, number>()
+  const parSignature = new Map(existants.map((i) => [signature(i), i.osmRelationId]))
   for (const entrant of entrants) {
-    if (signatures.has(signature(entrant))) {
+    const deja = parSignature.get(signature(entrant))
+    if (deja !== undefined) {
+      renumerotes.set(entrant.osmRelationId, deja)
       ignores += 1
       continue
     }
-    signatures.add(signature(entrant))
     const id = allocateur.reserverRelation(entrant.osmRelationId)
       ? entrant.osmRelationId
       : allocateur.relation()
@@ -455,9 +463,11 @@ export function fusionnerItineraires(
         : { ...way, osmWayId: allocateur.chemin() },
     )
     itineraries.push({ ...entrant, osmRelationId: id, ways })
+    parSignature.set(signature(entrant), id)
+    renumerotes.set(entrant.osmRelationId, id)
     ajoutes += 1
   }
-  return { itineraries, ajoutes, ignores }
+  return { itineraries, ajoutes, ignores, renumerotes }
 }
 
 /**
@@ -469,7 +479,7 @@ export function fusionnerItineraires(
  */
 export function resumeFusion(
   traces: FusionTraces,
-  itineraires: FusionItineraires,
+  itineraires: Pick<FusionItineraires, 'itineraries' | 'ajoutes' | 'ignores'>,
   // Les déclarations comptent aussi : une sauvegarde qui n'en portait que
   // des nouvelles se disait « rien de nouveau » (revue du 20/10).
   declarationsAjoutees = 0,
@@ -500,4 +510,39 @@ export function resumeFusion(
   }
   if (morceaux.length === 0) return 'Cette sauvegarde ne contenait rien de nouveau.'
   return `${morceaux.join(', ')}.`
+}
+
+/**
+ * Les déclarations « parcouru » d'une sauvegarde à écrire sur cet appareil
+ * (#835, revue globale du 12/12).
+ *
+ * - Une déclaration d'itinéraire perso suit son itinéraire : renuméroté à
+ *   la fusion, ou écarté comme doublon d'un itinéraire déjà là. Reprise
+ *   telle quelle, elle se collait à l'itinéraire de l'appareil qui portait
+ *   le même numéro.
+ * - Une déclaration perso qui ne désigne aucun itinéraire de la sauvegarde
+ *   est écartée : son numéro ne veut rien dire ici.
+ * - Ce qui est déjà déclaré sur l'appareil l'emporte.
+ */
+export function declarationsAImporter(
+  ici: readonly ParcoursDeclare[],
+  venues: readonly ParcoursDeclare[],
+  itinerairesVenus: readonly Itinerary[],
+  renumerotes: ReadonlyMap<number, number>,
+): ParcoursDeclare[] {
+  const persosVenus = new Set(itinerairesVenus.map((i) => i.osmRelationId))
+  const dejaLa = new Set(ici.map((d) => d.itineraryId))
+  const retenues: ParcoursDeclare[] = []
+  for (const d of venues) {
+    let id = d.itineraryId
+    if (id < 0) {
+      const suivi = persosVenus.has(id) ? renumerotes.get(id) : undefined
+      if (suivi === undefined) continue
+      id = suivi
+    }
+    if (dejaLa.has(id)) continue
+    dejaLa.add(id)
+    retenues.push({ ...d, itineraryId: id })
+  }
+  return retenues
 }

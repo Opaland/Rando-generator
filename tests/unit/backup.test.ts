@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { AllocateurPerso } from '../../src/core/identifiantsPerso.ts'
 import {
   ajouterLesNeufs,
+  declarationsAImporter,
   BACKUP_FORMAT,
   BACKUP_VERSION,
   BackupError,
@@ -685,5 +686,75 @@ describe('ajouterLesNeufs', () => {
   it('ne remet pas ce que la fusion avait déjà, même retiré entre-temps', () => {
     const fusion = [{ id: 'a' }, { id: 'b' }]
     expect(ajouterLesNeufs([], fusion, 1, cle)).toEqual([{ id: 'b' }])
+  })
+})
+
+
+describe('restauration : numéros perso et déclarations (#835)', () => {
+  const coords = (n: number): [number, number][] => [
+    [4.5 + n * 0.01, 45.4],
+    [4.51 + n * 0.01, 45.41],
+  ]
+
+  it('un numéro qui n’est pas un entier n’empoisonne pas le distributeur', () => {
+    const allocateur = new AllocateurPerso()
+    const forge = { ...perso(-1, 'Forgé', coords(1)), osmRelationId: -Infinity }
+    const sansChemin = perso(-2, 'Sans chemin', coords(2))
+    sansChemin.ways = [{ coords: coords(2) } as unknown as (typeof sansChemin.ways)[number]]
+    const { itineraries } = fusionnerItineraires([], [forge, sansChemin], allocateur)
+    for (const it of itineraries) {
+      expect(Number.isSafeInteger(it.osmRelationId)).toBe(true)
+      for (const w of it.ways) expect(Number.isSafeInteger(w.osmWayId)).toBe(true)
+    }
+    const suivant = allocateur.relation()
+    expect(Number.isSafeInteger(suivant)).toBe(true)
+    expect(itineraries.map((i) => i.osmRelationId)).not.toContain(suivant)
+    // Deux chemins neufs, deux numéros distincts.
+    expect(allocateur.chemin()).not.toBe(allocateur.chemin())
+  })
+
+  it('une base déjà empoisonnée ne l’est plus à la relecture', () => {
+    const allocateur = new AllocateurPerso()
+    allocateur.observer([{ ...perso(-1, 'Ancien', coords(1)), osmRelationId: -Infinity }])
+    expect(Number.isSafeInteger(allocateur.relation())).toBe(true)
+  })
+
+  it('la déclaration suit l’itinéraire renuméroté, et ne se colle pas à celui de l’appareil', () => {
+    const ici = perso(-1, 'Boucle du lac', coords(1))
+    const venu = perso(-1, 'Crêtes', coords(2))
+    const fusion = fusionnerItineraires([ici], [venu])
+    const cretes = fusion.itineraries.find((i) => i.name === 'Crêtes')
+    expect(cretes?.osmRelationId).not.toBe(-1)
+    const importees = declarationsAImporter(
+      [],
+      [{ itineraryId: -1, declareLe: '2026-12-01', date: null }],
+      [venu],
+      fusion.renumerotes,
+    )
+    expect(importees).toEqual([{ itineraryId: cretes?.osmRelationId, declareLe: '2026-12-01', date: null }])
+  })
+
+  it('un doublon écarté passe sa déclaration à l’itinéraire déjà là', () => {
+    const ici = perso(-1, 'Boucle', coords(1))
+    const venu = perso(-7, 'Boucle', coords(1))
+    const fusion = fusionnerItineraires([ici], [venu])
+    expect(fusion.ignores).toBe(1)
+    const importees = declarationsAImporter([], [{ itineraryId: -7, declareLe: 'x', date: null }], [venu], fusion.renumerotes)
+    expect(importees.map((d) => d.itineraryId)).toEqual([-1])
+  })
+
+  it('écarte une déclaration perso qui ne désigne aucun itinéraire de la sauvegarde, garde les autres', () => {
+    const importees = declarationsAImporter(
+      [{ itineraryId: 42, declareLe: 'a', date: null }],
+      [
+        { itineraryId: -9, declareLe: 'b', date: null },
+        { itineraryId: 42, declareLe: 'c', date: null },
+        { itineraryId: 77, declareLe: 'd', date: null },
+      ],
+      [],
+      new Map(),
+    )
+    // -9 : orpheline, écartée ; 42 : déjà déclarée ici ; 77 : un GR, gardé.
+    expect(importees.map((d) => d.itineraryId)).toEqual([77])
   })
 })
