@@ -296,20 +296,22 @@ export function fillElevationGaps(elevations: (number | null)[]): number[] {
   const avant = new Array<number>(n)
   let dernier = -1
   for (let i = 0; i < n; i++) {
-    if (elevations[i] !== null) dernier = i
+    if (elevations[i] != null) dernier = i
     avant[i] = dernier
   }
   if (dernier === -1) return elevations.map(() => 0)
   const apres = new Array<number>(n)
   let prochain = -1
   for (let i = n - 1; i >= 0; i--) {
-    if (elevations[i] !== null) prochain = i
+    if (elevations[i] != null) prochain = i
     apres[i] = prochain
   }
   const result = new Array<number>(n)
   for (let i = 0; i < n; i++) {
     const v = elevations[i]
-    if (v !== null && v !== undefined) {
+    // `!= null` dans les trois passes : `undefined` est un trou, comme
+    // `null` (revue de passage du 13/12 — il devenait NaN).
+    if (v != null) {
       result[i] = v
       continue
     }

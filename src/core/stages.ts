@@ -253,6 +253,10 @@ export function calerSurCouchages(
       // l'arrivée de la suivante : sinon l'ordre se casse.
       if (c.metresLeLongDuTrace <= etape.startMeters) continue
       if (c.metresLeLongDuTrace >= suivante.endMeters) continue
+      // Ni laisser à la suivante moins qu'un reliquat que buildStages
+      // aurait fusionné (MERGE_RATIO) : un refuge à 40 m de l'arrivée
+      // faisait une étape « 29,96 → 30 km » (revue de passage du 13/12).
+      if (suivante.endMeters - c.metresLeLongDuTrace < stageMeters * MERGE_RATIO) continue
       if (ecart < ecartMeilleur) {
         meilleur = c
         ecartMeilleur = ecart
@@ -356,12 +360,13 @@ export function etapesCalees(
     if (etape.couchage === null && !calees.some((e) => e.index === etape.index - 1 && e.couchage !== null)) {
       return etape
     }
-    // Au moins un échantillon : un couchage à moins d'un demi-pas de
-    // l'arrivée donnait une tranche vide, et l'étape gardait les mesures
-    // d'avant (relecture de #834).
-    const debut = Math.min(Math.round(etape.startMeters / stepMeters), ordonnes.length - 1)
-    const fin = Math.min(ordonnes.length, Math.max(debut + 1, Math.round(etape.endMeters / stepMeters)))
-    const mesures = mesuresDeLaTranche(ordonnes.slice(Math.max(0, debut), fin), stepMeters)
-    return mesures ? { ...etape, ...mesures } : etape
+    // Les bornes arrondies au pas, comme pour la précédente : aucune
+    // tranche ne partage un échantillon avec sa voisine. Une tranche vide
+    // ne garde pas les mesures d'avant — elle n'a rien de fait (relecture
+    // de #834, revue de passage du 13/12).
+    const debut = Math.round(etape.startMeters / stepMeters)
+    const fin = Math.min(ordonnes.length, Math.round(etape.endMeters / stepMeters))
+    const mesures = mesuresDeLaTranche(ordonnes.slice(debut, fin), stepMeters)
+    return mesures ? { ...etape, ...mesures } : { ...etape, pct: 0, doneMeters: 0 }
   })
 }

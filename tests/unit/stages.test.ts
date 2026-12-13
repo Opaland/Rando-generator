@@ -228,9 +228,13 @@ describe('etapesCalees : un couchage déplace aussi ce qu’on a fait (#834)', (
     const court = itinerary([way(20, 0, 30_000)], 30_000)
     const ech = samplesFor(20, 0, 30_000, (i) => i >= 290)
     const etapes = etapesCalees(court, ech, [{ nom: 'Bout', metresLeLongDuTrace: 29_960, detourMetres: 10 }], DEFAULT_STAGE_METERS)
-    const derniere = etapes[etapes.length - 1]
-    expect(derniere?.startMeters).toBe(29_960)
-    expect(derniere?.doneMeters).toBeLessThanOrEqual(STEP_METERS)
+    // Revue de passage du 13/12 : ce test entérinait une étape finale de
+    // 40 m. Un couchage qui laisserait à l'étape suivante moins que la
+    // moitié d'une étape — la règle du reliquat de buildStages — n'est pas
+    // retenu, et la somme des parts faites retombe sur les échantillons.
+    for (const e of etapes) expect(e.meters).toBeGreaterThanOrEqual(DEFAULT_STAGE_METERS / 2)
+    const faits = ech.filter((x) => x.done).length * STEP_METERS
+    expect(etapes.reduce((t, e) => t + e.doneMeters, 0)).toBe(faits)
   })
 
   it('doneMeters compte les échantillons faits, sans repasser par le pourcentage', () => {
