@@ -288,28 +288,45 @@ export function elevationStats(
  * sur les données brutes, sans comblement.
  */
 export function fillElevationGaps(elevations: (number | null)[]): number[] {
-  const result = [...elevations]
-  const knownIndices = result
-    .map((v, i) => (v !== null ? i : -1))
-    .filter((i) => i >= 0)
-  if (knownIndices.length === 0) return result.map(() => 0)
-
-  for (let i = 0; i < result.length; i++) {
-    if (result[i] !== null) continue
-    const before = [...knownIndices].reverse().find((k) => k < i)
-    const after = knownIndices.find((k) => k > i)
-    if (before === undefined) {
-      result[i] = result[after as number] as number
-    } else if (after === undefined) {
-      result[i] = result[before] as number
+  const n = elevations.length
+  // Deux passes linéaires : l'indice connu le plus proche avant, puis après.
+  // La première version cherchait les deux dans la liste entière pour chaque
+  // trou — quadratique, 17 s pour un enregistrement de 200 000 positions
+  // (#836, relecture adverse).
+  const avant = new Array<number>(n)
+  let dernier = -1
+  for (let i = 0; i < n; i++) {
+    if (elevations[i] !== null) dernier = i
+    avant[i] = dernier
+  }
+  if (dernier === -1) return elevations.map(() => 0)
+  const apres = new Array<number>(n)
+  let prochain = -1
+  for (let i = n - 1; i >= 0; i--) {
+    if (elevations[i] !== null) prochain = i
+    apres[i] = prochain
+  }
+  const result = new Array<number>(n)
+  for (let i = 0; i < n; i++) {
+    const v = elevations[i]
+    if (v !== null && v !== undefined) {
+      result[i] = v
+      continue
+    }
+    const before = avant[i] ?? -1
+    const after = apres[i] ?? -1
+    if (before === -1) {
+      result[i] = elevations[after] as number
+    } else if (after === -1) {
+      result[i] = elevations[before] as number
     } else {
-      const vBefore = result[before] as number
-      const vAfter = result[after] as number
+      const vBefore = elevations[before] as number
+      const vAfter = elevations[after] as number
       const t = (i - before) / (after - before)
       result[i] = vBefore + (vAfter - vBefore) * t
     }
   }
-  return result as number[]
+  return result
 }
 
 type FetchLike = (url: string, init?: RequestInit) => Promise<Response>
@@ -482,4 +499,23 @@ export function libelleResolution(profile: ElevationProfile): string | null {
         `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(espacement / 1000)} km`
       : `${String(Math.round(espacement))} m`
   return `altitude relevée tous les ${distance} — entre deux relevés la courbe est une droite, et un col peut s’y cacher.`
+}
+
+/**
+ * Le plus bas et le plus haut d'un profil, par une boucle.
+ *
+ * `Math.min(...valeurs)` passe chaque altitude en argument : au-delà
+ * d'environ 150 000, V8 lève « Maximum call stack size exceeded ». Le
+ * profil d'un enregistrement garde toutes ses positions — deux jours à
+ * 1 Hz y suffisent, et l'écran de l'enregistrement tombait (#836, revue
+ * globale du 12/12).
+ */
+export function bornesDuProfil(valeurs: readonly number[]): { min: number; max: number } {
+  let min = Infinity
+  let max = -Infinity
+  for (const v of valeurs) {
+    if (v < min) min = v
+    if (v > max) max = v
+  }
+  return { min, max }
 }

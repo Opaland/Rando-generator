@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import {
+  bornesDuProfil,
   fillElevationGaps,
   libelleResolution,
   pointAtDistance,
@@ -89,8 +90,7 @@ export function ElevationChart({
   const svgRef = useRef<SVGSVGElement>(null)
 
   const elevations = fillElevationGaps(profile.elevations)
-  const min = Math.min(...elevations)
-  const max = Math.max(...elevations)
+  const { min, max } = bornesDuProfil(elevations)
   const span = Math.max(max - min, 1) // évite une division par 0 (profil plat)
   const totalDistance = profile.distances[profile.distances.length - 1] || 1
 
