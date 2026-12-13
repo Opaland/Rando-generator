@@ -450,7 +450,7 @@ export function fusionnerItineraires(
   for (const entrant of entrants) {
     const deja = parSignature.get(signature(entrant))
     if (deja !== undefined) {
-      renumerotes.set(entrant.osmRelationId, deja)
+      renumerotes.set(entrant.osmRelationId, renumerotes.has(entrant.osmRelationId) ? Number.NaN : deja)
       ignores += 1
       continue
     }
@@ -464,7 +464,10 @@ export function fusionnerItineraires(
     )
     itineraries.push({ ...entrant, osmRelationId: id, ways })
     parSignature.set(signature(entrant), id)
-    renumerotes.set(entrant.osmRelationId, id)
+    // Deux entrants au même numéro d'origine : une déclaration sur ce
+    // numéro ne dit pas lequel elle désigne. Marqué ambigu (NaN), elle est
+    // écartée plutôt que posée sur le dernier (relecture adverse de #835).
+    renumerotes.set(entrant.osmRelationId, renumerotes.has(entrant.osmRelationId) ? Number.NaN : id)
     ajoutes += 1
   }
   return { itineraries, ajoutes, ignores, renumerotes }
@@ -520,8 +523,9 @@ export function resumeFusion(
  *   la fusion, ou écarté comme doublon d'un itinéraire déjà là. Reprise
  *   telle quelle, elle se collait à l'itinéraire de l'appareil qui portait
  *   le même numéro.
- * - Une déclaration perso qui ne désigne aucun itinéraire de la sauvegarde
- *   est écartée : son numéro ne veut rien dire ici.
+ * - Une déclaration perso qui ne désigne aucun itinéraire de la sauvegarde,
+ *   ou qui en désigne deux (même numéro d'origine), est écartée : son
+ *   numéro ne dit rien de sûr ici.
  * - Ce qui est déjà déclaré sur l'appareil l'emporte.
  */
 export function declarationsAImporter(
@@ -537,7 +541,7 @@ export function declarationsAImporter(
     let id = d.itineraryId
     if (id < 0) {
       const suivi = persosVenus.has(id) ? renumerotes.get(id) : undefined
-      if (suivi === undefined) continue
+      if (suivi === undefined || Number.isNaN(suivi)) continue
       id = suivi
     }
     if (dejaLa.has(id)) continue

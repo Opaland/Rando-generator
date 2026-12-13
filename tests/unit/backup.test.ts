@@ -743,6 +743,20 @@ describe('restauration : numéros perso et déclarations (#835)', () => {
     expect(importees.map((d) => d.itineraryId)).toEqual([-1])
   })
 
+  it('écarte une déclaration dont le numéro désigne deux itinéraires de la sauvegarde (relecture de #835)', () => {
+    const ici = perso(-1, 'Local', coords(1))
+    const a = perso(-1, 'A', coords(2))
+    const b = perso(-1, 'B', coords(3))
+    const fusion = fusionnerItineraires([ici], [a, b])
+    expect(fusion.ajoutes).toBe(2)
+    const importees = declarationsAImporter([], [{ itineraryId: -1, declareLe: 'x', date: null }], [a, b], fusion.renumerotes)
+    expect(importees).toEqual([])
+    // Et dans l'autre ordre, quand le second est un doublon écarté.
+    const doublon = perso(-1, 'Local', coords(1))
+    const fusion2 = fusionnerItineraires([ici], [a, doublon])
+    expect(declarationsAImporter([], [{ itineraryId: -1, declareLe: 'x', date: null }], [a, doublon], fusion2.renumerotes)).toEqual([])
+  })
+
   it('écarte une déclaration perso qui ne désigne aucun itinéraire de la sauvegarde, garde les autres', () => {
     const importees = declarationsAImporter(
       [{ itineraryId: 42, declareLe: 'a', date: null }],

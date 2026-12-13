@@ -1,6 +1,17 @@
 import type { Itinerary } from './types.ts'
 
 /**
+ * Un numéro perso : un entier sûr, négatif. Une sauvegarde abîmée ou forgée
+ * peut porter `-1e999` (relu `-Infinity`) ou rien du tout : marqué, il
+ * figeait le distributeur, et chaque nouvel itinéraire recevait le même
+ * numéro (#835, revue globale du 12/12). Refusé, il est remplacé par un
+ * numéro neuf.
+ */
+function estUnNumeroPerso(id: unknown): id is number {
+  return Number.isSafeInteger(id) && (id as number) < 0
+}
+
+/**
  * Le seul distributeur des numéros d'itinéraires et de chemins perso (#543).
  *
  * Les itinéraires perso portent des numéros négatifs, pour ne jamais croiser
@@ -20,17 +31,6 @@ import type { Itinerary } from './types.ts'
  * Ce que l'allocateur ne sait pas faire : voir ce qui est en base sans être
  * en mémoire. C'est au magasin de ne le consulter qu'une fois la base lue.
  */
-/**
- * Un numéro perso : un entier sûr, négatif. Une sauvegarde abîmée ou forgée
- * peut porter `-1e999` (relu `-Infinity`) ou rien du tout : marqué, il
- * figeait le distributeur, et chaque nouvel itinéraire recevait le même
- * numéro (#835, revue globale du 12/12). Refusé, il est remplacé par un
- * numéro neuf.
- */
-function estUnNumeroPerso(id: unknown): id is number {
-  return Number.isSafeInteger(id) && (id as number) < 0
-}
-
 export class AllocateurPerso {
   private readonly relations = new Set<number>()
   private readonly chemins = new Set<number>()
