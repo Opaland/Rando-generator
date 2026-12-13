@@ -111,3 +111,39 @@ describe('la carte', () => {
     expect(features[1]?.geometry.coordinates).toEqual([est(50), est(51)])
   })
 })
+
+describe('assemblerPourLAppariement, une trace très longue (#836)', () => {
+  it('assemble une trace de 200 000 points sans lever d’erreur', () => {
+    // Une traversée de deux jours à 1 Hz : environ 170 000 points. Étalés
+    // dans `push(...)`, V8 levait « Maximum call stack size exceeded » vers
+    // 150 000, et plus aucun pourcentage ne se calculait (revue globale du
+    // 12/12).
+    const n = 200_000
+    const points = Array.from({ length: n }, (_, i) => [4.5 + i * 1e-6, 45.4] as [number, number])
+    const times = Array.from({ length: n }, (_, i) => i * 1000)
+    const trace = { id: 'longue', filename: 'longue.gpx', points, times } as unknown as Track
+    const r = assemblerPourLAppariement([trace, trace])
+    expect(r.trackPoints).toHaveLength(2 * n)
+    expect(r.trackTimes).toHaveLength(2 * n)
+    expect(r.trackTimes[n]).toBe(0)
+    expect(r.coupures).toContain(n)
+  })
+})
+
+describe('assemblerPourLAppariement, des horodatages mal formés (#835, point 3)', () => {
+  const pts = (n: number, lat: number) =>
+    Array.from({ length: n }, (_, i) => [4.5 + i * 1e-4, lat] as [number, number])
+
+  it('un `times` plus court que les points ne décale pas les traces suivantes', () => {
+    const a = { id: 'a', filename: 'a.gpx', points: pts(3, 45), times: [1000] } as unknown as Track
+    const b = { id: 'b', filename: 'b.gpx', points: pts(2, 46), times: [5000, 6000] } as unknown as Track
+    const r = assemblerPourLAppariement([a, b])
+    expect(r.trackTimes).toEqual([1000, null, null, 5000, 6000])
+  })
+
+  it('un `times` qui n’est pas un tableau ne bloque pas le calcul', () => {
+    const a = { id: 'a', filename: 'a.gpx', points: pts(2, 45), times: 5 } as unknown as Track
+    expect(() => assemblerPourLAppariement([a])).not.toThrow()
+    expect(assemblerPourLAppariement([a]).trackTimes).toEqual([null, null])
+  })
+})

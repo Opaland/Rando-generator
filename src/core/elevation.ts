@@ -483,3 +483,22 @@ export function libelleResolution(profile: ElevationProfile): string | null {
       : `${String(Math.round(espacement))} m`
   return `altitude relevée tous les ${distance} — entre deux relevés la courbe est une droite, et un col peut s’y cacher.`
 }
+
+/**
+ * Le plus bas et le plus haut d'un profil, par une boucle.
+ *
+ * `Math.min(...valeurs)` passe chaque altitude en argument : au-delà
+ * d'environ 150 000, V8 lève « Maximum call stack size exceeded ». Le
+ * profil d'un enregistrement garde toutes ses positions — deux jours à
+ * 1 Hz y suffisent, et l'écran de l'enregistrement tombait (#836, revue
+ * globale du 12/12).
+ */
+export function bornesDuProfil(valeurs: readonly number[]): { min: number; max: number } {
+  let min = Infinity
+  let max = -Infinity
+  for (const v of valeurs) {
+    if (v < min) min = v
+    if (v > max) max = v
+  }
+  return { min, max }
+}

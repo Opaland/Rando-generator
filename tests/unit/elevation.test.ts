@@ -12,6 +12,7 @@ import {
   HYSTERESIS_ALTIMETRIQUE_METRES,
   pointAtDistance,
   libelleResolution,
+  bornesDuProfil,
 } from '../../src/core/elevation.ts'
 import { elevationGainMeters } from '../../src/core/gpx.ts'
 import { distanceMeters } from '../../src/core/geo.ts'
@@ -408,5 +409,18 @@ describe('la résolution du profil se dit', () => {
         coords: [[4.5, 45.4]],
       }),
     ).toBeNull()
+  })
+})
+
+describe('bornesDuProfil (#836)', () => {
+  it('rend le plus bas et le plus haut', () => {
+    expect(bornesDuProfil([300, 120, 950, 400])).toEqual({ min: 120, max: 950 })
+  })
+
+  it('tient sur un profil de 200 000 altitudes (un enregistrement de deux jours)', () => {
+    // `Math.min(...valeurs)` levait « Maximum call stack size exceeded »
+    // vers 150 000 : l'écran de l'enregistrement tombait.
+    const valeurs = Array.from({ length: 200_000 }, (_, i) => 500 + (i % 1000))
+    expect(bornesDuProfil(valeurs)).toEqual({ min: 500, max: 1499 })
   })
 })
