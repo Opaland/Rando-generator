@@ -93,6 +93,31 @@ function boundsOf(points: Sample[]): [LonLat, LonLat] {
 }
 
 /**
+ * Ce qu'une tranche d'échantillons ordonnés dit d'une étape : la part
+ * faite, le départ, l'arrivée, le cadre. **Une** fonction, appelée par le
+ * découpage et par le recalage sur les couchages (§4ter) — ce dernier
+ * l'oubliait, et gardait les mesures de la tranche d'avant (#834).
+ */
+function mesuresDeLaTranche(
+  tranche: Sample[],
+  stepMeters: number,
+): Pick<Stage, 'pct' | 'doneMeters' | 'start' | 'end' | 'bounds'> | null {
+  const premier = tranche[0]
+  const dernier = tranche[tranche.length - 1]
+  if (!premier || !dernier) return null
+  const faits = tranche.filter((s) => s.done).length
+  return {
+    pct: (faits / tranche.length) * 100,
+    // Compté, pas déduit du pourcentage : la somme des étapes retombe sur
+    // ce que les échantillons ont mesuré (relecture de #834).
+    doneMeters: faits * stepMeters,
+    start: [premier.lon, premier.lat],
+    end: [dernier.lon, dernier.lat],
+    bounds: boundsOf(tranche),
+  }
+}
+
+/**
  * Découpe l'itinéraire en étapes régulières et calcule la progression de
  * chacune. Retourne une liste vide quand le découpage n'apporte rien.
  */
@@ -115,22 +140,14 @@ export function buildStages(
     let fin = Math.min(debut + parEtape, ordonnes.length)
     // Un reliquat trop court n'est pas une étape : on l'ajoute à celle-ci.
     if (ordonnes.length - fin < parEtape * MERGE_RATIO) fin = ordonnes.length
-    const tranche = ordonnes.slice(debut, fin)
-    const premier = tranche[0]
-    const dernier = tranche[tranche.length - 1]
-    if (!premier || !dernier) break
-    const meters = tranche.length * stepMeters
-    const doneMeters = tranche.filter((s) => s.done).length * stepMeters
+    const mesures = mesuresDeLaTranche(ordonnes.slice(debut, fin), stepMeters)
+    if (!mesures) break
     etapes.push({
       index: etapes.length + 1,
       startMeters: debut * stepMeters,
       endMeters: fin * stepMeters,
-      meters,
-      doneMeters,
-      pct: meters > 0 ? (doneMeters / meters) * 100 : 0,
-      start: [premier.lon, premier.lat],
-      end: [dernier.lon, dernier.lat],
-      bounds: boundsOf(tranche),
+      meters: (fin - debut) * stepMeters,
+      ...mesures,
     })
     debut = fin - parEtape
   }
@@ -305,4 +322,46 @@ function distancesCumuleesDuTrace(trace: LonLat[]): number[] {
     )
   }
   return cumul
+}
+
+/**
+ * Les étapes d'un itinéraire, calées sur les couchages, avec leurs mesures
+ * **recalculées** entre les nouvelles bornes (#834, revue globale du 12/12).
+ *
+ * `calerSurCouchages` ne déplace que les coupures. Seule, elle laissait à
+ * une étape raccourcie de 20 à 12 km le pourcentage, l'arrivée et le cadre
+ * de ses 20 km : « 0 → 12 km, faite à 100 % » quand 20 l'étaient, l'étape
+ * suivante sans les 8 km parcourus, le repère « Fin d'étape » du GPX à 8 km
+ * du refuge. La fiche appelle cette fonction, et elle seule, pour qu'aucun
+ * appelant n'oublie le recalcul (§4).
+ *
+ * Les bornes calées sont des distances le long du tracé ; les échantillons
+ * avancent d'un pas fixe. La tranche est prise au pas le plus proche : les
+ * deux mesures ne sont pas encore la même (#838).
+ */
+export function etapesCalees(
+  itinerary: Itinerary,
+  samples: Sample[],
+  couchages: CouchageSitue[],
+  stageMeters: number,
+  stepMeters: number = STEP_METERS,
+): EtapeCalee[] {
+  const ordonnes = orderedSamples(itinerary, samples)
+  const calees = calerSurCouchages(
+    buildStages(itinerary, samples, { stageMeters, stepMeters }),
+    couchages,
+    stageMeters,
+  )
+  return calees.map((etape) => {
+    if (etape.couchage === null && !calees.some((e) => e.index === etape.index - 1 && e.couchage !== null)) {
+      return etape
+    }
+    // Au moins un échantillon : un couchage à moins d'un demi-pas de
+    // l'arrivée donnait une tranche vide, et l'étape gardait les mesures
+    // d'avant (relecture de #834).
+    const debut = Math.min(Math.round(etape.startMeters / stepMeters), ordonnes.length - 1)
+    const fin = Math.min(ordonnes.length, Math.max(debut + 1, Math.round(etape.endMeters / stepMeters)))
+    const mesures = mesuresDeLaTranche(ordonnes.slice(Math.max(0, debut), fin), stepMeters)
+    return mesures ? { ...etape, ...mesures } : etape
+  })
 }
