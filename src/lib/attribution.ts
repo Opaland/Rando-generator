@@ -282,7 +282,7 @@ export const DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE: Credit = {
 }
 
 /**
- * Les sentiers inscrits au PDIPR du Doubs (#87, 12/12), publiés par le
+ * Les sentiers inscrits au PDIPR du Doubs (#87, 11/12), publiés par le
  * Département sur son portail en **ODbL** — une couche à part, avec sa
  * propre attribution, jamais mêlée à un jeu en Licence Ouverte
  * (`docs/routine-pdipr/ROUTINE.md` §1.2).

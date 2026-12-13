@@ -25,7 +25,7 @@
                              publié sur data.gouv.fr)
     npm run pdipr -- alpes-de-haute-provence
                              (depuis le 10/12 : le WFS de datasud)
-    npm run pdipr -- doubs   (le Doubs, depuis le 11/12 : l'export GeoJSON
+    npm run pdipr -- doubs   (le Doubs, depuis le 12/12 : l'export GeoJSON
                              du portail du Département, en ODbL)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de

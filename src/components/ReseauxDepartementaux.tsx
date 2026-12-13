@@ -78,8 +78,7 @@ export function ReseauxDepartementaux() {
       <li>
         Dans le Doubs, les <strong>sentiers inscrits par le Département</strong> ({PLAN},{' '}
         <Producteur credit={DEPARTEMENT_DOUBS} />) sont dessinés en fond, sans compter dans
-        aucun pourcentage&nbsp;: ceux de quatre communautés de communes et un réseau
-        équestre, pas le département entier.
+        aucun pourcentage&nbsp;: ceux de quatre territoires et d’un réseau équestre, pas le département entier.
       </li>
       {TRONCONS_SANS_NOM.map(({ ou, credit }) => (
         <li key={credit.qui}>

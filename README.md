@@ -137,7 +137,7 @@ par le CLI Playwright.
    et en **Haute-Garonne**, dans le **Gers** et dans le **Loiret**, en
    tronçons sans nom ; dans les **Alpes-de-Haute-Provence**, une sélection
    de 88 parcours du Département, sans leur nom ; dans le **Doubs**, les
-   sentiers inscrits de quatre communautés de communes et un réseau
+   sentiers inscrits de quatre territoires et d'un réseau
    équestre, en ODbL — pas le département entier. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**

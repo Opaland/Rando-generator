@@ -212,7 +212,7 @@ interface JeuPdipr {
  * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11 ; l'Allier depuis le
  * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
  * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
- * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 12/12.
+ * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -357,9 +357,10 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     credit: DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   },
   /*
-    Le Doubs depuis le 12/12 (mesuré le 11/12) : le seul jeu de la file en
+    Le Doubs depuis le 13/12 (mesuré le 11/12) : le seul jeu de la file en
     **ODbL**, et une couverture **partielle** — cinq objets, les sentiers de
-    quatre communautés de communes (`sentier` : CCPHD, CCVM, CCDB, CCM2L) et
+    quatre territoires (`sentier` : CCPHD, CCVM, CCDB, CCM2L — des
+    communautés de communes, d'après leurs codes ; la source ne le dit pas) et
     un réseau équestre, 1 721 lignes en tout. Tous montrés, comme les boucles
     équestres du Puy-de-Dôme (Cédric, 18/11).
   */
