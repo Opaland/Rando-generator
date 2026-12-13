@@ -72,8 +72,16 @@ export function assemblerPourLAppariement(tracks: readonly Track[]): {
     const debut = trackPoints.length
     if (debut > 0 && track.points.length > 0) coupures.push(debut)
     for (const i of coupuresDe(track)) coupures.push(debut + i)
-    trackPoints.push(...track.points)
-    trackTimes.push(...(track.times ?? track.points.map(() => null)))
+    // Une boucle, pas `push(...)` : étaler une trace de 150 000 points en
+    // arguments dépasse la pile de V8, et plus aucun pourcentage ne se
+    // calculait (#836, revue globale du 12/12).
+    for (let i = 0; i < track.points.length; i++) {
+      trackPoints.push(track.points[i] as LonLat)
+      // Un nombre, ou rien : une sauvegarde bricolée peut porter une chaîne,
+      // dont `?.[i]` rendrait un caractère (relecture adverse de #836).
+      const t: unknown = Array.isArray(track.times) ? track.times[i] : null
+      trackTimes.push(typeof t === 'number' ? t : null)
+    }
   }
   return { trackPoints, trackTimes, coupures }
 }
