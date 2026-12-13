@@ -148,6 +148,16 @@ export const SOURCES_PDIPR = {
     source: "Département des Alpes-de-Haute-Provence — PDIPR (sélection de parcours, 2018), Licence Ouverte 2.0",
     nom: "Alpes-de-Haute-Provence",
   },
+  /*
+    Le Doubs, le 11/12 : les sentiers inscrits au PDIPR, publiés par le
+    Département (« CD25 ») sur son portail en Open Database License (ODbL) —
+    cinq objets MultiLineString en WGS84 : le chemin `url`.
+  */
+  doubs: {
+    url: "https://opendata.doubs.fr/api/explore/v2.1/catalog/datasets/sentiers-pdipr/exports/geojson",
+    source: "Département du Doubs — sentiers inscrits au PDIPR, Open Database License (ODbL)",
+    nom: "Doubs",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

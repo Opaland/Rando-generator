@@ -142,6 +142,20 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    Le Doubs, le 11/12 : venu pour les sentiers inscrits à son PDIPR (ODbL),
+    il ouvre un groupe Bourgogne-Franche-Comté. Sa limite OSM est la relation
+    7462, `admin_level=6`, mesurée sur Nominatim avant ce test.
+  */
+  it('propose le Doubs dans un groupe Bourgogne-Franche-Comté', () => {
+    const zone = ZONES.find((z) => z.id === 'doubs')
+    expect(zone?.group).toBe('bourgogne-franche-comte')
+    expect(zone?.label).toBe('Doubs')
+    const q = buildZoneQuery('doubs')
+    expect(q).toContain('"name"="Doubs"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

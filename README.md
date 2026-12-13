@@ -60,7 +60,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   Gers (Licence Ouverte 2.0, PDIPR) et itinéraires du Loiret © Département
   du Loiret (Licence Ouverte 2.0, PDIPR) et parcours des
   Alpes-de-Haute-Provence © Département des Alpes-de-Haute-Provence (Licence
-  Ouverte 2.0, PDIPR, sélection 2018), dessinés en fond sans
+  Ouverte 2.0, PDIPR, sélection 2018) et sentiers inscrits du Doubs ©
+  Département du Doubs (ODbL, PDIPR), dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -110,7 +111,8 @@ par le CLI Playwright.
    vosgien département par département (Meurthe-et-Moselle comprise, pour
    son plan départemental de randonnée ouvert), la **Haute-Garonne** et le
    **Gers** (en Occitanie), le **Loiret** (en Centre-Val de Loire), les
-   **Alpes-de-Haute-Provence** (en Provence-Alpes-Côte d'Azur) — venus
+   **Alpes-de-Haute-Provence** (en Provence-Alpes-Côte d'Azur), le
+   **Doubs** (en Bourgogne-Franche-Comté) — venus
    pour leur réseau balisé ouvert —, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
@@ -134,7 +136,9 @@ par le CLI Playwright.
    dans l'**Allier**, d'après la copie de janvier 2020 publiée par Madada,
    et en **Haute-Garonne**, dans le **Gers** et dans le **Loiret**, en
    tronçons sans nom ; dans les **Alpes-de-Haute-Provence**, une sélection
-   de 88 parcours du Département, sans leur nom. Ou
+   de 88 parcours du Département, sans leur nom ; dans le **Doubs**, les
+   sentiers inscrits de quatre communautés de communes et un réseau
+   équestre, en ODbL — pas le département entier. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
@@ -518,7 +522,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, LO) : montrés, jamais comptés
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence en LO ; Doubs en ODbL) : montrés, jamais comptés
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
