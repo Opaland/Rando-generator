@@ -281,6 +281,19 @@ export const DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE: Credit = {
   lien: 'https://www.data.gouv.fr/datasets/selection-parcours-randonnee-plan-departemental-des-itineraires-promenade-et-randonnee',
 }
 
+/**
+ * Les sentiers inscrits au PDIPR du Doubs (#87, 11/12), publiés par le
+ * Département sur son portail en **ODbL** — une couche à part, avec sa
+ * propre attribution, jamais mêlée à un jeu en Licence Ouverte
+ * (`docs/routine-pdipr/ROUTINE.md` §1.2).
+ */
+export const DEPARTEMENT_DOUBS: Credit = {
+  quoi: 'Sentiers inscrits',
+  qui: 'Département du Doubs',
+  licence: 'ODbL',
+  lien: 'https://opendata.doubs.fr/explore/dataset/sentiers-pdipr/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

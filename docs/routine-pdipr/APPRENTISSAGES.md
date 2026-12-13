@@ -266,3 +266,11 @@ ne s'efface pas (CLAUDE.md §4bis).
 - 2026-12-10 — tous — une zone neuve sans son contour fait rougir
   `lieuxDeTrace.test.ts` au commit : régénérer emprise **et** contour
   avant le premier commit, pas après.
+- 2026-12-11 — Doubs — une commande lancée juste avant une interruption de
+  session n'a jamais tourné (approbation en attente) : la branche annoncée
+  n'existait pas à la reprise → à la reprise, `git status` et `git branch`
+  avant de croire ce qu'on pensait avoir fait.
+- 2026-12-11 — Guyane — un jeu publié en Licence Ouverte peut **déclarer**
+  que certaines de ses traces viennent d'OpenStreetMap (ODbL) → lire les
+  champs de source objet par objet avant d'embarquer ; si une part vient
+  d'OSM, c'est une question de licence pour Cédric, pas un tri à faire.
