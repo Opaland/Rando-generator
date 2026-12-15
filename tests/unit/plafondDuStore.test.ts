@@ -131,6 +131,10 @@ const PLAFONDS: Record<string, number> = {
   // chemins de changement de zone, et la règle qui dit si une réponse en vol
   // vaut encore (#837). La place d'un champ de plus, pas d'une tranche.
   'poisDeZone.ts': 55,
+  // 29 lignes : l'appariement réseau puis persos, séparément, que la
+  // progression et le bilan d'une sortie partagent (#839, §4ter). La place
+  // d'une option, pas d'une tranche.
+  'apparierReseauEtPersos.ts': 45,
   /*
     Le journal des sorties réseau (issue #178), sorti d'`appStore.ts` le
     07/09 (#445) : 113 lignes, la seule action qui était encore écrite en

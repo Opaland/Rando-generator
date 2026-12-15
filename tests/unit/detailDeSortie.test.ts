@@ -231,3 +231,87 @@ describe('enregistrerLeTrace (saveDrawnItinerary) sans base ouverte', () => {
     expect(useAppStore.getState().customItineraries).toHaveLength(1)
   })
 })
+
+describe('le bilan d’une sortie et la progression comptent de la même façon (#839)', () => {
+  /*
+    Un PR du réseau et un tracé perso côte à côte, à 15 m l'un de l'autre ;
+    la sortie passe à 2 m du perso, donc à 17 m du PR — sous la tolérance de
+    50 m pour les deux. La progression les apparie **séparément** : rien ne
+    les met en concurrence, le PR est crédité. Le bilan les appariait
+    ensemble, et le départage (#151) retirait le PR que la progression
+    venait de compter.
+  */
+  const M_LAT = 111_320
+  const LAT = 45.405
+  const LONGUEUR = 900 / 78_710
+  const chemin = (id: number, lat: number) => ({
+    osmRelationId: id,
+    ref: null,
+    name: id > 0 ? 'PR du réseau' : 'Mon tracé',
+    network: id > 0 ? 'PR' : 'PERSO',
+    ways: [
+      {
+        osmWayId: id,
+        coords: [
+          [4.5, lat],
+          [4.5 + LONGUEUR, lat],
+        ],
+      },
+    ],
+    totalMeters: 0,
+    fetchedAt: '2026-01-01T00:00:00Z',
+  })
+
+  function sortieA(lat: number): File {
+    const pts = [
+      [4.5, lat],
+      [4.5 + LONGUEUR, lat],
+    ]
+      .map(([lon, la]) => `<trkpt lat="${String(la)}" lon="${String(lon)}"></trkpt>`)
+      .join('')
+    const xml = `<?xml version="1.0"?><gpx version="1.1" xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>${pts}</trkseg></trk></gpx>`
+    return new File([xml], 'cote-a-cote.gpx', { type: 'application/gpx+xml' })
+  }
+
+  it('ne retire pas du bilan un itinéraire que la progression crédite', async () => {
+    await useAppStore.getState().init()
+    const nord = LAT + 15 / M_LAT
+    useAppStore.setState({
+      itineraries: [chemin(1, LAT)] as never,
+      customItineraries: [chemin(-1, nord)] as never,
+    })
+    await useAppStore.getState().importGpxFiles([sortieA(nord + 2 / M_LAT)])
+    const credite = useAppStore
+      .getState()
+      .matching?.results.find((r) => r.itineraryId === 1)
+    expect(credite?.pct, 'la progression crédite le PR').toBeGreaterThan(0)
+
+    const id = useAppStore.getState().tracks[0]?.id ?? ''
+    await useAppStore.getState().toggleOutingDetail(id)
+    const bilan = useAppStore.getState().outingDetail?.highlights ?? []
+    expect(
+      bilan.map((h) => h.itineraryId),
+      'le bilan doit nommer le PR que la progression a crédité',
+    ).toContain(1)
+  })
+
+  it('jette le bilan quand la zone a changé pendant le calcul', async () => {
+    await useAppStore.getState().init()
+    useAppStore.setState({ itineraries: [chemin(1, LAT)] as never })
+    await useAppStore.getState().importGpxFiles([sortieA(LAT)])
+    const id = useAppStore.getState().tracks[0]?.id ?? ''
+
+    const enVol = useAppStore.getState().toggleOutingDetail(id)
+    // Ce que fait `setItineraries` en ouvrant une autre zone.
+    useAppStore.setState({
+      itineraries: [chemin(2, LAT + 0.1)] as never,
+      outingDetail: null,
+    })
+    await enVol
+
+    expect(
+      useAppStore.getState().outingDetail,
+      'un bilan qui nomme les itinéraires de la zone quittée',
+    ).toBeNull()
+  })
+})
