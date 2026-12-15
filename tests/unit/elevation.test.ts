@@ -424,3 +424,11 @@ describe('bornesDuProfil (#836)', () => {
     expect(bornesDuProfil(valeurs)).toEqual({ min: 500, max: 1499 })
   })
 })
+
+describe('fillElevationGaps, une altitude undefined (revue de passage du 13/12)', () => {
+  it('traite undefined comme un trou, pas comme NaN', () => {
+    const r = fillElevationGaps([100, undefined, null, 200] as unknown as (number | null)[])
+    expect(r.every((v) => Number.isFinite(v))).toBe(true)
+    expect(r[1]).toBeCloseTo(133.33, 1)
+  })
+})

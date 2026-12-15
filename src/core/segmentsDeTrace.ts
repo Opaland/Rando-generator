@@ -80,7 +80,10 @@ export function assemblerPourLAppariement(tracks: readonly Track[]): {
       // Un nombre, ou rien : une sauvegarde bricolée peut porter une chaîne,
       // dont `?.[i]` rendrait un caractère (relecture adverse de #836).
       const t: unknown = Array.isArray(track.times) ? track.times[i] : null
-      trackTimes.push(typeof t === 'number' ? t : null)
+      // Fini : `1e999` se relit Infinity, et une durée infinie rendait une
+      // vitesse nulle — un trajet en voiture compté comme marché (revue de
+      // passage du 13/12).
+      trackTimes.push(typeof t === 'number' && Number.isFinite(t) ? t : null)
     }
   }
   return { trackPoints, trackTimes, coupures }
