@@ -62,6 +62,7 @@ import {
   type ActionsTrace,
   type EtatTrace,
 } from './trancheTrace.ts'
+import { POIS_DE_ZONE_VIDES } from './poisDeZone.ts'
 import {
   FICHE_FERMEE,
   trancheFiche,
@@ -513,6 +514,8 @@ export const useAppStore = create<AppState>()((set, get) => {
       // Le tracé en cours nomme des nœuds de l'ancienne zone, et il est peint
       // par la carte tant qu'on ne le retire pas (#451).
       ...TRACE_PERIMEE,
+      // Les points d'intérêt chargés sont ceux de l'ancienne zone (#837).
+      ...POIS_DE_ZONE_VIDES,
       zoneKey,
       zoneLabel,
       itineraries,
@@ -592,9 +595,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     itineraries: [],
     zoneFetchedAt: null,
     zoneLoading: false,
-    poisZone: [],
-    poisZoneLoading: false,
-    poisZoneTronque: false,
+    ...POIS_DE_ZONE_VIDES,
     zoneLoadStage: null,
     zoneLoadBytes: 0,
     zoneError: null,

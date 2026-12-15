@@ -1977,3 +1977,20 @@ describe('basculer un objectif', () => {
     expect(useAppStore.getState().objectifs).toEqual([7])
   })
 })
+
+describe('changer de zone oublie les points d’intérêt de l’ancienne (#837)', () => {
+  it('ouvrir une autre zone vide les points d’intérêt chargés pour la précédente', async () => {
+    await useAppStore.getState().init()
+    await useAppStore.getState().loadZone('pilat')
+    useAppStore.setState({
+      poisZone: [
+        { id: 1, kind: 'water', lon: 4.6, lat: 45.4, name: 'Source du Pilat' },
+      ] as never,
+      poisZoneTronque: true,
+    })
+    await useAppStore.getState().loadZone('isere')
+    expect(useAppStore.getState().zoneKey).toBe('isere')
+    expect(useAppStore.getState().poisZone).toEqual([])
+    expect(useAppStore.getState().poisZoneTronque).toBe(false)
+  })
+})

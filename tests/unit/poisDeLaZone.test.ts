@@ -13,6 +13,10 @@ import {
   une raison qu'on n'a pas voulue (§1bis).
 */
 const appelsFetchPois = { n: 0 }
+/** Une réponse retenue, pour ouvrir la fenêtre d'une course (#837). */
+const reponseRetenue: { promesse: Promise<unknown[]> | null } = {
+  promesse: null,
+}
 vi.mock('../../src/core/poi.ts', async () => {
   const vrai =
     await vi.importActual<typeof import('../../src/core/poi.ts')>(
@@ -22,7 +26,7 @@ vi.mock('../../src/core/poi.ts', async () => {
     ...vrai,
     fetchPois: () => {
       appelsFetchPois.n += 1
-      return Promise.resolve([])
+      return reponseRetenue.promesse ?? Promise.resolve([])
     },
   }
 })
@@ -38,6 +42,7 @@ vi.mock('../../src/core/poi.ts', async () => {
 
 interface Etat {
   itineraries: unknown[]
+  poisZone?: unknown[]
   poisZoneLoading: boolean
   zoneLoading: boolean
   zoneLoadStage: string | null
@@ -172,5 +177,34 @@ describe('annuler un chargement de zone', () => {
       'le compteur d’octets doit repartir de zéro : laissé tel quel, le' +
         ' chargement suivant afficherait le poids du précédent',
     ).toBe(0)
+  })
+})
+
+describe('une réponse arrivée après un changement de zone (#837)', () => {
+  it('est jetée : elle ne peint pas les points de l’ancienne zone sur la nouvelle', async () => {
+    let rendre: (pois: unknown[]) => void = () => {}
+    reponseRetenue.promesse = new Promise((r) => {
+      rendre = r
+    })
+    try {
+      const { actions, lire } = tranche({ itineraries: [itineraire()] })
+      const enVol = actions.chargerPoisDeLaZone()
+
+      // L’utilisateur ouvre une autre zone, qui lance sa propre demande —
+      // écrit à même l’état, comme le ferait `setItineraries` du magasin.
+      lire().itineraries = [{ ...itineraire(), osmRelationId: 2 }]
+      lire().poisZoneLoading = true
+
+      rendre([{ id: 1, kind: 'water', lon: 4.5, lat: 45.4 }])
+      await enVol
+
+      expect(lire().poisZone, 'les points de l’ancienne zone').toBeUndefined()
+      expect(
+        lire().poisZoneLoading,
+        'le drapeau appartient à la demande de la nouvelle zone',
+      ).toBe(true)
+    } finally {
+      reponseRetenue.promesse = null
+    }
   })
 })

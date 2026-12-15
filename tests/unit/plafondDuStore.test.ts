@@ -123,6 +123,10 @@ const PLAFONDS: Record<string, number> = {
   // 48 lignes : la zone restaurée au démarrage, sortie d'`appStore.ts` pour
   // y appliquer les gardes des trois autres chemins (#550).
   'restaurationDeZone.ts': 60,
+  // 19 lignes : l'état vide des points d'intérêt, nommé pour que le départ
+  // et le changement de zone soient la même règle (#837). La place d'un
+  // champ de plus, pas d'une tranche.
+  'poisDeZone.ts': 30,
   /*
     Le journal des sorties réseau (issue #178), sorti d'`appStore.ts` le
     07/09 (#445) : 113 lignes, la seule action qui était encore écrite en

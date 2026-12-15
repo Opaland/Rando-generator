@@ -411,9 +411,11 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       const { itineraries, poisZoneLoading } = deps.etat()
       if (poisZoneLoading || itineraries.length === 0) return
       deps.set({ poisZoneLoading: true })
+      const encoreLaMeme = () => deps.etat().itineraries === itineraries
       try {
         const coords = itineraries.flatMap((itin) => itineraryCoords(itin))
         const pois = await fetchPois(coords)
+        if (!encoreLaMeme()) return // zone changée (#837) : plus rien à elle
         deps.set({
           poisZone: pois,
           poisZoneTronque: reponseTronquee(pois),
@@ -424,7 +426,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
         // main sans rien afficher de plus. `fetchPois` ne lève déjà pas,
         // mais le `catch` garde le drapeau de chargement d'être laissé à
         // `true` si un jour elle changeait d'avis.
-        deps.set({ poisZoneLoading: false })
+        if (encoreLaMeme()) deps.set({ poisZoneLoading: false })
       }
     },
 
