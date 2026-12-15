@@ -294,6 +294,18 @@ export const DEPARTEMENT_DOUBS: Credit = {
   lien: 'https://opendata.doubs.fr/explore/dataset/sentiers-pdipr/',
 }
 
+/**
+ * Le PDIPR d'Eure-et-Loir (#87, 14/12) : les chemins ruraux que les communes
+ * y ont inscrits, publiés par le Département (« CD28 ») sur son portail en
+ * Licence Ouverte 2.0.
+ */
+export const DEPARTEMENT_EURE_ET_LOIR: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département d’Eure-et-Loir',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data.eurelien.fr/explore/dataset/pdipr/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

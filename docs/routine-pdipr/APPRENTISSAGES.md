@@ -274,3 +274,16 @@ ne s'efface pas (CLAUDE.md §4bis).
   que certaines de ses traces viennent d'OpenStreetMap (ODbL) → lire les
   champs de source objet par objet avant d'embarquer ; si une part vient
   d'OSM, c'est une question de licence pour Cédric, pas un tri à faire.
+- 2026-12-14 — Eure-et-Loir — quand toute la file est injoignable, le
+  recensement tronqué du 04/12 cachait des départements dont le portail,
+  lui, répond → avant de conclure « rien à faire », relancer le recensement
+  (agent `web-fetch` sur l'API de data.gouv.fr) et garder ceux dont les
+  ressources ne sont **pas** sur `static.data.gouv.fr`.
+- 2026-12-14 — Eure-et-Loir — un PDIPR peut être le plan **lui-même** (les
+  chemins ruraux inscrits par les communes), pas un réseau balisé → le dire
+  dans le crédit (« Chemins inscrits ») et dans « Données et licences » ;
+  ne pas l'appeler « réseau balisé ».
+- 2026-12-15 — Eure-et-Loir — encore une commande refusée en bloc par le
+  hook de commit (édition **et** commit dans le même appel, l'import posé
+  par l'étape d'avant pas encore utilisé) → éditer dans un appel, committer
+  dans le suivant.

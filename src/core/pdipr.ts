@@ -6,6 +6,7 @@ import {
   DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   DEPARTEMENT_ALLIER,
   DEPARTEMENT_DOUBS,
+  DEPARTEMENT_EURE_ET_LOIR,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_LOIRET,
@@ -180,6 +181,15 @@ const EMPRISE_ALPES_DE_HAUTE_PROVENCE: Emprise = { ouest: 5.52, est: 7.0, sud: 4
 const EMPRISE_DOUBS: Emprise = { ouest: 5.65, est: 6.98, sud: 46.66, nord: 47.46 }
 
 /**
+ * L'emprise de l'Eure-et-Loir, à environ 5 km près.
+ *
+ * Mesurée le 14/12 sur l'export GeoJSON du portail du Département (WGS84) :
+ * les 2 301 lignes s'étendent de 0,790 à 1,839° E et de 47,958 à 48,927° N,
+ * toutes valides. Garde, pas filtre.
+ */
+const EMPRISE_EURE_ET_LOIR: Emprise = { ouest: 0.72, est: 1.91, sud: 47.91, nord: 48.97 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -212,7 +222,8 @@ interface JeuPdipr {
  * 10/11 ; la Haute-Savoie et la Savoie depuis le 23/11 ; l'Allier depuis le
  * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
  * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
- * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12.
+ * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12 ;
+ * l'Eure-et-Loir depuis le 14/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -368,6 +379,21 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-doubs.json',
     emprise: EMPRISE_DOUBS,
     credit: DEPARTEMENT_DOUBS,
+  },
+  /*
+    L'Eure-et-Loir depuis le 14/12 : le PDIPR lui-même, c'est-à-dire les
+    chemins ruraux, sentes et parcelles que les communes y ont inscrits
+    (`statut` : 2 123 chemins ruraux, 88 parcelles communales, 62 sentes,
+    15 sentiers, 13 parcelles intercommunales) — des **supports** de
+    circuits, pas un réseau balisé, et le crédit le dit (« Chemins
+    inscrits »). 2 301 tronçons. Le champ `propageacc` (1 sur 2 101, 0 sur 73,
+    vide sur 127) n'a pas de sens donné par le producteur : tout est montré,
+    et la question est posée à Cédric, comme `autre` dans le Gers.
+  */
+  'eure-et-loir': {
+    fichier: 'data/pdipr-eure-et-loir.json',
+    emprise: EMPRISE_EURE_ET_LOIR,
+    credit: DEPARTEMENT_EURE_ET_LOIR,
   },
 }
 

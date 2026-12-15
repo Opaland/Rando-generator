@@ -156,6 +156,20 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    L'Eure-et-Loir, le 14/12 : venu pour son PDIPR (Licence Ouverte 2.0), il
+    rejoint le Loiret dans le groupe Centre-Val de Loire. Sa limite OSM est
+    la relation 7374, `admin_level=6`, mesurée sur Nominatim avant ce test.
+  */
+  it('propose l’Eure-et-Loir dans le groupe Centre-Val de Loire', () => {
+    const zone = ZONES.find((z) => z.id === 'eure-et-loir')
+    expect(zone?.group).toBe('centre-val-de-loire')
+    expect(zone?.label).toBe('Eure-et-Loir')
+    const q = buildZoneQuery('eure-et-loir')
+    expect(q).toContain('"name"="Eure-et-Loir"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)
