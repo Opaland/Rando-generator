@@ -669,8 +669,8 @@ describe('le jeu embarqué du Doubs', () => {
 describe('le jeu embarqué de l’Eure-et-Loir', () => {
   /*
     L'export GeoJSON du portail du Département (WGS84, LO 2.0), le 14/12 :
-    2 301 tronçons, une ligne chacun. L'emprise dit qu'aucun point n'a été lu
-    de travers.
+    2 301 tronçons, que la préparation rassemble en un seul MultiLineString.
+    L'emprise dit qu'aucun point n'a été lu de travers.
   */
   const brut = JSON.parse(jeuEureEtLoir) as {
     source?: string
@@ -682,8 +682,8 @@ describe('le jeu embarqué de l’Eure-et-Loir', () => {
     return parseReseauPdipr(brut, jeu!.emprise)
   }
 
-  it('se lit en lignes, par milliers', () => {
-    expect(lire().features.length).toBeGreaterThan(2000)
+  it('se lit en lignes : les 2 301 tronçons du producteur', () => {
+    expect(lire().features).toHaveLength(2301)
   })
 
   it('n’embarque aucune ligne que la lecture écarterait', () => {
