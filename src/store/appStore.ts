@@ -62,7 +62,8 @@ import {
   type ActionsTrace,
   type EtatTrace,
 } from './trancheTrace.ts'
-import { POIS_DE_ZONE_VIDES } from './poisDeZone.ts'
+import { POIS_DE_ZONE_VIDES, reponseEncoreValable } from './poisDeZone.ts'
+import { apparierReseauEtPersos } from './apparierReseauEtPersos.ts'
 import {
   FICHE_FERMEE,
   trancheFiche,
@@ -87,7 +88,6 @@ import {
   type ActionsImport,
   type EtatImport,
 } from './trancheImport.ts'
-import { computeMatching } from './matchingClient.ts'
 import { assemblerPourLAppariement } from '../core/segmentsDeTrace.ts'
 import {
   trancheSortiesReseau,
@@ -444,8 +444,9 @@ export const useAppStore = create<AppState>()((set, get) => {
     const { trackPoints, trackTimes, coupures } =
       assemblerPourLAppariement(tracks)
     const computedAt = new Date().toISOString()
-    const result = await computeMatching({
+    const { result, customResult } = await apparierReseauEtPersos({
       itineraries,
+      customItineraries,
       trackPoints,
       trackTimes,
       coupures,
@@ -453,20 +454,6 @@ export const useAppStore = create<AppState>()((set, get) => {
       stepMeters: STEP_METERS,
       computedAt,
     })
-    // Les itinéraires persos sont calculés à part : ils ne comptent pas dans
-    // les statistiques globales des réseaux OSM.
-    const customResult =
-      customItineraries.length > 0
-        ? await computeMatching({
-            itineraries: customItineraries,
-            trackPoints,
-            trackTimes,
-            coupures,
-            toleranceMeters,
-            stepMeters: STEP_METERS,
-            computedAt,
-          })
-        : null
     // N'applique que le calcul le plus récent (l'utilisateur a pu re-régler).
     if (sequence === recomputeSequence) {
       const franchis = pctsPrecedents
@@ -890,20 +877,30 @@ export const useAppStore = create<AppState>()((set, get) => {
       const sequence = ++outingSequence
       set({ outingDetail: { trackId, highlights: [], loading: true } })
 
-      const tous = [...itineraries, ...customItineraries]
-      const computedAt = new Date().toISOString()
-      const resultat = await computeMatching({
-        itineraries: tous,
+      const { result, customResult } = await apparierReseauEtPersos({
+        itineraries,
+        customItineraries,
         ...assemblerPourLAppariement([track]),
         toleranceMeters,
         stepMeters: STEP_METERS,
-        computedAt,
+        computedAt: new Date().toISOString(),
       })
+      // Une autre sortie demandée, ou une autre zone ouverte : ce bilan
+      // nomme des itinéraires qui ne sont plus à l'écran (#839).
       if (sequence !== outingSequence) return
+      const etat = get()
+      const demandes = [...itineraries, ...customItineraries]
+      const affiches = [...etat.itineraries, ...etat.customItineraries]
+      if (!reponseEncoreValable(demandes, affiches)) {
+        // La démonstration change de zone sans refermer le bilan (#839).
+        if (etat.outingDetail?.trackId === trackId) set({ outingDetail: null })
+        return
+      }
+      const resultats = [...result.results, ...(customResult?.results ?? [])]
       set({
         outingDetail: {
           trackId,
-          highlights: outingHighlights(resultat.results, tous),
+          highlights: outingHighlights(resultats, demandes),
           loading: false,
         },
       })
