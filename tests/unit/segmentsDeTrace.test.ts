@@ -147,6 +147,11 @@ describe('assemblerPourLAppariement, des horodatages mal formés (#835, point 3)
     expect(assemblerPourLAppariement([a]).trackTimes).toEqual([null, null])
   })
 
+  it('un horodatage infini (1e999 dans une sauvegarde) devient un trou (revue de passage du 13/12)', () => {
+    const a = { id: 'a', filename: 'a.gpx', points: pts(3, 45), times: [0, Infinity, 2000] } as unknown as Track
+    expect(assemblerPourLAppariement([a]).trackTimes).toEqual([0, null, 2000])
+  })
+
   it('un `times` en chaîne ne glisse pas de caractères dans les horodatages', () => {
     const a = { id: 'a', filename: 'a.gpx', points: pts(3, 45), times: 'abc' } as unknown as Track
     expect(assemblerPourLAppariement([a]).trackTimes).toEqual([null, null, null])

@@ -436,6 +436,16 @@ function signature(itineraire: Itinerary): string {
  * `allocateur` est celui du magasin quand il y en a un : il sait ce qu'un
  * import en cours vient de recevoir sans l'avoir encore déposé.
  */
+/**
+ * La cible d'un numéro d'origine, ou NaN s'il en désigne déjà une autre :
+ * deux entrants au même numéro mais au même itinéraire gardé ne sont pas
+ * ambigus (revue de passage du 13/12).
+ */
+function cibleOuAmbigu(table: ReadonlyMap<number, number>, origine: number, cible: number): number {
+  const avant = table.get(origine)
+  return avant === undefined || avant === cible ? cible : Number.NaN
+}
+
 export function fusionnerItineraires(
   existants: Itinerary[],
   entrants: Itinerary[],
@@ -450,7 +460,7 @@ export function fusionnerItineraires(
   for (const entrant of entrants) {
     const deja = parSignature.get(signature(entrant))
     if (deja !== undefined) {
-      renumerotes.set(entrant.osmRelationId, renumerotes.has(entrant.osmRelationId) ? Number.NaN : deja)
+      renumerotes.set(entrant.osmRelationId, cibleOuAmbigu(renumerotes, entrant.osmRelationId, deja))
       ignores += 1
       continue
     }
@@ -467,7 +477,7 @@ export function fusionnerItineraires(
     // Deux entrants au même numéro d'origine : une déclaration sur ce
     // numéro ne dit pas lequel elle désigne. Marqué ambigu (NaN), elle est
     // écartée plutôt que posée sur le dernier (relecture adverse de #835).
-    renumerotes.set(entrant.osmRelationId, renumerotes.has(entrant.osmRelationId) ? Number.NaN : id)
+    renumerotes.set(entrant.osmRelationId, cibleOuAmbigu(renumerotes, entrant.osmRelationId, id))
     ajoutes += 1
   }
   return { itineraries, ajoutes, ignores, renumerotes }

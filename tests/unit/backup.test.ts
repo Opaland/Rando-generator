@@ -757,6 +757,14 @@ describe('restauration : numéros perso et déclarations (#835)', () => {
     expect(declarationsAImporter([], [{ itineraryId: -1, declareLe: 'x', date: null }], [a, doublon], fusion2.renumerotes)).toEqual([])
   })
 
+  it('garde la déclaration quand les deux entrants au même numéro sont le même itinéraire (revue de passage du 13/12)', () => {
+    const a = perso(-5, 'Même', coords(4))
+    const b = perso(-5, 'Même', coords(4))
+    const fusion = fusionnerItineraires([], [a, b])
+    const importees = declarationsAImporter([], [{ itineraryId: -5, declareLe: 'x', date: null }], [a, b], fusion.renumerotes)
+    expect(importees.map((d) => d.itineraryId)).toEqual([fusion.itineraries[0]?.osmRelationId])
+  })
+
   it('écarte une déclaration perso qui ne désigne aucun itinéraire de la sauvegarde, garde les autres', () => {
     const importees = declarationsAImporter(
       [{ itineraryId: 42, declareLe: 'a', date: null }],
