@@ -133,10 +133,12 @@ const OCCITANIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
 
 /**
  * Le Centre-Val de Loire, département par département — le Loiret (10/12),
- * venu pour son PDIPR en Licence Ouverte 2.0, comme ceux de l'Occitanie.
+ * venu pour son PDIPR en Licence Ouverte 2.0, comme ceux de l'Occitanie ;
+ * l'Eure-et-Loir (14/12), pour le sien, sous la même licence.
  */
 const CENTRE_VAL_DE_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'loiret', label: 'Loiret', name: 'Loiret' },
+  { id: 'eure-et-loir', label: 'Eure-et-Loir', name: 'Eure-et-Loir' },
 ]
 
 /**

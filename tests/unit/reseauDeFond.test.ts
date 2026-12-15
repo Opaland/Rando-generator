@@ -11,6 +11,7 @@ import jeuGers from '../../public/data/pdipr-gers.json?raw'
 import jeuLoiret from '../../public/data/pdipr-loiret.json?raw'
 import jeuAlpesDeHauteProvence from '../../public/data/pdipr-alpes-de-haute-provence.json?raw'
 import jeuDoubs from '../../public/data/pdipr-doubs.json?raw'
+import jeuEureEtLoir from '../../public/data/pdipr-eure-et-loir.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
 import { parseGrNordGeoJSON } from '../../src/core/grNord.ts'
@@ -662,5 +663,38 @@ describe('le jeu embarqué du Doubs', () => {
 
   it('dit d’où il vient, et sous quelle licence', () => {
     expect(brut.source).toMatch(/Département du Doubs.*ODbL/)
+  })
+})
+
+describe('le jeu embarqué de l’Eure-et-Loir', () => {
+  /*
+    L'export GeoJSON du portail du Département (WGS84, LO 2.0), le 14/12 :
+    2 301 tronçons, une ligne chacun. L'emprise dit qu'aucun point n'a été lu
+    de travers.
+  */
+  const brut = JSON.parse(jeuEureEtLoir) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('eure-et-loir')
+    expect(jeu, 'la zone Eure-et-Loir ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes, par milliers', () => {
+    expect(lire().features.length).toBeGreaterThan(2000)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département d'Eure-et-Loir.*Licence Ouverte 2\.0/)
   })
 })
