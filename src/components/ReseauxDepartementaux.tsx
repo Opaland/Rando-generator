@@ -3,6 +3,7 @@ import {
   DEPARTEMENT_ALLIER,
   DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   DEPARTEMENT_DOUBS,
+  DEPARTEMENT_EURE_ET_LOIR,
   DEPARTEMENT_ISERE,
   DEPARTEMENT_PUY_DE_DOME,
 } from '../lib/attribution.ts'
@@ -79,6 +80,12 @@ export function ReseauxDepartementaux() {
         Dans le Doubs, les <strong>sentiers inscrits par le Département</strong> ({PLAN},{' '}
         <Producteur credit={DEPARTEMENT_DOUBS} />) sont dessinés en fond, sans compter dans
         aucun pourcentage&nbsp;: ceux de quatre territoires et d’un réseau équestre, pas le département entier.
+      </li>
+      <li>
+        En Eure-et-Loir, les <strong>chemins inscrits par les communes</strong> ({PLAN},{' '}
+        <Producteur credit={DEPARTEMENT_EURE_ET_LOIR} />) sont dessinés en fond, sans
+        compter dans aucun pourcentage&nbsp;: des chemins ruraux qui peuvent porter des
+        circuits, pas un réseau balisé.
       </li>
       {TRONCONS_SANS_NOM.map(({ ou, credit }) => (
         <li key={credit.qui}>

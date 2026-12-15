@@ -222,6 +222,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
   - **Doubs** — **livré le 13/12**, en réseau de fond (sentiers inscrits de
     quatre territoires et d'un réseau équestre, en ODbL), avec sa
     zone (groupe « Bourgogne-Franche-Comté ») ;
+  - **Eure-et-Loir** — **livré le 15/12**, en réseau de fond (les chemins
+    inscrits au PDIPR par les communes, pas un réseau balisé), avec sa zone
+    (groupe « Centre-Val de Loire ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

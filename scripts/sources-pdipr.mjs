@@ -158,6 +158,16 @@ export const SOURCES_PDIPR = {
     source: "Département du Doubs — sentiers inscrits au PDIPR, Open Database License (ODbL)",
     nom: "Doubs",
   },
+  /*
+    L'Eure-et-Loir, le 14/12 : le PDIPR (chemins inscrits par les communes),
+    publié par le Département (« CD28 ») sur son portail data.eurelien.fr en
+    Licence Ouverte 2.0 — 2 301 LineString en WGS84 : le chemin `url`.
+  */
+  "eure-et-loir": {
+    url: "https://data.eurelien.fr/api/explore/v2.1/catalog/datasets/pdipr/exports/geojson",
+    source: "Département d'Eure-et-Loir — PDIPR (chemins inscrits), Licence Ouverte 2.0",
+    nom: "Eure-et-Loir",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

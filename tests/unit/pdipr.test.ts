@@ -555,6 +555,35 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    L'Eure-et-Loir, le 14/12 : le PDIPR du Département (chemins inscrits par
+    les communes), Licence Ouverte 2.0, 2 301 tronçons.
+  */
+  it('désigne le jeu de l’Eure-et-Loir pour sa zone', () => {
+    const jeu = jeuPdiprPour('eure-et-loir')
+    expect(jeu?.fichier).toBe('data/pdipr-eure-et-loir.json')
+    expect(jeu?.credit.qui).toBe('Département d’Eure-et-Loir')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de l’Eure-et-Loir les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('eure-et-loir')
+    expect(jeu).not.toBeNull()
+    // Relevés le 14/12 sur l'export, avant simplification : le plus au sud,
+    // au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [1.31522, 47.95842],
+      [1.50485, 48.92711],
+      [0.78993, 48.27188],
+      [1.83866, 48.44747],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [1.4, 48.4]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()
