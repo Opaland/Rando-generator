@@ -64,6 +64,7 @@ import {
   type SentiersDb,
 } from '../db/database.ts'
 import type { Itinerary, PointOfInterest } from '../core/types.ts'
+import { reponseEncoreValable } from './poisDeZone.ts'
 
 /** Où en est un chargement de zone, pour l'annoncer plutôt que le taire. */
 type ZoneLoadStage = 'requesting' | 'retrying' | 'processing' | null
@@ -411,9 +412,12 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       const { itineraries, poisZoneLoading } = deps.etat()
       if (poisZoneLoading || itineraries.length === 0) return
       deps.set({ poisZoneLoading: true })
+      const encoreLaMeme = () =>
+        reponseEncoreValable(itineraries, deps.etat().itineraries)
       try {
         const coords = itineraries.flatMap((itin) => itineraryCoords(itin))
         const pois = await fetchPois(coords)
+        if (!encoreLaMeme()) return // zone changée (#837) : plus rien à elle
         deps.set({
           poisZone: pois,
           poisZoneTronque: reponseTronquee(pois),
@@ -424,7 +428,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
         // main sans rien afficher de plus. `fetchPois` ne lève déjà pas,
         // mais le `catch` garde le drapeau de chargement d'être laissé à
         // `true` si un jour elle changeait d'avis.
-        deps.set({ poisZoneLoading: false })
+        if (encoreLaMeme()) deps.set({ poisZoneLoading: false })
       }
     },
 

@@ -113,6 +113,17 @@ describe('demarrerDemonstration', () => {
     expect(final()['zoneLoading']).toBe(false)
   })
 
+  it('oublie les points d’intérêt de la zone quittée (#837)', async () => {
+    // Sans quoi les détours se calculaient avec les points de l'ancienne
+    // zone sur les boucles de démonstration, et une demande en vol laissait
+    // le drapeau de chargement levé.
+    const { deps, final } = banc()
+    await trancheDemonstration(deps).demarrerDemonstration()
+    expect(final()['poisZone']).toEqual([])
+    expect(final()['poisZoneTronque']).toBe(false)
+    expect(final()['poisZoneLoading']).toBe(false)
+  })
+
   it('date les sorties fictives de l’instant fourni', async () => {
     // `maintenant` est injecté pour cette raison : une date qui change à
     // chaque seconde ne s'asserte pas.
@@ -196,6 +207,13 @@ describe('arreterDemonstration', () => {
 })
 
 describe('quitterDemonstration', () => {
+  it('oublie les points d’intérêt des boucles (#837)', async () => {
+    const { deps, final } = banc({ demonstration: true })
+    await trancheDemonstration(deps).quitterDemonstration()
+    expect(final()['poisZone']).toEqual([])
+    expect(final()['poisZoneLoading']).toBe(false)
+  })
+
   it('relit les trois listes, déclarations comprises', async () => {
     /*
       **La cicatrice.** Le commentaire affirmait « rien n'est perdu » alors
