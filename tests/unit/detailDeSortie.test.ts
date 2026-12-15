@@ -302,16 +302,33 @@ describe('le bilan d’une sortie et la progression comptent de la même façon 
     const id = useAppStore.getState().tracks[0]?.id ?? ''
 
     const enVol = useAppStore.getState().toggleOutingDetail(id)
-    // Ce que fait `setItineraries` en ouvrant une autre zone.
-    useAppStore.setState({
-      itineraries: [chemin(2, LAT + 0.1)] as never,
-      outingDetail: null,
-    })
+    // Ce que fait la démonstration : une autre zone, sans refermer le bilan
+    // (relecture adverse du 15/12 — il restait sur « Calcul… »).
+    useAppStore.setState({ itineraries: [chemin(2, LAT + 0.1)] as never })
     await enVol
 
     expect(
       useAppStore.getState().outingDetail,
       'un bilan qui nomme les itinéraires de la zone quittée',
+    ).toBeNull()
+  })
+
+  it('jette le bilan quand un tracé perso a été supprimé pendant le calcul', async () => {
+    await useAppStore.getState().init()
+    useAppStore.setState({
+      itineraries: [chemin(1, LAT)] as never,
+      customItineraries: [chemin(-1, LAT)] as never,
+    })
+    await useAppStore.getState().importGpxFiles([sortieA(LAT)])
+    const id = useAppStore.getState().tracks[0]?.id ?? ''
+
+    const enVol = useAppStore.getState().toggleOutingDetail(id)
+    useAppStore.setState({ customItineraries: [] })
+    await enVol
+
+    expect(
+      useAppStore.getState().outingDetail,
+      'un bilan qui nomme un tracé perso supprimé',
     ).toBeNull()
   })
 })

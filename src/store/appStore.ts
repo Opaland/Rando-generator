@@ -888,15 +888,19 @@ export const useAppStore = create<AppState>()((set, get) => {
       // Une autre sortie demandée, ou une autre zone ouverte : ce bilan
       // nomme des itinéraires qui ne sont plus à l'écran (#839).
       if (sequence !== outingSequence) return
-      if (!reponseEncoreValable(itineraries, get().itineraries)) return
+      const etat = get()
+      const demandes = [...itineraries, ...customItineraries]
+      const affiches = [...etat.itineraries, ...etat.customItineraries]
+      if (!reponseEncoreValable(demandes, affiches)) {
+        // La démonstration change de zone sans refermer le bilan (#839).
+        if (etat.outingDetail?.trackId === trackId) set({ outingDetail: null })
+        return
+      }
       const resultats = [...result.results, ...(customResult?.results ?? [])]
       set({
         outingDetail: {
           trackId,
-          highlights: outingHighlights(resultats, [
-            ...itineraries,
-            ...customItineraries,
-          ]),
+          highlights: outingHighlights(resultats, demandes),
           loading: false,
         },
       })
