@@ -207,4 +207,32 @@ describe('une réponse arrivée après un changement de zone (#837)', () => {
       reponseRetenue.promesse = null
     }
   })
+
+  it('est gardée quand la zone n’a fait que s’agrandir (boucles locales fusionnées)', async () => {
+    /*
+      Trouvé par la relecture adverse du 15/12 : la première garde comparait
+      l'identité du tableau, que `fusionnerItinerairesSupplementaires`
+      remplace sans changer de zone. La réponse était jetée et le drapeau
+      restait à `true` — bouton « chargement » pour toujours.
+    */
+    let rendre: (pois: unknown[]) => void = () => {}
+    reponseRetenue.promesse = new Promise((r) => {
+      rendre = r
+    })
+    try {
+      const premier = itineraire()
+      const { actions, lire } = tranche({ itineraries: [premier] })
+      const enVol = actions.chargerPoisDeLaZone()
+
+      lire().itineraries = [premier, { ...itineraire(), osmRelationId: 2 }]
+
+      rendre([{ id: 1, kind: 'water', lon: 4.5, lat: 45.4 }])
+      await enVol
+
+      expect(lire().poisZone).toHaveLength(1)
+      expect(lire().poisZoneLoading, 'le drapeau doit retomber').toBe(false)
+    } finally {
+      reponseRetenue.promesse = null
+    }
+  })
 })

@@ -2,6 +2,7 @@ import { construireDemonstration } from '../core/demonstration.ts'
 import type { ParcoursDeclare } from '../core/declaratif.ts'
 import type { Itinerary, Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
+import { POIS_DE_ZONE_VIDES, type EtatPoisDeZone } from './poisDeZone.ts'
 
 /**
  * La démonstration, sortie du store (issue #155).
@@ -69,7 +70,7 @@ export const DEMONSTRATION_AU_REPOS = {
 } as const
 
 /** L'état que la tranche réécrit, au-delà de son propre drapeau. */
-export interface EcritureDemonstration {
+export interface EcritureDemonstration extends EtatPoisDeZone {
   demonstration: boolean
   finDeDemonstration: boolean
   itineraries: Itinerary[]
@@ -145,6 +146,7 @@ export function trancheDemonstration(
         demonstration: true,
         finDeDemonstration: false,
         itineraries: boucles,
+        ...POIS_DE_ZONE_VIDES, // ceux de la zone quittée (#837)
         zoneKey: ZONE_DEMONSTRATION.cle,
         zoneLabel: ZONE_DEMONSTRATION.libelle,
         zoneError: null,
@@ -188,6 +190,7 @@ export function trancheDemonstration(
         demonstration: false,
         finDeDemonstration: false,
         itineraries: [],
+        ...POIS_DE_ZONE_VIDES,
         tracks: [],
         zoneKey: null,
         zoneLabel: null,

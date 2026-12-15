@@ -96,8 +96,12 @@ const PLAFONDS: Record<string, number> = {
     l'entonnoir du choix de zone, le seul endroit d'où tous les chemins y
     passent (§4) ; la règle elle-même vit dans `reseauDeFond.ts`. 484
     lignes.
+
+    Relevé de 485 à 487 le 15/12 (#837) : une réponse de points d'intérêt
+    arrivée après un changement de zone est jetée. La règle vit dans
+    `poisDeZone.ts` ; ici, son import et l'appel qui la consulte.
   */
-  'trancheZone.ts': 485,
+  'trancheZone.ts': 487,
   /*
     Sorti de `trancheZone.ts` le 16/09 en écrivant le GR Nord : 85 lignes.
     Le plafond laissait la place d'une troisième source (Ain, Isère — #87)
@@ -123,10 +127,10 @@ const PLAFONDS: Record<string, number> = {
   // 48 lignes : la zone restaurée au démarrage, sortie d'`appStore.ts` pour
   // y appliquer les gardes des trois autres chemins (#550).
   'restaurationDeZone.ts': 60,
-  // 19 lignes : l'état vide des points d'intérêt, nommé pour que le départ
-  // et le changement de zone soient la même règle (#837). La place d'un
-  // champ de plus, pas d'une tranche.
-  'poisDeZone.ts': 30,
+  // 41 lignes : l'état vide des points d'intérêt, que reposent tous les
+  // chemins de changement de zone, et la règle qui dit si une réponse en vol
+  // vaut encore (#837). La place d'un champ de plus, pas d'une tranche.
+  'poisDeZone.ts': 55,
   /*
     Le journal des sorties réseau (issue #178), sorti d'`appStore.ts` le
     07/09 (#445) : 113 lignes, la seule action qui était encore écrite en
