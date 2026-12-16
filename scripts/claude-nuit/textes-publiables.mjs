@@ -12,6 +12,10 @@
 import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fichierPubliable } from "../../src/core/textesDeNuit.ts";
+import { REGISTRE } from "./registre.ts";
+
+// Les noms déclarés, lus dans le registre lui-même : ni recopiés ni devinés (#841).
+const declares = new Set(REGISTRE.map((f) => f.nom));
 
 const [source, destination] = process.argv.slice(2);
 if (!source || !destination) {
@@ -24,7 +28,7 @@ const ecartes = [];
 for (const nom of existsSync(source) ? readdirSync(source) : []) {
   const chemin = join(source, nom);
   let objet = false;
-  if (fichierPubliable(nom) && lstatSync(chemin).isFile()) {
+  if (fichierPubliable(nom, declares) && lstatSync(chemin).isFile()) {
     try {
       const lu = JSON.parse(readFileSync(chemin, "utf8"));
       objet = lu !== null && typeof lu === "object" && !Array.isArray(lu);

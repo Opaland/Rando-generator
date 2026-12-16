@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PLAFOND_HEURE, PLAFOND_JOUR } from '../core/plafondClaude.ts'
 import { useCleClaude } from '../store/cleClaude.ts'
 import styles from './ReglageClaude.module.css'
 
@@ -26,7 +27,8 @@ export function ReglageClaude() {
         itinéraires balisés —, jamais une trace, une position
         ni le nom de vos fichiers, et seulement quand vous le demandez. Le
         coût, quelques centimes par texte, est à votre charge : pour le
-        protéger, au plus 10 demandes par heure et 30 par 24 heures.
+        protéger, au plus {PLAFOND_HEURE} demandes par heure et{' '}
+        {PLAFOND_JOUR} par 24 heures.
       </p>
       {cle ? (
         <div className={styles.ligne}>
