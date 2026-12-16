@@ -28,5 +28,6 @@ export const GROUPES: { id: ZoneGroup; titre: string }[] = [
   { id: 'centre-val-de-loire', titre: 'Centre-Val de Loire, par département' },
   { id: 'paca', titre: 'Provence-Alpes-Côte d’Azur, par département' },
   { id: 'bourgogne-franche-comte', titre: 'Bourgogne-Franche-Comté, par département' },
+  { id: 'ile-de-france', titre: 'Île-de-France, par département' },
   { id: 'nc', titre: 'Nouvelle-Calédonie' },
 ]

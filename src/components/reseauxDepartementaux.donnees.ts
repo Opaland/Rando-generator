@@ -2,6 +2,7 @@ import {
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_HAUTE_SAVOIE,
+  DEPARTEMENT_HAUTS_DE_SEINE,
   DEPARTEMENT_LOIRET,
   DEPARTEMENT_RHONE,
   DEPARTEMENT_SAVOIE,
@@ -17,12 +18,25 @@ import type { CreditDepartemental } from './ReseauxDepartementaux.tsx'
  * une ligne, et le septième l'a porté à son plafond de 100 lignes
  * (`plafondDesComposants.test.ts`) — après le Gers, le 08/12, qui l'avait
  * déjà dépassé. Ici, la liste peut grandir sans que le composant change.
+ *
+ * `reseau` remplace « réseau balisé du Département » quand le producteur ne
+ * dit pas que son réseau est balisé (les Hauts-de-Seine, 16/12 : la fiche
+ * parle d'« itinéraires ouverts à la randonnée », jamais de balisage).
  */
-export const TRONCONS_SANS_NOM: readonly { ou: string; credit: CreditDepartemental }[] = [
+export const TRONCONS_SANS_NOM: readonly {
+  ou: string
+  credit: CreditDepartemental
+  reseau?: string
+}[] = [
   { ou: 'Dans le Rhône', credit: DEPARTEMENT_RHONE },
   { ou: 'En Haute-Savoie', credit: DEPARTEMENT_HAUTE_SAVOIE },
   { ou: 'En Savoie', credit: DEPARTEMENT_SAVOIE },
   { ou: 'En Haute-Garonne', credit: DEPARTEMENT_HAUTE_GARONNE },
   { ou: 'Dans le Gers', credit: DEPARTEMENT_GERS },
   { ou: 'Dans le Loiret', credit: DEPARTEMENT_LOIRET },
+  {
+    ou: 'Dans les Hauts-de-Seine',
+    credit: DEPARTEMENT_HAUTS_DE_SEINE,
+    reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
 ]

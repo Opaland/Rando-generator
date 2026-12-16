@@ -168,6 +168,18 @@ export const SOURCES_PDIPR = {
     source: "Département d'Eure-et-Loir — PDIPR (chemins inscrits), Licence Ouverte 2.0",
     nom: "Eure-et-Loir",
   },
+  /*
+    Les Hauts-de-Seine, le 15/12 : le PDIPR (2019), publié par le
+    Département sur son portail en Licence Ouverte 1.0 (adresse de licence de
+    la fiche) — 1 549 LineString en WGS84 : le chemin `url`.
+  */
+  "hauts-de-seine": {
+    url:
+      "https://opendata.hauts-de-seine.fr/api/explore/v2.1/catalog/datasets/" +
+      "plan-departemental-des-itineraires-de-promenade-et-de-randonnee-pdipr/exports/geojson",
+    source: "Département des Hauts-de-Seine — PDIPR (2019), Licence Ouverte 1.0",
+    nom: "Hauts-de-Seine",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */
