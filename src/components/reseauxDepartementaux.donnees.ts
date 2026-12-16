@@ -37,6 +37,6 @@ export const TRONCONS_SANS_NOM: readonly {
   {
     ou: 'Dans les Hauts-de-Seine',
     credit: DEPARTEMENT_HAUTS_DE_SEINE,
-    reseau: 'réseau des itinéraires inscrits au plan du Département',
+    reseau: 'réseau des itinéraires que le Département y inscrit',
   },
 ]
