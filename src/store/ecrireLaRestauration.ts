@@ -41,8 +41,6 @@ export async function ecrireLaRestauration(
     persos: Itinerary[]
     declarations: ParcoursDeclare[]
   },
-  /** Les déclarations déjà là, réécrites en tête comme avant. */
-  declarationsDejaLa: ParcoursDeclare[],
 ): Promise<RestaurationEcrite> {
   if (!db) {
     return { ...neufs, interrompue: false }
@@ -62,9 +60,12 @@ export async function ecrireLaRestauration(
       await db.saveCustomItinerary(itin)
       ecrit.persos.push(itin)
     }
-    for (const declaration of declarationsDejaLa) {
-      await db.declarerParcours(declaration)
-    }
+    /*
+      Les déclarations déjà en base ne sont pas réécrites : chacune y est
+      rangée sous son itinéraire, rien ne les efface. Les réécrire, lues
+      avant les `await` ci-dessus, ramenait celle qu'on décochait pendant
+      l'import (revue globale du 12/12, #842).
+    */
     for (const declaration of neufs.declarations) {
       await db.declarerParcours(declaration)
       ecrit.declarations.push(declaration)
