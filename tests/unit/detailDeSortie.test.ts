@@ -331,4 +331,23 @@ describe('le bilan d’une sortie et la progression comptent de la même façon 
       'un bilan qui nomme un tracé perso supprimé',
     ).toBeNull()
   })
+
+  it('ne rouvre pas un bilan refermé par l’ouverture d’une zone qui contient la précédente', async () => {
+    // Revue de passage du 16/12 : `setItineraries` referme le bilan ; la
+    // nouvelle zone contenant l'ancienne, la garde par sur-ensemble laissait
+    // la réponse le rouvrir sans qu'on l'ait demandé.
+    await useAppStore.getState().init()
+    useAppStore.setState({ itineraries: [chemin(1, LAT)] as never })
+    await useAppStore.getState().importGpxFiles([sortieA(LAT)])
+    const id = useAppStore.getState().tracks[0]?.id ?? ''
+
+    const enVol = useAppStore.getState().toggleOutingDetail(id)
+    useAppStore.setState({
+      itineraries: [chemin(1, LAT), chemin(2, LAT + 0.1)] as never,
+      outingDetail: null,
+    })
+    await enVol
+
+    expect(useAppStore.getState().outingDetail).toBeNull()
+  })
 })

@@ -14,23 +14,27 @@ export interface EtatPoisDeZone {
  * démonstration : les points chargés sont ceux de l'ancienne, les garder les
  * peindrait sur la nouvelle carte (#837). Nommé plutôt qu'écrit à chaque
  * endroit (CLAUDE.md §4).
+ *
+ * Une fonction et non une constante : chaque changement de zone pose un
+ * tableau **neuf**, et c'est à ce tableau qu'une demande en vol reconnaît
+ * que la zone a changé (`chargerPoisDeLaZone`). Ni l'identité des
+ * itinéraires ni leur sur-ensemble ne le disaient : un département qui
+ * contient le GR cherché juste avant laissait passer les points de ce seul
+ * GR (revue de passage du 16/12).
  */
-export const POIS_DE_ZONE_VIDES: EtatPoisDeZone = {
-  poisZone: [],
-  poisZoneTronque: false,
-  poisZoneLoading: false,
+export function poisDeZoneVides(): EtatPoisDeZone {
+  return { poisZone: [], poisZoneTronque: false, poisZoneLoading: false }
 }
 
 /**
- * Vrai si la réponse demandée pour `demandes` vaut encore pour `affiches`.
+ * Vrai si chaque itinéraire de `demandes` est encore dans `affiches`.
  *
- * Ni l'identité du tableau ni la clé de zone ne disent « même zone » : la
- * fusion des boucles locales remplace le tableau sans changer de zone, et
- * l'arrêt de la démonstration renomme la zone sans changer d'itinéraires.
- * Ce qui compte est que **chaque** itinéraire demandé soit encore affiché :
- * une fusion (sur-ensemble) et un renommage passent, une autre zone non.
- * Une réponse jetée laisse le drapeau à qui a changé de zone, et qui l'a
- * reposé avec `POIS_DE_ZONE_VIDES`.
+ * Employée par le bilan d'une sortie (#839), qui ne nomme que des
+ * itinéraires : un bilan dont un itinéraire a disparu — démonstration
+ * quittée, tracé perso supprimé — ne se montre pas. Elle ne dit pas « même
+ * zone » : un département qui contient l'ancienne zone passe. Le bilan s'en
+ * garde en vérifiant aussi qu'il est encore ouvert, puisque `setItineraries`
+ * le referme.
  */
 export function reponseEncoreValable(
   demandes: readonly Itinerary[],
