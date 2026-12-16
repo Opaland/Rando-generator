@@ -306,6 +306,18 @@ export const DEPARTEMENT_EURE_ET_LOIR: Credit = {
   lien: 'https://data.eurelien.fr/explore/dataset/pdipr/',
 }
 
+/**
+ * Le PDIPR des Hauts-de-Seine (#87, 15/12) : les tronçons de PR et de GR,
+ * publiés par le Département sur son portail en Licence Ouverte — la 1.0,
+ * d'après l'adresse de licence de la fiche (`Licence_Ouverte.pdf` de 2014).
+ */
+export const DEPARTEMENT_HAUTS_DE_SEINE: Credit = {
+  quoi: 'Réseau balisé',
+  qui: 'Département des Hauts-de-Seine',
+  licence: 'Licence Ouverte 1.0',
+  lien: 'https://opendata.hauts-de-seine.fr/explore/dataset/plan-departemental-des-itineraires-de-promenade-et-de-randonnee-pdipr/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

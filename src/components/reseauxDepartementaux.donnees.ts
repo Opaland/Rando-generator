@@ -2,6 +2,7 @@ import {
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_HAUTE_SAVOIE,
+  DEPARTEMENT_HAUTS_DE_SEINE,
   DEPARTEMENT_LOIRET,
   DEPARTEMENT_RHONE,
   DEPARTEMENT_SAVOIE,
@@ -25,4 +26,5 @@ export const TRONCONS_SANS_NOM: readonly { ou: string; credit: CreditDepartement
   { ou: 'En Haute-Garonne', credit: DEPARTEMENT_HAUTE_GARONNE },
   { ou: 'Dans le Gers', credit: DEPARTEMENT_GERS },
   { ou: 'Dans le Loiret', credit: DEPARTEMENT_LOIRET },
+  { ou: 'Dans les Hauts-de-Seine', credit: DEPARTEMENT_HAUTS_DE_SEINE },
 ]

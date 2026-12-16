@@ -18,7 +18,7 @@ export const OVERPASS_MIRRORS = [
 const OVERPASS_TIMEOUT_MS = 180_000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -162,6 +162,14 @@ const BOURGOGNE_FRANCHE_COMTE_DEPARTEMENTS: { id: string; label: string; name: s
   { id: 'doubs', label: 'Doubs', name: 'Doubs' },
 ]
 
+/**
+ * L'Île-de-France, département par département — les Hauts-de-Seine (15/12),
+ * venus pour leur PDIPR en Licence Ouverte 1.0.
+ */
+const ILE_DE_FRANCE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'hauts-de-seine', label: 'Hauts-de-Seine', name: 'Hauts-de-Seine' },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -224,6 +232,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'bourgogne-franche-comte' as const,
+  })),
+  ...ILE_DE_FRANCE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'ile-de-france' as const,
   })),
   {
     id: 'nouvelle-caledonie',

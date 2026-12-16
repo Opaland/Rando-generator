@@ -287,3 +287,6 @@ ne s'efface pas (CLAUDE.md §4bis).
   hook de commit (édition **et** commit dans le même appel, l'import posé
   par l'étape d'avant pas encore utilisé) → éditer dans un appel, committer
   dans le suivant.
+- 2026-12-15 — Hauts-de-Seine — une fiche dit « Licence Ouverte (Etalab) »
+  sans version → lire son `license_url` : l'adresse du PDF (2014 =
+  1.0, 2017 = 2.0) tranche, sans rien inventer.
