@@ -171,9 +171,15 @@ export function texteAMontrer(
  * l'application, sans CSP — GitHub Pages n'envoie aucun en-tête — et
  * pourrait lire ses données (revue du 07/12).
  * Appelée par le déploiement et par le job `publier`, via
- * `scripts/claude-nuit/textes-publiables.mjs`.
+ * `scripts/claude-nuit/textes-publiables.mjs`, qui lui passe les noms du
+ * registre. Avant #841, seule la forme du nom était vérifiée : registre
+ * vide, un pirate.json partait sur le site.
  */
-export function fichierPubliable(nomDeFichier: string): boolean {
+export function fichierPubliable(
+  nomDeFichier: string,
+  nomsDeclares: ReadonlySet<string>,
+): boolean {
   const m = /^(.+)\.json$/.exec(nomDeFichier)
-  return m?.[1] !== undefined && nomDeFonctionValide(m[1])
+  const nom = m?.[1]
+  return nom !== undefined && nomDeFonctionValide(nom) && nomsDeclares.has(nom)
 }

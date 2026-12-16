@@ -15,7 +15,16 @@ export const OVERPASS_MIRRORS = [
   'https://overpass.kumi.systems/api/interpreter',
 ] as const
 
-const OVERPASS_TIMEOUT_MS = 180_000
+export const OVERPASS_TIMEOUT_MS = 180_000
+/**
+ * Le pire chargement d'une zone : le délai épuisé sur chacun des miroirs,
+ * essayés l'un après l'autre. Nommé pour que l'attente du focus
+ * (`src/lib/focusSuivant.ts`) en dérive au lieu de le recopier (#841).
+ */
+export const PIRE_ATTENTE_OVERPASS_MS =
+  OVERPASS_TIMEOUT_MS * OVERPASS_MIRRORS.length
+/** Le délai demandé au serveur dans la requête : celui qu'on lui accorde. */
+const DELAI_SERVEUR_S = OVERPASS_TIMEOUT_MS / 1000
 
 /** Regroupement des zones dans l'UI. */
 export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nc'
@@ -301,7 +310,7 @@ export function buildZoneQuery(zoneId: string): string {
     throw new OverpassError(`Zone inconnue : ${zoneId}`)
   }
   const areas = zone.areaSelectors.map((s) => `  ${s};`).join('\n')
-  return `[out:json][timeout:180];
+  return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
 (
 ${areas}
 )->.zone;
@@ -344,7 +353,7 @@ export function buildRefQuery(ref: string): string {
     // l'espace de « GR 20 » devient optionnel, pour trouver « GR20 ».
     .replace(/\s+/g, ' ?')
   const escaped = echapperQL(litteral)
-  return `[out:json][timeout:180];
+  return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
 area["ISO3166-1"="FR"]["admin_level"="2"]->.fr;
 relation${ROUTE_FILTER}["ref"~"^${escaped}$",i](area.fr)->.itineraires;
 ${SORTIE_AVEC_TAGS}`
@@ -373,7 +382,7 @@ export function buildAroundQuery(
   radiusMeters: number = RAYON_AUTOUR_METERS,
 ): string {
   const [lon, lat] = center
-  return `[out:json][timeout:180];
+  return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
 relation${ROUTE_FILTER}(around:${String(Math.round(radiusMeters))},${lat.toFixed(6)},${lon.toFixed(6)})->.itineraires;
 ${SORTIE_AVEC_TAGS}`
 }

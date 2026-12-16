@@ -110,13 +110,24 @@ describe('journalApresArret', () => {
 
 describe('fichierPubliable', () => {
   it("ne laisse passer qu'un fichier de textes nommé par une fonction (revue du 07/12)", () => {
-    expect(fichierPubliable('gr-en-etapes.json')).toBe(true)
-    expect(fichierPubliable('x.html')).toBe(false)
-    expect(fichierPubliable('x.js')).toBe(false)
-    expect(fichierPubliable('journal.json')).toBe(false)
-    expect(fichierPubliable('.json')).toBe(false)
-    expect(fichierPubliable('a.json.html')).toBe(false)
-    expect(fichierPubliable('A.json')).toBe(false)
+    const tous = new Set(['gr-en-etapes', 'x', 'journal', 'a', 'A', 'a.json'])
+    expect(fichierPubliable('gr-en-etapes.json', tous)).toBe(true)
+    expect(fichierPubliable('x.html', tous)).toBe(false)
+    expect(fichierPubliable('x.js', tous)).toBe(false)
+    expect(fichierPubliable('journal.json', tous)).toBe(false)
+    expect(fichierPubliable('.json', tous)).toBe(false)
+    expect(fichierPubliable('a.json.html', tous)).toBe(false)
+    expect(fichierPubliable('A.json', tous)).toBe(false)
+  })
+
+  it('refuse un nom bien formé que le registre ne déclare pas (#841)', () => {
+    /*
+      Mesuré par la revue globale du 12/12 : registre vide, un pirate.json
+      partait sur le site. Trois commentaires disaient « nommé par une
+      fonction déclarée » ; seule la forme du nom était vérifiée (§4bis).
+    */
+    expect(fichierPubliable('pirate.json', new Set())).toBe(false)
+    expect(fichierPubliable('pirate.json', new Set(['gr-en-etapes']))).toBe(false)
   })
 })
 
