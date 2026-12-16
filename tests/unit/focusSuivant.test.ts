@@ -1,6 +1,15 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach } from 'vitest'
-import { fermerEnRendantLeFocus, focusableSuivant } from '../../src/lib/focusSuivant.ts'
+import {
+  ATTENTE_MAX_MS,
+  fermerEnRendantLeFocus,
+  focusableSuivant,
+} from '../../src/lib/focusSuivant.ts'
+import {
+  OVERPASS_MIRRORS,
+  OVERPASS_TIMEOUT_MS,
+  PIRE_ATTENTE_OVERPASS_MS,
+} from '../../src/core/overpass.ts'
 
 /**
  * Issue #658 — « Compris » et « Quitter la démonstration » disparaissent avec
@@ -138,5 +147,19 @@ describe('fermerEnRendantLeFocus', () => {
     finir()
     await attendre()
     expect(document.activeElement?.id).toBe('avant')
+  })
+})
+
+describe('l’attente du focus couvre le pire chargement d’Overpass (#841)', () => {
+  it('dure au moins le délai d’Overpass sur chacun de ses miroirs', () => {
+    /*
+      Mesuré par la revue globale du 12/12 : 300 s d'attente contre deux
+      miroirs de 180 s chacun, soit 360 s. Le commentaire disait « cinq
+      minutes couvrent ce pire cas », et il avait tort de 60 s.
+    */
+    expect(ATTENTE_MAX_MS).toBeGreaterThanOrEqual(PIRE_ATTENTE_OVERPASS_MS)
+    expect(PIRE_ATTENTE_OVERPASS_MS).toBe(
+      OVERPASS_TIMEOUT_MS * OVERPASS_MIRRORS.length,
+    )
   })
 })
