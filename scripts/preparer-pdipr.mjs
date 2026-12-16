@@ -30,6 +30,8 @@
     npm run pdipr -- eure-et-loir
                              (depuis le 14/12 : l'export GeoJSON du portail
                              du Département)
+    npm run pdipr -- hauts-de-seine
+                             (depuis le 15/12 : même chemin)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de
   diffusion de son jeu (`retenir`, `core/pdipr.ts`) : seules les boucles que

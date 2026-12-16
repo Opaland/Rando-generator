@@ -7,6 +7,7 @@ import {
   DEPARTEMENT_ALLIER,
   DEPARTEMENT_DOUBS,
   DEPARTEMENT_EURE_ET_LOIR,
+  DEPARTEMENT_HAUTS_DE_SEINE,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_LOIRET,
@@ -192,6 +193,15 @@ const EMPRISE_DOUBS: Emprise = { ouest: 5.65, est: 6.98, sud: 46.66, nord: 47.46
 const EMPRISE_EURE_ET_LOIR: Emprise = { ouest: 0.72, est: 1.91, sud: 47.91, nord: 48.97 }
 
 /**
+ * L'emprise des Hauts-de-Seine, à environ 5 km près.
+ *
+ * Mesurée le 15/12 sur l'export GeoJSON du portail du Département (WGS84) :
+ * les 1 549 lignes s'étendent de 2,137 à 2,336° E et de 48,740 à 48,949° N,
+ * toutes valides. Garde, pas filtre.
+ */
+const EMPRISE_HAUTS_DE_SEINE: Emprise = { ouest: 2.07, est: 2.41, sud: 48.69, nord: 49.0 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -225,7 +235,7 @@ interface JeuPdipr {
  * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
  * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
  * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12 ;
- * l'Eure-et-Loir depuis le 14/12.
+ * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -396,6 +406,20 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-eure-et-loir.json',
     emprise: EMPRISE_EURE_ET_LOIR,
     credit: DEPARTEMENT_EURE_ET_LOIR,
+  },
+  /*
+    Les Hauts-de-Seine depuis le 15/12 : le PDIPR mis à jour en 2019, 1 549
+    tronçons de PR et de GR (« 480 kilomètres de randonnées pédestres,
+    équestres ou cyclistes », dit la fiche). Trois champs disent la pratique
+    (`pdipr_pieton` : 1 266 oui, `pdipr_cavalier` : 319, `pdipr_cyclable` :
+    230) ; tous montrés, comme les boucles VTT et équestres du Puy-de-Dôme
+    (Cédric, 18/11). Un seul tronçon les a tous à « Non » : montré aussi, et
+    signalé à Cédric.
+  */
+  'hauts-de-seine': {
+    fichier: 'data/pdipr-hauts-de-seine.json',
+    emprise: EMPRISE_HAUTS_DE_SEINE,
+    credit: DEPARTEMENT_HAUTS_DE_SEINE,
   },
 }
 

@@ -12,6 +12,7 @@ import jeuLoiret from '../../public/data/pdipr-loiret.json?raw'
 import jeuAlpesDeHauteProvence from '../../public/data/pdipr-alpes-de-haute-provence.json?raw'
 import jeuDoubs from '../../public/data/pdipr-doubs.json?raw'
 import jeuEureEtLoir from '../../public/data/pdipr-eure-et-loir.json?raw'
+import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
 import { parseGrNordGeoJSON } from '../../src/core/grNord.ts'
@@ -696,5 +697,38 @@ describe('le jeu embarqué de l’Eure-et-Loir', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département d'Eure-et-Loir.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué des Hauts-de-Seine', () => {
+  /*
+    L'export GeoJSON du portail du Département (WGS84, LO 1.0), le 15/12 :
+    1 549 tronçons, que la préparation rassemble en un seul MultiLineString.
+    L'emprise dit qu'aucun point n'a été lu de travers.
+  */
+  const brut = JSON.parse(jeuHautsDeSeine) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('hauts-de-seine')
+    expect(jeu, 'la zone Hauts-de-Seine ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 1 549 tronçons du producteur', () => {
+    expect(lire().features).toHaveLength(1549)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département des Hauts-de-Seine.*Licence Ouverte 1\.0/)
   })
 })
