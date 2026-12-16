@@ -184,8 +184,8 @@ ferme n'a aucune raison de rouvrir ce fichier.*
 *La ligne de Léa est différente, et une première version de cette
 correction (mergée puis revue) le disait mal : **#87 reste ouverte**
 aujourd'hui — son objet réel est d'intégrer les PDIPR d'autres
-départements (Rhône bloqué par #20, Loire et Ardèche sans source
-identifiée), pas seulement l'attribution. Seule la moitié « attribution »
+départements (Loire et Ardèche sans source identifiée ; le Rhône, qui
+attendait #20, est livré depuis — #664), pas seulement l'attribution. Seule la moitié « attribution »
 de la plainte de Léa est vérifiée résolue ci-dessus ; l'autre moitié —
 « sa couche n'est pas distinguée comme source institutionnelle » dans la
 liste « Mes itinéraires » — reste ouverte : l'itinéraire importé porte

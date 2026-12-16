@@ -25,7 +25,9 @@ import {
  * ## Pourquoi pas des itinéraires
  *
  * Le jeu de l'Isère (Licence Ouverte 2.0, © Département de l'Isère) compte
- * 16 862 tronçons « poteau à poteau », mesuré le 18/10 sur l'export réel :
+ * 16 862 tronçons « poteau à poteau », mesuré le 18/10 sur l'export réel
+ * (le fichier livré, `public/data/pdipr-isere.json`, porte 15 313 lignes,
+ * mesuré le 16/12 ; l'écart n'est pas expliqué) :
  * chacun ne porte qu'une géométrie et le nom de sa collectivité
  * gestionnaire — ni nom de parcours, ni ref GR/PR, ni réseau. Les boucles de
  * la Métropole (`core/boucles.ts`) deviennent des itinéraires parce que

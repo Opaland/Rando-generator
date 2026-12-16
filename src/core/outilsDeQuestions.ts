@@ -6,7 +6,9 @@ import type { CompletionResult, Itinerary, Track } from './types.ts'
 /**
  * Les questions sur ses sorties (issue #673, troisième usage).
  *
- * Claude ne reçoit **jamais** les sorties. Il reçoit la question, et peut
+ * Claude ne reçoit jamais une trace ni la liste des sorties — seulement ce
+ * que `plus_longues` en dit : le mois, la longueur et le dénivelé de cinq
+ * sorties au plus (revue globale du 12/12, #840). Il reçoit la question, et peut
  * appeler ces fonctions, qui calculent ici, dans le navigateur, et ne
  * rendent que des totaux : sorties, kilomètres, dénivelé, par année, par
  * mois, par zone prédéfinie ; les plus longues sorties, sans nom ni jour ;
