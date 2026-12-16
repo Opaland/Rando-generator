@@ -1,3 +1,5 @@
+import { PIRE_ATTENTE_OVERPASS_MS } from '../core/overpass.ts'
+
 /**
  * L'élément que le clavier atteindrait juste après `element`, hors de lui —
  * ou `null`.
@@ -86,14 +88,16 @@ export function fermerEnRendantLeFocus(
 }
 
 /**
- * Combien de temps attendre au plus. **Jugement**, pas mesure : le choix de
- * zone annonce lui-même « jusqu'à 3 minutes selon la charge des serveurs »
- * (`ZonePicker.tsx`), et le repli sur le second serveur peut s'y ajouter ;
- * cinq minutes couvrent ce pire cas annoncé. La première version disait
- * « une trentaine de secondes » et s'arrêtait à 60 — avant la fin d'un
- * chargement lent (revue du 09/12). Ne change aucun calcul (§2).
+ * Combien de temps attendre au plus : le pire chargement d'Overpass — son
+ * délai épuisé sur chacun des miroirs —, plus une minute pour lire la
+ * réponse et peindre la zone. La minute est un **jugement**, pas une
+ * mesure ; elle ne change aucun calcul (§2).
+ *
+ * Dérivé plutôt qu'écrit : la valeur en dur, 300 s, avait été posée en
+ * croyant couvrir ce pire cas, qui fait 360 s (revue globale du 12/12,
+ * #841). La première version s'arrêtait même à 60 s (revue du 09/12).
  */
-const ATTENTE_MAX_MS = 300_000
+export const ATTENTE_MAX_MS = PIRE_ATTENTE_OVERPASS_MS + 60_000
 
 /** La cible repérée par un sélecteur. */
 export const parSelecteur = (selecteur: string) => (): HTMLElement | null =>
