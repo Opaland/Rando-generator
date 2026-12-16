@@ -475,14 +475,14 @@ describe('importerSauvegarde', () => {
     )
 
     /*
-      Les déclarations enregistrées en base sont **toutes** celles du
-      résultat fusionné (7 et 8 les locales, 9 la nouvelle) — pas seulement
-      les neuves : `declaresFusionnes` est réécrit en entier à chaque
-      import. Avec `.every` à la place de `.some`, 7 serait réenregistrée
-      en double (la garde ne l'exclurait plus, puisque la liste locale a un
-      second élément, 8, qui ne correspond pas).
+      Seule la nouvelle, 9, est écrite. 7 et 8 sont déjà en base, rangées
+      sous leur itinéraire : jusqu'à #842 elles étaient réécrites, lues
+      avant les `await` de l'import, et une déclaration décochée pendant ce
+      temps revenait au rechargement. Avec `.every` à la place de `.some`,
+      7 serait réenregistrée (la garde ne l'exclurait plus, puisque la liste
+      locale a un second élément, 8, qui ne correspond pas) : [7, 9].
     */
-    expect(declarationsEnregistrees.sort()).toEqual([7, 8, 9])
+    expect(declarationsEnregistrees.sort()).toEqual([9])
   })
 
   it('dit ce que la fusion a rapporté, même quand c’est rien', async () => {

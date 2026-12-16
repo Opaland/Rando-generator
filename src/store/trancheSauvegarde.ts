@@ -203,7 +203,6 @@ export function trancheSauvegarde(
       const ecrit = await ecrireLaRestauration(
         db,
         { traces: neufsTraces, persos: neufsPersos, declarations: neufsDeclares },
-        avant.parcoursDeclares,
       )
 
       /*
