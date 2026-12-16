@@ -584,6 +584,35 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    Les Hauts-de-Seine, le 15/12 : le PDIPR du Département (2019), Licence
+    Ouverte 1.0, 1 549 tronçons.
+  */
+  it('désigne le jeu des Hauts-de-Seine pour leur zone', () => {
+    const jeu = jeuPdiprPour('hauts-de-seine')
+    expect(jeu?.fichier).toBe('data/pdipr-hauts-de-seine.json')
+    expect(jeu?.credit.qui).toBe('Département des Hauts-de-Seine')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 1.0')
+  })
+
+  it('garde dans l’emprise des Hauts-de-Seine les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('hauts-de-seine')
+    expect(jeu).not.toBeNull()
+    // Relevés le 15/12 sur l'export, avant simplification : le plus au sud,
+    // au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [2.2754, 48.73956],
+      [2.30641, 48.94916],
+      [2.13688, 48.86769],
+      [2.33629, 48.93481],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [2.25, 48.85]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

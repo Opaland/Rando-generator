@@ -170,6 +170,20 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    Les Hauts-de-Seine, le 15/12 : venus pour leur PDIPR (Licence Ouverte
+    1.0), ils ouvrent un groupe Île-de-France. Leur limite OSM est la
+    relation 7449, `admin_level=6`, mesurée sur Nominatim avant ce test.
+  */
+  it('propose les Hauts-de-Seine dans un groupe Île-de-France', () => {
+    const zone = ZONES.find((z) => z.id === 'hauts-de-seine')
+    expect(zone?.group).toBe('ile-de-france')
+    expect(zone?.label).toBe('Hauts-de-Seine')
+    const q = buildZoneQuery('hauts-de-seine')
+    expect(q).toContain('"name"="Hauts-de-Seine"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)
