@@ -34,14 +34,21 @@
 
 /**
  * Ce que les navigateurs ignorent dans un `href`, et qu'une expression
- * régulière naïve prend pour du contenu.
+ * régulière naïve prend pour du contenu — selon la norme URL du WHATWG :
  *
- * Espaces, tabulations, retours ligne et caractères de contrôle : `" java\u0009
- * script:…"` s'exécute chez eux et ne commence pas par « javascript » pour
- * une regex. On les retire avant d'examiner le schéma, pas par confort.
+ * - tabulations et retours à la ligne, **où qu'ils soient** : `java\u0009
+ *   script:…` s'exécute chez eux et ne commence pas par « javascript » pour
+ *   une regex ;
+ * - espaces et caractères de contrôle, **aux deux bouts seulement**. À
+ *   l'intérieur, le navigateur les encode : retirer l'espace de
+ *   `Fiche boucle 3.pdf` menait à une page 404 (revue globale du 12/12,
+ *   #842).
+ *
+ * On les retire avant d'examiner le schéma, pas par confort.
  */
+const IGNORES_PARTOUT = /[\t\n\r]/g
 // eslint-disable-next-line no-control-regex -- ce sont précisément eux qu'on retire
-const IGNORES_PAR_LE_NAVIGATEUR = /[\u0000-\u0020\u007f]/g
+const IGNORES_AUX_BOUTS = /^[\u0000-\u0020\u007f]+|[\u0000-\u0020\u007f]+$/g
 
 /**
  * L'adresse si elle est sûre à poser dans un `href`, `null` sinon.
@@ -53,7 +60,9 @@ const IGNORES_PAR_LE_NAVIGATEUR = /[\u0000-\u0020\u007f]/g
  */
 export function lienSortant(url: string | null | undefined): string | null {
   if (typeof url !== 'string') return null
-  const propre = url.replace(IGNORES_PAR_LE_NAVIGATEUR, '')
+  const propre = url
+    .replace(IGNORES_PARTOUT, '')
+    .replace(IGNORES_AUX_BOUTS, '')
   if (propre === '') return null
   return /^https?:\/\//i.test(propre) ? propre : null
 }

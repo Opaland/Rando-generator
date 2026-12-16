@@ -74,4 +74,23 @@ describe('lienSortant', () => {
     expect(lienSortant(' https://refuge.example/\n')).toBe('https://refuge.example/')
     expect(lienSortant('\thttp://exemple.fr')).toBe('http://exemple.fr')
   })
+
+  /**
+   * Revue globale du 12/12 (#842) : tous les espaces étaient retirés, ceux
+   * de l'intérieur compris. Un navigateur ne retire que ceux des deux bouts,
+   * et encode les autres : `Fiche boucle 3.pdf` devenait `Ficheboucle3.pdf`,
+   * une page 404.
+   */
+  it('garde les espaces intérieurs d’une adresse', () => {
+    expect(lienSortant('https://data.exemple.fr/Fiche boucle 3.pdf')).toBe(
+      'https://data.exemple.fr/Fiche boucle 3.pdf',
+    )
+  })
+
+  it('retire encore tabulations et retours à la ligne, où qu’ils soient', () => {
+    // Le navigateur les retire partout (WHATWG URL) : `java\tscript:` est
+    // `javascript:` pour lui, et doit l'être pour la garde.
+    expect(lienSortant('java\tscript:alert(1)')).toBeNull()
+    expect(lienSortant('https://exem\nple.fr/a')).toBe('https://exemple.fr/a')
+  })
 })
