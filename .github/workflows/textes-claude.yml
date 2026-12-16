@@ -7,9 +7,10 @@
 #
 #   - `plafond` : 10 passages par jour pour toute la clé (#724), sans clé ;
 #   - `ecrire` : lit la branche `donnees-claude` (textes et journal des
-#     dépenses), appelle Claude (`scripts/claude-nuit.mjs`, 0,50 $ par
-#     jour au plus), et rend les deux en artefact — lecture seule sur le
-#     dépôt ;
+#     dépenses), appelle Claude (`scripts/claude-nuit.mjs`, plus aucun
+#     appel une fois 0,50 $ dépensés dans la journée : le dernier peut
+#     dépasser de son propre coût), et rend les deux en artefact — lecture
+#     seule sur le dépôt ;
 #   - `publier` : sans clé, pousse l'artefact sur `donnees-claude` et
 #     relance le déploiement, qui copie ces fichiers dans le site.
 #

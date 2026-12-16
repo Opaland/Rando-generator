@@ -101,6 +101,11 @@ Deux points non négociables :
   s'annonce, comme le reste ;
 - **la position ne quitte jamais l'appareil**, y compris en enregistrement.
 
+Une exception à « rien ne sort », nommée ici parce qu'elle est voulue :
+**Claude** (#673, #794). À la demande et avec la clé de chacun, partent une
+question, des totaux et des noms publics — jamais une trace ni une
+position ; la nuit, avec la clé du dépôt, seulement des faits publics.
+
 Reste de ce jalon, et rien d'autre :
 
 - **la séance de mesure de batterie** (`docs/PROTOCOLE_BATTERIE.md`). Deux
@@ -181,7 +186,8 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
 
 - **#87 — les PDIPR ouverts des départements.** **Isère livrée le 18/10**
   (`ed3c871`), en **réseau de fond** et non en itinéraires : ses 16 862
-  tronçons n'ont ni nom ni ref, Cédric a tranché qu'on les montre sans les
+  tronçons (dans l'export ; 15 313 lignes dans le fichier livré, mesuré le
+  16/12 — l'écart n'est pas expliqué) n'ont ni nom ni ref, Cédric a tranché qu'on les montre sans les
   compter. Les 2 102 de Grenoble-Alpes Métropole sont écartés, l'export
   les plaçant au large de l'Afrique. Restent :
   - **Ain** — **livré le 21/10** (`538e412`, #574), en réseau de fond lui
@@ -300,7 +306,7 @@ les jalons 4 et 5 ci-dessous restent à jour de ce qui est encore ouvert.
 
 ## Comment on avance, rappel court
 
-Le protocole complet est dans `CLAUDE.md` — dix règles, chacune née d'un raté
+Le protocole complet est dans `CLAUDE.md` — des règles numérotées, chacune née d'un raté
 daté. Les trois qui coûtent le plus cher quand on les oublie :
 
 1. **Un test qui ne peut pas échouer ne prouve rien.** Retirer le correctif,
