@@ -193,12 +193,13 @@ describe('une réponse arrivée après un changement de zone (#837)', () => {
       // L’utilisateur ouvre une autre zone, qui lance sa propre demande —
       // écrit à même l’état, comme le ferait `setItineraries` du magasin.
       lire().itineraries = [{ ...itineraire(), osmRelationId: 2 }]
+      lire().poisZone = []
       lire().poisZoneLoading = true
 
       rendre([{ id: 1, kind: 'water', lon: 4.5, lat: 45.4 }])
       await enVol
 
-      expect(lire().poisZone, 'les points de l’ancienne zone').toBeUndefined()
+      expect(lire().poisZone, 'les points de l’ancienne zone').toEqual([])
       expect(
         lire().poisZoneLoading,
         'le drapeau appartient à la demande de la nouvelle zone',
@@ -231,6 +232,37 @@ describe('une réponse arrivée après un changement de zone (#837)', () => {
 
       expect(lire().poisZone).toHaveLength(1)
       expect(lire().poisZoneLoading, 'le drapeau doit retomber').toBe(false)
+    } finally {
+      reponseRetenue.promesse = null
+    }
+  })
+
+  it('est jetée quand la nouvelle zone contient tous les itinéraires de l’ancienne', async () => {
+    /*
+      Revue de passage du 16/12 : la garde par sur-ensemble laissait passer
+      la réponse d'un seul GR (une référence cherchée) sur le département
+      ouvert ensuite, qui le contient. Les points de ce seul couloir
+      devenaient ceux de toute la zone.
+    */
+    let rendre: (pois: unknown[]) => void = () => {}
+    reponseRetenue.promesse = new Promise((r) => {
+      rendre = r
+    })
+    try {
+      const gr = itineraire()
+      const { actions, lire } = tranche({ itineraries: [gr], poisZone: [] })
+      const enVol = actions.chargerPoisDeLaZone()
+
+      // `setItineraries` d'une autre zone, qui contient le GR.
+      lire().itineraries = [gr, { ...itineraire(), osmRelationId: 2 }]
+      lire().poisZone = []
+      lire().poisZoneLoading = true
+
+      rendre([{ id: 1, kind: 'water', lon: 4.5, lat: 45.4 }])
+      await enVol
+
+      expect(lire().poisZone, 'les points du seul GR').toEqual([])
+      expect(lire().poisZoneLoading).toBe(true)
     } finally {
       reponseRetenue.promesse = null
     }

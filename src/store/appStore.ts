@@ -62,7 +62,7 @@ import {
   type ActionsTrace,
   type EtatTrace,
 } from './trancheTrace.ts'
-import { POIS_DE_ZONE_VIDES, reponseEncoreValable } from './poisDeZone.ts'
+import { poisDeZoneVides, reponseEncoreValable } from './poisDeZone.ts'
 import { apparierReseauEtPersos } from './apparierReseauEtPersos.ts'
 import {
   FICHE_FERMEE,
@@ -502,7 +502,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       // par la carte tant qu'on ne le retire pas (#451).
       ...TRACE_PERIMEE,
       // Les points d'intérêt chargés sont ceux de l'ancienne zone (#837).
-      ...POIS_DE_ZONE_VIDES,
+      ...poisDeZoneVides(),
       zoneKey,
       zoneLabel,
       itineraries,
@@ -582,7 +582,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     itineraries: [],
     zoneFetchedAt: null,
     zoneLoading: false,
-    ...POIS_DE_ZONE_VIDES,
+    ...poisDeZoneVides(),
     zoneLoadStage: null,
     zoneLoadBytes: 0,
     zoneError: null,
@@ -889,11 +889,13 @@ export const useAppStore = create<AppState>()((set, get) => {
       // nomme des itinéraires qui ne sont plus à l'écran (#839).
       if (sequence !== outingSequence) return
       const etat = get()
+      // Refermé entre-temps — une autre zone ouverte (#839, 16/12).
+      if (etat.outingDetail?.trackId !== trackId) return
       const demandes = [...itineraries, ...customItineraries]
       const affiches = [...etat.itineraries, ...etat.customItineraries]
       if (!reponseEncoreValable(demandes, affiches)) {
         // La démonstration change de zone sans refermer le bilan (#839).
-        if (etat.outingDetail?.trackId === trackId) set({ outingDetail: null })
+        set({ outingDetail: null })
         return
       }
       const resultats = [...result.results, ...(customResult?.results ?? [])]
