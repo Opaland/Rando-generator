@@ -709,8 +709,9 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
 - **Les textes de la nuit** (flux « Textes de la nuit », #794) : chaque nuit,
   Claude écrit des textes sur des faits **publics** — un itinéraire balisé,
   ses étapes, une zone —, jamais sur rien d'un utilisateur, avec la clé du
-  dépôt et sur `main` seulement, dans la limite de **0,50 $ par jour**
-  (décision du 04/12). Seules les fonctions déclarées dans
+  dépôt et sur `main` seulement, et plus aucun appel une fois
+  **0,50 $ par jour** dépensés — le dernier appel peut dépasser de son
+  propre coût (décision du 04/12). Seules les fonctions déclarées dans
   `scripts/claude-nuit/registre.ts` écrivent ; un texte n'est publié que si
   chacun de ses nombres vient des faits, et l'application ne l'affichera
   qu'après l'avoir revérifié contre les faits qu'elle calcule, pour l'objet

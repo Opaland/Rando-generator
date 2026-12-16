@@ -26,7 +26,7 @@ export function ReglageClaude() {
         des noms publics — kilomètres, dénivelé, zones prédéfinies traversées,
         itinéraires balisés —, jamais une trace, une position
         ni le nom de vos fichiers, et seulement quand vous le demandez. Le
-        coût, quelques centimes par texte, est à votre charge : pour le
+        coût, estimé à quelques centimes par texte, est à votre charge : pour le
         protéger, au plus {PLAFOND_HEURE} demandes par heure et{' '}
         {PLAFOND_JOUR} par 24 heures.
       </p>
