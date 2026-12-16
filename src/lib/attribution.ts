@@ -312,7 +312,8 @@ export const DEPARTEMENT_EURE_ET_LOIR: Credit = {
  * d'après l'adresse de licence de la fiche (`Licence_Ouverte.pdf` de 2014).
  */
 export const DEPARTEMENT_HAUTS_DE_SEINE: Credit = {
-  quoi: 'Réseau balisé',
+  // Pas « Réseau balisé » : la fiche ne parle jamais de balisage.
+  quoi: 'Itinéraires inscrits',
   qui: 'Département des Hauts-de-Seine',
   licence: 'Licence Ouverte 1.0',
   lien: 'https://opendata.hauts-de-seine.fr/explore/dataset/plan-departemental-des-itineraires-de-promenade-et-de-randonnee-pdipr/',

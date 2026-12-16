@@ -62,8 +62,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   Alpes-de-Haute-Provence © Département des Alpes-de-Haute-Provence (Licence
   Ouverte 2.0, PDIPR, sélection 2018) et sentiers inscrits du Doubs ©
   Département du Doubs (ODbL, PDIPR) et chemins inscrits d'Eure-et-Loir ©
-  Département d'Eure-et-Loir (Licence Ouverte 2.0, PDIPR) et réseau
-  balisé des Hauts-de-Seine © Département des Hauts-de-Seine (Licence
+  Département d'Eure-et-Loir (Licence Ouverte 2.0, PDIPR) et itinéraires
+  inscrits des Hauts-de-Seine © Département des Hauts-de-Seine (Licence
   Ouverte 1.0, PDIPR 2019), dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
