@@ -224,6 +224,12 @@ export async function lireReponse(zone, texte) {
   }
   const brut = JSON.parse(texte);
   if (SOURCES_PDIPR[zone].projection === "Lambert-93") {
+    // La projection est déclarée à la main : si le producteur republie
+    // autrement, on le dit plutôt que de reprojeter ce qui n'en a pas besoin.
+    const crs = String(brut?.crs?.properties?.name ?? "");
+    if (!/EPSG:{1,2}2154$/.test(crs)) {
+      throw new Error(`${zone} : Lambert-93 attendu, le fichier déclare « ${crs || "aucun crs"} »`);
+    }
     const { collectionLambert93VersWgs84 } = await import("../src/core/lambert93.ts");
     return collectionLambert93VersWgs84(brut);
   }
