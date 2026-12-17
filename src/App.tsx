@@ -119,6 +119,8 @@ function App() {
   const hasCustomData = useAppStore((s) => s.customItineraries.length > 0)
   const hasTracks = useAppStore((s) => s.tracks.length > 0)
   const zoneLoading = useAppStore((s) => s.zoneLoading)
+  // Des objectifs se montrent sans zone (#764) : l'onglet n'est pas vide.
+  const aucunObjectif = useAppStore((s) => s.objectifs.length === 0)
   /**
    * Le pourcentage global, ou `null` quand il n'y a rien à mesurer.
    *
@@ -545,8 +547,10 @@ function App() {
             {filtrage &&
               ongletActif === 'progression' &&
               !hasZoneData &&
-              !zoneLoading && (
+              !zoneLoading &&
+              aucunObjectif && (
                 <ProgressionSansZone
+                  zoneChoisie={zoneKey !== null}
                   onChoisirUneZone={() => {
                     changerDOnglet('carte')
                   }}
