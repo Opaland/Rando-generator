@@ -135,6 +135,10 @@ const PLAFONDS: Record<string, number> = {
   // progression et le bilan d'une sortie partagent (#839, §4ter). La place
   // d'une option, pas d'une tranche.
   'apparierReseauEtPersos.ts': 45,
+  // 112 lignes, dont la moitié en commentaire de champ : les filtres de
+  // « Trouver une sortie », sortis des `useState` de la liste pour survivre
+  // à un changement d'onglet (#761). La place d'un filtre, pas d'une tranche.
+  'filtresDeSortie.ts': 130,
   /*
     Le journal des sorties réseau (issue #178), sorti d'`appStore.ts` le
     07/09 (#445) : 113 lignes, la seule action qui était encore écrite en
