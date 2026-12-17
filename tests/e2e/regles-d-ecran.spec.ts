@@ -177,6 +177,13 @@ const ETATS = [
     c'est l'état que la sonde aurait dû avoir (§6quinquies).
   */
   'tracé ouvert',
+  /*
+    #764 : sans zone, l'onglet « Progression » montre une phrase et un
+    bouton qui mène au choix de zone. Aucun des onze états précédents ne
+    l'ouvrait sans zone — tous chargent le Pilat d'abord (relecture adverse
+    du 17/12, §6quinquies).
+  */
+  'progression sans zone',
 ] as const
 type Etat = (typeof ETATS)[number]
 
@@ -230,6 +237,18 @@ async function atteindre(
   await page.goto('/')
   await fermerLeGuide(page)
   if (etat === 'accueil') return
+  if (etat === 'progression sans zone') {
+    if (compact) await ouvrirOnglet(page, 'progression')
+    /*
+      La phrase n'existe qu'en disposition compacte (≤ 800 px) : à 1024, la
+      tablette est tactile mais a le panneau, où le choix de zone est déjà
+      là. On prouve qu'on mesure bien l'état voulu là où il existe.
+    */
+    if ((page.viewportSize()?.width ?? 0) <= 800) {
+      await expect(page.getByTestId('progression-sans-zone')).toBeVisible()
+    }
+    return
+  }
 
   /*
     Le réglage se pose **avant** de charger quoi que ce soit. L'ordre n'est

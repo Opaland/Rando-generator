@@ -1,0 +1,10 @@
+.vide {
+  display: grid;
+  gap: var(--espace-3);
+  justify-items: start;
+  padding: var(--espace-4) 0;
+}
+
+.texte {
+  margin: 0;
+}

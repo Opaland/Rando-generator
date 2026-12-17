@@ -14,6 +14,7 @@ import { CustomItineraries } from './components/CustomItineraries.tsx'
 import { Dashboard } from './components/Dashboard.tsx'
 import { DemarrerRapide } from './components/DemarrerRapide.tsx'
 import { EmptyState } from './components/EmptyState.tsx'
+import { ProgressionSansZone } from './components/ProgressionSansZone.tsx'
 import { Enregistreur } from './components/Enregistreur.tsx'
 import { temoinDeSortie } from './core/sortieEnCours.ts'
 import { PoigneeTexte } from './components/PoigneeTexte.tsx'
@@ -118,6 +119,8 @@ function App() {
   const hasCustomData = useAppStore((s) => s.customItineraries.length > 0)
   const hasTracks = useAppStore((s) => s.tracks.length > 0)
   const zoneLoading = useAppStore((s) => s.zoneLoading)
+  // Des objectifs se montrent sans zone (#764) : l'onglet n'est pas vide.
+  const aucunObjectif = useAppStore((s) => s.objectifs.length === 0)
   /**
    * Le pourcentage global, ou `null` quand il n'y a rien à mesurer.
    *
@@ -541,6 +544,18 @@ function App() {
                 <CustomItineraries />
               </Ancre>
             )}
+            {filtrage &&
+              ongletActif === 'progression' &&
+              !hasZoneData &&
+              !zoneLoading &&
+              aucunObjectif && (
+                <ProgressionSansZone
+                  zoneChoisie={zoneKey !== null}
+                  onChoisirUneZone={() => {
+                    changerDOnglet('carte')
+                  }}
+                />
+              )}
             {sections.tableauDeBord && visible('tableauDeBord') && (
               <Ancre section="tableauDeBord">
                 <Dashboard />

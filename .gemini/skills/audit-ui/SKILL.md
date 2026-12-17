@@ -1,6 +1,6 @@
 ---
 name: audit-ui
-description: "Auditer l'interface de Sentiers en mesurant ce qui est peint — recouvrements, écrasements, débordements, cibles tactiles, cadrage — à quatre largeurs, dans onze états et en gros texte. À lancer après un lot de mise en page, et quand quelqu'un dit « ça ne va pas » sans savoir pourquoi."
+description: "Auditer l'interface de Sentiers en mesurant ce qui est peint — recouvrements, écrasements, débordements, cibles tactiles, cadrage — à quatre largeurs, dans douze états et en gros texte. À lancer après un lot de mise en page, et quand quelqu'un dit « ça ne va pas » sans savoir pourquoi."
 ---
 <!-- Fichier généré par scripts/generer-integrations.mjs depuis .claude/skills/audit-ui/SKILL.md : ne pas modifier, relancer le script. -->
 
