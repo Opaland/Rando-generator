@@ -38,7 +38,7 @@ import { buildElevationLineUrl, parseElevationResponse } from "../src/core/eleva
 import { buildGeocodeUrl, parseGeocodeResponse } from "../src/core/geocode.ts";
 import { jeuPdiprPour, parseReseauPdipr } from "../src/core/pdipr.ts";
 import { IGN_TILES } from "../src/components/map/style.ts";
-import { SOURCES_PDIPR, lireReponse } from "./sources-pdipr.mjs";
+import { SOURCES_PDIPR, adressesDe, lireReponse } from "./sources-pdipr.mjs";
 import { verdictDe, etatGlobal, rapport } from "./sources/verdict.ts";
 
 /** Le Crêt de la Perdrix, dans le Pilat : la zone de départ de l'application. */
@@ -167,11 +167,10 @@ const SOURCES = [
       };
     }),
   },
-  ...Object.entries(SOURCES_PDIPR)
-    .filter(([, source]) => source.url)
-    .map(([zone, source]) => ({
-      nom: `PDIPR ${source.nom}`,
-      requete: (signal) => demander(source.url, { signal }),
+  ...Object.entries(SOURCES_PDIPR).flatMap(([zone, source]) =>
+    adressesDe(zone).map((adresse, i, toutes) => ({
+      nom: toutes.length > 1 ? `PDIPR ${source.nom} (${String(i + 1)}/${String(toutes.length)})` : `PDIPR ${source.nom}`,
+      requete: (signal) => demander(adresse, { signal }),
       verifier: verifierJson((brut) => {
         const entites = Array.isArray(brut?.features) ? brut.features : null;
         if (!entites) return { problemes: ["pas de tableau `features`"], mesure: "" };
@@ -194,6 +193,7 @@ const SOURCES = [
         };
       }, (texte) => lireReponse(zone, texte), source.format === "kml" ? "KML" : "JSON"),
     })),
+  ),
 ];
 
 async function controler(source) {

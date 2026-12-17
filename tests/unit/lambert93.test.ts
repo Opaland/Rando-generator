@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { lambert93VersWgs84 } from '../../src/core/lambert93.ts'
+import { collectionLambert93VersWgs84, lambert93VersWgs84 } from '../../src/core/lambert93.ts'
 
 /**
  * Le PDIPR du Rhône arrive en Lambert-93 (EPSG:2154), en shapefile, reçu
@@ -43,5 +43,49 @@ describe('lambert93VersWgs84', () => {
     // 1e-7° ≈ 1 cm : bien en deçà des 5 m de la simplification.
     expect(Math.abs(l - lon)).toBeLessThan(1e-7)
     expect(Math.abs(p - lat)).toBeLessThan(1e-7)
+  })
+})
+
+/*
+  Le Gard, le 16/12 : ses trois GeoJSON (PR, GRP, GR) sont publiés en
+  Lambert-93 (`crs` EPSG:2154), pas en WGS84 comme le veut la norme. La
+  préparation les reprojette objet par objet, en gardant ce que le producteur
+  dit de chacun.
+*/
+describe('collectionLambert93VersWgs84', () => {
+  const lyon = aller(4.8357, 45.764)
+  const brest = aller(-4.4861, 48.3904)
+
+  it('reprojette les LineString et les MultiLineString, point par point', () => {
+    const sortie = collectionLambert93VersWgs84({
+      type: 'FeatureCollection',
+      features: [
+        { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [lyon, brest] } },
+        {
+          type: 'Feature',
+          properties: {},
+          geometry: { type: 'MultiLineString', coordinates: [[brest, lyon], [lyon, lyon]] },
+        },
+      ],
+    })
+    const [ligne, multi] = sortie.features
+    const premier = (ligne!.geometry as { coordinates: number[][] }).coordinates[1]!
+    expect(premier[0]).toBeCloseTo(-4.4861, 6)
+    expect(premier[1]).toBeCloseTo(48.3904, 6)
+    const second = (multi!.geometry as { coordinates: number[][][] }).coordinates[0]![1]!
+    expect(second[0]).toBeCloseTo(4.8357, 6)
+    expect(second[1]).toBeCloseTo(45.764, 6)
+  })
+
+  it('garde les propriétés, et laisse passer un objet sans géométrie', () => {
+    const sortie = collectionLambert93VersWgs84({
+      type: 'FeatureCollection',
+      features: [
+        { type: 'Feature', properties: { name: 'PR36' }, geometry: null },
+        { type: 'Feature', properties: { name: 'GR 7' }, geometry: { type: 'LineString', coordinates: [lyon] } },
+      ],
+    })
+    expect(sortie.features.map((f) => f.properties)).toEqual([{ name: 'PR36' }, { name: 'GR 7' }])
+    expect(sortie.features[0]!.geometry).toBeNull()
   })
 })

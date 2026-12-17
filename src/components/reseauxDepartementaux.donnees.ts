@@ -1,4 +1,5 @@
 import {
+  DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
   DEPARTEMENT_HAUTE_SAVOIE,
@@ -33,6 +34,7 @@ export const TRONCONS_SANS_NOM: readonly {
   { ou: 'En Savoie', credit: DEPARTEMENT_SAVOIE },
   { ou: 'En Haute-Garonne', credit: DEPARTEMENT_HAUTE_GARONNE },
   { ou: 'Dans le Gers', credit: DEPARTEMENT_GERS },
+  { ou: 'Dans le Gard', credit: DEPARTEMENT_GARD },
   { ou: 'Dans le Loiret', credit: DEPARTEMENT_LOIRET },
   {
     ou: 'Dans les Hauts-de-Seine',
