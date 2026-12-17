@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { BalisePeinte } from './BalisePeinte.tsx'
 import { useAppStore } from '../store/appStore.ts'
 import {
@@ -31,15 +31,37 @@ import {
 } from '../lib/format.ts'
 import { NETWORK_BADGES, NETWORK_LABELS } from '../lib/networkDisplay.ts'
 import { detoursParItineraire, type DetoursPoi } from '../core/poisDeZone.ts'
-import { lireIntention, type Fragment } from '../core/intention.ts'
+import { lireIntention } from '../core/intention.ts'
 import { RESEAUX_FILTRABLES } from '../core/reseaux.ts'
 import { comptesMasques } from '../core/lisibilite.ts'
 import { useReseauxVisibles } from '../store/reseauxVisibles.ts'
+import {
+  poserFiltre,
+  useFiltresDeSortie,
+  type SortKey,
+} from '../store/filtresDeSortie.ts'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import { pourChercher } from '../core/texte.ts'
 import styles from './ItineraryList.module.css'
 
-type SortKey = 'pct' | 'name' | 'length' | 'duration'
+/*
+  Les filtres vivent dans un store et non dans des `useState` : en
+  disposition compacte, la liste est démontée hors de son onglet, et un
+  aller-retour par la carte les remettait à zéro (#761).
+*/
+const setQuery = poserFiltre('query')
+const setSortKey = poserFiltre('sortKey')
+const setLongueurIndex = poserFiltre('longueurIndex')
+const setDureeIndex = poserFiltre('dureeIndex')
+const setDeniveleIndex = poserFiltre('deniveleIndex')
+const setProximiteIndex = poserFiltre('proximiteIndex')
+const setShape = poserFiltre('shape')
+const setSol = poserFiltre('sol')
+const setDetourEau = poserFiltre('detourEau')
+const setDepuisQuestion = poserFiltre('depuisQuestion')
+const setQuestion = poserFiltre('question')
+const setIncompris = poserFiltre('incompris')
+const setCompris = poserFiltre('compris')
 
 /** « 320 m » ou « 1,2 km » — la précision au mètre n'aide personne ici. */
 function formatDetourCourt(metres: number): string {
@@ -62,7 +84,21 @@ export function ItineraryList() {
   const seuilBoucle = useAppStore((s) => s.completionPct)
   const userPosition = useAppStore((s) => s.userPosition)
 
-  const [query, setQuery] = useState('')
+  const {
+    query,
+    sortKey,
+    longueurIndex,
+    dureeIndex,
+    deniveleIndex,
+    proximiteIndex,
+    shape,
+    sol,
+    detourEau,
+    depuisQuestion,
+    question,
+    incompris,
+    compris,
+  } = useFiltresDeSortie()
   /*
     Les réseaux montrés viennent du store et non d'un `useState` : la carte
     lit le même état, et une ligne rendue à la liste sans l'être à la carte
@@ -78,51 +114,6 @@ export function ItineraryList() {
     () => new Set<Network>(reseauxVisibles),
     [reseauxVisibles],
   )
-  const [sortKey, setSortKey] = useState<SortKey>('pct')
-  const [longueurIndex, setLongueurIndex] = useState(0)
-  const [dureeIndex, setDureeIndex] = useState(0)
-  const [deniveleIndex, setDeniveleIndex] = useState(0)
-  const [proximiteIndex, setProximiteIndex] = useState(0)
-  const [shape, setShape] = useState<DiscoveryFilters['shape']>('all')
-  const [sol, setSol] = useState<DiscoveryFilters['sol']>('all')
-  /**
-   * Le palier de détour choisi, ou `null` pour « peu importe » (issue #156).
-   *
-   * C'est bien la personne qui le choisit, comme pour la longueur ou la
-   * durée. Un booléen « avec de l'eau » serait une promesse, et l'issue
-   * l'interdit : un POI absent d'OpenStreetMap ne veut pas dire qu'il n'y a
-   * pas d'eau, il veut dire que personne ne l'a saisi.
-   */
-  const [detourEau, setDetourEau] = useState<number | null>(null)
-
-  /**
-   * Ce qu'une question en toutes lettres a posé (pierre 0 de
-   * `docs/IA_LOCALE.md`).
-   *
-   * **Pourquoi un état à part plutôt que des index de paliers.** Les
-   * paliers de longueur sont des tranches — « 5 à 10 km », « 10 à 20 km ».
-   * « Moins de 12 km » ne rentre dans aucune : la ranger dans « 10 à 20 km »
-   * écarterait les randos de trois kilomètres que personne n'a exclues, et
-   * la ranger dans « moins de 10 km » couperait à douze. Les deux mentent.
-   *
-   * Le filtre, lui, accepte des nombres libres : c'est le `<select>` qui est
-   * une commodité, pas la donnée. La question écrit donc les nombres, et
-   * chaque `<select>` concerné gagne une option « d'après votre question »
-   * tant qu'elle le pilote — pour que le panneau montre **exactement** ce
-   * qui s'applique. Choisir un palier à la main reprend la main.
-   */
-  const [depuisQuestion, setDepuisQuestion] =
-    useState<Partial<DiscoveryFilters> | null>(null)
-  const [question, setQuestion] = useState('')
-  const [incompris, setIncompris] = useState<string[]>([])
-  /**
-   * Ce que la question a fait tenir, pour le dire — pas seulement ce qu'elle
-   * n'a pas tenu (issue #477). La donnée existait déjà dans `Intention`
-   * (`compris[].texte`, déjà gardée par `tests/unit/intention.test.ts`) ;
-   * seul l'écran la taisait, en ne montrant que l'ignoré.
-   */
-  const [compris, setCompris] = useState<Fragment[]>([])
-
   const lancerLaQuestion = (texte: string) => {
     const lue = lireIntention(texte)
     if (lue.compris.length === 0) {
