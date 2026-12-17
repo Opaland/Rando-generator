@@ -119,8 +119,11 @@ function App() {
   const hasCustomData = useAppStore((s) => s.customItineraries.length > 0)
   const hasTracks = useAppStore((s) => s.tracks.length > 0)
   const zoneLoading = useAppStore((s) => s.zoneLoading)
-  // Des objectifs se montrent sans zone (#764) : l'onglet n'est pas vide.
+  // Des objectifs se montrent sans zone (#764) : l'onglet n'est pas vide —
+  // sauf en mode simple, qui cache leur section (revue du 17/12).
   const aucunObjectif = useAppStore((s) => s.objectifs.length === 0)
+  // Une zone en erreur ne pose pas `zoneKey` : seul `setItineraries` le fait.
+  const zoneEnErreur = useAppStore((s) => s.zoneError !== null)
   /**
    * Le pourcentage global, ou `null` quand il n'y a rien à mesurer.
    *
@@ -548,9 +551,9 @@ function App() {
               ongletActif === 'progression' &&
               !hasZoneData &&
               !zoneLoading &&
-              aucunObjectif && (
+              (aucunObjectif || !sections.objectifs) && (
                 <ProgressionSansZone
-                  zoneChoisie={zoneKey !== null}
+                  zoneChoisie={zoneKey !== null || zoneEnErreur}
                   onChoisirUneZone={() => {
                     changerDOnglet('carte')
                   }}
