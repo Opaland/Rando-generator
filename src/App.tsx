@@ -14,6 +14,7 @@ import { CustomItineraries } from './components/CustomItineraries.tsx'
 import { Dashboard } from './components/Dashboard.tsx'
 import { DemarrerRapide } from './components/DemarrerRapide.tsx'
 import { EmptyState } from './components/EmptyState.tsx'
+import { ProgressionSansZone } from './components/ProgressionSansZone.tsx'
 import { Enregistreur } from './components/Enregistreur.tsx'
 import { temoinDeSortie } from './core/sortieEnCours.ts'
 import { PoigneeTexte } from './components/PoigneeTexte.tsx'
@@ -541,6 +542,16 @@ function App() {
                 <CustomItineraries />
               </Ancre>
             )}
+            {filtrage &&
+              ongletActif === 'progression' &&
+              !hasZoneData &&
+              !zoneLoading && (
+                <ProgressionSansZone
+                  onChoisirUneZone={() => {
+                    changerDOnglet('carte')
+                  }}
+                />
+              )}
             {sections.tableauDeBord && visible('tableauDeBord') && (
               <Ancre section="tableauDeBord">
                 <Dashboard />

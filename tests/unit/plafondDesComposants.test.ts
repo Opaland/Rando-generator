@@ -102,6 +102,8 @@ const PLAFONDS: Record<string, number> = {
   'OfflineBanner.tsx': 115,
   'NextOuting.tsx': 115,
   'EmptyState.tsx': 105,
+  // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
+  'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
   'UpdateBanner.tsx': 80,
   'BalisePeinte.tsx': 80,

@@ -509,7 +509,8 @@ Le panneau se range en **quatre onglets** — Carte, Sorties, Progression,
 Réglages —, dans une barre toujours visible. Sur téléphone, chaque onglet
 montre ses seules sections ; sur grand écran, où le panneau a la place de
 tout montrer, l'onglet amène à sa première section. Chaque section reste un
-accordéon repliable.
+accordéon repliable. Sur téléphone, Progression sans zone le dit, et son
+bouton « Choisir une zone » mène à l'onglet Carte (#764).
 
 Toute suppression (trace, itinéraire perso) demande une confirmation en deux
 temps — pas de boîte de dialogue native, un simple second clic sur
