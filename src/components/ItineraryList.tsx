@@ -232,7 +232,15 @@ export function ItineraryList() {
     [itineraries, networks],
   )
 
+  /*
+    Le palier d'eau ne vaut que sur les points chargés pour cette zone. Gardé
+    d'une zone à l'autre (#761), il vidait la liste de la suivante, où rien
+    n'est encore cherché — et son `<select>` n'y existe pas encore pour le
+    montrer (relecture adverse du 17/12).
+  */
+  const palierEau = poisZone.length > 0 ? detourEau : null
   const filtresActifs =
+    palierEau !== null ||
     filters.minKm !== null ||
     filters.maxKm !== null ||
     filters.maxMinutes !== null ||
@@ -294,9 +302,9 @@ export function ItineraryList() {
         trouvé dans le rayon examiné. La phrase sous la liste le rappelle,
         parce que le filtre seul ne peut pas le dire.
       */
-      if (detourEau !== null) {
+      if (palierEau !== null) {
         const eau = detoursById.get(itin.osmRelationId)?.water
-        if (eau === null || eau === undefined || eau > detourEau) return false
+        if (eau === null || eau === undefined || eau > palierEau) return false
       }
       if (!networks.has(itin.network)) return false
       const facts = factsById.get(itin.osmRelationId)
@@ -329,7 +337,7 @@ export function ItineraryList() {
     resultById,
     factsById,
     filters,
-    detourEau,
+    palierEau,
     detoursById,
   ])
 
@@ -341,6 +349,8 @@ export function ItineraryList() {
     setDeniveleIndex(0)
     setProximiteIndex(0)
     setShape('all')
+    setSol('all')
+    setDetourEau(null)
     setDepuisQuestion(null)
     setQuestion('')
     setIncompris([])
