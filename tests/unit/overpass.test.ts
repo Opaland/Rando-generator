@@ -184,6 +184,20 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    Le Gard, le 16/12 : venu pour son PDIPR (Licence Ouverte 2.0), il rejoint
+    la Haute-Garonne et le Gers dans le groupe Occitanie. Sa limite OSM est
+    la relation 7461, `admin_level=6`, mesurée sur Nominatim avant ce test.
+  */
+  it('propose le Gard dans le groupe Occitanie', () => {
+    const zone = ZONES.find((z) => z.id === 'gard')
+    expect(zone?.group).toBe('occitanie')
+    expect(zone?.label).toBe('Gard')
+    const q = buildZoneQuery('gard')
+    expect(q).toContain('"name"="Gard"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

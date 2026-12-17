@@ -7,6 +7,7 @@ import {
   DEPARTEMENT_ALLIER,
   DEPARTEMENT_DOUBS,
   DEPARTEMENT_EURE_ET_LOIR,
+  DEPARTEMENT_GARD,
   DEPARTEMENT_HAUTS_DE_SEINE,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
@@ -202,6 +203,16 @@ const EMPRISE_EURE_ET_LOIR: Emprise = { ouest: 0.72, est: 1.91, sud: 47.91, nord
 const EMPRISE_HAUTS_DE_SEINE: Emprise = { ouest: 2.07, est: 2.41, sud: 48.69, nord: 49.0 }
 
 /**
+ * L'emprise du Gard, à environ 5 km près.
+ *
+ * Mesurée le 16/12 sur les trois GeoJSON du Département, publiés en
+ * Lambert-93 et reprojetés par `core/lambert93.ts` : les 953 lignes
+ * s'étendent de 3,324 à 4,807° E et de 43,537 à 44,438° N, toutes valides.
+ * Garde, pas filtre.
+ */
+const EMPRISE_GARD: Emprise = { ouest: 3.26, est: 4.87, sud: 43.49, nord: 44.48 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -235,7 +246,8 @@ interface JeuPdipr {
  * 02/12 ; la Haute-Garonne depuis le 07/12 ; le Gers
  * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
  * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12 ;
- * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12.
+ * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12 ; le
+ * Gard depuis le 16/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -420,6 +432,19 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-hauts-de-seine.json',
     emprise: EMPRISE_HAUTS_DE_SEINE,
     credit: DEPARTEMENT_HAUTS_DE_SEINE,
+  },
+  /*
+    Le Gard depuis le 16/12 : trois jeux du Département réunis — 59 PR,
+    6 GR de Pays, 26 GR —, 91 itinéraires nommés en 953 lignes. Comme ceux du
+    Puy-de-Dôme, leur nom ne survit pas à la préparation : ils sont dessinés
+    en fond, pas comptés. Les GR y figurent aussi, alors qu'OpenStreetMap en
+    a sans doute une bonne part : le doublon visuel est celui de l'Isère et
+    de la Haute-Savoie, et ne compte rien.
+  */
+  gard: {
+    fichier: 'data/pdipr-gard.json',
+    emprise: EMPRISE_GARD,
+    credit: DEPARTEMENT_GARD,
   },
 }
 

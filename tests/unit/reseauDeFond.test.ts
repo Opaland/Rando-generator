@@ -13,6 +13,7 @@ import jeuAlpesDeHauteProvence from '../../public/data/pdipr-alpes-de-haute-prov
 import jeuDoubs from '../../public/data/pdipr-doubs.json?raw'
 import jeuEureEtLoir from '../../public/data/pdipr-eure-et-loir.json?raw'
 import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
+import jeuGard from '../../public/data/pdipr-gard.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
 import { parseGrNordGeoJSON } from '../../src/core/grNord.ts'
@@ -730,5 +731,39 @@ describe('le jeu embarqué des Hauts-de-Seine', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département des Hauts-de-Seine.*Licence Ouverte 1\.0/)
+  })
+})
+
+describe('le jeu embarqué du Gard', () => {
+  /*
+    Les trois GeoJSON du Département (PR, GR de Pays, GR ; LO 2.0), le
+    16/12 : 91 itinéraires, 953 lignes, publiées en Lambert-93 et
+    reprojetées. L'emprise dit qu'aucun point n'a été lu de travers — une
+    reprojection oubliée les mettrait à des millions de degrés.
+  */
+  const brut = JSON.parse(jeuGard) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('gard')
+    expect(jeu, 'la zone Gard ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 953 du producteur', () => {
+    expect(lire().features).toHaveLength(953)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département du Gard.*Licence Ouverte 2\.0/)
   })
 })
