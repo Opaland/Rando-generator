@@ -319,6 +319,18 @@ export const DEPARTEMENT_HAUTS_DE_SEINE: Credit = {
   lien: 'https://opendata.hauts-de-seine.fr/explore/dataset/plan-departemental-des-itineraires-de-promenade-et-de-randonnee-pdipr/',
 }
 
+/**
+ * Le PDIPR du Gard (#87, 16/12) : ses PR, GR de Pays et GR, publiés par le
+ * Département sur data.gouv.fr en Licence Ouverte 2.0. La fiche les dit
+ * balisés (« balisés en jaune », « en jaune et rouge », « en blanc et rouge »).
+ */
+export const DEPARTEMENT_GARD: Credit = {
+  quoi: 'Réseau balisé',
+  qui: 'Département du Gard',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/pdipr-chemin-de-petite-randonnee-pr',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

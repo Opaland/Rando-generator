@@ -40,3 +40,38 @@ export function lambert93VersWgs84(x: number, y: number): LonLat {
   }
   return [((LAMBDA0 + gamma / N) * 180) / Math.PI, (phi * 180) / Math.PI]
 }
+
+/** Un objet GeoJSON tel qu'un export le livre : géométrie possiblement absente, propriétés libres. */
+interface ObjetBrut {
+  type: 'Feature'
+  properties: unknown
+  geometry: { type: string; coordinates: unknown } | null
+}
+
+/**
+ * Une FeatureCollection publiée en Lambert-93 (`crs` EPSG:2154, hors norme
+ * GeoJSON), reprojetée en WGS84 objet par objet. Le Gard publie ainsi ses
+ * trois jeux PDIPR (16/12). Seules les lignes sont reprojetées — le réseau de
+ * fond n'en lit pas d'autres (`core/pdipr.ts`) ; les propriétés et les objets
+ * sans géométrie passent tels quels.
+ */
+export function collectionLambert93VersWgs84<T extends { features: ObjetBrut[] }>(collection: T): T {
+  const point = ([x = Number.NaN, y = Number.NaN]: number[]): LonLat => lambert93VersWgs84(x, y)
+  const ligne = (l: number[][]): LonLat[] => l.map(point)
+  return {
+    ...collection,
+    features: collection.features.map((objet) => {
+      const g = objet.geometry
+      if (g?.type === 'LineString') {
+        return { ...objet, geometry: { ...g, coordinates: ligne(g.coordinates as number[][]) } }
+      }
+      if (g?.type === 'MultiLineString') {
+        return {
+          ...objet,
+          geometry: { ...g, coordinates: (g.coordinates as number[][][]).map(ligne) },
+        }
+      }
+      return objet
+    }),
+  }
+}

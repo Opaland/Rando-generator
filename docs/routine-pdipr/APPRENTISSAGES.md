@@ -290,3 +290,11 @@ ne s'efface pas (CLAUDE.md §4bis).
 - 2026-12-15 — Hauts-de-Seine — une fiche dit « Licence Ouverte (Etalab) »
   sans version → lire son `license_url` : l'adresse du PDF (2014 =
   1.0, 2017 = 2.0) tranche, sans rien inventer.
+- 2026-12-16 — Gard — un GeoJSON peut être publié **hors norme**, en
+  Lambert-93 (`crs` EPSG:2154) → lire le `crs` avant tout ; la source le
+  dit (`projection: "Lambert-93"`) et `lireReponse` reprojette, pour la
+  préparation comme pour le contrôle hebdomadaire. Un PDIPR en plusieurs
+  jeux se dit par `urls`, pas par plusieurs zones.
+- 2026-12-16 — Gard — `www.data.gouv.fr` refusait le conteneur depuis le
+  04/12 et répond de nouveau → retester les hôtes injoignables **à chaque
+  passage**, pas seulement le portail du premier de la file.

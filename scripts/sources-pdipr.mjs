@@ -180,6 +180,23 @@ export const SOURCES_PDIPR = {
     source: "Département des Hauts-de-Seine — PDIPR (2019), Licence Ouverte 1.0",
     nom: "Hauts-de-Seine",
   },
+  /*
+    Le Gard, le 16/12 : le PDIPR en trois jeux du Département sur
+    data.gouv.fr — PR, GR de Pays, GR —, tous en Licence Ouverte 2.0 (`lov2`)
+    et mis à jour le 31/12/2025. Trois adresses (`urls`), et trois GeoJSON
+    publiés en Lambert-93 (`crs` EPSG:2154) plutôt qu'en WGS84 : la
+    `projection` le dit, et la lecture reprojette.
+  */
+  gard: {
+    urls: [
+      "https://static.data.gouv.fr/resources/pdipr-chemin-de-petite-randonnee-pr/20251231-144128/pdipr-pr-cd30.geojson",
+      "https://static.data.gouv.fr/resources/pdipr-chemin-de-grande-randonnee-de-pays-grp/20251231-135944/pdipr-grp-cd30.geojson",
+      "https://static.data.gouv.fr/resources/plan-departemental-des-itineraires-de-promenades-et-de-randonnees-pdipr-chemin-de-grande-randonnee/20251231-143850/pdipr-gr-cd30.geojson",
+    ],
+    projection: "Lambert-93",
+    source: "Département du Gard — PDIPR (PR, GR de Pays, GR), Licence Ouverte 2.0",
+    nom: "Gard",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */
@@ -205,7 +222,28 @@ export async function lireReponse(zone, texte) {
     const { lignesDuKml } = await import("../src/core/kml.ts");
     return collectionDeLignes(lignesDuKml(texte));
   }
-  return JSON.parse(texte);
+  const brut = JSON.parse(texte);
+  if (SOURCES_PDIPR[zone].projection === "Lambert-93") {
+    // La projection est déclarée à la main : si le producteur republie
+    // autrement, on le dit plutôt que de reprojeter ce qui n'en a pas besoin.
+    const crs = String(brut?.crs?.properties?.name ?? "");
+    if (!/EPSG:{1,2}2154$/.test(crs)) {
+      throw new Error(`${zone} : Lambert-93 attendu, le fichier déclare « ${crs || "aucun crs"} »`);
+    }
+    const { collectionLambert93VersWgs84 } = await import("../src/core/lambert93.ts");
+    return collectionLambert93VersWgs84(brut);
+  }
+  return brut;
+}
+
+/**
+ * Les adresses publiques d'une zone : une seule (`url`) le plus souvent,
+ * plusieurs (`urls`) quand le Département publie son PDIPR en plusieurs jeux
+ * (le Gard : PR, GR de Pays, GR). Aucune quand il faut un fichier reçu.
+ */
+export function adressesDe(zone) {
+  const { url, urls } = SOURCES_PDIPR[zone];
+  return urls ?? (url ? [url] : []);
 }
 
 /**
@@ -215,11 +253,16 @@ export async function lireReponse(zone, texte) {
  * qui le mesurent (CLAUDE.md §4).
  */
 export async function exportBrut(zone, chemin) {
-  const { url, shapefile } = SOURCES_PDIPR[zone];
-  if (url) {
-    const reponse = await fetch(url);
-    if (!reponse.ok) throw new Error(`${url} → HTTP ${reponse.status}`);
-    return lireReponse(zone, await reponse.text());
+  const { shapefile } = SOURCES_PDIPR[zone];
+  const adresses = adressesDe(zone);
+  if (adresses.length > 0) {
+    const features = [];
+    for (const adresse of adresses) {
+      const reponse = await fetch(adresse);
+      if (!reponse.ok) throw new Error(`${adresse} → HTTP ${reponse.status}`);
+      features.push(...(await lireReponse(zone, await reponse.text())).features);
+    }
+    return { type: "FeatureCollection", features };
   }
   if (!chemin) {
     throw new Error(

@@ -613,6 +613,35 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    Le Gard, le 16/12 : PR, GR de Pays et GR du Département (data.gouv.fr,
+    Licence Ouverte 2.0), publiés en Lambert-93 et reprojetés. 953 lignes.
+  */
+  it('désigne le jeu du Gard pour sa zone', () => {
+    const jeu = jeuPdiprPour('gard')
+    expect(jeu?.fichier).toBe('data/pdipr-gard.json')
+    expect(jeu?.credit.qui).toBe('Département du Gard')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise du Gard les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('gard')
+    expect(jeu).not.toBeNull()
+    // Relevés le 16/12 sur les trois jeux reprojetés, avant simplification :
+    // le plus au sud, au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [4.1402, 43.53741],
+      [3.93433, 44.43766],
+      [3.32432, 44.11316],
+      [4.80686, 43.95115],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [4.0, 44.0]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()
