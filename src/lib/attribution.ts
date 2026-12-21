@@ -337,7 +337,8 @@ export const DEPARTEMENT_GARD: Credit = {
  * Licence Ouverte 2.0. La fiche ne dit pas qu'elles sont balisées.
  */
 export const DEPARTEMENT_DORDOGNE: Credit = {
-  quoi: 'Boucles inscrites',
+  // Boucles et liaisons : les deux jeux de la fiche sont dessinés (#883).
+  quoi: 'Boucles et liaisons inscrites',
   qui: 'Département de la Dordogne',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/boucles-de-randonnee-inscrites-au-plan-departemental-des-itineraires-de-petite-randonnee-du-departement-de-la-dordogne',
