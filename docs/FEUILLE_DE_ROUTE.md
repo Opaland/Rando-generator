@@ -235,6 +235,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
     zone (groupe « Île-de-France ») ;
   - **Gard** — **livré le 17/12**, en réseau de fond (PR, GR de Pays et
     GR du Département), avec sa zone (groupe « Occitanie ») ;
+  - **Dordogne** — **livrée le 21/12**, en réseau de fond (boucles et
+    liaisons inscrites par le Département), avec sa zone (groupe
+    « Nouvelle-Aquitaine ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

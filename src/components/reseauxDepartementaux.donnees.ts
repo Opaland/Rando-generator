@@ -1,4 +1,5 @@
 import {
+  DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
@@ -40,5 +41,11 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'Dans les Hauts-de-Seine',
     credit: DEPARTEMENT_HAUTS_DE_SEINE,
     reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
+  {
+    // La fiche (21/12) parle de boucles « inscrites », jamais de balisage.
+    ou: 'En Dordogne',
+    credit: DEPARTEMENT_DORDOGNE,
+    reseau: 'réseau des boucles et liaisons que le Département y inscrit',
   },
 ]

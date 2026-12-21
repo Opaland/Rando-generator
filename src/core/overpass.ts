@@ -27,7 +27,7 @@ export const PIRE_ATTENTE_OVERPASS_MS =
 const DELAI_SERVEUR_S = OVERPASS_TIMEOUT_MS / 1000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -180,6 +180,14 @@ const ILE_DE_FRANCE_DEPARTEMENTS: { id: string; label: string; name: string }[] 
   { id: 'hauts-de-seine', label: 'Hauts-de-Seine', name: 'Hauts-de-Seine' },
 ]
 
+/**
+ * La Nouvelle-Aquitaine, département par département — la Dordogne (21/12),
+ * venue pour son PDIPR en Licence Ouverte 2.0.
+ */
+const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'dordogne', label: 'Dordogne', name: 'Dordogne' },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -248,6 +256,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'ile-de-france' as const,
+  })),
+  ...NOUVELLE_AQUITAINE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'nouvelle-aquitaine' as const,
   })),
   {
     id: 'nouvelle-caledonie',

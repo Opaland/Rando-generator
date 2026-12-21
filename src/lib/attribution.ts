@@ -331,6 +331,19 @@ export const DEPARTEMENT_GARD: Credit = {
   lien: 'https://www.data.gouv.fr/datasets/pdipr-chemin-de-petite-randonnee-pr',
 }
 
+/**
+ * Le PDIPR de la Dordogne (#87, 21/12) : les boucles et les liaisons
+ * inscrites par le Conseil départemental, publiées sur data.gouv.fr en
+ * Licence Ouverte 2.0. La fiche ne dit pas qu'elles sont balisées.
+ */
+export const DEPARTEMENT_DORDOGNE: Credit = {
+  // Boucles et liaisons : les deux jeux de la fiche sont dessinés (#883).
+  quoi: 'Boucles et liaisons inscrites',
+  qui: 'Département de la Dordogne',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/boucles-de-randonnee-inscrites-au-plan-departemental-des-itineraires-de-petite-randonnee-du-departement-de-la-dordogne',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,
