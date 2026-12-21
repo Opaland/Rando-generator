@@ -20,8 +20,8 @@ const BORD_DE_CADRAGE = 48
 
 /**
  * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
- * que le panneau (la feuille, au téléphone) et le crédit recouvrent de la
- * carte. Nommé parce que deux cadrages s'en servent — la zone, et les
+ * que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et le
+ * crédit recouvrent de la carte. Nommé parce que deux cadrages s'en servent — la zone, et les
  * étapes et traces de `focusBounds` (#743, §4) ; le second, écrit à part
  * avec un bord plat, cachait le bas d'une trace sous la feuille.
  */
@@ -34,6 +34,11 @@ function bordsHorsDuPanneau(map: MaplibreMap): {
   const panneau = document
     .querySelector('[data-testid="sidebar"]')
     ?.getBoundingClientRect()
+  // La fiche d'un itinéraire n'est pas dans le panneau : au téléphone, c'est
+  // elle qui recouvre le bas quand on touche une étape (revue du 21/12).
+  const fiche = document
+    .querySelector('[data-testid="itinerary-detail"]')
+    ?.getBoundingClientRect()
   const credit = map
     .getContainer()
     .querySelector('.maplibregl-ctrl-attrib')
@@ -44,7 +49,7 @@ function bordsHorsDuPanneau(map: MaplibreMap): {
   const recouvre = margeBasseCadrable(
     cadre,
     BORD_DE_CADRAGE,
-    margeBasseRecouverte(cadre, [panneau, credit]),
+    margeBasseRecouverte(cadre, [panneau, fiche, credit]),
   )
   const b = BORD_DE_CADRAGE
   return { top: b, left: b, right: b, bottom: b + recouvre }
