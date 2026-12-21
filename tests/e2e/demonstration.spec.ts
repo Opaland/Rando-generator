@@ -247,8 +247,14 @@ test('sans userChoice, le bouton disparaît sans message inventé', async ({
  * de zone sans toucher aux itinéraires. Un cadrage qui repartait sur la clé
  * renvoyait la carte sur l'ensemble des boucles, au milieu de ce que
  * l'utilisateur regardait — mesuré z 16 → z 11,6 à l'import d'un GPX.
+ *
+ * Depuis #743, un import **cadre la trace importée** (audit du 02/12, U7) :
+ * la carte bouge, et c'est voulu. Ce que ce test garde n'a pas changé — la
+ * carte ne repart pas sur les boucles de la démonstration. Il l'asserte
+ * maintenant directement : la vue, immobile, contient la trace importée et
+ * s'y serre, ce qu'une vue des boucles (à 30 km de là) ne fait pas.
  */
-test('importer pendant la démonstration ne recadre pas la carte', async ({
+test('importer pendant la démonstration ne recadre pas la carte sur ses boucles', async ({
   page,
 }) => {
   await mockExternalNetwork(page)
@@ -291,12 +297,38 @@ test('importer pendant la démonstration ne recadre pas la carte', async ({
   })
   await expect(page.getByTestId('demo-banner')).toHaveCount(0)
 
-  // Un recadrage part au rendu qui suit la sortie de la démonstration et dure
-  // 400 ms : une seconde laisse le temps de le voir partir. C'est une borne,
-  // pas une preuve qu'aucun mouvement n'arrivera jamais (§6ter).
+  // Un recadrage sur les boucles partirait au rendu qui suit la sortie de la
+  // démonstration et durerait 400 ms : une seconde laisse le temps de le
+  // voir partir. C'est une borne, pas une preuve qu'aucun mouvement
+  // n'arrivera jamais (§6ter).
   await page.waitForTimeout(1_000)
-  await expect.poll(zoom).not.toBeNull()
-  expect(await zoom()).toBeCloseTo(16, 1)
+  const vue = () =>
+    page.evaluate(() => {
+      const map = (
+        window as unknown as {
+          __sentiersMap?: {
+            isMoving: () => boolean
+            getBounds: () => {
+              getWest: () => number
+              getSouth: () => number
+              getEast: () => number
+              getNorth: () => number
+            }
+          }
+        }
+      ).__sentiersMap
+      if (!map || map.isMoving()) return 'en vol'
+      const b = map.getBounds()
+      // `buildGpx(15)` : de 4,5° à 4,53° E, à 45,4° N (plus 15 m).
+      const contient =
+        b.getWest() <= 4.5 &&
+        b.getEast() >= 4.53 &&
+        b.getSouth() <= 45.4 &&
+        b.getNorth() >= 45.4
+      const serre = b.getEast() - b.getWest() < 0.2
+      return contient && serre ? 'sur la trace' : 'ailleurs'
+    })
+  await expect.poll(vue, { timeout: 10_000 }).toBe('sur la trace')
 })
 
 /**
@@ -434,4 +466,65 @@ test.describe('en disposition compacte (#658)', () => {
     await expect(page.getByTestId('demo-banner')).toHaveCount(0)
     await expect.poll(() => focusApres(page)).not.toBe('BODY')
   })
+})
+
+/**
+ * La garde de #578 sur un chemin qui ne cadre rien.
+ *
+ * Depuis #743, l'import cadre la trace importée : ce cadrage passe **après**
+ * un éventuel recadrage sur les boucles, et le masquait. Vérifié en
+ * réinjectant le défaut de #578 (la clé de zone dans les dépendances du
+ * cadrage) : le test d'import ci-dessus restait vert. Déclarer un parcours
+ * quitte aussi la démonstration, sans rien cadrer : c'est là que la garde
+ * voit encore quelque chose (§1).
+ */
+test('déclarer un parcours pendant la démonstration ne recadre pas la carte', async ({
+  page,
+}) => {
+  await mockExternalNetwork(page)
+  await mockBoucles(page)
+  await page.goto('/')
+  await page.getByTestId('voir-un-exemple').click()
+  await expect(page.getByTestId('demo-banner')).toBeVisible({ timeout: 10_000 })
+
+  await afficherTousLesReseaux(page)
+  await page
+    .getByTestId('itinerary-list')
+    .getByRole('button', { name: /Boucle 4/ })
+    .click()
+  await page.getByTestId('itinerary-card-detail-link').click()
+  await expect(page.getByTestId('declare-ouvrir')).toBeVisible()
+
+  const zoom = () =>
+    page.evaluate(() => {
+      const map = (
+        window as unknown as {
+          __sentiersMap?: { isMoving: () => boolean; getZoom: () => number }
+        }
+      ).__sentiersMap
+      if (!map || map.isMoving()) return null
+      return map.getZoom()
+    })
+  // La fiche a fini de se cadrer avant qu'on zoome soi-même.
+  await expect.poll(zoom, { timeout: 10_000 }).not.toBeNull()
+  await page.evaluate(() => {
+    ;(
+      window as unknown as {
+        __sentiersMap?: {
+          jumpTo: (o: { center: [number, number]; zoom: number }) => void
+        }
+      }
+    ).__sentiersMap?.jumpTo({ center: [4.81, 45.74], zoom: 16 })
+  })
+  await expect.poll(zoom).toBeCloseTo(16, 1)
+
+  await page.getByTestId('declare-ouvrir').click()
+  await page.getByTestId('declare-valider').click()
+  await expect(page.getByTestId('demo-banner')).toHaveCount(0)
+
+  // Même borne que pour l'import : un recadrage partirait au rendu suivant
+  // et durerait 400 ms (§6ter).
+  await page.waitForTimeout(1_000)
+  await expect.poll(zoom).not.toBeNull()
+  expect(await zoom()).toBeCloseTo(16, 1)
 })
