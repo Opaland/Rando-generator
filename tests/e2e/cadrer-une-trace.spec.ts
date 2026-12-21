@@ -94,3 +94,82 @@ test('ouvrir une trace la cadre', async ({ page }) => {
   await page.getByTestId('track-toggle-sortie.gpx').click()
   await attendreLaTraceCadree(page)
 })
+
+/** Une trace nord-sud : sa hauteur est ce qu'une feuille peut cacher. */
+function gpxNordSud(): string {
+  const points: string[] = []
+  for (let lat = 45.38; lat <= 45.42; lat += 0.0005) {
+    points.push(`<trkpt lat="${lat.toFixed(4)}" lon="4.5000"></trkpt>`)
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="e2e" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><trkseg>${points.join('\n')}</trkseg></trk>
+</gpx>`
+}
+
+test.describe('au téléphone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  /*
+    Relecture adverse : le cadrage d'une trace ne réservait pas la marge de
+    la feuille, comme le font déjà celui de la zone et celui de la fiche
+    (#80, #668, #704). La trace se cadrait dans toute la hauteur de la carte,
+    sa moitié basse sous la feuille.
+  */
+  test('la trace cadrée n’est pas sous la feuille', async ({ page }) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await page.getByTestId('onboarding-fermer').click()
+    await page.getByTestId('zone-pilat').click()
+    await expect(page.getByTestId('zone-meta')).toContainText('3 itinéraires', {
+      timeout: 15_000,
+    })
+    await page.getByTestId('onglet-sorties').click()
+    await page.getByTestId('gpx-input').setInputFiles({
+      name: 'nord-sud.gpx',
+      mimeType: 'application/gpx+xml',
+      buffer: Buffer.from(gpxNordSud(), 'utf-8'),
+    })
+
+    // Le point le plus au sud est le plus bas à l'écran : c'est lui que la
+    // feuille cache d'abord.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const map = (
+              window as unknown as {
+                __sentiersMap?: {
+                  isMoving: () => boolean
+                  project: (p: [number, number]) => { x: number; y: number }
+                  getContainer: () => HTMLElement
+                }
+              }
+            ).__sentiersMap
+            if (!map || map.isMoving()) return 'en vol'
+            const feuille = document
+              .querySelector('[data-testid="sidebar"]')
+              ?.getBoundingClientRect()
+            const carte = map.getContainer().getBoundingClientRect()
+            const haut = feuille ? feuille.top : carte.bottom
+            const nord = carte.top + map.project([4.5, 45.42]).y
+            const sud = carte.top + map.project([4.5, 45.38]).y
+            /*
+              Cadrée, c'est entière dans la partie libre de la carte **et**
+              serrée : au moins la moitié de sa hauteur. Sans la seconde
+              condition, la vue de la zone — où la trace fait quelques
+              pixels — passait sans qu'aucun cadrage ait eu lieu (§1, vu
+              vert sans correctif).
+            */
+            const libre = haut - carte.top
+            const entiere = nord > carte.top && sud < haut
+            const serree = sud - nord > libre / 2
+            return entiere && serree
+              ? 'au-dessus de la feuille'
+              : `trace de y=${String(Math.round(nord))} à ${String(Math.round(sud))}, feuille à ${String(Math.round(haut))}`
+          }),
+        { timeout: 10_000 },
+      )
+      .toBe('au-dessus de la feuille')
+  })
+})
