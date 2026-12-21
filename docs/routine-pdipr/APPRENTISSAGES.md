@@ -304,3 +304,10 @@ ne s'efface pas (CLAUDE.md §4bis).
   survivre vit dans `ETAT.md` et ici, jamais dans la conversation ; quand le
   contexte s'alourdit, finir le département en cours, tout pousser, et
   demander à Cédric un contexte propre plutôt que de continuer.
+- 2026-12-21 — Dordogne — après une mutation §1 sur `src/core/pdipr.ts`,
+  `git checkout -- src/core/pdipr.ts` a remis le fichier à l'état de `main`
+  et effacé **tous** les ajouts du jour, pas seulement la mutation (la leçon
+  du 09/11 ne parlait que des fichiers non suivis) → une mutation §1 se
+  défait par le même script Python qui l'a posée, en sens inverse, jamais
+  par `git checkout` sur un fichier déjà modifié ; ou bien committer avant
+  de muter.
