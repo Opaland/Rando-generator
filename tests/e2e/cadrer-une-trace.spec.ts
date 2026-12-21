@@ -84,13 +84,32 @@ test('ouvrir une trace la cadre', async ({ page }) => {
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(0), 'utf-8'),
   })
-  // On s'éloigne, puis on ouvre la trace : c'est l'ouverture qui doit cadrer.
+  /*
+    L'import cadre d'abord, et il faut l'avoir laissé finir : `setInputFiles`
+    rend la main avant la fin de l'import, et son cadrage arrivait après
+    l'éloignement — le test passait alors sans que l'ouverture cadre quoi
+    que ce soit (revue de fin de passage du 21/12, §1).
+  */
+  await attendreLaTraceCadree(page)
   await page.evaluate(() => {
     const map = (
       window as unknown as { __sentiersMap?: { jumpTo: (o: unknown) => void } }
     ).__sentiersMap
     map?.jumpTo({ center: [5.5, 46], zoom: 7 })
   })
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const map = (
+          window as unknown as {
+            __sentiersMap?: { isMoving: () => boolean; getZoom: () => number }
+          }
+        ).__sentiersMap
+        return map && !map.isMoving() ? Math.round(map.getZoom()) : null
+      }),
+    )
+    .toBe(7)
+  // C'est maintenant l'ouverture, et elle seule, qui doit cadrer.
   await page.getByTestId('track-toggle-sortie.gpx').click()
   await attendreLaTraceCadree(page)
 })
