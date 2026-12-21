@@ -13,6 +13,7 @@ import jeuAlpesDeHauteProvence from '../../public/data/pdipr-alpes-de-haute-prov
 import jeuDoubs from '../../public/data/pdipr-doubs.json?raw'
 import jeuEureEtLoir from '../../public/data/pdipr-eure-et-loir.json?raw'
 import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
+import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuGard from '../../public/data/pdipr-gard.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
@@ -765,5 +766,38 @@ describe('le jeu embarqué du Gard', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département du Gard.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué de la Dordogne', () => {
+  /*
+    Les deux GeoJSON du Conseil départemental (boucles et liaisons, WGS84,
+    LO 2.0), le 21/12 : 848 boucles et 844 liaisons, 2 959 lignes. L'emprise
+    dit qu'aucun point n'a été lu de travers.
+  */
+  const brut = JSON.parse(jeuDordogne) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('dordogne')
+    expect(jeu, 'la zone Dordogne ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 2 959 des boucles et des liaisons', () => {
+    expect(lire().features).toHaveLength(2959)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département de la Dordogne.*Licence Ouverte 2\.0/)
   })
 })

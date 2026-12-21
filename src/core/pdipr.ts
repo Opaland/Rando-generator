@@ -5,6 +5,7 @@ import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   DEPARTEMENT_ALLIER,
+  DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_DOUBS,
   DEPARTEMENT_EURE_ET_LOIR,
   DEPARTEMENT_GARD,
@@ -213,6 +214,15 @@ const EMPRISE_HAUTS_DE_SEINE: Emprise = { ouest: 2.07, est: 2.41, sud: 48.69, no
 const EMPRISE_GARD: Emprise = { ouest: 3.26, est: 4.87, sud: 43.49, nord: 44.48 }
 
 /**
+ * L'emprise de la Dordogne, à environ 5 km près.
+ *
+ * Mesurée le 21/12 sur les deux GeoJSON du Département (WGS84) : les 2 959
+ * lignes des boucles et des liaisons s'étendent de −0,0004 à 1,446° E et de
+ * 44,590 à 45,696° N, toutes valides. Garde, pas filtre.
+ */
+const EMPRISE_DORDOGNE: Emprise = { ouest: -0.07, est: 1.52, sud: 44.53, nord: 45.76 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -247,7 +257,7 @@ interface JeuPdipr {
  * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
  * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12 ;
  * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12 ; le
- * Gard depuis le 16/12.
+ * Gard depuis le 16/12 ; la Dordogne depuis le 21/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -445,6 +455,19 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-gard.json',
     emprise: EMPRISE_GARD,
     credit: DEPARTEMENT_GARD,
+  },
+  /*
+    La Dordogne depuis le 21/12 : les deux jeux que la même fiche du
+    Conseil départemental publie (data.gouv.fr, 2022) — 848 boucles
+    inscrites (`TYPE_ITIN` « Boucle PDIPR », vide sur 4) et 844 liaisons
+    entre boucles (« Liaison PDIPR ») —, 2 959 lignes. Aucun champ de
+    diffusion ni de classement : tout est montré. Nommées à la source,
+    dessinées sans leur nom, pas comptées.
+  */
+  dordogne: {
+    fichier: 'data/pdipr-dordogne.json',
+    emprise: EMPRISE_DORDOGNE,
+    credit: DEPARTEMENT_DORDOGNE,
   },
 }
 

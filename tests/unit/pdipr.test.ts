@@ -642,6 +642,35 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    La Dordogne, le 21/12 : boucles et liaisons inscrites au PDIPR par le
+    Conseil départemental (data.gouv.fr, Licence Ouverte 2.0). 2 959 lignes.
+  */
+  it('désigne le jeu de la Dordogne pour sa zone', () => {
+    const jeu = jeuPdiprPour('dordogne')
+    expect(jeu?.fichier).toBe('data/pdipr-dordogne.json')
+    expect(jeu?.credit.qui).toBe('Département de la Dordogne')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de la Dordogne les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('dordogne')
+    expect(jeu).not.toBeNull()
+    // Relevés le 21/12 sur les deux jeux, avant simplification : le plus au
+    // sud, au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [1.08609, 44.59008],
+      [0.61605, 45.69613],
+      [-0.00044, 44.86925],
+      [1.44564, 45.01812],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [0.7, 45.1]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

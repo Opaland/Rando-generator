@@ -197,6 +197,21 @@ export const SOURCES_PDIPR = {
     source: "Département du Gard — PDIPR (PR, GR de Pays, GR), Licence Ouverte 2.0",
     nom: "Gard",
   },
+  /*
+    La Dordogne, le 21/12 : boucles et liaisons inscrites au PDIPR, deux
+    GeoJSON en WGS84 publiés par le Conseil départemental sur data.gouv.fr,
+    sur une même fiche en Licence Ouverte 2.0 (`lov2`, lue le 21/12). Le KML
+    du même jeu, relu à part, rend les mêmes 2 080 lignes et 247 499 points
+    pour les boucles.
+  */
+  dordogne: {
+    urls: [
+      "https://static.data.gouv.fr/resources/boucles-de-randonnee-inscrites-au-plan-departemental-des-itineraires-de-petite-randonnee-du-departement-de-la-dordogne/20220617-160319/boucles-pdipr-cd24.json",
+      "https://static.data.gouv.fr/resources/boucles-de-randonnee-inscrites-au-plan-departemental-des-itineraires-de-petite-randonnee-du-departement-de-la-dordogne/20220617-161107/liaisons-pdipr-cd24.json",
+    ],
+    source: "Département de la Dordogne — PDIPR (boucles et liaisons), Licence Ouverte 2.0",
+    nom: "Dordogne",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

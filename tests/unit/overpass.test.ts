@@ -198,6 +198,20 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    La Dordogne, le 21/12 : venue pour son PDIPR (Licence Ouverte 2.0), elle
+    ouvre un groupe Nouvelle-Aquitaine. Sa limite OSM est la relation 7375,
+    mesurée sur Nominatim avant ce test.
+  */
+  it('propose la Dordogne dans un groupe Nouvelle-Aquitaine', () => {
+    const zone = ZONES.find((z) => z.id === 'dordogne')
+    expect(zone?.group).toBe('nouvelle-aquitaine')
+    expect(zone?.label).toBe('Dordogne')
+    const q = buildZoneQuery('dordogne')
+    expect(q).toContain('"name"="Dordogne"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)
