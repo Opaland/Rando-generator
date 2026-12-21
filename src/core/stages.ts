@@ -1,4 +1,5 @@
 import { formatKm } from '../lib/format.ts'
+import { emprise } from './emprise.ts'
 import { distanceMeters } from './geo.ts'
 import { chainWays } from './chainage.ts'
 import { estUnCouchage } from './couchage.ts'
@@ -76,20 +77,14 @@ function orderedSamples(itinerary: Itinerary, samples: Sample[]): Sample[] {
 }
 
 function boundsOf(points: Sample[]): [LonLat, LonLat] {
-  let minLon = Infinity
-  let minLat = Infinity
-  let maxLon = -Infinity
-  let maxLat = -Infinity
-  for (const p of points) {
-    minLon = Math.min(minLon, p.lon)
-    minLat = Math.min(minLat, p.lat)
-    maxLon = Math.max(maxLon, p.lon)
-    maxLat = Math.max(maxLat, p.lat)
-  }
-  return [
-    [minLon, minLat],
-    [maxLon, maxLat],
-  ]
+  // La même emprise que celle des traces (#743, §4ter). Une tranche vide
+  // garde le rectangle inversé d'avant : aucun résultat ne change.
+  return (
+    emprise(points.map((p): LonLat => [p.lon, p.lat])) ?? [
+      [Infinity, Infinity],
+      [-Infinity, -Infinity],
+    ]
+  )
 }
 
 /**

@@ -19,6 +19,38 @@ import type { LonLat } from '../../core/types.ts'
 const BORD_DE_CADRAGE = 48
 
 /**
+ * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
+ * que le panneau (la feuille, au téléphone) et le crédit recouvrent de la
+ * carte. Nommé parce que deux cadrages s'en servent — la zone, et les
+ * étapes et traces de `focusBounds` (#743, §4) ; le second, écrit à part
+ * avec un bord plat, cachait le bas d'une trace sous la feuille.
+ */
+function bordsHorsDuPanneau(map: MaplibreMap): {
+  top: number
+  left: number
+  right: number
+  bottom: number
+} {
+  const panneau = document
+    .querySelector('[data-testid="sidebar"]')
+    ?.getBoundingClientRect()
+  const credit = map
+    .getContainer()
+    .querySelector('.maplibregl-ctrl-attrib')
+    ?.getBoundingClientRect()
+  const cadre = map.getContainer().getBoundingClientRect()
+  // Feuille pleine, la marge dépassait la carte et MapLibre refusait de
+  // cadrer : la zone choisie n'était nulle part à l'écran (#704).
+  const recouvre = margeBasseCadrable(
+    cadre,
+    BORD_DE_CADRAGE,
+    margeBasseRecouverte(cadre, [panneau, credit]),
+  )
+  const b = BORD_DE_CADRAGE
+  return { top: b, left: b, right: b, bottom: b + recouvre }
+}
+
+/**
  * Tout ce qui déplace la caméra : cadrage de la zone, zoom sur la sélection,
  * vue 3D, recentrages demandés depuis la fiche détail.
  *
@@ -57,26 +89,7 @@ export function useMapCamera(
     // (démonstration du sprint 1, au nom de Paul). Même règle que la fiche.
     // Et le crédit, quand il est déplié au-dessus de la feuille : rien ne
     // se pose dessus, le sud de la zone non plus (#668).
-    const panneau = document
-      .querySelector('[data-testid="sidebar"]')
-      ?.getBoundingClientRect()
-    const credit = map
-      .getContainer()
-      .querySelector('.maplibregl-ctrl-attrib')
-      ?.getBoundingClientRect()
-    const cadreDeZone = map.getContainer().getBoundingClientRect()
-    // Feuille pleine, la marge dépassait la carte et MapLibre refusait de
-    // cadrer : la zone choisie n'était nulle part à l'écran (#704).
-    const recouvre = margeBasseCadrable(
-      cadreDeZone,
-      BORD_DE_CADRAGE,
-      margeBasseRecouverte(cadreDeZone, [panneau, credit]),
-    )
-    const b = BORD_DE_CADRAGE
-    const options = {
-      padding: { top: b, left: b, right: b, bottom: b + recouvre },
-      duration: 400,
-    }
+    const options = { padding: bordsHorsDuPanneau(map), duration: 400 }
     // Une zone qui n'a rien rendu se cadre aussi : son emprise ne dépend pas
     // de ce qu'elle a rapporté, et sans elle la carte restait sur la vue
     // d'avant sous le nom de la nouvelle zone (#592).
@@ -213,10 +226,16 @@ export function useMapCamera(
 
   // Cadre une étape d'un long itinéraire : un point centré ne dirait pas
   // jusqu'où elle va.
+  // Une trace qu'on importe ou qu'on ouvre aussi (#743) : au téléphone, la
+  // feuille est ouverte à ce moment-là, d'où la même marge que la zone.
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || !focusBounds) return
-    map.fitBounds(focusBounds, { padding: 48, duration: 500, maxZoom: 14 })
+    map.fitBounds(focusBounds, {
+      padding: bordsHorsDuPanneau(map),
+      duration: 500,
+      maxZoom: 14,
+    })
     useAppStore.getState().clearFocusBounds()
   }, [mapRef, focusBounds, ready])
 
