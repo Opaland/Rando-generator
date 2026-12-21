@@ -298,3 +298,9 @@ ne s'efface pas (CLAUDE.md §4bis).
 - 2026-12-16 — Gard — `www.data.gouv.fr` refusait le conteneur depuis le
   04/12 et répond de nouveau → retester les hôtes injoignables **à chaque
   passage**, pas seulement le portail du premier de la file.
+- 2026-12-21 — tous — une seule session pour toute la routine a fini par
+  saturer son contexte : quatre passages perdus (17-20/12), et des
+  suspensions de dix à vingt heures entre deux commandes → tout ce qui doit
+  survivre vit dans `ETAT.md` et ici, jamais dans la conversation ; quand le
+  contexte s'alourdit, finir le département en cours, tout pousser, et
+  demander à Cédric un contexte propre plutôt que de continuer.
