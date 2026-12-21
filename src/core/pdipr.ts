@@ -458,11 +458,13 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
   },
   /*
     La Dordogne depuis le 21/12 : les deux jeux que la même fiche du
-    Conseil départemental publie (data.gouv.fr, 2022) — 848 boucles
-    inscrites (`TYPE_ITIN` « Boucle PDIPR », vide sur 4) et 844 liaisons
-    entre boucles (« Liaison PDIPR ») —, 2 959 lignes. Aucun champ de
-    diffusion ni de classement : tout est montré. Nommées à la source,
-    dessinées sans leur nom, pas comptées.
+    Conseil départemental publie (data.gouv.fr, 2022) — 848 objets dans le
+    jeu des boucles, dont 844 « Boucle PDIPR » et 4 tracés sans type, tous
+    nommés « SityTrail - … » (montrés comme le reste, question à Cédric :
+    #881), et 844 liaisons entre boucles (« Liaison PDIPR ») —, 2 959
+    lignes. Aucun champ de diffusion ni de classement. Presque toutes
+    nommées à la source (3 boucles et 13 liaisons sans nom), dessinées sans
+    leur nom, pas comptées.
   */
   dordogne: {
     fichier: 'data/pdipr-dordogne.json',

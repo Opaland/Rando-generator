@@ -772,7 +772,8 @@ describe('le jeu embarqué du Gard', () => {
 describe('le jeu embarqué de la Dordogne', () => {
   /*
     Les deux GeoJSON du Conseil départemental (boucles et liaisons, WGS84,
-    LO 2.0), le 21/12 : 848 boucles et 844 liaisons, 2 959 lignes. L'emprise
+    LO 2.0), le 21/12 : 848 objets de boucles (dont 4 tracés sans type,
+    #881) et 844 liaisons, 2 959 lignes. L'emprise
     dit qu'aucun point n'a été lu de travers.
   */
   const brut = JSON.parse(jeuDordogne) as {
