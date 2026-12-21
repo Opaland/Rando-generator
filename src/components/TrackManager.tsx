@@ -26,6 +26,7 @@ import { useContoursDeZone } from '../lib/useContoursDeZone.ts'
 import { RecitDeSortie } from './RecitDeSortie.tsx'
 import styles from './TrackManager.module.css'
 import { dateAffichee } from '../core/valeurLue.ts'
+import { emprise, empriseDesNouvelles } from '../core/emprise.ts'
 
 const SUCCESS_TIMEOUT_MS = 4000
 
@@ -102,10 +103,15 @@ export function TrackManager() {
     // Compter les traces ajoutées, et non les fichiers moins les erreurs :
     // une archive en contient plusieurs, un fichier peut être importé tout
     // en signalant quelque chose, et un doublon n'est plus une erreur.
-    const avant = useAppStore.getState().tracks.length
+    const avant = useAppStore.getState().tracks
     await importGpxFiles(files)
     setImporting(false)
-    const imported = useAppStore.getState().tracks.length - avant
+    const apres = useAppStore.getState().tracks
+    const imported = apres.length - avant.length
+    // Montrer ce qui vient d'arriver : la carte restait sur la zone, et la
+    // trace y faisait quelques pixels (#743).
+    const cadre = empriseDesNouvelles(avant, apres)
+    if (cadre) useAppStore.getState().focusOnBounds(cadre)
     if (imported > 0) {
       setSuccessMsg(
         imported === 1 ? '1 trace importée.' : `${imported} traces importées.`,
@@ -457,6 +463,7 @@ function ItemTrace({
 }) {
   const track = entree.track
   const ouvert = outingDetail?.trackId === track.id
+  const focusOnBounds = useAppStore((s) => s.focusOnBounds)
   return (
     <li className={styles.item}>
       <button
@@ -464,7 +471,12 @@ function ItemTrace({
         className={styles.itemInfo}
         aria-expanded={ouvert}
         data-testid={`track-toggle-${track.filename}`}
-        onClick={() => void toggleOutingDetail(track.id)}
+        onClick={() => {
+          // L'ouvrir, c'est vouloir la voir : la carte la cadre (#743).
+          const cadre = ouvert ? null : emprise(track.points)
+          if (cadre) focusOnBounds(cadre)
+          void toggleOutingDetail(track.id)
+        }}
       >
         <span className={styles.filename}>{track.filename}</span>
         <span className={styles.itemMeta}>
