@@ -67,6 +67,15 @@
   overflow-y: auto;
 }
 
+/* La boîte du guide reçoit le focus à l'ouverture (#751) sans être une
+   commande : pas de liseré autour d'elle, « × » reçoit le sien au premier
+   Tab. */
+.card:focus,
+.card:focus-visible {
+  outline: none;
+  box-shadow: var(--ombre-panneau);
+}
+
 /* La carte devient le repère de position du bouton de fermeture, qui se
    pose dans son coin sans décaler le titre. */
 .card {

@@ -1,7 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
 import styles from './EmptyState.module.css'
+
+/**
+ * Le guide ne prend le focus qu'à sa **première** apparition de la page.
+ * Quand il revient ensuite, un geste l'a ramené, et c'est ce geste qui dit
+ * où va le focus : le rappel le mène à « × » (#752), « Quitter la
+ * démonstration » à la suite de l'avis (#658).
+ */
+let dejaPresente = false
 
 /** Guide de premier lancement, affiché tant qu'aucune donnée n'est chargée. */
 export function EmptyState() {
@@ -9,10 +17,44 @@ export function EmptyState() {
   const setGuideFerme = useAppStore((s) => s.setGuideFerme)
   const fermerGuide = () => setGuideFerme(true)
   const [prepare, setPrepare] = useState(false)
+  const carte = useRef<HTMLDivElement>(null)
+
+  /*
+    Au premier lancement, le guide prend le focus (#751) : sans cela, dix
+    arrêts de tabulation précédaient « × », dont cinq peints sous lui.
+    Seulement si personne ne le tient déjà.
+  */
+  useEffect(() => {
+    if (dejaPresente) return
+    dejaPresente = true
+    const actif = document.activeElement
+    if (!actif || actif === document.body) carte.current?.focus({ preventScroll: true })
+  }, [])
+
+  const fermer = () => {
+    // Le guide part avec ce qui le ferme : le focus va au rappel qui le
+    // rouvre (#752).
+    rendreLeFocusA(parTestId('onboarding-rouvrir'))
+    void fermerGuide()
+  }
 
   return (
     <div className={styles.overlay} data-testid="onboarding">
-      <div className={styles.card}>
+      {/* Non modal : la carte et le panneau restent utilisables à côté. */}
+      <div
+        ref={carte}
+        className={styles.card}
+        role="dialog"
+        aria-labelledby="guide-titre"
+        tabIndex={-1}
+        data-testid="guide-dialogue"
+        onKeyDown={(evenement) => {
+          if (evenement.key !== 'Escape') return
+          // Pris ici : la carte ne doit pas désélectionner en plus.
+          evenement.preventDefault()
+          fermer()
+        }}
+      >
         {/*
           Fermer un guide qu'on a lu est un geste attendu. Il manquait : la
           surcouche restait tant qu'aucune donnée n'était chargée, c'est-à-dire
@@ -24,16 +66,11 @@ export function EmptyState() {
           className={`btn-icon-close ${styles.fermer}`}
           data-testid="onboarding-fermer"
           aria-label="Fermer le guide de démarrage"
-          onClick={() => {
-            // Le guide part avec ce bouton : le focus va au rappel qui le
-            // rouvre (#752).
-            rendreLeFocusA(parTestId('onboarding-rouvrir'))
-            void fermerGuide()
-          }}
+          onClick={fermer}
         >
           ×
         </button>
-        <h2 className={styles.title}>Bienvenue sur Sentiers</h2>
+        <h2 id="guide-titre" className={styles.title}>Bienvenue sur Sentiers</h2>
         {/*
           Ce qui défile quand l'écran est court, et rien d'autre : le titre
           reste en haut, « Voir un exemple » reste en bas. Voir le
