@@ -380,6 +380,17 @@ export function ZonePicker() {
         </div>
       )}
 
+      {/* La ligne ci-dessous arrive déjà remplie : un lecteur d'écran ne la
+          lirait pas. Cette région-ci attend, vide, que son texte change (#753).
+          « Affichée » et le nom : après un échec ou une annulation, c'est la
+          zone précédente qui reste, et « chargée » l'aurait fait passer pour
+          celle demandée. */}
+      <p className="sr-only" role="status" data-testid="zone-annonce">
+        {!zoneLoading && zoneKey
+          ? `Zone affichée : ${zoneLabel ?? ''}, ${String(itineraries.length)} itinéraire${itineraries.length > 1 ? 's' : ''}`
+          : ''}
+      </p>
+
       {!zoneLoading && zoneKey && (
         <p className={styles.meta} data-testid="zone-meta">
           {itineraries.length} itinéraire{itineraries.length > 1 ? 's' : ''}

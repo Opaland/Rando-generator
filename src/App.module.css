@@ -114,6 +114,11 @@
 }
 
 .sidebar {
+  /* Contient ses textes masqués (`.sr-only`, en absolu) : sans ancêtre
+     positionné, leur place au bas du panneau allongeait la page, et la
+     molette emportait toute l'application (#753). La disposition compacte
+     remplace par `absolute`, plus bas. */
+  position: relative;
   width: 390px;
   max-width: 45vw;
   overflow-y: auto;
