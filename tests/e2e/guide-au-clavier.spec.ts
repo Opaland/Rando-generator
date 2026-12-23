@@ -22,6 +22,11 @@ for (const largeur of [390, 1280]) {
       const guide = page.getByRole('dialog', { name: 'Bienvenue sur Sentiers' })
       await expect(guide).toHaveCount(1)
       await expect.poll(() => focusSur(page)).toBe('guide-dialogue')
+      // Ce n'est pas une commande : aucun liseré de focus autour d'elle. La
+      // règle globale `[tabindex]:focus-visible`, chargée après, l'emportait.
+      expect(
+        await page.getByTestId('guide-dialogue').evaluate((n) => getComputedStyle(n).outlineStyle),
+      ).toBe('none')
       // Premier arrêt : dans le guide, et non sous lui.
       await page.keyboard.press('Tab')
       expect(await focusSur(page)).toBe('onboarding-fermer')
