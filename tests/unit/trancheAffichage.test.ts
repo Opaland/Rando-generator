@@ -48,6 +48,7 @@ describe('au départ', () => {
       grosTexte: false,
       guideFerme: false,
       panneauReplie: false,
+      demarrageFini: false,
     })
   })
 })
