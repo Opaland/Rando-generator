@@ -633,6 +633,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       }
       if (!db) {
         lectureFaite()
+        set({ demarrageFini: true }) // #751
         return
       }
 
@@ -787,6 +788,7 @@ export const useAppStore = create<AppState>()((set, get) => {
         })
         if (restauree) set({ zoneRestoredAtStartup: true })
       }
+      set({ demarrageFini: true })
       await recompute()
       if (typeof lastZoneKey === 'string' && !get().demonstration) {
         await get().mergeLocalBoucles(lastZoneKey)
