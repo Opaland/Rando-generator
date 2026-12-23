@@ -25,7 +25,7 @@ test('la fin du chargement d’une zone est dite par une région déjà là', as
   await expect(region).toHaveText('')
   const noeud = await region.elementHandle()
   await chargerLePilat(page)
-  await expect.poll(() => noeud.evaluate((n) => n.textContent)).toBe('Zone chargée : 3 itinéraires')
+  await expect.poll(() => noeud.evaluate((n) => n.textContent)).toMatch(/^Zone affichée : .*Pilat.*, 3 itinéraires$/)
 })
 
 test('un filtre qui change la liste le dit', async ({ page }) => {
@@ -39,4 +39,15 @@ test('un filtre qui change la liste le dit', async ({ page }) => {
   await expect.poll(dit).toBe('Aucun itinéraire affiché')
   await page.getByTestId('list-filter').fill('')
   await expect.poll(dit).toBe('3 itinéraires affichés')
+})
+
+test('les régions masquées n’allongent pas la page (relecture adverse)', async ({ page }) => {
+  // `.sr-only` est en absolu : sans ancêtre positionné, sa place au bas du
+  // panneau allongeait le document, et la molette emportait toute l'application.
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await chargerLePilat(page)
+  await expect(page.getByTestId('liste-annonce')).toHaveCount(1)
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
+    .toBeLessThanOrEqual(0)
 })
