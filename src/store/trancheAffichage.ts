@@ -43,6 +43,12 @@ export interface EtatAffichage {
    * ci-dessus.
    */
   panneauReplie: boolean
+  /**
+   * La base est lue et la zone restaurée : ce qui est à l'écran est ce que la
+   * personne retrouve, et non l'écran vide des premières millisecondes. Pas
+   * un réglage, et rien n'est persisté (#751).
+   */
+  demarrageFini: boolean
 }
 
 /** Ce que les réglages d'écran ajoutent aux actions. */
@@ -59,6 +65,7 @@ export const AFFICHAGE_PAR_DEFAUT: EtatAffichage = {
   grosTexte: false,
   guideFerme: false,
   panneauReplie: false,
+  demarrageFini: false,
 }
 
 interface DependancesAffichage {

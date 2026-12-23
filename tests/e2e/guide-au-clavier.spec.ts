@@ -27,6 +27,29 @@ for (const largeur of [390, 1280]) {
       expect(await focusSur(page)).toBe('onboarding-fermer')
     })
 
+    test('au rechargement, un guide déjà fermé ne prend pas le focus au passage', async ({
+      page,
+    }) => {
+      await mockExternalNetwork(page)
+      await page.goto('/')
+      await page.getByTestId('onboarding-fermer').click()
+      await expect(page.getByTestId('onboarding-rouvrir')).toHaveCount(1)
+      // Le guide est monté avant que la base réponde, puis retiré : s'il a
+      // pris le focus entre-temps, la tabulation repart du milieu de la page.
+      await page.addInitScript(() => {
+        document.addEventListener('focusin', (e) => {
+          const cible = e.target as HTMLElement
+          if (cible.dataset['testid'] === 'guide-dialogue') document.title = 'guide-a-pris-le-focus'
+        })
+      })
+      await page.reload()
+      await expect(page.getByTestId('onboarding-rouvrir')).toHaveCount(1)
+      await expect(page.getByTestId('onboarding')).toHaveCount(0)
+      expect(await page.title()).not.toBe('guide-a-pris-le-focus')
+      await page.keyboard.press('Tab')
+      expect(['pourquoi-link', 'about-open']).toContain(await focusSur(page))
+    })
+
     test('Échap ferme le guide et rend le focus à ce qui le rouvre', async ({ page }) => {
       await mockExternalNetwork(page)
       await page.goto('/')

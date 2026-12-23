@@ -4,12 +4,10 @@ import { parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
 import styles from './EmptyState.module.css'
 
 /**
- * Le guide ne prend le focus qu'à sa **première** apparition de la page.
- * Quand il revient ensuite, un geste l'a ramené, et c'est ce geste qui dit
- * où va le focus : le rappel le mène à « × » (#752), « Quitter la
- * démonstration » à la suite de l'avis (#658).
+ * Le guide a-t-il déjà été monté depuis le chargement de la page ? Seule sa
+ * première apparition peut prendre le focus.
  */
-let dejaPresente = false
+let dejaMonte = false
 
 /** Guide de premier lancement, affiché tant qu'aucune donnée n'est chargée. */
 export function EmptyState() {
@@ -22,14 +20,24 @@ export function EmptyState() {
   /*
     Au premier lancement, le guide prend le focus (#751) : sans cela, dix
     arrêts de tabulation précédaient « × », dont cinq peints sous lui.
-    Seulement si personne ne le tient déjà.
+
+    Deux conditions. Le démarrage doit être fini : le guide est rendu avant
+    que la base réponde, et chez un habitué il prenait le focus puis
+    disparaissait, la tabulation repartant du milieu de la page (relecture
+    adverse). Et seule sa première apparition le prend : ramené ensuite par un
+    geste — rappel, démonstration quittée, parfois avant la fin du démarrage —
+    il n'arrache rien.
   */
+  const demarrageFini = useAppStore((s) => s.demarrageFini)
+  const [auLancement] = useState(() => !dejaMonte)
   useEffect(() => {
-    if (dejaPresente) return
-    dejaPresente = true
+    dejaMonte = true
+  }, [])
+  useEffect(() => {
+    if (!auLancement || !demarrageFini) return
     const actif = document.activeElement
     if (!actif || actif === document.body) carte.current?.focus({ preventScroll: true })
-  }, [])
+  }, [auLancement, demarrageFini])
 
   const fermer = () => {
     // Le guide part avec ce qui le ferme : le focus va au rappel qui le
