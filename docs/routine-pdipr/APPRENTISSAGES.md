@@ -311,3 +311,15 @@ ne s'efface pas (CLAUDE.md §4bis).
   défait par le même script Python qui l'a posée, en sens inverse, jamais
   par `git checkout` sur un fichier déjà modifié ; ou bien committer avant
   de muter.
+- 2026-12-22 — Côtes-d'Armor — le passage s'est arrêté sur une commande
+  en attente d'approbation (emprises et contours), avec une intégration
+  entière **non commitée** : elle n'a survécu que parce que le conteneur n'a
+  pas été remplacé → commiter et pousser **avant** de lancer les scripts de
+  zone, puis régénérer et commiter à part ; la leçon du 09/12 vaut aussi
+  pour une suspension, pas seulement pour un remplacement.
+- 2026-12-22 — Côtes-d'Armor — un portail data-fair expose par son API
+  moins de champs que son CSV brut (`id_osm`, `pdipr_inscription`…) → lire
+  le **fichier déposé** (`…/raw`) avant de conclure qu'aucun champ de
+  diffusion ou de provenance n'existe ; et comparer deux géométries **au
+  point le plus proche**, pas au même rang : un point de plus dans l'une
+  des deux a donné un « écart » de 45 km sur des tracés identiques au mm.

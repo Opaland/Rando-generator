@@ -671,6 +671,36 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    Les Côtes-d'Armor, le 22/12 : les itinéraires inscrits au PDIPR,
+    publiés par le Département sur son portail (Licence Ouverte 2.0).
+    572 itinéraires, 1 127 lignes.
+  */
+  it('désigne le jeu des Côtes-d’Armor pour leur zone', () => {
+    const jeu = jeuPdiprPour('cotes-d-armor')
+    expect(jeu?.fichier).toBe('data/pdipr-cotes-d-armor.json')
+    expect(jeu?.credit.qui).toBe("Département des Côtes-d'Armor")
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise des Côtes-d’Armor les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('cotes-d-armor')
+    expect(jeu).not.toBeNull()
+    // Relevés le 22/12 sur l'export, avant simplification : le plus au sud,
+    // au nord, à l'ouest, à l'est — chacun sur sa ligne.
+    const extremes = [
+      [-2.64585, 48.08352],
+      [-3.08566, 48.86829],
+      [-3.66493, 48.65134],
+      [-1.92582, 48.36886],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [-2.8, 48.45]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

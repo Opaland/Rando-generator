@@ -344,6 +344,20 @@ export const DEPARTEMENT_DORDOGNE: Credit = {
   lien: 'https://www.data.gouv.fr/datasets/boucles-de-randonnee-inscrites-au-plan-departemental-des-itineraires-de-petite-randonnee-du-departement-de-la-dordogne',
 }
 
+/**
+ * Le PDIPR des Côtes-d'Armor (#87, 22/12) : les itinéraires inscrits,
+ * publiés par le Département sur son portail. Le portail dit « Licence
+ * Ouverte » sans version ; la fiche que le Département publie sur
+ * data.gouv.fr (lue le 21/12) dit la 2.0 (`lov2`).
+ */
+export const DEPARTEMENT_COTES_D_ARMOR: Credit = {
+  // Le titre du jeu dit « inscrits », sa description ne parle pas de balisage.
+  quoi: 'Itinéraires inscrits',
+  qui: "Département des Côtes-d'Armor",
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://datarmor.cotesdarmor.fr/datasets/itineraires-de-randonnee-inscrits-au-pdipr-du-departement-des-cotes-darmor',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

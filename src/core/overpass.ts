@@ -27,7 +27,7 @@ export const PIRE_ATTENTE_OVERPASS_MS =
 const DELAI_SERVEUR_S = OVERPASS_TIMEOUT_MS / 1000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -188,6 +188,14 @@ const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string
   { id: 'dordogne', label: 'Dordogne', name: 'Dordogne' },
 ]
 
+/**
+ * La Bretagne, département par département — les Côtes-d'Armor (22/12),
+ * venues pour leur PDIPR en Licence Ouverte 2.0.
+ */
+const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'cotes-d-armor', label: "Côtes-d'Armor", name: "Côtes-d'Armor" },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -262,6 +270,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'nouvelle-aquitaine' as const,
+  })),
+  ...BRETAGNE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'bretagne' as const,
   })),
   {
     id: 'nouvelle-caledonie',

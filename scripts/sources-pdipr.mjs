@@ -212,6 +212,21 @@ export const SOURCES_PDIPR = {
     source: "Département de la Dordogne — PDIPR (boucles et liaisons), Licence Ouverte 2.0",
     nom: "Dordogne",
   },
+  /*
+    Les Côtes-d'Armor, le 22/12 : les itinéraires inscrits au PDIPR, publiés
+    par le Département sur son portail data-fair, qui reprojette en WGS84 le
+    Lambert-93 du fichier déposé — recoupé par un calcul IGN ALG0004 à part :
+    les 567 itinéraires lisibles du CSV brut à moins d'1 mm. Licence : le
+    portail dit « Licence Ouverte », la fiche data.gouv.fr du Département
+    la 2.0 (lue le 21/12).
+  */
+  "cotes-d-armor": {
+    url:
+      "https://datarmor.cotesdarmor.fr/data-fair/api/v1/datasets/" +
+      "itineraires-de-randonnee-inscrits-au-pdipr-du-departement-des-cotes-darmor/lines?format=geojson&size=10000",
+    source: "Département des Côtes-d'Armor — PDIPR (itinéraires inscrits), Licence Ouverte 2.0",
+    nom: "Côtes-d'Armor",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

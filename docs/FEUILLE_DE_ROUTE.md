@@ -238,6 +238,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
   - **Dordogne** — **livrée le 21/12**, en réseau de fond (boucles et
     liaisons inscrites par le Département), avec sa zone (groupe
     « Nouvelle-Aquitaine ») ;
+  - **Côtes-d'Armor** — **livrées le 24/12**, en réseau de fond (les
+    itinéraires inscrits par le Département), avec leur zone (groupe
+    « Bretagne ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.
