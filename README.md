@@ -154,7 +154,8 @@ par le CLI Playwright.
    **Hauts-de-Seine** et dans le **Gard**, en tronçons sans nom ; en
    **Dordogne**, les boucles et les liaisons que le Département inscrit au
    plan, sans leur nom ; dans les **Côtes-d'Armor**, les 572 itinéraires
-   inscrits (pédestres, équestres, VTT, vélo, trail), sans leur nom. Ou
+   inscrits (pédestres, équestres, VTT, vélo, trail, « accessible à tous »),
+   sans leur nom. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),

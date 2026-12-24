@@ -489,8 +489,10 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     surtout (436), et équestres (61), VTT (48), vélo (12, le schéma vélo),
     trail (9), « accessible à tous » (6) : tous montrés, comme les boucles
     VTT et équestres du Puy-de-Dôme (Cédric, 18/11) ; vélo et trail
-    signalés à Cédric. Décrits par 23 producteurs (comité de randonnée,
-    communes, intercommunalités…), publiés ensemble par le Département.
+    signalés à Cédric. Décrits par 16 producteurs (comité de randonnée,
+    communes, intercommunalités…, seuls ou à plusieurs ; 7 sans producteur),
+    publiés ensemble par le Département. Ces comptes sont des itinéraires,
+    pas des lignes.
     `id_osm` est vide partout. Nommés à la source, dessinés sans leur nom.
   */
   'cotes-d-armor': {
