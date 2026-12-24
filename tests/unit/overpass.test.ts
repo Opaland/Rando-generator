@@ -212,6 +212,20 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /*
+    Les Côtes-d'Armor, le 22/12 : venues pour leur PDIPR (Licence Ouverte
+    2.0), elles ouvrent un groupe Bretagne. Leur limite OSM est la relation
+    7398, mesurée sur Nominatim avant ce test — son nom porte une apostrophe.
+  */
+  it('propose les Côtes-d’Armor dans un groupe Bretagne', () => {
+    const zone = ZONES.find((z) => z.id === 'cotes-d-armor')
+    expect(zone?.group).toBe('bretagne')
+    expect(zone?.label).toBe("Côtes-d'Armor")
+    const q = buildZoneQuery('cotes-d-armor')
+    expect(q).toContain(`"name"="Côtes-d'Armor"`)
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

@@ -37,6 +37,9 @@
     npm run pdipr -- dordogne
                              (depuis le 21/12 : deux GeoJSON de data.gouv.fr,
                              boucles et liaisons, en WGS84)
+    npm run pdipr -- cotes-d-armor
+                             (depuis le 22/12 : l'export GeoJSON du portail
+                             du Département)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de
   diffusion de son jeu (`retenir`, `core/pdipr.ts`) : seules les boucles que

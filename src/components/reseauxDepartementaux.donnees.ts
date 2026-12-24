@@ -1,4 +1,5 @@
 import {
+  DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -47,5 +48,10 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'En Dordogne',
     credit: DEPARTEMENT_DORDOGNE,
     reseau: 'réseau des boucles et liaisons que le Département y inscrit',
+  },
+  {
+    ou: "Dans les Côtes-d'Armor",
+    credit: DEPARTEMENT_COTES_D_ARMOR,
+    reseau: 'réseau des itinéraires que le Département y inscrit',
   },
 ]

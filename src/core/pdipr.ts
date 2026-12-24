@@ -5,6 +5,7 @@ import {
   DEPARTEMENT_AIN,
   DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE,
   DEPARTEMENT_ALLIER,
+  DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_DOUBS,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -223,6 +224,16 @@ const EMPRISE_GARD: Emprise = { ouest: 3.26, est: 4.87, sud: 43.49, nord: 44.48 
 const EMPRISE_DORDOGNE: Emprise = { ouest: -0.07, est: 1.52, sud: 44.53, nord: 45.76 }
 
 /**
+ * L'emprise des Côtes-d'Armor, à environ 5 km près.
+ *
+ * Mesurée le 22/12 sur l'export GeoJSON du portail du Département (WGS84,
+ * reprojeté par le portail depuis le Lambert-93 du fichier déposé) : les
+ * 1 127 lignes s'étendent de −3,665 à −1,926° E et de 48,084 à 48,868° N,
+ * toutes valides. Garde, pas filtre.
+ */
+const EMPRISE_COTES_D_ARMOR: Emprise = { ouest: -3.74, est: -1.85, sud: 48.03, nord: 48.92 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -257,7 +268,8 @@ interface JeuPdipr {
  * depuis le 08/12 ; le Loiret depuis le 10/12 ; les
  * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12 ;
  * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12 ; le
- * Gard depuis le 16/12 ; la Dordogne depuis le 21/12.
+ * Gard depuis le 16/12 ; la Dordogne depuis le 21/12 ; les Côtes-d'Armor
+ * depuis le 22/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -470,6 +482,21 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-dordogne.json',
     emprise: EMPRISE_DORDOGNE,
     credit: DEPARTEMENT_DORDOGNE,
+  },
+  /*
+    Les Côtes-d'Armor depuis le 22/12 : les 572 itinéraires inscrits au
+    PDIPR (schéma national de la randonnée), 1 127 lignes. Pédestres
+    surtout (436), et équestres (61), VTT (48), vélo (12, le schéma vélo),
+    trail (9), « accessible à tous » (6) : tous montrés, comme les boucles
+    VTT et équestres du Puy-de-Dôme (Cédric, 18/11) ; vélo et trail
+    signalés à Cédric. Décrits par 23 producteurs (comité de randonnée,
+    communes, intercommunalités…), publiés ensemble par le Département.
+    `id_osm` est vide partout. Nommés à la source, dessinés sans leur nom.
+  */
+  'cotes-d-armor': {
+    fichier: 'data/pdipr-cotes-d-armor.json',
+    emprise: EMPRISE_COTES_D_ARMOR,
+    credit: DEPARTEMENT_COTES_D_ARMOR,
   },
 }
 

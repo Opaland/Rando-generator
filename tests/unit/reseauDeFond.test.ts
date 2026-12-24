@@ -14,6 +14,7 @@ import jeuDoubs from '../../public/data/pdipr-doubs.json?raw'
 import jeuEureEtLoir from '../../public/data/pdipr-eure-et-loir.json?raw'
 import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
 import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
+import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
 import jeuGard from '../../public/data/pdipr-gard.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
@@ -800,5 +801,38 @@ describe('le jeu embarqué de la Dordogne', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département de la Dordogne.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué des Côtes-d’Armor', () => {
+  /*
+    L'export GeoJSON du portail du Département (WGS84, LO 2.0), le 22/12 :
+    572 itinéraires inscrits, 1 127 lignes. L'emprise dit qu'aucun point n'a
+    été lu de travers.
+  */
+  const brut = JSON.parse(jeuCotesDArmor) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('cotes-d-armor')
+    expect(jeu, 'la zone Côtes-d’Armor ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 1 127 des 572 itinéraires', () => {
+    expect(lire().features).toHaveLength(1127)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département des Côtes-d'Armor.*Licence Ouverte 2\.0/)
   })
 })
