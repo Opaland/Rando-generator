@@ -67,7 +67,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   Ouverte 1.0, PDIPR 2019) et réseau balisé du Gard © Département du Gard
   (Licence Ouverte 2.0, PDIPR : PR, GR de Pays, GR) et boucles inscrites de
   la Dordogne © Département de la Dordogne (Licence Ouverte 2.0, PDIPR :
-  boucles et liaisons), dessinés en fond sans
+  boucles et liaisons) et itinéraires inscrits des Côtes-d'Armor ©
+  Département des Côtes-d'Armor (Licence Ouverte 2.0, PDIPR), dessinés en
+  fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -120,7 +122,7 @@ par le CLI Playwright.
    Centre-Val de Loire), les **Hauts-de-Seine** (en Île-de-France), les
    **Alpes-de-Haute-Provence** (en Provence-Alpes-Côte d'Azur), le
    **Doubs** (en Bourgogne-Franche-Comté), la **Dordogne** (en
-   Nouvelle-Aquitaine) — venus
+   Nouvelle-Aquitaine), les **Côtes-d'Armor** (en Bretagne) — venus
    pour leur réseau balisé ouvert —, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
@@ -151,7 +153,8 @@ par le CLI Playwright.
    des circuits mais ne sont pas un réseau balisé ; dans les
    **Hauts-de-Seine** et dans le **Gard**, en tronçons sans nom ; en
    **Dordogne**, les boucles et les liaisons que le Département inscrit au
-   plan, sans leur nom. Ou
+   plan, sans leur nom ; dans les **Côtes-d'Armor**, les 572 itinéraires
+   inscrits (pédestres, équestres, VTT, vélo, trail), sans leur nom. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
@@ -536,7 +539,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne en LO ; Doubs en ODbL) : montrés, jamais comptés
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor en LO ; Doubs en ODbL) : montrés, jamais comptés
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
