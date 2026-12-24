@@ -73,8 +73,12 @@ const PLAFONDS: Record<string, number> = {
     de plus sans déplacer le problème plutôt que le résoudre — c'est la
     seconde réponse honnête que ce fichier nomme, appliquée cette fois au
     fichier qui reste après la seconde extraction.
+
+    Relevé à 1 110 le 23/12 (#751) : `init()` dit désormais quand le
+    démarrage est fini (`demarrageFini`), depuis ses deux sorties. C'est la
+    composition elle-même, elle ne peut pas vivre ailleurs.
   */
-  'appStore.ts': 1_105,
+  'appStore.ts': 1_110,
   /*
     Descendu de 540 à 530 le 01/09, quand la recherche de lieu est sortie
     (#454) : 510 lignes après. Un plafond qu'on ne redescend pas après un

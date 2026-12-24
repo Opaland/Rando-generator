@@ -365,6 +365,13 @@ export function ItineraryList() {
         </h2>
       </summary>
 
+      {/* Toujours là, pour qu'un changement de compte soit lu (#753). */}
+      <p className="sr-only" role="status" data-testid="liste-annonce">
+        {rows.length === 0
+          ? 'Aucun itinéraire affiché'
+          : `${String(rows.length)} itinéraire${rows.length > 1 ? 's affichés' : ' affiché'}`}
+      </p>
+
       <div className={styles.filters}>
         <input
           type="search"
