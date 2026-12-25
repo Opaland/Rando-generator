@@ -580,6 +580,12 @@ a:focus-visible,
   box-shadow: none;
 }
 
+/* La bulle de MapLibre reste blanche en thème sombre : sans couleur à
+   elle, son texte héritait de l'encre claire, à 1,2:1 (#895). */
+.maplibregl-map .maplibregl-popup-content {
+  color: #1e2b23;
+}
+
 /* Au pointeur, le halo restait sur le seul « (i) » : MapLibre ne le retire
    que du groupe de zoom. */
 .maplibregl-map .maplibregl-ctrl-attrib-button:focus:not(:focus-visible) {
