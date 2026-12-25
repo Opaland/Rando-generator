@@ -13,7 +13,6 @@ import {
   baseStyle,
 } from './style.ts'
 
-/** Nombre d'erreurs de tuiles avant de basculer sur le fond OpenStreetMap. */
 /**
  * Les noms des commandes de MapLibre, en français (#749) : sans `locale`, la
  * carte et ses boutons étaient annoncés « Map », « Zoom in » sur une page
@@ -28,6 +27,7 @@ const LIBELLES_DE_CARTE = {
   'Popup.Close': 'Fermer la bulle',
 }
 
+/** Nombre d'erreurs de tuiles avant de basculer sur le fond OpenStreetMap. */
 const ERREURS_AVANT_REPLI = 3
 
 interface MapInstance {
