@@ -48,7 +48,7 @@ test('dès qu’une zone est chargée, elle donne le pourcentage', async ({
 
   // Zéro pour cent d'un parcours qu'on n'a pas encore marché est une vraie
   // mesure : il y a un dénominateur.
-  await expect(page.getByTestId('sheet-handle')).toContainText('% parcourus', {
+  await expect(page.getByTestId('sheet-handle')).toContainText('% de la zone parcourus', {
     timeout: 15_000,
   })
 })

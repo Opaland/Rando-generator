@@ -31,5 +31,5 @@ export function libellePoignee({ sortie, pourcentage }: EtatPoignee): string {
     return `${formatDistance(sortie.distanceMetres)} · ${formatChrono(sortie.dureeEnMarcheMs)}`
   }
   if (pourcentage === null) return 'Zones, traces et réglages'
-  return `${formatPct(pourcentage)} parcourus`
+  return `${formatPct(pourcentage)} de la zone parcourus`
 }

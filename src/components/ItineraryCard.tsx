@@ -63,9 +63,14 @@ export function ItineraryCard() {
       </header>
       <div className={styles.resume}>
         {itin.ref && itin.name && <p className={styles.sub}>{itin.name}</p>}
-        <p className={styles.pct} data-testid="itinerary-card-pct">
-          {formatPct(pct)}
-        </p>
+        <div className="avec-portee">
+          <p className={styles.pct} data-testid="itinerary-card-pct">
+            {formatPct(pct)}
+          </p>
+          <span className="portee" data-testid="itinerary-card-portee">
+            de cet itinéraire
+          </span>
+        </div>
         <ProgressBalise
           pct={pct}
           network={itin.network}
