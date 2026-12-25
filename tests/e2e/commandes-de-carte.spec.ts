@@ -99,6 +99,27 @@ for (const theme of ['light', 'dark'] as const) {
         await clickOnMap(page, 4.51, 45.4)
         await expect(croix).toBeVisible({ timeout: 1_000 })
       }).toPass()
+      // La bulle est blanche : son texte doit s'y lire dans les deux thèmes
+      // (#895, mesuré à 1,2:1 en sombre ; WCAG 1.4.3).
+      const contraste = await page.locator('.maplibregl-popup-content').evaluate((el) => {
+        const lum = (c: string) => {
+          const [r = 0, g = 0, b = 0] = (c.match(/[\d.]+/g) ?? []).map(Number)
+          const f = (v: number) => {
+            const s = v / 255
+            return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+          }
+          return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+        }
+        const textes = [el, ...el.querySelectorAll('*')]
+        return Math.min(
+          ...textes.map((t) => {
+            const clair = lum(getComputedStyle(el).backgroundColor)
+            const sombre = lum(getComputedStyle(t).color)
+            return (Math.max(clair, sombre) + 0.05) / (Math.min(clair, sombre) + 0.05)
+          }),
+        )
+      })
+      expect(contraste).toBeGreaterThanOrEqual(4.5)
       await page.keyboard.press('Tab')
       await croix.focus()
       await expect(croix).toHaveAttribute('aria-label', 'Fermer la bulle')
