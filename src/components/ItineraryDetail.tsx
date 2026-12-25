@@ -349,9 +349,14 @@ export function ItineraryDetail() {
       </header>
 
       <div className={styles.stats}>
-        <p className={styles.pct} data-testid="itinerary-detail-pct">
-          {formatPct(pct)}
-        </p>
+        <div className="avec-portee">
+          <p className={styles.pct} data-testid="itinerary-detail-pct">
+            {formatPct(pct)}
+          </p>
+          <span className="portee" data-testid="itinerary-detail-portee">
+            de cet itinéraire
+          </span>
+        </div>
         <ProgressBalise
           pct={pct}
           network={itin.network}
