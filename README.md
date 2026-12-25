@@ -728,8 +728,10 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   qu'après l'avoir revérifié contre les faits qu'elle calcule, pour l'objet
   affiché et avec ses sources (`texteAMontrer`). Première fonction (#796) :
   le découpage d'un GR en étapes — pour l'instant le seul GR 20 principal,
-  écrit mais **pas encore affiché** dans la fiche. Un texte refusé est
-  mémorisé, pour ne pas être repayé chaque nuit. Les textes et le journal des dépenses vivent sur la branche
+  **pas encore affiché** dans la fiche, et **pas encore écrit** : la liste
+  de ses points d'intérêt est coupée (#900), et un texte sur une liste coupée
+  serait faux. Un texte refusé est mémorisé, pour ne pas être repayé chaque
+  nuit. Les textes et le journal des dépenses vivent sur la branche
   `donnees-claude`, poussée par un job sans clé ; le déploiement ne joint au
   site que les textes. La clé n'entre jamais dans l'application.
 - **Un plafond pour la clé du dépôt** (#724) : les flux qui la reçoivent

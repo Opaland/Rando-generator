@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { faitsDeGr } from '../../src/core/faitsDeGr.ts'
+import { candidatDeGr, faitsDeGr } from '../../src/core/faitsDeGr.ts'
 import { verdictDuTexte, CONSIGNE_GR } from '../../src/core/redactionClaude.ts'
 import { buildRelationQuery } from '../../src/core/overpass.ts'
 import type { Itinerary, PointOfInterest, TrailWay } from '../../src/core/types.ts'
@@ -33,7 +33,7 @@ function poi(kind: PointOfInterest['kind'], metres: number, name: string | null 
 
 describe('faitsDeGr', () => {
   it('découpe en étapes et cale sur un refuge, avec son nom', () => {
-    const faits = faitsDeGr(gr(60_000), [poi('hut', 18_000, 'Refuge de l’Ortu')], true)
+    const faits = faitsDeGr(gr(60_000), [poi('hut', 18_000, 'Refuge de l’Ortu')])
     expect(faits?.ref).toBe('GR 20')
     expect(faits?.etapes).toHaveLength(3)
     expect(faits?.etapes[0]).toEqual({ etape: 1, km: 18, couchage: 'Refuge de l’Ortu' })
@@ -42,21 +42,27 @@ describe('faitsDeGr', () => {
   })
 
   it('compte les points d’eau à portée du tracé, pas les lointains', () => {
-    const faits = faitsDeGr(gr(60_000), [poi('water', 1_000), poi('water', 2_000), poi('water', 3_000, null, 0.1)], true)
+    const faits = faitsDeGr(gr(60_000), [poi('water', 1_000), poi('water', 2_000), poi('water', 3_000, null, 0.1)])
     expect(faits?.pointsDEau).toBe(2)
   })
 
-  it('tait le nombre de points d’eau quand la réponse Overpass était coupée', () => {
-    const faits = faitsDeGr(gr(60_000), [poi('water', 1_000)], false)
-    expect(faits?.pointsDEau).toBeNull()
+  it('dit la longueur que la fiche affiche, pas la somme des échantillons', () => {
+    // Des chemins très courts comptent chacun au moins un échantillon : la
+    // somme des étapes dépasse la longueur réelle (193 km pour 184 sur le GR 20).
+    const court = { ...gr(60_000), totalMeters: 57_400 }
+    expect(faitsDeGr(court, [])?.km).toBe(57.4)
+  })
+
+  it('ne nomme pas un couchage sans nom', () => {
+    expect(faitsDeGr(gr(60_000), [poi('hut', 18_000)])?.etapes[0]?.couchage).toBeNull()
   })
 
   it('rend null pour un itinéraire trop court pour avoir des étapes', () => {
-    expect(faitsDeGr(gr(20_000), [], true)).toBeNull()
+    expect(faitsDeGr(gr(20_000), [])).toBeNull()
   })
 
   it('les nombres des faits sont ceux qu’un texte peut citer', () => {
-    const faits = faitsDeGr(gr(60_000), [poi('hut', 18_000, 'Refuge')], true)
+    const faits = faitsDeGr(gr(60_000), [poi('hut', 18_000, 'Refuge')])
     expect(verdictDuTexte('Trois étapes, la première de 18 km.', faits).montrable).toBe(true)
     expect(verdictDuTexte('La première étape fait 25 km.', faits).montrable).toBe(false)
   })
@@ -72,5 +78,43 @@ describe('la consigne et la requête d’un GR', () => {
     expect(q).toContain('relation(12484370)')
     expect(q).toContain('out meta geom')
     expect(q).toContain('way(r.itineraires)')
+  })
+})
+
+describe('candidatDeGr', () => {
+  const geometry = Array.from({ length: 601 }, (_, i) => ({ lat: LAT + i * 100 * M, lon: 9 }))
+  const relation = {
+    elements: [
+      {
+        type: 'relation',
+        id: 7,
+        tags: { ref: 'GR 20', name: 'GR 20 Principale', route: 'hiking' },
+        members: [{ type: 'way', ref: 1, geometry }],
+      },
+    ],
+  }
+  const refuge = (i: number) => ({ type: 'node', id: i, lat: LAT + 18_000 * M, lon: 9, tags: { tourism: 'alpine_hut', name: 'Refuge' } })
+  const points = { elements: [refuge(1)] }
+
+  it('rend les faits, la clé de la relation et la source', () => {
+    const c = candidatDeGr(relation, points, '2026-12-25T00:00:00Z')
+    expect(c.candidat?.cle).toBe('7')
+    expect(c.candidat?.sources).toEqual(['© les contributeurs d’OpenStreetMap (ODbL)'])
+  })
+
+  it('n’écrit rien sur une réponse de points coupée par le plafond', () => {
+    const plein = { elements: Array.from({ length: 400 }, (_, i) => refuge(i)) }
+    const c = candidatDeGr(relation, plein, '2026-12-25T00:00:00Z')
+    expect(c.candidat).toBeNull()
+    expect(c.raison).toContain('coupée')
+  })
+
+  it.each([
+    ['relation', { ...relation, remark: 'runtime error: timed out' }, points],
+    ['points', relation, { ...points, remark: 'runtime error: timed out' }],
+  ])('n’écrit rien sur une réponse %s partielle', (_, r, p) => {
+    const c = candidatDeGr(r, p, '2026-12-25T00:00:00Z')
+    expect(c.candidat).toBeNull()
+    expect(c.raison).toContain('partielle')
   })
 })

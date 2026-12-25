@@ -1,7 +1,7 @@
-import { faitsDeGr } from '../../src/core/faitsDeGr.ts'
+import { candidatDeGr } from '../../src/core/faitsDeGr.ts'
 import { itineraryCoords } from '../../src/core/mapdata.ts'
 import { buildRelationQuery, fetchOverpass, parseOverpassResponse } from '../../src/core/overpass.ts'
-import { buildPoiQuery, MAX_POIS, parsePoiResponse } from '../../src/core/poi.ts'
+import { buildPoiQuery } from '../../src/core/poi.ts'
 import { CONSIGNE_GR } from '../../src/core/redactionClaude.ts'
 import type { Candidat } from '../../src/core/textesDeNuit.ts'
 
@@ -35,6 +35,16 @@ export const GR_RACONTES: readonly number[] = [
   12484370, // GR 20 principale
 ]
 
+/*
+  Un agent nommé, sans adresse ni contact : overpass-api.de répond 406 à
+  l'agent par défaut de Node (mesuré le 12/11, `scripts/sources-reelles.mjs`).
+*/
+const demander: typeof fetch = (url, init) => {
+  const headers = new Headers(init?.headers)
+  headers.set('User-Agent', 'Sentiers (textes de la nuit)')
+  return fetch(url, { ...init, headers })
+}
+
 /**
  * Une panne d'Overpass rend une liste vide : le passage garde alors les
  * textes déjà publiés, et n'appelle pas Claude (`claude-nuit.mjs`).
@@ -43,17 +53,19 @@ async function candidatsDesGr(): Promise<Candidat[]> {
   try {
     const candidats: Candidat[] = []
     for (const id of GR_RACONTES) {
-      const reponse = await fetchOverpass(buildRelationQuery(id))
-      const [itineraire] = parseOverpassResponse(reponse, new Date().toISOString())
+      const relation = await fetchOverpass(buildRelationQuery(id), { fetchFn: demander })
+      const [itineraire] = parseOverpassResponse(relation, new Date().toISOString())
       if (!itineraire) continue
-      const points = await fetchOverpass(buildPoiQuery(itineraryCoords(itineraire)))
-      const complets = (points as { elements: unknown[] }).elements.length < MAX_POIS
-      const faits = faitsDeGr(itineraire, parsePoiResponse(points), complets)
-      if (faits) candidats.push({ cle: String(id), faits, sources: ['© les contributeurs d’OpenStreetMap (ODbL)'] })
+      const points = await fetchOverpass(buildPoiQuery(itineraryCoords(itineraire)), {
+        fetchFn: demander,
+      })
+      const { candidat, raison } = candidatDeGr(relation, points, new Date().toISOString())
+      if (candidat) candidats.push(candidat)
+      else console.warn(`::warning::GR ${String(id)} non écrit : ${raison}.`)
     }
     return candidats
   } catch (e) {
-    console.warn(`Overpass : ${e instanceof Error ? e.message : String(e)}`)
+    console.warn(`::warning::Overpass : ${e instanceof Error ? e.message : String(e)}`)
     return []
   }
 }
