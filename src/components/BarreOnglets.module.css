@@ -114,10 +114,11 @@
 /*
   La même bascule quand c'est l'onglet qui manque de place, sans le mode
   gros texte : « Progression » se coupait en deux à 320 px (#756). En `rem`,
-  pour suivre le texte du navigateur ; le mot mesure 5,06rem (81 px), et
-  l'onglet d'un téléphone de 360 px en offre 82.
+  pour suivre le texte du navigateur. La marge au-dessus du mot (5,06rem avec
+  les polices du conteneur) est voulue : celles de la CI sont plus larges, et
+  à 82 px de place il s'y coupait en deux.
 */
-@container onglet (max-width: 5.1rem) {
+@container onglet (max-width: 5.25rem) {
   .libelleLong {
     position: absolute;
     width: 1px;
@@ -139,27 +140,15 @@
   répètent le libellé, s'effacent alors pour rendre de la hauteur à la
   fiche — sauf celle qui porte le témoin de sortie.
 
-  Deux seuils, tranchés au jugement (§2) : 19rem pour le texte du navigateur
-  (320 px à 100 % font 20rem et gardent les quatre), et 16rem en gros texte,
-  où le libellé court tient à quatre de front dès 360 px (#556). Les deux
-  blocs disent la même règle ; `texte-agrandi.spec.ts` essaie les deux.
+  19rem, tranché au jugement (§2) : 320 px à 100 % font 20rem et gardent les
+  quatre de front.
 */
 @container barre (max-width: 19rem) {
-  :root:not([data-gros-texte='oui']) .onglet {
+  .onglet {
     grid-column: span 2;
   }
 
-  :root:not([data-gros-texte='oui']) .icone:not(:has(.temoin)) {
-    display: none;
-  }
-}
-
-@container barre (max-width: 16rem) {
-  :root[data-gros-texte='oui'] .onglet {
-    grid-column: span 2;
-  }
-
-  :root[data-gros-texte='oui'] .icone:not(:has(.temoin)) {
+  .icone:not(:has(.temoin)) {
     display: none;
   }
 }
