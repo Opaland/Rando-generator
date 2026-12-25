@@ -396,7 +396,7 @@ test.describe("la poignée pendant une sortie", () => {
     await expect(poignee).not.toHaveText("Sortie en cours");
     await expect
       .poll(() => poignee.textContent(), { timeout: 15_000 })
-      .toMatch(/parcourus|Zones, traces et réglages/);
+      .toMatch(/de la zone|Zones, traces et réglages/);
   });
 });
 

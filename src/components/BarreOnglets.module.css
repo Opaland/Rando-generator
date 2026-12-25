@@ -17,7 +17,9 @@
   z-index: var(--z-onglets);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  container-type: inline-size;
+  /* Deux conteneurs, nommés : sans nom, une règle visant l'icône mesure son
+     onglet et non la barre. */
+  container: barre / inline-size;
   background: var(--papier);
   /* Pas de bordure : elle s'ajoutait à la hauteur et décalait la barre d'un
      pixel par rapport à ce que la feuille dégage. L'ombre sépare déjà la
@@ -47,7 +49,7 @@
   min-height: 44px;
   padding: var(--espace-3) var(--espace-2);
   /* Le libellé se choisit sur la place de l'onglet, voir `.libelleCourt`. */
-  container-type: inline-size;
+  container: onglet / inline-size;
   border: none;
   background: none;
   color: var(--encre-douce);
@@ -86,12 +88,10 @@
   « Progrès » ; le mot entier reste dans l'arbre d'accessibilité, masqué à
   l'œil seulement (même technique que `.sr-only`).
 
-  Choix de présentation, tranché au jugement le 21/10 (§2). Écartés : l'icône
+  Choix de présentation, tranché au jugement le 21/10 (§2). Écartée : l'icône
   seule (« une icône seule se devine, et se devine mal »,
-  `core/maquetteOnglets.ts`) et une barre plus haute, qui garde le mot
-  coupé et prend sa hauteur à la carte. Lié au gros texte plutôt qu'à une
-  largeur mesurée : c'est lui qui fait déborder, et la barre n'existe que
-  sous le point de rupture.
+  `core/maquetteOnglets.ts`). La même bascule joue aussi quand l'onglet
+  manque de place sans le gros texte, voir la requête de conteneur plus bas.
 */
 .libelleCourt {
   display: none;
@@ -114,9 +114,11 @@
 /*
   La même bascule quand c'est l'onglet qui manque de place, sans le mode
   gros texte : « Progression » se coupait en deux à 320 px (#756). En `rem`,
-  pour suivre le texte du navigateur ; le mot mesure un peu plus de 5rem.
+  pour suivre le texte du navigateur. La marge au-dessus du mot (5,06rem avec
+  les polices du conteneur) est voulue : celles de la CI sont plus larges, et
+  à 82 px de place il s'y coupait en deux.
 */
-@container (max-width: 5.25rem) {
+@container onglet (max-width: 5.25rem) {
   .libelleLong {
     position: absolute;
     width: 1px;
@@ -133,19 +135,21 @@
 }
 
 /*
-  Quand le texte du navigateur ne tient plus à quatre de front, deux
-  rangées de deux (#756) : « Réglage / s » se coupait dès 115 % à 320 px.
-  La hauteur est à peu près celle des libellés sur deux lignes, et les mots
-  restent entiers. 19rem, tranché au jugement (§2) : 320 px à 100 % font
-  20rem et gardent les quatre de front.
+  Quand le texte ne tient plus à quatre de front, deux rangées de deux
+  (#756) : « Réglage / s » se coupait dès 115 % à 320 px. Les icônes, qui
+  répètent le libellé, s'effacent alors pour rendre de la hauteur à la
+  fiche — sauf celle qui porte le témoin de sortie.
+
+  19rem, tranché au jugement (§2) : 320 px à 100 % font 20rem et gardent les
+  quatre de front.
 */
-@container (max-width: 19rem) {
+@container barre (max-width: 19rem) {
   .onglet {
     grid-column: span 2;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-content: center;
-    column-gap: var(--espace-3);
+  }
+
+  .icone:not(:has(.temoin)) {
+    display: none;
   }
 }
 

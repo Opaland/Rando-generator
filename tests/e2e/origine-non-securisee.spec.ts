@@ -41,4 +41,7 @@ test('la page se peint sur une origine non sécurisée, sans service worker', as
 
   await expect.poll(() => estAlEcran(page, 'en-tete')).toBe(true)
   expect(erreurs).toEqual([])
+  // Une ressource peut encore être en vol (le worker de la carte) : sans
+  // cela, son `route.fetch` échoue après le test et fait tomber la suite.
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
