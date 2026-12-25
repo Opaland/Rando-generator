@@ -551,6 +551,21 @@ a:focus-visible,
     inset 0 0 0 11px rgba(30, 43, 35, 0.4);
 }
 
+/*
+  Les commandes de carte portent le liseré de l'application, et non le halo
+  bleu de MapLibre (#749, 2,34 à 2,94:1). En rouge balisage et non en
+  `--couleur-focus` : ces boutons sont blancs dans les deux thèmes, où le
+  rouge clair du thème sombre ne tiendrait pas. À l'intérieur : le groupe
+  écrête ce qui dépasse (#750). Sélecteurs plus longs que ceux de la
+  bibliothèque, chargée après cette feuille.
+*/
+.maplibregl-map .maplibregl-ctrl-group button:focus:focus-visible,
+.maplibregl-map .maplibregl-ctrl-attrib-button:focus:focus-visible {
+  outline: 3px solid var(--rouge-balisage);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
