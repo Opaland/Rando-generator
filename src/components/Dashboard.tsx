@@ -163,9 +163,14 @@ export function Dashboard() {
 
       {global && (
         <div className={styles.global}>
-          <p className={styles.bigPct} data-testid="global-pct">
-            {formatPct(pctAnime)}
-          </p>
+          <div className="avec-portee">
+            <p className={styles.bigPct} data-testid="global-pct">
+              {formatPct(pctAnime)}
+            </p>
+            <span className="portee" data-testid="global-portee">
+              de la zone
+            </span>
+          </div>
           {/*
             Un zéro nu se lit comme un calcul en panne : il dit ici d'où il
             vient (issue #172). Depuis #158, « d'où il vient » a trois

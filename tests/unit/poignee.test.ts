@@ -24,7 +24,7 @@ describe('le libellé de la poignée', () => {
 
   it('dit la progression dès qu’il y a de quoi la calculer', () => {
     expect(libellePoignee({ sortie: null, pourcentage: 54.5 })).toBe(
-      '54,5 % parcourus',
+      '54,5 % de la zone',
     )
   })
 
