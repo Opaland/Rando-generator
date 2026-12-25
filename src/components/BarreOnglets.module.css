@@ -17,6 +17,7 @@
   z-index: var(--z-onglets);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  container-type: inline-size;
   background: var(--papier);
   /* Pas de bordure : elle s'ajoutait à la hauteur et décalait la barre d'un
      pixel par rapport à ce que la feuille dégage. L'ombre sépare déjà la
@@ -128,6 +129,23 @@
 
   .libelleCourt {
     display: inline;
+  }
+}
+
+/*
+  Quand le texte du navigateur ne tient plus à quatre de front, deux
+  rangées de deux (#756) : « Réglage / s » se coupait dès 115 % à 320 px.
+  La hauteur est à peu près celle des libellés sur deux lignes, et les mots
+  restent entiers. 19rem, tranché au jugement (§2) : 320 px à 100 % font
+  20rem et gardent les quatre de front.
+*/
+@container (max-width: 19rem) {
+  .onglet {
+    grid-column: span 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    column-gap: var(--espace-3);
   }
 }
 

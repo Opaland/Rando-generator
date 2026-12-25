@@ -46,15 +46,19 @@ async function libelles(page: Page) {
 for (const [largeur, hauteur, pourCent] of [
   [390, 844, 115],
   [390, 844, 150],
+  [390, 844, 200],
+  [320, 700, 115],
   [320, 700, 150],
+  [320, 700, 200],
 ] as const) {
   test.describe(`texte à ${String(pourCent)} % sur ${String(largeur)} px`, () => {
     test.use({ viewport: { width: largeur, height: hauteur }, hasTouch: true })
 
-    test('aucun onglet n’est rogné', async ({ page }) => {
+    test('aucun onglet n’est rogné ni coupé en plein mot', async ({ page }) => {
       await ouvrir(page, pourCent)
       await expect(async () => {
         for (const onglet of await libelles(page)) {
+          expect(onglet.lignes, onglet.mot).toBe(1)
           expect(onglet.depasse, onglet.mot).toBeLessThanOrEqual(0)
           expect(onglet.bas, onglet.mot).toBeLessThanOrEqual(hauteur)
         }

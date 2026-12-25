@@ -12,7 +12,10 @@
   display: grid;
   justify-items: end;
   gap: var(--espace-3);
-  max-width: min(280px, calc(100% - 24px));
+  /* En `rem` au-delà de 280 px : la colonne suit le texte du navigateur,
+     sans quoi « Démarrer une sortie » sortait de la page à 200 % (#756).
+     Ses boutons restent sur une ligne — repliés, ils couvraient le zoom. */
+  max-width: min(max(280px, 17.5rem), calc(100% - 24px));
 }
 
 /*
@@ -128,6 +131,10 @@
 
 .button:hover {
   background: var(--blanc-carte);
+}
+
+.label {
+  white-space: nowrap;
 }
 
 .accuracy,
