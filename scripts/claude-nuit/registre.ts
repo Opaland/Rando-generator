@@ -1,3 +1,8 @@
+import { faitsDeGr } from '../../src/core/faitsDeGr.ts'
+import { itineraryCoords } from '../../src/core/mapdata.ts'
+import { buildRelationQuery, fetchOverpass, parseOverpassResponse } from '../../src/core/overpass.ts'
+import { buildPoiQuery, MAX_POIS, parsePoiResponse } from '../../src/core/poi.ts'
+import { CONSIGNE_GR } from '../../src/core/redactionClaude.ts'
 import type { Candidat } from '../../src/core/textesDeNuit.ts'
 
 /**
@@ -12,7 +17,6 @@ import type { Candidat } from '../../src/core/textesDeNuit.ts'
  * - `candidats` : les objets et leurs faits **publics** (OSM, PDIPR),
  *   jamais rien d'un utilisateur ; chaque candidat porte ses sources.
  *
- * Vide au départ : la première fonction est celle des GR en étapes (#796).
  */
 export interface FonctionDeTexte {
   nom: string
@@ -21,4 +25,39 @@ export interface FonctionDeTexte {
   candidats: () => Promise<Candidat[]>
 }
 
-export const REGISTRE: readonly FonctionDeTexte[] = []
+/**
+ * Les GR racontés (#796, liste de six choisie par Cédric le 26/12 : GR 5,
+ * 10, 20, 34, 65, 70). Un GR est souvent **plusieurs relations** OSM (dix
+ * pour le GR 70), et la fiche en montre une : on liste des relations. Une
+ * seule pour commencer, le temps de mesurer le coût et de lire le texte.
+ */
+export const GR_RACONTES: readonly number[] = [
+  12484370, // GR 20 principale
+]
+
+/**
+ * Une panne d'Overpass rend une liste vide : le passage garde alors les
+ * textes déjà publiés, et n'appelle pas Claude (`claude-nuit.mjs`).
+ */
+async function candidatsDesGr(): Promise<Candidat[]> {
+  try {
+    const candidats: Candidat[] = []
+    for (const id of GR_RACONTES) {
+      const reponse = await fetchOverpass(buildRelationQuery(id))
+      const [itineraire] = parseOverpassResponse(reponse, new Date().toISOString())
+      if (!itineraire) continue
+      const points = await fetchOverpass(buildPoiQuery(itineraryCoords(itineraire)))
+      const complets = (points as { elements: unknown[] }).elements.length < MAX_POIS
+      const faits = faitsDeGr(itineraire, parsePoiResponse(points), complets)
+      if (faits) candidats.push({ cle: String(id), faits, sources: ['© les contributeurs d’OpenStreetMap (ODbL)'] })
+    }
+    return candidats
+  } catch (e) {
+    console.warn(`Overpass : ${e instanceof Error ? e.message : String(e)}`)
+    return []
+  }
+}
+
+export const REGISTRE: readonly FonctionDeTexte[] = [
+  { nom: 'gr-etapes', version: 1, consigne: CONSIGNE_GR, candidats: candidatsDesGr },
+]

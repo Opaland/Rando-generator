@@ -416,6 +416,13 @@ relation${ROUTE_FILTER}(around:${String(Math.round(radiusMeters))},${lat.toFixed
 ${SORTIE_AVEC_TAGS}`
 }
 
+/** Requête Overpass : une relation par son identifiant (textes de la nuit, #796). */
+export function buildRelationQuery(relationId: number): string {
+  return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
+relation(${String(Math.trunc(relationId))})->.itineraires;
+${SORTIE_AVEC_TAGS}`
+}
+
 interface OverpassMember {
   type: string
   ref: number
