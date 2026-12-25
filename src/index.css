@@ -366,7 +366,11 @@
   --terrain-naturel: #3f6b45;
   --terrain-autre: #7c837c;
   --cible-mini: 32px;
-  --hauteur-onglets: 56px;
+  /* Le plancher de la barre. Sa hauteur réelle suit le texte : elle est
+     mesurée et republiée par `BarreOnglets.tsx` — à 56 px fixes, la barre
+     rognait ses libellés dès 115 % de texte navigateur (#756). */
+  --hauteur-onglets-mini: 56px;
+  --hauteur-onglets: var(--hauteur-onglets-mini);
   /* Largeur et hauteur de la fiche détail, pour que ce qui doit s'écarter
      d'elle dérive des mêmes nombres qu'elle — et non d'une copie qui
      vieillira. Les deux sont repris tels quels dans

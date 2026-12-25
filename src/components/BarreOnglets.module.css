@@ -17,6 +17,7 @@
   z-index: var(--z-onglets);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  container-type: inline-size;
   background: var(--papier);
   /* Pas de bordure : elle s'ajoutait à la hauteur et décalait la barre d'un
      pixel par rapport à ce que la feuille dégage. L'ombre sépare déjà la
@@ -27,12 +28,13 @@
   /* Zone sûre iOS : sans elle, la barre passe sous l'indicateur d'accueil
      et la dernière cible devient inatteignable. */
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  /* Hauteur **exacte**, et non un minimum : ce que la feuille dégage et ce
-     que la barre occupe dérivent alors de la même expression, et ne peuvent
-     plus diverger d'un pixel. Un `min-height` les laissait s'écarter dès que
-     le contenu grandissait — c'est arrivé en montant les libellés de 11,5 à
-     14,4 px, et l'invariant l'a vu au pixel près. */
-  height: var(--hauteur-onglets);
+  /* Un minimum, et non une hauteur : la barre grandit avec son texte. Ce
+     que la feuille dégage reste exact parce qu'elle lit la hauteur
+     **mesurée** (`--hauteur-onglets`), zone sûre déduite — chacun la
+     rajoute de son côté. */
+  min-height: calc(
+    var(--hauteur-onglets-mini) + env(safe-area-inset-bottom, 0px)
+  );
 }
 
 .onglet {
@@ -44,6 +46,8 @@
   /* 44 px de haut au minimum, cible tactile de l'issue. */
   min-height: 44px;
   padding: var(--espace-3) var(--espace-2);
+  /* Le libellé se choisit sur la place de l'onglet, voir `.libelleCourt`. */
+  container-type: inline-size;
   border: none;
   background: none;
   color: var(--encre-douce);
@@ -105,6 +109,44 @@
 
 :root[data-gros-texte='oui'] .libelleCourt {
   display: inline;
+}
+
+/*
+  La même bascule quand c'est l'onglet qui manque de place, sans le mode
+  gros texte : « Progression » se coupait en deux à 320 px (#756). En `rem`,
+  pour suivre le texte du navigateur ; le mot mesure un peu plus de 5rem.
+*/
+@container (max-width: 5.25rem) {
+  .libelleLong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .libelleCourt {
+    display: inline;
+  }
+}
+
+/*
+  Quand le texte du navigateur ne tient plus à quatre de front, deux
+  rangées de deux (#756) : « Réglage / s » se coupait dès 115 % à 320 px.
+  La hauteur est à peu près celle des libellés sur deux lignes, et les mots
+  restent entiers. 19rem, tranché au jugement (§2) : 320 px à 100 % font
+  20rem et gardent les quatre de front.
+*/
+@container (max-width: 19rem) {
+  .onglet {
+    grid-column: span 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    column-gap: var(--espace-3);
+  }
 }
 
 /* Pas de règle qui masque la barre.

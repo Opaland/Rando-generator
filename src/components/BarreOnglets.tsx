@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { ONGLETS, type Onglet } from '../core/maquetteOnglets.ts'
 import styles from './BarreOnglets.module.css'
+import { useHauteurMesuree } from './useHauteurMesuree.ts'
 
 /**
  * Au-dessous, un déplacement compte comme un tap, pas un balayage : un doigt
@@ -60,11 +61,14 @@ export function BarreOnglets({
   // que celui de départ changerait l'onglet deux fois, avec deux cibles
   // différentes.
   const vientDeBalayer = useRef(false)
+  const barre = useRef<HTMLElement>(null)
+  useHauteurMesuree(barre)
 
   const indexActif = ONGLETS.findIndex((o) => o.cle === actif)
 
   return (
     <nav
+      ref={barre}
       className={styles.barre}
       aria-label="Sections de l’application"
       data-testid="barre-onglets"
