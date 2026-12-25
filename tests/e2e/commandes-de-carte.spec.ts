@@ -110,7 +110,7 @@ for (const theme of ['light', 'dark'] as const) {
           }
           return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
         }
-        const textes = [el, ...el.querySelectorAll('*:not(button, button *)')]
+        const textes = [el, ...el.querySelectorAll('*')]
         return Math.min(
           ...textes.map((t) => {
             const clair = lum(getComputedStyle(el).backgroundColor)
