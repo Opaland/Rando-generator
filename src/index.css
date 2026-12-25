@@ -555,6 +555,37 @@ a:focus-visible,
     inset 0 0 0 11px rgba(30, 43, 35, 0.4);
 }
 
+/*
+  Les commandes de carte portent le liseré de l'application, et non le halo
+  bleu de MapLibre (#749, 2,34 à 2,94:1). En rouge balisage et non en
+  `--couleur-focus` : ces boutons sont blancs dans les deux thèmes, où le
+  rouge clair du thème sombre ne tiendrait pas. À l'intérieur : le groupe
+  écrête ce qui dépasse (#750). Sélecteurs plus longs que ceux de la
+  bibliothèque, chargée après cette feuille.
+
+  Le « (i) » n'est blanc que parce qu'on le dit : MapLibre le laisse
+  translucide, et sur le crédit du thème sombre le liseré tombait à 2:1.
+*/
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+  /* En dur et non `--blanc-carte`, qui s'assombrit avec le thème : c'est le
+     blanc du groupe de zoom de MapLibre, sous une icône noire. */
+  background-color: #fff;
+}
+
+.maplibregl-map .maplibregl-ctrl-group button:focus:focus-visible,
+.maplibregl-map .maplibregl-ctrl-attrib-button:focus:focus-visible,
+.maplibregl-map .maplibregl-popup-close-button:focus:focus-visible {
+  outline: 3px solid var(--rouge-balisage);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
+/* Au pointeur, le halo restait sur le seul « (i) » : MapLibre ne le retire
+   que du groupe de zoom. */
+.maplibregl-map .maplibregl-ctrl-attrib-button:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

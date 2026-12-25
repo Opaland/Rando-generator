@@ -13,6 +13,20 @@ import {
   baseStyle,
 } from './style.ts'
 
+/**
+ * Les noms des commandes de MapLibre, en français (#749) : sans `locale`, la
+ * carte et ses boutons étaient annoncés « Map », « Zoom in » sur une page
+ * `lang=fr`. Seules les commandes que l'application pose sont listées.
+ */
+const LIBELLES_DE_CARTE = {
+  'Map.Title': 'Carte',
+  'NavigationControl.ZoomIn': 'Zoomer',
+  'NavigationControl.ZoomOut': 'Dézoomer',
+  'NavigationControl.ResetBearing': 'Glisser pour tourner la carte, cliquer pour remettre le nord en haut',
+  'AttributionControl.ToggleAttribution': 'Afficher ou masquer le crédit',
+  'Popup.Close': 'Fermer la bulle',
+}
+
 /** Nombre d'erreurs de tuiles avant de basculer sur le fond OpenStreetMap. */
 const ERREURS_AVANT_REPLI = 3
 
@@ -56,6 +70,7 @@ export function useMapInstance(
         style: baseStyle(IGN_TILES, ATTRIBUTION),
         center: [4.55, 45.5],
         zoom: 9,
+        locale: LIBELLES_DE_CARTE,
         // Attribution : dépliée sur grand écran, repliée derrière un « ⓘ »
         // en dessous de 640 px. Dépliée, elle occupait trois lignes et 60 px
         // en bas de carte sur téléphone, par-dessus la légende et l'état
