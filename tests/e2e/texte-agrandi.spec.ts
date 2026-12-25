@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
+  activerLeGrosTexte,
   estAlEcran,
   fermerLeGuide,
   mockExternalNetwork,
@@ -78,6 +79,48 @@ test.describe('à 320 px, texte à sa taille', () => {
     await expect
       .poll(async () => (await libelles(page)).map((o) => `${o.mot}:${String(o.lignes)}`))
       .toEqual(['Carte:1', 'Sorties:1', 'Progrès:1', 'Réglages:1'])
+  })
+})
+
+/** Le nombre de rangées de la barre, et les icônes encore peintes. */
+async function disposition(page: Page) {
+  return page.getByTestId('barre-onglets').evaluate((barre) => {
+    const boutons = [...barre.querySelectorAll('button')]
+    return {
+      rangees: new Set(boutons.map((b) => Math.round(b.getBoundingClientRect().top))).size,
+      icones: boutons.filter((b) => (b.firstElementChild?.getClientRects().length ?? 0) > 0).length,
+    }
+  })
+}
+
+test.describe('la barre à taille ordinaire et en gros texte', () => {
+  test.use({ viewport: { width: 360, height: 640 }, hasTouch: true })
+
+  test('à 360 px, « Progression » s’affiche en entier', async ({ page }) => {
+    await ouvrir(page, 100)
+    await expect
+      .poll(async () => (await libelles(page)).map((o) => `${o.mot}:${String(o.lignes)}`))
+      .toEqual(['Carte:1', 'Sorties:1', 'Progression:1', 'Réglages:1'])
+    await expect.poll(() => disposition(page)).toEqual({ rangees: 1, icones: 4 })
+  })
+
+  test('en gros texte à 360 px, les quatre onglets restent de front', async ({ page }) => {
+    // La taille vient ici du mode de l'application, pas d'une feuille d'essai.
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await fermerLeGuide(page)
+    await activerLeGrosTexte(page, true)
+    await expect.poll(() => disposition(page)).toEqual({ rangees: 1, icones: 4 })
+    await expect.poll(async () => (await libelles(page)).map((o) => o.lignes)).toEqual([1, 1, 1, 1])
+  })
+
+  test('en gros texte à 320 px, deux rangées sans icônes', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await fermerLeGuide(page)
+    await activerLeGrosTexte(page, true)
+    await expect.poll(() => disposition(page)).toEqual({ rangees: 2, icones: 0 })
   })
 })
 

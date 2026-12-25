@@ -634,7 +634,8 @@
   }
 }
 
-/* La barre occupe cinquante-quatre pixels, et ils se prennent sur la feuille,
+/* La barre occupe au moins cinquante-six pixels, davantage quand le texte
+   grandit (#756), et ils se prennent sur la feuille,
    pas sur la carte. L'audit mobile (constat M1) a rendu la carte dominante
    par décision, pas par accident : la laisser rétrécir à chaque ajout
    d'interface reviendrait à défaire cette décision sans jamais la
