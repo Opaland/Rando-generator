@@ -130,10 +130,6 @@
   background: var(--blanc-carte);
 }
 
-.label {
-  white-space: nowrap;
-}
-
 .accuracy,
 .poor {
   margin: 0;

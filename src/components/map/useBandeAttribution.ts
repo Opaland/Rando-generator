@@ -61,7 +61,12 @@ export function useBandeAttribution(
     const deplacements = new MutationObserver(mesurer)
     deplacements.observe(document.documentElement, {
       subtree: true,
-      attributeFilter: ['data-position', 'data-fiche', 'data-maquette'],
+      attributeFilter: [
+        'data-position',
+        'data-fiche',
+        'data-maquette',
+        'data-onglets',
+      ],
     })
     return () => {
       observateur.disconnect()

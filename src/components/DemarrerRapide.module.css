@@ -3,7 +3,6 @@
   align-items: center;
   gap: var(--espace-4);
   box-shadow: var(--ombre-flottante);
-  white-space: nowrap;
 }
 
 /* Même palier que LocateButton : le libellé cède la place à l'icône seule
