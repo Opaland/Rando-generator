@@ -193,3 +193,32 @@
   border-left: 3px solid var(--gris-vert-clair);
   padding-left: var(--espace-4);
 }
+
+/*
+  Le réseau du Département, compté à part (#909) : un bloc distinct de la
+  liste des réseaux de la zone, parce qu'il ne s'y additionne pas.
+*/
+.fond {
+  display: grid;
+  gap: var(--espace-2);
+  /* Un filet et de l'air : sans eux le titre collait à la dernière ligne
+     des réseaux de la zone, et se lisait comme l'un d'eux. */
+  margin: var(--espace-4) 0;
+  padding-top: var(--espace-4);
+  border-top: 1px solid var(--gris-vert-clair);
+}
+
+.fond .subtitle {
+  margin: 0;
+}
+
+.fondChiffre {
+  margin: 0;
+  font-size: var(--texte-courant);
+}
+
+.fondMention {
+  margin: 0;
+  font-size: var(--texte-mention);
+  color: var(--encre-douce);
+}
