@@ -7,6 +7,7 @@ import {
 } from '../core/sortieEnCours.ts'
 import { formatChrono, formatDistance } from '../lib/format.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
+import { AlerteDeSortie } from './AlerteDeSortie.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import styles from './Enregistreur.module.css'
 
@@ -67,15 +68,8 @@ export function Enregistreur() {
     <section className={styles.section} data-testid="enregistreur">
       <h2 className={styles.titre}>Enregistrer une sortie</h2>
 
-      {/*
-        Au repos aussi : une sortie que le disque a refusée se dit encore
-        après « Terminer » (#560) — sans la promesse de la seconde phrase.
-      */}
       {sortieErreur !== null && (
-        <p className={styles.erreur} role="alert" data-testid="sortie-erreur">
-          {sortieErreur}
-          {auRepos ? '' : ' Ce qui a été marché est enregistré.'}
-        </p>
+        <AlerteDeSortie message={sortieErreur} auRepos={auRepos} />
       )}
 
       {auRepos ? (

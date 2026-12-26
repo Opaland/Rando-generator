@@ -98,6 +98,11 @@ function ports(): PortsSortie {
       arreter: (qui) => {
         veilleurs = veilleurs.filter((v) => v !== qui)
       },
+      // « Reprendre » relance : un suivi neuf, pas l'ancien présumé vivant.
+      relancer: (qui) => {
+        demandesDeVeille.push(`relance:${qui}`)
+        return veilleDisponible
+      },
     },
     maintenant: () => horloge,
   }
@@ -237,16 +242,55 @@ describe('l’erreur de géolocalisation', () => {
    * Ce qui a été marché a été écrit : on ne jette rien. La sortie passe en
    * pause, comme après un onglet tué, et attend.
    */
-  it('met la sortie en pause sans perdre ce qui est déjà là', async () => {
+  it('met la sortie en pause quand la localisation est refusée, sans rien perdre', async () => {
     await marcher(3)
     horloge = T0 + 20_000
-    tranche.surErreurGeo({ code: 2, message: '' } as GeolocationPositionError)
+    tranche.surErreurGeo({ code: 1, message: '' } as GeolocationPositionError)
     await tranche.ecrituresTerminees()
 
     expect(etat.enregistrement.etat).toBe('pause')
     expect(etat.enregistrement.points).toHaveLength(3)
-    expect(etat.sortieErreur).toMatch(/signal|position/i)
+    expect(etat.sortieErreur).toMatch(/refusée/i)
     expect(await base.compterPointsEnregistres()).toBe(3)
+  })
+
+  /*
+    Signal perdu ou délai dépassé : l'ordinaire d'un sous-bois. La sortie
+    passait en pause et y restait jusqu'à ce qu'on touche « Reprendre » —
+    deux heures de marche, dix minutes enregistrées (#913).
+  */
+  it.each([2, 3])(
+    'continue d’enregistrer quand le signal manque un instant (code %i)',
+    async (code) => {
+      await marcher(3)
+      tranche.surErreurGeo({ code, message: '' } as GeolocationPositionError)
+      await tranche.ecrituresTerminees()
+
+      expect(etat.enregistrement.etat).toBe('enregistrement')
+      expect(etat.enregistrement.points).toHaveLength(3)
+      expect(etat.sortieErreur).toMatch(/l’enregistrement continue/i)
+    },
+  )
+
+  it('se tait quand on met en pause : « l’enregistrement continue » serait faux', async () => {
+    await marcher(3)
+    tranche.surErreurGeo({ code: 2, message: '' } as GeolocationPositionError)
+    tranche.actions.suspendreSortie()
+
+    expect(etat.enregistrement.etat).toBe('pause')
+    expect(etat.sortieErreur).toBeNull()
+  })
+
+  it('retire l’alerte dès qu’une position revient, et reprend le tracé', async () => {
+    await marcher(3)
+    tranche.surErreurGeo({ code: 2, message: '' } as GeolocationPositionError)
+    horloge = T0 + 4000
+    tranche.surPosition(position(4))
+    await tranche.ecrituresTerminees()
+
+    expect(etat.sortieErreur).toBeNull()
+    expect(etat.enregistrement.points).toHaveLength(4)
+    expect(await base.compterPointsEnregistres()).toBe(4)
   })
 
   it('ne touche à rien quand aucune sortie ne tourne', async () => {
@@ -524,7 +568,7 @@ describe('la pause et la reprise', () => {
     tranche.actions.poursuivreSortie()
 
     expect(etat.enregistrement.etat).toBe('enregistrement')
-    expect(demandesDeVeille.slice(avant)).toEqual(['sortie'])
+    expect(demandesDeVeille.slice(avant)).toEqual(['relance:sortie'])
     expect(etat.sortieReprise).toBe(false)
   })
 
@@ -557,7 +601,7 @@ describe('la pause et la reprise', () => {
   */
   it('efface l’alerte GPS en reprenant', async () => {
     await marcher(2)
-    tranche.surErreurGeo({ code: 2, message: '' } as GeolocationPositionError)
+    tranche.surErreurGeo({ code: 1, message: '' } as GeolocationPositionError)
     expect(etat.sortieErreur).not.toBeNull()
 
     horloge = T0 + 60_000

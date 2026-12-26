@@ -47,6 +47,21 @@ export function entreeDeRefus(
   return { ...candidat, ...meta, refuse: true }
 }
 
+/**
+ * Les textes déjà publiés à garder : ceux des candidats, et ceux des objets
+ * que la fonction déclare (`cles`) même quand ils n'ont pas pu être calculés
+ * cette nuit — une panne ne doit ni effacer un texte ni le faire repayer. Un
+ * objet retiré de la liste emporte son texte.
+ */
+export function textesConserves<T>(
+  candidats: readonly Candidat[],
+  existants: Readonly<Record<string, T>>,
+  cles: readonly string[] = [],
+): Record<string, T> {
+  const gardees = new Set([...candidats.map((c) => c.cle), ...cles])
+  return Object.fromEntries(Object.entries(existants).filter(([cle]) => gardees.has(cle)))
+}
+
 /** Le journal des dépenses : un jour UTC, et ce qu'il a coûté. */
 export interface JournalDeDepense {
   jour: string
