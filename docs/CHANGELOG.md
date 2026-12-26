@@ -24,6 +24,7 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 #### Nouveautés — features
 
 - Réseau PDIPR des Côtes-d'Armor en fond, avec sa zone (#888).
+- Réseau PDIPR du Finistère en fond, avec sa zone (#902).
 
 #### Nouveautés — enablers
 
@@ -66,3 +67,4 @@ _Rien pour l'instant._
 
 - Le coût de chaque appel réel à Claude est conservé (#903).
 - La relecture Claude des PR a son budget et son suivi (#904).
+- Ce changelog (#908).
