@@ -47,6 +47,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Export Strava : les activités d'un autre sport (vélo, natation, ski
+  alpin…) ne sont plus importées, et l'import dit combien, dans un cadre
+  à part des erreurs (#910).
 - La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
   Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
