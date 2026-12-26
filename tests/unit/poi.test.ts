@@ -88,10 +88,29 @@ describe('buildPoiQuery', () => {
     expect(q).toMatch(/\(45\.38\d+,4\.48\d+,45\.44\d+,4\.54\d+\)/)
   })
 
+  /*
+    #900 : sur le GR 20, une seule liste plafonnée à 400 ne gardait que 5
+    couchages sur 44. Ils sont demandés à part, avec leur propre plafond.
+  */
+  it('demande les couchages à part, avec leur propre plafond', () => {
+    const q = buildPoiQuery(COURT)
+    const parties = q.split(/out meta center \d+;/)
+    expect(parties).toHaveLength(3)
+    const [couchages, autres] = parties as [string, string, string]
+    for (const motif of ['alpine_hut', 'wilderness_hut', 'hostel', 'basic_hut']) {
+      expect(couchages).toContain(motif)
+      expect(autres).not.toContain(motif)
+    }
+    expect(autres).toContain('drinking_water')
+    expect(autres).toContain('weather_shelter')
+  })
+
   it('filtre les abris par type dès la requête (pas d’abribus)', () => {
     const q = buildPoiQuery(COURT)
     expect(q).toContain('"amenity"="shelter"')
-    expect(q).toContain('basic_hut|lean_to|rock_shelter|weather_shelter')
+    // Couchages et abris météo sont demandés à part depuis #900.
+    expect(q).toContain('"shelter_type"~"^(basic_hut|lean_to|rock_shelter)$"')
+    expect(q).toContain('"shelter_type"="weather_shelter"')
     expect(q).not.toContain('public_transport')
   })
 
