@@ -194,6 +194,7 @@ const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string
  */
 const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'cotes-d-armor', label: "Côtes-d'Armor", name: "Côtes-d'Armor" },
+  { id: 'finistere', label: 'Finistère', name: 'Finistère' },
 ]
 
 /** Zones prédéfinies proposées dans l'UI. */
