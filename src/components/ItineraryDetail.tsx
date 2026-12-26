@@ -27,12 +27,6 @@ import { vientDOpenStreetMap } from '../core/provenance.ts'
 import { situerPois, poisDuChemin } from '../core/poiDistance.ts'
 import { itineraryFacts, libelleEffort } from '../core/discovery.ts'
 import { mentionPoisEmportes } from '../core/poisEmportes.ts'
-import {
-  DEFAULT_STAGE_METERS,
-  couchagesLeLongDuTrace,
-  etapesCalees,
-  waypointsDesEtapes,
-} from '../core/stages.ts'
 import { assessItinerary } from '../core/dataQuality.ts'
 import { recouvrementAvecTronc } from '../core/variantes.ts'
 import { lienOpenStreetMap } from '../core/lienOsm.ts'
@@ -46,6 +40,7 @@ import { downloadTextFile } from '../lib/download.ts'
 import { BoutonEmporter } from './BoutonEmporter.tsx'
 import { BoutonObjectif } from './BoutonObjectif.tsx'
 import { DeclarerParcouru } from './DeclarerParcouru.tsx'
+import { EtapesDeLItineraire } from './EtapesDeLItineraire.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import { PoiSection } from './PoiSection.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
@@ -101,7 +96,6 @@ export function ItineraryDetail() {
   const closeItineraryDetail = useAppStore((s) => s.closeItineraryDetail)
   const toggleView3D = useAppStore((s) => s.toggleView3D)
   const focusOn = useAppStore((s) => s.focusOn)
-  const focusOnBounds = useAppStore((s) => s.focusOnBounds)
 
   // Le focus entre dans la fiche et revient d'où il venait (#568).
   useFocusDeLaFiche(detailItineraryId, panneau)
@@ -220,25 +214,6 @@ export function ItineraryDetail() {
   */
   const bandes = bandesDeRevetement(itin)
   const hasSleepingSpot = pois.some((poi) => POI_OVERNIGHT.includes(poi.kind))
-  // Un long GR ne se lit pas en un seul pourcentage : on le découpe en
-  // étapes calculées (les découpages des topo-guides sont éditoriaux, donc
-  // hors de portée — cf. src/core/stages.ts).
-  /*
-    Les coupures se calent sur les couchages quand il y en a (issue #161).
-
-    Une étape est décidée par l'endroit où l'on dort, pas par le kilomètre :
-    un découpage tous les 22 km qui fait dormir à 4 km d'un refuge est
-    inutilisable sur le terrain. Quand aucun couchage n'est connu dans la
-    fenêtre, la coupure reste au kilomètre — et la fiche le dit, plutôt que
-    de laisser croire qu'elle a été choisie.
-
-    Le mot employé à l'écran est « couchage » et non « refuge », depuis que
-    les gîtes d'étape comptent : sur le chemin de Saint-Jacques, dire
-    « calée sur un refuge » aurait été faux à chaque coupure.
-  */
-  const couchages = couchagesLeLongDuTrace(poisBruts, itineraryCoords(itin))
-  const etapes = etapesCalees(itin, relevantMatching?.samples ?? [], couchages, DEFAULT_STAGE_METERS)
-  const nombreDeCoupuresCalees = etapes.filter((e) => e.couchage !== null).length
   // Une relation trouée produit un pourcentage faux sans le dire : le
   // signaler ne répare rien, mais rend le chiffre lisible.
   const qualite = assessItinerary(itin, new Date().toISOString())
@@ -624,87 +599,13 @@ export function ItineraryDetail() {
         </section>
       )}
 
-      {etapes.length > 0 && (
-        <section className={styles.section} aria-labelledby="stages-title">
-          <h4 id="stages-title" className={styles.sectionTitle}>
-            Étapes
-          </h4>
-          <p className={styles.hint} data-testid="etapes-explication">
-            {nombreDeCoupuresCalees > 0
-              ? `Découpage calculé en tranches d’environ ${String(
-                  Math.round(DEFAULT_STAGE_METERS / 1_000),
-                )} km, ${
-                  nombreDeCoupuresCalees > 1
-                    ? `dont ${String(nombreDeCoupuresCalees)} coupures calées`
-                    : 'dont une coupure calée'
-                } sur un couchage — ce ne sont pas les étapes d’un topo-guide.`
-              : poisLoading
-                ? `Découpage régulier calculé par l’application, en tranches d’environ ${String(
-                    Math.round(DEFAULT_STAGE_METERS / 1_000),
-                  )} km — ce ne sont pas les étapes d’un topo-guide. Recherche des couchages en cours…`
-                : `Découpage régulier calculé par l’application, en tranches d’environ ${String(
-                    Math.round(DEFAULT_STAGE_METERS / 1_000),
-                  )} km — ce ne sont pas les étapes d’un topo-guide. Aucun couchage connu près des coupures : elles tombent au kilomètre.`}
-          </p>
-          {/*
-            Le plan sort de l'application (issue #161). Un seul fichier, à
-            waypoints : une montre en avale un, le tracé reste entier, et les
-            coupures se lisent dessus. Vingt fichiers demanderaient vingt
-            gestes et perdraient la continuité.
-          */}
-          <button
-            type="button"
-            className="btn-secondary"
-            data-testid="etapes-export"
-            onClick={() => {
-              const label = displayName(itin)
-              downloadTextFile(
-                gpxFilename(`${label} etapes`),
-                buildGpxDocument({
-                  name: `${label} — ${String(etapes.length)} étapes`,
-                  coords: itineraryCoords(itin),
-                  attribution: attributionDe(itin),
-                  createdAt: new Date().toISOString(),
-                  waypoints: waypointsDesEtapes(etapes),
-                }),
-              )
-            }}
-          >
-            Exporter le découpage en GPX
-          </button>
-          <ol className={styles.stages} data-testid="detail-stages">
-            {etapes.map((etape) => (
-              <li key={etape.index}>
-                <button
-                  type="button"
-                  className={styles.stage}
-                  onClick={() => {
-                    focusOnBounds(etape.bounds)
-                  }}
-                >
-                  <span className={styles.stageName}>
-                    Étape {etape.index}
-                    <span className={styles.stageRange}>
-                      {' '}
-                      {formatKm(etape.startMeters)} →{' '}
-                      {formatKm(etape.endMeters)}
-                      {etape.couchage && ` · ${etape.couchage.nom}`}
-                    </span>
-                  </span>
-                  <ProgressBalise
-                    pct={etape.pct}
-                    network={itin.network}
-                    label={`Progression étape ${etape.index}`}
-                  />
-                  <span className={styles.stagePct}>
-                    {formatPct(etape.pct)}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      <EtapesDeLItineraire
+        itin={itin}
+        samples={relevantMatching?.samples ?? []}
+        poisBruts={poisBruts}
+        poisLoading={poisLoading}
+        poisSource={poisSource}
+      />
 
       <section className={styles.section} aria-labelledby="elevation-title">
         <h4 id="elevation-title" className={styles.sectionTitle}>

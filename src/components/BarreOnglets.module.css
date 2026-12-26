@@ -72,6 +72,16 @@
   line-height: 1;
 }
 
+/* Un carré d'un nombre entier de pixels à la taille de texte par défaut, et
+   en bloc : en ligne, le tracé héritait d'une hauteur de ligne fractionnaire
+   et la barre mordait de 0,2 px sur le contenu
+   (`tests/e2e/onglets-sur-pc.spec.ts`). */
+.icone svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
 .libelle {
   /* La navigation principale n'est pas une étiquette. L'audit mobile fixe
      un plancher de 14 px hors badges, et les libellés étaient en dessous :
