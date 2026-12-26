@@ -59,12 +59,19 @@ const demander: typeof fetch = (url, init) => {
 async function candidatsDesGr(): Promise<Candidat[]> {
   const candidats: Candidat[] = []
   for (const id of GR_RACONTES) {
-    // Les serveurs publics limitent les requêtes rapprochées.
-    if (candidats.length > 0) await new Promise((r) => setTimeout(r, 5_000))
+    // Les serveurs publics limitent les requêtes rapprochées : on attend après
+    // chaque relation, réussie ou non. 5 s, au jugé (§2) : rien ne change au
+    // calcul, seulement la durée du passage.
+    if (id !== GR_RACONTES[0]) await new Promise((r) => setTimeout(r, 5_000))
     try {
       const relation = await fetchOverpass(buildRelationQuery(id), { fetchFn: demander })
       const [itineraire] = parseOverpassResponse(relation, new Date().toISOString())
-      if (!itineraire) continue
+      if (!itineraire) {
+        // Son texte reste publié (`cles`) : à retirer de la liste si elle a
+        // disparu d'OpenStreetMap.
+        console.warn(`::warning::GR ${String(id)} introuvable dans la réponse d’Overpass.`)
+        continue
+      }
       const points = await fetchOverpass(buildPoiQuery(itineraryCoords(itineraire)), {
         fetchFn: demander,
       })
