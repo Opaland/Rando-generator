@@ -19,7 +19,7 @@ import {
   racineDUnExportStrava,
   type ZipEntry,
 } from '../core/zip.ts'
-import { nomsDesActivites, nommerLesEntrees } from '../core/activitesStrava.ts'
+import { lireLExportStrava, type LectureDeLExport } from '../core/activitesStrava.ts'
 
 /**
  * Lire ce qu'on dépose : archives, traces, couches d'itinéraires.
@@ -72,24 +72,24 @@ export async function parseTraceFile(file: File): Promise<ParsedGpx> {
 }
 
 /**
- * Les noms donnés aux sorties par un export Strava, s'il y en a (#910). Un
- * `activities.csv` absent ou illisible ne coûte rien : les sorties gardent
- * leur nom de fichier.
+ * Ce qu'un export Strava dit de ses traces (#910) : leur nom, et celles
+ * d'un autre sport à laisser de côté. Un `activities.csv` absent ou
+ * illisible ne coûte rien : tout est gardé, sous son nom de fichier.
  */
-async function nomsDesTraces(
+async function lireLExport(
   buffer: ArrayBuffer,
   entrees: ZipEntry[],
   traces: ZipEntry[],
-): Promise<string[]> {
+): Promise<LectureDeLExport> {
   const chemins = traces.map((e) => e.name)
   const racine = racineDUnExportStrava(entrees)
   const csv = entrees.find((e) => e.name.toLowerCase() === `${racine}activities.csv`)
-  if (racine === null || !csv) return nommerLesEntrees(chemins, new Map(), '')
+  if (racine === null || !csv) return lireLExportStrava(null, chemins)
   try {
     const texte = new TextDecoder().decode(await readZipEntry(buffer, csv))
-    return nommerLesEntrees(chemins, nomsDesActivites(texte), racine)
+    return lireLExportStrava(texte, chemins, racine)
   } catch {
-    return nommerLesEntrees(chemins, new Map(), '')
+    return lireLExportStrava(null, chemins)
   }
 }
 
@@ -105,9 +105,10 @@ async function nomsDesTraces(
 export async function developperArchives(
   fichiers: File[],
   avancement: (nom: string, faits: number, total: number) => void,
-): Promise<{ fichiers: File[]; erreurs: string[] }> {
+): Promise<{ fichiers: File[]; erreurs: string[]; avis: string[] }> {
   const sortie: File[] = []
   const erreurs: string[] = []
+  const lesAvis: string[] = []
   for (const fichier of fichiers) {
     let buffer: ArrayBuffer
     try {
@@ -129,8 +130,10 @@ export async function developperArchives(
         )
         continue
       }
-      const noms = await nomsDesTraces(buffer, entrees, traces)
+      const { noms, gardes, avis } = await lireLExport(buffer, entrees, traces)
+      if (avis !== null) lesAvis.push(`${fichier.name} : ${avis}`)
       for (const [index, entree] of traces.entries()) {
+        if (gardes[index] === false) continue
         const nom = noms[index] ?? entree.name
         avancement(nom, index, traces.length)
         await pauseRendu()
@@ -153,7 +156,7 @@ export async function developperArchives(
       )
     }
   }
-  return { fichiers: sortie, erreurs }
+  return { fichiers: sortie, erreurs, avis: lesAvis }
 }
 
 /**

@@ -4,7 +4,7 @@ import { etoilesDeSortie } from '../core/affichage.ts'
 import { formatDenivele, formatKm, importProgressLabel } from '../lib/format.ts'
 import { outingLabel } from '../core/outing.ts'
 import { listerDeclarations } from '../core/declaratif.ts'
-import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
+import { RetoursDImport } from './RetoursDImport.tsx'
 import {
   preparerHistorique,
   chercherHistorique,
@@ -36,19 +36,11 @@ export function TrackManager() {
   const itinerairesPersos = useAppStore((s) => s.customItineraries)
   const parcoursDeclares = useAppStore((s) => s.parcoursDeclares)
   const retirerParcoursDeclare = useAppStore((s) => s.retirerParcoursDeclare)
-  const importErrors = useAppStore((s) => s.importErrors)
-  // Ce panneau vit loin dans un côté déroulant plus long que l'écran :
-  // sans ceci, une erreur d'import a un rectangle valide et reste hors
-  // champ (issue #499, même famille que #497).
-  const alerteImport = useDefilerVersAlerte<HTMLDivElement>(
-    importErrors.length > 0,
-  )
   const importGpxFiles = useAppStore((s) => s.importGpxFiles)
   const importProgress = useAppStore((s) => s.importProgress)
   const outingDetail = useAppStore((s) => s.outingDetail)
   const toggleOutingDetail = useAppStore((s) => s.toggleOutingDetail)
   const removeTrack = useAppStore((s) => s.removeTrack)
-  const clearImportErrors = useAppStore((s) => s.clearImportErrors)
   const importDoublons = useAppStore((s) => s.importDoublons)
   const importerDoublon = useAppStore((s) => s.importerDoublon)
   const ignorerDoublon = useAppStore((s) => s.ignorerDoublon)
@@ -225,23 +217,7 @@ export function TrackManager() {
         </p>
       )}
 
-      {importErrors.length > 0 && (
-        <div
-          ref={alerteImport}
-          className={styles.errors}
-          role="alert"
-          data-testid="gpx-errors"
-        >
-          <ul>
-            {importErrors.map((err) => (
-              <li key={err}>{err}</li>
-            ))}
-          </ul>
-          <button type="button" onClick={clearImportErrors}>
-            OK
-          </button>
-        </div>
-      )}
+      <RetoursDImport />
 
       {importDoublons.length > 0 && (
         <div className={styles.doublons} data-testid="gpx-doublons">

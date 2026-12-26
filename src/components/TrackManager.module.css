@@ -77,11 +77,31 @@
 }
 
 .errors ul {
-  margin: 0 0 var(--espace-3);
+  margin: 0;
   padding-left: var(--espace-7);
 }
 
-.errors button {
+/* Le compte rendu de ce qui a été laissé de côté exprès : pas une erreur,
+   donc ni son rouge ni son rôle d'alerte. */
+.avis {
+  padding: var(--espace-4) var(--espace-5);
+  border-left: 4px solid var(--encre);
+  background: var(--gris-vert-clair);
+  font-size: var(--texte-courant);
+}
+
+.avis ul {
+  margin: 0;
+  padding-left: var(--espace-7);
+}
+
+.retours {
+  display: grid;
+  gap: var(--espace-3);
+}
+
+.retoursOk {
+  justify-self: start;
   border: 1px solid var(--encre);
   background: var(--blanc-carte);
   border-radius: var(--rayon-sm);
