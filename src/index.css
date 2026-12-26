@@ -241,7 +241,24 @@
   --contour-focus: 2px solid var(--couleur-focus);
   /* Le liseré de la ligne **choisie** dans une liste — ni un focus, ni un
      survol. Il portait le nom du focus sans jamais servir au focus. */
-  --anneau-selection: 0 0 0 1px var(--rouge-balisage);
+  --anneau-selection: 0 0 0 1px var(--selection);
+
+  /*
+    Les rôles que le rouge portait sans les nommer (#732). « Agir »,
+    « choisi » et « GR » se peignaient avec le même jeton de balisage :
+    impossible de changer la couleur de l'action sans repeindre le GR.
+
+    Ces jetons valent aujourd'hui le rouge, tous : ce lot ne déplace aucune
+    couleur. Ce qu'il rend possible, c'est de décider de la couleur de
+    l'action en une ligne, ici (#733).
+
+    `-lisible` est la variante qui se lit en tant que texte, comme pour le
+    balisage : elle suit le thème sombre.
+  */
+  --action: var(--rouge-balisage);
+  --action-lisible: var(--rouge-balisage-lisible);
+  --selection: var(--rouge-balisage);
+  --selection-lisible: var(--rouge-balisage-lisible);
 
   /* Typographie : pas de police distante (les données ne quittent pas le
      navigateur, les requêtes de polices non plus). */
@@ -482,7 +499,7 @@ button {
 input[type='checkbox'],
 input[type='radio'],
 input[type='range'] {
-  accent-color: var(--rouge-balisage-lisible);
+  accent-color: var(--action-lisible);
 }
 
 input,
@@ -637,8 +654,8 @@ a:focus-visible,
 }
 
 .btn-primary {
-  background: var(--rouge-balisage);
-  border-color: var(--rouge-balisage);
+  background: var(--action);
+  border-color: var(--action);
   color: var(--texte-sur-couleur);
 }
 
@@ -681,7 +698,7 @@ a:focus-visible,
   border: none;
   padding: 0 var(--espace-2);
   min-width: 44px;
-  color: var(--rouge-balisage-lisible);
+  color: var(--action-lisible);
   text-decoration: underline;
 }
 
