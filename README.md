@@ -197,7 +197,9 @@ par le CLI Playwright.
 3. **Importer des traces** — GPX, FIT, TCX, ou une archive ZIP qui en
    contient (multi-fichiers, drag & drop). Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
-   d'activités est reconnu. Les traces sont listées
+   d'activités est reconnu, et les activités d'un autre sport — vélo,
+   natation, ski alpin… — ne sont pas importées : l'import dit combien.
+   Un type que Sentiers ne reconnaît pas est gardé. Les traces sont listées
    avec nom, date, distance et D+, persistées localement ; un double import
    du même fichier est détecté et mis de côté : il vous est proposé, et
    c'est vous qui l'ajoutez ou l'écartez. Sur un lot de fichiers, l'import
