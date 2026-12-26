@@ -81,3 +81,31 @@ export function etatGlobal(resultats: readonly { etat: Etat }[]): 'rouge' | 'inc
   if (resultats.some((r) => r.etat === 'ignore')) return 'incomplet'
   return 'vert'
 }
+
+/**
+ * Le coût d'un passage, tel qu'il s'écrit dans le rapport. Une réponse sans
+ * tarif connu n'est pas comptée pour zéro : la somme est alors un minimum
+ * (§2). Un appel sans réponse (ni modèle) n'entre pas dans le compte.
+ */
+export function coutDuPassage(appels: readonly Pick<Appel, 'modele' | 'cout'>[]): string {
+  let total = 0
+  let inconnu = false
+  for (const a of appels) {
+    if (a.modele === undefined) continue
+    if (a.cout === null || a.cout === undefined) inconnu = true
+    else total += a.cout
+  }
+  const somme = `${total.toFixed(4).replace('.', ',')} $`
+  return inconnu ? `au moins ${somme} (un modèle sans tarif connu)` : somme
+}
+
+/**
+ * Un message d'erreur sans la clé. Le SDK reprend l'en-tête fautif dans le
+ * sien quand la clé a été mal collée, et le rapport part dans des issues
+ * d'un dépôt public, que GitHub ne masque pas comme un journal de flux.
+ */
+export function masquerLaCle(message: string, cle: string | undefined): string {
+  const morceaux = (cle ?? '').split(/\s+/).filter((m) => m.length > 0)
+  const sansElle = morceaux.reduce((texte, m) => texte.replaceAll(m, '***'), message)
+  return sansElle.replace(/sk-ant-[A-Za-z0-9_-]+/g, '***')
+}

@@ -19,7 +19,7 @@
 import { appendFileSync, writeFileSync } from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
 import { coutEnDollars, parametresClaude } from "../src/core/redactionClaude.ts";
-import { etatGlobal, verdictDe } from "./claude-reel/verdict.ts";
+import { coutDuPassage, etatGlobal, masquerLaCle, verdictDe } from "./claude-reel/verdict.ts";
 
 const i = process.argv.indexOf("--rapport");
 const cheminRapport = i >= 0 ? process.argv[i + 1] : undefined;
@@ -63,32 +63,33 @@ const USAGES = [
 ];
 
 const resultats = [];
-let total = 0;
+const appels = [];
 for (const usage of USAGES) {
   let appel;
+  // Retenu dès la réponse : elle est facturée même si on ne sait pas la lire.
+  let facture = {};
   if (sansCle) {
     appel = { defaut: "clé ANTHROPIC_API_KEY absente ou vide : rien n'a été éprouvé" };
   } else try {
     const r = await client.beta.messages.create({ ...parametresClaude(), ...usage.requete });
-    const cout = coutEnDollars(r.model, r.usage);
-    if (cout !== null) total += cout;
+    facture = { modele: r.model, cout: coutEnDollars(r.model, r.usage) };
     appel = {
+      ...facture,
       stopReason: r.stop_reason,
       texte: r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join(""),
       appelsDOutil: r.content.filter((b) => b.type === "tool_use").length,
-      modele: r.model,
-      cout,
     };
   } catch (e) {
     // Seul ce qui n'a pas atteint l'API est « injoignable ». Une réponse
     // que le code ne sait plus lire est un défaut, que l'application
     // rencontrerait aussi (relecture adverse de #719).
-    const message = e instanceof Error ? e.message : String(e);
+    const message = masquerLaCle(e instanceof Error ? e.message : String(e), process.env.ANTHROPIC_API_KEY);
     if (e instanceof Anthropic.APIConnectionError) appel = { erreur: message };
     else if (e instanceof Anthropic.APIError && typeof e.status === "number") appel = { statut: e.status };
-    else appel = { defaut: `erreur du contrôle : ${message}` };
+    else appel = { ...facture, defaut: `erreur du contrôle : ${message}` };
   }
   const { etat, motif } = verdictDe({ ...appel, arretsAttendus: usage.arretsAttendus });
+  appels.push(appel);
   resultats.push({ nom: usage.nom, etat, motif, modele: appel.modele ?? "—" });
   console.log(`${etat.padEnd(7)} ${usage.nom}${motif ? ` — ${motif}` : ""}`);
 }
@@ -97,7 +98,7 @@ const etat = etatGlobal(resultats);
 const rapport = [
   `## Appels de l'application à Claude, contre la vraie API (#719)`,
   "",
-  `État : **${etat}**. Coût du contrôle : ${total.toFixed(4).replace(".", ",")} $.`,
+  `État : **${etat}**. Coût du contrôle : ${coutDuPassage(appels)}.`,
   "",
   "| Usage | État | Modèle | Motif |",
   "|---|---|---|---|",
