@@ -311,6 +311,10 @@ par le CLI Playwright.
     et des noms d'itinéraires publics, rien d'autre.
 
     Une fiche permet aussi de **suivre l'itinéraire comme objectif**.
+    Un objectif dit ce qu'il reste, et le donne à **emporter** : un GPX des
+    portions non parcourues, une trace par portion, à charger dans une
+    montre. Elles suivent le tracé du chemin, et deux portions qui se
+    touchent n'en font qu'une.
 
     Une fiche s'**imprime** aussi, par son bouton : sur le papier, la fiche
     seule — sans la carte, sans les panneaux, sans les commandes, et sur fond
