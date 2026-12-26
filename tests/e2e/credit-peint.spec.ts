@@ -358,3 +358,60 @@ for (const vue of [
     })
   })
 }
+
+/*
+  Issue #828 — MapLibre réserve 28 px à droite du crédit déplié, mais au
+  doigt le ⓘ en fait 44 : les derniers caractères de la première ligne
+  passaient dessous (26/12, Finistère : le « : » de « Source : », mention
+  obligatoire). Chaque caractère, là où il est peint (§1bis).
+*/
+for (const largeur of [360, 375, 390, 412]) {
+  test.describe(`le ⓘ et le texte du crédit — ${String(largeur)} px au doigt`, () => {
+    test.use({ viewport: { width: largeur, height: 844 }, hasTouch: true })
+
+    test('le bouton ne recouvre aucun caractère du crédit déplié', async ({ page }) => {
+      await mockExternalNetwork(page)
+      await page.goto('/')
+      await fermerLeGuide(page)
+      await activerLeGrosTexte(page, true)
+      await ouvrirOnglet(page, 'carte')
+      await page.getByTestId('zone-cotes-d-armor').click()
+      await expect(page.locator('.maplibregl-ctrl-attrib-inner')).toContainText('Armor')
+      // Feuille repliée : le crédit se déplie.
+      const feuille = page.getByTestId('sidebar')
+      await expect
+        .poll(async () => {
+          if ((await feuille.getAttribute('data-position')) === 'repliee') return true
+          await page.getByTestId('sheet-handle').click({ timeout: 1_000 }).catch(() => undefined)
+          return false
+        })
+        .toBe(true)
+      await expect(page.locator('.maplibregl-ctrl-attrib.maplibregl-compact-show')).toBeVisible()
+
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const bouton = document.querySelector('.maplibregl-ctrl-attrib-button')
+            const texte = document.querySelector('.maplibregl-ctrl-attrib-inner')
+            if (!bouton || !texte) return 'crédit absent'
+            const noeuds = document.createTreeWalker(texte, NodeFilter.SHOW_TEXT)
+            let couverts = ''
+            for (let n = noeuds.nextNode(); n; n = noeuds.nextNode()) {
+              const contenu = n.textContent ?? ''
+              for (let i = 0; i < contenu.length; i++) {
+                const zone = document.createRange()
+                zone.setStart(n, i)
+                zone.setEnd(n, i + 1)
+                const r = zone.getBoundingClientRect()
+                if (r.width === 0 || contenu.charAt(i).trim() === '') continue
+                const peint = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+                if (peint && bouton.contains(peint)) couverts += contenu.charAt(i)
+              }
+            }
+            return couverts
+          }),
+        )
+        .toBe('')
+    })
+  })
+}
