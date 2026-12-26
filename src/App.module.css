@@ -32,31 +32,10 @@
   flex: 1;
 }
 
-.aboutLink {
-  /* Trente pixels avant le 24/08. Ce sont les deux seules commandes de
-     l'en-tête : les rater renvoie sur la carte, qui prend le geste pour un
-     déplacement. */
-  min-height: var(--cible-mini);
-  border: 1px solid rgba(var(--encre-inverse-rvb), 0.4);
-  background: none;
-  color: var(--encre-inverse);
-  border-radius: var(--rayon-md);
-  padding: var(--espace-2) var(--espace-6);
-  font-size: var(--texte-secondaire);
-  /* Le lien et le bouton voisins doivent se ressembler exactement. */
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.aboutLink:hover {
-  background: rgba(var(--encre-inverse-rvb), 0.12);
-}
-
-/* Même allure que le bouton « À propos » voisin, mais c'est un lien. */
+/* Le lien de l'en-tête : son dessin est `.btn-sur-sombre`, comme le bouton
+   « À propos » voisin. La classe ne sert qu'à le retirer au téléphone. */
 .pourquoiEntete {
-  composes: aboutLink;
+  flex: none;
 }
 
 /*
@@ -292,7 +271,10 @@
     padding: var(--espace-4) var(--espace-6);
   }
 
-  .pourquoiEntete {
+  /* `.header` devant : le dessin du lien vient du socle (`.btn-sur-sombre`,
+     qui pose `display: inline-flex`), et à poids égal c'est l'ordre des
+     feuilles qui décidait. `pourquoi.spec.ts` l'a vu réapparaître. */
+  .header .pourquoiEntete {
     display: none;
   }
 
@@ -300,7 +282,7 @@
     display: block;
     margin-bottom: var(--espace-4);
     font-size: var(--texte-secondaire);
-    color: var(--rouge-balisage-lisible);
+    color: var(--action-lisible);
   }
 
   .privacy {

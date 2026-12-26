@@ -20,10 +20,10 @@
 }
 
 .objectifActif {
-  color: var(--rouge-balisage-lisible);
+  color: var(--selection-lisible);
   /* Le trait accompagne ce texte-là : il le suit, plutôt que de rester sur le
      rouge de balisage et de s'en écarter la nuit. */
-  border-color: var(--rouge-balisage-lisible);
+  border-color: var(--selection-lisible);
   font-weight: 600;
 }
 

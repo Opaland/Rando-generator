@@ -31,7 +31,7 @@ export function DemoBanner() {
       </p>
       <button
         type="button"
-        className={styles.quitter}
+        className={`btn-secondary ${styles.quitter}`}
         data-testid="demo-quitter"
         disabled={sortie}
         onClick={() => {

@@ -1,17 +1,6 @@
+/* La place du bouton seulement : son dessin est `.btn-link`. */
 .delete {
-  border: none;
-  background: none;
-  color: var(--rouge-balisage-lisible);
-  text-decoration: underline;
-  padding: 0 var(--espace-2);
-  min-height: 44px;
-  min-width: 44px;
-  font-size: var(--texte-secondaire);
   flex: none;
-}
-
-.delete:hover {
-  color: var(--danger-texte);
 }
 
 .confirm {
