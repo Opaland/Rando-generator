@@ -67,6 +67,7 @@ const PLAFONDS: Record<string, number> = {
   // passer trois ou quatre ; au-delà, c'est le signal d'en faire une liste de données
   // plutôt qu'une phrase écrite par département. Tranché au jugement (§2).
   'ReseauxDepartementaux.tsx': 100,
+  'ActionDuBilan.tsx': 50,
   'Dashboard.tsx': 295,
   // 36 lignes : la ligne « Réseau du Département » du tableau de bord
   // (#909), sortie de Dashboard.tsx qui touchait son plafond. La place d'une
