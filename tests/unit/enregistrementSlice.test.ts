@@ -281,6 +281,40 @@ describe('l’erreur de géolocalisation', () => {
     expect(etat.sortieErreur).toBeNull()
   })
 
+  /*
+    Une sortie démarrée pendant que la précédente se range encore, puis ce
+    rangement échoue : « sortie non rangée » est posé en plein
+    enregistrement. Ni la position suivante ni une pause ne doivent
+    l'effacer — elles ne retirent que l'alerte de signal perdu (#954).
+  */
+  it.each(['une position', 'une pause'])(
+    'garde « sortie non rangée » malgré %s de la sortie suivante',
+    async (quoi) => {
+      await marcher(2)
+      let ecrire: (ecrite: boolean) => void = () => undefined
+      rangement = () =>
+        new Promise((r) => {
+          ecrire = r
+        })
+      const fin = tranche.actions.terminerSortie()
+      tranche.actions.demarrerSortie()
+      ecrire(false)
+      await fin
+      const message = etat.sortieErreur
+      expect(message).toMatch(/reproposée/)
+
+      if (quoi === 'une position') {
+        horloge += 4000
+        tranche.surPosition(position(7))
+        expect(etat.enregistrement.points).toHaveLength(1)
+      } else {
+        tranche.actions.suspendreSortie()
+      }
+
+      expect(etat.sortieErreur).toBe(message)
+    },
+  )
+
   it('retire l’alerte dès qu’une position revient, et reprend le tracé', async () => {
     await marcher(3)
     tranche.surErreurGeo({ code: 2, message: '' } as GeolocationPositionError)
