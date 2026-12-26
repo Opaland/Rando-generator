@@ -377,8 +377,12 @@ describe('buildRefQuery — échappement Overpass QL (issue #164)', () => {
     // utilisateur : ce n'est pas une faille, c'est une entrée mal échappée.
     const charge = 'GR"]["name"~"pwn'
     const q = buildRefQuery(charge)
-    // Un seul filtre de ref, et il reconnaît la charge à la lettre.
-    expect(q.match(/\["ref"~/g)).toHaveLength(1)
+    // Un seul filtre de ref, écrit quatre fois à l'identique depuis #912
+    // (les itinéraires, deux rangs de mères, la souche hors zone), et il
+    // reconnaît la charge à la lettre.
+    const filtres = q.match(/\["ref"~.*?",i\]/g) ?? []
+    expect(filtres).toHaveLength(4)
+    expect(new Set(filtres).size).toBe(1)
     expect(q).not.toContain('["name"~')
     expect(regexVueParOverpass(q).test(charge)).toBe(true)
   })

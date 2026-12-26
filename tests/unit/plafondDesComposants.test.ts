@@ -29,7 +29,13 @@ const fichiers: Record<string, string> = import.meta.glob<string>(
 const PLAFONDS: Record<string, number> = {
   // Panneau « Trouver une sortie » sorti dans DiscoveryFiltersPanel.tsx
   // (dette du 17/10, le plafond approchait 970 avec 5 lignes de marge).
-  'ItineraryList.tsx': 625,
+  // 27/12 : les faits d'une ligne (durée, eau, effort) sortis dans
+  // FaitsDeLaLigne.tsx avec la ligne du réseau de sentiers (#911) : 572
+  // après. Redescendu de 625, comme About.tsx après son découpage.
+  'ItineraryList.tsx': 590,
+  'FaitsDeLaLigne.tsx': 95,
+  // Sorti d'ItineraryDetail.tsx le 27/12 (#911) : 33 lignes.
+  'BoutonExporterGpx.tsx': 45,
   'DiscoveryFiltersPanel.tsx': 410,
   // Section « Points d'intérêt » sortie dans PoiSection.tsx (dette du
   // 17/10, même mouvement que DiscoveryFiltersPanel.tsx).

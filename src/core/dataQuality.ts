@@ -1,3 +1,4 @@
+import { estUnReseauDeSentiers } from './network.ts'
 import { distanceMeters } from './geo.ts'
 import { chainWays, MIN_GAP_METERS } from './chainage.ts'
 import { DUREE_DE_VIE_MS, estFrais } from './fraicheur.ts'
@@ -79,6 +80,14 @@ export function assessItinerary(
       }
     }
     precedent = maillon.end
+  }
+
+  // Un réseau n'a pas de trous : ses tronçons ne se suivent pas, par
+  // nature (#911). Compter ses morceaux ferait d'un réseau de 1 600 km
+  // « un tracé incomplet en 300 morceaux ».
+  if (estUnReseauDeSentiers(itinerary)) {
+    pieces = Math.min(pieces, 1)
+    gaps.length = 0
   }
 
   gaps.sort((a, b) => b.meters - a.meters)

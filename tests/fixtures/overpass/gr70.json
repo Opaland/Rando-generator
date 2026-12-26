@@ -1,0 +1,1290 @@
+{
+ "elements": [
+  {
+   "type": "relation",
+   "id": 223039,
+   "timestamp": "2026-12-08T11:24:06Z",
+   "tags": {
+    "alt_name": "Sentier de grande randonnée 70",
+    "distance": "252",
+    "from": "Le Monastier-sur Gazeille",
+    "name": "Chemin de Stevenson",
+    "network": "nwn",
+    "network:wikidata": "Q137041221",
+    "operator": "FFRP",
+    "operator:wikidata": "Q1479389",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Saint-Jean-du-Gard",
+    "type": "superroute",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "relation",
+     "ref": 7500107,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7500197,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7500492,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7500636,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7500734,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7500898,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7501125,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7501509,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7501585,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 15692999,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 7499883,
+     "role": "approach"
+    },
+    {
+     "type": "relation",
+     "ref": 7499963,
+     "role": "approach"
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 3376180,
+   "timestamp": "2026-01-16T16:27:09Z",
+   "tags": {
+    "from": "Col de la Planette",
+    "network": "nwn",
+    "route": "hiking",
+    "to": "Florac",
+    "type": "route"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 575037718,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3168354,
+       "lon": 3.7459214
+      },
+      {
+       "lat": 44.3154705,
+       "lon": 3.7411991
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 232891808,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3154705,
+       "lon": 3.7411991
+      },
+      {
+       "lat": 44.3199106,
+       "lon": 3.7162468
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 575037719,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3199106,
+       "lon": 3.7162468
+      },
+      {
+       "lat": 44.3197292,
+       "lon": 3.7085217
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7499883,
+   "timestamp": "2026-10-24T16:41:11Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - Liaison du Puy-en-Velay au Monastier-sur-Gazeille",
+    "from": "Le Puy-en-Velay",
+    "name": "Chemin de Stevenson - Liaison 1",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Le Monastier-sur-Gazeille",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 290285284,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 45.0436075,
+       "lon": 3.8851676
+      },
+      {
+       "lat": 45.0429634,
+       "lon": 3.8854423
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 806778819,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 45.0429634,
+       "lon": 3.8854423
+      },
+      {
+       "lat": 45.0425741,
+       "lon": 3.8855047
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 31260654,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 45.0425741,
+       "lon": 3.8855047
+      },
+      {
+       "lat": 45.0420799,
+       "lon": 3.8855543
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7499963,
+   "timestamp": "2026-12-20T18:07:38Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - Liaison de Saint-Jean-du-Gard à Alès",
+    "from": "Saint-Jean-du-Gard",
+    "name": "Chemin de Stevenson - Liaison 2",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "source": "PDIPR du Gard (licence ouverte)",
+    "to": "Alès",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 303761335,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.1056196,
+       "lon": 3.8850161
+      },
+      {
+       "lat": 44.106146,
+       "lon": 3.8854832
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 312793697,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.106146,
+       "lon": 3.8854832
+      },
+      {
+       "lat": 44.1065972,
+       "lon": 3.8859685
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 81231599,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.1065972,
+       "lon": 3.8859685
+      },
+      {
+       "lat": 44.1073622,
+       "lon": 3.8877399
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7500107,
+   "timestamp": "2026-11-17T19:18:07Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - du Monastier-sur-Gazeille au Bouchet-Saint-Nicolas",
+    "from": "Le Monastier-sur-Gazeille",
+    "name": "Chemin de Stevenson - Part 1",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Le Bouchet-Saint-Nicolas",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 120693440,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.9391907,
+       "lon": 3.9945091
+      },
+      {
+       "lat": 44.9377312,
+       "lon": 3.9955296
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 1580734252,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.9377312,
+       "lon": 3.9955296
+      },
+      {
+       "lat": 44.9363078,
+       "lon": 3.996103
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 304921840,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.9363078,
+       "lon": 3.996103
+      },
+      {
+       "lat": 44.9353815,
+       "lon": 3.9963917
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7500197,
+   "timestamp": "2026-02-14T20:51:26Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - du Bouchet-Saint-Nicolas à Langogne",
+    "from": "Le Bouchet-Saint-Nicolas",
+    "name": "Chemin de Stevenson - Part 2",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Langogne",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 120082557,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.8883161,
+       "lon": 3.7900324
+      },
+      {
+       "lat": 44.8849992,
+       "lon": 3.7907326
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 1076634843,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.8849992,
+       "lon": 3.7907326
+      },
+      {
+       "lat": 44.8846446,
+       "lon": 3.7907915
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 228194286,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.8846446,
+       "lon": 3.7907915
+      },
+      {
+       "lat": 44.8784513,
+       "lon": 3.7940081
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7500492,
+   "timestamp": "2026-03-09T08:06:57Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - de Langogne à Luc",
+    "from": "Langogne",
+    "name": "Chemin de Stevenson - Part 3",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Luc",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 39251227,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.7262495,
+       "lon": 3.8556233
+      },
+      {
+       "lat": 44.7255395,
+       "lon": 3.8563814
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 224239837,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.7255395,
+       "lon": 3.8563814
+      },
+      {
+       "lat": 44.7253984,
+       "lon": 3.8564714
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 224239841,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.7253984,
+       "lon": 3.8564714
+      },
+      {
+       "lat": 44.7253533,
+       "lon": 3.8565143
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7500636,
+   "timestamp": "2026-02-27T00:48:21Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - de Luc à La Bastide-Puylaurent",
+    "from": "Luc",
+    "name": "Chemin de Stevenson - Part 4",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "La Bastide-Puylaurent",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 1312121988,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.6492657,
+       "lon": 3.8902403
+      },
+      {
+       "lat": 44.649227,
+       "lon": 3.8903511
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 51580358,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.649227,
+       "lon": 3.8903511
+      },
+      {
+       "lat": 44.6459684,
+       "lon": 3.8925079
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 51580360,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.6459684,
+       "lon": 3.8925079
+      },
+      {
+       "lat": 44.6422774,
+       "lon": 3.893634
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7500734,
+   "timestamp": "2026-07-07T17:51:40Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - de La Bastide-Puylaurent au Bleymard",
+    "from": "La Bastide-Puylaurent",
+    "name": "Chemin de Stevenson - Part 5",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Le Bleymard",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 155009127,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.5919297,
+       "lon": 3.9048009
+      },
+      {
+       "lat": 44.5918615,
+       "lon": 3.9051631
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 82421464,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.592056,
+       "lon": 3.9043596
+      },
+      {
+       "lat": 44.5919297,
+       "lon": 3.9048009
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 798892424,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.592056,
+       "lon": 3.9043596
+      },
+      {
+       "lat": 44.5934678,
+       "lon": 3.9045595
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7500898,
+   "timestamp": "2026-03-09T08:06:57Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - du Bleymard au Pont-de-Montvert",
+    "from": "Le Bleymard",
+    "name": "Chemin de Stevenson - Part 6",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Le Pont-de-Montvert",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 517341437,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.4863192,
+       "lon": 3.7359024
+      },
+      {
+       "lat": 44.4865945,
+       "lon": 3.7358974
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 200197551,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.4865945,
+       "lon": 3.7358974
+      },
+      {
+       "lat": 44.486932,
+       "lon": 3.7365718
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 133324200,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.486932,
+       "lon": 3.7365718
+      },
+      {
+       "lat": 44.486351,
+       "lon": 3.7370466
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7501125,
+   "timestamp": "2026-03-09T14:01:40Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - du Pont-de-Montvert à Florac",
+    "from": "Le Pont-de-Montvert",
+    "name": "Chemin de Stevenson - Part 7",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Florac",
+    "type": "superroute",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "relation",
+     "ref": 20103015,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 3376180,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 20102445,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 20102636,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 20102446,
+     "role": ""
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7501509,
+   "timestamp": "2026-03-09T14:01:40Z",
+   "tags": {
+    "description": "GR 70 - Chemin de Stevenson - de Florac à Saint-Germain-de-Calberte",
+    "from": "Florac",
+    "name": "Chemin de Stevenson - Part 8",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Saint-Germain-de-Calberte",
+    "type": "superroute",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "relation",
+     "ref": 20101968,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 20102448,
+     "role": ""
+    },
+    {
+     "type": "relation",
+     "ref": 20102447,
+     "role": ""
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 7501585,
+   "timestamp": "2026-03-09T08:06:57Z",
+   "tags": {
+    "description": "Chemin de Stevenson - de Saint-Germain-de-Calberte à Saint-Jean-du-Gard",
+    "from": "Saint-Germain-de-Calberte",
+    "name": "Chemin de Stevenson - Part 9",
+    "network": "nwn",
+    "note": "vérifier la réalité terrain avant de modifier Part 9/2 - utilisée, Part 9/2 - abandonnée correspond à la partie débalisée",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "to": "Saint-Jean-du-Gard",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/",
+    "wikidata": "Q2962322",
+    "wikipedia": "fr:Chemin de Stevenson"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 616717368,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.2185507,
+       "lon": 3.8092362
+      },
+      {
+       "lat": 44.2183069,
+       "lon": 3.8089304
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 571607245,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.2183069,
+       "lon": 3.8089304
+      },
+      {
+       "lat": 44.2172024,
+       "lon": 3.808365
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 95775797,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.2172024,
+       "lon": 3.808365
+      },
+      {
+       "lat": 44.2157013,
+       "lon": 3.8066755
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 15692999,
+   "timestamp": "2026-03-09T08:06:57Z",
+   "tags": {
+    "description": "Tracé balisé à compter de 2021 GR 70 - Chemin de Stevenson",
+    "from": "Col Saint-Pierre",
+    "name": "Chemin de Stevenson - Part 9/2 - utilisée",
+    "network": "nwn",
+    "osmc:symbol": "red::white_upper:red_lower:70:black",
+    "ref": "GR 70",
+    "route": "hiking",
+    "type": "route",
+    "website": "https://www.chemin-stevenson.org/"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 300634439,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.134965,
+       "lon": 3.8392508
+      },
+      {
+       "lat": 44.1350278,
+       "lon": 3.8392611
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 517577852,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.134965,
+       "lon": 3.8392508
+      },
+      {
+       "lat": 44.1349269,
+       "lon": 3.8397539
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 1432250979,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.1350322,
+       "lon": 3.8416337
+      },
+      {
+       "lat": 44.1349269,
+       "lon": 3.8397539
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 20101968,
+   "timestamp": "2026-01-16T12:52:59Z",
+   "tags": {
+    "network": "nwn",
+    "route": "hiking",
+    "type": "route"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 819137306,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3126668,
+       "lon": 3.598638
+      },
+      {
+       "lat": 44.3126593,
+       "lon": 3.5986712
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 40740746,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3126535,
+       "lon": 3.5981995
+      },
+      {
+       "lat": 44.3126668,
+       "lon": 3.598638
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 227453089,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.314117,
+       "lon": 3.5977592
+      },
+      {
+       "lat": 44.3126535,
+       "lon": 3.5981995
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 20102445,
+   "timestamp": "2026-11-21T15:51:12Z",
+   "tags": {
+    "network": "nwn",
+    "route": "hiking",
+    "type": "route"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 1024754397,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3403653,
+       "lon": 3.5896533
+      },
+      {
+       "lat": 44.3400821,
+       "lon": 3.5894713
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 66963993,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3400821,
+       "lon": 3.5894713
+      },
+      {
+       "lat": 44.3377981,
+       "lon": 3.5871176
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 159669392,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3377981,
+       "lon": 3.5871176
+      },
+      {
+       "lat": 44.3370318,
+       "lon": 3.5873709
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 20102446,
+   "timestamp": "2026-01-16T12:52:59Z",
+   "tags": {
+    "network": "nwn",
+    "route": "hiking",
+    "type": "route"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 125758099,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3288713,
+       "lon": 3.5917699
+      },
+      {
+       "lat": 44.3290388,
+       "lon": 3.5916601
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 518322753,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3288217,
+       "lon": 3.5918105
+      },
+      {
+       "lat": 44.3288713,
+       "lon": 3.5917699
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 125758102,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3286691,
+       "lon": 3.5919701
+      },
+      {
+       "lat": 44.3288217,
+       "lon": 3.5918105
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 20102447,
+   "timestamp": "2026-01-16T12:52:59Z",
+   "tags": {
+    "network": "nwn",
+    "route": "hiking",
+    "type": "route"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 80790810,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.2693225,
+       "lon": 3.730681
+      },
+      {
+       "lat": 44.2689357,
+       "lon": 3.7306683
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 40743062,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.2689357,
+       "lon": 3.7306683
+      },
+      {
+       "lat": 44.268796,
+       "lon": 3.7309484
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 40743063,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.268796,
+       "lon": 3.7309484
+      },
+      {
+       "lat": 44.2434584,
+       "lon": 3.7262971
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 20102448,
+   "timestamp": "2026-07-22T23:02:35Z",
+   "tags": {
+    "network": "nwn",
+    "route": "hiking",
+    "type": "route"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 133499487,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3126593,
+       "lon": 3.5986712
+      },
+      {
+       "lat": 44.315653,
+       "lon": 3.6001649
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 517442526,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.315653,
+       "lon": 3.6001649
+      },
+      {
+       "lat": 44.3156048,
+       "lon": 3.6054809
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 133499556,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3156048,
+       "lon": 3.6054809
+      },
+      {
+       "lat": 44.317292,
+       "lon": 3.6072942
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 20102636,
+   "timestamp": "2026-11-21T17:39:54Z",
+   "tags": {
+    "network": "nwn",
+    "route": "hiking",
+    "type": "route"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 1582852893,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3315067,
+       "lon": 3.5910769
+      },
+      {
+       "lat": 44.3314861,
+       "lon": 3.5911265
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 1582852892,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3314861,
+       "lon": 3.5911265
+      },
+      {
+       "lat": 44.3314027,
+       "lon": 3.5910677
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 25011189,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3314027,
+       "lon": 3.5910677
+      },
+      {
+       "lat": 44.3310534,
+       "lon": 3.5905887
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "relation",
+   "id": 20103015,
+   "timestamp": "2026-01-16T16:27:09Z",
+   "tags": {
+    "from": "Le Pont de Montvert",
+    "network": "nwn",
+    "route": "hiking",
+    "to": "Col de la Planette",
+    "type": "route"
+   },
+   "members": [
+    {
+     "type": "way",
+     "ref": 116446251,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3632828,
+       "lon": 3.7435952
+      },
+      {
+       "lat": 44.3632202,
+       "lon": 3.7435504
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 116446267,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3632202,
+       "lon": 3.7435504
+      },
+      {
+       "lat": 44.3629271,
+       "lon": 3.7434436
+      }
+     ]
+    },
+    {
+     "type": "way",
+     "ref": 116446285,
+     "role": "",
+     "geometry": [
+      {
+       "lat": 44.3629271,
+       "lon": 3.7434436
+      },
+      {
+       "lat": 44.3628419,
+       "lon": 3.7434066
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

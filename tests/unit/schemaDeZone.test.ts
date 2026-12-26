@@ -71,6 +71,10 @@ const RELATION_COMPLETE = {
         route: 'hiking',
         'osmc:symbol': 'red:red:white_stripe',
         operator: 'Club Vosgien',
+        // Schéma 3 (#912) : des extrémités, et la forme d'un réseau.
+        from: 'Le Bessat',
+        to: 'Pélussin',
+        type: 'network',
       },
       members: [
         {
@@ -83,6 +87,13 @@ const RELATION_COMPLETE = {
           ],
         },
       ],
+    },
+    // Schéma 3 (#912) : une relation mère, pour que `partieDe` soit écrit.
+    {
+      type: 'relation' as const,
+      id: 43,
+      tags: { type: 'superroute', route: 'hiking', name: 'Des Vosges aux Pyrénées' },
+      members: [{ type: 'relation' as const, ref: 42, role: '' }],
     },
   ],
 }
