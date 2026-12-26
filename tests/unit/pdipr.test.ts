@@ -701,6 +701,34 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /*
+    Le Finistère, le 25/12 : PDIPR du Conseil départemental (GeoBretagne,
+    Licence Ouverte 2.0, mention « Source : … - date » obligatoire).
+  */
+  it('désigne le jeu du Finistère pour sa zone, avec la mention demandée', () => {
+    const jeu = jeuPdiprPour('finistere')
+    expect(jeu?.fichier).toBe('data/pdipr-finistere.json')
+    expect(jeu?.credit.devant).toBe('Source : ')
+    expect(jeu?.credit.qui).toBe('Conseil départemental du Finistère - 02/02/2024')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise du Finistère les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('finistere')
+    expect(jeu).not.toBeNull()
+    const extremes = [
+      [-3.5395, 47.7628],
+      [-4.0059, 48.7502],
+      [-4.966, 48.3985],
+      [-3.3983, 47.9367],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [-4.0, 48.3]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

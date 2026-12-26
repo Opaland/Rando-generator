@@ -226,6 +226,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Le Finistère, le 25/12 : relation 102430, mesurée sur Nominatim. */
+  it('propose le Finistère dans le groupe Bretagne', () => {
+    const zone = ZONES.find((z) => z.id === 'finistere')
+    expect(zone?.group).toBe('bretagne')
+    expect(zone?.label).toBe('Finistère')
+    const q = buildZoneQuery('finistere')
+    expect(q).toContain('"name"="Finistère"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

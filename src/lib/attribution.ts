@@ -358,6 +358,20 @@ export const DEPARTEMENT_COTES_D_ARMOR: Credit = {
   lien: 'https://datarmor.cotesdarmor.fr/datasets/itineraires-de-randonnee-inscrits-au-pdipr-du-departement-des-cotes-darmor',
 }
 
+/**
+ * Le PDIPR du Finistère (#87, 25/12), publié par le Conseil départemental sur
+ * GeoBretagne en Licence Ouverte 2.0. La fiche impose la mention « Source :
+ * Conseil départemental du Finistère - date » : « Source : » précède le nom,
+ * et la date est celle de la dernière révision (02/02/2024).
+ */
+export const DEPARTEMENT_FINISTERE: Credit = {
+  quoi: 'Itinéraires inscrits',
+  devant: 'Source : ',
+  qui: 'Conseil départemental du Finistère - 02/02/2024',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/671fac0d3cfffcc9eb48a7f7',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,
