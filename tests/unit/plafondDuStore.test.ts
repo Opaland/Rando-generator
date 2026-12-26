@@ -139,6 +139,11 @@ const PLAFONDS: Record<string, number> = {
   // progression et le bilan d'une sortie partagent (#839, §4ter). La place
   // d'une option, pas d'une tranche.
   'apparierReseauEtPersos.ts': 45,
+  // 85 lignes, dont un tiers en commentaire : ce que les traces ont parcouru
+  // du réseau du Département (#909), compté sur la marche de la progression.
+  // Hors de `reseauDeFond.ts`, qui touchait son plafond, et hors
+  // d'`appStore.ts` (#155). La place d'une garde, pas d'une tranche.
+  'comptageDuFond.ts': 100,
   // 112 lignes, dont la moitié en commentaire de champ : les filtres de
   // « Trouver une sortie », sortis des `useState` de la liste pour survivre
   // à un changement d'onglet (#761). La place d'un filtre, pas d'une tranche.

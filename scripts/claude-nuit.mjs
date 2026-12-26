@@ -28,10 +28,12 @@ import {
   aEcrire,
   ajouterDepense,
   depenseDuJour,
+  entreeDeRefus,
   journalApresArret,
   lireJournal,
   nomDeFonctionValide,
   peutDepenser,
+  textesConserves,
 } from "../src/core/textesDeNuit.ts";
 import { REGISTRE } from "./claude-nuit/registre.ts";
 
@@ -91,11 +93,9 @@ fonctions: for (const fonction of REGISTRE) {
     console.warn(`${fonction.nom} : aucun candidat, les ${Object.keys(existants).length} textes publiés sont gardés.`);
     continue;
   }
-  // Seuls les objets encore candidats restent publiés : un itinéraire
-  // disparu emporte son texte, sans appel.
-  const publies = Object.fromEntries(
-    candidats.filter((c) => Object.hasOwn(existants, c.cle)).map((c) => [c.cle, existants[c.cle]]),
-  );
+  // Restent publiés les candidats et les objets déclarés : un itinéraire
+  // retiré emporte son texte, une panne sur l'un d'eux ne l'efface pas.
+  const publies = textesConserves(candidats, existants, fonction.cles);
   for (const c of aEcrire(candidats, existants, fonction.version)) {
     if (!peutDepenser(depenseDuJour(journal, jour()))) {
       arret = "plafond du jour atteint";
@@ -145,8 +145,14 @@ fonctions: for (const fonction of REGISTRE) {
         version: fonction.version,
       };
     } else {
-      // L'ancien texte, s'il y en avait un, ne correspond plus : il part.
-      delete publies[c.cle];
+      // L'ancien texte, s'il y en avait un, ne correspond plus : il part. Le
+      // refus est mémorisé, sinon le même objet serait repayé chaque nuit.
+      publies[c.cle] = entreeDeRefus(c, {
+        modele: r.model,
+        cout,
+        date: new Date().toISOString(),
+        version: fonction.version,
+      });
       ecartes++;
     }
     ecrireJson(chemin, publies);
