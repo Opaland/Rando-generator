@@ -243,6 +243,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
     « Bretagne ») ;
   - **Finistère** — **livré le 26/12**, en réseau de fond (les itinéraires
     inscrits par le Département), avec sa zone (groupe « Bretagne ») ;
+  - **Pas-de-Calais** — **livré le 27/12**, en réseau de fond (copie 2021
+    du jeu du Département publiée par Madada), avec sa zone (groupe
+    « Hauts-de-France ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

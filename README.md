@@ -159,7 +159,8 @@ par le CLI Playwright.
    plan, sans leur nom ; dans les **Côtes-d'Armor**, les 572 itinéraires
    inscrits (pédestres, équestres, VTT, vélo, trail, « accessible à tous »),
    sans leur nom ; dans le **Finistère**, les itinéraires inscrits (GR, PR,
-   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom. Partout
+   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom ; dans le
+   **Pas-de-Calais**, en tronçons sans nom. Partout
    où un tel réseau est dessiné, ce que vos traces en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
@@ -557,7 +558,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Pas-de-Calais en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
