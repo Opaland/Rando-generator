@@ -34,7 +34,7 @@ import {
   type EtatObjectifs,
 } from './trancheObjectifs.ts'
 import { creerVeilleGeo } from './veilleGeo.ts'
-import { GEO_OPTIONS, geolocationErrorMessage } from '../core/geolocation.ts'
+import { GEO_OPTIONS, carteApresErreur } from '../core/geolocation.ts'
 import type { Itinerary, Track, UserPosition } from '../core/types.ts'
 import { DEFAULT_TOLERANCE_METERS, STEP_METERS } from '../core/types.ts'
 import { lireTolerance } from '../core/tolerance.ts'
@@ -64,6 +64,7 @@ import {
 } from './trancheTrace.ts'
 import { poisDeZoneVides, reponseEncoreValable } from './poisDeZone.ts'
 import { apparierReseauEtPersos } from './apparierReseauEtPersos.ts'
+import { apparierLaProgression } from './comptageDuFond.ts'
 import {
   FICHE_FERMEE,
   trancheFiche,
@@ -395,7 +396,7 @@ export const useAppStore = create<AppState>()((set, get) => {
    *
    * Cinq fonctions, et pas le store entier : c'est ce qui permet de dérouler
    * la mécanique complète dans un test unitaire — file d'écriture, compteur
-   * de points, reprise après un onglet tué, passage en pause sur erreur GPS.
+   * de points, reprise après un onglet tué, pause sur localisation refusée.
    */
   const sortie = creerTrancheSortie({
     lire: () => get(),
@@ -444,7 +445,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     const { trackPoints, trackTimes, coupures } =
       assemblerPourLAppariement(tracks)
     const computedAt = new Date().toISOString()
-    const { result, customResult } = await apparierReseauEtPersos({
+    const { result, customResult } = await apparierLaProgression({
       itineraries,
       customItineraries,
       trackPoints,
@@ -1087,11 +1088,9 @@ export const useAppStore = create<AppState>()((set, get) => {
   }
 
   function erreurPourLaCarte(error: GeolocationPositionError): void {
-    set({
-      geoWatching: false,
-      userPosition: null,
-      geoError: geolocationErrorMessage(error.code),
-    })
+    // La carte ne parle que si elle suivait : sinon l'alerte, que seule une
+    // position reçue **par elle** efface, restait affichée pour rien (#913).
+    if (get().geoWatching) set(carteApresErreur(error.code))
   }
 })
 

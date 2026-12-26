@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { useAppStore } from '../store/appStore.ts'
+import { ActionDuBilan } from './ActionDuBilan.tsx'
 import type { Network } from '../core/types.ts'
-import { displayName, formatKm, formatPct } from '../lib/format.ts'
+import { displayName, formatKm, formatPct, nomComplet } from '../lib/format.ts'
 import { useCountUp } from '../lib/useCountUp.ts'
 import { isCompleted } from '../core/milestones.ts'
 import { tracesHorsZone } from '../core/couverture.ts'
@@ -14,6 +15,7 @@ import { buildSummary, summaryFilename } from '../core/summary.ts'
 import { summaryCardBlob } from '../lib/summaryCard.ts'
 import { downloadBlob } from '../lib/download.ts'
 import { ProgressBalise } from './ProgressBalise.tsx'
+import { ReseauDuDepartement } from './ReseauDuDepartement.tsx'
 import styles from './Dashboard.module.css'
 
 const NETWORK_LABELS: Record<Network, string> = {
@@ -31,7 +33,12 @@ const NETWORK_LABELS: Record<Network, string> = {
   INCONNU: 'Réseau non déclaré',
 }
 
-export function Dashboard() {
+export function Dashboard({
+  onAjouterDesSorties,
+}: {
+  /** Mène là où l'on ajoute une sortie : sans sortie, c'est ce qui manque. */
+  onAjouterDesSorties: () => void
+}) {
   const matching = useAppStore((s) => s.matching)
   const itineraries = useAppStore((s) => s.itineraries)
   const matchingBusy = useAppStore((s) => s.matchingBusy)
@@ -148,7 +155,7 @@ export function Dashboard() {
           role="status"
           data-testid="celebration"
         >
-          <strong>{displayName(itineraireFete)}</strong>{' '}
+          <strong>{nomComplet(itineraireFete)}</strong>{' '}
           passe {celebration.milestone} %.
           <button
             type="button"
@@ -209,16 +216,13 @@ export function Dashboard() {
             </p>
           )}
           <ProgressBalise pct={global.pct} label="Progression globale" />
-          <button
-            type="button"
-            className={styles.share}
-            data-testid="share-summary"
-            onClick={() => {
+          <ActionDuBilan
+            vide={etatBilan === 'vide'}
+            onAjouterDesSorties={onAjouterDesSorties}
+            onPartager={() => {
               void partager()
             }}
-          >
-            Enregistrer mon bilan en image
-          </button>
+          />
         </div>
       )}
 
@@ -246,6 +250,8 @@ export function Dashboard() {
           })}
         </dl>
       )}
+
+      <ReseauDuDepartement />
 
       {top5.length > 0 && (
         <div className={styles.top}>

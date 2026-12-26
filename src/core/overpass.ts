@@ -382,6 +382,12 @@ export function buildRefQuery(ref: string): string {
     // Injecté après l'échappement, parce que c'est de la syntaxe voulue :
     // l'espace de « GR 20 » devient optionnel, pour trouver « GR20 ».
     .replace(/\s+/g, ' ?')
+    // Et l'espace **omis** l'est aussi : « GR34 » doit trouver « GR 34 »,
+    // qui est l'écriture d'OpenStreetMap. La réciproque seule laissait
+    // attendre 48 s pour répondre « aucun itinéraire » (parcours de Yann,
+    // 26/12). Seule la frontière lettre → chiffre est desserrée : c'est là
+    // que le balisage met son espace, et « 34A » reste « 34A ».
+    .replace(/(\p{L})(?=\d)/gu, '$1 ?')
   const escaped = echapperQL(litteral)
   return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
 area["ISO3166-1"="FR"]["admin_level"="2"]->.fr;
@@ -414,6 +420,13 @@ export function buildAroundQuery(
   const [lon, lat] = center
   return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
 relation${ROUTE_FILTER}(around:${String(Math.round(radiusMeters))},${lat.toFixed(6)},${lon.toFixed(6)})->.itineraires;
+${SORTIE_AVEC_TAGS}`
+}
+
+/** Requête Overpass : une relation par son identifiant (textes de la nuit, #796). */
+export function buildRelationQuery(relationId: number): string {
+  return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
+relation(${String(Math.trunc(relationId))})->.itineraires;
 ${SORTIE_AVEC_TAGS}`
 }
 
@@ -759,7 +772,13 @@ export function delaiDeReessai(entete: string | null): number | null {
 function delaiEnFrancais(secondes: number): string {
   if (secondes < 60) return `${secondes} secondes`
   const minutes = Math.ceil(secondes / 60)
-  return minutes === 1 ? '1 minute' : `${minutes} minutes`
+  if (minutes < 60) return minutes === 1 ? '1 minute' : `${minutes} minutes`
+  // Au-delà de l'heure, en heures : « 958 minutes » demandait une division
+  // (vu le 26/12). Toujours de la présentation, et le même arrondi vers le
+  // haut, porté par les minutes.
+  const reste = minutes % 60
+  const heures = `${Math.floor(minutes / 60)}\u00a0h`
+  return reste === 0 ? heures : `${heures}\u00a0${String(reste).padStart(2, '0')}`
 }
 
 /**

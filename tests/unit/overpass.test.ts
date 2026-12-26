@@ -282,6 +282,37 @@ describe('buildRefQuery', () => {
     expect(q).toContain(',i]')
   })
 
+  /*
+    Parcours de Yann (26/12) : « GR34 », tapé sans espace, attendait 48 s
+    pour rendre « aucun itinéraire ». L'espace saisi était optionnel dans la
+    requête ; l'espace **omis** ne l'était pas, et OpenStreetMap écrit
+    « GR 34 ». Le motif est rejoué comme Overpass le lirait, plutôt que
+    comparé à une orthographe.
+  */
+  it.each(['GR34', 'gr34', 'GR 34', 'GR  34'])(
+    '« %s » trouve la ref « GR 34 » comme la ref « GR34 »',
+    (saisie) => {
+      const motif = /\["ref"~"(.*)",i\]/.exec(buildRefQuery(saisie))?.[1]
+      expect(motif).toBeDefined()
+      const regex = new RegExp(motif as string, 'i')
+      expect(regex.test('GR 34')).toBe(true)
+      expect(regex.test('GR34')).toBe(true)
+      // Et rien d'autre : ni un voisin, ni une variante.
+      expect(regex.test('GR 341')).toBe(false)
+      expect(regex.test('GR 3')).toBe(false)
+      expect(regex.test('GR 34A')).toBe(false)
+    },
+  )
+
+  it('ne desserre que la frontière lettre-chiffre : « E4 » trouve « E 4 », « 34A » reste « 34A »', () => {
+    const motifDe = (saisie: string) =>
+      new RegExp(/\["ref"~"(.*)",i\]/.exec(buildRefQuery(saisie))?.[1] as string, 'i')
+    expect(motifDe('E4').test('E 4')).toBe(true)
+    expect(motifDe('GR34A').test('GR 34A')).toBe(true)
+    expect(motifDe('GR34A').test('GR 34 A')).toBe(false)
+    expect(motifDe('GRP').test('GR P')).toBe(false)
+  })
+
   it('inclut route=pilgrimage : certains chemins de Saint-Jacques y sont tagués', () => {
     expect(buildRefQuery('GR 65')).toContain('pilgrimage')
     expect(buildZoneQuery('rhone')).toContain('pilgrimage')
@@ -1212,6 +1243,24 @@ describe('ce que le chemin de la limitation ne gardait pas (#406)', () => {
   it('accorde la minute au singulier', async () => {
     const fetchFn = vi.fn().mockResolvedValue(limite429('60'))
     expect(await motDeLerreur(fetchFn)).toContain('Réessayez dans 1 minute.')
+  })
+
+  /*
+    Un délai de seize heures s'affichait « Réessayez dans 958 minutes » —
+    vu le 26/12 par deux parcours de personas, avec 329 minutes à l'autre.
+    Au-delà de l'heure, on parle en heures : personne ne divise par soixante
+    devant un message d'erreur.
+  */
+  it('dit en heures un délai de plus d’une heure', async () => {
+    const seizeHeures = vi.fn().mockResolvedValue(limite429(String(958 * 60)))
+    expect(await motDeLerreur(seizeHeures)).toContain('Réessayez dans 15\u00a0h\u00a058.')
+    const uneHeure = vi.fn().mockResolvedValue(limite429('3600'))
+    expect(await motDeLerreur(uneHeure)).toContain('Réessayez dans 1\u00a0h.')
+    const sousLHeure = vi.fn().mockResolvedValue(limite429('3540'))
+    expect(await motDeLerreur(sousLHeure)).toContain('Réessayez dans 59 minutes.')
+    // Arrondi vers le haut, comme les minutes : 3 601 s font 1 h 01, pas 1 h.
+    const justeApres = vi.fn().mockResolvedValue(limite429('3601'))
+    expect(await motDeLerreur(justeApres)).toContain('Réessayez dans 1\u00a0h\u00a001.')
   })
 
   /*
