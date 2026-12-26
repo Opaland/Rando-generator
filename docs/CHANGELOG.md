@@ -53,6 +53,8 @@ _Rien pour l'instant._
   par la légende (#917).
 - La zone affichée et le compte de la liste sont annoncés aux lecteurs
   d'écran (#885).
+- Tableau de bord sans sortie : le bouton propose « Ajouter mes sorties »
+  au lieu d'un bilan en image vide (#914).
 
 #### Nouveautés — enablers
 
