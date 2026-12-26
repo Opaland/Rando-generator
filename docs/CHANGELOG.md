@@ -77,6 +77,9 @@ _Rien pour l'instant._
 - Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
 - Overpass limité : un long délai se lit en heures, plus en centaines de
   minutes (#939).
+- Enregistrement : un signal GPS perdu un instant ne met plus la sortie en
+  pause ; seule la localisation refusée l'arrête, et l'alerte s'amène à
+  l'écran (#913).
 
 #### Nouveautés — technical enablers
 

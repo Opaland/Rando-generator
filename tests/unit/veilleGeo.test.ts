@@ -105,7 +105,12 @@ const POSITION = {
   timestamp: 1,
 } as GeolocationPosition
 
-const ERREUR = { code: 2, message: '' } as GeolocationPositionError
+// Le refus : la seule erreur après laquelle aucune position ne viendra.
+const ERREUR = { code: 1, message: '' } as GeolocationPositionError
+// Signal perdu (2) ou délai dépassé (3) : la norme dit que le suivi continue.
+const PASSAGERES = [2, 3].map(
+  (code) => ({ code, message: '' }) as GeolocationPositionError,
+)
 
 describe('un seul suivi pour deux usages', () => {
   it('n’ouvre rien tant que personne ne demande', () => {
@@ -289,5 +294,94 @@ describe('ce qui ne doit jamais être fermé', () => {
     const gestionnaireErreur = espion.mock.calls[0]?.[1]
     geo.echouer(ERREUR)
     expect(() => gestionnaireErreur?.(ERREUR)).not.toThrow()
+  })
+})
+
+/*
+  Une sortie marchée deux heures s'arrêtait à la première position manquée :
+  la veille fermait le suivi sur **toute** erreur, y compris celles dont la
+  norme dit qu'elles passent — sous-bois, gorge, vingt secondes sans signal
+  (#913).
+*/
+describe('une erreur qui passe', () => {
+  it.each(PASSAGERES)('ne ferme pas le suivi (code $code)', (passagere) => {
+    const v = veille()
+    v.demarrer('sortie')
+    geo.echouer(passagere)
+
+    expect(erreurs).toEqual([passagere])
+    expect(geo.fermes).toBe(0)
+    expect(geo.actifs).toBe(1)
+  })
+
+  it.each(PASSAGERES)('laisse arriver la position suivante (code $code)', (passagere) => {
+    const v = veille()
+    v.demarrer('sortie')
+    geo.echouer(passagere)
+    geo.emettre(POSITION)
+
+    expect(positions).toEqual([POSITION])
+  })
+
+  it('garde le compte des demandeurs : le dernier qui lâche ferme', () => {
+    const v = veille()
+    v.demarrer('carte')
+    v.demarrer('sortie')
+    geo.echouer(PASSAGERES[0] as GeolocationPositionError)
+
+    v.arreter('carte')
+    expect(geo.actifs).toBe(1)
+    v.arreter('sortie')
+    expect(geo.actifs).toBe(0)
+  })
+})
+
+/*
+  Après une erreur qui passe, le suivi reste ouvert — et rien ne garantit
+  qu'un navigateur le ranime : des suivis restés muets après un verrouillage
+  ont été rapportés. « Reprendre » doit donc en ouvrir un neuf, même quand la
+  carte tient encore l'ancien (relecture du lot #913).
+*/
+describe('relancer', () => {
+  it('ferme le suivi en place et en ouvre un neuf, pour les mêmes demandeurs', () => {
+    const v = veille()
+    v.demarrer('carte')
+    v.demarrer('sortie')
+
+    expect(v.relancer('sortie')).toBe(true)
+    expect(geo.ouverts).toBe(2)
+    expect(geo.actifs).toBe(1)
+
+    // Les deux demandeurs comptent toujours : le dernier qui lâche ferme.
+    v.arreter('carte')
+    expect(geo.actifs).toBe(1)
+    v.arreter('sortie')
+    expect(geo.actifs).toBe(0)
+  })
+
+  it('ouvre un suivi quand il n’y en avait pas, et compte le demandeur', () => {
+    const v = veille()
+    expect(v.relancer('sortie')).toBe(true)
+    expect(geo.ouverts).toBe(1)
+    v.arreter('sortie')
+    expect(geo.actifs).toBe(0)
+  })
+
+  it('livre les positions par le suivi neuf', () => {
+    const v = veille()
+    v.demarrer('sortie')
+    v.relancer('sortie')
+    geo.emettre(POSITION)
+    expect(positions).toEqual([POSITION])
+  })
+
+  it('refuse sans géolocalisation, comme démarrer', () => {
+    const v = creerVeilleGeo({
+      geolocation: () => null,
+      options: OPTIONS,
+      surPosition: () => undefined,
+      surErreur: () => undefined,
+    })
+    expect(v.relancer('sortie')).toBe(false)
   })
 })

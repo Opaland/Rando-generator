@@ -185,7 +185,9 @@ par le CLI Playwright.
    exportable. Elle se met en pause, s'abandonne sans rien laisser, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
    qu'entre la mort de l'onglet et le retour, personne ne sait ce qui s'est
-   passé. La position relevée **ne quitte jamais le navigateur**, y compris
+   passé. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
+   reprend le tracé à la position suivante ; seule la localisation refusée la
+   met en pause. La position relevée **ne quitte jamais le navigateur**, y compris
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
    téléphones, dont Android (mesuré sur un Pixel 7), un écran verrouillé
    suspend la localisation sans erreur ; l'écran de la sortie, « À propos »
