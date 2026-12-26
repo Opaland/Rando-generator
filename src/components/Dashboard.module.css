@@ -113,7 +113,7 @@
 }
 
 .topItem:hover {
-  border-color: var(--rouge-balisage);
+  border-color: var(--selection);
 }
 
 .topName {

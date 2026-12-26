@@ -27,5 +27,5 @@
 }
 
 .issueEchec {
-  border-left-color: var(--rouge-balisage);
+  border-left-color: var(--erreur-bord);
 }

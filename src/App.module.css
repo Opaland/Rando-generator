@@ -282,7 +282,7 @@
     display: block;
     margin-bottom: var(--espace-4);
     font-size: var(--texte-secondaire);
-    color: var(--rouge-balisage-lisible);
+    color: var(--action-lisible);
   }
 
   .privacy {

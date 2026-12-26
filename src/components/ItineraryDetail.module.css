@@ -236,7 +236,7 @@
 .localLink {
   justify-self: start;
   font-size: var(--texte-secondaire);
-  color: var(--rouge-balisage-lisible);
+  color: var(--action-lisible);
 }
 
 .localSource {
@@ -282,7 +282,7 @@
 }
 
 .poiFacts a {
-  color: var(--rouge-balisage-lisible);
+  color: var(--action-lisible);
 }
 
 .poiCaveat {
@@ -374,7 +374,7 @@
 }
 
 .stage:hover {
-  border-color: var(--rouge-balisage);
+  border-color: var(--selection);
 }
 
 .stageName {
