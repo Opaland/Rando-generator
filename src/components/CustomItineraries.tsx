@@ -107,7 +107,7 @@ export function CustomItineraries() {
       </div>
       {!hasNetwork && (
         <p id="tracer-pourquoi" className={styles.hint} data-testid="tracer-pourquoi">
-          Pour tracer, chargez d’abord une zone&nbsp;: le tracé suit les chemins affichés.
+          Pour tracer, il faut d’abord qu’une zone affiche ses chemins&nbsp;: le tracé les suit.
         </p>
       )}
       <input

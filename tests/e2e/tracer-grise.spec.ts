@@ -20,7 +20,7 @@ test('la raison est peinte tant que le bouton est grisé, et s’en va avec la z
   await expect(bouton).toBeDisabled()
   await page.getByTestId('tracer-pourquoi').scrollIntoViewIfNeeded()
   await expect.poll(() => estAlEcran(page, 'tracer-pourquoi')).toBe(true)
-  await expect(bouton).toHaveAccessibleDescription(/chargez d’abord une zone/)
+  await expect(bouton).toHaveAccessibleDescription(/qu’une zone affiche ses chemins/)
 
   await ouvrirOnglet(page, 'carte')
   await page.getByTestId('zone-pilat').click()
