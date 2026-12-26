@@ -94,31 +94,79 @@ export function useMapCamera(
     // (démonstration du sprint 1, au nom de Paul). Même règle que la fiche.
     // Et le crédit, quand il est déplié au-dessus de la feuille : rien ne
     // se pose dessus, le sud de la zone non plus (#668).
-    const options = { padding: bordsHorsDuPanneau(map), duration: 400 }
+    const emprise = empriseACadrer(zoneKey)
+    let bounds: LngLatBounds | null = null
     // Une zone qui n'a rien rendu se cadre aussi : son emprise ne dépend pas
     // de ce qu'elle a rapporté, et sans elle la carte restait sur la vue
     // d'avant sous le nom de la nouvelle zone (#592).
-    const emprise = empriseACadrer(zoneKey)
     if (emprise) {
       const [ouest, sud, est, nord] = emprise
-      map.fitBounds(
-        [
-          [ouest, sud],
-          [est, nord],
-        ],
-        options,
-      )
-      return
-    }
-    const bounds = new LngLatBounds()
-    for (const itin of source) {
-      for (const way of itin.ways) {
-        for (const [lon, lat] of way.coords) bounds.extend([lon, lat])
+      bounds = new LngLatBounds([ouest, sud], [est, nord])
+    } else {
+      const recus = new LngLatBounds()
+      for (const itin of source) {
+        for (const way of itin.ways) {
+          for (const [lon, lat] of way.coords) recus.extend([lon, lat])
+        }
       }
+      if (!recus.isEmpty()) bounds = recus
     }
-    if (!bounds.isEmpty()) {
-      map.fitBounds(bounds, options)
+    if (!bounds) return
+    const aCadrer = bounds
+
+    let margeBasse = -1
+    const cadrer = () => {
+      const padding = bordsHorsDuPanneau(map)
+      if (padding.bottom === margeBasse) return
+      margeBasse = padding.bottom
+      map.fitBounds(aCadrer, { padding, duration: 400 })
     }
+    cadrer()
+
+    /*
+      Le cadrage se reprend tant que la mise en page qu'il a mesurée n'est pas
+      celle qui reste (26/12, `cadrage-demonstration.spec.ts`).
+
+      « Voir un exemple », à 390 × 664 : la feuille vient de passer à
+      mi-hauteur, sa hauteur est encore en transition, et le crédit est
+      déplié au-dessus d'elle. Le cadrage réservait ses 393 px ; 35 ms plus
+      tard `useCreditReplie` le repliait (il recouvrait « Ma position »), et
+      la place réservée restait vide — les boucles sur 3,7 % de la carte.
+
+      Deux signaux, donc, et eux seuls : la classe du crédit, et la fin de
+      la transition de la feuille. Le premier ne recadre pas pendant que la
+      feuille bouge, son rectangle n'étant alors celui d'aucun état.
+
+      Ce que la reprise ne fait **pas** : suivre la personne. Elle s'arrête
+      à son premier geste, où qu'il tombe — la carte, la feuille, le clavier.
+      Recadrer quand elle replie la feuille est la question de #872, qui se
+      décide et ne se glisse pas ici ; et une fiche ouverte plus tard ne doit
+      pas rappeler le cadrage de la zone.
+    */
+    const panneau = document.querySelector('[data-testid="sidebar"]')
+    const credit = map.getContainer().querySelector('.maplibregl-ctrl-attrib')
+    const GESTES = ['pointerdown', 'wheel', 'keydown'] as const
+    const reprendre = () => {
+      if (panneau && panneau.getAnimations().length > 0) return
+      cadrer()
+    }
+    // Les transitions des enfants de la feuille remontent jusqu'à elle :
+    // seule la sienne dit que sa hauteur est posée.
+    const feuillePosee = (evenement: Event) => {
+      if (evenement.target === panneau) reprendre()
+    }
+    const observateur = new MutationObserver(reprendre)
+    const lacher = () => {
+      observateur.disconnect()
+      panneau?.removeEventListener('transitionend', feuillePosee)
+      for (const geste of GESTES) document.removeEventListener(geste, lacher, true)
+    }
+    if (credit) {
+      observateur.observe(credit, { attributes: true, attributeFilter: ['class'] })
+    }
+    panneau?.addEventListener('transitionend', feuillePosee)
+    for (const geste of GESTES) document.addEventListener(geste, lacher, true)
+    return lacher
   }, [mapRef, itineraries, customItineraries, ready])
 
   // Zoom sur l'itinéraire quand il est sélectionné (liste ou clic carte).
