@@ -149,7 +149,7 @@ export const DEPARTEMENT_ISERE: Credit = {
  * Les boucles du PDIPR de l'Ain (#574, 21/10), versées par le Département.
  *
  * « Réseau balisé » comme l'Isère, bien que le jeu publie des boucles
- * nommées : elles sont peintes en fond et ne comptent pas (`core/pdipr.ts`),
+ * nommées : elles sont peintes en fond, hors du pourcentage de la zone (`core/pdipr.ts`),
  * et c'est ce qu'on lui prend qui se crédite. Absent de la feuille imprimée
  * pour la même raison que l'Isère.
  */

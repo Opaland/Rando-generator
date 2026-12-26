@@ -53,10 +53,14 @@
   18/10. Trop lourd pour être servi tel quel à un téléphone : on ne garde que
   la géométrie, simplifiée et arrondie.
 
-  Les deux réglages ne changent que **ce qui est dessiné** — le réseau de fond
-  n'entre dans aucun calcul (ni appariement, ni distance, ni pourcentage) :
-  ce sont des seuils de présentation, tranchés au jugement et écrits ici
-  comme tels (CLAUDE.md §2).
+  Les deux réglages ont été tranchés au jugement, comme des seuils de
+  présentation (CLAUDE.md §2), quand le réseau de fond n'entrait dans aucun
+  calcul. **Ce n'est plus vrai depuis #909** (26/12) : ce que les traces en
+  parcourent est apparié et mesuré sur cette géométrie simplifiée
+  (`src/core/reseauParcouru.ts`). Un écart de 5 m reste dix fois sous la
+  tolérance d'appariement par défaut (50 m), mais son effet sur les
+  longueurs comptées n'a pas été mesuré : à faire avant de resserrer ou de
+  relâcher l'un des deux.
 
   - **Simplification à 5 m** (Douglas-Peucker). Mesuré sur l'export du 18/10 :
     2 m → 3,6 Mo ; 5 m → 2,4 Mo (770 Ko compressé) ; 10 m → 1,8 Mo. À 5 m, un

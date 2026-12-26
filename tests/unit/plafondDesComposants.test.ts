@@ -66,6 +66,13 @@ const PLAFONDS: Record<string, number> = {
   // plutôt qu'une phrase écrite par département. Tranché au jugement (§2).
   'ReseauxDepartementaux.tsx': 100,
   'Dashboard.tsx': 295,
+  // 36 lignes : la ligne « Réseau du Département » du tableau de bord
+  // (#909), sortie de Dashboard.tsx qui touchait son plafond. La place d'une
+  // réserve par département (#857), pas d'un second bloc.
+  'ReseauDuDepartement.tsx': 50,
+  // 36 lignes : les deux entrées du réseau du Département dans la légende,
+  // sorties de MapLegend.tsx qui touchait son plafond (#909).
+  'LegendeDuFond.tsx': 50,
   'Enregistreur.tsx': 225,
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
