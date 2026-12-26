@@ -159,7 +159,7 @@ par le CLI Playwright.
    sans leur nom ; dans le **Finistère**, les itinéraires inscrits (GR, PR,
    anciennes voies ferrées, canal de Nantes à Brest), sans leur nom. Ou
    encore
-   un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
+   un numéro d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
    cherchés sur la France entière puisqu'aucune zone ne les contient. Sont
    retenues les relations OSM `route=hiking`, `foot`, `walking` (les boucles
