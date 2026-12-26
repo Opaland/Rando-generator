@@ -735,7 +735,7 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   qu'après l'avoir revérifié contre les faits qu'elle calcule, pour l'objet
   affiché et avec ses sources (`texteAMontrer`). Première fonction (#796) :
   le découpage d'un GR en étapes — pour l'instant le seul GR 20 principal,
-  **pas encore affiché** dans la fiche. Des couchages coupés par la
+  affiché sous les étapes de sa fiche, marqué comme écrit par une IA. Des couchages coupés par la
   requête bloquent l'écriture ; les autres points coupés taisent seulement le
   nombre de points d'eau. Un texte refusé est mémorisé, pour ne pas être repayé chaque
   nuit. Les textes et le journal des dépenses vivent sur la branche
