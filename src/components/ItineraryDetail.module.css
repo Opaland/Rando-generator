@@ -57,12 +57,23 @@
   box-shadow: var(--ombre-feuille);
   padding: var(--espace-7) var(--espace-7) var(--espace-7);
   display: grid;
+  /*
+    Une colonne qui peut rétrécir. La colonne implicite d'une grille vaut
+    `auto`, et ne descend pas sous la largeur minimale de son contenu : un
+    titre en `nowrap` y garde sa largeur entière, ellipse ou non. Sur « Les
+    Vallons de la Beffe et du Charbonnières », la fiche faisait 501 px dans
+    un écran de 390 et sa croix de fermeture était hors écran (26/12,
+    `fiche-nom-long.spec.ts`).
+  */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espace-7);
 }
 
 /* Deux rangées : ce que je regarde, puis ce que je peux en faire. */
 .header {
   display: grid;
+  /* Même raison que `.panel` : la rangée du titre doit pouvoir rétrécir. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espace-4);
   justify-items: start;
 }
