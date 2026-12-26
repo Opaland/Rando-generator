@@ -60,6 +60,7 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).
 - Commandes de carte : noms en français et liseré de focus de l'application
