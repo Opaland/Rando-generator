@@ -3,6 +3,7 @@ import {
   buildGpxDocument,
   gpxAttributionFor,
   gpxDocumentFromTrack,
+  gpxDuReste,
   gpxFilename,
   trackDisplayName,
 } from '../../src/core/gpxExport.ts'
@@ -267,5 +268,74 @@ describe('gpxFilename', () => {
   it('retombe sur un nom par défaut si le nom est vide ou illisible', () => {
     expect(gpxFilename('')).toBe('sentiers-itineraire.gpx')
     expect(gpxFilename('???')).toBe('sentiers-itineraire.gpx')
+  })
+})
+
+describe('gpxDuReste (#801)', () => {
+  const PORTIONS: LonLat[][] = [
+    [
+      [4.5, 45.4],
+      [4.505, 45.401],
+      [4.51, 45.402],
+    ],
+    [
+      [4.6, 45.5],
+      [4.61, 45.5],
+    ],
+  ]
+  const gpx = gpxDuReste({
+    name: 'GR 7 <Pilat>',
+    portions: PORTIONS,
+    attribution: gpxAttributionFor('GR'),
+    createdAt: CREATED_AT,
+  })
+
+  it('écrit une trace par portion restante, numérotée, avec ses seuls points', () => {
+    const traces = gpx.match(/<trk>[\s\S]*?<\/trk>/g) ?? []
+    expect(traces).toHaveLength(2)
+    expect(traces[0]).toContain('<name>GR 7 &lt;Pilat&gt; — reste 1/2</name>')
+    expect(traces[1]).toContain('<name>GR 7 &lt;Pilat&gt; — reste 2/2</name>')
+    expect(traces[0]?.match(/<trkpt /g)).toHaveLength(3)
+    expect(traces[1]?.match(/<trkpt /g)).toHaveLength(2)
+    expect(traces[1]).toContain('<trkpt lat="45.5000000" lon="4.6000000">')
+  })
+
+  it('dit dans ses métadonnées ce qu’il porte, attribue, et garde l’ordre du schéma', () => {
+    expect(gpx).toContain('<name>GR 7 &lt;Pilat&gt; — reste à parcourir</name>')
+    const copyright = gpx.indexOf('<copyright author="les contributeurs OpenStreetMap">')
+    const time = gpx.indexOf(`<time>${CREATED_AT}</time>`)
+    const trk = gpx.indexOf('<trk>')
+    expect(copyright).toBeGreaterThan(0)
+    expect(time).toBeGreaterThan(copyright)
+    expect(trk).toBeGreaterThan(gpx.indexOf('</metadata>'))
+    expect(gpx.trimEnd().endsWith('</gpx>')).toBe(true)
+  })
+
+  it('une seule portion ne se numérote pas « 1/1 »', () => {
+    const seul = gpxDuReste({
+      name: 'GR 7',
+      portions: [PORTIONS[0] as LonLat[]],
+      attribution: null,
+      createdAt: CREATED_AT,
+    })
+    expect(seul).toContain('<trk>\n    <name>GR 7 — reste à parcourir</name>')
+    expect(seul).not.toContain('reste 1/1')
+    expect(seul).not.toContain('<copyright')
+  })
+
+  it('refuse d’écrire un fichier quand il ne reste rien', () => {
+    expect(() =>
+      gpxDuReste({ name: 'GR 7', portions: [], attribution: null, createdAt: CREATED_AT }),
+    ).toThrow(/reste rien/)
+  })
+
+  it('écarte une portion d’un seul point, qui ne se marche pas', () => {
+    const avecPoint = gpxDuReste({
+      name: 'GR 7',
+      portions: [[[4.5, 45.4]], PORTIONS[1] as LonLat[]],
+      attribution: null,
+      createdAt: CREATED_AT,
+    })
+    expect(avecPoint.match(/<trk>/g)).toHaveLength(1)
   })
 })

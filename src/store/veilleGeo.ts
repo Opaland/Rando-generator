@@ -18,12 +18,20 @@
  * fragile des moyens.
  */
 
+import { erreurSansRetour } from '../core/geolocation.ts'
+
 export type Veilleur = 'carte' | 'sortie'
 
 export interface VeilleGeo {
   /** Rend faux si le navigateur ne fournit pas de géolocalisation. */
   demarrer: (qui: Veilleur) => boolean
   arreter: (qui: Veilleur) => void
+  /**
+   * Comme `demarrer`, mais avec un suivi **neuf** : celui en place est fermé
+   * d'abord. Pour « Reprendre » : après une erreur qui passe, le suivi est
+   * resté ouvert, et rien ne garantit que le navigateur le ranime (#913).
+   */
+  relancer: (qui: Veilleur) => boolean
 }
 
 interface OptionsVeille {
@@ -51,7 +59,15 @@ export function creerVeilleGeo({
       identifiant ??= api.watchPosition(
         surPosition,
         (erreur) => {
-          // On **ferme** le suivi avant de l'oublier.
+          // Une erreur qui passe — signal perdu, délai dépassé — ne ferme
+          // rien : le navigateur continue de chercher, et la position
+          // suivante arrivera par ce même suivi (#913). Les demandeurs
+          // restent comptés, puisque le suivi reste ouvert pour eux.
+          if (!erreurSansRetour(erreur.code)) {
+            surErreur(erreur)
+            return
+          }
+          // Le refus, lui : on **ferme** le suivi avant de l'oublier.
           //
           // La version d'origine se contentait de remettre l'identifiant à
           // `null` — en croyant, comme moi jusqu'à ce test, que le
@@ -82,6 +98,13 @@ export function creerVeilleGeo({
         options,
       )
       return true
+    },
+
+    relancer(qui) {
+      const api = geolocation()
+      if (identifiant !== null && api) api.clearWatch(identifiant)
+      identifiant = null
+      return this.demarrer(qui)
     },
 
     arreter(qui) {

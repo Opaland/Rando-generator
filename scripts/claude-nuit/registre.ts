@@ -1,3 +1,8 @@
+import { candidatDeGr } from '../../src/core/faitsDeGr.ts'
+import { itineraryCoords } from '../../src/core/mapdata.ts'
+import { buildRelationQuery, fetchOverpass, parseOverpassResponse } from '../../src/core/overpass.ts'
+import { buildPoiQuery } from '../../src/core/poi.ts'
+import { CONSIGNE_GR } from '../../src/core/redactionClaude.ts'
 import type { Candidat } from '../../src/core/textesDeNuit.ts'
 
 /**
@@ -12,13 +17,80 @@ import type { Candidat } from '../../src/core/textesDeNuit.ts'
  * - `candidats` : les objets et leurs faits **publics** (OSM, PDIPR),
  *   jamais rien d'un utilisateur ; chaque candidat porte ses sources.
  *
- * Vide au départ : la première fonction est celle des GR en étapes (#796).
  */
 export interface FonctionDeTexte {
   nom: string
   version: number
   consigne: string
   candidats: () => Promise<Candidat[]>
+  /** Les clés couvertes : leurs textes survivent à une nuit sans candidat. */
+  cles?: readonly string[]
 }
 
-export const REGISTRE: readonly FonctionDeTexte[] = []
+/**
+ * Les GR racontés (#796, liste de six choisie par Cédric le 26/12 : GR 5,
+ * 10, 20, 34, 65, 70). Un GR est souvent **plusieurs relations** OSM (dix
+ * pour le GR 70), et la fiche en montre une : on liste des relations. Le
+ * GR 20 d'abord (0,025 $ mesurés le 26/12), puis le GR 70 : de ses dix
+ * relations, les trois qui sont assez longues pour avoir des étapes (mesuré
+ * le 26/12 ; les autres font de 7 à 24 km).
+ */
+export const GR_RACONTES: readonly number[] = [
+  12484370, // GR 20 principale
+  7500197, // GR 70, partie 2
+  7500492, // GR 70, partie 3
+  7500734, // GR 70, partie 5
+]
+
+/*
+  Un agent nommé, sans adresse ni contact : overpass-api.de répond 406 à
+  l'agent par défaut de Node (mesuré le 12/11, `scripts/sources-reelles.mjs`).
+*/
+const demander: typeof fetch = (url, init) => {
+  const headers = new Headers(init?.headers)
+  headers.set('User-Agent', 'Sentiers (textes de la nuit)')
+  return fetch(url, { ...init, headers })
+}
+
+/**
+ * Une panne d'Overpass rend une liste vide : le passage garde alors les
+ * textes déjà publiés, et n'appelle pas Claude (`claude-nuit.mjs`).
+ */
+async function candidatsDesGr(): Promise<Candidat[]> {
+  const candidats: Candidat[] = []
+  for (const id of GR_RACONTES) {
+    // Les serveurs publics limitent les requêtes rapprochées : on attend après
+    // chaque relation, réussie ou non. 5 s, au jugé (§2) : rien ne change au
+    // calcul, seulement la durée du passage.
+    if (id !== GR_RACONTES[0]) await new Promise((r) => setTimeout(r, 5_000))
+    try {
+      const relation = await fetchOverpass(buildRelationQuery(id), { fetchFn: demander })
+      const [itineraire] = parseOverpassResponse(relation, new Date().toISOString())
+      if (!itineraire) {
+        // Son texte reste publié (`cles`) : à retirer de la liste si elle a
+        // disparu d'OpenStreetMap.
+        console.warn(`::warning::GR ${String(id)} introuvable dans la réponse d’Overpass.`)
+        continue
+      }
+      const points = await fetchOverpass(buildPoiQuery(itineraryCoords(itineraire)), {
+        fetchFn: demander,
+      })
+      const { candidat, raison } = candidatDeGr(relation, points, new Date().toISOString())
+      if (candidat) candidats.push(candidat)
+      else console.warn(`::warning::GR ${String(id)} non écrit : ${raison}.`)
+    } catch (e) {
+      console.warn(`::warning::Overpass, GR ${String(id)} : ${e instanceof Error ? e.message : String(e)}`)
+    }
+  }
+  return candidats
+}
+
+export const REGISTRE: readonly FonctionDeTexte[] = [
+  {
+    nom: 'gr-etapes',
+    version: 1,
+    consigne: CONSIGNE_GR,
+    candidats: candidatsDesGr,
+    cles: GR_RACONTES.map(String),
+  },
+]
