@@ -16,7 +16,10 @@ import {
   listZipEntries,
   looksLikeZip,
   readZipEntry,
+  racineDUnExportStrava,
+  type ZipEntry,
 } from '../core/zip.ts'
+import { nomsDesActivites, nommerLesEntrees } from '../core/activitesStrava.ts'
 
 /**
  * Lire ce qu'on dépose : archives, traces, couches d'itinéraires.
@@ -69,12 +72,25 @@ export async function parseTraceFile(file: File): Promise<ParsedGpx> {
 }
 
 /**
- * Nom de fichier lisible pour une entrée d'archive : sans son dossier, et
- * sans le `.gz` d'un `.gpx.gz` puisque le contenu, lui, est décompressé.
+ * Les noms donnés aux sorties par un export Strava, s'il y en a (#910). Un
+ * `activities.csv` absent ou illisible ne coûte rien : les sorties gardent
+ * leur nom de fichier.
  */
-function nomDEntree(chemin: string): string {
-  const feuille = chemin.slice(chemin.lastIndexOf('/') + 1)
-  return feuille.toLowerCase().endsWith('.gz') ? feuille.slice(0, -3) : feuille
+async function nomsDesTraces(
+  buffer: ArrayBuffer,
+  entrees: ZipEntry[],
+  traces: ZipEntry[],
+): Promise<string[]> {
+  const chemins = traces.map((e) => e.name)
+  const racine = racineDUnExportStrava(entrees)
+  const csv = entrees.find((e) => e.name.toLowerCase() === `${racine}activities.csv`)
+  if (racine === null || !csv) return nommerLesEntrees(chemins, new Map(), '')
+  try {
+    const texte = new TextDecoder().decode(await readZipEntry(buffer, csv))
+    return nommerLesEntrees(chemins, nomsDesActivites(texte), racine)
+  } catch {
+    return nommerLesEntrees(chemins, new Map(), '')
+  }
 }
 
 /**
@@ -105,26 +121,27 @@ export async function developperArchives(
       continue
     }
     try {
-      const traces = entreesDeTrace(listZipEntries(buffer))
+      const entrees = listZipEntries(buffer)
+      const traces = entreesDeTrace(entrees)
       if (traces.length === 0) {
         erreurs.push(
           `${fichier.name} : aucune trace GPX, FIT ou TCX dans cette archive.`,
         )
         continue
       }
+      const noms = await nomsDesTraces(buffer, entrees, traces)
       for (const [index, entree] of traces.entries()) {
-        avancement(nomDEntree(entree.name), index, traces.length)
+        const nom = noms[index] ?? entree.name
+        avancement(nom, index, traces.length)
         await pauseRendu()
         try {
           const contenu = await readZipEntry(buffer, entree)
-          sortie.push(
-            new File([contenu as BlobPart], nomDEntree(entree.name)),
-          )
+          sortie.push(new File([contenu as BlobPart], nom))
         } catch (error) {
           erreurs.push(
             error instanceof ZipError
-              ? `${nomDEntree(entree.name)} : ${error.message}`
-              : `${nomDEntree(entree.name)} : extraction impossible.`,
+              ? `${nom} : ${error.message}`
+              : `${nom} : extraction impossible.`,
           )
         }
       }

@@ -194,6 +194,23 @@ describe('entreesDeTrace', () => {
     ])
   })
 
+  it('prend l’export le moins profond quand une archive en range un autre', () => {
+    // L'ordre des entrées ne décide pas : l'export imbriqué est listé d'abord.
+    const gardees = entreesDeTrace([
+      entree('vieux/activities.csv'),
+      entree('vieux/activities/1.gpx'),
+      entree('vieux/routes/1.gpx'),
+      entree('activities.csv'),
+      entree('activities/2.gpx'),
+      entree('routes/2.gpx'),
+    ])
+    expect(gardees.map((e) => e.name)).toEqual([
+      'vieux/activities/1.gpx',
+      'vieux/routes/1.gpx',
+      'activities/2.gpx',
+    ])
+  })
+
   it('garde un dossier « routes » dans une archive qui n’est pas un export Strava', () => {
     // Sans `activities.csv` ni dossier `activities/`, « routes » est un nom
     // comme un autre : quelqu'un y range peut-être ses sorties.
