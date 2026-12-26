@@ -21,7 +21,7 @@ export function FinDeDemonstration() {
       <p className={styles.texte} data-testid="demo-terminee-texte">Démonstration terminée : les sorties fictives sont retirées.</p>
       <button
         type="button"
-        className={styles.quitter}
+        className={`btn-secondary ${styles.quitter}`}
         onClick={() => {
           fermerEnRendantLeFocus(avis.current, oublierFin)
         }}
