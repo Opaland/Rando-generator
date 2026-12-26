@@ -147,8 +147,13 @@ ferait du parcouru une note, ce que la feuille de route interdit).
    À vérifier dehors, téléphone en main, avant d'y croire.
 2. **Une police est embarquée**, ce que l'audit du 02/12 recommandait
    d'éviter. Elle reste servie par l'application : aucune requête ne quitte
-   l'appareil, la promesse tient. Son poids n'est pas mesuré ici ; il doit
-   l'être avant de trancher, et la précache du service worker avec lui.
+   l'appareil, la promesse tient. Son poids, mesuré le 26/12 sur le paquet
+   `@fontsource-variable/atkinson-hyperlegible-next` 6.0.0 (licence OFL 1.1) :
+   **33 260 octets** pour le fichier variable latin, toutes graisses, qui
+   couvre le français ; 18 372 de plus pour le latin étendu, 36 828 pour
+   l'italique latin si on en veut un. Le premier seul ajoute 1,4 % aux
+   2,44 Mo de `dist/assets`. Reste à mesurer son effet sur la précache du
+   service worker et sur le premier affichage.
 
 ## 4. Ce qui a été corrigé le jour même
 
@@ -180,8 +185,8 @@ recommandations du 02/12, restées ouvertes. Les étapes 4 et 5 en demandent.
    1. *(recommandé)* Blanc et pierre, après un essai dehors.
    2. Garder le crème, et n'appliquer que le trait et les composants.
 3. **La police.**
-   1. *(recommandé)* Embarquer Atkinson Hyperlegible Next, une fois son
-      poids mesuré.
+   1. *(recommandé)* Embarquer Atkinson Hyperlegible Next : 33 ko pour le
+      seul fichier nécessaire.
    2. Rester sur `system-ui`, et retirer la pile de titres que personne ne
       peut vérifier.
 4. **Par quoi commencer.**
