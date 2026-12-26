@@ -243,10 +243,32 @@ const EXTENSIONS_TRACE = ['.gpx', '.fit', '.tcx', '.gpx.gz', '.tcx.gz', '.fit.gz
  * erreur d'import : ce sont des fichiers qui ne nous concernent pas.
  */
 export function entreesDeTrace(entries: ZipEntry[]): ZipEntry[] {
+  const exportStrava = estUnExportStrava(entries)
   return entries.filter((entry) => {
     const nom = entry.name.toLowerCase()
     if (nom.endsWith('/')) return false
     if (nom.startsWith('__macosx/') || nom.includes('/._')) return false
+    if (exportStrava && nom.startsWith('routes/')) return false
     return EXTENSIONS_TRACE.some((extension) => nom.endsWith(extension))
   })
+}
+
+/**
+ * Un export de compte Strava : `activities.csv` à la racine **et** un dossier
+ * `activities/`. Les deux, parce que « routes » est un nom ordinaire : dans
+ * une archive faite à la main, quelqu'un y range peut-être ses sorties.
+ *
+ * Dans un tel export, `routes/` contient les parcours **planifiés** — tracés
+ * à l'avance, jamais marchés. Importés, ils créditaient des sentiers où
+ * personne n'était passé (#910).
+ *
+ * Reconnu à sa structure, lue sur un export reconstitué le 26/12 ; à
+ * confirmer sur un vrai export, dont ce code n'a pas vu d'exemplaire.
+ */
+function estUnExportStrava(entries: ZipEntry[]): boolean {
+  const noms = entries.map((entry) => entry.name.toLowerCase())
+  return (
+    noms.includes('activities.csv') &&
+    noms.some((nom) => nom.startsWith('activities/'))
+  )
 }
