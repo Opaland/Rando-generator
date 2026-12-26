@@ -294,4 +294,11 @@ describe('reponseTronquee', () => {
   it('dit faux sur une liste vide', () => {
     expect(reponseTronquee([])).toBe(false)
   })
+
+  // #900 : couchages et autres points ont chacun leur plafond.
+  it('juge chaque liste à son propre plafond', () => {
+    const couchages = Array.from({ length: 200 }, (_, i) => poi(`node/c${String(i)}`, 'hut', 4.5, LAT))
+    expect(reponseTronquee([...beaucoup.slice(0, 200), ...couchages])).toBe(false)
+    expect(reponseTronquee([...beaucoup, ...couchages.slice(0, 5)])).toBe(true)
+  })
 })
