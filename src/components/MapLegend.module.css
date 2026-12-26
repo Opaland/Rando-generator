@@ -81,6 +81,15 @@
   flex: none;
 }
 
+/* Le parcouru du réseau du Département (#909) : plus épais que les deux
+   états, comme le trait qu'il nomme sur la carte. */
+.lineFond {
+  width: 14px;
+  height: 4px;
+  border-radius: var(--rayon-xs);
+  flex: none;
+}
+
 .lineDone {
   height: 4px;
   background: var(--encre);

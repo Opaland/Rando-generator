@@ -1,3 +1,8 @@
+import { candidatDeGr } from '../../src/core/faitsDeGr.ts'
+import { itineraryCoords } from '../../src/core/mapdata.ts'
+import { buildRelationQuery, fetchOverpass, parseOverpassResponse } from '../../src/core/overpass.ts'
+import { buildPoiQuery } from '../../src/core/poi.ts'
+import { CONSIGNE_GR } from '../../src/core/redactionClaude.ts'
 import type { Candidat } from '../../src/core/textesDeNuit.ts'
 
 /**
@@ -12,7 +17,6 @@ import type { Candidat } from '../../src/core/textesDeNuit.ts'
  * - `candidats` : les objets et leurs faits **publics** (OSM, PDIPR),
  *   jamais rien d'un utilisateur ; chaque candidat porte ses sources.
  *
- * Vide au départ : la première fonction est celle des GR en étapes (#796).
  */
 export interface FonctionDeTexte {
   nom: string
@@ -21,4 +25,51 @@ export interface FonctionDeTexte {
   candidats: () => Promise<Candidat[]>
 }
 
-export const REGISTRE: readonly FonctionDeTexte[] = []
+/**
+ * Les GR racontés (#796, liste de six choisie par Cédric le 26/12 : GR 5,
+ * 10, 20, 34, 65, 70). Un GR est souvent **plusieurs relations** OSM (dix
+ * pour le GR 70), et la fiche en montre une : on liste des relations. Une
+ * seule pour commencer, le temps de mesurer le coût et de lire le texte.
+ */
+export const GR_RACONTES: readonly number[] = [
+  12484370, // GR 20 principale
+]
+
+/*
+  Un agent nommé, sans adresse ni contact : overpass-api.de répond 406 à
+  l'agent par défaut de Node (mesuré le 12/11, `scripts/sources-reelles.mjs`).
+*/
+const demander: typeof fetch = (url, init) => {
+  const headers = new Headers(init?.headers)
+  headers.set('User-Agent', 'Sentiers (textes de la nuit)')
+  return fetch(url, { ...init, headers })
+}
+
+/**
+ * Une panne d'Overpass rend une liste vide : le passage garde alors les
+ * textes déjà publiés, et n'appelle pas Claude (`claude-nuit.mjs`).
+ */
+async function candidatsDesGr(): Promise<Candidat[]> {
+  try {
+    const candidats: Candidat[] = []
+    for (const id of GR_RACONTES) {
+      const relation = await fetchOverpass(buildRelationQuery(id), { fetchFn: demander })
+      const [itineraire] = parseOverpassResponse(relation, new Date().toISOString())
+      if (!itineraire) continue
+      const points = await fetchOverpass(buildPoiQuery(itineraryCoords(itineraire)), {
+        fetchFn: demander,
+      })
+      const { candidat, raison } = candidatDeGr(relation, points, new Date().toISOString())
+      if (candidat) candidats.push(candidat)
+      else console.warn(`::warning::GR ${String(id)} non écrit : ${raison}.`)
+    }
+    return candidats
+  } catch (e) {
+    console.warn(`::warning::Overpass : ${e instanceof Error ? e.message : String(e)}`)
+    return []
+  }
+}
+
+export const REGISTRE: readonly FonctionDeTexte[] = [
+  { nom: 'gr-etapes', version: 1, consigne: CONSIGNE_GR, candidats: candidatsDesGr },
+]
