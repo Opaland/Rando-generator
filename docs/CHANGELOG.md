@@ -30,7 +30,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — enablers
 
-_Rien pour l'instant._
+- Textes de la nuit : le découpage du GR 20 en étapes est écrit par Claude,
+  pas encore affiché dans la fiche (#901).
 
 #### Bugs corrigés
 
