@@ -25,6 +25,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 - Réseau PDIPR des Côtes-d'Armor en fond, avec sa zone (#888).
 - Réseau PDIPR du Finistère en fond, avec sa zone (#902).
+- Le réseau du Département est compté à part : ce que les traces en ont
+  parcouru, en kilomètres, avec la règle d'appariement des itinéraires (#917).
 
 #### Nouveautés — enablers
 
@@ -44,6 +46,9 @@ _Rien pour l'instant._
 #### Nouveautés — features
 
 - Chaque grand pourcentage dit sa portée (#892).
+- Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
+  de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
+  par la légende (#917).
 - La zone affichée et le compte de la liste sont annoncés aux lecteurs
   d'écran (#885).
 
