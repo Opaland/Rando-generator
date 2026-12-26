@@ -432,7 +432,7 @@ function App() {
           passe pas avant la carte (docs/AUDIT_MOBILE.md, constat M2).
         */}
         <a
-          className={styles.pourquoiEntete}
+          className={`btn-sur-sombre ${styles.pourquoiEntete}`}
           href="pourquoi.html"
           data-testid="pourquoi-link"
         >
@@ -440,7 +440,7 @@ function App() {
         </a>
         <button
           type="button"
-          className={styles.aboutLink}
+          className="btn-sur-sombre"
           data-testid="about-open"
           onClick={() => {
             setAboutOpen(true)

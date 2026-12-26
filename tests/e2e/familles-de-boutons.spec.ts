@@ -3,7 +3,7 @@ import { mockBoucles, mockExternalNetwork, surChaqueOnglet, waitForMapReady } fr
 
 /**
  * Le socle déclare trois boutons (`.btn-primary`, `.btn-secondary`,
- * `.btn-link`) ; l'écran en peignait quinze dessins différents. Trois audits
+ * `.btn-link`) ; l'écran en peignait quinze dessins différents, dix aujourd'hui. Trois audits
  * l'ont compté (02/12 dans le CSS, 26/12 sur le peint) et aucun test ne le
  * gardait : une feuille de composant pouvait redessiner un contour « à un
  * rayon près » sans que rien ne rougisse. C'est ce qu'avaient fait
@@ -17,9 +17,10 @@ import { mockBoucles, mockExternalNetwork, surChaqueOnglet, waitForMapReady } fr
  *  - la liste répète des valeurs du CSS. C'est voulu : elle garde le
  *    **nombre** de familles, et un changement de jeton se reporte ici en le
  *    sachant ;
- *  - les familles marquées « à résorber » sont une dette connue de l'audit
- *    design du 26/12, pas un état voulu. En retirer une est un progrès ; en
- *    ajouter une demande une raison.
+ *  - dix familles ne sont pas un but. Les trois lignes cliquables et les
+ *    deux pièces à forme propre sont là parce qu'elles sont peintes, pas
+ *    parce qu'elles ont été voulues une à une : en retirer une est un
+ *    progrès, en ajouter une demande une raison.
  *
  * Mesuré au téléphone, en clair, en démonstration, sur les quatre onglets,
  * hors carte (MapLibre a sa feuille) et hors barre d'onglets (une
@@ -48,11 +49,8 @@ const FAMILLES: Record<string, string> = {
   // Des pièces d'interface qui ont leur forme propre.
   'poignée de la feuille': `${PAPIER} | ${ENCRE} | 0px none ${ENCRE} | 14px | 14px | 600`,
   'commande posée sur la carte': `${PAPIER} | ${ENCRE} | 1px solid ${FILET} | 22px | 14.4px | 600`,
-  // À résorber (audit design du 26/12) : deux contours sur fond sombre qui
-  // ne s'accordent pas entre eux, et une suppression hors socle.
-  'contour sur l’en-tête, à résorber': `${AUCUN} | ${PAPIER} | 1px solid rgba(250, 247, 242, 0.4) | 6px | 14px | 400`,
-  'contour sur le bilan, à résorber': `${AUCUN} | ${BLANC} | 1px solid rgba(255, 255, 255, 0.6) | 4px | 14px | 400`,
-  'suppression, à résorber': `${AUCUN} | ${ROUGE} | 0px none ${ROUGE} | 0px | 14px | 400`,
+  // Le secondaire à l'envers, sur un panneau sombre (en-tête, bilan).
+  'action sur panneau sombre': `${AUCUN} | ${PAPIER} | 1px solid rgba(250, 247, 242, 0.6) | 6px | 14.4px | 600`,
 }
 
 test.describe('téléphone (390 × 664, au doigt)', () => {
