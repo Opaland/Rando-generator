@@ -1,4 +1,4 @@
-// Fichier généré par scripts/emprises-de-zone.mjs le 2026-12-24 — ne pas
+// Fichier généré par scripts/emprises-de-zone.mjs le 2026-12-26 — ne pas
 // éditer à la main. Boîtes englobantes des limites OSM de chaque zone
 // prédéfinie — hors celles que le script laisse sans emprise, et dit pourquoi —
 // en [ouest, sud, est, nord], arrondies à 1e-4 degré (~10 m).
@@ -67,4 +67,6 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'dordogne': [-0.0419, 44.571, 1.4481, 45.7148],
   // relation 7398
   'cotes-d-armor': [-3.6659, 48.0324, -1.9091, 49.1133],
+  // relation 102430
+  'finistere': [-5.144, 47.7013, -3.3867, 48.7572],
 }

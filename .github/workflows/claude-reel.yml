@@ -17,7 +17,8 @@
 # l'étape qui appelle ; l'issue est écrite par une autre étape, sans clé.
 #
 # Coût : deux appels de quelques dizaines de jetons, de l'ordre du centime
-# par passage — estimé, non mesuré ; chaque rapport porte le coût réel.
+# par passage — estimé, non mesuré ; chaque rapport porte le coût réel, gardé
+# dans le résumé du passage et dans une issue fermée, le journal (#899).
 #
 # Chaque lundi, après les sources publiques, et à la main (onglet Actions).
 # 04:41 UTC : une minute autre que :00, pour la même raison que `sources.yml`.
@@ -109,6 +110,27 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/claude-reel.mjs --rapport rapport.md
+
+      - name: Consigner le coût (sans clé)
+        # Le résumé du passage expire avec lui ; le journal reste (#899).
+        if: always() && steps.controle.outputs.etat != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXECUTION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          cat rapport.md >> "$GITHUB_STEP_SUMMARY"
+          titre="[Claude] Journal des coûts des appels réels"
+          numero=$(gh issue list --state all --author "app/github-actions" --search "in:title $titre" --json number,title \
+            --jq "map(select(.title == \"$titre\")) | .[0].number // empty")
+          if [ -z "$numero" ]; then
+            adresse=$(gh issue create --title "$titre" \
+              --body "Un commentaire par passage d'« Appels Claude réels », avec son coût. Fermée exprès : rien à faire ici.")
+            gh issue close "$adresse" --reason "not planned"
+            numero=${adresse##*/}
+          fi
+          { echo "Passage : $EXECUTION"; echo; cat rapport.md; } > journal.md
+          gh issue comment "$numero" --body-file journal.md
 
       - name: Ouvrir, commenter ou fermer l'issue (sans clé)
         if: always() && steps.controle.outputs.etat != ''

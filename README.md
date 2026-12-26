@@ -68,8 +68,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   (Licence Ouverte 2.0, PDIPR : PR, GR de Pays, GR) et boucles inscrites de
   la Dordogne © Département de la Dordogne (Licence Ouverte 2.0, PDIPR :
   boucles et liaisons) et itinéraires inscrits des Côtes-d'Armor ©
-  Département des Côtes-d'Armor (Licence Ouverte 2.0, PDIPR), dessinés en
-  fond sans
+  Département des Côtes-d'Armor (Licence Ouverte 2.0, PDIPR) et itinéraires
+  inscrits du Finistère (Source : Conseil départemental du Finistère -
+  02/02/2024, Licence Ouverte 2.0, PDIPR), dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -122,7 +123,7 @@ par le CLI Playwright.
    Centre-Val de Loire), les **Hauts-de-Seine** (en Île-de-France), les
    **Alpes-de-Haute-Provence** (en Provence-Alpes-Côte d'Azur), le
    **Doubs** (en Bourgogne-Franche-Comté), la **Dordogne** (en
-   Nouvelle-Aquitaine), les **Côtes-d'Armor** (en Bretagne) — venus
+   Nouvelle-Aquitaine), les **Côtes-d'Armor** et le **Finistère** (en Bretagne) — venus
    pour leur réseau balisé ouvert —, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
@@ -155,7 +156,8 @@ par le CLI Playwright.
    **Dordogne**, les boucles et les liaisons que le Département inscrit au
    plan, sans leur nom ; dans les **Côtes-d'Armor**, les 572 itinéraires
    inscrits (pédestres, équestres, VTT, vélo, trail, « accessible à tous »),
-   sans leur nom. Ou
+   sans leur nom ; dans le **Finistère**, les itinéraires inscrits (GR, PR,
+   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom. Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
@@ -540,7 +542,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor en LO ; Doubs en ODbL) : montrés, jamais comptés
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère en LO ; Doubs en ODbL) : montrés, jamais comptés
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
@@ -741,6 +743,8 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   avant chaque appel (`scripts/budget/plafond-ci.mjs`) et, au-delà, refuse
   et ouvre une issue d'alerte. La limite de dépense de la console Anthropic
   reste la dernière ligne.
+  Chaque passage d'« Appels Claude réels » laisse son coût dans son résumé et
+  dans une issue fermée, le journal des coûts (#899).
 - **Tests unitaires du store** (`tests/unit/appStore.test.ts`) : cache de zone,
   forçage, repli sur un cache périmé, séquencement de deux chargements
   concurrents, dédoublonnage à l'import, bornage de la tolérance. Une fabrique

@@ -323,3 +323,8 @@ ne s'efface pas (CLAUDE.md §4bis).
   diffusion ou de provenance n'existe ; et comparer deux géométries **au
   point le plus proche**, pas au même rang : un point de plus dans l'une
   des deux a donné un « écart » de 45 km sur des tracés identiques au mm.
+- 2026-12-25 — Finistère — le GeoServer de GeoBretagne n'écrit que **4
+  décimales** en WGS84 (jusqu'à 6,6 m d'écart, plus que la simplification à
+  5 m) → pour un WFS, regarder les décimales ; demander le Lambert-93 natif
+  (`projection: "Lambert-93"`) et recouper avec la couche WGS84 : un écart de
+  plusieurs mètres n'est pas une « reprojection », c'est une cause à trouver.

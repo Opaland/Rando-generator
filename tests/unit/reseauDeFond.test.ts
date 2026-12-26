@@ -15,6 +15,7 @@ import jeuEureEtLoir from '../../public/data/pdipr-eure-et-loir.json?raw'
 import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
 import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
+import jeuFinistere from '../../public/data/pdipr-finistere.json?raw'
 import jeuGard from '../../public/data/pdipr-gard.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
@@ -834,5 +835,40 @@ describe('le jeu embarqué des Côtes-d’Armor', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département des Côtes-d'Armor.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué du Finistère', () => {
+  /*
+    La couche WFS de GeoBretagne en Lambert-93 (LO 2.0), le 25/12 : 430
+    tronçons, 553 lignes, reprojetées. L'emprise dit qu'aucun point n'a été lu
+    de travers — une reprojection oubliée les mettrait à des millions de degrés.
+  */
+  const brut = JSON.parse(jeuFinistere) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('finistere')
+    expect(jeu, 'la zone Finistère ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 553 des 430 tronçons', () => {
+    expect(lire().features).toHaveLength(553)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient, avec la mention demandée', () => {
+    expect(brut.source).toMatch(
+      /Source : Conseil départemental du Finistère - 02\/02\/2024.*Licence Ouverte 2\.0/,
+    )
   })
 })

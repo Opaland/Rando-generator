@@ -189,11 +189,12 @@ const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string
 ]
 
 /**
- * La Bretagne, département par département — les Côtes-d'Armor (22/12),
- * venues pour leur PDIPR en Licence Ouverte 2.0.
+ * La Bretagne, département par département — les Côtes-d'Armor (22/12) et le
+ * Finistère (26/12), venus pour leur PDIPR en Licence Ouverte 2.0.
  */
 const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'cotes-d-armor', label: "Côtes-d'Armor", name: "Côtes-d'Armor" },
+  { id: 'finistere', label: 'Finistère', name: 'Finistère' },
 ]
 
 /** Zones prédéfinies proposées dans l'UI. */
