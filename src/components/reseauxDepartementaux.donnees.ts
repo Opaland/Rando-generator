@@ -1,6 +1,7 @@
 import {
   DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
+  DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
@@ -55,6 +56,11 @@ export const TRONCONS_SANS_NOM: readonly {
     // droite (#889).
     ou: 'Dans les Côtes-d’Armor',
     credit: DEPARTEMENT_COTES_D_ARMOR,
+    reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
+  {
+    ou: 'Dans le Finistère',
+    credit: DEPARTEMENT_FINISTERE,
     reseau: 'réseau des itinéraires que le Département y inscrit',
   },
 ]

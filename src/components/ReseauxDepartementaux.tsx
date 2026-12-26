@@ -10,8 +10,7 @@ import {
 import { TRONCONS_SANS_NOM } from './reseauxDepartementaux.donnees.ts'
 
 /**
- * Les PDIPR départementaux dans « Données et licences » (#87) : un par
- * département, en fond, hors du pourcentage de la zone (compté à part, #909).
+ * Les PDIPR départementaux dans « Données et licences » (#87), en fond, hors du pourcentage de la zone (#909).
  *
  * Sortis de `DonneesEtLicences.tsx` le 09/11, quand le Rhône l'a porté à
  * 134 lignes pour un plafond de 120 — la même réponse qu'au 18/10 : un
@@ -20,6 +19,7 @@ import { TRONCONS_SANS_NOM } from './reseauxDepartementaux.donnees.ts'
  * seconde fois ici, ils divergeraient (CLAUDE.md §4ter).
  */
 export interface CreditDepartemental {
+  readonly devant?: string
   readonly qui: string
   readonly licence?: string
   readonly lien: string
@@ -29,6 +29,7 @@ function Producteur({ credit }: { credit: CreditDepartemental }) {
   return (
     <>
       ©&nbsp;
+      {credit.devant}
       <a href={credit.lien} target="_blank" rel="noreferrer">
         {credit.qui.replace("'", '’')}
       </a>
@@ -36,7 +37,6 @@ function Producteur({ credit }: { credit: CreditDepartemental }) {
     </>
   )
 }
-
 const PLAN = 'son plan des itinéraires de promenade et de randonnée'
 
 export function ReseauxDepartementaux() {

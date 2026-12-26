@@ -101,6 +101,11 @@ dans le dépôt : le flux ne lit que le diff.
 - La clé n'est jamais lue ; la limite réglée dans la console Anthropic reste
   à Cédric.
 
+## Changelog (Cédric, 26/12)
+
+Chaque PR ajoute sa ligne à `docs/CHANGELOG.md`, dans sa partie (moteur ou
+applicatif) et sa rubrique.
+
 ## La relecture adverse
 
 À lancer après la porte, en arrière-plan, sur le commit de l'item. Son

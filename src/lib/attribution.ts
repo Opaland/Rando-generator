@@ -162,7 +162,7 @@ export const DEPARTEMENT_AIN: Credit = {
 
 /**
  * Le PDIPR du Rhône (#87, 09/11), envoyé par le Département par courriel :
- * des tronçons, comme l'Isère, peints en fond sans compter. Le lien mène à
+ * des tronçons, comme l'Isère, peints en fond, hors du pourcentage de la zone. Le lien mène à
  * la fiche du jeu sur datARA, le catalogue régional où le Département l'a
  * déclaré — c'est l'export de cette fiche qui rendait 403 le 22/10 (#20).
  * Licence Ouverte 2.0 confirmée par Cédric le 09/11.
@@ -176,7 +176,7 @@ export const DEPARTEMENT_RHONE: Credit = {
 
 /**
  * Le PDIPR du Puy-de-Dôme (#87, 10/11), publié par le CRAIG pour le
- * Département : des itinéraires nommés, peints en fond sans compter, comme
+ * Département : des itinéraires nommés, peints en fond, hors du pourcentage de la zone, comme
  * l'Ain. La fiche de métadonnées impose la mention « CD63-2026 » : elle est
  * dans le nom, pour paraître partout où le crédit paraît. « Licence Ouverte »
  * sans numéro sur la fiche, qui renvoie au texte Etalab de 2011 : la 1.0.
@@ -194,7 +194,7 @@ export const DEPARTEMENT_PUY_DE_DOME: Credit = {
 /**
  * Le PDIPR de la Haute-Savoie (#87, 23/11), publié par le Conseil
  * départemental lui-même sur data.gouv.fr en Licence Ouverte 2.0 : des
- * tronçons, comme l'Isère et le Rhône, peints en fond sans compter. La
+ * tronçons, comme l'Isère et le Rhône, peints en fond, hors du pourcentage de la zone. La
  * « condition non nommée » du 18/10 venait de sa fiche datARA ; remise dans
  * la file par Cédric le 23/11.
  */
@@ -237,7 +237,7 @@ export const DEPARTEMENT_ALLIER: Credit = {
 /**
  * Le PDIPR de la Haute-Garonne (#87, 07/12), publié par le Conseil
  * départemental sur son portail en Licence Ouverte 2.0 (fiche moissonnée par
- * data.gouv.fr) : des tronçons, peints en fond sans compter. Le premier
+ * data.gouv.fr) : des tronçons, peints en fond, hors du pourcentage de la zone. Le premier
  * département hors d'Auvergne-Rhône-Alpes et du Grand Est.
  */
 export const DEPARTEMENT_HAUTE_GARONNE: Credit = {
@@ -249,7 +249,7 @@ export const DEPARTEMENT_HAUTE_GARONNE: Credit = {
 
 /**
  * Le PDIPR du Gers (#87, 08/12), publié par le Département sur son portail
- * en Licence Ouverte 2.0 : des tronçons, peints en fond sans compter.
+ * en Licence Ouverte 2.0 : des tronçons, peints en fond, hors du pourcentage de la zone.
  */
 export const DEPARTEMENT_GERS: Credit = {
   quoi: 'Réseau balisé',
@@ -356,6 +356,20 @@ export const DEPARTEMENT_COTES_D_ARMOR: Credit = {
   qui: "Département des Côtes-d'Armor",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://datarmor.cotesdarmor.fr/datasets/itineraires-de-randonnee-inscrits-au-pdipr-du-departement-des-cotes-darmor',
+}
+
+/**
+ * Le PDIPR du Finistère (#87, 25/12), publié par le Conseil départemental sur
+ * GeoBretagne en Licence Ouverte 2.0. La fiche impose la mention « Source :
+ * Conseil départemental du Finistère - date » : « Source : » précède le nom,
+ * et la date est celle de la dernière révision (02/02/2024).
+ */
+export const DEPARTEMENT_FINISTERE: Credit = {
+  quoi: 'Itinéraires inscrits',
+  devant: 'Source : ',
+  qui: 'Conseil départemental du Finistère - 02/02/2024',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/671fac0d3cfffcc9eb48a7f7',
 }
 
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */

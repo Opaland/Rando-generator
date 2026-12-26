@@ -227,6 +227,21 @@ export const SOURCES_PDIPR = {
     source: "Département des Côtes-d'Armor — PDIPR (itinéraires inscrits), Licence Ouverte 2.0",
     nom: "Côtes-d'Armor",
   },
+  /*
+    Le Finistère, le 25/12 : la couche WFS de GeoBretagne, demandée en
+    **Lambert-93** — le serveur n'écrit que 4 décimales en WGS84 (jusqu'à
+    6,6 m d'écart) —, reprojetée à la lecture comme le Gard. Licence Ouverte
+    2.0 et mention « Source : Conseil départemental du Finistère - date »,
+    lues sur la fiche de métadonnées.
+  */
+  finistere: {
+    url:
+      "https://geobretagne.fr/geoserver/cd29/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature" +
+      "&TYPENAMES=cd29:pdipr_29&OUTPUTFORMAT=application/json&SRSNAME=EPSG:2154",
+    projection: "Lambert-93",
+    source: "Source : Conseil départemental du Finistère - 02/02/2024 — PDIPR, Licence Ouverte 2.0",
+    nom: "Finistère",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */
