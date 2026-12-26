@@ -1,3 +1,5 @@
+import { chainWays } from './chainage.ts'
+import { slicePolyline } from './sampling.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 import { STEP_METERS } from './types.ts'
 
@@ -40,6 +42,67 @@ export interface ResumeObjectif {
 }
 
 /**
+ * Un tronçon restant, avec de quoi retrouver sa géométrie sur le chemin : les
+ * rangs de son premier et de son dernier échantillon. Le k-ième échantillon
+ * d'un chemin est à k × pas de son départ (`sampleWay`) — la convention que
+ * `mapdata.ts` tient déjà pour peindre le parcouru.
+ */
+interface TronconSitue extends TronconRestant {
+  rangDebut: number
+  rangFin: number
+}
+
+/**
+ * Tous les tronçons non parcourus d'un itinéraire, dans l'ordre des
+ * échantillons. **La** lecture de ce qui reste : la liste des objectifs et
+ * le fichier à emporter (#801) en partent tous les deux, pour qu'il n'y ait
+ * pas deux façons de dire « non parcouru » (§4ter).
+ */
+function tronconsSitues(
+  itinerary: Itinerary,
+  samples: Sample[],
+  stepMeters: number,
+): TronconSitue[] {
+  const id = itinerary.osmRelationId
+  const troncons: TronconSitue[] = []
+  const rangs = new Map<number, number>()
+  let courant: TronconSitue | null = null
+
+  const cloturer = () => {
+    if (courant) troncons.push(courant)
+    courant = null
+  }
+
+  for (const sample of samples) {
+    if (!sample.itineraryIds.includes(id)) continue
+    const rang = rangs.get(sample.wayId) ?? 0
+    rangs.set(sample.wayId, rang + 1)
+    if (sample.done) {
+      cloturer()
+      continue
+    }
+    const point: LonLat = [sample.lon, sample.lat]
+    if (courant && courant.wayId === sample.wayId) {
+      courant.meters += stepMeters
+      courant.end = point
+      courant.rangFin = rang
+    } else {
+      cloturer()
+      courant = {
+        wayId: sample.wayId,
+        meters: stepMeters,
+        start: point,
+        end: point,
+        rangDebut: rang,
+        rangFin: rang,
+      }
+    }
+  }
+  cloturer()
+  return troncons
+}
+
+/**
  * Tronçons restant à parcourir sur un itinéraire, du plus long au plus court.
  *
  * Deux tronçons de *ways* différents ne sont jamais recollés, même s'ils se
@@ -51,33 +114,68 @@ export function tronconsRestants(
   samples: Sample[],
   stepMeters: number = STEP_METERS,
 ): TronconRestant[] {
-  const id = itinerary.osmRelationId
-  const troncons: TronconRestant[] = []
-  let courant: TronconRestant | null = null
+  return tronconsSitues(itinerary, samples, stepMeters)
+    .sort((a, b) => b.meters - a.meters)
+    .slice(0, MAX_TRONCONS)
+    .map(({ wayId, meters, start, end }) => ({ wayId, meters, start, end }))
+}
 
-  const cloturer = () => {
-    if (courant) troncons.push(courant)
-    courant = null
+/**
+ * Ce qu'il reste à marcher, en polylignes à emporter (#801).
+ *
+ * Trois choses distinguent ce fichier de la liste des objectifs, et aucune
+ * ne change ce qui est compté :
+ *
+ * - **tout** y est, pas les `MAX_TRONCONS` plus longs : la liste est un plan
+ *   qu'on lit, le fichier est ce qu'on suit ;
+ * - chaque portion suit **la géométrie du chemin**, sommets compris, et va du
+ *   dernier échantillon fait avant le trou au premier fait après — c'est
+ *   exactement ce que la carte ne peint pas en « parcouru ». Elle est donc
+ *   plus longue d'un pas que les mètres annoncés, qui comptent des
+ *   échantillons : le fichier rejoint ce qui est déjà marché au lieu de
+ *   commencer cent mètres plus loin ;
+ * - deux portions qui **se touchent** sont recollées, dans le sens de la
+ *   marche, par le chaînage qui fait déjà la géométrie d'un itinéraire
+ *   (`chainWays`). Ici la continuité n'est pas promise, elle est constatée :
+ *   mêmes extrémités, au mètre. Sans cela, un GR jamais commencé partirait
+ *   en autant de traces qu'OpenStreetMap y compte de chemins.
+ */
+export function portionsRestantes(
+  itinerary: Itinerary,
+  samples: Sample[],
+  stepMeters: number = STEP_METERS,
+): LonLat[][] {
+  const chemins = new Map(itinerary.ways.map((way) => [way.osmWayId, way.coords]))
+  const morceaux: { osmWayId: number; coords: LonLat[] }[] = []
+  for (const troncon of tronconsSitues(itinerary, samples, stepMeters)) {
+    const coords = chemins.get(troncon.wayId)
+    if (!coords) continue
+    // `slicePolyline` ramène les bornes dans le chemin : un trou qui touche
+    // le départ ou l'arrivée va jusqu'au bout, sans rien inventer au-delà.
+    const portion = slicePolyline(
+      coords,
+      (troncon.rangDebut - 1) * stepMeters,
+      (troncon.rangFin + 1) * stepMeters,
+    )
+    // L'identifiant n'est qu'un rang : deux trous du même chemin sont deux
+    // morceaux, et le chaînage ne les distingue que par là.
+    if (portion.length >= 2) morceaux.push({ osmWayId: morceaux.length, coords: portion })
   }
 
-  for (const sample of samples) {
-    if (!sample.itineraryIds.includes(id)) continue
-    if (sample.done) {
-      cloturer()
-      continue
-    }
-    const point: LonLat = [sample.lon, sample.lat]
-    if (courant && courant.wayId === sample.wayId) {
-      courant.meters += stepMeters
-      courant.end = point
+  const portions: LonLat[][] = []
+  for (const maillon of chainWays(morceaux)) {
+    const morceau = morceaux[maillon.wayId]
+    if (!morceau) continue
+    const points = maillon.reversed ? [...morceau.coords].reverse() : morceau.coords
+    const courante = portions[portions.length - 1]
+    if (maillon.newPiece || !courante) {
+      portions.push([...points])
     } else {
-      cloturer()
-      courant = { wayId: sample.wayId, meters: stepMeters, start: point, end: point }
+      // Le point de jonction est déjà posé.
+      courante.push(...points.slice(1))
     }
   }
-  cloturer()
-
-  return troncons.sort((a, b) => b.meters - a.meters).slice(0, MAX_TRONCONS)
+  return portions
 }
 
 /** Ce qu'il reste sur un objectif : des mètres, un pourcentage, des tronçons. */

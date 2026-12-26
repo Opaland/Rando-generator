@@ -10,7 +10,7 @@ import {
   DEFAULT_STAGE_METERS,
   etapesCalees,
 } from './stages.ts'
-import type { Candidat } from './textesDeNuit.ts'
+import { texteAMontrer, type Candidat } from './textesDeNuit.ts'
 import type { Itinerary, PointOfInterest } from './types.ts'
 import { STEP_METERS } from './types.ts'
 
@@ -97,4 +97,23 @@ export function candidatDeGr(
       sources: ['© les contributeurs d’OpenStreetMap (ODbL)'],
     },
   }
+}
+
+/**
+ * Le texte de la nuit à montrer sur une fiche, ou `null` (#796). Les faits
+ * sont recalculés ici, par les mêmes fonctions que la nuit : un nombre qui ne
+ * correspond plus à ce que la fiche calcule cache le texte entier.
+ */
+export function texteDeGrAAfficher(
+  fichier: unknown,
+  itineraire: Itinerary,
+  pois: PointOfInterest[],
+): { texte: string; sources: string[] } | null {
+  if (fichier === null || typeof fichier !== 'object') return null
+  const cle = String(itineraire.osmRelationId)
+  const entree = Object.hasOwn(fichier, cle) ? (fichier as Record<string, unknown>)[cle] : null
+  if (!entree) return null
+  const eauxCompletes = pois.filter((p) => !estUnCouchage(p.kind)).length < MAX_POIS
+  const faits = faitsDeGr(itineraire, pois, eauxCompletes)
+  return faits ? texteAMontrer(entree, cle, faits) : null
 }

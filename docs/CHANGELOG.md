@@ -30,8 +30,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — enablers
 
-- Textes de la nuit : le découpage du GR 20 en étapes est écrit par Claude,
-  pas encore affiché dans la fiche (#901).
+- Textes de la nuit : le découpage du GR 20 en étapes est écrit par Claude
+  (#901), puis celui de trois parties du GR 70.
 
 #### Bugs corrigés
 
@@ -47,12 +47,18 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
+  Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
 - Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
   de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
   par la légende (#917).
 - La zone affichée et le compte de la liste sont annoncés aux lecteurs
   d'écran (#885).
+- Tableau de bord sans sortie : le bouton propose « Ajouter mes sorties »
+  au lieu d'un bilan en image vide (#914).
+- Export Strava : les sorties reprennent le nom donné dans Strava, au lieu
+  de leur numéro de fichier, et ce nom tient sur deux lignes (#910).
 
 #### Nouveautés — enablers
 
@@ -60,6 +66,7 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).
 - Commandes de carte : noms en français et liseré de focus de l'application
@@ -72,6 +79,9 @@ _Rien pour l'instant._
 - Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
 - Overpass limité : un long délai se lit en heures, plus en centaines de
   minutes (#939).
+- Enregistrement : un signal GPS perdu un instant ne met plus la sortie en
+  pause ; seule la localisation refusée l'arrête, et l'alerte s'amène à
+  l'écran (#913).
 
 #### Nouveautés — technical enablers
 
