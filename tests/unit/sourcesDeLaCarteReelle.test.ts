@@ -53,6 +53,7 @@ const SOURCES_CARTE = [
   'user-position',
   'elevation-hover',
   'pdipr',
+  'pdipr-parcouru',
 ]
 
 function carteFactice() {
