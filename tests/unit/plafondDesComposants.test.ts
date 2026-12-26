@@ -110,6 +110,7 @@ const PLAFONDS: Record<string, number> = {
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
+  'IconeOnglet.tsx': 70,
   'UpdateBanner.tsx': 80,
   'BalisePeinte.tsx': 80,
   'ModeSwitch.tsx': 80,

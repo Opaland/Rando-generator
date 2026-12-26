@@ -56,10 +56,11 @@ describe('les quatre onglets', () => {
 
   it('portent un libellé en plus de leur icône', () => {
     // « icône **et** libellé », dit l'issue. Une icône seule se devine, et
-    // se devine mal.
+    // se devine mal. L'icône est un tracé de `IconeOnglet.tsx` : son
+    // `Record<Onglet, …>` oblige le compilateur à en exiger une par onglet,
+    // et `tests/e2e/icones-onglets.spec.ts` la mesure peinte.
     for (const onglet of ONGLETS) {
       expect(onglet.libelle.length).toBeGreaterThan(2)
-      expect(onglet.icone.length).toBeGreaterThan(0)
     }
   })
 })

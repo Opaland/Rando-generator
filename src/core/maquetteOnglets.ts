@@ -40,8 +40,6 @@ interface DefinitionOnglet {
    * (#556). Le libellé entier reste celui qu'entend un lecteur d'écran.
    */
   libelleCourt?: string
-  /** Icône **et** libellé : une icône seule se devine, et se devine mal. */
-  icone: string
 }
 
 /*
@@ -57,23 +55,19 @@ export const ONGLETS: DefinitionOnglet[] = [
   {
     cle: 'carte',
     libelle: 'Carte',
-    icone: '🗺️',
   },
   {
     cle: 'sorties',
     libelle: 'Sorties',
-    icone: '👟',
   },
   {
     cle: 'progression',
     libelle: 'Progression',
     libelleCourt: 'Progrès',
-    icone: '📈',
   },
   {
     cle: 'reglages',
     libelle: 'Réglages',
-    icone: '⚙️',
   },
 ]
 
