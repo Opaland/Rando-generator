@@ -21,7 +21,7 @@
 }
 
 .dropzoneActive {
-  border-color: var(--rouge-balisage);
+  border-color: var(--selection);
   background: var(--danger-fond);
 }
 

@@ -241,7 +241,24 @@
   --contour-focus: 2px solid var(--couleur-focus);
   /* Le liseré de la ligne **choisie** dans une liste — ni un focus, ni un
      survol. Il portait le nom du focus sans jamais servir au focus. */
-  --anneau-selection: 0 0 0 1px var(--rouge-balisage);
+  --anneau-selection: 0 0 0 1px var(--selection);
+
+  /*
+    Les rôles que le rouge portait sans les nommer (#732). « Agir »,
+    « choisi » et « GR » se peignaient avec le même jeton de balisage :
+    impossible de changer la couleur de l'action sans repeindre le GR.
+
+    Ces jetons valent aujourd'hui le rouge, tous : ce lot ne déplace aucune
+    couleur. Ce qu'il rend possible, c'est de décider de la couleur de
+    l'action en une ligne, ici (#733).
+
+    `-lisible` est la variante qui se lit en tant que texte, comme pour le
+    balisage : elle suit le thème sombre.
+  */
+  --action: var(--rouge-balisage);
+  --action-lisible: var(--rouge-balisage-lisible);
+  --selection: var(--rouge-balisage);
+  --selection-lisible: var(--rouge-balisage-lisible);
 
   /* Typographie : pas de police distante (les données ne quittent pas le
      navigateur, les requêtes de polices non plus). */
@@ -466,6 +483,11 @@ h3 {
 
 button {
   font: inherit;
+  /* Un bouton n'hérite pas de la couleur du texte : sans cette ligne, le
+     navigateur lui donne `buttontext`, un noir pur qui n'est la valeur
+     d'aucun jeton. Posée ici, une seule fois, plutôt que dans chaque
+     feuille qui l'oublierait (`tests/e2e/encre-des-commandes.spec.ts`). */
+  color: inherit;
   cursor: pointer;
 }
 
@@ -477,7 +499,7 @@ button {
 input[type='checkbox'],
 input[type='radio'],
 input[type='range'] {
-  accent-color: var(--rouge-balisage-lisible);
+  accent-color: var(--action-lisible);
 }
 
 input,
@@ -614,6 +636,7 @@ a:focus-visible,
    fermeture « × ». Cible tactile ≥ 44 px partout (WCAG 2.5.5). */
 .btn-primary,
 .btn-secondary,
+.btn-sur-sombre,
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -631,8 +654,8 @@ a:focus-visible,
 }
 
 .btn-primary {
-  background: var(--rouge-balisage);
-  border-color: var(--rouge-balisage);
+  background: var(--action);
+  border-color: var(--action);
   color: var(--texte-sur-couleur);
 }
 
@@ -651,12 +674,31 @@ a:focus-visible,
   background: var(--gris-vert-clair);
 }
 
+/*
+  Le bouton secondaire, posé sur un panneau sombre (l'en-tête, le cartouche
+  du bilan) : même contour, à l'envers. Il y en avait deux, dessinés chacun
+  dans sa feuille, qui ne s'accordaient ni sur le rayon ni sur l'opacité du
+  liseré (0,4 et 0,6). 0,6 est gardé au jugement (§2) : c'est le plus
+  visible des deux.
+*/
+.btn-sur-sombre {
+  background: none;
+  border-color: rgba(var(--encre-inverse-rvb), 0.6);
+  color: var(--encre-inverse);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-sur-sombre:hover:not(:disabled) {
+  background: rgba(var(--encre-inverse-rvb), 0.12);
+}
+
 .btn-link {
   background: none;
   border: none;
   padding: 0 var(--espace-2);
   min-width: 44px;
-  color: var(--rouge-balisage-lisible);
+  color: var(--action-lisible);
   text-decoration: underline;
 }
 

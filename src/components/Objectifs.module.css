@@ -125,7 +125,7 @@
 }
 
 .nom:hover {
-  color: var(--rouge-balisage-lisible);
+  color: var(--action-lisible);
 }
 
 .retirer {
@@ -181,7 +181,7 @@
 }
 
 .troncon:hover {
-  border-color: var(--rouge-balisage);
+  border-color: var(--selection);
 }
 
 .aller {

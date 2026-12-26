@@ -177,7 +177,7 @@
   background: none;
   padding: 0;
   min-height: 44px;
-  color: var(--rouge-balisage-lisible);
+  color: var(--action-lisible);
   font-size: var(--texte-secondaire);
   font-weight: 600;
   text-decoration: underline;

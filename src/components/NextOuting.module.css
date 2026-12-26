@@ -40,7 +40,7 @@
 }
 
 .row:hover {
-  border-color: var(--rouge-balisage);
+  border-color: var(--selection);
 }
 
 .badge {

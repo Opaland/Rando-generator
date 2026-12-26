@@ -91,7 +91,7 @@
 
 .row:hover,
 .rowSelected {
-  border-color: var(--rouge-balisage);
+  border-color: var(--selection);
 }
 
 .rowSelected {
@@ -245,15 +245,10 @@
   margin: var(--espace-4) 0 0;
 }
 
+/* La place du bouton seulement : son dessin est celui de `.btn-secondary`
+   (`tests/e2e/familles-de-boutons.spec.ts`). */
 .reset {
   margin-top: var(--espace-4);
-  padding: var(--espace-2) var(--espace-4);
-  font-size: var(--texte-appui);
-  border: 1px solid var(--encre-douce);
-  border-radius: var(--rayon-sm);
-  background: var(--blanc-carte);
-  color: var(--encre);
-  cursor: pointer;
 }
 
 .rowFacts {
