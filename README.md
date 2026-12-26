@@ -70,7 +70,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   boucles et liaisons) et itinéraires inscrits des Côtes-d'Armor ©
   Département des Côtes-d'Armor (Licence Ouverte 2.0, PDIPR) et itinéraires
   inscrits du Finistère (Source : Conseil départemental du Finistère -
-  02/02/2024, Licence Ouverte 2.0, PDIPR), dessinés en fond sans
+  02/02/2024, Licence Ouverte 2.0, PDIPR) et itinéraires inscrits du
+  Pas-de-Calais © Département du Pas-de-Calais (copie 2021, Licence Ouverte
+  1.0, PDIPR), dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -123,7 +125,7 @@ par le CLI Playwright.
    Centre-Val de Loire), les **Hauts-de-Seine** (en Île-de-France), les
    **Alpes-de-Haute-Provence** (en Provence-Alpes-Côte d'Azur), le
    **Doubs** (en Bourgogne-Franche-Comté), la **Dordogne** (en
-   Nouvelle-Aquitaine), les **Côtes-d'Armor** et le **Finistère** (en Bretagne) — venus
+   Nouvelle-Aquitaine), les **Côtes-d'Armor** et le **Finistère** (en Bretagne), le **Pas-de-Calais** (en Hauts-de-France) — venus
    pour leur réseau balisé ouvert —, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR

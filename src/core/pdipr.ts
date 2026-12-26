@@ -537,7 +537,7 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
   /*
     Le Pas-de-Calais depuis le 26/12 : 7 144 lignes de tronçons. Les codes
     `AVANCEMENT` (1, 2, 3, 4, 9, vide) n'ont pas de légende, et 669 tronçons
-    sont « Hors itinéraire » : tout est montré, question à Cédric.
+    sont « Hors itinéraire » : tout est montré, question à Cédric (#960).
   */
   'pas-de-calais': {
     fichier: 'data/pdipr-pas-de-calais.json',
