@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useAppStore } from '../store/appStore.ts'
+import { ChiffresDuBilan } from './ChiffresDuBilan.tsx'
 import { ActionDuBilan } from './ActionDuBilan.tsx'
 import type { Network } from '../core/types.ts'
 import { displayName, formatKm, formatPct, nomComplet } from '../lib/format.ts'
@@ -111,10 +112,11 @@ export function Dashboard({
 
   const global = matching?.global
   /*
-    Les deux chiffres, côte à côte et jamais additionnés (issue #158).
+    Le mesuré et le déclaré, côte à côte et jamais additionnés (issue #158).
 
-    Le grand pourcentage reste **le mesuré**, et rien d'autre : c'est lui qui
-    porte la promesse « le chiffre est vrai ». Le déclaratif s'affiche à part,
+    Le pourcentage reste **le mesuré**, et rien d'autre : c'est lui qui porte
+    la promesse « le chiffre est vrai ». Avec des sorties, leur distance
+    passe devant lui (#918). Le déclaratif s'affiche à part,
     en toutes lettres, et seulement quand il existe — quelqu'un qui n'a rien
     coché ne verra jamais le mot « mesurés ».
   */
@@ -170,14 +172,7 @@ export function Dashboard({
 
       {global && (
         <div className={styles.global}>
-          <div className="avec-portee">
-            <p className={styles.bigPct} data-testid="global-pct">
-              {formatPct(pctAnime)}
-            </p>
-            <span className="portee" data-testid="global-portee">
-              de la zone
-            </span>
-          </div>
+          <ChiffresDuBilan tracks={tracks} pct={formatPct(pctAnime)} />
           {/*
             Un zéro nu se lit comme un calcul en panne : il dit ici d'où il
             vient (issue #172). Depuis #158, « d'où il vient » a trois

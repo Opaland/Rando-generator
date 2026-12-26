@@ -47,6 +47,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Tableau de bord : la distance de toutes les sorties
+  passe devant le pourcentage de la zone (#918).
 - La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
   Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
