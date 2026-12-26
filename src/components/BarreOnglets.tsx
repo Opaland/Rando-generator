@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { ONGLETS, type Onglet } from '../core/maquetteOnglets.ts'
+import { IconeOnglet } from './IconeOnglet.tsx'
 import styles from './BarreOnglets.module.css'
 import { useHauteurMesuree } from './useHauteurMesuree.ts'
 
@@ -124,7 +125,7 @@ export function BarreOnglets({
           }}
         >
           <span className={styles.icone} aria-hidden="true">
-            {onglet.icone}
+            <IconeOnglet onglet={onglet.cle} />
             {onglet.cle === 'sorties' && sortie !== null && (
               <span
                 className={`${styles.temoin} ${sortie === 'pause' ? styles.temoinPause : ''}`}

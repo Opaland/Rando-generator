@@ -30,8 +30,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — enablers
 
-- Textes de la nuit : le découpage du GR 20 en étapes est écrit par Claude,
-  pas encore affiché dans la fiche (#901).
+- Textes de la nuit : le découpage du GR 20 en étapes est écrit par Claude
+  (#901), puis celui de trois parties du GR 70.
 
 #### Bugs corrigés
 
@@ -47,6 +47,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
+  Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
 - Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
   de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
@@ -77,6 +79,9 @@ _Rien pour l'instant._
 - Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
 - Overpass limité : un long délai se lit en heures, plus en centaines de
   minutes (#939).
+- Enregistrement : un signal GPS perdu un instant ne met plus la sortie en
+  pause ; seule la localisation refusée l'arrête, et l'alerte s'amène à
+  l'écran (#913).
 
 #### Nouveautés — technical enablers
 

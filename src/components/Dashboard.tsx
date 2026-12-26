@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { ActionDuBilan } from './ActionDuBilan.tsx'
 import type { Network } from '../core/types.ts'
-import { displayName, formatKm, formatPct } from '../lib/format.ts'
+import { displayName, formatKm, formatPct, nomComplet } from '../lib/format.ts'
 import { useCountUp } from '../lib/useCountUp.ts'
 import { isCompleted } from '../core/milestones.ts'
 import { tracesHorsZone } from '../core/couverture.ts'
@@ -155,7 +155,7 @@ export function Dashboard({
           role="status"
           data-testid="celebration"
         >
-          <strong>{displayName(itineraireFete)}</strong>{' '}
+          <strong>{nomComplet(itineraireFete)}</strong>{' '}
           passe {celebration.milestone} %.
           <button
             type="button"
