@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { candidatDeGr, faitsDeGr } from '../../src/core/faitsDeGr.ts'
+import { candidatDeGr, faitsDeGr, texteDeGrAAfficher } from '../../src/core/faitsDeGr.ts'
 import { verdictDuTexte, CONSIGNE_GR } from '../../src/core/redactionClaude.ts'
 import { buildRelationQuery } from '../../src/core/overpass.ts'
 import type { Itinerary, PointOfInterest, TrailWay } from '../../src/core/types.ts'
@@ -131,5 +131,34 @@ describe('candidatDeGr', () => {
     const c = candidatDeGr(r, p, '2026-12-25T00:00:00Z')
     expect(c.candidat).toBeNull()
     expect(c.raison).toContain('partielle')
+  })
+})
+
+describe('texteDeGrAAfficher', () => {
+  const entree = (texte: string) => ({
+    '7': { cle: '7', texte, faits: {}, sources: ['© les contributeurs d’OpenStreetMap (ODbL)'] },
+  })
+  const refuges = [poi('hut', 18_000, 'Refuge')]
+
+  it('montre le texte dont les nombres viennent des faits calculés ici, avec ses sources', () => {
+    const t = texteDeGrAAfficher(entree('La première étape fait 18 km.'), gr(60_000), refuges)
+    expect(t?.texte).toBe('La première étape fait 18 km.')
+    expect(t?.sources).toHaveLength(1)
+  })
+
+  it('tait un texte dont un nombre ne correspond plus', () => {
+    expect(texteDeGrAAfficher(entree('La première étape fait 25 km.'), gr(60_000), refuges)).toBeNull()
+  })
+
+  it('tait ce qui n’est pas pour cet itinéraire, et un fichier illisible', () => {
+    const autre = { ...gr(60_000), osmRelationId: 8 }
+    expect(texteDeGrAAfficher(entree('18 km.'), autre, refuges)).toBeNull()
+    expect(texteDeGrAAfficher(null, gr(60_000), refuges)).toBeNull()
+    expect(texteDeGrAAfficher([], gr(60_000), refuges)).toBeNull()
+  })
+
+  it('un texte écarté par la nuit ne se montre pas', () => {
+    const refus = { '7': { cle: '7', refuse: true, faits: {}, sources: ['x'] } }
+    expect(texteDeGrAAfficher(refus, gr(60_000), refuges)).toBeNull()
   })
 })
