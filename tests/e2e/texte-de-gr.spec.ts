@@ -38,12 +38,13 @@ const REFUGE = {
   ],
 }
 
-async function ouvrirLeGr(page: Page, texte: string): Promise<void> {
+async function ouvrirLeGr(page: Page, texte: string, pointsEnPanne = false): Promise<void> {
   await mockExternalNetwork(page)
   await mockElevation(page)
   for (const miroir of [MIRROR_1, MIRROR_2]) {
     await page.route(miroir, (route) => {
       const points = decodeURIComponent(route.request().postData() ?? '').includes('tourism')
+      if (points && pointsEnPanne) return route.fulfill({ status: 500 })
       return route.fulfill({ json: points ? REFUGE : RELATION })
     })
   }
@@ -73,8 +74,25 @@ test('la fiche montre le texte de la nuit, dit qu’une IA l’a écrit et cite 
 })
 
 test('un texte dont un nombre ne correspond plus n’est pas montré', async ({ page }) => {
+  const fichier = page.waitForResponse('**/data/textes-claude/gr-etapes.json')
   await ouvrirLeGr(page, 'La première étape fait 25 km.')
-  // Les points sont arrivés (le refuge est nommé) : le verdict est rendu.
+  // Le fichier et les points sont arrivés : le verdict est rendu.
+  await fichier
   await expect(page.getByTestId('detail-stages')).toContainText('Refuge du Test')
+  await expect(page.getByTestId('texte-de-gr')).toHaveCount(0)
+})
+
+/*
+  Sans points, les étapes se recalculent au kilomètre et aucun couchage n'est
+  connu : un texte dont les nombres restent justes nommerait pourtant des
+  refuges juste sous « Aucun couchage connu ».
+*/
+test('rien quand la recherche des couchages a échoué', async ({ page }) => {
+  const fichier = page.waitForResponse('**/data/textes-claude/gr-etapes.json')
+  await ouvrirLeGr(page, 'Sur 60 km en 3 étapes, vous dormirez au Refuge du Test.', true)
+  await fichier
+  await expect(page.getByTestId('etapes-explication')).toContainText('Aucun couchage connu', {
+    timeout: 30_000,
+  })
   await expect(page.getByTestId('texte-de-gr')).toHaveCount(0)
 })

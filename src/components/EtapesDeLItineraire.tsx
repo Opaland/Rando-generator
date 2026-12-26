@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { texteDeGrAAfficher } from '../core/faitsDeGr.ts'
 import { attributionDe, buildGpxDocument, gpxFilename } from '../core/gpxExport.ts'
 import { itineraryCoords } from '../core/mapdata.ts'
@@ -7,6 +8,7 @@ import {
   etapesCalees,
   waypointsDesEtapes,
 } from '../core/stages.ts'
+import type { SourcePois } from '../core/poisEmportes.ts'
 import type { Itinerary, PointOfInterest, Sample } from '../core/types.ts'
 import { downloadTextFile } from '../lib/download.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
@@ -24,11 +26,13 @@ export function EtapesDeLItineraire({
   samples,
   poisBruts,
   poisLoading,
+  poisSource,
 }: {
   itin: Itinerary
   samples: Sample[]
   poisBruts: PointOfInterest[]
   poisLoading: boolean
+  poisSource: SourcePois
 }) {
   // Un long GR ne se lit pas en un seul pourcentage : on le découpe en
   // étapes calculées (les découpages des topo-guides sont éditoriaux, donc
@@ -47,13 +51,19 @@ export function EtapesDeLItineraire({
     « calée sur un refuge » aurait été faux à chaque coupure.
   */
   const focusOnBounds = useAppStore((s) => s.focusOnBounds)
-  const textes = useTextesDeGr()
   const couchages = couchagesLeLongDuTrace(poisBruts, itineraryCoords(itin))
   const etapes = etapesCalees(itin, samples, couchages, DEFAULT_STAGE_METERS)
   const nombreDeCoupuresCalees = etapes.filter((e) => e.couchage !== null).length
+  const textes = useTextesDeGr(etapes.length > 0)
+  // Ni pendant la recherche des points (les étapes bougeraient), ni quand elle
+  // a échoué : sans couchages, le texte contredirait la fiche.
+  const pret = !poisLoading && poisSource !== 'aucune'
+  // Recalculer les faits coûte : pas à chaque position GPS reçue.
+  const texte = useMemo(
+    () => (pret ? texteDeGrAAfficher(textes, itin, poisBruts) : null),
+    [pret, textes, itin, poisBruts],
+  )
   if (etapes.length === 0) return null
-  // Pas avant la fin de la recherche des points : les étapes bougeraient.
-  const texte = poisLoading ? null : texteDeGrAAfficher(textes, itin, poisBruts)
 
   return (
     <section className={styles.section} aria-labelledby="stages-title">
@@ -103,15 +113,6 @@ export function EtapesDeLItineraire({
               >
                 Exporter le découpage en GPX
               </button>
-              {texte && (
-                <div data-testid="texte-de-gr">
-                  <p className={styles.hint}>{texte.texte}</p>
-                  <p className={styles.hint}>
-                    Texte écrit par Claude, une IA, à partir de données publiques :{' '}
-                    {texte.sources.join(' ; ')}
-                  </p>
-                </div>
-              )}
               <ol className={styles.stages} data-testid="detail-stages">
                 {etapes.map((etape) => (
                   <li key={etape.index}>
@@ -143,6 +144,15 @@ export function EtapesDeLItineraire({
                   </li>
                 ))}
               </ol>
-            </section>
+          {texte && (
+                <div data-testid="texte-de-gr">
+                  <p className={styles.hint}>{texte.texte}</p>
+                  <p className={styles.hint}>
+                    Texte écrit par Claude, une IA, à partir de données publiques :{' '}
+                    {texte.sources.join(' ; ')}
+                  </p>
+                </div>
+              )}
+                </section>
   )
 }

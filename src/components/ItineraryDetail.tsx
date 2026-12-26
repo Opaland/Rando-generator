@@ -604,6 +604,7 @@ export function ItineraryDetail() {
         samples={relevantMatching?.samples ?? []}
         poisBruts={poisBruts}
         poisLoading={poisLoading}
+        poisSource={poisSource}
       />
 
       <section className={styles.section} aria-labelledby="elevation-title">

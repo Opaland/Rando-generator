@@ -48,7 +48,7 @@ _Rien pour l'instant._
 #### Nouveautés — features
 
 - La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
-  Claude, seulement si ses nombres s'y retrouvent (#796).
+  Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
 - Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
   de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
