@@ -103,6 +103,10 @@ describe('buildPoiQuery', () => {
     }
     expect(autres).toContain('drinking_water')
     expect(autres).toContain('weather_shelter')
+    // Un refuge sur un col répond aux deux : sans la différence, il sortait
+    // deux fois et faussait le décompte de la seconde liste.
+    expect(couchages).toContain('->.couchages')
+    expect(autres).toContain('- .couchages;')
   })
 
   it('filtre les abris par type dès la requête (pas d’abribus)', () => {

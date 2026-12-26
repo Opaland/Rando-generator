@@ -147,13 +147,18 @@ export function buildPoiQuery(coords: LonLat[]): string {
     '["man_made"~"^(watermill|windmill)$"]',
   ])
 
+  // Les autres points, moins les couchages : un refuge sur un col répond aux
+  // deux filtres, et sortirait deux fois.
   return `[out:json][timeout:60];
 (
 ${couchages}
-);
-out meta center ${MAX_POIS};
+)->.couchages;
+.couchages out meta center ${MAX_POIS};
 (
+  (
 ${autres}
+  );
+  - .couchages;
 );
 out meta center ${MAX_POIS};`
 }
