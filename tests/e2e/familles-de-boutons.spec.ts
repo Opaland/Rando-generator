@@ -3,7 +3,7 @@ import { mockBoucles, mockExternalNetwork, surChaqueOnglet, waitForMapReady } fr
 
 /**
  * Le socle déclare trois boutons (`.btn-primary`, `.btn-secondary`,
- * `.btn-link`) ; l'écran en peignait quinze dessins différents, dix aujourd'hui. Trois audits
+ * `.btn-link`) ; l'écran en peignait quinze dessins différents, onze aujourd'hui. Trois audits
  * l'ont compté (02/12 dans le CSS, 26/12 sur le peint) et aucun test ne le
  * gardait : une feuille de composant pouvait redessiner un contour « à un
  * rayon près » sans que rien ne rougisse. C'est ce qu'avaient fait
@@ -17,7 +17,7 @@ import { mockBoucles, mockExternalNetwork, surChaqueOnglet, waitForMapReady } fr
  *  - la liste répète des valeurs du CSS. C'est voulu : elle garde le
  *    **nombre** de familles, et un changement de jeton se reporte ici en le
  *    sachant ;
- *  - dix familles ne sont pas un but. Les trois lignes cliquables et les
+ *  - onze familles ne sont pas un but. Les trois lignes cliquables et les
  *    deux pièces à forme propre sont là parce qu'elles sont peintes, pas
  *    parce qu'elles ont été voulues une à une : en retirer une est un
  *    progrès, en ajouter une demande une raison.
@@ -28,7 +28,7 @@ import { mockBoucles, mockExternalNetwork, surChaqueOnglet, waitForMapReady } fr
  */
 const ENCRE = 'rgb(30, 43, 35)'
 const ENCRE_DOUCE = 'rgb(90, 107, 93)'
-const ROUGE = 'rgb(200, 16, 46)'
+const BRIQUE = 'rgb(142, 12, 34)'
 const BLANC = 'rgb(255, 255, 255)'
 const PAPIER = 'rgb(250, 247, 242)'
 const FILET = 'rgb(231, 233, 228)'
@@ -37,9 +37,12 @@ const AUCUN = 'rgba(0, 0, 0, 0)'
 /** fond | texte | bordure | rayon | taille | graisse */
 const FAMILLES: Record<string, string> = {
   // Les trois boutons du socle, et leur état désactivé.
-  'action principale': `${ROUGE} | ${BLANC} | 1px solid ${ROUGE} | 6px | 14.4px | 600`,
+  // À l'encre depuis #733 : le rouge est rendu au balisage GR.
+  'action principale': `${ENCRE} | ${PAPIER} | 1px solid ${ENCRE} | 6px | 14.4px | 600`,
   'action secondaire': `${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 14.4px | 600`,
-  'lien d’action': `${AUCUN} | ${ROUGE} | 0px none ${ROUGE} | 6px | 14.4px | 600`,
+  'lien d’action': `${AUCUN} | ${ENCRE} | 0px none ${ENCRE} | 6px | 14.4px | 600`,
+  // Le seul lien qui détruit garde un ton à lui (#733).
+  'lien de suppression': `${AUCUN} | ${BRIQUE} | 0px none ${BRIQUE} | 6px | 14.4px | 600`,
   'action désactivée': `${FILET} | ${ENCRE_DOUCE} | 1px solid ${FILET} | 6px | 14.4px | 600`,
   // Des lignes cliquables : une carte d'itinéraire ou de zone n'est pas un
   // bouton d'action, elle en a seulement la balise.
