@@ -855,6 +855,13 @@ label:has(> input[type="radio"]) {
     min-height: 0;
     min-width: 0;
   }
+
+  /* Le ⓘ fait ici `--cible-mini` de large, quand MapLibre n'en réserve que
+     28 px à droite du crédit déplié : la fin des lignes passait dessous
+     (#828). */
+  .maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact-show {
+    padding-right: calc(var(--cible-mini) + 4px);
+  }
 }
 
 .acc-summary::-webkit-details-marker {
