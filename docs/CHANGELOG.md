@@ -32,7 +32,7 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
-_Rien pour l'instant._
+- Points d'intérêt : les couchages sont demandés à part (#906).
 
 #### Nouveautés — technical enablers
 
