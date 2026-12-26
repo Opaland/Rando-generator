@@ -94,8 +94,9 @@ dans le dépôt : le flux ne lit que le diff.
   clé, diff de 400 000 caractères au plus.
 - **La dépense se lit** dans les commentaires, qui portent chacun leur coût.
   Total depuis le 26/12 :
-  `gh api --paginate 'repos/opaland/rando-generator/issues/comments?since=2026-12-26T00:00:00Z' --jq '.[]|select(.body|startswith("## Relecture adverse par Claude"))|.body' | grep -oE '[0-9]+,[0-9]+ \$' | tr ',' '.' | awk '{s+=$1} END {print s+0}'`
-  Le donner au bilan de chaque passage. Un « coût non connu » n'est pas zéro :
+  `gh api --paginate 'repos/opaland/rando-generator/issues/comments?since=2026-12-26T00:00:00Z' --jq '.[]|select(.body|startswith("## Relecture adverse par Claude"))|.body|split("\n")[]|select(startswith("PR #"))' | awk 'match($0,/[0-9]+,[0-9]+ \$\. Le mod/){v=substr($0,RSTART); sub(/ .*/,"",v); sub(",",".",v); s+=v; n++; next} {u++} END {printf "%d relectures, %.2f $, %d sans coût connu\n", n+u, s, u}'`
+  Seule la ligne d'en-tête de chaque commentaire est lue : un constat peut
+  citer des montants. Le donner au bilan de chaque passage. Un « coût non connu » n'est pas zéro :
   le signaler. **S'arrêter avant 200 $** et le dire.
 - La clé n'est jamais lue ; la limite réglée dans la console Anthropic reste
   à Cédric.
