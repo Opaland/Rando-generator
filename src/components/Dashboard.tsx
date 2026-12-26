@@ -212,7 +212,7 @@ export function Dashboard() {
           <ProgressBalise pct={global.pct} label="Progression globale" />
           <button
             type="button"
-            className={styles.share}
+            className={`btn-sur-sombre ${styles.share}`}
             data-testid="share-summary"
             onClick={() => {
               void partager()

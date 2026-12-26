@@ -466,6 +466,11 @@ h3 {
 
 button {
   font: inherit;
+  /* Un bouton n'hérite pas de la couleur du texte : sans cette ligne, le
+     navigateur lui donne `buttontext`, un noir pur qui n'est la valeur
+     d'aucun jeton. Posée ici, une seule fois, plutôt que dans chaque
+     feuille qui l'oublierait (`tests/e2e/encre-des-commandes.spec.ts`). */
+  color: inherit;
   cursor: pointer;
 }
 
@@ -614,6 +619,7 @@ a:focus-visible,
    fermeture « × ». Cible tactile ≥ 44 px partout (WCAG 2.5.5). */
 .btn-primary,
 .btn-secondary,
+.btn-sur-sombre,
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -649,6 +655,25 @@ a:focus-visible,
 
 .btn-secondary:hover:not(:disabled) {
   background: var(--gris-vert-clair);
+}
+
+/*
+  Le bouton secondaire, posé sur un panneau sombre (l'en-tête, le cartouche
+  du bilan) : même contour, à l'envers. Il y en avait deux, dessinés chacun
+  dans sa feuille, qui ne s'accordaient ni sur le rayon ni sur l'opacité du
+  liseré (0,4 et 0,6). 0,6 est gardé au jugement (§2) : c'est le plus
+  visible des deux.
+*/
+.btn-sur-sombre {
+  background: none;
+  border-color: rgba(var(--encre-inverse-rvb), 0.6);
+  color: var(--encre-inverse);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-sur-sombre:hover:not(:disabled) {
+  background: rgba(var(--encre-inverse-rvb), 0.12);
 }
 
 .btn-link {

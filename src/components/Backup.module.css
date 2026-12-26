@@ -23,29 +23,10 @@
   gap: var(--espace-4);
 }
 
+/* La place du bouton seulement : son dessin est celui de `.btn-secondary`
+   (`tests/e2e/familles-de-boutons.spec.ts`). */
 .action {
   flex: 1 1 auto;
-  min-height: 44px;
-  padding: var(--espace-4) var(--espace-6);
-  border: 1px solid var(--encre-douce);
-  border-radius: var(--rayon-sm);
-  background: var(--papier);
-  /* `--vert-foret` était utilisé ici et défini nulle part : la déclaration
-     était invalide, et le bouton héritait sa couleur au lieu de la choisir.
-     Trouvé au ratissage des jetons. `--vert-noir` est l'encre du produit,
-     et c'est ce que le bouton aurait dû demander. */
-  color: var(--encre);
-  font: inherit;
-  cursor: pointer;
-}
-
-.action:hover:not(:disabled) {
-  background: rgba(30, 43, 35, 0.06);
-}
-
-.action:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .message {

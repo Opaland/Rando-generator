@@ -129,19 +129,9 @@
   font-size: var(--texte-secondaire);
 }
 
+/* La place du bouton seulement : son dessin est `.btn-sur-sombre`. */
 .share {
   margin-top: var(--espace-5);
-  padding: var(--espace-3) var(--espace-5);
-  font-size: var(--texte-secondaire);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: var(--rayon-sm);
-  background: transparent;
-  color: var(--texte-sur-couleur);
-  cursor: pointer;
-}
-
-.share:hover {
-  background: rgba(255, 255, 255, 0.12);
 }
 
 /* Sobre volontairement : une ligne qui constate, pas une fête. */
