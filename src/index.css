@@ -900,7 +900,10 @@ details[open] > .acc-summary::after {
 
 .balise > span:first-child {
   flex: 1;
-  background: var(--blanc-carte);
+  /* Le blanc **de la balise**, pas celui des surfaces : `--blanc-carte`
+     s'assombrit avec le thème, et la bande disparaissait la nuit dans
+     l'en-tête (`tests/unit/baliseDuLogo.test.ts`). */
+  background: var(--blanc-balisage);
 }
 
 .balise > span:last-child {
