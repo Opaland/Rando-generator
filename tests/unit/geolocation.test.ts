@@ -10,6 +10,7 @@ import {
   geolocationErrorMessage,
   isAccuracyPoor,
   messagePendantLaSortie,
+  sansSignalPerdu,
 } from '../../src/core/geolocation.ts'
 
 describe('geolocationErrorMessage', () => {
@@ -89,5 +90,15 @@ describe('une erreur qui passe, une erreur sans retour', () => {
       userPosition: null,
       geoError: geolocationErrorMessage(GEO_PERMISSION_DENIED),
     })
+  })
+})
+
+describe('sansSignalPerdu', () => {
+  it('retire l’alerte de signal perdu, et elle seule', () => {
+    expect(sansSignalPerdu(messagePendantLaSortie(GEO_TIMEOUT))).toBeNull()
+    expect(sansSignalPerdu('La sortie n’a pas pu être enregistrée.')).toBe(
+      'La sortie n’a pas pu être enregistrée.',
+    )
+    expect(sansSignalPerdu(null)).toBeNull()
   })
 })
