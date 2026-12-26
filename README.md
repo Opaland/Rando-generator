@@ -740,7 +740,8 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   chacun de ses nombres vient des faits, et l'application ne l'affichera
   qu'après l'avoir revérifié contre les faits qu'elle calcule, pour l'objet
   affiché et avec ses sources (`texteAMontrer`). Première fonction (#796) :
-  le découpage d'un GR en étapes — pour l'instant le seul GR 20 principal,
+  le découpage d'un GR en étapes — le GR 20 principal et trois parties du
+  GR 70,
   affiché sous les étapes de sa fiche, marqué comme écrit par une IA. Des couchages coupés par la
   requête bloquent l'écriture ; les autres points coupés taisent seulement le
   nombre de points d'eau. Un texte refusé est mémorisé, pour ne pas être repayé chaque
