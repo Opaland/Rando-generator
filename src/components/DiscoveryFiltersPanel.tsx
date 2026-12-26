@@ -314,7 +314,7 @@ export function DiscoveryFiltersPanel({
         {!hasPois ? (
           <button
             type="button"
-            className={styles.reset}
+            className={`btn-secondary ${styles.reset}`}
             data-testid="list-charger-pois"
             disabled={poisZoneLoading || !hasItineraries}
             onClick={chargerPoisDeLaZone}
@@ -379,7 +379,7 @@ export function DiscoveryFiltersPanel({
       {filtresActifs && (
         <button
           type="button"
-          className={styles.reset}
+          className={`btn-secondary ${styles.reset}`}
           data-testid="list-reset"
           onClick={reinitialiser}
         >

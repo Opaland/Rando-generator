@@ -81,7 +81,7 @@ export function Backup() {
       <div className={styles.actions}>
         <button
           type="button"
-          className={styles.action}
+          className={`btn-secondary ${styles.action}`}
           data-testid="backup-export"
           disabled={!aQuelqueChose || enCours}
           onClick={() => {
@@ -95,7 +95,7 @@ export function Backup() {
         </button>
         <button
           type="button"
-          className={styles.action}
+          className={`btn-secondary ${styles.action}`}
           data-testid="backup-import"
           disabled={enCours}
           onClick={() => inputRef.current?.click()}

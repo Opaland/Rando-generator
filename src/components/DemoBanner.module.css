@@ -13,18 +13,9 @@
   font-size: var(--texte-secondaire);
 }
 
+/* La place du bouton seulement : son dessin est celui de `.btn-secondary`,
+   qu'il recopiait à un rayon et une graisse près
+   (`tests/e2e/familles-de-boutons.spec.ts`). */
 .quitter {
   justify-self: start;
-  min-height: 44px;
-  padding: var(--espace-2) var(--espace-7);
-  border: 1px solid var(--encre);
-  border-radius: var(--rayon-sm);
-  background: var(--blanc-carte);
-  font: inherit;
-  cursor: pointer;
-}
-
-.quitter:disabled {
-  opacity: 0.7;
-  cursor: default;
 }
