@@ -74,6 +74,9 @@ export function DonneesEtLicences() {
         </li>
         <ReseauxDepartementaux />
         <li>
+          Ce que vous en avez parcouru se compte à part, dans le tableau de bord.
+        </li>
+        <li>
           Le fond de carte est le <strong>Plan IGN v2</strong> (© IGN),
           diffusé par la Géoplateforme sous{' '}
           <a

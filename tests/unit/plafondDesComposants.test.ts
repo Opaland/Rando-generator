@@ -33,7 +33,9 @@ const PLAFONDS: Record<string, number> = {
   'DiscoveryFiltersPanel.tsx': 410,
   // Section « Points d'intérêt » sortie dans PoiSection.tsx (dette du
   // 17/10, même mouvement que DiscoveryFiltersPanel.tsx).
-  'ItineraryDetail.tsx': 790,
+  // 26/12 : la section « Étapes » sortie avec le texte de la nuit (#796).
+  'ItineraryDetail.tsx': 700,
+  'EtapesDeLItineraire.tsx': 165,
   'PoiSection.tsx': 250,
   'TrackManager.tsx': 580,
   'ElevationChart.tsx': 495,
@@ -65,7 +67,15 @@ const PLAFONDS: Record<string, number> = {
   // passer trois ou quatre ; au-delà, c'est le signal d'en faire une liste de données
   // plutôt qu'une phrase écrite par département. Tranché au jugement (§2).
   'ReseauxDepartementaux.tsx': 100,
+  'ActionDuBilan.tsx': 50,
   'Dashboard.tsx': 295,
+  // 36 lignes : la ligne « Réseau du Département » du tableau de bord
+  // (#909), sortie de Dashboard.tsx qui touchait son plafond. La place d'une
+  // réserve par département (#857), pas d'un second bloc.
+  'ReseauDuDepartement.tsx': 50,
+  // 36 lignes : les deux entrées du réseau du Département dans la légende,
+  // sorties de MapLegend.tsx qui touchait son plafond (#909).
+  'LegendeDuFond.tsx': 50,
   'Enregistreur.tsx': 225,
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
