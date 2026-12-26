@@ -11,7 +11,7 @@ import {
   TERRAIN_LABELS,
   TERRAIN_TIRETS,
 } from '../lib/revetementDisplay.ts'
-import { GRIS_VERT } from '../lib/couleursPartagees.ts'
+import { LegendeDuFond } from './LegendeDuFond.tsx'
 import { useReseauDeFond } from '../store/reseauDeFond.ts'
 import { useReseauxVisibles } from '../store/reseauxVisibles.ts'
 import styles from './MapLegend.module.css'
@@ -102,20 +102,7 @@ export function MapLegend() {
           ))}
         </ul>
       )}
-      {contenu.reseauDeFond && (
-        /*
-          Le PDIPR (#87) : un fond, que rien ne permet de suivre ni de
-          compter. Le libellé dit d'où il vient, **pas** qu'il n'est pas
-          compté : dans l'application, seul « À propos › Données et
-          licences » le dit (`ReseauxDepartementaux.tsx`). Ce commentaire
-          affirmait le contraire (#701) ; faut-il que la légende le dise
-          aussi ? C'est une question de libellé, à Cédric.
-        */
-        <div className={styles.item} data-testid="legende-reseau-de-fond">
-          <span className={styles.swatch} style={{ background: GRIS_VERT }} />
-          réseau balisé du Département
-        </div>
-      )}
+      {contenu.reseauDeFond && <LegendeDuFond />}
       {contenu.etats && (
         <div className={styles.states} data-testid="legende-etats">
           <span className={styles.item}>

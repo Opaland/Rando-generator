@@ -28,6 +28,7 @@ import {
   aEcrire,
   ajouterDepense,
   depenseDuJour,
+  entreeDeRefus,
   journalApresArret,
   lireJournal,
   nomDeFonctionValide,
@@ -145,8 +146,14 @@ fonctions: for (const fonction of REGISTRE) {
         version: fonction.version,
       };
     } else {
-      // L'ancien texte, s'il y en avait un, ne correspond plus : il part.
-      delete publies[c.cle];
+      // L'ancien texte, s'il y en avait un, ne correspond plus : il part. Le
+      // refus est mémorisé, sinon le même objet serait repayé chaque nuit.
+      publies[c.cle] = entreeDeRefus(c, {
+        modele: r.model,
+        cout,
+        date: new Date().toISOString(),
+        version: fonction.version,
+      });
       ecartes++;
     }
     ecrireJson(chemin, publies);
