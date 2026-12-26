@@ -99,16 +99,17 @@ export function CustomItineraries() {
           className="btn-secondary"
           data-testid="custom-draw"
           disabled={!hasNetwork}
-          title={
-            hasNetwork
-              ? undefined
-              : 'Chargez d’abord une zone : le tracé suit les chemins affichés.'
-          }
+          aria-describedby={hasNetwork ? undefined : 'tracer-pourquoi'}
           onClick={toggleDrawMode}
         >
           Tracer sur la carte
         </button>
       </div>
+      {!hasNetwork && (
+        <p id="tracer-pourquoi" className={styles.hint} data-testid="tracer-pourquoi">
+          Pour tracer, chargez d’abord une zone&nbsp;: le tracé suit les chemins affichés.
+        </p>
+      )}
       <input
         ref={inputRef}
         type="file"
