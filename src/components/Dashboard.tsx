@@ -14,6 +14,7 @@ import { buildSummary, summaryFilename } from '../core/summary.ts'
 import { summaryCardBlob } from '../lib/summaryCard.ts'
 import { downloadBlob } from '../lib/download.ts'
 import { ProgressBalise } from './ProgressBalise.tsx'
+import { ReseauDuDepartement } from './ReseauDuDepartement.tsx'
 import styles from './Dashboard.module.css'
 
 const NETWORK_LABELS: Record<Network, string> = {
@@ -246,6 +247,8 @@ export function Dashboard() {
           })}
         </dl>
       )}
+
+      <ReseauDuDepartement />
 
       {top5.length > 0 && (
         <div className={styles.top}>

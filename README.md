@@ -131,7 +131,7 @@ par le CLI Playwright.
    altimétrique, le MNT de l'IGN ne la couvre pas — la fiche le dit). En
    **Isère**, le réseau balisé du Département (PDIPR) s'ajoute en fond, en
    gris : ses tronçons n'ont ni nom ni numéro, ils se voient mais ne se
-   suivent pas et ne comptent dans aucun pourcentage — et ceux de
+   suivent pas et ne comptent pas dans le pourcentage de la zone — et ceux de
    Grenoble-Alpes Métropole manquent, l'export publié les plaçant au large
    de l'Afrique. Dans l'**Ain**, les 480 boucles que le Département publie
    comme diffusables s'y ajoutent de même : elles ont un nom, mais 81
@@ -140,7 +140,7 @@ par le CLI Playwright.
    **Rhône**, le réseau balisé du Département (PDIPR, réseau touristique et
    réserve) s'ajoute de même, en tronçons sans nom. Dans le **Puy-de-Dôme**,
    les 442 itinéraires du Département s'y ajoutent comme les boucles de
-   l'Ain, dessinés sans leur nom et pas comptés (317 sont déjà couverts à
+   l'Ain, dessinés sans leur nom et hors du pourcentage de la zone (317 sont déjà couverts à
    ≥ 80 % par OpenStreetMap, mesuré le 10/11). En **Haute-Savoie**, le
    réseau balisé du Département s'ajoute de même, en tronçons dessinés sans
    le nom de leur itinéraire ; en **Savoie** aussi, en lignes sans nom, et
@@ -157,7 +157,12 @@ par le CLI Playwright.
    plan, sans leur nom ; dans les **Côtes-d'Armor**, les 572 itinéraires
    inscrits (pédestres, équestres, VTT, vélo, trail, « accessible à tous »),
    sans leur nom ; dans le **Finistère**, les itinéraires inscrits (GR, PR,
-   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom. Ou
+   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom. Partout
+   où un tel réseau est dessiné, ce que vos traces en ont parcouru se
+   **compte à part** : une ligne « Réseau du Département » au tableau de bord
+   (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
+   — même règle d'appariement que les itinéraires, hors du pourcentage de la
+   zone (#909). Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
@@ -542,7 +547,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère en LO ; Doubs en ODbL) : montrés, jamais comptés
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
