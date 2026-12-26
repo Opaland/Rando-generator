@@ -6,6 +6,7 @@ import {
   formatDenivele,
   formatPct,
   displayName,
+  nomComplet,
 } from '../../src/lib/format.ts'
 import type { Itinerary } from '../../src/core/types.ts'
 import {
@@ -189,3 +190,28 @@ describe('formatDenivele', () => {
   })
 })
 
+
+describe('nomComplet', () => {
+  const itineraire = (ref: string | null, name: string | null) =>
+    ({ osmRelationId: 42, ref, name }) as Parameters<typeof nomComplet>[0]
+
+  it('joint le numéro et le nom : « 5 » seul ne désigne rien dans une phrase', () => {
+    // Relevé le 26/12 autour de Rennes : l'annonce de jalon disait « 5 passe 90 %. »
+    expect(nomComplet(itineraire('5', 'Boucle de Vezin'))).toBe('5 — Boucle de Vezin')
+  })
+
+  it('ne répète pas un numéro que le nom porte déjà', () => {
+    expect(nomComplet(itineraire('GR 7', 'GR 7 — Vosges-Pyrénées'))).toBe('GR 7 — Vosges-Pyrénées')
+    expect(nomComplet(itineraire('GR 7', 'Sentier gr 7 du Pilat'))).toBe('Sentier gr 7 du Pilat')
+  })
+
+  it('un numéro contenu par hasard dans un mot du nom n’est pas « déjà porté »', () => {
+    expect(nomComplet(itineraire('5', 'Circuit des 15 moulins'))).toBe('5 — Circuit des 15 moulins')
+  })
+
+  it('retombe sur displayName quand il manque l’un des deux', () => {
+    expect(nomComplet(itineraire('GR 7', null))).toBe('GR 7')
+    expect(nomComplet(itineraire(null, 'Tour du Pilat'))).toBe('Tour du Pilat')
+    expect(nomComplet(itineraire(null, null))).toBe('Itinéraire 42')
+  })
+})

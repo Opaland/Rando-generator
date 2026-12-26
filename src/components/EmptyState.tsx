@@ -93,9 +93,9 @@ export function EmptyState() {
                 Un premier essai de mise en page l'avait réduite à zéro
                 pixel sans qu'aucun test ne s'en aperçoive. */}
             <li data-testid="guide-etape-1">
-              <strong>Choisissez une zone</strong> dans le panneau (ou un ref
-              comme « GR 20 ») : les itinéraires balisés d’OpenStreetMap
-              s’affichent.
+              <strong>Choisissez une zone</strong> dans le panneau (ou un
+              numéro d’itinéraire, comme « GR 20 ») : les itinéraires balisés
+              d’OpenStreetMap s’affichent.
             </li>
             <li>
               {/* Même correction qu'au dépôt de traces : le geste qui marche

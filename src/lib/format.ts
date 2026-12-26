@@ -1,3 +1,4 @@
+import { pourChercher } from '../core/texte.ts'
 import type { Itinerary } from '../core/types.ts'
 
 const kmFormat = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
@@ -148,4 +149,25 @@ export function importProgressLabel(progress: {
 /** Nom affiché d'un itinéraire : ref OSM, sinon nom, sinon id. */
 export function displayName(itin: Itinerary): string {
   return itin.ref ?? itin.name ?? `Itinéraire ${itin.osmRelationId}`
+}
+
+/**
+ * Le nom d'un itinéraire dans une **phrase** : son numéro et son nom.
+ *
+ * `displayName` suffit là où le nom vient en sous-titre (listes, cartes,
+ * fiche). Dans une phrase il est seul, et le numéro d'un PR est souvent un
+ * chiffre : l'annonce de jalon disait « 5 passe 90 %. » (relevé le 26/12
+ * autour de Rennes, pour la « Boucle de Vezin »).
+ *
+ * Le numéro n'est pas répété quand le nom le porte déjà, en mot entier —
+ * « GR 7 — Vosges-Pyrénées » —, casse et accents à part.
+ */
+export function nomComplet(itin: Pick<Itinerary, 'osmRelationId' | 'ref' | 'name'>): string {
+  const { ref, name } = itin
+  if (!ref || !name) return ref ?? name ?? `Itinéraire ${itin.osmRelationId}`
+  const mots = (texte: string) => pourChercher(texte).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+  const duNom = mots(name)
+  const duNumero = mots(ref)
+  const dejaPorte = duNom.some((_, i) => duNumero.every((mot, j) => duNom[i + j] === mot))
+  return dejaPorte ? name : `${ref} — ${name}`
 }
