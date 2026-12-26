@@ -62,22 +62,35 @@
   flex: none;
 }
 
+/*
+  Les deux témoins d'état montrent ce qui les sépare **sur la carte** :
+  l'épaisseur et l'opacité, pas la couleur — parcouru et restant y sont
+  peints tous les deux à la couleur de leur réseau (`map/style.ts`,
+  couches `trails-done` et `trails-base`). Le premier était rouge et le
+  second gris : vrai pour un GR, faux partout ailleurs, et en démonstration
+  la légende annonçait un rouge peint nulle part (26/12).
+
+  La teinte est donc neutre, et la même pour les deux. Les nombres ne sont
+  pas choisis ici : `tests/unit/legendeDesEtats.test.ts` les tient égaux à
+  ceux du style de la carte.
+*/
 .lineDone,
 .lineTodo {
   width: 14px;
-  height: 3px;
   border-radius: var(--rayon-xs);
   flex: none;
 }
 
 .lineDone {
-  background: var(--rouge-balisage);
+  height: 4px;
+  background: var(--encre);
   opacity: 0.95;
 }
 
 .lineTodo {
-  background: var(--encre-douce);
-  opacity: 0.55;
+  height: 2px;
+  background: var(--encre);
+  opacity: 0.45;
 }
 
 @media (max-width: 800px) {
