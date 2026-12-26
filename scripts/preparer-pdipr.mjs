@@ -40,6 +40,8 @@
     npm run pdipr -- cotes-d-armor
                              (depuis le 22/12 : l'export GeoJSON du portail
                              du Département)
+    npm run pdipr -- pas-de-calais chemin/pdipr.shp
+                             (depuis le 26/12 : le zip de Madada, ouvert)
     npm run pdipr -- finistere
                              (depuis le 25/12 : le WFS de GeoBretagne, en
                              Lambert-93)

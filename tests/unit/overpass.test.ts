@@ -236,6 +236,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Le Pas-de-Calais, le 26/12 : relation 7394, mesurée sur Nominatim. */
+  it('propose le Pas-de-Calais dans un groupe Hauts-de-France', () => {
+    const zone = ZONES.find((z) => z.id === 'pas-de-calais')
+    expect(zone?.group).toBe('hauts-de-france')
+    expect(zone?.label).toBe('Pas-de-Calais')
+    const q = buildZoneQuery('pas-de-calais')
+    expect(q).toContain('"name"="Pas-de-Calais"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

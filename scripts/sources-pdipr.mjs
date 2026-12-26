@@ -242,6 +242,17 @@ export const SOURCES_PDIPR = {
     source: "Source : Conseil départemental du Finistère - 02/02/2024 — PDIPR, Licence Ouverte 2.0",
     nom: "Finistère",
   },
+  /*
+    Le Pas-de-Calais, le 26/12 : la copie publiée par Madada sur data.gouv.fr
+    (`pdiprpasdecalais.zip`, shapefile Lambert-93, `fr-lo`), acceptée par
+    Cédric le 08/12. Comme l'Allier : on ouvre le zip, le `.shp` se donne sur
+    la ligne de commande.
+  */
+  "pas-de-calais": {
+    shapefile: "Lambert-93",
+    source: "Département du Pas-de-Calais — PDIPR (copie Madada 2021, data.gouv.fr), Licence Ouverte 1.0",
+    nom: "Pas-de-Calais",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

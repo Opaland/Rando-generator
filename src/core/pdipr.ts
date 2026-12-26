@@ -17,6 +17,7 @@ import {
   DEPARTEMENT_LOIRET,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_ISERE,
+  DEPARTEMENT_PAS_DE_CALAIS,
   DEPARTEMENT_PUY_DE_DOME,
   DEPARTEMENT_RHONE,
   DEPARTEMENT_SAVOIE,
@@ -244,6 +245,15 @@ const EMPRISE_COTES_D_ARMOR: Emprise = { ouest: -3.74, est: -1.85, sud: 48.03, n
 const EMPRISE_FINISTERE: Emprise = { ouest: -5.04, est: -3.33, sud: 47.72, nord: 48.8 }
 
 /**
+ * L'emprise du Pas-de-Calais, à environ 5 km près.
+ *
+ * Mesurée le 26/12 par un calcul IGN ALG0004 sur le shapefile Lambert-93 :
+ * les 7 144 lignes s'étendent de 1,563 à 3,141° E et de 50,044 à 50,954° N.
+ * Garde, pas filtre.
+ */
+const EMPRISE_PAS_DE_CALAIS: Emprise = { ouest: 1.49, est: 3.21, sud: 50.0, nord: 51.0 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -279,7 +289,8 @@ interface JeuPdipr {
  * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12 ;
  * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12 ; le
  * Gard depuis le 16/12 ; la Dordogne depuis le 21/12 ; les Côtes-d'Armor
- * depuis le 22/12 ; le Finistère depuis le 25/12.
+ * depuis le 22/12 ; le Finistère depuis le 25/12 ; le
+ * Pas-de-Calais depuis le 26/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -522,6 +533,16 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-finistere.json',
     emprise: EMPRISE_FINISTERE,
     credit: DEPARTEMENT_FINISTERE,
+  },
+  /*
+    Le Pas-de-Calais depuis le 26/12 : 7 144 lignes de tronçons. Les codes
+    `AVANCEMENT` (1, 2, 3, 4, 9, vide) n'ont pas de légende, et 669 tronçons
+    sont « Hors itinéraire » : tout est montré, question à Cédric.
+  */
+  'pas-de-calais': {
+    fichier: 'data/pdipr-pas-de-calais.json',
+    emprise: EMPRISE_PAS_DE_CALAIS,
+    credit: DEPARTEMENT_PAS_DE_CALAIS,
   },
 }
 

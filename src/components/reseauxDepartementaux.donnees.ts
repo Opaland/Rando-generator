@@ -8,6 +8,7 @@ import {
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_HAUTS_DE_SEINE,
   DEPARTEMENT_LOIRET,
+  DEPARTEMENT_PAS_DE_CALAIS,
   DEPARTEMENT_RHONE,
   DEPARTEMENT_SAVOIE,
 } from '../lib/attribution.ts'
@@ -61,6 +62,11 @@ export const TRONCONS_SANS_NOM: readonly {
   {
     ou: 'Dans le Finistère',
     credit: DEPARTEMENT_FINISTERE,
+    reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
+  {
+    ou: 'Dans le Pas-de-Calais',
+    credit: DEPARTEMENT_PAS_DE_CALAIS,
     reseau: 'réseau des itinéraires que le Département y inscrit',
   },
 ]
