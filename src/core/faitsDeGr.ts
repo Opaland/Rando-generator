@@ -1,4 +1,5 @@
 import { itineraryCoords } from './mapdata.ts'
+import { estUnCouchage } from './couchage.ts'
 import { buildSamples } from './matching.ts'
 import { parseOverpassResponse, type OverpassResponse } from './overpass.ts'
 import { MAX_POIS, parsePoiResponse } from './poi.ts'
@@ -24,13 +25,18 @@ export interface FaitsDeGr {
   nom: string | null
   km: number
   etapes: { etape: number; km: number; couchage: string | null }[]
-  pointsDEau: number
+  /** `null` : la liste d'Overpass était coupée, le compte serait faux. */
+  pointsDEau: number | null
 }
 
 const unDecimal = (x: number): number => Math.round(x * 10) / 10
 
 /** `null` quand l'itinéraire est trop court pour être découpé. */
-export function faitsDeGr(itineraire: Itinerary, pois: PointOfInterest[]): FaitsDeGr | null {
+export function faitsDeGr(
+  itineraire: Itinerary,
+  pois: PointOfInterest[],
+  eauxCompletes = true,
+): FaitsDeGr | null {
   const trace = itineraryCoords(itineraire)
   const etapes = etapesCalees(
     itineraire,
@@ -53,14 +59,16 @@ export function faitsDeGr(itineraire: Itinerary, pois: PointOfInterest[]): Faits
         couchage: nom === COUCHAGE_SANS_NOM ? null : nom,
       }
     }),
-    pointsDEau: eaux.length,
+    pointsDEau: eauxCompletes ? eaux.length : null,
   }
 }
 
 /**
  * Le candidat d'un GR à partir des deux réponses d'Overpass, ou la raison de
- * ne rien écrire : une réponse partielle (`remark`) ou coupée par le plafond
- * des points (`MAX_POIS`, #900) ferait payer un texte faux.
+ * ne rien écrire : une réponse partielle (`remark`) ou des couchages coupés
+ * par leur plafond (`MAX_POIS`) feraient payer un texte faux. La liste des
+ * autres points a son propre plafond (#900) : coupée, elle fait seulement
+ * taire le nombre de points d'eau.
  */
 export function candidatDeGr(
   relation: unknown,
@@ -72,11 +80,15 @@ export function candidatDeGr(
   if (r.remark !== undefined || p.remark !== undefined) {
     return { candidat: null, raison: 'réponse partielle d’Overpass' }
   }
-  if ((p.elements?.length ?? 0) >= MAX_POIS) {
-    return { candidat: null, raison: 'liste des points d’intérêt coupée (#900)' }
+  const lus = parsePoiResponse(p)
+  const couchages = lus.filter((x) => estUnCouchage(x.kind)).length
+  if (couchages >= MAX_POIS) {
+    return { candidat: null, raison: 'liste des couchages coupée' }
   }
+  // La requête retire les couchages de la seconde liste : le reste, c'est elle.
+  const eauxCompletes = (p.elements?.length ?? 0) - couchages < MAX_POIS
   const [itineraire] = parseOverpassResponse(r, maintenant)
-  const faits = itineraire ? faitsDeGr(itineraire, parsePoiResponse(p)) : null
+  const faits = itineraire ? faitsDeGr(itineraire, lus, eauxCompletes) : null
   if (!itineraire || !faits) return { candidat: null, raison: 'pas d’itinéraire à découper' }
   return {
     candidat: {

@@ -102,11 +102,20 @@ describe('candidatDeGr', () => {
     expect(c.candidat?.sources).toEqual(['© les contributeurs d’OpenStreetMap (ODbL)'])
   })
 
-  it('n’écrit rien sur une réponse de points coupée par le plafond', () => {
+  // Deux listes depuis #900 : les couchages et le reste, chacune plafonnée.
+  it('n’écrit rien quand la liste des couchages est coupée', () => {
     const plein = { elements: Array.from({ length: 400 }, (_, i) => refuge(i)) }
-    const c = candidatDeGr(relation, plein, '2026-12-25T00:00:00Z')
+    const c = candidatDeGr(relation, plein, '2026-12-26T00:00:00Z')
     expect(c.candidat).toBeNull()
     expect(c.raison).toContain('coupée')
+  })
+
+  it('écrit quand seule l’autre liste est coupée, en taisant les points d’eau', () => {
+    const eau = (i: number) => ({ type: 'node', id: 1000 + i, lat: LAT + 1000 * M, lon: 9, tags: { amenity: 'drinking_water' } })
+    const autresPleins = { elements: [refuge(1), ...Array.from({ length: 400 }, (_, i) => eau(i))] }
+    const c = candidatDeGr(relation, autresPleins, '2026-12-26T00:00:00Z')
+    expect(c.candidat).not.toBeNull()
+    expect((c.candidat?.faits as { pointsDEau: number | null }).pointsDEau).toBeNull()
   })
 
   it.each([
