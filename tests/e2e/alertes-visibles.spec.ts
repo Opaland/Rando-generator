@@ -141,7 +141,60 @@ test('sortie-erreur : une erreur de géolocalisation en cours de route se voit',
 
   const alerte = page.getByTestId('sortie-erreur')
   await expect(alerte).toBeVisible()
-  expect(await estAlEcran(page, 'sortie-erreur')).toBe(true)
+  // Elle s'amène à l'écran d'elle-même : son centre naissait sous la barre
+  // d'onglets (#913). Bouclé, parce que le défilement prend un instant.
+  await expect.poll(() => estAlEcran(page, 'sortie-erreur')).toBe(true)
+  // La carte, à qui personne n'a demandé la position, ne dit rien : son
+  // alerte n'aurait été effacée par aucune position.
+  await expect(page.getByTestId('geo-error')).toHaveCount(0)
+
+  // Un signal perdu ne met pas la sortie en pause : elle continue, le dit,
+  // et l'alerte s'en va avec la position suivante (#913).
+  await expect(alerte).toContainText('L’enregistrement continue')
+  await expect(page.getByTestId('temoin-sortie')).toHaveAttribute(
+    'data-etat',
+    'enregistrement',
+  )
+  await page.evaluate(() => {
+    ;(
+      window as unknown as {
+        __sentiersGeo: { emettre: (point: unknown) => void }
+      }
+    ).__sentiersGeo.emettre({
+      lon: 4.6,
+      lat: 45.4,
+      altitude: null,
+      precisionMetres: 8,
+      instant: Date.now(),
+    })
+  })
+  await expect(alerte).toHaveCount(0)
+  await expect(page.getByTestId('temoin-sortie')).toHaveAttribute(
+    'data-etat',
+    'enregistrement',
+  )
+})
+
+test('sortie-erreur : la localisation refusée en cours de route met la sortie en pause', async ({
+  page,
+}) => {
+  await mockExternalNetwork(page)
+  await installerGeolocalisationPilotee(page)
+  await page.goto('/')
+  await fermerLeGuide(page)
+  await page.getByTestId('sortie-demarrer').click()
+  await page.evaluate(() => {
+    ;(
+      window as unknown as {
+        __sentiersGeo: { echouer: (code: number) => void }
+      }
+    ).__sentiersGeo.echouer(1)
+  })
+  await expect(page.getByTestId('sortie-erreur')).toContainText('refusée')
+  await expect(page.getByTestId('temoin-sortie')).toHaveAttribute(
+    'data-etat',
+    'pause',
+  )
 })
 
 test('lieu-error : un service de recherche en panne se voit', async ({
