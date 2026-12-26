@@ -33,7 +33,9 @@ const PLAFONDS: Record<string, number> = {
   'DiscoveryFiltersPanel.tsx': 410,
   // Section « Points d'intérêt » sortie dans PoiSection.tsx (dette du
   // 17/10, même mouvement que DiscoveryFiltersPanel.tsx).
-  'ItineraryDetail.tsx': 790,
+  // 26/12 : la section « Étapes » sortie avec le texte de la nuit (#796).
+  'ItineraryDetail.tsx': 700,
+  'EtapesDeLItineraire.tsx': 165,
   'PoiSection.tsx': 250,
   'TrackManager.tsx': 580,
   'ElevationChart.tsx': 495,
