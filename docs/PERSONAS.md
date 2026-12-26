@@ -562,3 +562,62 @@ l'application, faire défiler jusqu'à « Nouvelle-Calédonie », choisir un
 itinéraire, lire « Relief indisponible » — reste à observer avec elle plutôt
 qu'à déduire du code (§10). C'est la mesure qui manque encore, pas la donnée
 ni le mécanisme.
+
+---
+
+## La passe du 26/12 : quatre regards sur « à quoi ça sert »
+
+Les fiches précédentes suivent quelqu'un jusqu'à l'endroit où l'interface
+l'arrête. Celles-ci posent une autre question — **est-ce que l'application
+répond à ce que la personne est venue chercher ?** — et trois d'entre elles
+ont été jouées par un agent sur l'application servie en local, vraies tuiles
+et vraies données. La quatrième ne marche pas : elle lit le dépôt.
+
+Le détail des constats, les mesures et ce qui n'a pas été vérifié sont dans
+`docs/REVUE_STRATEGIQUE_26_12.md`. **Aucune de ces fiches ne vaut une séance
+avec une vraie personne** (§10 de `CLAUDE.md`).
+
+### Hugo, 29 ans, arrive par un lien sur son téléphone — issue #914
+
+N'a jamais entendu parler de Sentiers. Court et marche, tout est dans Strava.
+Il donne trente secondes à une page avant de la fermer.
+
+**Ce qu'il cherche.** Savoir en une phrase ce qu'il va obtenir, puis voir ses
+propres sorties.
+
+**Où il s'arrête.** À l'accueil : 113 mots de notice, pas de promesse. Puis à
+l'import : rien ne lui dit comment sortir ses traces de Strava.
+
+### Élodie, 46 ans, fait le GR 70 par tronçons — issues #912 et #913
+
+Une semaine par an sur un grand itinéraire, téléphone en poche, souvent sans
+réseau. Veut savoir où elle en est du GR, et emporter ce qu'il lui reste.
+
+**Ce qui marche.** L'enregistrement, la fiche d'un tronçon avec ses étapes et
+ses couchages, le rechargement hors ligne.
+
+**Où elle s'arrête.** Le GR n'existe pas comme objet : dix morceaux nommés
+« Part 1 », deux tronçons absents, aucun total. Et une erreur de position
+passagère met sa sortie en pause sans le lui dire.
+
+### Solène, 38 ans, dépose dix ans d'archive Strava — issues #910 et #911
+
+Sur son ordinateur. Randonnée, ski de randonnée, vélo, course : tout est dans
+la même archive.
+
+**Ce qui marche.** L'archive entière est lue en moins de trois secondes.
+
+**Où elle s'arrête.** Le vélo entre avec la marche et ne s'écarte qu'une
+sortie à la fois, sur des lignes qui portent un numéro de fichier. Et son
+département lui rend cinq mille itinéraires dont 97 % sans nom.
+
+### Odile, 52 ans, responsable produit, sans affection pour le projet
+
+Ne marche pas. Lit les cent dernières PR, les issues ouvertes et la feuille
+de route, et demande : qui s'en sert ?
+
+**Ce qu'elle trouve.** Un tiers des PR ajoute des départements, un quart
+retouche des audits, presque aucune n'apporte une nouveauté visible. Une
+trentaine de points attendent Cédric. Aucun utilisateur connu que lui.
+
+**Ce qu'elle demande.** Cinq vraies personnes avant le prochain sprint.

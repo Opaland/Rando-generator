@@ -70,9 +70,13 @@ _Rien pour l'instant._
 - Thème sombre : le texte et la croix des bulles de point d'intérêt se lisent
   (#896).
 - Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
+- Overpass limité : un long délai se lit en heures, plus en centaines de
+  minutes (#939).
 
 #### Nouveautés — technical enablers
 
 - Le coût de chaque appel réel à Claude est conservé (#903).
 - La relecture Claude des PR a son budget et son suivi (#904).
 - Ce changelog (#908).
+- Revue stratégique du 26/12, quatre personas de plus, audit design et
+  proposition de direction artistique « Cartouche » avec sa planche (#938).
