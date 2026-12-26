@@ -466,6 +466,11 @@ h3 {
 
 button {
   font: inherit;
+  /* Un bouton n'hérite pas de la couleur du texte : sans cette ligne, le
+     navigateur lui donne `buttontext`, un noir pur qui n'est la valeur
+     d'aucun jeton. Posée ici, une seule fois, plutôt que dans chaque
+     feuille qui l'oublierait (`tests/e2e/encre-des-commandes.spec.ts`). */
+  color: inherit;
   cursor: pointer;
 }
 
