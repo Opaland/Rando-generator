@@ -8,6 +8,41 @@ Ce document suit `docs/AUDIT_DESIGN_02_12.md` et
 changé depuis, et il prend parti là où les deux précédents laissaient trois
 pistes ouvertes.
 
+## 0. Deux propositions le même jour : laquelle fait foi
+
+Pendant que ce document s'écrivait, `docs/PROPOSITION_DA_DS_26_12.md`
+(« Cartouche ») a été fusionné sur `main` (#938), avec son audit
+(`docs/AUDIT_DESIGN_UX_26_12.md`) et un plan en douze lots. Deux directions
+artistiques dans un même dépôt, c'est une de trop.
+
+**Recommandation : « Cartouche » fait foi.** Elle est sur `main`, elle a le
+plan de migration, et les deux propositions disent la même chose sur
+l'essentiel. Ce document reste pour ce qu'il a de plus : des mesures prises
+dans le navigateur, là où l'autre audit dit lui-même n'en avoir lancé aucun.
+
+| Sujet | « Cartouche » (`main`) | « Le trait » (ici) | À retenir |
+|---|---|---|---|
+| Couleur de l'action | l'encre, rouge rendu au GR | l'encre, rouge rendu au GR | accord |
+| Icônes | SVG en `currentColor` | SVG en `currentColor` | accord — fait (#943) |
+| Boutons | quatre variantes | trois variantes | Cartouche : la quatrième, « icône », existe déjà à l'écran |
+| Onglets au bureau | en tête du panneau (#736) | en tête du panneau | accord |
+| Tailles de texte | six paliers | cinq | Cartouche |
+| Rayons | trois, plus la pilule | deux | Cartouche |
+| Fond | papier `#faf7f2` gardé | blanc et pierre, après essai dehors | Cartouche ; l'essai dehors reste à faire |
+| Progression | échelle graduée à 25, 50, 75 % | trait épais puis fin | **à décider** : deux dessins du même lot 6 |
+| Police embarquée | non par défaut ; « licence et poids non vérifiés » | oui | **la mesure manquante est ici** : 33 260 octets, OFL 1.1 (§3) |
+| Chiffre héros | kilomètres marchés (#918) | non traité | Cartouche |
+
+Ce que les lots déjà ouverts font du plan de « Cartouche » :
+
+- lot 2 (icônes, #734) : #943 ;
+- lot 4 (boutons, #729) : #940, #945, #950 — quinze dessins de bouton peints au téléphone, dix après, et un test-budget, livré par #945, qui garde le compte ;
+- lot 1 (rôles de couleur, #732) : pas commencé, il attend la décision sur la
+  couleur de l'action (#733).
+
+Le reste de ce document se lit donc comme un **relevé**, et sa proposition
+comme une variante écartée, sauf sur les deux lignes marquées.
+
 ## Ce que vaut ce document
 
 - Les mesures viennent d'une sonde menée par l'agent `ines` sur la
