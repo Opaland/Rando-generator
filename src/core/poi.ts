@@ -123,24 +123,42 @@ export function bboxChunks(
  * requête : sans ça, un tracé urbain ramènerait tous les abribus.
  */
 export function buildPoiQuery(coords: LonLat[]): string {
-  const clauses = bboxChunks(coords)
-    .map(({ south, west, north, east }) => {
-      const bbox = `${south.toFixed(5)},${west.toFixed(5)},${north.toFixed(5)},${east.toFixed(5)}`
-      return [
-        `  nwr["tourism"~"^(viewpoint|alpine_hut|wilderness_hut|picnic_site|hostel)$"](${bbox});`,
-        `  nwr["natural"~"^(peak|spring|saddle)$"](${bbox});`,
-        `  nwr["mountain_pass"="yes"](${bbox});`,
-        `  nwr["amenity"="drinking_water"](${bbox});`,
-        `  nwr["amenity"="shelter"]["shelter_type"~"^(basic_hut|lean_to|rock_shelter|weather_shelter)$"](${bbox});`,
-        `  nwr["historic"~"^(monument|memorial|ruins|castle|fort|tower|archaeological_site|wayside_cross|wayside_shrine|boundary_stone)$"](${bbox});`,
-        `  nwr["man_made"~"^(watermill|windmill)$"](${bbox});`,
-      ].join('\n')
-    })
-    .join('\n')
+  const boites = bboxChunks(coords).map(
+    ({ south, west, north, east }) =>
+      `(${south.toFixed(5)},${west.toFixed(5)},${north.toFixed(5)},${east.toFixed(5)})`,
+  )
+  const liste = (filtres: string[]) =>
+    boites.flatMap((bbox) => filtres.map((f) => `  nwr${f}${bbox};`)).join('\n')
 
+  // Les couchages à part, avec leur propre plafond (#900) : mêlés au reste,
+  // le GR 20 n'en gardait que 5 sur 44, les sommets et les sources passant
+  // devant.
+  const couchages = liste([
+    '["tourism"~"^(alpine_hut|wilderness_hut|hostel)$"]',
+    '["amenity"="shelter"]["shelter_type"~"^(basic_hut|lean_to|rock_shelter)$"]',
+  ])
+  const autres = liste([
+    '["tourism"~"^(viewpoint|picnic_site)$"]',
+    '["natural"~"^(peak|spring|saddle)$"]',
+    '["mountain_pass"="yes"]',
+    '["amenity"="drinking_water"]',
+    '["amenity"="shelter"]["shelter_type"="weather_shelter"]',
+    '["historic"~"^(monument|memorial|ruins|castle|fort|tower|archaeological_site|wayside_cross|wayside_shrine|boundary_stone)$"]',
+    '["man_made"~"^(watermill|windmill)$"]',
+  ])
+
+  // Les autres points, moins les couchages : un refuge sur un col répond aux
+  // deux filtres, et sortirait deux fois.
   return `[out:json][timeout:60];
 (
-${clauses}
+${couchages}
+)->.couchages;
+.couchages out meta center ${MAX_POIS};
+(
+  (
+${autres}
+  );
+  - .couchages;
 );
 out meta center ${MAX_POIS};`
 }

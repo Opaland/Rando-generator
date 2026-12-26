@@ -1,0 +1,70 @@
+# Changelog
+
+Deux parties, et les quatre mêmes rubriques dans chacune.
+
+- **Moteur** : ce qui calcule et nourrit — matching, complétion, données et
+  sources.
+- **Applicatif** : ce qu'on voit et manipule — écrans, commandes, textes.
+
+Les rubriques :
+
+- **Nouveautés — features** : ce qu'une personne peut faire ou voir de plus.
+- **Nouveautés — enablers** : ce qui prépare une feature sans changer encore
+  l'usage.
+- **Bugs corrigés**
+- **Nouveautés — technical enablers** : outillage, CI, tests, dette.
+
+Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
+23/12 : ce qui précède se lit dans les PR fusionnées.
+
+## Depuis le 23/12
+
+### Moteur
+
+#### Nouveautés — features
+
+- Réseau PDIPR des Côtes-d'Armor en fond, avec sa zone (#888).
+- Réseau PDIPR du Finistère en fond, avec sa zone (#902).
+
+#### Nouveautés — enablers
+
+_Rien pour l'instant._
+
+#### Bugs corrigés
+
+- Points d'intérêt : les couchages sont demandés à part (#906).
+
+#### Nouveautés — technical enablers
+
+_Rien pour l'instant._
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Chaque grand pourcentage dit sa portée (#892).
+- La zone affichée et le compte de la liste sont annoncés aux lecteurs
+  d'écran (#885).
+
+#### Nouveautés — enablers
+
+_Rien pour l'instant._
+
+#### Bugs corrigés
+
+- Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
+  de focus parasite (#886).
+- Commandes de carte : noms en français et liseré de focus de l'application
+  (#893).
+- Texte agrandi par le navigateur : onglets entiers, boutons de carte dans la
+  page (#894), icônes effacées quand les onglets passent sur deux rangées
+  (#897).
+- Thème sombre : le texte et la croix des bulles de point d'intérêt se lisent
+  (#896).
+- Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
+
+#### Nouveautés — technical enablers
+
+- Le coût de chaque appel réel à Claude est conservé (#903).
+- La relecture Claude des PR a son budget et son suivi (#904).
+- Ce changelog (#908).

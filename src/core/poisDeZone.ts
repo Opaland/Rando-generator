@@ -1,6 +1,7 @@
 import { METRES_PAR_DEGRE, distanceMeters, distanceToSegmentMeters } from './geo.ts'
 import { DETOUR_MAX_METRES } from './poiDistance.ts'
 import { itineraryCoords } from './mapdata.ts'
+import { estUnCouchage } from './couchage.ts'
 import { MAX_POIS } from './poi.ts'
 import type { Itinerary, LonLat, PoiKind, PointOfInterest } from './types.ts'
 
@@ -194,8 +195,8 @@ export function detoursParItineraire(
 /**
  * Vrai si la réponse d'Overpass a probablement été **tronquée**.
  *
- * `buildPoiQuery` termine par `out center 400` : au-delà, le serveur s'arrête
- * sans rien dire. Sur le tracé d'un seul itinéraire, quatre cents POI sont
+ * `buildPoiQuery` plafonne à 400 les couchages d'un côté, le reste de
+ * l'autre (#900) : au-delà, le serveur s'arrête sans rien dire. Sur le tracé d'un seul itinéraire, quatre cents POI sont
  * hors d'atteinte ; sur une zone entière, c'est le cas ordinaire.
  *
  * Une troncature silencieuse est pire qu'une absence : la liste annoncerait
@@ -208,5 +209,6 @@ export function detoursParItineraire(
  * comportement du serveur derrière une condition trop accueillante.
  */
 export function reponseTronquee(pois: PointOfInterest[]): boolean {
-  return pois.length === MAX_POIS
+  const couchages = pois.filter((p) => estUnCouchage(p.kind)).length
+  return couchages === MAX_POIS || pois.length - couchages === MAX_POIS
 }
