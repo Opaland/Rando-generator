@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import claudeTs from '../../src/lib/claude.ts?raw'
 import controle from '../../scripts/claude-reel.mjs?raw'
-import { verdictDe, etatGlobal } from '../../scripts/claude-reel/verdict.ts'
+import flux from '../../.github/workflows/claude-reel.yml?raw'
+import { verdictDe, etatGlobal, coutDuPassage, masquerLaCle } from '../../scripts/claude-reel/verdict.ts'
 import { parametresClaude, MODELE_CLAUDE, coutEnDollars } from '../../src/core/redactionClaude.ts'
 
 /*
@@ -118,5 +119,73 @@ describe('etatGlobal', () => {
     expect(etatGlobal([{ etat: 'vert' }, { etat: 'rouge' }, { etat: 'ignore' }])).toBe('rouge')
     expect(etatGlobal([{ etat: 'vert' }, { etat: 'ignore' }])).toBe('incomplet')
     expect(etatGlobal([{ etat: 'vert' }, { etat: 'vert' }])).toBe('vert')
+  })
+})
+
+describe('coutDuPassage', () => {
+  it('additionne les appels auxquels l’API a répondu', () => {
+    expect(coutDuPassage([{ modele: MODELE_CLAUDE, cout: 0.001 }, { modele: MODELE_CLAUDE, cout: 0.0022 }])).toBe(
+      '0,0032 $',
+    )
+  })
+
+  it('dit « au moins » quand une réponse n’a pas de tarif, au lieu de la compter pour zéro', () => {
+    expect(coutDuPassage([{ modele: MODELE_CLAUDE, cout: 0.001 }, { modele: 'claude-autre', cout: null }])).toBe(
+      'au moins 0,0010 $ (un modèle sans tarif connu)',
+    )
+  })
+
+  it('un appel sans réponse ne coûte rien et n’est pas un inconnu', () => {
+    expect(coutDuPassage([{}, { modele: MODELE_CLAUDE, cout: 0.001 }])).toBe('0,0010 $')
+  })
+})
+
+/** Une étape du flux, de son nom à la suivante. */
+const etape = (nom: string) => flux.split('- name: ').find((e) => e.startsWith(nom)) ?? ''
+
+describe('le coût de chaque passage est conservé', () => {
+  const consigner = etape('Consigner le coût')
+
+  it('quel que soit le verdict, dans le résumé et dans le journal', () => {
+    expect(consigner).toContain("if: always() && steps.controle.outputs.etat != ''")
+    expect(consigner).toContain('$GITHUB_STEP_SUMMARY')
+    expect(consigner).toContain('gh issue comment')
+  })
+
+  it('seulement dans un journal écrit par le flux lui-même', () => {
+    // Dépôt public : une issue au même titre, ouverte par un tiers, ne doit
+    // pas recevoir les rapports.
+    expect(consigner).toContain('--author "app/github-actions"')
+  })
+
+  it('le coût d’une réponse est retenu avant qu’on la lise', () => {
+    const code = sansCommentaires(controle)
+    expect(code.indexOf('coutEnDollars(r.model')).toBeGreaterThan(-1)
+    expect(code.indexOf('...facture')).toBeGreaterThan(-1)
+    expect(code).toMatch(/appel = \{ \.\.\.facture, defaut/)
+  })
+
+  it('le message d’une erreur passe par le masque de la clé', () => {
+    expect(sansCommentaires(controle)).toContain('masquerLaCle(')
+  })
+
+  it('sans la clé', () => {
+    expect(consigner).not.toBe('')
+    expect(consigner).not.toContain('ANTHROPIC_API_KEY')
+  })
+})
+
+describe('masquerLaCle', () => {
+  it('retire la clé d’un message, même collée avec un retour à la ligne', () => {
+    const message = 'Headers.append: "Bearer sk-ant-FAUSSE\nSUITE" is an invalid header value.'
+    const masque = masquerLaCle(message, 'sk-ant-FAUSSE\nSUITE')
+    expect(masque).not.toContain('FAUSSE')
+    expect(masque).not.toContain('SUITE')
+    expect(masque).toContain('invalid header value')
+  })
+
+  it('retire aussi ce qui a la forme d’une clé, et laisse le reste', () => {
+    expect(masquerLaCle('refus de sk-ant-api03-abc_DEF', '')).toBe('refus de ***')
+    expect(masquerLaCle('délai dépassé', undefined)).toBe('délai dépassé')
   })
 })

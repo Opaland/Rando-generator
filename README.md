@@ -737,6 +737,8 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   avant chaque appel (`scripts/budget/plafond-ci.mjs`) et, au-delà, refuse
   et ouvre une issue d'alerte. La limite de dépense de la console Anthropic
   reste la dernière ligne.
+  Chaque passage d'« Appels Claude réels » laisse son coût dans son résumé et
+  dans une issue fermée, le journal des coûts (#899).
 - **Tests unitaires du store** (`tests/unit/appStore.test.ts`) : cache de zone,
   forçage, repli sur un cache périmé, séquencement de deux chargements
   concurrents, dédoublonnage à l'import, bornage de la tolérance. Une fabrique
