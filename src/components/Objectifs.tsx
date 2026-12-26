@@ -1,6 +1,7 @@
 import { useAppStore } from '../store/appStore.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
 import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
+import { EmporterLeReste } from './EmporterLeReste.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import styles from './Objectifs.module.css'
 
@@ -130,6 +131,12 @@ export function Objectifs() {
                         et {resume.troncons.length - MAX_AFFICHES} autres
                         tronçons, plus courts.
                       </p>
+                    )}
+                    {resume.troncons.length > 0 && (
+                      <EmporterLeReste
+                        itineraire={itineraire}
+                        samples={matching.samples}
+                      />
                     )}
                   </>
                 )}

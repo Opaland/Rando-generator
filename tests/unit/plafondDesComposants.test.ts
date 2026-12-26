@@ -56,6 +56,8 @@ const PLAFONDS: Record<string, number> = {
   // Une entrée par tiers, et chacun coûte une dizaine de lignes.
   'CeQuiSort.tsx': 110,
   'BoutonObjectif.tsx': 45,
+  // 43 le 26/12 : sorti d'Objectifs.tsx, qui passait son plafond avec lui (#801).
+  'EmporterLeReste.tsx': 50,
   // 95 le 09/11 (91 après la sortie des PDIPR) : redescendu, comme About.tsx.
   'DonneesEtLicences.tsx': 95,
   // Les PDIPR départementaux, sortis de DonneesEtLicences.tsx le 09/11
