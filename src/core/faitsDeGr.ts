@@ -24,9 +24,10 @@ export interface FaitsDeGr {
   ref: string | null
   nom: string | null
   km: number
-  etapes: { etape: number; km: number; couchage: string | null }[]
-  /** `null` : la liste d'Overpass était coupée, le compte serait faux. */
-  pointsDEau: number | null
+  /** `couchage` : `null` si aucun n'est repéré, `nom: null` s'il n'en a pas. */
+  etapes: { etape: number; km: number; couchage: { nom: string | null } | null }[]
+  /** Absent : la liste d'Overpass était coupée, le compte serait faux. */
+  pointsDEau?: number
 }
 
 const unDecimal = (x: number): number => Math.round(x * 10) / 10
@@ -51,15 +52,14 @@ export function faitsDeGr(
     nom: itineraire.name,
     // La longueur que la fiche affiche (#564), pas la somme des échantillons.
     km: unDecimal(itineraire.totalMeters / 1000),
-    etapes: etapes.map((e) => {
-      const nom = e.couchage?.nom ?? null
-      return {
-        etape: e.index,
-        km: unDecimal(e.meters / 1000),
-        couchage: nom === COUCHAGE_SANS_NOM ? null : nom,
-      }
-    }),
-    pointsDEau: eauxCompletes ? eaux.length : null,
+    etapes: etapes.map((e) => ({
+      etape: e.index,
+      km: unDecimal(e.meters / 1000),
+      couchage: e.couchage
+        ? { nom: e.couchage.nom === COUCHAGE_SANS_NOM ? null : e.couchage.nom }
+        : null,
+    })),
+    ...(eauxCompletes ? { pointsDEau: eaux.length } : {}),
   }
 }
 

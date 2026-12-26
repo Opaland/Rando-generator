@@ -36,7 +36,7 @@ describe('faitsDeGr', () => {
     const faits = faitsDeGr(gr(60_000), [poi('hut', 18_000, 'Refuge de l’Ortu')])
     expect(faits?.ref).toBe('GR 20')
     expect(faits?.etapes).toHaveLength(3)
-    expect(faits?.etapes[0]).toEqual({ etape: 1, km: 18, couchage: 'Refuge de l’Ortu' })
+    expect(faits?.etapes[0]).toEqual({ etape: 1, km: 18, couchage: { nom: 'Refuge de l’Ortu' } })
     expect(faits?.etapes[1]?.couchage).toBeNull()
     expect(faits?.km).toBeCloseTo(60, 0)
   })
@@ -53,8 +53,11 @@ describe('faitsDeGr', () => {
     expect(faitsDeGr(court, [])?.km).toBe(57.4)
   })
 
-  it('ne nomme pas un couchage sans nom', () => {
-    expect(faitsDeGr(gr(60_000), [poi('hut', 18_000)])?.etapes[0]?.couchage).toBeNull()
+  // « Aucun repéré » (null) et « un abri sans nom » sont des faits opposés.
+  it('distingue un couchage sans nom d’une étape sans couchage', () => {
+    const faits = faitsDeGr(gr(60_000), [poi('hut', 18_000)])
+    expect(faits?.etapes[0]?.couchage).toEqual({ nom: null })
+    expect(faits?.etapes[1]?.couchage).toBeNull()
   })
 
   it('rend null pour un itinéraire trop court pour avoir des étapes', () => {
@@ -72,6 +75,8 @@ describe('la consigne et la requête d’un GR', () => {
   it('la consigne reprend les règles des nombres et interdit de dire qu’il manque un couchage', () => {
     expect(CONSIGNE_GR).toContain('Règles absolues')
     expect(CONSIGNE_GR).toContain('couchage à null')
+    expect(CONSIGNE_GR).toContain('nom à null')
+    expect(CONSIGNE_GR).toContain('Sans champ pointsDEau')
   })
   it('interroge la relation par son identifiant, avec les tags des chemins', () => {
     const q = buildRelationQuery(12484370)
@@ -115,7 +120,8 @@ describe('candidatDeGr', () => {
     const autresPleins = { elements: [refuge(1), ...Array.from({ length: 400 }, (_, i) => eau(i))] }
     const c = candidatDeGr(relation, autresPleins, '2026-12-26T00:00:00Z')
     expect(c.candidat).not.toBeNull()
-    expect((c.candidat?.faits as { pointsDEau: number | null }).pointsDEau).toBeNull()
+    // Retiré, pas mis à null : rien à mal interpréter.
+    expect(c.candidat?.faits).not.toHaveProperty('pointsDEau')
   })
 
   it.each([
