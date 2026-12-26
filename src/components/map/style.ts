@@ -180,6 +180,7 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
         attribution,
       },
       pdipr: { type: 'geojson', data: emptyCollection() },
+      'pdipr-parcouru': { type: 'geojson', data: emptyCollection() },
       trails: { type: 'geojson', data: emptyCollection() },
       'trails-done': { type: 'geojson', data: emptyCollection() },
       'trails-declares': { type: 'geojson', data: emptyCollection() },
@@ -196,7 +197,8 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
       {
         /*
           Le réseau balisé du Département (PDIPR, #87) : un fond, pas des
-          itinéraires — ni pourcentage, ni appariement, ni clic.
+          itinéraires — ni nom, ni fiche, ni clic. Ce que les traces en ont
+          parcouru se compte à part et se peint juste au-dessus (#909).
 
           Posé juste au-dessus du fond de carte et sous tout le reste : là où
           un tracé OSM le recouvre, c'est le tracé suivi qu'on doit voir.
@@ -220,6 +222,33 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
           'line-color': GRIS_VERT,
           'line-width': largeurParZoom(1.5, 3),
           'line-opacity': 0.85,
+        },
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+      },
+      {
+        /*
+          Ce que les traces ont parcouru du réseau du Département (#909).
+
+          Même convention que `trails-base` et `trails-done` : le parcouru
+          est le trait le plus épais et le plus opaque. L'encre plutôt que
+          GRIS_VERT, parce qu'à 3 px et 0,85 d'opacité le fond est déjà
+          presque aussi fort qu'un trait de 4 px de la même teinte : le
+          parcouru ne s'en détachait pas. ENCRE est la couleur des traces
+          importées, posées par-dessus en pointillé : un pointillé seul dit
+          « j'y suis passé », un trait plein dessous dit « et c'était un
+          chemin balisé ». Choix de présentation, tranché au jugement (§2) ;
+          aucune couleur neuve (#335).
+
+          Sous les tracés OSM, comme le fond : là où un itinéraire compté
+          passe au même endroit, c'est lui qu'on doit voir.
+        */
+        id: 'pdipr-parcouru',
+        type: 'line',
+        source: 'pdipr-parcouru',
+        paint: {
+          'line-color': ENCRE,
+          'line-width': largeurParZoom(3, 4),
+          'line-opacity': 0.95,
         },
         layout: { 'line-cap': 'round', 'line-join': 'round' },
       },

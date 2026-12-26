@@ -108,6 +108,17 @@ export const CONSIGNE_QUESTIONS = [
   'Forme : une à quatre phrases, au vouvoiement, sans titre, sans liste, sans mise en forme.',
 ].join('\n')
 
+/** La consigne du découpage d'un GR (`faitsDeGr`, textes de la nuit, #796). */
+export const CONSIGNE_GR = [
+  'Tu écris, en français, quelques phrases sur un itinéraire de grande randonnée, à partir de son découpage en étapes fourni en JSON : où dormir, les étapes les plus longues, les points d’eau.',
+  ...REGLES,
+  '- Un couchage à null veut dire qu’aucun n’a été repéré près de cette fin d’étape : n’écris jamais qu’il n’y en a pas.',
+  '- Un couchage avec nom à null existe mais n’a pas de nom : tu peux dire qu’on y trouve un abri, sans le nommer.',
+  '- Sans champ pointsDEau, le compte manque : ne dis rien de l’eau, et surtout pas qu’il n’y en a pas.',
+  '- Ces étapes sont calculées, ce ne sont pas celles d’un topo-guide : ne le laisse pas croire.',
+  'Forme : trois à cinq phrases, au vouvoiement, sans titre, sans liste, sans mise en forme. Ton sobre.',
+].join('\n')
+
 /** Le message envoyé : les faits, et rien d'autre. */
 export function messageDesFaits(faits: unknown): string {
   return `Faits (JSON) :\n${JSON.stringify(faits, null, 1)}`

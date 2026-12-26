@@ -138,37 +138,41 @@ function escapeXml(text: string): string {
     .replace(/'/g, '&apos;')
 }
 
-/** Construit un document GPX 1.1 à partir d'une polyligne. */
-export function buildGpxDocument(options: GpxExportOptions): string {
-  const { name, coords, attribution, createdAt } = options
-  if (coords.length === 0) {
-    throw new Error('Impossible d’exporter un itinéraire sans aucun point.')
-  }
+/** Un point de trace, avec son horaire quand il en a un. */
+function pointDeTrace([lon, lat]: LonLat, instant?: string | null): string {
+  // Schéma GPX 1.1 : à l'intérieur de <trkpt>, <time> vient après <ele>
+  // (absent ici, aucun point de trace ne porte d'altitude).
+  const balise = instant
+    ? `\n        <time>${escapeXml(instant)}</time>\n      `
+    : ''
+  return `      <trkpt lat="${lat.toFixed(7)}" lon="${lon.toFixed(7)}">${balise}</trkpt>`
+}
 
-  const safeName = escapeXml(name.trim() || 'Itinéraire')
-  const points = coords
-    .map(([lon, lat], i) => {
-      // Schéma GPX 1.1 : à l'intérieur de <trkpt>, <time> vient après <ele>
-      // (absent ici, aucun point de trace ne porte d'altitude).
-      const instant = options.pointTimes?.[i]
-      const balise = instant
-        ? `\n        <time>${escapeXml(instant)}</time>\n      `
-        : ''
-      return `      <trkpt lat="${lat.toFixed(7)}" lon="${lon.toFixed(7)}">${balise}</trkpt>`
-    })
-  // Un <trkseg> par tronçon : la coupure d'une pause survit à l'export, et
-  // l'application qui relira le fichier ne reliera pas ce qu'on n'a pas
-  // marché (#560).
-  const segments = tranchesDe({
-    points: coords,
-    ...(options.debutsDeSegment && { debutsDeSegment: options.debutsDeSegment }),
-  })
-    .map(
-      ([debut, fin]) =>
-        `    <trkseg>\n${points.slice(debut, fin).join('\n')}\n    </trkseg>`,
-    )
+/** Une `<trk>` : un nom déjà échappé, et ses tronçons. */
+function trace(nomEchappe: string, segments: string[][]): string {
+  const corps = segments
+    .map((points) => `    <trkseg>\n${points.join('\n')}\n    </trkseg>`)
     .join('\n')
+  return `  <trk>
+    <name>${nomEchappe}</name>
+${corps}
+  </trk>`
+}
 
+/**
+ * L'enveloppe d'un document GPX 1.1 : une seule, pour l'export d'un
+ * itinéraire comme pour celui de ce qu'il en reste (#801). L'ordre des
+ * éléments y est une règle du schéma, et deux enveloppes écrites à la main
+ * finiraient par ne plus la dire pareil (§4ter).
+ */
+function documentGpx(parties: {
+  nomEchappe: string
+  attribution: GpxAttribution | null
+  createdAt: string
+  waypoints?: GpxWaypoint[] | undefined
+  traces: string[]
+}): string {
+  const { nomEchappe, attribution, createdAt } = parties
   // L'ordre des éléments de <metadata> est imposé par le schéma GPX 1.1 :
   // name, desc, author, copyright, link, time…
   const copyright = attribution
@@ -182,7 +186,7 @@ export function buildGpxDocument(options: GpxExportOptions): string {
     fichier qui l'enfreint est refusé par certaines montres — sans message,
     ce qui est le pire des cas sur le terrain.
   */
-  const reperes = (options.waypoints ?? [])
+  const reperes = (parties.waypoints ?? [])
     .map(
       (w) =>
         `  <wpt lat="${w.lat.toFixed(7)}" lon="${w.lon.toFixed(7)}">
@@ -195,15 +199,83 @@ export function buildGpxDocument(options: GpxExportOptions): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Sentiers" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
-    <name>${safeName}</name>
+    <name>${nomEchappe}</name>
 ${copyright}    <time>${escapeXml(createdAt)}</time>
   </metadata>
-${blocReperes}  <trk>
-    <name>${safeName}</name>
-${segments}
-  </trk>
+${blocReperes}${parties.traces.join('\n')}
 </gpx>
 `
+}
+
+/** Construit un document GPX 1.1 à partir d'une polyligne. */
+export function buildGpxDocument(options: GpxExportOptions): string {
+  const { name, coords, attribution, createdAt } = options
+  if (coords.length === 0) {
+    throw new Error('Impossible d’exporter un itinéraire sans aucun point.')
+  }
+
+  const safeName = escapeXml(name.trim() || 'Itinéraire')
+  const points = coords.map((point, i) => pointDeTrace(point, options.pointTimes?.[i]))
+  // Un <trkseg> par tronçon : la coupure d'une pause survit à l'export, et
+  // l'application qui relira le fichier ne reliera pas ce qu'on n'a pas
+  // marché (#560).
+  const segments = tranchesDe({
+    points: coords,
+    ...(options.debutsDeSegment && { debutsDeSegment: options.debutsDeSegment }),
+  }).map(([debut, fin]) => points.slice(debut, fin))
+
+  return documentGpx({
+    nomEchappe: safeName,
+    attribution,
+    createdAt,
+    waypoints: options.waypoints,
+    traces: [trace(safeName, segments)],
+  })
+}
+
+interface GpxDuResteOptions {
+  /** Le nom de l'itinéraire dont il reste quelque chose. */
+  name: string
+  /** Les portions non parcourues (`portionsRestantes`, core/objectifs.ts). */
+  portions: LonLat[][]
+  attribution: GpxAttribution | null
+  /** Horodatage ISO — injecté pour garder la fonction pure. */
+  createdAt: string
+}
+
+/**
+ * Ce qu'il reste d'un objectif, à emporter (#801).
+ *
+ * **Une `<trk>` par portion**, et non un `<trkseg>` : une montre présente
+ * chaque trace comme un parcours qu'on choisit, là où elle relierait ou
+ * confondrait les tronçons d'une trace unique. Chaque portion est un bout de
+ * chemin qu'on va marcher séparément — souvent pas le même jour.
+ *
+ * L'attribution est celle de l'itinéraire : ce fichier en est un extrait, et
+ * il circulera hors de l'application comme l'autre.
+ */
+export function gpxDuReste(options: GpxDuResteOptions): string {
+  // Un point seul ne se marche pas, et certaines montres refusent une trace
+  // qui n'en a qu'un.
+  const portions = options.portions.filter((portion) => portion.length >= 2)
+  if (portions.length === 0) {
+    throw new Error('Il ne reste rien à emporter sur cet itinéraire.')
+  }
+  const nom = options.name.trim() || 'Itinéraire'
+  const ensemble = escapeXml(`${nom} — reste à parcourir`)
+  return documentGpx({
+    nomEchappe: ensemble,
+    attribution: options.attribution,
+    createdAt: options.createdAt,
+    traces: portions.map((portion, rang) =>
+      trace(
+        portions.length === 1
+          ? ensemble
+          : escapeXml(`${nom} — reste ${rang + 1}/${portions.length}`),
+        [portion.map((point) => pointDeTrace(point))],
+      ),
+    ),
+  })
 }
 
 /**

@@ -401,7 +401,7 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     « D20 », « L12 variante »…), perdus à la préparation ; aucun champ de
     diffusion. Les métadonnées du fichier (2016) avertissent : « qualité très
     moyenne, à utiliser avec précaution » — le réseau n'est qu'un fond,
-    montré et jamais compté ; l'avertissement est dit à Cédric.
+    montré, hors du pourcentage de la zone (#909 le compte à part) ; l'avertissement est dit à Cédric.
   */
   loiret: {
     fichier: 'data/pdipr-loiret.json',
@@ -469,9 +469,11 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     Le Gard depuis le 16/12 : trois jeux du Département réunis — 59 PR,
     6 GR de Pays, 26 GR —, 91 itinéraires nommés en 953 lignes. Comme ceux du
     Puy-de-Dôme, leur nom ne survit pas à la préparation : ils sont dessinés
-    en fond, pas comptés. Les GR y figurent aussi, alors qu'OpenStreetMap en
+    en fond, hors du pourcentage de la zone. Les GR y figurent aussi, alors qu'OpenStreetMap en
     a sans doute une bonne part : le doublon visuel est celui de l'Isère et
-    de la Haute-Savoie, et ne compte rien.
+    de la Haute-Savoie, hors du pourcentage de la zone. Deux itinéraires du
+    jeu qui partagent un chemin ne le font compter qu'une fois
+    (`reseauParcouru.ts`).
   */
   gard: {
     fichier: 'data/pdipr-gard.json',
@@ -486,7 +488,7 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     #881), et 844 liaisons entre boucles (« Liaison PDIPR ») —, 2 959
     lignes. Aucun champ de diffusion ni de classement. Presque toutes
     nommées à la source (3 boucles et 13 liaisons sans nom), dessinées sans
-    leur nom, pas comptées.
+    leur nom, hors du pourcentage de la zone.
   */
   dordogne: {
     fichier: 'data/pdipr-dordogne.json',
