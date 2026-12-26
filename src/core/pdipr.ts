@@ -8,6 +8,7 @@ import {
   DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_DOUBS,
+  DEPARTEMENT_FINISTERE,
   DEPARTEMENT_EURE_ET_LOIR,
   DEPARTEMENT_GARD,
   DEPARTEMENT_HAUTS_DE_SEINE,
@@ -234,6 +235,15 @@ const EMPRISE_DORDOGNE: Emprise = { ouest: -0.07, est: 1.52, sud: 44.53, nord: 4
 const EMPRISE_COTES_D_ARMOR: Emprise = { ouest: -3.74, est: -1.85, sud: 48.03, nord: 48.92 }
 
 /**
+ * L'emprise du Finistère, à environ 5 km près.
+ *
+ * Mesurée le 25/12 sur la couche `cd29:pdipr_29` demandée en Lambert-93 puis
+ * reprojetée : les 553 lignes s'étendent de −4,966 à −3,398° E et de 47,763 à
+ * 48,750° N, toutes valides. Garde, pas filtre.
+ */
+const EMPRISE_FINISTERE: Emprise = { ouest: -5.04, est: -3.33, sud: 47.72, nord: 48.8 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -269,7 +279,7 @@ interface JeuPdipr {
  * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12 ;
  * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12 ; le
  * Gard depuis le 16/12 ; la Dordogne depuis le 21/12 ; les Côtes-d'Armor
- * depuis le 22/12.
+ * depuis le 22/12 ; le Finistère depuis le 25/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -499,6 +509,17 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-cotes-d-armor.json',
     emprise: EMPRISE_COTES_D_ARMOR,
     credit: DEPARTEMENT_COTES_D_ARMOR,
+  },
+  /*
+    Le Finistère depuis le 25/12 : 430 tronçons en 553 lignes — GR, PR,
+    anciennes voies ferrées et canal de Nantes à Brest, dit la fiche, sans
+    attribut pour les distinguer (un identifiant et une longueur). Aucun champ
+    de diffusion : tout est montré.
+  */
+  finistere: {
+    fichier: 'data/pdipr-finistere.json',
+    emprise: EMPRISE_FINISTERE,
+    credit: DEPARTEMENT_FINISTERE,
   },
 }
 
