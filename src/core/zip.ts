@@ -243,10 +243,41 @@ const EXTENSIONS_TRACE = ['.gpx', '.fit', '.tcx', '.gpx.gz', '.tcx.gz', '.fit.gz
  * erreur d'import : ce sont des fichiers qui ne nous concernent pas.
  */
 export function entreesDeTrace(entries: ZipEntry[]): ZipEntry[] {
+  const racine = racineDUnExportStrava(entries)
   return entries.filter((entry) => {
     const nom = entry.name.toLowerCase()
     if (nom.endsWith('/')) return false
     if (nom.startsWith('__macosx/') || nom.includes('/._')) return false
+    if (racine !== null && nom.startsWith(`${racine}routes/`)) return false
     return EXTENSIONS_TRACE.some((extension) => nom.endsWith(extension))
   })
+}
+
+/**
+ * Le dossier d'un export de compte Strava dans l'archive, en minuscules et
+ * avec sa barre finale — vide quand l'export est à la racine —, ou `null` si
+ * l'archive n'en est pas un.
+ *
+ * Un export se reconnaît à `activities.csv` **et** au dossier `activities/`
+ * à côté de lui. Les deux, parce que « routes » est un nom ordinaire : dans
+ * une archive faite à la main, quelqu'un y range peut-être ses sorties. Et à
+ * n'importe quelle profondeur : rezippé depuis le Finder, l'export descend
+ * d'un cran sous un dossier racine.
+ *
+ * Dans un tel export, `routes/` contient les parcours **planifiés** — tracés
+ * à l'avance, jamais marchés. Importés, ils créditaient des sentiers où
+ * personne n'était passé (#910).
+ *
+ * Reconnu à sa structure, lue sur un export reconstitué le 26/12 ; à
+ * confirmer sur un vrai export, dont ce code n'a pas vu d'exemplaire.
+ */
+export function racineDUnExportStrava(entries: ZipEntry[]): string | null {
+  const noms = entries.map((entry) => entry.name.toLowerCase())
+  const racines = noms
+    .filter((nom) => nom === 'activities.csv' || nom.endsWith('/activities.csv'))
+    .map((nom) => nom.slice(0, -'activities.csv'.length))
+    .filter((racine) => noms.some((nom) => nom.startsWith(`${racine}activities/`)))
+    // La moins profonde : un export rangé dans un autre ne décide pas pour lui.
+    .sort((a, b) => a.length - b.length)
+  return racines[0] ?? null
 }

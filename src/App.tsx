@@ -561,7 +561,11 @@ function App() {
               )}
             {sections.tableauDeBord && visible('tableauDeBord') && (
               <Ancre section="tableauDeBord">
-                <Dashboard />
+                <Dashboard
+                  onAjouterDesSorties={() => {
+                    changerDOnglet('sorties')
+                  }}
+                />
               </Ancre>
             )}
             {sections.objectifs && visible('objectifs') && (

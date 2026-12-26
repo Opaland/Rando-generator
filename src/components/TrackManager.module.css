@@ -169,9 +169,15 @@
 
 .filename {
   font-weight: 600;
+  /* Deux lignes, puis coupé : un nom venu de Strava est une phrase, et sur
+     une seule ligne un téléphone n'en montrait que vingt caractères (#910).
+     Deux et non trois : tranché au jugement, pour garder la ligne courte. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .itemMeta {
