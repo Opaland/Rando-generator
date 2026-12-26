@@ -28,6 +28,25 @@ export interface TexteDeNuit extends Candidat {
   version: number
 }
 
+/**
+ * Un texte écrit puis écarté (nombre inventé, réponse coupée, refus). Sans
+ * cette trace, l'objet restait « à écrire » et était repayé chaque nuit.
+ */
+export interface TexteRefuse extends Candidat {
+  refuse: true
+  modele: string
+  cout: number | null
+  date: string
+  version: number
+}
+
+export function entreeDeRefus(
+  candidat: Candidat,
+  meta: Pick<TexteRefuse, 'modele' | 'cout' | 'date' | 'version'>,
+): TexteRefuse {
+  return { ...candidat, ...meta, refuse: true }
+}
+
 /** Le journal des dépenses : un jour UTC, et ce qu'il a coûté. */
 export interface JournalDeDepense {
   jour: string
@@ -56,7 +75,7 @@ export function jsonStable(valeur: unknown): string {
  */
 export function aEcrire(
   candidats: readonly Candidat[],
-  existants: Readonly<Record<string, TexteDeNuit | undefined>>,
+  existants: Readonly<Record<string, TexteDeNuit | TexteRefuse | undefined>>,
   version: number,
 ): Candidat[] {
   return candidats.filter((c) => {
