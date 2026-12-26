@@ -36,6 +36,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 #### Bugs corrigés
 
 - Points d'intérêt : les couchages sont demandés à part (#906).
+- Export Strava : les parcours planifiés du dossier `routes/` ne sont plus
+  importés comme des sorties (#910, première partie).
 
 #### Nouveautés — technical enablers
 
