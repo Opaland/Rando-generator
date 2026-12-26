@@ -210,7 +210,7 @@ Dans l'ordre, un lot = une PR. Les tailles sont au jugé.
 
 | Rang | Lot | Pourquoi maintenant | Attend Cédric ? |
 | ---- | --- | ------------------- | --------------- |
-| 1 | Réseau du Département compté à part (#909) | livré, PR ouverte | relecture |
+| 1 | Réseau du Département compté à part (#909) | fusionné le 26/12 (#917) | la question 1 |
 | 2 | Accueil : promesse, deux boutons, chemin « je viens de Strava » (#914) | premier contact, préalable aux séances | les textes |
 | 3 | Archive : sport, nom et date lus ; parcours planifiés ignorés (#910) | rend l'import utilisable sans tri à la main | non |
 | 4 | Palmarès et « bouclés » limités aux itinéraires nommés (#911) | le tableau de bord récompense des miettes | la règle |
