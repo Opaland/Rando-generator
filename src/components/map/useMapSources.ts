@@ -14,6 +14,7 @@ import {
   chargerReseauDeFond,
   useReseauDeFond,
 } from '../../store/reseauDeFond.ts'
+import { useFondParcouru } from '../../store/comptageDuFond.ts'
 import { poserUneSourceCreditee } from './sourceCreditee.ts'
 import { creditDesTracesPeints } from '../../lib/attribution.ts'
 
@@ -92,7 +93,7 @@ const SOURCES_DONNEES = [
 const SOURCES_DESSIN = ['draw', 'draw-points'] as const
 const SOURCES_POSITION = ['user-position'] as const
 const SOURCES_REPERE = ['elevation-hover'] as const
-const SOURCES_FOND = ['pdipr'] as const
+const SOURCES_FOND = ['pdipr', 'pdipr-parcouru'] as const
 
 export function useMapSources(
   mapRef: RefObject<MaplibreMap | null>,
@@ -115,6 +116,7 @@ export function useMapSources(
   const zoneKey = useAppStore((s) => s.zoneKey)
   const reseauDeFond = useReseauDeFond((s) => s.reseau)
   const creditDuFond = useReseauDeFond((s) => s.attribution)
+  const fondParcouru = useFondParcouru((s) => s.parcouru)
   /*
     Les réseaux repliés ne sont pas dessinés (#322).
 
@@ -333,4 +335,17 @@ export function useMapSources(
     }
     return appliquerQuandPret(map, SOURCES_FOND, apply)
   }, [mapRef, reseauDeFond, creditDuFond, ready, styleEpoch])
+
+  // Ce que les traces ont parcouru de ce réseau (#909).
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const apply = () => {
+      void map.getSource<GeoJSONSource>('pdipr-parcouru')?.setData(fondParcouru)
+      // Témoin pour les e2e, comme `__sentiersReseauDeFond`.
+      ;(window as { __sentiersFondParcouru?: number }).__sentiersFondParcouru =
+        fondParcouru.features.length
+    }
+    return appliquerQuandPret(map, SOURCES_FOND, apply)
+  }, [mapRef, fondParcouru, ready, styleEpoch])
 }

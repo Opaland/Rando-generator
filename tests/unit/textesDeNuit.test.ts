@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   PLAFOND_DOLLARS_JOUR,
   aEcrire,
+  entreeDeRefus,
+  textesConserves,
   depenseDuJour,
   fichierPubliable,
   ajouterDepense,
@@ -164,5 +166,41 @@ describe('texteAMontrer', () => {
     expect(texteAMontrer(null, 'a', { km: 12 })).toBeNull()
     expect(texteAMontrer({ cle: 'a', texte: 12, sources: ['s'] }, 'a', { km: 12 })).toBeNull()
     expect(texteAMontrer({ cle: 'a', texte: 'ok', sources: 's' }, 'a', { km: 12 })).toBeNull()
+  })
+})
+
+describe('entreeDeRefus', () => {
+  const candidat = { cle: '7', faits: { km: 60 }, sources: ['© OpenStreetMap'] }
+
+  it('un texte refusé est mémorisé : il n’est pas repayé tant que rien ne change', () => {
+    const entree = entreeDeRefus(candidat, { modele: 'm', cout: 0.03, date: '2026-12-25', version: 1 })
+    expect(aEcrire([candidat], { '7': entree }, 1)).toEqual([])
+    expect(aEcrire([candidat], { '7': entree }, 2)).toHaveLength(1)
+    expect(aEcrire([{ ...candidat, faits: { km: 61 } }], { '7': entree }, 1)).toHaveLength(1)
+  })
+
+  it('et il ne se montre jamais', () => {
+    const entree = entreeDeRefus(candidat, { modele: 'm', cout: 0.03, date: '2026-12-25', version: 1 })
+    expect(texteAMontrer(entree, '7', candidat.faits)).toBeNull()
+  })
+})
+
+describe('textesConserves', () => {
+  const entree = (cle: string) => entreeDeRefus({ cle, faits: {}, sources: ['x'] }, { modele: 'm', cout: 0, date: 'd', version: 1 })
+  const existants = { '1': entree('1'), '2': entree('2'), '3': entree('3') }
+  const candidats = [{ cle: '1', faits: {}, sources: ['x'] }]
+
+  // Une panne sur une relation parmi quatre effaçait son texte publié, repayé
+  // la nuit suivante.
+  it('garde le texte d’un objet déclaré mais non calculé cette nuit', () => {
+    expect(Object.keys(textesConserves(candidats, existants, ['1', '2']))).toEqual(['1', '2'])
+  })
+
+  it('laisse partir un objet retiré de la liste', () => {
+    expect(textesConserves(candidats, existants, ['1', '2'])).not.toHaveProperty('3')
+  })
+
+  it('sans liste déclarée, ne garde que les candidats', () => {
+    expect(Object.keys(textesConserves(candidats, existants))).toEqual(['1'])
   })
 })

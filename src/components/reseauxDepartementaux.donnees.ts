@@ -15,7 +15,7 @@ import type { CreditDepartemental } from './ReseauxDepartementaux.tsx'
 
 /**
  * Les départements dont le réseau se dit, dans « Données et licences », par
- * la même phrase : dessiné en fond, sans nom, sans compter. Une ligne par
+ * la même phrase : dessiné en fond, sans nom, hors du pourcentage de la zone. Une ligne par
  * département plutôt qu'un `<li>` recopié.
  *
  * Sortie du composant le 10/12 : chaque département y ajoutait un import et

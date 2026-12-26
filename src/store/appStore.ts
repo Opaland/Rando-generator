@@ -64,6 +64,7 @@ import {
 } from './trancheTrace.ts'
 import { poisDeZoneVides, reponseEncoreValable } from './poisDeZone.ts'
 import { apparierReseauEtPersos } from './apparierReseauEtPersos.ts'
+import { apparierLaProgression } from './comptageDuFond.ts'
 import {
   FICHE_FERMEE,
   trancheFiche,
@@ -444,7 +445,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     const { trackPoints, trackTimes, coupures } =
       assemblerPourLAppariement(tracks)
     const computedAt = new Date().toISOString()
-    const { result, customResult } = await apparierReseauEtPersos({
+    const { result, customResult } = await apparierLaProgression({
       itineraries,
       customItineraries,
       trackPoints,
