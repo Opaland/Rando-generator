@@ -82,6 +82,8 @@ _Rien pour l'instant._
 - Enregistrement : un signal GPS perdu un instant ne met plus la sortie en
   pause ; seule la localisation refusée l'arrête, et l'alerte s'amène à
   l'écran (#913).
+- Enregistrement : le retour du signal ou une pause n'effacent plus que
+  l'alerte de signal perdu — « sortie non rangée » reste affichée (#954).
 
 #### Nouveautés — technical enablers
 
