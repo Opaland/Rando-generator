@@ -382,6 +382,12 @@ export function buildRefQuery(ref: string): string {
     // Injecté après l'échappement, parce que c'est de la syntaxe voulue :
     // l'espace de « GR 20 » devient optionnel, pour trouver « GR20 ».
     .replace(/\s+/g, ' ?')
+    // Et l'espace **omis** l'est aussi : « GR34 » doit trouver « GR 34 »,
+    // qui est l'écriture d'OpenStreetMap. La réciproque seule laissait
+    // attendre 48 s pour répondre « aucun itinéraire » (parcours de Yann,
+    // 26/12). Seule la frontière lettre → chiffre est desserrée : c'est là
+    // que le balisage met son espace, et « 34A » reste « 34A ».
+    .replace(/(\p{L})(?=\d)/gu, '$1 ?')
   const escaped = echapperQL(litteral)
   return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
 area["ISO3166-1"="FR"]["admin_level"="2"]->.fr;
