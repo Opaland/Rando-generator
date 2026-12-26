@@ -16,6 +16,7 @@ import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
 import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
 import jeuFinistere from '../../public/data/pdipr-finistere.json?raw'
+import jeuPasDeCalais from '../../public/data/pdipr-pas-de-calais.json?raw'
 import jeuGard from '../../public/data/pdipr-gard.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
@@ -870,5 +871,28 @@ describe('le jeu embarqué du Finistère', () => {
     expect(brut.source).toMatch(
       /Source : Conseil départemental du Finistère - 02\/02\/2024.*Licence Ouverte 2\.0/,
     )
+  })
+})
+
+describe('le jeu embarqué du Pas-de-Calais', () => {
+  /*
+    Le shapefile Lambert-93 de la copie Madada (LO 1.0), le 26/12 : 7 144
+    lignes, anciens tracés compris tant que Cédric n'a pas tranché (#960).
+  */
+  const brut = JSON.parse(jeuPasDeCalais) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => parseReseauPdipr(brut, jeuPdiprPour('pas-de-calais')!.emprise)
+
+  it('se lit en lignes : les 7 144 du fichier, sans en écarter', () => {
+    expect(lire().features).toHaveLength(7144)
+    expect(
+      brut.features.reduce((total, f) => total + f.geometry.coordinates.length, 0),
+    ).toBe(7144)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département du Pas-de-Calais.*Licence Ouverte 1\.0/)
   })
 })

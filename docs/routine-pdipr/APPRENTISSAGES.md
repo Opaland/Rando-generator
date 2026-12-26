@@ -328,3 +328,8 @@ ne s'efface pas (CLAUDE.md §4bis).
   5 m) → pour un WFS, regarder les décimales ; demander le Lambert-93 natif
   (`projection: "Lambert-93"`) et recouper avec la couche WGS84 : un écart de
   plusieurs mètres n'est pas une « reprojection », c'est une cause à trouver.
+- 2026-12-26 — Pas-de-Calais — j'ai lu les champs codés mais pas le champ de
+  texte libre (`OBSERVATIO`), qui disait le sens : 425 km d'anciens tracés →
+  lire les valeurs de **tous** les champs, texte libre compris, avant
+  d'embarquer ; et depuis #917 un réseau de fond est compté à part : ne plus
+  écrire « rien n'est compté ».
