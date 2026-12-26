@@ -96,7 +96,7 @@ export function ItineraryCard() {
           openItineraryDetail(itin.osmRelationId)
         }}
       >
-        Voir le détail (altimétrie, points d’intérêt) →
+        Voir la fiche&nbsp;: altitude, points d’intérêt, imprimer, emporter →
       </button>
     </aside>
   )
