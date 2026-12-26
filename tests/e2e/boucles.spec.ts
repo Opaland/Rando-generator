@@ -24,7 +24,7 @@ test('la zone Rhône fusionne les boucles locales open data (réseau Boucle)', a
   const list = page.getByTestId('itinerary-list')
   await expect(list).toContainText('Les Vallons de la Beffe')
 
-  // Ouvrir la fiche détail depuis la liste puis le lien « Voir le détail » :
+  // Ouvrir la fiche détail depuis la liste puis le lien « Voir la fiche » :
   // les infos pratiques open data (commune, difficulté, source) s'affichent.
   await list.getByRole('button', { name: /Les Vallons de la Beffe/ }).click()
   // Le lien annonce ce que la fiche permet, pas seulement ce qu'elle dit (#770).
