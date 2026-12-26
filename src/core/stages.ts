@@ -268,6 +268,9 @@ export function calerSurCouchages(
   return calees
 }
 
+/** Le nom écrit à la place d'un couchage qu'OpenStreetMap ne nomme pas. */
+export const COUCHAGE_SANS_NOM = 'Couchage'
+
 /**
  * Les endroits où l'on dort le long d'un tracé, dans l'ordre du parcours.
  *
@@ -303,7 +306,7 @@ export function couchagesLeLongDuTrace(
       }
     }
     couchages.push({
-      nom: poi.name ?? 'Couchage',
+      nom: poi.name ?? COUCHAGE_SANS_NOM,
       metresLeLongDuTrace: cumul[meilleurIndex] ?? 0,
       detourMetres: meilleureDistance * 2,
     })

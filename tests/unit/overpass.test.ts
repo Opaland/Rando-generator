@@ -1215,6 +1215,24 @@ describe('ce que le chemin de la limitation ne gardait pas (#406)', () => {
   })
 
   /*
+    Un délai de seize heures s'affichait « Réessayez dans 958 minutes » —
+    vu le 26/12 par deux parcours de personas, avec 329 minutes à l'autre.
+    Au-delà de l'heure, on parle en heures : personne ne divise par soixante
+    devant un message d'erreur.
+  */
+  it('dit en heures un délai de plus d’une heure', async () => {
+    const seizeHeures = vi.fn().mockResolvedValue(limite429(String(958 * 60)))
+    expect(await motDeLerreur(seizeHeures)).toContain('Réessayez dans 15\u00a0h\u00a058.')
+    const uneHeure = vi.fn().mockResolvedValue(limite429('3600'))
+    expect(await motDeLerreur(uneHeure)).toContain('Réessayez dans 1\u00a0h.')
+    const sousLHeure = vi.fn().mockResolvedValue(limite429('3540'))
+    expect(await motDeLerreur(sousLHeure)).toContain('Réessayez dans 59 minutes.')
+    // Arrondi vers le haut, comme les minutes : 3 601 s font 1 h 01, pas 1 h.
+    const justeApres = vi.fn().mockResolvedValue(limite429('3601'))
+    expect(await motDeLerreur(justeApres)).toContain('Réessayez dans 1\u00a0h\u00a001.')
+  })
+
+  /*
     Deux miroirs qui limitent ne disent pas forcément la même attente. On
     retient **la plus courte** : c'est celle qui permet de réessayer le plus
     tôt, et annoncer la plus longue ferait attendre pour rien.

@@ -131,7 +131,7 @@ par le CLI Playwright.
    altimétrique, le MNT de l'IGN ne la couvre pas — la fiche le dit). En
    **Isère**, le réseau balisé du Département (PDIPR) s'ajoute en fond, en
    gris : ses tronçons n'ont ni nom ni numéro, ils se voient mais ne se
-   suivent pas et ne comptent dans aucun pourcentage — et ceux de
+   suivent pas et ne comptent pas dans le pourcentage de la zone — et ceux de
    Grenoble-Alpes Métropole manquent, l'export publié les plaçant au large
    de l'Afrique. Dans l'**Ain**, les 480 boucles que le Département publie
    comme diffusables s'y ajoutent de même : elles ont un nom, mais 81
@@ -140,7 +140,7 @@ par le CLI Playwright.
    **Rhône**, le réseau balisé du Département (PDIPR, réseau touristique et
    réserve) s'ajoute de même, en tronçons sans nom. Dans le **Puy-de-Dôme**,
    les 442 itinéraires du Département s'y ajoutent comme les boucles de
-   l'Ain, dessinés sans leur nom et pas comptés (317 sont déjà couverts à
+   l'Ain, dessinés sans leur nom et hors du pourcentage de la zone (317 sont déjà couverts à
    ≥ 80 % par OpenStreetMap, mesuré le 10/11). En **Haute-Savoie**, le
    réseau balisé du Département s'ajoute de même, en tronçons dessinés sans
    le nom de leur itinéraire ; en **Savoie** aussi, en lignes sans nom, et
@@ -157,7 +157,12 @@ par le CLI Playwright.
    plan, sans leur nom ; dans les **Côtes-d'Armor**, les 572 itinéraires
    inscrits (pédestres, équestres, VTT, vélo, trail, « accessible à tous »),
    sans leur nom ; dans le **Finistère**, les itinéraires inscrits (GR, PR,
-   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom. Ou
+   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom. Partout
+   où un tel réseau est dessiné, ce que vos traces en ont parcouru se
+   **compte à part** : une ligne « Réseau du Département » au tableau de bord
+   (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
+   — même règle d'appariement que les itinéraires, hors du pourcentage de la
+   zone (#909). Ou
    encore
    un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
@@ -542,7 +547,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère en LO ; Doubs en ODbL) : montrés, jamais comptés
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
@@ -728,8 +733,12 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   `scripts/claude-nuit/registre.ts` écrivent ; un texte n'est publié que si
   chacun de ses nombres vient des faits, et l'application ne l'affichera
   qu'après l'avoir revérifié contre les faits qu'elle calcule, pour l'objet
-  affiché et avec ses sources (`texteAMontrer` ; le premier affichage arrive
-  avec #796). Les textes et le journal des dépenses vivent sur la branche
+  affiché et avec ses sources (`texteAMontrer`). Première fonction (#796) :
+  le découpage d'un GR en étapes — pour l'instant le seul GR 20 principal,
+  **pas encore affiché** dans la fiche. Des couchages coupés par la
+  requête bloquent l'écriture ; les autres points coupés taisent seulement le
+  nombre de points d'eau. Un texte refusé est mémorisé, pour ne pas être repayé chaque
+  nuit. Les textes et le journal des dépenses vivent sur la branche
   `donnees-claude`, poussée par un job sans clé ; le déploiement ne joint au
   site que les textes. La clé n'entre jamais dans l'application.
 - **Un plafond pour la clé du dépôt** (#724) : les flux qui la reçoivent
@@ -789,7 +798,8 @@ aucun ne recopie les autres.
 | [`docs/BRIEF.md`](./docs/BRIEF.md)                   | Quel problème, pour qui, contre qui — et **ce qu'on ne fera pas**                                                                                           |
 | [`docs/PRD.md`](./docs/PRD.md)                       | Dans quel ordre, et à quoi voit-on qu'un sujet est fini                                                                                                     |
 | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)     | Quelles décisions structurent le code, et **pourquoi**                                                                                                      |
-| [`docs/PERSONAS.md`](./docs/PERSONAS.md)             | Dix-neuf personnes suivies pas à pas, et l'endroit exact où elles s'arrêtent                                                                                     |
+| [`docs/PERSONAS.md`](./docs/PERSONAS.md)             | 23 personnes suivies pas à pas, et l'endroit exact où elles s'arrêtent                                                                                     |
+| [`docs/REVUE_STRATEGIQUE_26_12.md`](./docs/REVUE_STRATEGIQUE_26_12.md) | Faut-il un virage ? Ce que de vraies traces et quatre regards neufs ont montré, le plan de marche, et la proposition de design du même jour |
 | [`docs/PRODUCT_AUDIT.md`](./docs/PRODUCT_AUDIT.md)   | Le constat critique daté du 19/08, avec l'état de chaque point                                                                                              |
 | [`docs/AUDIT_MOBILE.md`](./docs/AUDIT_MOBILE.md)     | L'audit téléphone M0–M8, mesures avant/après                                                                                                                |
 | [`docs/RELEASE.md`](./docs/RELEASE.md)               | Ce qu'on vérifie à la main avant de publier                                                                                                                 |

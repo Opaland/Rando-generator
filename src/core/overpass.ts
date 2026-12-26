@@ -417,6 +417,13 @@ relation${ROUTE_FILTER}(around:${String(Math.round(radiusMeters))},${lat.toFixed
 ${SORTIE_AVEC_TAGS}`
 }
 
+/** Requête Overpass : une relation par son identifiant (textes de la nuit, #796). */
+export function buildRelationQuery(relationId: number): string {
+  return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
+relation(${String(Math.trunc(relationId))})->.itineraires;
+${SORTIE_AVEC_TAGS}`
+}
+
 interface OverpassMember {
   type: string
   ref: number
@@ -759,7 +766,13 @@ export function delaiDeReessai(entete: string | null): number | null {
 function delaiEnFrancais(secondes: number): string {
   if (secondes < 60) return `${secondes} secondes`
   const minutes = Math.ceil(secondes / 60)
-  return minutes === 1 ? '1 minute' : `${minutes} minutes`
+  if (minutes < 60) return minutes === 1 ? '1 minute' : `${minutes} minutes`
+  // Au-delà de l'heure, en heures : « 958 minutes » demandait une division
+  // (vu le 26/12). Toujours de la présentation, et le même arrondi vers le
+  // haut, porté par les minutes.
+  const reste = minutes % 60
+  const heures = `${Math.floor(minutes / 60)}\u00a0h`
+  return reste === 0 ? heures : `${heures}\u00a0${String(reste).padStart(2, '0')}`
 }
 
 /**

@@ -25,14 +25,19 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 - Réseau PDIPR des Côtes-d'Armor en fond, avec sa zone (#888).
 - Réseau PDIPR du Finistère en fond, avec sa zone (#902).
+- Le réseau du Département est compté à part : ce que les traces en ont
+  parcouru, en kilomètres, avec la règle d'appariement des itinéraires (#917).
 
 #### Nouveautés — enablers
 
-_Rien pour l'instant._
+- Textes de la nuit : le découpage du GR 20 en étapes est écrit par Claude,
+  pas encore affiché dans la fiche (#901).
 
 #### Bugs corrigés
 
 - Points d'intérêt : les couchages sont demandés à part (#906).
+- Export Strava : les parcours planifiés du dossier `routes/` ne sont plus
+  importés comme des sorties (#910, première partie).
 
 #### Nouveautés — technical enablers
 
@@ -43,6 +48,9 @@ _Rien pour l'instant._
 #### Nouveautés — features
 
 - Chaque grand pourcentage dit sa portée (#892).
+- Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
+  de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
+  par la légende (#917).
 - La zone affichée et le compte de la liste sont annoncés aux lecteurs
   d'écran (#885).
 
@@ -62,9 +70,13 @@ _Rien pour l'instant._
 - Thème sombre : le texte et la croix des bulles de point d'intérêt se lisent
   (#896).
 - Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
+- Overpass limité : un long délai se lit en heures, plus en centaines de
+  minutes (#939).
 
 #### Nouveautés — technical enablers
 
 - Le coût de chaque appel réel à Claude est conservé (#903).
 - La relecture Claude des PR a son budget et son suivi (#904).
 - Ce changelog (#908).
+- Revue stratégique du 26/12, quatre personas de plus, audit design et
+  proposition de direction artistique « Cartouche » avec sa planche (#938).

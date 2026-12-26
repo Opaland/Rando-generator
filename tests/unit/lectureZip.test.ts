@@ -174,6 +174,40 @@ describe('entreesDeTrace', () => {
     ])
     expect(gardees.map((e) => e.name)).toEqual(['activites/sortie.gpx'])
   })
+
+  /*
+    Un export Strava range les activités dans `activities/` et les parcours
+    **planifiés** dans `routes/`. Un parcours jamais marché entrait comme une
+    sortie « sans date » (#910, parcours du 26/12).
+  */
+  it('laisse de côté les parcours planifiés d’un export Strava', () => {
+    const gardees = entreesDeTrace([
+      entree('activities.csv'),
+      entree('activities/1.gpx'),
+      entree('activities/2.fit.gz'),
+      entree('routes/1.gpx'),
+      entree('Routes/2.gpx'),
+    ])
+    expect(gardees.map((e) => e.name)).toEqual([
+      'activities/1.gpx',
+      'activities/2.fit.gz',
+    ])
+  })
+
+  it('garde un dossier « routes » dans une archive qui n’est pas un export Strava', () => {
+    // Sans `activities.csv` ni dossier `activities/`, « routes » est un nom
+    // comme un autre : quelqu'un y range peut-être ses sorties.
+    const sansCsv = entreesDeTrace([
+      entree('activities/1.gpx'),
+      entree('routes/1.gpx'),
+    ])
+    expect(sansCsv.map((e) => e.name)).toEqual(['activities/1.gpx', 'routes/1.gpx'])
+    const sansDossier = entreesDeTrace([
+      entree('activities.csv'),
+      entree('routes/1.gpx'),
+    ])
+    expect(sansDossier.map((e) => e.name)).toEqual(['routes/1.gpx'])
+  })
 })
 
 describe('looksLikeZip et ZipError', () => {
