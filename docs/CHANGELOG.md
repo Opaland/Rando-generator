@@ -63,6 +63,8 @@ _Rien pour l'instant._
 - Thème sombre : le texte et la croix des bulles de point d'intérêt se lisent
   (#896).
 - Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
+- Overpass limité : un long délai se lit en heures, plus en centaines de
+  minutes (#939).
 
 #### Nouveautés — technical enablers
 
