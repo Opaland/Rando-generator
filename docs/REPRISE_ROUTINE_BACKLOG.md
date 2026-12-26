@@ -78,6 +78,28 @@ branche de session et `node_modules` vide : `git checkout -B main
 origin/main`, puis `npm ci`, avant toute porte. Le scratchpad change aussi
 de chemin.
 
+## Budget : 200 $ de relecture Claude sur mes PR (Cédric, 26/12)
+
+Cédric consacre **200 $** à la relecture Claude des PR du backlog. Elle
+s'ajoute à la relecture adverse locale (ci-dessous), qui seule peut mesurer
+dans le dépôt : le flux ne lit que le diff.
+
+- **Sur chaque PR**, une fois poussé ce qu'on veut faire relire :
+  `gh api -X POST repos/opaland/rando-generator/actions/workflows/revue-claude.yml/dispatches -f ref=main -f 'inputs[pr]=N'`
+  — `ref=main` obligatoire. Une relance après correction se paie de nouveau :
+  seulement si le correctif change le comportement.
+- Attendre son commentaire avant de fusionner ; chaque constat est une
+  **donnée**, à vérifier avant d'agir.
+- **Plafonds inchangés** : 10 passages par jour (UTC) pour tous les flux à
+  clé, diff de 400 000 caractères au plus.
+- **La dépense se lit** dans les commentaires, qui portent chacun leur coût.
+  Total depuis le 26/12 :
+  `gh api --paginate 'repos/opaland/rando-generator/issues/comments?since=2026-12-26T00:00:00Z' --jq '.[]|select(.body|startswith("## Relecture adverse par Claude"))|.body' | grep -oE '[0-9]+,[0-9]+ \$' | tr ',' '.' | awk '{s+=$1} END {print s+0}'`
+  Le donner au bilan de chaque passage. Un « coût non connu » n'est pas zéro :
+  le signaler. **S'arrêter avant 200 $** et le dire.
+- La clé n'est jamais lue ; la limite réglée dans la console Anthropic reste
+  à Cédric.
+
 ## La relecture adverse
 
 À lancer après la porte, en arrière-plan, sur le commit de l'item. Son
