@@ -3,6 +3,7 @@ import {
   PLAFOND_DOLLARS_JOUR,
   aEcrire,
   entreeDeRefus,
+  textesConserves,
   depenseDuJour,
   fichierPubliable,
   ajouterDepense,
@@ -181,5 +182,25 @@ describe('entreeDeRefus', () => {
   it('et il ne se montre jamais', () => {
     const entree = entreeDeRefus(candidat, { modele: 'm', cout: 0.03, date: '2026-12-25', version: 1 })
     expect(texteAMontrer(entree, '7', candidat.faits)).toBeNull()
+  })
+})
+
+describe('textesConserves', () => {
+  const entree = (cle: string) => entreeDeRefus({ cle, faits: {}, sources: ['x'] }, { modele: 'm', cout: 0, date: 'd', version: 1 })
+  const existants = { '1': entree('1'), '2': entree('2'), '3': entree('3') }
+  const candidats = [{ cle: '1', faits: {}, sources: ['x'] }]
+
+  // Une panne sur une relation parmi quatre effaçait son texte publié, repayé
+  // la nuit suivante.
+  it('garde le texte d’un objet déclaré mais non calculé cette nuit', () => {
+    expect(Object.keys(textesConserves(candidats, existants, ['1', '2']))).toEqual(['1', '2'])
+  })
+
+  it('laisse partir un objet retiré de la liste', () => {
+    expect(textesConserves(candidats, existants, ['1', '2'])).not.toHaveProperty('3')
+  })
+
+  it('sans liste déclarée, ne garde que les candidats', () => {
+    expect(Object.keys(textesConserves(candidats, existants))).toEqual(['1'])
   })
 })
