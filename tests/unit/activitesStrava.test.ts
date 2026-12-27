@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { nomsDesActivites, nommerLesEntrees } from '../../src/core/activitesStrava.ts'
+import {
+  ecarterLesAutresSports,
+  nomsDesActivites,
+  nommerLesEntrees,
+  sportAutreQuAPied,
+  sportsDesActivites,
+} from '../../src/core/activitesStrava.ts'
 import { developperArchives } from '../../src/store/lecture.ts'
 import { buildZip } from '../fixtures/zip.ts'
 
@@ -177,5 +183,166 @@ describe('une archive Strava déposée', () => {
     )
     expect(erreurs).toEqual([])
     expect(fichiers.map((f) => f.name)).toEqual(['1.gpx'])
+  })
+})
+
+/*
+  Le sport (#910). Une archive de 151 activités apportait 1 693 km de vélo
+  dans « ce que j'ai marché », et un vélo sur un chemin le créditait comme
+  parcouru.
+
+  Décision du 26/12 : n'écarter que ce qu'on **reconnaît** comme un autre
+  sport. Un type inconnu, vide ou dans une langue non prévue est gardé —
+  mieux vaut une sortie de trop qu'une randonnée perdue sans un mot.
+*/
+describe('sportAutreQuAPied', () => {
+  it.each([
+    'Ride',
+    'Virtual Ride',
+    'E-Bike Ride',
+    'Mountain Bike Ride',
+    'Sortie à vélo',
+    'Vélo',
+    'VTT',
+    'Swim',
+    'Natation',
+    'Alpine Ski',
+    'Ski alpin',
+    'Snowboard',
+    'Kayaking',
+    'Rowing',
+    // Les formes collées de l'API, au cas où l'export les écrirait ainsi.
+    'EBikeRide',
+    'MountainBikeRide',
+    'GravelRide',
+    'AlpineSki',
+    'Vélomobile',
+    'Cyclisme',
+    'Nage en eau libre',
+    'Kitesurfing',
+    // « é » décomposé : une lettre et son accent à part.
+    'Ve\u0301lo',
+  ])('reconnaît « %s » comme un autre sport', (type) => {
+    expect(sportAutreQuAPied(type)).toBe(true)
+  })
+
+  it.each([
+    'Hike',
+    'Walk',
+    'Run',
+    'Trail Run',
+    'Randonnée',
+    'Marche',
+    'Course à pied',
+    'Snowshoe',
+    'Backcountry Ski',
+    'BackcountrySki',
+    'TrailRun',
+    'StairStepper',
+    'Marche nordique',
+    'Ski de randonnée',
+    '',
+    'Quelque chose de neuf',
+    // « ride » dans un mot n'est pas « Ride » : un mot se cherche entier.
+    'Stride',
+  ])('garde « %s »', (type) => {
+    expect(sportAutreQuAPied(type)).toBe(false)
+  })
+})
+
+describe('sportsDesActivites', () => {
+  it('rend le type de chaque activité, rangé par son fichier', () => {
+    const csv = [
+      EN_TETE,
+      '1,x,Tour du lac,Hike,,1,1,activities/1.gpx',
+      '2,x,Boulot,Ride,,1,1,activities/2.fit.gz',
+    ].join('\n')
+    expect([...sportsDesActivites(csv)]).toEqual([
+      ['activities/1.gpx', 'Hike'],
+      ['activities/2.fit.gz', 'Ride'],
+    ])
+  })
+
+  it('lit les en-têtes d’un compte en français', () => {
+    const csv = [
+      'ID de l’activité,Nom de l’activité,Type d’activité,Nom du fichier',
+      '1,Boulot,Sortie à vélo,activities/1.gpx',
+    ].join('\n')
+    expect(sportsDesActivites(csv).get('activities/1.gpx')).toBe('Sortie à vélo')
+  })
+})
+
+describe('ecarterLesAutresSports', () => {
+  const sports = new Map([
+    ['activities/1.gpx', 'Hike'],
+    ['activities/2.gpx', 'Ride'],
+    ['activities/3.gpx', 'Ride'],
+    ['activities/4.gpx', 'Swim'],
+  ])
+
+  it('garde ce qui est à pied et ce qu’il ne connaît pas, compte le reste par sport', () => {
+    const tri = ecarterLesAutresSports(
+      ['activities/1.gpx', 'activities/2.gpx', 'Activities/3.GPX', 'activities/4.gpx', 'activities/9.gpx'],
+      sports,
+    )
+    expect(tri.gardes).toEqual([true, false, false, false, true])
+    expect([...tri.ecartes]).toEqual([
+      ['Ride', 2],
+      ['Swim', 1],
+    ])
+  })
+
+  it('retrouve une entrée sous le dossier racine d’un export rezippé', () => {
+    const tri = ecarterLesAutresSports(['export_1/activities/2.gpx'], sports, 'export_1/')
+    expect(tri.gardes).toEqual([false])
+  })
+})
+
+describe('une archive Strava avec d’autres sports', () => {
+  const archive = () =>
+    buildZip([
+      {
+        nom: 'activities.csv',
+        contenu: [
+          EN_TETE,
+          '1,x,Tour du lac,Hike,,1,1,activities/1.gpx',
+          '2,x,Boulot,Ride,,1,1,activities/2.gpx',
+          '3,x,Retour,Ride,,1,1,activities/3.gpx',
+          '4,x,Piscine,Swim,,1,1,activities/4.gpx',
+        ].join('\n'),
+      },
+      { nom: 'activities/1.gpx', contenu: '<gpx/>' },
+      { nom: 'activities/2.gpx', contenu: '<gpx/>' },
+      { nom: 'activities/3.gpx', contenu: '<gpx/>' },
+      { nom: 'activities/4.gpx', contenu: '<gpx/>' },
+      { nom: 'activities/5.gpx', contenu: '<gpx/>' },
+    ])
+
+  it('n’importe pas le vélo ni la natation, et le dit en les comptant', async () => {
+    const { fichiers, erreurs, avis } = await developperArchives(
+      [new File([await archive()], 'export.zip')],
+      () => undefined,
+    )
+    expect(fichiers.map((f) => f.name)).toEqual(['Tour du lac', '5.gpx'])
+    // Un choix, pas une panne : il ne s'annonce pas parmi les erreurs.
+    expect(erreurs).toEqual([])
+    expect(avis).toEqual([
+      'export.zip : 3 activités d’un autre sport n’ont pas été importées (2 × Ride, 1 × Swim). Sentiers compte ce qui est fait à pied.',
+    ])
+  })
+
+  it('le dit encore quand tout est d’un autre sport', async () => {
+    const tout = await buildZip([
+      { nom: 'activities.csv', contenu: [EN_TETE, '2,x,Boulot,Ride,,1,1,activities/2.gpx'].join('\n') },
+      { nom: 'activities/2.gpx', contenu: '<gpx/>' },
+    ])
+    const { fichiers, avis } = await developperArchives(
+      [new File([tout], 'export.zip')],
+      () => undefined,
+    )
+    expect(fichiers).toEqual([])
+    expect(avis).toEqual([
+      'export.zip : 1 activité d’un autre sport n’a pas été importée (1 × Ride). Sentiers compte ce qui est fait à pied.',
+    ])
   })
 })

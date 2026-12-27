@@ -31,13 +31,18 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 #### Nouveautés — enablers
 
 - Textes de la nuit : le découpage du GR 20 en étapes est écrit par Claude
-  (#901).
+  (#901), puis celui de trois parties du GR 70.
 
 #### Bugs corrigés
 
 - Points d'intérêt : les couchages sont demandés à part (#906).
 - Export Strava : les parcours planifiés du dossier `routes/` ne sont plus
   importés comme des sorties (#910, première partie).
+- Un GR découpé en relations de relations arrive entier : la recherche
+  « GR 34 » ne rendait rien, le GR 70 avait un trou de deux étapes, le GR 5
+  six tronçons sur vingt-sept (#912).
+- Les tronçons sans nom d'un réseau de sentiers sont rangés sous leur
+  réseau : l'Isère passe de 5 346 « itinéraires » à 434 (#911, la cause).
 
 #### Nouveautés — technical enablers
 
@@ -47,6 +52,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Export Strava : les activités d'un autre sport (vélo, natation, ski
+  alpin…) ne sont plus importées, et l'import dit combien, dans un cadre
+  à part des erreurs (#910).
 - La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
   Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
@@ -81,6 +89,11 @@ _Rien pour l'instant._
 - Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
 - Overpass limité : un long délai se lit en heures, plus en centaines de
   minutes (#939).
+- Enregistrement : un signal GPS perdu un instant ne met plus la sortie en
+  pause ; seule la localisation refusée l'arrête, et l'alerte s'amène à
+  l'écran (#913).
+- Enregistrement : le retour du signal ou une pause n'effacent plus que
+  l'alerte de signal perdu — « sortie non rangée » reste affichée (#954).
 
 #### Nouveautés — technical enablers
 

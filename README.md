@@ -164,12 +164,17 @@ par le CLI Playwright.
    — même règle d'appariement que les itinéraires, hors du pourcentage de la
    zone (#909). Ou
    encore
-   un ref d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
+   un numéro d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
    proposés en un clic (GR 65 Saint-Jacques, GR 70 Stevenson, GR 5 Alpes…),
    cherchés sur la France entière puisqu'aucune zone ne les contient. Sont
    retenues les relations OSM `route=hiking`, `foot`, `walking` (les boucles
    locales type cartoguides sont souvent taguées `foot`) et `pilgrimage`
-   (certains chemins de Saint-Jacques). Les départements sont chargés **un par
+   (certains chemins de Saint-Jacques). OpenStreetMap range un long parcours
+   en **relations de relations**, et un réseau de sentiers en tronçons sans
+   nom, de poteau à poteau : l'application demande aussi ces relations mères,
+   rend une étape faite de morceaux comme un seul itinéraire, et un réseau
+   comme un seul objet — sans durée ni étapes, il n'a ni début ni fin (#912,
+   #911). Les départements sont chargés **un par
    un** : une requête couvrant toute la région dépasserait le délai d'Overpass
    et le quota de stockage du navigateur. La requête Overpass peut
    prendre jusqu'à 3 min, le délai qu'on lui accorde ; le résultat est mis en cache 30 jours dans le
@@ -185,7 +190,9 @@ par le CLI Playwright.
    exportable. Elle se met en pause, s'abandonne sans rien laisser, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
    qu'entre la mort de l'onglet et le retour, personne ne sait ce qui s'est
-   passé. La position relevée **ne quitte jamais le navigateur**, y compris
+   passé. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
+   reprend le tracé à la position suivante ; seule la localisation refusée la
+   met en pause. La position relevée **ne quitte jamais le navigateur**, y compris
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
    téléphones, dont Android (mesuré sur un Pixel 7), un écran verrouillé
    suspend la localisation sans erreur ; l'écran de la sortie, « À propos »
@@ -195,7 +202,9 @@ par le CLI Playwright.
 3. **Importer des traces** — GPX, FIT, TCX, ou une archive ZIP qui en
    contient (multi-fichiers, drag & drop). Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
-   d'activités est reconnu. Les traces sont listées
+   d'activités est reconnu, et les activités d'un autre sport — vélo,
+   natation, ski alpin… — ne sont pas importées : l'import dit combien.
+   Un type que Sentiers ne reconnaît pas est gardé. Les traces sont listées
    avec nom, date, distance et D+, persistées localement ; un double import
    du même fichier est détecté et mis de côté : il vous est proposé, et
    c'est vous qui l'ajoutez ou l'écartez. Sur un lot de fichiers, l'import
@@ -318,6 +327,10 @@ par le CLI Playwright.
     et des noms d'itinéraires publics, rien d'autre.
 
     Une fiche permet aussi de **suivre l'itinéraire comme objectif**.
+    Un objectif dit ce qu'il reste, et le donne à **emporter** : un GPX des
+    portions non parcourues, une trace par portion, à charger dans une
+    montre. Elles suivent le tracé du chemin, et deux portions qui se
+    touchent n'en font qu'une.
 
     Une fiche s'**imprime** aussi, par son bouton : sur le papier, la fiche
     seule — sans la carte, sans les panneaux, sans les commandes, et sur fond
@@ -736,7 +749,8 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   chacun de ses nombres vient des faits, et l'application ne l'affichera
   qu'après l'avoir revérifié contre les faits qu'elle calcule, pour l'objet
   affiché et avec ses sources (`texteAMontrer`). Première fonction (#796) :
-  le découpage d'un GR en étapes — pour l'instant le seul GR 20 principal,
+  le découpage d'un GR en étapes — le GR 20 principal et trois parties du
+  GR 70,
   affiché sous les étapes de sa fiche, marqué comme écrit par une IA. Des couchages coupés par la
   requête bloquent l'écriture ; les autres points coupés taisent seulement le
   nombre de points d'eau. Un texte refusé est mémorisé, pour ne pas être repayé chaque

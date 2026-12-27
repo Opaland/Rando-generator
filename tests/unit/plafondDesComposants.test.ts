@@ -29,7 +29,13 @@ const fichiers: Record<string, string> = import.meta.glob<string>(
 const PLAFONDS: Record<string, number> = {
   // Panneau « Trouver une sortie » sorti dans DiscoveryFiltersPanel.tsx
   // (dette du 17/10, le plafond approchait 970 avec 5 lignes de marge).
-  'ItineraryList.tsx': 625,
+  // 27/12 : les faits d'une ligne (durée, eau, effort) sortis dans
+  // FaitsDeLaLigne.tsx avec la ligne du réseau de sentiers (#911) : 572
+  // après. Redescendu de 625, comme About.tsx après son découpage.
+  'ItineraryList.tsx': 590,
+  'FaitsDeLaLigne.tsx': 95,
+  // Sorti d'ItineraryDetail.tsx le 27/12 (#911) : 33 lignes.
+  'BoutonExporterGpx.tsx': 45,
   'DiscoveryFiltersPanel.tsx': 410,
   // Section « Points d'intérêt » sortie dans PoiSection.tsx (dette du
   // 17/10, même mouvement que DiscoveryFiltersPanel.tsx).
@@ -58,6 +64,8 @@ const PLAFONDS: Record<string, number> = {
   // Une entrée par tiers, et chacun coûte une dizaine de lignes.
   'CeQuiSort.tsx': 110,
   'BoutonObjectif.tsx': 45,
+  // 43 le 26/12 : sorti d'Objectifs.tsx, qui passait son plafond avec lui (#801).
+  'EmporterLeReste.tsx': 50,
   // 95 le 09/11 (91 après la sortie des PDIPR) : redescendu, comme About.tsx.
   'DonneesEtLicences.tsx': 95,
   // Les PDIPR départementaux, sortis de DonneesEtLicences.tsx le 09/11
@@ -68,6 +76,8 @@ const PLAFONDS: Record<string, number> = {
   // plutôt qu'une phrase écrite par département. Tranché au jugement (§2).
   'ReseauxDepartementaux.tsx': 100,
   'ActionDuBilan.tsx': 50,
+  'AlerteDeSortie.tsx': 50,
+  'RetoursDImport.tsx': 60,
   'Dashboard.tsx': 295,
   // 36 lignes : la ligne « Réseau du Département » du tableau de bord
   // (#909), sortie de Dashboard.tsx qui touchait son plafond. La place d'une
@@ -120,6 +130,7 @@ const PLAFONDS: Record<string, number> = {
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
+  'IconeOnglet.tsx': 70,
   'UpdateBanner.tsx': 80,
   'BalisePeinte.tsx': 80,
   'ModeSwitch.tsx': 80,

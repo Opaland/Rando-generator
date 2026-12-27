@@ -111,6 +111,38 @@ export interface Itinerary {
    * manque ». C'est elle qui permet de prévenir Léa sans rien inventer.
    */
   importe?: boolean
+  /**
+   * Les deux extrémités qu'OpenStreetMap donne à la relation (`from`, `to`),
+   * quand elle a les deux : « Le Monastier-sur-Gazeille », « Le
+   * Bouchet-Saint-Nicolas ». Gardées à côté du nom, parce qu'un tronçon de GR
+   * s'appelle « Part 1 » dans OSM et que personne ne marche « Part 1 » (#912).
+   */
+  extremites?: { depart: string; arrivee: string }
+  /**
+   * Les parcours dont cet itinéraire est un tronçon : les relations mères
+   * d'OSM qui le nomment parmi leurs membres, et son rang chez chacune
+   * (#912). Un tronçon peut en avoir plusieurs — le GR 5 et la Grande
+   * Traversée des Alpes se partagent « Tignes – Briançon ».
+   *
+   * Les réseaux (`type=network`) n'y figurent pas : on n'est pas une étape
+   * d'un réseau.
+   */
+  partieDe?: PartieDe[]
+  /**
+   * `'reseau'` : la relation OSM est un réseau de sentiers (`type=network`),
+   * dont les tronçons vont de poteau à poteau et n'ont pas de nom. Ce n'est
+   * pas un parcours qu'on suit d'un bout à l'autre : ni étapes ni sens (#911).
+   */
+  forme?: 'reseau'
+}
+
+/** Une relation mère d'OSM, vue depuis l'un de ses tronçons. */
+export interface PartieDe {
+  osmRelationId: number
+  ref: string | null
+  name: string | null
+  /** Rang du tronçon parmi les relations membres de la mère, à partir de 0. */
+  rang: number
 }
 
 /** Échantillon de matching (un point tous les STEP mètres le long d'un way). */

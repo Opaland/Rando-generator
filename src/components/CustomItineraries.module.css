@@ -70,7 +70,7 @@
 
 .row:hover,
 .rowSelected {
-  border-color: var(--rouge-balisage);
+  border-color: var(--selection);
 }
 
 .rowSelected {

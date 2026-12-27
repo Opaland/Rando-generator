@@ -139,9 +139,9 @@
 }
 
 .zoneActive {
-  border-color: var(--rouge-balisage);
-  background: var(--rouge-balisage);
-  color: var(--texte-sur-couleur);
+  border-color: var(--selection);
+  background: var(--selection);
+  color: var(--sur-selection);
   font-weight: 600;
 }
 

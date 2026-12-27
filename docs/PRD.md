@@ -58,6 +58,7 @@ de chez vous » est une sortie de dimanche. C'est le différenciateur produit.
 |---|---|---|
 | « Prochaine sortie » : le plus long tronçon restant, pondéré par l'approche | ✅ | Trois propositions, cliquables |
 | Épingler un itinéraire comme objectif | ✅ #13 | Persistant, avec ses tronçons restants cliquables |
+| Emporter ce qu'il reste d'un objectif | ✅ #801 | Un GPX des portions non parcourues, une trace par portion |
 | Franchir un jalon est annoncé | ✅ #117 | L'annonce tient tant qu'elle est vraie |
 | Confort du tracé : aller-retour, boucle, D+ prévisionnel | ✅ #137 | Trois boutons ; le D+ se demande, une seule requête. Poignées de déplacement non faites |
 

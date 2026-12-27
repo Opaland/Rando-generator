@@ -241,7 +241,33 @@
   --contour-focus: 2px solid var(--couleur-focus);
   /* Le liseré de la ligne **choisie** dans une liste — ni un focus, ni un
      survol. Il portait le nom du focus sans jamais servir au focus. */
-  --anneau-selection: 0 0 0 1px var(--rouge-balisage);
+  --anneau-selection: 0 0 0 1px var(--selection);
+
+  /*
+    Les rôles que le rouge portait sans les nommer (#732). « Agir »,
+    « choisi » et « GR » se peignaient avec le même jeton de balisage :
+    impossible de changer la couleur de l'action sans repeindre le GR.
+
+    Décidé le 26/12 (#733) : tous passent à l'encre, et le rouge est rendu
+    au balisage GR. Le focus garde son jeton à lui, `--couleur-focus`.
+
+    `-lisible` est la variante qui se lit en tant que texte, comme pour le
+    balisage : elle suit le thème sombre.
+  */
+  /* Décidé le 26/12 (#733) : l'action est à l'encre, le rouge est rendu au
+     balisage GR. `--sur-action` est le papier, qui s'inverse avec l'encre :
+     13,79:1 en clair, et le bouton reste lisible en thème sombre, où un
+     texte blanc sur une encre claire ne l'aurait pas été. */
+  --action: var(--encre);
+  --sur-action: var(--papier);
+  /* Un texte d'action (lien, bouton-lien, coche) est à l'encre et souligné :
+     la forme le distingue, plus la teinte (WCAG 1.4.1). */
+  --action-lisible: var(--encre);
+  /* Ce qui est choisi ou survolé : l'encre aussi. Sur un aplat de sélection,
+     le texte est au papier, pour la même raison que `--sur-action`. */
+  --selection: var(--encre);
+  --selection-lisible: var(--encre);
+  --sur-selection: var(--papier);
 
   /* Typographie : pas de police distante (les données ne quittent pas le
      navigateur, les requêtes de polices non plus). */
@@ -466,6 +492,11 @@ h3 {
 
 button {
   font: inherit;
+  /* Un bouton n'hérite pas de la couleur du texte : sans cette ligne, le
+     navigateur lui donne `buttontext`, un noir pur qui n'est la valeur
+     d'aucun jeton. Posée ici, une seule fois, plutôt que dans chaque
+     feuille qui l'oublierait (`tests/e2e/encre-des-commandes.spec.ts`). */
+  color: inherit;
   cursor: pointer;
 }
 
@@ -477,7 +508,7 @@ button {
 input[type='checkbox'],
 input[type='radio'],
 input[type='range'] {
-  accent-color: var(--rouge-balisage-lisible);
+  accent-color: var(--action-lisible);
 }
 
 input,
@@ -614,6 +645,7 @@ a:focus-visible,
    fermeture « × ». Cible tactile ≥ 44 px partout (WCAG 2.5.5). */
 .btn-primary,
 .btn-secondary,
+.btn-sur-sombre,
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -631,14 +663,16 @@ a:focus-visible,
 }
 
 .btn-primary {
-  background: var(--rouge-balisage);
-  border-color: var(--rouge-balisage);
-  color: var(--texte-sur-couleur);
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--sur-action);
 }
 
+/* Le survol éclaircit l'aplat d'un cran vers le papier. 82 % est tranché au
+   jugement (§2) : assez pour se voir, pas assez pour passer pour désactivé. */
 .btn-primary:hover:not(:disabled) {
-  background: #a50d26;
-  border-color: #a50d26;
+  background: color-mix(in srgb, var(--action) 82%, var(--papier));
+  border-color: color-mix(in srgb, var(--action) 82%, var(--papier));
 }
 
 .btn-secondary {
@@ -651,13 +685,39 @@ a:focus-visible,
   background: var(--gris-vert-clair);
 }
 
+/*
+  Le bouton secondaire, posé sur un panneau sombre (l'en-tête, le cartouche
+  du bilan) : même contour, à l'envers. Il y en avait deux, dessinés chacun
+  dans sa feuille, qui ne s'accordaient ni sur le rayon ni sur l'opacité du
+  liseré (0,4 et 0,6). 0,6 est gardé au jugement (§2) : c'est le plus
+  visible des deux.
+*/
+.btn-sur-sombre {
+  background: none;
+  border-color: rgba(var(--encre-inverse-rvb), 0.6);
+  color: var(--encre-inverse);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-sur-sombre:hover:not(:disabled) {
+  background: rgba(var(--encre-inverse-rvb), 0.12);
+}
+
 .btn-link {
   background: none;
   border: none;
   padding: 0 var(--espace-2);
   min-width: 44px;
-  color: var(--rouge-balisage-lisible);
+  color: var(--action-lisible);
   text-decoration: underline;
+}
+
+/* Un ton, pas une variante : ce qui détruit se dit à la brique de l'erreur.
+   Les autres liens sont à l'encre, et le rouge du balisage ne veut plus dire
+   « agir » (#733). */
+.btn-link.btn-danger {
+  color: var(--danger-texte);
 }
 
 .btn-link:hover:not(:disabled) {
@@ -900,7 +960,10 @@ details[open] > .acc-summary::after {
 
 .balise > span:first-child {
   flex: 1;
-  background: var(--blanc-carte);
+  /* Le blanc **de la balise**, pas celui des surfaces : `--blanc-carte`
+     s'assombrit avec le thème, et la bande disparaissait la nuit dans
+     l'en-tête (`tests/unit/baliseDuLogo.test.ts`). */
+  background: var(--blanc-balisage);
 }
 
 .balise > span:last-child {
@@ -1226,7 +1289,7 @@ aside :is(button, label, p, li, h2, h3, span, output) {
     /* Les deux couleurs qui doivent s'éclaircir, et non s'assombrir. */
     --jaune-pr-lisible: #e5c14e;
     --orange-grp-lisible: #eba063;
-    /* Le rouge d'action : 2,94:1 en balisage sur ce fond, 7,16:1 ici. */
+    /* Le rouge écrit en tant que texte : 2,94:1 en balisage sur ce fond, 7,16:1 ici. */
     --rouge-balisage-lisible: #ff8087;
     /* Le liseré de focus suit : 2,94:1 en balisage, sous le seuil de 3:1
        d'un indicateur non textuel (#748). */

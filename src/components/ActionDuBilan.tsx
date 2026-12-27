@@ -19,7 +19,7 @@ export function ActionDuBilan({
   return vide ? (
     <button
       type="button"
-      className={styles.share}
+      className={`btn-sur-sombre ${styles.share}`}
       data-testid="ajouter-mes-sorties"
       onClick={onAjouterDesSorties}
     >
@@ -28,7 +28,7 @@ export function ActionDuBilan({
   ) : (
     <button
       type="button"
-      className={styles.share}
+      className={`btn-sur-sombre ${styles.share}`}
       data-testid="share-summary"
       onClick={onPartager}
     >

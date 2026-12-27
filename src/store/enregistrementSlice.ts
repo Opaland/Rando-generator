@@ -14,7 +14,7 @@ import {
   reprendreApresInterruption,
 } from '../core/reprise.ts'
 import { versTrace } from '../core/sortieEnCours.ts'
-import { geolocationErrorMessage } from '../core/geolocation.ts'
+import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../core/geolocation.ts'
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
@@ -30,8 +30,8 @@ import type { VeilleGeo } from './veilleGeo.ts'
  *
  * Le gain n'est pas la taille du fichier. C'est que tout ce qui suit
  * s'éprouve **sans navigateur** : la file d'écriture, le compteur de points
- * déjà écrits, la reprise après un onglet tué, le passage en pause sur
- * erreur GPS. Chacune de ces mécaniques s'est cassée au moins une fois
+ * déjà écrits, la reprise après un onglet tué, ce que devient la sortie
+ * sur une erreur GPS. Chacune de ces mécaniques s'est cassée au moins une fois
  * cette nuit, et chacune n'était gardée que par un test e2e.
  */
 
@@ -228,7 +228,8 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         ports.lire().enregistrement,
         maintenant(),
       )
-      ports.poser({ enregistrement: suspendu })
+      const sortieErreur = sansSignalPerdu(ports.lire().sortieErreur)
+      ports.poser({ enregistrement: suspendu, sortieErreur })
       void ecrireEntete(suspendu)
     },
 
@@ -238,9 +239,9 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         maintenant(),
       )
       if (repris.etat === 'enregistrement') {
-        ports.veille.demarrer('sortie')
-        // L'alerte « Position introuvable… » annoncerait une panne que la
-        // reprise vient de lever (#560).
+        // Un suivi neuf : l'ancien a pu rester muet après une erreur (#913).
+        ports.veille.relancer('sortie')
+        // L'alerte annoncerait une panne que la reprise vient de lever (#560).
         ports.poser({ sortieErreur: null })
       }
       ports.poser({ enregistrement: repris, sortieReprise: false })
@@ -314,20 +315,23 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         altitude: position.coords.altitude,
       })
       if (suivant === enCours) return
-      ports.poser({ enregistrement: suivant })
+      const sortieErreur = sansSignalPerdu(ports.lire().sortieErreur)
+      ports.poser({ enregistrement: suivant, sortieErreur })
       void ecrirePointsEnAttente(suivant)
     },
 
     surErreurGeo(erreur) {
-      // L'enregistrement n'est pas jeté : ce qui a été marché a été écrit.
-      // Il passe en pause, comme après un onglet tué, et attend.
+      // Un signal qui manque reviendra par le même suivi : la sortie continue
+      // et le dit (#913). Seul le refus la met en pause — rien n'est jeté.
       const enCours = ports.lire().enregistrement
       if (enCours.etat !== 'enregistrement') return
+      const sortieErreur = messagePendantLaSortie(erreur.code)
+      if (!erreurSansRetour(erreur.code)) {
+        ports.poser({ sortieErreur })
+        return
+      }
       const suspendu = suspendreEnregistrement(enCours, maintenant())
-      ports.poser({
-        enregistrement: suspendu,
-        sortieErreur: geolocationErrorMessage(erreur.code),
-      })
+      ports.poser({ enregistrement: suspendu, sortieErreur })
       void ecrireEntete(suspendu)
     },
 

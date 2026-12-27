@@ -51,7 +51,7 @@ export function ConfirmDeleteButton({
   return (
     <button
       type="button"
-      className={styles.delete}
+      className={`btn-link btn-danger ${styles.delete}`}
       aria-label={label}
       data-testid={testId}
       onClick={(event) => {

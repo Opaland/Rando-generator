@@ -8,13 +8,10 @@ import {
   CHAMPS_PILOTES,
   DENIVELES,
   DUREES,
-  LIBELLE_REGLE_ESTIMATION,
   LONGUEURS,
   PROXIMITES,
   TOUTES_LONGUEURS,
-  effortEstime,
   itineraryFacts,
-  libelleEffort,
   matchesFilters,
   type DiscoveryFilters,
 } from '../core/discovery.ts'
@@ -23,12 +20,11 @@ import { assessItinerary, hasGaps } from '../core/dataQuality.ts'
 import { isCompleted } from '../core/milestones.ts'
 import type { LonLat, Network } from '../core/types.ts'
 import {
-  formatDenivele,
   displayName,
-  formatDuration,
   formatKm,
   formatPct,
 } from '../lib/format.ts'
+import { FaitsDeLaLigne } from './FaitsDeLaLigne.tsx'
 import { NETWORK_BADGES, NETWORK_LABELS } from '../lib/networkDisplay.ts'
 import { detoursParItineraire, type DetoursPoi } from '../core/poisDeZone.ts'
 import { lireIntention } from '../core/intention.ts'
@@ -62,12 +58,6 @@ const setDepuisQuestion = poserFiltre('depuisQuestion')
 const setQuestion = poserFiltre('question')
 const setIncompris = poserFiltre('incompris')
 const setCompris = poserFiltre('compris')
-
-/** « 320 m » ou « 1,2 km » — la précision au mètre n'aide personne ici. */
-function formatDetourCourt(metres: number): string {
-  if (metres < 1_000) return `${String(Math.round(metres / 10) * 10)} m`
-  return `${(metres / 1_000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} km`
-}
 
 
 type ChampPilote = (typeof CHAMPS_PILOTES)[number]
@@ -539,58 +529,11 @@ export function ItineraryList() {
                   {itin.ref && itin.name && (
                     <span className={styles.rowSub}>{itin.name}</span>
                   )}
-                  {facts && (
-                    <span className={styles.rowFacts}>
-                      <span
-                        title={
-                          facts.minutesSource === 'estimated'
-                            ? `Durée estimée : ${LIBELLE_REGLE_ESTIMATION}`
-                            : 'Durée annoncée par la source'
-                        }
-                      >
-                        {facts.minutesSource === 'estimated' ? '≈ ' : ''}
-                        {formatDuration(facts.minutes)}
-                      </span>
-                      {facts.gainMeters !== null && (
-                        <span> · {formatDenivele(facts.gainMeters)}</span>
-                      )}
-                      {facts.shape === 'loop' && <span> · boucle</span>}
-                      {/*
-                        Le détour du point d'eau le plus proche (issue #156),
-                        et non un booléen « avec de l'eau ». Un booléen serait
-                        une promesse ; une distance dit ce qu'on a trouvé et
-                        où, et laisse la personne décider.
-
-                        Rien n'est affiché quand rien n'a été trouvé : écrire
-                        « pas d'eau » affirmerait le terrain à partir d'une
-                        absence dans OpenStreetMap. C'est la même règle que le
-                        « non renseigné » des sources dans la fiche.
-                      */}
-                      {(() => {
-                        const eau = detoursById.get(itin.osmRelationId)?.water
-                        if (eau === null || eau === undefined) return null
-                        return (
-                          <span title="Détour aller-retour depuis le tracé, à vol d’oiseau">
-                            {' · '}eau à {formatDetourCourt(eau)}
-                          </span>
-                        )
-                      })()}
-                      {/*
-                        L'effort qualifié (issue #156) : « 420 m D+ » ne dit
-                        pas « facile » à qui débute. Le mot est posé à côté
-                        des chiffres, pas à leur place — celui qui sait les
-                        lire ne perd rien.
-                      */}
-                      <span
-                        className={styles.effort}
-                        data-testid="itineraire-effort"
-                        title={libelleEffort(facts)}
-                      >
-                        {' · '}
-                        {effortEstime(facts)}
-                      </span>
-                    </span>
-                  )}
+                  <FaitsDeLaLigne
+                    itin={itin}
+                    facts={facts}
+                    eau={detoursById.get(itin.osmRelationId)?.water}
+                  />
                   <ProgressBalise
                     pct={pct}
                     network={itin.network}
