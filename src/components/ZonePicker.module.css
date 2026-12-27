@@ -292,15 +292,16 @@
   color: var(--encre-douce);
 }
 
-.lieuHint,
-.lieuError {
+.lieuHint {
   margin: 0;
   font-size: var(--texte-secondaire);
   line-height: 1.4;
 }
 
 .lieuError {
-  color: var(--rouge-balisage-lisible);
+  margin: 0;
+  padding: var(--espace-4) var(--espace-5);
+  font-size: var(--texte-secondaire);
 }
 
 .lieux {

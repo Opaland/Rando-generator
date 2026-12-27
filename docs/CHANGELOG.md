@@ -68,6 +68,8 @@ _Rien pour l'instant._
   passe devant le pourcentage de la zone (#918).
 - Les commandes posées sur la carte, « Ma position » et « Guide de
   démarrage », ont le même dessin (#729).
+- Le rouge du balisage ne veut plus rien dire d'autre que le balisage et le
+  focus ; le témoin d'enregistrement s'éclaircit en thème sombre (#732).
 - Export Strava : les activités d'un autre sport (vélo, natation, ski
   alpin…) ne sont plus importées, et l'import dit combien, dans un cadre
   à part des erreurs (#910).

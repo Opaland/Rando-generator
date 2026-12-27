@@ -192,7 +192,7 @@ export function ZonePicker() {
       )}
 
       {lieuError && (
-        <p className={styles.lieuError} role="alert" data-testid="lieu-error">
+        <p className={`avis avis-erreur ${styles.lieuError}`} role="alert" data-testid="lieu-error">
           {lieuError}
         </p>
       )}

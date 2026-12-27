@@ -92,7 +92,6 @@ export function LigneDItineraire({
           {formatPct(pct)}
           {isCompleted(pct, seuilBoucle) && (
             <span
-              className={styles.done}
               title={`Itinéraire bouclé (au moins ${seuilBoucle} % parcourus)`}
             >
               {' '}

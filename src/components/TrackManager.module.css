@@ -237,8 +237,6 @@
   grid-column: 1 / -1;
   margin-top: var(--espace-3);
   padding: var(--espace-3) var(--espace-4);
-  border-left: 3px solid var(--rouge-balisage);
-  background: var(--gris-vert-clair);
   border-radius: 0 4px 4px 0;
 }
 
