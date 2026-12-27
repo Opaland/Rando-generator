@@ -177,6 +177,9 @@ test('le bouton qui imprime existe, se touche, et sort de la feuille', async ({
 
   // Ce qui est **peint** à cet endroit, pas seulement ce qui a un rectangle
   // non vide : `toBeVisible` accepte un élément écrêté (§1bis).
+  // Un lien de troisième rang depuis #735 : il peut être sous le pli de la
+  // fiche, jamais hors d'atteinte.
+  await bouton.scrollIntoViewIfNeeded()
   expect(await estAlEcran(page, 'itinerary-detail-imprimer')).toBe(true)
 
   const cible = await bouton.boundingBox()

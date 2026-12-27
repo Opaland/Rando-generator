@@ -101,7 +101,7 @@ export function DeclarerParcouru({ itineraryId }: { itineraryId: number }) {
       <div className={styles.actions}>
         <button
           type="button"
-          className="btn-primary"
+          className="btn-secondary"
           data-testid="declare-valider"
           onClick={() => {
             void declarer(itineraryId, date === '' ? null : date)
