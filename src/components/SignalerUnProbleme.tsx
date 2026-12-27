@@ -12,7 +12,7 @@ export function SignalerUnProbleme({ sentier }: { sentier: string }) {
   return (
     <div className={styles.section}>
       <a
-        className={styles.localLink}
+        className={`btn-link ${styles.localLink}`}
         data-testid="detail-signaler"
         href="https://sentinelles.sportsdenature.fr/"
         target="_blank"

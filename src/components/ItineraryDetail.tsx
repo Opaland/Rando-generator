@@ -8,13 +8,18 @@ import { useDeborde } from '../lib/deborde.ts'
 import {
   formatDenivele,
   displayName,
+  nomComplet,
   formatAnciennete,
   formatKm,
   formatPct,
 } from '../lib/format.ts'
 import { POI_OVERNIGHT } from '../lib/poiDisplay.ts'
 import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
-import { estUnReseauDeSentiers, PHRASE_RESEAU_DE_SENTIERS } from '../core/network.ts'
+import {
+  estUnReseauDeSentiers,
+  seSignale,
+  PHRASE_RESEAU_DE_SENTIERS,
+} from '../core/network.ts'
 import { decrireBalisage } from '../core/balisage.ts'
 import { BalisePeinte } from './BalisePeinte.tsx'
 import { partsDeRevetement } from '../core/revetement.ts'
@@ -404,8 +409,7 @@ export function ItineraryDetail() {
         )}
       </div>
 
-      {/* Un tracé personnel n'est pas balisé : personne à prévenir. */}
-      {itin.network !== 'PERSO' && <SignalerUnProbleme sentier={displayName(itin)} />}
+      {seSignale(itin) && <SignalerUnProbleme sentier={nomComplet(itin)} />}
 
       {itin.details && (
         <section

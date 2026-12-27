@@ -35,5 +35,12 @@ test('la fiche ouvre Suricate, sans rien lui envoyer, et « À propos » le dit'
   await expect.poll(() => estAlEcran(page, 'detail-signaler')).toBe(true)
   await expect(page.getByTestId('detail-signaler-mode')).toContainText('GR 7')
 
+  // Le plancher de WCAG 2.5.8, puis rien sur le papier (#552).
+  expect((await lien.boundingBox())?.height).toBeGreaterThanOrEqual(24)
+  await page.emulateMedia({ media: 'print' })
+  await expect(lien).toBeHidden()
+  await expect(page.getByTestId('detail-signaler-mode')).toBeHidden()
+  await page.emulateMedia({ media: 'screen' })
+
   await expect(page.getByTestId('about-sortant')).toContainText('Suricate')
 })
