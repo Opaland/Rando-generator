@@ -82,6 +82,7 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Au téléphone, le bouton ▶ de la carte dit « Démarrer » (#738).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).

@@ -14,13 +14,23 @@ import styles from './DemarrerRapide.module.css'
  * d'enregistrement portent déjà cette information, et dupliquer le bouton
  * « Démarrer » déjà présent sous « Sorties » n'ajouterait rien.
  */
-export function DemarrerRapide({ onDemarrer }: { onDemarrer: () => void }) {
+export function DemarrerRapide({
+  onDemarrer,
+  nomme,
+}: {
+  onDemarrer: () => void
+  /**
+   * « Démarrer » reste peint sur un écran étroit (#738). Tant qu'aucune zone
+   * n'est chargée seulement : la légende, ensuite, occupe cette place.
+   */
+  nomme: boolean
+}) {
   const demarrerSortie = useAppStore((s) => s.demarrerSortie)
 
   return (
     <button
       type="button"
-      className={`btn-primary ${styles.bouton}`}
+      className={`btn-primary ${styles.bouton} ${nomme ? styles.nomme : ''}`}
       data-testid="demarrer-rapide"
       onClick={() => {
         demarrerSortie()
@@ -28,7 +38,10 @@ export function DemarrerRapide({ onDemarrer }: { onDemarrer: () => void }) {
       }}
     >
       <span aria-hidden="true">▶</span>
-      <span>Démarrer une sortie</span>
+      <span>
+        <span className={styles.mot}>Démarrer</span>{' '}
+        <span className={styles.suite}>une sortie</span>
+      </span>
     </button>
   )
 }
