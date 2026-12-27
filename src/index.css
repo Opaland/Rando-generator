@@ -490,6 +490,46 @@ h3 {
   margin: 0;
 }
 
+/*
+  Trois rangs de titre, et pas un de plus (#730). L'audit du 02/12 en
+  comptait douze, dont trois pour un même « titre de section ».
+
+  - `titre-1` : le nom de ce qu'on regarde — une fiche, le guide ;
+  - `titre-2` : une section du panneau ;
+  - `titre-3` : une rubrique dans une section, une légende de réglage.
+
+  Pas de capitales : à taille égale elles prennent plus de largeur, ce qui
+  compte en gros texte, et un mot y perd la silhouette qui le fait
+  reconnaître. La proposition « Cartouche » en gardait au troisième rang ;
+  décidé autrement le 27/12, au jugement (§2).
+
+  La feuille d'un composant place son titre (marge, élision) ; elle ne redit
+  ni sa taille, ni sa graisse, ni sa couleur — `tests/unit/titres.test.ts`.
+*/
+.titre-1,
+.titre-2,
+.titre-3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--encre);
+}
+
+.titre-1 {
+  font-size: var(--texte-vedette);
+}
+
+.titre-2 {
+  font-size: var(--texte-titre-fort);
+}
+
+.titre-3 {
+  font-size: var(--texte-secondaire);
+  letter-spacing: 0;
+  color: var(--encre-douce);
+}
+
 button {
   font: inherit;
   /* Un bouton n'hérite pas de la couleur du texte : sans cette ligne, le

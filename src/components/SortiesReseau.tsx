@@ -43,7 +43,7 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
 
   return (
     <section className={styles.bloc} data-testid="sorties-reseau">
-      <h3>Ce qui est sorti d’ici depuis l’ouverture</h3>
+      <h3 className="titre-2">Ce qui est sorti d’ici depuis l’ouverture</h3>
 
       <p className={styles.chiffre}>
         <strong data-testid="sorties-total">{resume.total}</strong>{' '}
