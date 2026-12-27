@@ -7,7 +7,7 @@ import {
   margeBasseCadrable,
   margeBassePanneau,
 } from '../../lib/mapPadding.ts'
-import { recouvrementDuBas } from './ceQuiRecouvre.ts'
+import { recouvrementDuBas, versLeMilieuVisible } from './ceQuiRecouvre.ts'
 import { useAppStore } from '../../store/appStore.ts'
 import type { LonLat } from '../../core/types.ts'
 
@@ -168,7 +168,7 @@ export function useMapCamera(
     const bounds = new LngLatBounds()
     for (const [lon, lat] of itineraryCoords(itin)) bounds.extend([lon, lat])
     if (!bounds.isEmpty()) {
-      map.fitBounds(bounds, { padding: 64, duration: 500, maxZoom: 15 })
+      map.fitBounds(bounds, { padding: bordsHorsDuPanneau(map), duration: 500, maxZoom: 15 })
     }
     // Ne dépend QUE de la sélection : re-zoomer sur les mêmes coordonnées à
     // chaque recalcul de matching serait agaçant (perte de la position pan/zoom
@@ -248,7 +248,7 @@ export function useMapCamera(
     const bounds = new LngLatBounds()
     for (const [lon, lat] of coords) bounds.extend([lon, lat])
     const center = bounds.isEmpty() ? map.getCenter() : bounds.getCenter()
-    map.easeTo({ center, pitch: 60, bearing, duration: 900 })
+    map.easeTo({ center, pitch: 60, bearing, duration: 900, offset: versLeMilieuVisible(map) })
   }, [mapRef, view3D, detailItineraryId, itineraries, customItineraries, ready])
 
 
@@ -261,6 +261,7 @@ export function useMapCamera(
       center: focusTarget,
       zoom: Math.max(map.getZoom(), 15),
       duration: 500,
+      offset: versLeMilieuVisible(map),
     })
     useAppStore.getState().clearFocusTarget()
   }, [mapRef, focusTarget, ready])

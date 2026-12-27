@@ -75,3 +75,41 @@ for (const ecran of [
     })
   })
 }
+
+test.describe('« Ma position », au téléphone', () => {
+  const ICI = { longitude: 4.55, latitude: 45.38 }
+  test.use({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    permissions: ['geolocation'],
+    geolocation: ICI,
+  })
+
+  test('se pose au milieu de ce qu’on voit, et y reste quand on zoome', async ({ page }) => {
+    // Centrée sur la carte entière, elle glissait sous la feuille à chaque
+    // « + » : 392, 446, 554, puis 770 px pour une limite visible à 676.
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await waitForMapReady(page)
+    await fermerLeGuide(page)
+    await ouvrirOnglet(page, 'carte')
+    await page.getByTestId('zone-pilat').click()
+    await expect(page.getByTestId('zone-meta')).toBeAttached({ timeout: 15_000 })
+    await page.getByTestId('locate-toggle').click()
+
+    // Le recentrage est fini quand le zoom est celui qu'il demande.
+    const ici: [number, number] = [ICI.longitude, ICI.latitude]
+    await expect.poll(async () => (await positionDe(page, ici))?.zoom ?? 0).toBeGreaterThan(14.9)
+    for (let i = 1; i <= 3; i++) {
+      await page.locator('.maplibregl-ctrl-zoom-in').click()
+      await expect
+        .poll(async () => (await positionDe(page, ici))?.zoom ?? 0)
+        .toBeGreaterThan(15 + i - 0.1)
+    }
+    const { y } = await milieuVisible(page)
+    const pose = await positionDe(page, ici)
+    expect(pose?.y ?? -1).toBeGreaterThan(0)
+    expect(pose?.y ?? Infinity).toBeLessThan(2 * y)
+  })
+})

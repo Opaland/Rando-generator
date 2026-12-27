@@ -17,6 +17,15 @@ export function recouvrementDuBas(map: MaplibreMap): number {
   ])
 }
 
+/**
+ * Le décalage qui pose un point au milieu de ce qu'on voit, pour les
+ * recentrages (`easeTo`) — le même milieu que celui de « + » et « − », sans
+ * quoi zoomer éloigne ce qu'on vient de centrer.
+ */
+export function versLeMilieuVisible(map: MaplibreMap): [number, number] {
+  return [0, -recouvrementDuBas(map) / 2]
+}
+
 /** Le lieu au milieu de ce qu'on voit de la carte, et non de la carte entière. */
 function centreVisible(map: MaplibreMap): LngLat {
   const { clientWidth, clientHeight } = map.getContainer()
