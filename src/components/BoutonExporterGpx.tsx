@@ -12,7 +12,7 @@ export function BoutonExporterGpx({ itin }: { itin: Itinerary }) {
   return (
     <button
       type="button"
-      className="btn-secondary"
+      className="btn-link"
       data-testid="itinerary-detail-export"
       onClick={() => {
         const label = displayName(itin)

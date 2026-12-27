@@ -36,6 +36,8 @@ class CarteFactice {
   }
   addControl() {}
   setStyle() {}
+  zoomIn() {}
+  zoomOut() {}
   remove() {}
 }
 

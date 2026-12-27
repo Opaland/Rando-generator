@@ -46,7 +46,7 @@ function chargerServiceWorker(putAccepte: boolean): Strategies {
   }
   const self = {
     __PRECACHE__: [] as string[],
-    location: { origin: 'https://exemple.test' },
+    location: { origin: 'https://exemple.test', href: 'https://exemple.test/sw.js' },
     addEventListener: () => undefined,
     skipWaiting: () => Promise.resolve(),
     clients: {

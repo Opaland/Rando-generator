@@ -21,7 +21,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   d'un itinéraire emporté, celle du départ d'un itinéraire dont on ouvre la
   fiche (pour savoir si le plan le couvre) et jusqu'à cent points de
   l'itinéraire dont on ouvre le profil ; l'API Adresse le nom de
-  commune tapé ; et l'hébergeur la demande de la page. « À propos » le
+  commune tapé ; et l'hébergeur la demande de la page. Le lien « Signaler un
+  problème » d'une fiche ouvre Suricate, à qui Sentiers n'envoie rien. « À propos » le
   détaille dans l'application (issue #168).
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
   propre clé d'API Anthropic dans Réglages, et Claude écrit le bilan de votre
@@ -174,7 +175,9 @@ par le CLI Playwright.
    nom, de poteau à poteau : l'application demande aussi ces relations mères,
    rend une étape faite de morceaux comme un seul itinéraire, et un réseau
    comme un seul objet — sans durée ni étapes, il n'a ni début ni fin (#912,
-   #911). Les départements sont chargés **un par
+   #911). Dans la liste, les tronçons **chargés** d'un même GR sont réunis
+   sous son nom, dans l'ordre de la marche, avec les kilomètres faits et ce
+   qu'il en reste. Les départements sont chargés **un par
    un** : une requête couvrant toute la région dépasserait le délai d'Overpass
    et le quota de stockage du navigateur. La requête Overpass peut
    prendre jusqu'à 3 min, le délai qu'on lui accorde ; le résultat est mis en cache 30 jours dans le
@@ -187,12 +190,15 @@ par le CLI Playwright.
    Nord », data.gouv.nc) s'ajoutent au GR® NC1 déjà présent dans OSM.
 2. **Enregistrer une sortie** : « Démarrer », marcher, « Terminer ». La
    sortie devient une trace comme les autres — appariée, comptée,
-   exportable. Elle se met en pause, s'abandonne sans rien laisser, et
+   exportable. Elle se met en pause, s'abandonne sans rien laisser —
+   après confirmation —, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
    qu'entre la mort de l'onglet et le retour, personne ne sait ce qui s'est
-   passé. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
+   passé — ou rangée avec les autres si l'on en démarre une nouvelle
+   aussitôt. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
    reprend le tracé à la position suivante ; seule la localisation refusée la
-   met en pause. La position relevée **ne quitte jamais le navigateur**, y compris
+   met en pause. Si le stockage est plein, elle le dit pendant la marche. La
+   position relevée **ne quitte jamais le navigateur**, y compris
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
    téléphones, dont Android (mesuré sur un Pixel 7), un écran verrouillé
    suspend la localisation sans erreur ; l'écran de la sortie, « À propos »
@@ -203,8 +209,9 @@ par le CLI Playwright.
    mesurée, donc pas encore annoncée : `docs/PROTOCOLE_BATTERIE.md` dit ce
    qu'il faut relever.
 3. **Importer des traces** — GPX, FIT, TCX, ou une archive ZIP qui en
-   contient (multi-fichiers, drag & drop). « Je viens de Strava » déplie,
-   au même endroit, le chemin pour récupérer son archive. Dans un export Strava, les
+   contient (multi-fichiers, drag & drop), compressés en `.gz` ou non.
+   « Je viens de Strava » déplie, au même endroit, le chemin pour récupérer
+   son archive. Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
    d'activités est reconnu, et les activités d'un autre sport — vélo,
    natation, ski alpin… — ne sont pas importées : l'import dit combien.
@@ -331,6 +338,10 @@ par le CLI Playwright.
     est dessinée sur l'appareil et ne contient aucune coordonnée : des totaux
     et des noms d'itinéraires publics, rien d'autre.
 
+    D'abord, une randonnée s'**emporte** : c'est le premier bouton de sa
+    fiche. Il garde sur l'appareil le fond de carte et le relief le long du
+    tracé, pour le jour où il n'y aura pas de réseau.
+
     Une fiche permet aussi de **suivre l'itinéraire comme objectif**.
     Un objectif dit ce qu'il reste, et le donne à **emporter** : un GPX des
     portions non parcourues, une trace par portion, à charger dans une
@@ -343,6 +354,11 @@ par le CLI Playwright.
     bilan et la sauvegarde, c'est un chemin hors de l'appareil qui passe par
     vous et non par un serveur : sans compte ni serveur, il n'y a pas de
     « partager par mail ».
+
+    Balisage effacé ou danger sur le terrain ? La fiche d'un itinéraire
+    balisé **signale** le problème à **Suricate**, l'outil national français qui le
+    transmet au gestionnaire : un lien ouvre leur formulaire, rien n'est
+    envoyé depuis Sentiers (#800).
 
 ### Déclarer un parcours, sans trace GPX
 
@@ -360,7 +376,9 @@ l'ignorent — ils n'y ont pas accès.
 
 Sur la carte, un itinéraire coché est **discontinu** là où un itinéraire
 mesuré est plein, dans la couleur de son réseau : c'est le figuré qui
-distingue, pas une couleur de plus. Dans « Mes sorties », les déclarations ont
+distingue, pas une couleur de plus. Dans la liste, sa ligne le dit, et un GR
+en tronçons annonce ses kilomètres déclarés à côté des mesurés ; ce qui lui
+reste ne les compte plus (#994). Dans « Mes sorties », les déclarations ont
 leur propre section, sous la liste des traces — pas des lignes mêlées à
 celles-ci. Les déclarations partent dans la
 sauvegarde exportable, et se relisent depuis une sauvegarde antérieure sans
@@ -487,7 +505,10 @@ rien.
 L'application s'installe et se relance **sans réseau** une fois visitée
 (service worker, `public/sw.js`). Fonctionnent hors connexion :
 
-- l'application elle-même et son interface ;
+- l'application elle-même et son interface — une mise à jour qui n'arrive pas
+  entière est refusée, et la version d'avant reste ; un réseau présent mais
+  muet n'est attendu que quatre secondes, y compris pour le profil d'une
+  randonnée emportée ;
 - les **tracés et traces GPX** déjà chargés (IndexedDB, indépendamment du
   service worker) ;
 - les **fonds de carte déjà consultés** — les autres tuiles resteront grises ;
@@ -542,9 +563,10 @@ panneau. Elle reste basse au retour, quand la zone vient du cache
 (`positionInitiale`, `core/maquetteOnglets.ts`).
 
 Le panneau se range en **quatre onglets** — Carte, Sorties, Progression,
-Réglages —, dans une barre toujours visible. Sur téléphone, chaque onglet
+Réglages. Sur téléphone, la barre reste en bas de l'écran et chaque onglet
 montre ses seules sections ; sur grand écran, où le panneau a la place de
-tout montrer, l'onglet amène à sa première section. Chaque section reste un
+tout montrer, elle est en tête du panneau, se replie avec lui, et l'onglet
+amène à sa première section. Chaque section reste un
 accordéon repliable. Sur téléphone, Progression sans zone le dit, et son
 bouton « Choisir une zone » mène à l'onglet Carte (#764).
 

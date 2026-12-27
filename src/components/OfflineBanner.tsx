@@ -66,12 +66,9 @@ export function OfflineBanner() {
     window.addEventListener('offline', horsLigne)
 
     const surMessage = (event: MessageEvent<ConnectivityMessage>) => {
-      if (
-        event.data.type === CONNECTIVITY_MESSAGE &&
-        event.data.cacheFallback === true
-      ) {
-        dispatch('cache-fallback')
-      }
+      if (event.data.type !== CONNECTIVITY_MESSAGE) return
+      // Un réseau lent finit par répondre : le bandeau s'en va avec (#1006).
+      dispatch(event.data.cacheFallback === true ? 'cache-fallback' : 'cache-lache')
     }
     const conteneur = conteneurServiceWorker()
     conteneur?.addEventListener('message', surMessage)
