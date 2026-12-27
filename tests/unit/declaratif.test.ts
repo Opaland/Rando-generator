@@ -112,6 +112,9 @@ describe('chiffresDeCompletion', () => {
     ])
     const c = chiffresDeCompletion(mesurer([a, b]), [declare(1), declare(2)])
     expect(c.pctDeclare).toBeCloseTo(100, 6)
+    // Quatre kilomètres de chemins, le commun compté une fois (#966).
+    expect(c.metresTotal).toBeCloseTo(4000, -1)
+    expect(c.metresDeclares).toBeCloseTo(4000, -1)
   })
 
   it('un itinéraire fragmenté coché en entier compte en entier', () => {
@@ -122,6 +125,8 @@ describe('chiffresDeCompletion', () => {
     const fragmente = makeItinerary(3, ways)
     const c = chiffresDeCompletion(mesurer([fragmente]), [declare(3)])
     expect(c.pctDeclare).toBeCloseTo(100, 6)
+    // Trois kilomètres en cent bouts de 30 m : pas dix (#966).
+    expect(c.metresDeclares).toBeCloseTo(3000, -1)
   })
 
   it('ne déborde pas quand rien n’est déclaré', () => {
