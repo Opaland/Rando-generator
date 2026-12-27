@@ -3,15 +3,7 @@
   gap: var(--espace-6);
 }
 
-/* Le tableau de bord est le résultat, pas un réglage : son titre porte plus
-   que les cinq autres sections, qui partagent volontairement le même style
-   discret. */
 .title {
-  font-family: var(--font-display);
-  font-size: var(--texte-titre-fort);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--encre);
   display: flex;
   align-items: center;
   gap: var(--espace-5);
@@ -97,7 +89,6 @@
 }
 
 .subtitle {
-  font-size: var(--texte-courant);
   margin: 0 0 var(--espace-3);
 }
 

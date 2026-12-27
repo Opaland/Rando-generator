@@ -68,7 +68,7 @@ export function CustomItineraries() {
   return (
     <details className={styles.section} open>
       <summary className="acc-summary">
-        <h2 id="custom-title" className={styles.title}>
+        <h2 id="custom-title" className="titre-2">
           Mes itinéraires
         </h2>
       </summary>
