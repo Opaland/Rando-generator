@@ -126,11 +126,11 @@ const arretsDemandes = new Set()
  */
 let secoursCache = false
 
-/** Prévient les pages ouvertes que l'application tourne sur le cache. */
+/** Dit aux pages ouvertes si l'application tourne sur le cache. */
 async function signalerSecours() {
   const pages = await self.clients.matchAll({ includeUncontrolled: true })
   for (const page of pages) {
-    page.postMessage({ type: CONNECTIVITY_MESSAGE, cacheFallback: true })
+    page.postMessage({ type: CONNECTIVITY_MESSAGE, cacheFallback: secoursCache })
   }
 }
 
@@ -317,27 +317,68 @@ async function pageDejaTenue(cache, request) {
   )
 }
 
-/** Réseau d'abord, cache en secours : l'application reste à jour si possible. */
+/**
+ * Ce qu'on laisse au réseau avant d'ouvrir la copie gardée. Un jugement, pas
+ * une mesure : assez pour un réseau lent qui répond, assez peu pour qu'on ne
+ * croie pas l'application en panne (#1006). Sans copie, on attend toujours.
+ */
+const DELAI_RESEAU_MS = 4000
+
+/** Le réseau a manqué, ou il répond de nouveau : la page l'apprend. */
+function noterSecours(actif) {
+  if (!actif && !secoursCache) return
+  secoursCache = actif
+  void signalerSecours()
+}
+
+/**
+ * Réseau d'abord, cache en secours : l'application reste à jour si possible.
+ *
+ * « En secours » vaut aussi pour un réseau qui se dit présent et ne répond
+ * pas : une barre en forêt laissait l'écran blanc sans fin, là où le mode
+ * avion ouvrait l'application (#1006).
+ */
 async function reseauPuisCache(request, cacheName, secours) {
   const cache = await caches.open(cacheName)
-  try {
-    const reponse = await fetch(request)
+  const demande = fetch(request).then(async (reponse) => {
     if (reponse && reponse.ok && !(await pageDejaTenue(cache, request))) {
       await rangerSansBloquer(cache, request, reponse)
     }
-    secoursCache = false
+    noterSecours(false)
     return reponse
-  } catch (erreur) {
-    const enCache =
-      (await cache.match(request, OPTIONS_MATCH)) ??
-      (secours && (await cache.match(secours, OPTIONS_MATCH)))
-    if (enCache) {
-      secoursCache = true
-      void signalerSecours()
-      return enCache
-    }
-    throw erreur
+  })
+  let minuteur
+  const tropLong = new Promise((resoudre) => {
+    minuteur = setTimeout(resoudre, DELAI_RESEAU_MS)
+  })
+  let erreur
+  const reponse = await Promise.race([demande, tropLong]).catch((e) => {
+    erreur = e
+  })
+  clearTimeout(minuteur)
+  if (reponse) return reponse
+
+  const enCache =
+    (await cache.match(request, OPTIONS_MATCH)) ??
+    (secours && (await cache.match(secours, OPTIONS_MATCH)))
+  if (!enCache) {
+    if (erreur) throw erreur
+    return demande
   }
+  // La réponse peut encore venir, ou échouer : plus personne ne l'attend.
+  demande.catch(() => undefined)
+  noterSecours(true)
+  return enCache
+}
+
+/**
+ * Un script ou une feuille de style de l'application : son nom porte
+ * l'empreinte de son contenu, la copie gardée est donc la bonne. La
+ * redemander faisait attendre chacun d'eux sur un réseau muet (#1006).
+ */
+async function fichierDeLApplication(request) {
+  const cache = await caches.open(CACHE_APP)
+  return (await cache.match(request, OPTIONS_MATCH)) ?? reseauPuisCache(request, CACHE_APP)
 }
 
 /**
@@ -380,6 +421,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(reseauPuisCache(request, CACHE_APP, './index.html'))
     return
   }
+  if (url.href.startsWith(new URL('./assets/', self.location.href).href)) {
+    event.respondWith(fichierDeLApplication(request))
+    return
+  }
   if (url.origin === self.location.origin) {
     event.respondWith(reseauPuisCache(request, CACHE_APP))
     return
@@ -410,8 +455,7 @@ async function reseauPuisTerrain(request) {
     const cache = await caches.open(CACHE_TERRAIN)
     const emporte = await cache.match(request, OPTIONS_MATCH)
     if (emporte) {
-      secoursCache = true
-      void signalerSecours()
+      noterSecours(true)
       return emporte
     }
     throw erreur

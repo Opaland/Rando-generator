@@ -64,6 +64,14 @@ describe('reduceConnectivity', () => {
     expect(reduceConnectivity(secours, 'cache-fallback')).toBe(secours)
   })
 
+  it('quitte le repli quand le réseau répond, sans se croire en ligne (#1006)', () => {
+    const secours = reduceConnectivity(initialConnectivity(true), 'cache-fallback')
+    expect(isOffline(reduceConnectivity(secours, 'cache-lache'))).toBe(false)
+    // Hors ligne, le cache HTTP du navigateur « répond » : ce n'est pas du réseau.
+    const coupe = reduceConnectivity(secours, 'offline')
+    expect(isOffline(reduceConnectivity(coupe, 'cache-lache'))).toBe(true)
+  })
+
   it('part de l’état réel du navigateur au démarrage', () => {
     expect(isOffline(initialConnectivity(false))).toBe(true)
     expect(isOffline(initialConnectivity(true))).toBe(false)

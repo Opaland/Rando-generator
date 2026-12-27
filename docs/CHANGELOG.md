@@ -85,6 +85,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Avec du réseau qui ne répond pas, l'application déjà visitée s'ouvre au
+  bout de quatre secondes au lieu de rester blanche (#1006).
 - Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
   ligne : la version d'avant reste (#1001).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
