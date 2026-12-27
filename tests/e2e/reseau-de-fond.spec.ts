@@ -134,10 +134,10 @@ test('le crédit nomme le Département de la zone peinte, et lui seul', async ({
   await page.getByTestId('zone-isere').click()
   await expect.poll(() => tronconsPeints(page), { timeout: 15_000 }).toBeGreaterThan(10_000)
   await expect.poll(() => creditDeLaCarte(page), { timeout: 5_000 }).toContain(
-    "Département de l'Isère",
+    "Département de l’Isère",
   )
   expect(await creditDeLaCarte(page)).not.toContain('Département de l’Ain')
-  expect(await creditDeLaCarte(page)).not.toContain("Département de l'Ain")
+  expect(await creditDeLaCarte(page)).not.toContain("Département de l’Ain")
   // Juste au-dessus du fond de carte, comme `style.ts` le pose.
   expect(await rangDuReseau(page)).toBe(1)
 
@@ -171,7 +171,7 @@ test('le repli sur le fond OSM garde le réseau, son crédit et son rang', async
   await page.getByTestId('zone-isere').click()
   await expect.poll(() => tronconsPeints(page), { timeout: 15_000 }).toBeGreaterThan(10_000)
   await expect.poll(() => creditDeLaCarte(page), { timeout: 5_000 }).toContain(
-    "Département de l'Isère",
+    "Département de l’Isère",
   )
 
   await page.unroute('https://data.geopf.fr/**')
@@ -195,7 +195,7 @@ test('le repli sur le fond OSM garde le réseau, son crédit et son rang', async
   await expect.poll(fondOsm, { timeout: 20_000 }).toBe(true)
 
   await expect.poll(() => creditDeLaCarte(page), { timeout: 10_000 }).toContain(
-    "Département de l'Isère",
+    "Département de l’Isère",
   )
   expect(await creditDeLaCarte(page)).toContain('OpenStreetMap')
   expect(await tronconsPeints(page)).toBeGreaterThan(10_000)

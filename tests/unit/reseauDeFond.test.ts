@@ -92,7 +92,7 @@ describe('chargerReseauDeFond', () => {
     fetchQuiRend(UN_TRONCON)
     const { chargerReseauDeFond, useReseauDeFond } = await moduleFrais()
     await chargerReseauDeFond('isere')
-    expect(useReseauDeFond.getState().attribution).toContain("Département de l'Isère")
+    expect(useReseauDeFond.getState().attribution).toContain("Département de l’Isère")
     const loire = chargerReseauDeFond('loire')
     expect(useReseauDeFond.getState().attribution).toBeNull()
     await loire
@@ -395,7 +395,7 @@ describe('le jeu embarqué de la Savoie', () => {
     await chargerReseauDeFond('loire')
     const demande = demanderReseauDeFond('isere')
     await vi.waitFor(() => {
-      expect(useReseauDeFond.getState().attribution).toContain("Département de l'Isère")
+      expect(useReseauDeFond.getState().attribution).toContain("Département de l’Isère")
     })
     await abandonnerLeReseauDe(demande, 'loire')
     expect(useReseauDeFond.getState().reseau.features).toEqual([])
@@ -469,10 +469,10 @@ describe('le jeu embarqué de la Savoie', () => {
     const isere = demanderReseauDeFond('isere')
     demanderReseauDeFond('ain')
     await vi.waitFor(() => {
-      expect(useReseauDeFond.getState().attribution).toContain("Département de l'Ain")
+      expect(useReseauDeFond.getState().attribution).toContain("Département de l’Ain")
     })
     await abandonnerLeReseauDe(isere, 'loire')
-    expect(useReseauDeFond.getState().attribution).toContain("Département de l'Ain")
+    expect(useReseauDeFond.getState().attribution).toContain("Département de l’Ain")
   })
 })
 

@@ -114,6 +114,7 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Un même nom de Département s’écrit partout avec la même apostrophe, ’ (#889).
 - La légende de la carte dit « réseau du Département », sans « balisé » : ce
   mot était faux pour plusieurs Départements (#857).
 - En gros texte au téléphone, « Emporter » est à l’écran à l’ouverture de la
