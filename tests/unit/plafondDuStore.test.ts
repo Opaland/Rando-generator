@@ -144,6 +144,9 @@ const PLAFONDS: Record<string, number> = {
   // Hors de `reseauDeFond.ts`, qui touchait son plafond, et hors
   // d'`appStore.ts` (#155). La place d'une garde, pas d'une tranche.
   'comptageDuFond.ts': 100,
+  // Le verrou d'écran d'une sortie (#913) : la règle, puis son branchement.
+  'ecranAllume.ts': 130,
+  'ecranTenu.ts': 45,
   // 112 lignes, dont la moitié en commentaire de champ : les filtres de
   // « Trouver une sortie », sortis des `useState` de la liste pour survivre
   // à un changement d'onglet (#761). La place d'un filtre, pas d'une tranche.
