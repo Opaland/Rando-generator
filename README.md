@@ -174,7 +174,9 @@ par le CLI Playwright.
    nom, de poteau à poteau : l'application demande aussi ces relations mères,
    rend une étape faite de morceaux comme un seul itinéraire, et un réseau
    comme un seul objet — sans durée ni étapes, il n'a ni début ni fin (#912,
-   #911). Les départements sont chargés **un par
+   #911). Dans la liste, les tronçons **chargés** d'un même GR sont réunis
+   sous son nom, dans l'ordre de la marche, avec les kilomètres faits et ce
+   qu'il en reste. Les départements sont chargés **un par
    un** : une requête couvrant toute la région dépasserait le délai d'Overpass
    et le quota de stockage du navigateur. La requête Overpass peut
    prendre jusqu'à 3 min, le délai qu'on lui accorde ; le résultat est mis en cache 30 jours dans le
@@ -187,10 +189,12 @@ par le CLI Playwright.
    Nord », data.gouv.nc) s'ajoutent au GR® NC1 déjà présent dans OSM.
 2. **Enregistrer une sortie** : « Démarrer », marcher, « Terminer ». La
    sortie devient une trace comme les autres — appariée, comptée,
-   exportable. Elle se met en pause, s'abandonne sans rien laisser, et
+   exportable. Elle se met en pause, s'abandonne sans rien laisser —
+   après confirmation —, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
    qu'entre la mort de l'onglet et le retour, personne ne sait ce qui s'est
-   passé. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
+   passé — ou rangée avec les autres si l'on en démarre une nouvelle
+   aussitôt. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
    reprend le tracé à la position suivante ; seule la localisation refusée la
    met en pause. La position relevée **ne quitte jamais le navigateur**, y compris
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
