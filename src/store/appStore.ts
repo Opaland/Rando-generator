@@ -619,6 +619,7 @@ export const useAppStore = create<AppState>()((set, get) => {
 
     async init() {
       const lectureFaite = lectureCommencee()
+      sortie.attendreLeTampon()
       let db: SentiersDb | null = null
       try {
         ouvertureBase = openSentiersDb()
@@ -632,6 +633,8 @@ export const useAppStore = create<AppState>()((set, get) => {
               : 'Le stockage local est indisponible : vos données ne seront pas conservées.',
         })
       }
+      // Avant les traces : « Démarrer » est déjà à l'écran (#1000).
+      await sortie.reprendreAuDemarrage(db)
       if (!db) {
         lectureFaite()
         set({ demarrageFini: true }) // #751
@@ -743,8 +746,6 @@ export const useAppStore = create<AppState>()((set, get) => {
         ),
       }))
       lectureFaite(poisEmportes)
-
-      await sortie.reprendreAuDemarrage(db)
 
       // Rattrapage : ce qui a été importé pendant l'ouverture de la base n'y a
       // pas été écrit, faute de base à ce moment-là. Sans cela la trace

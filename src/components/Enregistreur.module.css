@@ -56,12 +56,3 @@
 .action {
   cursor: pointer;
 }
-
-.abandonner {
-  cursor: pointer;
-  background: none;
-  border: none;
-  color: var(--encre-douce);
-  text-decoration: underline;
-  padding: var(--espace-3);
-}

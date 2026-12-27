@@ -179,8 +179,12 @@ const PLAFONDS: Record<string, number> = {
   'reseauxVisibles.ts': 100,
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
-  'trancheImport.ts': 480,
+  // 481 : l'import de `ajouterLesNeufs`, plutôt qu'une seconde règle d'ajout (#1014).
+  'trancheImport.ts': 481,
   'enregistrementSlice.ts': 370,
+  // Sorties de la tranche ci-dessus le 27/12 (#1000), qui touchait son plafond.
+  'fileDEcriture.ts': 65,
+  'sortieInterrompue.ts': 70,
   'trancheTrace.ts': 360,
   'trancheFiche.ts': 260,
   'lecture.ts': 220,
