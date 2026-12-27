@@ -1,7 +1,7 @@
 import { terminer, type Enregistrement } from '../core/recorder.ts'
 import { versTrace } from '../core/sortieEnCours.ts'
 import type { Track } from '../core/types.ts'
-import type { PortsSortie } from './enregistrementSlice.ts'
+import type { EtatSortie, PortsSortie } from './enregistrementSlice.ts'
 
 /**
  * La promesse de reprise est tenue par `reprendreAuDemarrage`, qui relit le
@@ -21,12 +21,28 @@ export const MESSAGE_SORTIE_SANS_COPIE =
   'indisponible). Elle disparaîtra, au moins en partie, à la fermeture de ' +
   'Sentiers : exportez-la en GPX, dans « Mes traces », avant de fermer.'
 
-export const messageNonRangee = (gardee: boolean): string =>
-  gardee ? MESSAGE_SORTIE_NON_RANGEE : MESSAGE_SORTIE_SANS_COPIE
+/** À part quand une autre est en cours : ses alertes à elle l'effaceraient. */
+export function direNonRangee(gardee: boolean, ports: PortsSortie): void {
+  if (ports.lire().enregistrement.etat !== 'repos') {
+    ports.poser({ sortieInterrompue: 'non-ecrite' })
+    return
+  }
+  ports.poser({
+    sortieErreur: gardee ? MESSAGE_SORTIE_NON_RANGEE : MESSAGE_SORTIE_SANS_COPIE,
+  })
+}
 
-/** L'alerte parle-t-elle de la sortie d'avant, plutôt que de celle en cours ? */
-export const parleDeLaPrecedente = (alerte: string | null): boolean =>
-  alerte === MESSAGE_SORTIE_NON_RANGEE || alerte === MESSAGE_SORTIE_SANS_COPIE
+/**
+ * Au départ d'une sortie, qui efface le tampon : celle d'avant n'est-elle plus
+ * qu'en mémoire ? Le conseil de l'exporter doit alors survivre (#1013).
+ */
+export function resteAExporter(e: EtatSortie): 'non-ecrite' | null {
+  return e.sortieInterrompue === 'non-ecrite' ||
+    e.sortieErreur === MESSAGE_SORTIE_NON_RANGEE ||
+    e.sortieErreur === MESSAGE_SORTIE_SANS_COPIE
+    ? 'non-ecrite'
+    : null
+}
 
 /**
  * Range comme une trace la sortie interrompue, quand une autre a démarré
@@ -56,7 +72,12 @@ export async function rangerLInterrompue(
 export async function rangerApresCoup(trace: Track, ports: PortsSortie): Promise<boolean> {
   const base = ports.base()
   if (!base) return false
-  await base.saveTrack(trace)
+  try {
+    await base.saveTrack(trace)
+  } catch {
+    direNonRangee(false, ports)
+    return false
+  }
   if (ports.lire().enregistrement.etat !== 'repos') return false
   await base.effacerEnregistrement()
   return true

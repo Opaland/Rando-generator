@@ -14,7 +14,7 @@ import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../co
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import { creerFileDEcriture } from './fileDEcriture.ts'
-import { messageNonRangee, rangerApresCoup, rangerLInterrompue } from './sortieInterrompue.ts'
+import { direNonRangee, rangerApresCoup, rangerLInterrompue, resteAExporter } from './sortieInterrompue.ts'
 import { creerTampon } from './tamponDeSortie.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
 
@@ -156,7 +156,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         sortieReprise: false,
         sortieErreur: null,
         disqueRefuse: false,
-        sortieInterrompue: null,
+        sortieInterrompue: resteAExporter(ports.lire()),
       })
       void tampon.vider()
       void tampon.ecrireEntete(debut)
@@ -226,7 +226,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         } else if (ports.base()) {
           // Une promesse de reprise se vérifie avant de s'écrire (#1003).
           const gardee = await tampon.garder(fini, auRepos)
-          ports.poser({ sortieErreur: messageNonRangee(gardee) })
+          direNonRangee(gardee, ports)
         }
         return
       }
