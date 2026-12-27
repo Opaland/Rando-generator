@@ -72,3 +72,16 @@ describe('le libellé de la poignée', () => {
     }
   })
 })
+
+describe('quand le disque refuse la sortie (#1013)', () => {
+  it('le dit à la place des chiffres', () => {
+    expect(
+      libellePoignee({
+        sortie: { distanceMetres: 230, dureeEnMarcheMs: 6_000 },
+        pourcentage: 12,
+        zoneEnRoute: false,
+        disqueRefuse: true,
+      }),
+    ).toBe('Stockage plein : non enregistrée')
+  })
+})
