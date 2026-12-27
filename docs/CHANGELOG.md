@@ -42,6 +42,11 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 - Points d'intérêt : les couchages sont demandés à part (#906).
 - Export Strava : les parcours planifiés du dossier `routes/` ne sont plus
   importés comme des sorties (#910, première partie).
+- Un GR découpé en relations de relations arrive entier : la recherche
+  « GR 34 » ne rendait rien, le GR 70 avait un trou de deux étapes, le GR 5
+  six tronçons sur vingt-sept (#912).
+- Les tronçons sans nom d'un réseau de sentiers sont rangés sous leur
+  réseau : l'Isère passe de 5 346 « itinéraires » à 434 (#911, la cause).
 
 #### Nouveautés — technical enablers
 

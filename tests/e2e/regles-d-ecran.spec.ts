@@ -649,7 +649,8 @@ async function debordementsEnLargeur(page: Page) {
  * dernières sont celles que la consolidation doit résorber (#729).
  */
 const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
-  'rgb(200, 16, 46) | solid | 6px': 'action principale',
+  // À l'encre depuis #733 : le rouge est rendu au balisage GR.
+  'rgb(30, 43, 35) | solid | 6px': 'action principale',
   'rgb(231, 233, 228) | solid | 6px': 'action secondaire',
   'rgb(255, 255, 255) | solid | 6px': 'ligne de liste ou bouton de fiche',
   'rgba(0, 0, 0, 0) | none | 0px': 'onglet',

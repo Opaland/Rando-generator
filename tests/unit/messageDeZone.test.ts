@@ -60,7 +60,10 @@ describe('la zone restaurée au démarrage', () => {
       telechargeeLe: LE_12_JUILLET,
     })
     expect(message).toMatch(/version précédente de Sentiers, le 12\/07\/2026/)
-    expect(message).toMatch(/balisage/)
+    // Ce qui manque à **toutes** les copies anciennes, la plus récente
+    // comprise : au schéma 2 le balisage peint y était déjà (27/12).
+    expect(message).toMatch(/étapes de GR/)
+    expect(message).not.toMatch(/balisage/)
     expect(message).toMatch(/Actualiser les tracés/)
   })
 
