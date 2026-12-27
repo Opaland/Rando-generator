@@ -338,6 +338,10 @@ par le CLI Playwright.
     est dessinée sur l'appareil et ne contient aucune coordonnée : des totaux
     et des noms d'itinéraires publics, rien d'autre.
 
+    D'abord, une randonnée s'**emporte** : c'est le premier bouton de sa
+    fiche. Il garde sur l'appareil le fond de carte et le relief le long du
+    tracé, pour le jour où il n'y aura pas de réseau.
+
     Une fiche permet aussi de **suivre l'itinéraire comme objectif**.
     Un objectif dit ce qu'il reste, et le donne à **emporter** : un GPX des
     portions non parcourues, une trace par portion, à charger dans une

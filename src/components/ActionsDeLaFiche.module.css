@@ -1,0 +1,23 @@
+/* L'écart sépare les trois rangs ; à l'intérieur d'un rang, il se resserre. */
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-6);
+  justify-items: start;
+  margin-top: var(--espace-4);
+}
+
+.suivre {
+  display: grid;
+  gap: var(--espace-4);
+  justify-items: start;
+}
+
+/* En gros texte, les liens passent à la ligne au lieu de se couper. */
+.liens {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--espace-7);
+  /* Le lien a un retrait à lui : son texte s'aligne sur le bord des boutons. */
+  margin-left: calc(-1 * var(--espace-2));
+}

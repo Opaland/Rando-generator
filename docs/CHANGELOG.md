@@ -81,6 +81,8 @@ _Rien pour l'instant._
 - La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
   Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
+- La fiche d'un itinéraire a une action en tête, l'emporter hors ligne ; les
+  autres sont secondaires ou des liens (#735).
 - Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
   de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
   par la légende (#917).

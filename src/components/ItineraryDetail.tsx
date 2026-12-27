@@ -37,11 +37,8 @@ import { assessItinerary } from '../core/dataQuality.ts'
 import { recouvrementAvecTronc } from '../core/variantes.ts'
 import { lienOpenStreetMap } from '../core/lienOsm.ts'
 import { mentionDeSource } from '../core/gpxExport.ts'
-import { BoutonExporterGpx } from './BoutonExporterGpx.tsx'
-import { BoutonEmporter } from './BoutonEmporter.tsx'
+import { ActionsDeLaFiche } from './ActionsDeLaFiche.tsx'
 import { SignalerUnProbleme } from './SignalerUnProbleme.tsx'
-import { BoutonObjectif } from './BoutonObjectif.tsx'
-import { DeclarerParcouru } from './DeclarerParcouru.tsx'
 import { EtapesDeLItineraire } from './EtapesDeLItineraire.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import { PoiSection } from './PoiSection.tsx'
@@ -93,10 +90,8 @@ export function ItineraryDetail() {
   const poisLoading = useAppStore((s) => s.poisLoading)
   const poisSource = useAppStore((s) => s.poisSource)
   const poisRecuperesLe = useAppStore((s) => s.poisRecuperesLe)
-  const view3D = useAppStore((s) => s.view3D)
   const userPosition = useAppStore((s) => s.userPosition)
   const closeItineraryDetail = useAppStore((s) => s.closeItineraryDetail)
-  const toggleView3D = useAppStore((s) => s.toggleView3D)
   const focusOn = useAppStore((s) => s.focusOn)
 
   // Le focus entre dans la fiche et revient d'où il venait (#568).
@@ -315,15 +310,6 @@ export function ItineraryDetail() {
             ×
           </button>
         </div>
-        <button
-          type="button"
-          className={view3D ? styles.view3dActive : styles.view3d}
-          aria-pressed={view3D}
-          data-testid="detail-3d-toggle"
-          onClick={toggleView3D}
-        >
-          {view3D ? 'Remettre à plat' : 'Incliner la carte'}
-        </button>
       </header>
 
       <div className={styles.stats}>
@@ -363,50 +349,11 @@ export function ItineraryDetail() {
         <p className={styles.effort} data-testid={reseau ? 'detail-reseau' : 'detail-effort'}>
           {reseau ? PHRASE_RESEAU_DE_SENTIERS : libelleEffort(itineraryFacts(itin))}
         </p>
-        {/* Ni fichier GPX, ni emport, ni « je l'ai fait » pour un réseau
-            (#911) : 1 600 km d'un clic, ou 540 Mo de tuiles, ne servent personne. */}
-        {!reseau && <BoutonExporterGpx itin={itin} />}
-        <BoutonObjectif
+        <ActionsDeLaFiche
+          itin={itin}
           itineraryId={detailItineraryId}
-          testId="itinerary-detail-objectif"
+          reseau={reseau}
         />
-        {/*
-          La feuille d'impression existait depuis le 28/08 et rien ne le
-          disait : `grep -i imprim` sur les sources, le README et le PRD ne
-          rendait que le CSS (issue #369). Une fonction qu'on ne découvre
-          qu'en devinant Ctrl+P n'est pas une fonction livrée — et c'est
-          Jeanine, 76 ans, qui n'a jamais eu de smartphone, que celle-ci
-          servait en premier.
-
-          `window.print()` et rien de plus : la mise en page est entièrement
-          dans le bloc `@media print` de `src/index.css`.
-        */}
-        <button
-          type="button"
-          className="btn-secondary"
-          data-testid="itinerary-detail-imprimer"
-          onClick={() => {
-            window.print()
-          }}
-        >
-          Imprimer cette fiche
-        </button>
-        {/* `key` : changer d'itinéraire remonte le bouton, ce qui recalcule
-            son corridor et oublie le téléchargement précédent. */}
-        {!reseau && (
-          <BoutonEmporter
-            key={detailItineraryId}
-            coords={itineraryCoords(itin)}
-            itineraryId={detailItineraryId}
-          />
-        )}
-        {/* Issue #158 : sans trace GPX, « je l'ai fait » n'existait pas. */}
-        {!reseau && (
-          <DeclarerParcouru
-            key={`declare-${String(detailItineraryId)}`}
-            itineraryId={detailItineraryId}
-          />
-        )}
       </div>
 
       {seSignale(itin) && <SignalerUnProbleme sentier={nomComplet(itin)} />}
