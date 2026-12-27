@@ -686,6 +686,7 @@ a:focus-visible,
 .btn-primary,
 .btn-secondary,
 .btn-sur-sombre,
+.btn-carte,
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -742,6 +743,34 @@ a:focus-visible,
 
 .btn-sur-sombre:hover:not(:disabled) {
   background: rgba(var(--encre-inverse-rvb), 0.12);
+}
+
+/*
+  Une commande posée sur la carte : « Ma position », « Guide de démarrage ».
+  Chacune avait son dessin, à deux coins de la même carte (#729). L'ombre la
+  détache du fond, la pilule la distingue des boutons de panneau.
+*/
+.btn-carte {
+  gap: var(--espace-4);
+  /* La moitié de la hauteur : une pilule, pas une valeur de l'échelle des
+     rayons. La tokeniser la casserait au premier changement de palier. */
+  border-radius: 22px;
+  border-color: var(--gris-vert-clair);
+  background: var(--papier);
+  color: var(--encre);
+  box-shadow: var(--ombre-flottante);
+}
+
+.btn-carte:hover:not(:disabled) {
+  background: var(--blanc-carte);
+}
+
+/* Le suivi de position en marche : la couleur du point sur la carte. */
+.btn-carte[aria-pressed='true'],
+.btn-carte[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--bleu-position);
+  border-color: var(--bleu-position);
+  color: var(--texte-sur-couleur);
 }
 
 .btn-link {

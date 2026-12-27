@@ -63,6 +63,8 @@ _Rien pour l'instant._
   déplié là où l'on importe (#914).
 - Tableau de bord : la distance de toutes les sorties
   passe devant le pourcentage de la zone (#918).
+- Les commandes posées sur la carte, « Ma position » et « Guide de
+  démarrage », ont le même dessin (#729).
 - Export Strava : les activités d'un autre sport (vélo, natation, ski
   alpin…) ne sont plus importées, et l'import dit combien, dans un cadre
   à part des erreurs (#910).

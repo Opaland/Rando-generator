@@ -227,19 +227,6 @@
      interceptait le tap sur ce bouton (refermer.spec, 21/10). */
   bottom: calc(var(--espace-7) + var(--bande-attribution));
   z-index: var(--z-overlay-guide);
-  padding: var(--espace-4) var(--espace-6);
-  min-height: 44px;
-  border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
-  background: var(--blanc-carte);
-  color: var(--encre);
-  font-size: var(--texte-appui);
-  cursor: pointer;
-  box-shadow: var(--ombre-panneau);
-}
-
-.rappelGuide:hover {
-  border-color: var(--encre);
 }
 
 .mapLoading {
