@@ -266,7 +266,7 @@ export function ItineraryDetail() {
             {NETWORK_BADGES[itin.network]}
           </span>
           <div className={styles.titleBlock}>
-            <h3 className={styles.name}>{displayName(itin)}</h3>
+            <h3 className={`titre-1 ${styles.name}`}>{displayName(itin)}</h3>
             {itin.ref && itin.name && <p className={styles.sub}>{itin.name}</p>}
             {/*
               Ce qui est peint sur l'arbre (#286).
@@ -413,7 +413,7 @@ export function ItineraryDetail() {
           aria-labelledby="local-title"
           data-testid="detail-local-info"
         >
-          <h4 id="local-title" className={styles.sectionTitle}>
+          <h4 id="local-title" className={`titre-3 ${styles.sectionTitle}`}>
             Infos pratiques
           </h4>
           <p className={styles.localMeta}>
@@ -488,7 +488,7 @@ export function ItineraryDetail() {
 
       {partsTerrain.length > 0 && (
         <section className={styles.section} data-testid="detail-sol">
-          <h4 className={styles.sectionTitle}>Sous les pieds</h4>
+          <h4 className={`titre-3 ${styles.sectionTitle}`}>Sous les pieds</h4>
           {solDecritParLaSource ? (
             <>
               <ul className={styles.quality}>
@@ -531,7 +531,7 @@ export function ItineraryDetail() {
 
       {(qualite.warnings.length > 0 || itin.osmUpdatedAt || recouvrement) && (
         <section className={styles.section} data-testid="detail-quality">
-          <h4 className={styles.sectionTitle}>Qualité de la donnée</h4>
+          <h4 className={`titre-3 ${styles.sectionTitle}`}>Qualité de la donnée</h4>
           <ul className={styles.quality}>
             {qualite.warnings.map((avertissement) => (
               <li key={avertissement}>{avertissement}</li>
@@ -600,7 +600,7 @@ export function ItineraryDetail() {
         />
 
         <section className={styles.section} aria-labelledby="elevation-title">
-          <h4 id="elevation-title" className={styles.sectionTitle}>
+          <h4 id="elevation-title" className={`titre-3 ${styles.sectionTitle}`}>
             Profil altimétrique
           </h4>
           {elevationLoading && (

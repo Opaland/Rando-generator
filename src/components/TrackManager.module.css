@@ -3,13 +3,6 @@
   gap: var(--espace-5);
 }
 
-.title {
-  font-size: var(--texte-titre);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--encre-douce);
-}
-
 .dropzone,
 .dropzoneActive {
   border: 2px dashed var(--encre-douce);
@@ -369,8 +362,6 @@
 
 .declarationsTitre {
   margin: 0;
-  font-size: var(--texte-secondaire);
-  color: var(--encre-douce);
 }
 
 .declarationsAide {

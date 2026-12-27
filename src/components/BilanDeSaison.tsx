@@ -25,7 +25,7 @@ export function BilanDeSaison() {
 
   return (
     <section className={styles.bilan} data-testid="bilan-saison">
-      <h4 className={styles.titre}>Bilan de saison, écrit par Claude</h4>
+      <h4 className={`titre-3 ${styles.titre}`}>Bilan de saison, écrit par Claude</h4>
       <RedactionClaude
         // Une autre année repart de zéro : le texte d'avant ne la concerne pas.
         key={faits.annee}

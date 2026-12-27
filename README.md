@@ -197,7 +197,10 @@ par le CLI Playwright.
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
    téléphones, dont Android (mesuré sur un Pixel 7), un écran verrouillé
    suspend la localisation sans erreur ; l'écran de la sortie, « À propos »
-   et `pourquoi.html` le disent. La consommation de batterie n'est pas encore
+   et `pourquoi.html` le disent. Sentiers demande au navigateur de ne pas
+   l'éteindre pendant l'enregistrement, et l'écran de la sortie dit s'il l'a
+   obtenu ; rien n'empêche de le verrouiller soi-même, et un iPhone d'avant
+   iOS 18.4 peut l'accorder sans le tenir. La consommation de batterie n'est pas encore
    mesurée, donc pas encore annoncée : `docs/PROTOCOLE_BATTERIE.md` dit ce
    qu'il faut relever.
 3. **Importer des traces** — GPX, FIT, TCX, ou une archive ZIP qui en

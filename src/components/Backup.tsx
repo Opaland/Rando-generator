@@ -45,7 +45,7 @@ export function Backup() {
   return (
     <details className={styles.section} data-testid="backup">
       <summary className="acc-summary">
-        <h2 id="backup-title" className={styles.title}>
+        <h2 id="backup-title" className="titre-2">
           Sauvegarde
         </h2>
       </summary>

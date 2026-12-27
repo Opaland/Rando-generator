@@ -90,7 +90,6 @@
 }
 
 .title {
-  font-size: var(--texte-titre-fort);
   /* Place réservée au bouton : sans quoi un titre long passe dessous. */
   padding-right: 44px; /* la largeur du bouton, définie par .btn-icon-close */
 }

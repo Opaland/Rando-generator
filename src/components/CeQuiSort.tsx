@@ -11,7 +11,7 @@
 export function CeQuiSort() {
   return (
     <section data-testid="about-sortant">
-      <h3>Ce qui sort de votre appareil, et pour qui</h3>
+      <h3 className="titre-2">Ce qui sort de votre appareil, et pour qui</h3>
       <p>
         Sentiers n’a pas de serveur, mais il interroge des services publics
         tiers pour faire son travail. Ces services voient donc passer

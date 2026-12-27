@@ -58,6 +58,9 @@ _Rien pour l'instant._
 
 - La fiche renvoie vers Suricate pour signaler un balisage effacé ou un
   danger (#800).
+- Pendant une sortie enregistrée, l'écran ne s'éteint plus tout seul quand
+  le navigateur l'accepte, et l'écran de la sortie dit s'il l'a accepté
+  (#913).
 - « Je viens de Strava » : le chemin pas à pas pour récupérer son archive,
   déplié là où l'on importe (#914).
 - Tableau de bord : la distance de toutes les sorties
@@ -84,6 +87,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
+  boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
