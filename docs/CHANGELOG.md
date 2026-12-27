@@ -114,6 +114,7 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Quand aucun itinéraire ne correspond, la liste dit quel critère élargir (#744).
 - Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous
   les onglets, et un fichier illisible se dit sous les boutons (#1039).
 - Au téléphone, l'itinéraire choisi se cadre sur la carte que la feuille,
