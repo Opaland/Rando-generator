@@ -114,6 +114,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- La légende de la carte dit « réseau du Département », sans « balisé » : ce
+  mot était faux pour plusieurs Départements (#857).
 - Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous
   les onglets, et un fichier illisible se dit sous les boutons (#1039).
 - Au téléphone, l'itinéraire choisi se cadre sur la carte que la feuille,
