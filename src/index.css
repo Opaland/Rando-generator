@@ -294,9 +294,9 @@
   --texte-secondaire: 0.85rem; /* second niveau de lecture courant */
   --texte-courant: 0.9rem; /* le plus employé : listes, aides, boutons */
   --texte-corps: 0.9375rem; /* corps de page, égal à celui du body */
-  --texte-titre: 1rem; /* titre de section repliable */
-  --texte-titre-fort: 1.15rem; /* titre marqué, en-tête de panneau */
-  --texte-vedette: 1.35rem; /* ce qu'on doit lire en premier */
+  --texte-titre: 1rem; /* ligne de titre courte, hors des trois rangs */
+  --texte-titre-fort: 1.15rem; /* titre-2 : une section */
+  --texte-vedette: 1.35rem; /* titre-1 : le nom de ce qu'on regarde */
 
   /* Trois tailles d'affichage pour les pourcentages de progression. Trois
      surfaces différentes, trois hiérarchies : la fiche flottante, le
