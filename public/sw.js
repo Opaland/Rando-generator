@@ -383,6 +383,8 @@ async function precharger(liste, source) {
   let faites = 0
   let octets = 0
   let echecs = 0
+  const manquantes = []
+  let plein = false
   const demandeur = source?.id
   for (const adresse of liste) {
     if (arretsDemandes.has(demandeur)) break
@@ -411,18 +413,35 @@ async function precharger(liste, source) {
         octets += corps.byteLength
       } else {
         echecs += 1
+        manquantes.push(adresse)
       }
-    } catch {
+    } catch (erreur) {
+      /*
+        Appareil plein : on s'arrête là. Continuer téléchargerait des
+        centaines de tuiles pour n'en ranger aucune, sur le forfait de
+        quelqu'un (#1008). Tout ce qui reste est donc manquant.
+      */
+      if (erreur?.name === 'QuotaExceededError') {
+        plein = true
+        manquantes.push(...liste.slice(faites))
+        echecs = manquantes.length
+        break
+      }
       echecs += 1
+      manquantes.push(adresse)
     }
     faites += 1
-    rendreCompte({ faites, total, octets, echecs, fini: faites === total })
+    const fini = faites === total
+    rendreCompte({
+      faites, total, octets, echecs, fini,
+      ...(fini && { manquantes, plein }),
+    })
   }
   // Une liste vide, ou un arrêt en cours de route : dans les deux cas la
   // boucle sort sans avoir rendu de compte final, et la page resterait sur
   // « 3 / 50 » pour toujours.
   if (faites < total || total === 0) {
-    rendreCompte({ faites, total, octets, echecs, fini: true })
+    rendreCompte({ faites, total, octets, echecs, fini: true, manquantes, plein })
   }
   arretsDemandes.delete(demandeur)
 }

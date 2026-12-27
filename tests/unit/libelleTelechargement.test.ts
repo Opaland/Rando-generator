@@ -107,7 +107,7 @@ describe('après', () => {
         104,
         0,
       ),
-    ).toBe('Emportée · 5,9 Mo · 3 manquantes')
+    ).toBe('Télécharger les 3 tuiles manquantes')
   })
 
   /*
@@ -125,7 +125,7 @@ describe('après', () => {
         10,
         0,
       ),
-    ).toBe('Emportée · 1000 o · 1 manquante')
+    ).toBe('Télécharger la tuile manquante')
   })
 })
 
