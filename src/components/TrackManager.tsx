@@ -182,7 +182,7 @@ export function TrackManager() {
         <input
           ref={inputRef}
           type="file"
-          accept=".gpx,.fit,.tcx,.zip,application/gpx+xml,application/vnd.ant.fit,application/zip"
+          accept=".gpx,.fit,.tcx,.gz,.zip,application/gpx+xml,application/vnd.ant.fit,application/gzip,application/zip"
           multiple
           hidden
           data-testid="gpx-input"

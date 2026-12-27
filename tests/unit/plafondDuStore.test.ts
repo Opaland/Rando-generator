@@ -144,6 +144,8 @@ const PLAFONDS: Record<string, number> = {
   // Hors de `reseauDeFond.ts`, qui touchait son plafond, et hors
   // d'`appStore.ts` (#155). La place d'une garde, pas d'une tranche.
   'comptageDuFond.ts': 100,
+  // Un `.gz` déposé seul (#976), hors de `lecture.ts` qui touche le sien.
+  'gzipSeul.ts': 45,
   // Le verrou d'écran d'une sortie (#913) : la règle, puis son branchement.
   'ecranAllume.ts': 130,
   'ecranTenu.ts': 45,
@@ -180,7 +182,12 @@ const PLAFONDS: Record<string, number> = {
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
   'trancheImport.ts': 480,
-  'enregistrementSlice.ts': 370,
+  'baseProtegee.ts': 45,
+  'enregistrementSlice.ts': 340,
+  // Sorties de la tranche ci-dessus le 27/12 (#1000), qui touchait son plafond.
+  'fileDEcriture.ts': 65,
+  'sortieInterrompue.ts': 110,
+  'tamponDeSortie.ts': 160,
   'trancheTrace.ts': 360,
   'trancheFiche.ts': 260,
   'lecture.ts': 220,

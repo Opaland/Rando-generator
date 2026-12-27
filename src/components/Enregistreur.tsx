@@ -8,6 +8,9 @@ import {
 import { formatChrono, formatDistance } from '../lib/format.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
 import { AlerteDeSortie } from './AlerteDeSortie.tsx'
+import { AvisDInterruption } from './AvisDInterruption.tsx'
+import { AvisDisquePlein } from './AvisDisquePlein.tsx'
+import { ConfirmDeleteButton } from './ConfirmDeleteButton.tsx'
 import { EcranTenu } from './EcranTenu.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import styles from './Enregistreur.module.css'
@@ -38,7 +41,6 @@ import styles from './Enregistreur.module.css'
 export function Enregistreur() {
   const enregistrement = useAppStore((s) => s.enregistrement)
   const sortieReprise = useAppStore((s) => s.sortieReprise)
-  const sortieErreur = useAppStore((s) => s.sortieErreur)
   const demarrerSortie = useAppStore((s) => s.demarrerSortie)
   const suspendreSortie = useAppStore((s) => s.suspendreSortie)
   const poursuivreSortie = useAppStore((s) => s.poursuivreSortie)
@@ -69,9 +71,10 @@ export function Enregistreur() {
     <section className={styles.section} data-testid="enregistreur">
       <h2 className="titre-2">Enregistrer une sortie</h2>
 
-      {sortieErreur !== null && (
-        <AlerteDeSortie message={sortieErreur} auRepos={auRepos} />
-      )}
+      <AlerteDeSortie />
+
+      <AvisDInterruption />
+      <AvisDisquePlein />
 
       {auRepos ? (
         <>
@@ -100,9 +103,8 @@ export function Enregistreur() {
         <>
           {sortieReprise && (
             <p className={`avis avis-discret ${styles.reprise}`} role="status" data-testid="sortie-reprise">
-              Sortie retrouvée. Elle est <strong>en pause</strong> : l’appli
-              s’est arrêtée en cours de route et personne ne sait ce qui s’est
-              passé depuis. Reprenez si vous marchez toujours.
+              Sortie retrouvée, <strong>en pause</strong> : l’appli s’était
+              arrêtée. Reprenez si vous marchez toujours.
             </p>
           )}
 
@@ -146,20 +148,6 @@ export function Enregistreur() {
               En attente de la première position…
             </p>
           )}
-          {/*
-            Le dénivelé porte déjà l'explication d'une altitude absente
-            (`pourquoi.denivele`, issue #500) : afficher un profil ici serait
-            soit vide, soit — pire — une ligne plate à zéro. `fillElevationGaps`
-            comble un trou entre deux relevés connus, pas l'absence totale de
-            donnée, et un aplat à zéro se lirait comme un terrain plat plutôt
-            que comme un chiffre qu'on n'a pas.
-          */}
-          {profil !== null && chiffres.deniveleMetres !== null && (
-            <div data-testid="sortie-profil">
-              <ElevationChart profile={profil} />
-            </div>
-          )}
-
           <div className={styles.actions}>
             {actions.includes('suspendre') && (
               <button
@@ -200,19 +188,33 @@ export function Enregistreur() {
               passer : démarrer par accident arrive — une poche, un appui de
               trop — et personne ne veut d'une sortie fantôme de trois mètres
               dans son historique. `terminer` produit une trace, celui-ci
-              n'en produit aucune, d'où la confirmation.
+              n'en produit aucune, d'où la confirmation — annoncée ici,
+              et absente jusqu'au 27/12 (#999).
             */}
-            <button
-              type="button"
-              className={styles.abandonner}
-              data-testid="sortie-abandonner"
-              onClick={() => {
+            <ConfirmDeleteButton
+              label="Abandonner la sortie, sans la garder"
+              texte="Abandonner"
+              testId="sortie-abandonner"
+              onConfirm={() => {
                 void abandonnerSortie()
               }}
-            >
-              Abandonner
-            </button>
+            />
           </div>
+          {/* Sous les boutons : au-dessus, il les poussait hors de l'écran
+              du téléphone, « Reprendre » compris (#1002). */}
+          {/*
+            Le dénivelé porte déjà l'explication d'une altitude absente
+            (`pourquoi.denivele`, issue #500) : afficher un profil ici serait
+            soit vide, soit — pire — une ligne plate à zéro. `fillElevationGaps`
+            comble un trou entre deux relevés connus, pas l'absence totale de
+            donnée, et un aplat à zéro se lirait comme un terrain plat plutôt
+            que comme un chiffre qu'on n'a pas.
+          */}
+          {profil !== null && chiffres.deniveleMetres !== null && (
+            <div data-testid="sortie-profil">
+              <ElevationChart profile={profil} />
+            </div>
+          )}
         </>
       )}
     </section>

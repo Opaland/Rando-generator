@@ -19,6 +19,7 @@ import {
   racineDUnExportStrava,
   type ZipEntry,
 } from '../core/zip.ts'
+import { sansGzip } from './gzipSeul.ts'
 import { lireLExportStrava, type LectureDeLExport } from '../core/activitesStrava.ts'
 
 /**
@@ -114,11 +115,18 @@ export async function developperArchives(
     try {
       buffer = await fichier.arrayBuffer()
     } catch {
-      erreurs.push(`${fichier.name} : lecture impossible.`)
+      erreurs.push(
+        `${fichier.name} : lecture impossible. Si le fichier est très lourd, essayez depuis un ordinateur.`,
+      )
       continue
     }
     if (!looksLikeZip(buffer)) {
-      sortie.push(fichier)
+      try {
+        sortie.push(await sansGzip(fichier, buffer))
+      } catch (error) {
+        const dit = error instanceof GpxError ? error.message : 'lecture impossible.'
+        erreurs.push(`${fichier.name} : ${dit}`)
+      }
       continue
     }
     try {
@@ -166,7 +174,7 @@ export async function developperArchives(
  * plusieurs itinéraires d'un coup, là où un GPX n'en porte qu'un. Le format
  * est reconnu au contenu, pas à l'extension.
  */
-export async function lireItineraires(file: File): Promise<{
+export async function lireItineraires(depose: File): Promise<{
   trails: GeoJsonTrail[]
   pointsHorsLimites: number
   /**
@@ -176,6 +184,7 @@ export async function lireItineraires(file: File): Promise<{
    */
   source: SourceItineraire | null
 }> {
+  const file = await sansGzip(depose, await depose.arrayBuffer())
   const buffer = await file.arrayBuffer()
   if (!looksLikeFit(buffer)) {
     const texte = new TextDecoder().decode(buffer)
