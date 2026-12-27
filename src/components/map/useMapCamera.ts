@@ -125,6 +125,19 @@ export function useMapCamera(
   const focusTarget = useAppStore((s) => s.focusTarget)
   const focusBounds = useAppStore((s) => s.focusBounds)
 
+  // La zone choisie, avant que son réseau n'arrive : Overpass peut mettre des
+  // minutes, et le réseau du Département était déjà là, hors de l'écran (#774).
+  const zoneDemandee = useAppStore((s) => s.zoneDemandee)
+  useEffect(() => {
+    const map = mapRef.current
+    const emprise = empriseACadrer(zoneDemandee)
+    if (!map || !ready || !emprise) return
+    const [ouest, sud, est, nord] = emprise
+    return cadrerJusquaCeQuePose(map, new LngLatBounds([ouest, sud], [est, nord]), {
+      duration: 400,
+    })
+  }, [mapRef, ready, zoneDemandee])
+
   // Cadrage sur la zone chargée (ou sur les itinéraires persos sans zone).
   useEffect(() => {
     const map = mapRef.current

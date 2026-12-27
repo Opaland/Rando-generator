@@ -170,6 +170,8 @@ interface AppState
   itineraries: Itinerary[]
   zoneFetchedAt: string | null
   zoneLoading: boolean
+  /** La zone qu'on vient de choisir, tant qu'elle charge : la carte s'y rend (#774). */
+  zoneDemandee: string | null
   /**
    * Les POI de la zone entière (issue #156), et ce qu'on en sait.
    *
@@ -585,6 +587,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     itineraries: [],
     zoneFetchedAt: null,
     zoneLoading: false,
+    zoneDemandee: null,
     ...poisDeZoneVides(),
     zoneLoadStage: null,
     zoneLoadBytes: 0,

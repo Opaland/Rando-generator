@@ -75,6 +75,7 @@ interface EtatZone {
   zoneLabel: string | null
   zoneError: string | null
   zoneLoading: boolean
+  zoneDemandee: string | null
   zoneLoadStage: ZoneLoadStage
   zoneLoadBytes: number
   poisZone: PointOfInterest[]
@@ -395,7 +396,11 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       const zone = ZONES.find((z) => z.id === zoneId)
       if (!zone) return
       const demande = demanderReseauDeFond(zoneId) // sans attendre Overpass (#700, #717)
+      // La carte s'y rend sans attendre Overpass (#774). Pas pour un simple
+      // rafraîchissement de la zone affichée.
+      if (zoneId !== deps.etat().zoneKey) deps.set({ zoneDemandee: zoneId })
       await loadFromOverpass(zoneId, zone.label, buildZoneQuery(zoneId), options.force ?? false)
+      deps.set({ zoneDemandee: null })
       void abandonnerLeReseauDe(demande, deps.etat().zoneKey)
       await mergeLocalBoucles(zoneId)
     },

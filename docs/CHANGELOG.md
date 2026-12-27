@@ -116,6 +116,11 @@ _Rien pour l'instant._
 
 - Sans stockage, une sortie finie avant l’ouverture de la base le dit ; et le
   bouton de repli, sans effet sur une sortie retrouvée en pause, n’est plus proposé (#1012).
+- Choisir une zone y mène la carte aussitôt, sans attendre Overpass (#774).
+- Quand aucun itinéraire ne correspond, la liste dit quel critère élargir (#744).
+- Un même nom de Département s’écrit partout avec la même apostrophe, ’ (#889).
+- La légende de la carte dit « réseau du Département », sans « balisé » : ce
+  mot était faux pour plusieurs Départements (#857).
 - En gros texte au téléphone, « Emporter » est à l’écran à l’ouverture de la
   fiche : le jalon et l’effort passent sous les actions (#1040).
 - Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous
