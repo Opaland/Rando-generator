@@ -5,8 +5,6 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--texte-titre);
   display: inline;
 }
 
@@ -18,8 +16,6 @@
 
 .legend {
   padding: 0;
-  font-size: var(--texte-secondaire);
-  color: var(--encre-douce);
 }
 
 .modes {

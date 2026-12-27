@@ -1,5 +1,4 @@
 import { useMemo } from 'react'
-import { BalisePeinte } from './BalisePeinte.tsx'
 import { useAppStore } from '../store/appStore.ts'
 import {
   ALL_FILTERS,
@@ -17,14 +16,15 @@ import {
 } from '../core/discovery.ts'
 import { DiscoveryFiltersPanel } from './DiscoveryFiltersPanel.tsx'
 import { assessItinerary, hasGaps } from '../core/dataQuality.ts'
-import { isCompleted } from '../core/milestones.ts'
-import type { LonLat, Network } from '../core/types.ts'
 import {
-  displayName,
-  formatKm,
-  formatPct,
-} from '../lib/format.ts'
-import { FaitsDeLaLigne } from './FaitsDeLaLigne.tsx'
+  avancementDuParcours,
+  grouperLesTroncons,
+  texteDesParcours,
+} from '../core/parcoursEnTroncons.ts'
+import type { Itinerary, LonLat, Network } from '../core/types.ts'
+import { displayName, nomComplet } from '../lib/format.ts'
+import { LigneDItineraire } from './LigneDItineraire.tsx'
+import { ParcoursDansLaListe } from './ParcoursDansLaListe.tsx'
 import { NETWORK_BADGES, NETWORK_LABELS } from '../lib/networkDisplay.ts'
 import { detoursParItineraire, type DetoursPoi } from '../core/poisDeZone.ts'
 import { lireIntention } from '../core/intention.ts'
@@ -36,7 +36,6 @@ import {
   useFiltresDeSortie,
   type SortKey,
 } from '../store/filtresDeSortie.ts'
-import { ProgressBalise } from './ProgressBalise.tsx'
 import { pourChercher } from '../core/texte.ts'
 import styles from './ItineraryList.module.css'
 
@@ -300,36 +299,86 @@ export function ItineraryList() {
       const facts = factsById.get(itin.osmRelationId)
       if (facts && !matchesFilters(facts, filters)) return false
       if (!normalizedQuery) return true
-      return pourChercher(`${itin.ref ?? ''} ${itin.name ?? ''}`).includes(normalizedQuery)
+      return pourChercher(
+        `${itin.ref ?? ''} ${itin.name ?? ''} ${texteDesParcours(itin)}`,
+      ).includes(normalizedQuery)
     })
+    return filtered
+  }, [itineraries, query, networks, factsById, filters, palierEau, detoursById])
+
+  /*
+    Un long parcours est une ligne parmi les autres (#912) : il se trie sur
+    son total, et ses tronçons gardent l'ordre de la marche. Le groupement se
+    fait sur tout ce qui est chargé, pas sur ce que les filtres laissent :
+    « reste 180 km » ne doit pas dépendre d'une case décochée.
+  */
+  const groupes = useMemo(() => {
+    const { parcours, seuls } = grouperLesTroncons(itineraries)
+    return {
+      seuls: new Set(seuls),
+      parcours: parcours.map((p) => ({
+        parcours: p,
+        avancement: avancementDuParcours(p.troncons, matching?.samples ?? []),
+      })),
+    }
+  }, [itineraries, matching])
+
+  const lignes = useMemo(() => {
+    const visibles = new Set(rows)
     const pctOf = (id: number) => resultById.get(id)?.pct ?? 0
     const minutesOf = (id: number) => factsById.get(id)?.minutes ?? 0
-    return filtered.sort((a, b) => {
+    const toutes = [
+      ...groupes.parcours
+        .map((g) => ({ ...g, affiches: g.parcours.troncons.filter((t) => visibles.has(t)) }))
+        .filter((g) => g.affiches.length > 0)
+        .map((g) => ({
+          ...g,
+          itin: undefined,
+          nom: nomComplet(g.parcours),
+          pct: g.avancement.pct,
+          metres: g.avancement.total,
+          minutes: g.parcours.troncons.reduce((s, t) => s + minutesOf(t.osmRelationId), 0),
+        })),
+      ...rows
+        .filter((itin) => groupes.seuls.has(itin))
+        .map((itin) => ({
+          parcours: undefined,
+          itin,
+          nom: displayName(itin),
+          pct: pctOf(itin.osmRelationId),
+          metres: itin.totalMeters,
+          minutes: minutesOf(itin.osmRelationId),
+        })),
+    ]
+    const parNom = (a: { nom: string }, b: { nom: string }) =>
+      a.nom.localeCompare(b.nom, 'fr')
+    return toutes.sort((a, b) => {
       switch (sortKey) {
         case 'pct':
-          return (
-            pctOf(b.osmRelationId) - pctOf(a.osmRelationId) ||
-            displayName(a).localeCompare(displayName(b), 'fr')
-          )
+          return b.pct - a.pct || parNom(a, b)
         case 'length':
-          return b.totalMeters - a.totalMeters
+          return b.metres - a.metres
         case 'duration':
-          return minutesOf(a.osmRelationId) - minutesOf(b.osmRelationId)
+          return a.minutes - b.minutes
         case 'name':
-          return displayName(a).localeCompare(displayName(b), 'fr')
+          return parNom(a, b)
       }
     })
-  }, [
-    itineraries,
-    query,
-    networks,
-    sortKey,
-    resultById,
-    factsById,
-    filters,
-    palierEau,
-    detoursById,
-  ])
+  }, [rows, groupes, sortKey, resultById, factsById])
+
+  const ligne = (itin: Itinerary, titre: string) => (
+    <LigneDItineraire
+      itin={itin}
+      pct={resultById.get(itin.osmRelationId)?.pct ?? 0}
+      facts={factsById.get(itin.osmRelationId)}
+      eau={detoursById.get(itin.osmRelationId)?.water}
+      troue={trouesById.get(itin.osmRelationId) === true}
+      selected={selectedItineraryId === itin.osmRelationId}
+      seuilBoucle={seuilBoucle}
+      titre={titre}
+      onSelect={selectItinerary}
+    />
+  )
 
   if (itineraries.length === 0) return null
 
@@ -350,7 +399,7 @@ export function ItineraryList() {
   return (
     <details className={styles.section} open>
       <summary className="acc-summary">
-        <h2 id="list-title" className={styles.title}>
+        <h2 id="list-title" className="titre-2">
           Itinéraires ({rows.length})
         </h2>
       </summary>
@@ -479,88 +528,19 @@ export function ItineraryList() {
       )}
 
       <ul className={styles.list} data-testid="itinerary-list">
-        {rows.map((itin) => {
-          const result = resultById.get(itin.osmRelationId)
-          const facts = factsById.get(itin.osmRelationId)
-          const pct = result?.pct ?? 0
-          const selected = selectedItineraryId === itin.osmRelationId
-          return (
-            <li key={itin.osmRelationId}>
-              <button
-                type="button"
-                className={selected ? styles.rowSelected : styles.row}
-                aria-pressed={selected}
-                // Où revient le focus quand sa fiche se ferme (#568).
-                data-itineraire={itin.osmRelationId}
-                onClick={() => {
-                  selectItinerary(selected ? null : itin.osmRelationId)
-                }}
-              >
-                <span
-                  className={`${styles.badge} ${styles[itin.network]}`}
-                  data-reseau={itin.network}
-                >
-                  {NETWORK_BADGES[itin.network]}
-                </span>
-                <span className={styles.rowMain}>
-                  <span className={styles.rowName}>
-                    {/*
-                      La balise réelle, dessinée, dans la ligne (#290, volet
-                      2) : la carte peint le réseau, et 58 % des relations
-                      comparables y contredisaient l'arbre (mesure du
-                      30/08). Décision de Cédric du 27/10 : la carte garde
-                      la taxonomie, la balise se montre ici sans ouvrir la
-                      fiche. Rien quand on ne sait pas la dessiner.
-                    */}
-                    <BalisePeinte tag={itin.osmcSymbol ?? undefined} testId="balise-ligne" />
-                    {displayName(itin)}
-                    {trouesById.get(itin.osmRelationId) === true && (
-                      <span
-                        className={styles.gap}
-                        role="img"
-                        aria-label="Tracé incomplet dans OpenStreetMap"
-                        title="Tracé incomplet dans OpenStreetMap : la progression ne porte que sur les tronçons présents"
-                      >
-                        {' '}
-                        ⚠
-                      </span>
-                    )}
-                  </span>
-                  {itin.ref && itin.name && (
-                    <span className={styles.rowSub}>{itin.name}</span>
-                  )}
-                  <FaitsDeLaLigne
-                    itin={itin}
-                    facts={facts}
-                    eau={detoursById.get(itin.osmRelationId)?.water}
-                  />
-                  <ProgressBalise
-                    pct={pct}
-                    network={itin.network}
-                    label={`Progression ${displayName(itin)}`}
-                  />
-                </span>
-                <span className={styles.rowStats}>
-                  <span className={styles.rowPct}>
-                    {formatPct(pct)}
-                    {isCompleted(pct, seuilBoucle) && (
-                      <span
-                        className={styles.done}
-                        title={`Itinéraire bouclé (au moins ${seuilBoucle} % parcourus)`}
-                      >
-                        {' '}
-                        ✓
-                      </span>
-                    )}
-                  </span>
-                  <span className={styles.rowKm}>
-                    {formatKm(itin.totalMeters)}
-                  </span>
-                </span>
-              </button>
-            </li>
-          )
-        })}
+        {lignes.map((l) =>
+          l.parcours ? (
+            <ParcoursDansLaListe
+              key={`parcours-${String(l.parcours.osmRelationId)}`}
+              parcours={l.parcours}
+              affiches={l.affiches}
+              avancement={l.avancement}
+              ligne={ligne}
+            />
+          ) : (
+            <li key={l.itin.osmRelationId}>{ligne(l.itin, displayName(l.itin))}</li>
+          ),
+        )}
       </ul>
     </details>
   )

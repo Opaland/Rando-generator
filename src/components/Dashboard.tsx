@@ -141,7 +141,7 @@ export function Dashboard({
   return (
     <details className={styles.section} open>
       <summary className="acc-summary">
-        <h2 id="dashboard-title" className={styles.title}>
+        <h2 id="dashboard-title" className={`titre-2 ${styles.title}`}>
           Tableau de bord
           {matchingBusy && (
             <span className={styles.busy} role="status">
@@ -250,7 +250,7 @@ export function Dashboard({
 
       {top5.length > 0 && (
         <div className={styles.top}>
-          <h3 className={styles.subtitle}>Vos 5 itinéraires les plus avancés</h3>
+          <h3 className={`titre-3 ${styles.subtitle}`}>Vos 5 itinéraires les plus avancés</h3>
           <ol className={styles.topList} data-testid="top5">
             {top5.map((result) => {
               const itin = byId.get(result.itineraryId)

@@ -58,6 +58,14 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Un GR découpé en tronçons tient en une ligne de la liste : kilomètres
+  faits, ce qu'il en reste, et ses tronçons « Ville – Ville » dans l'ordre
+  de la marche. Chercher « GR 5 » les retrouve même sans ce numéro (#912).
+- Pendant une sortie enregistrée, l'écran ne s'éteint plus tout seul quand
+  le navigateur l'accepte, et l'écran de la sortie dit s'il l'a accepté
+  (#913).
+- « Je viens de Strava » : le chemin pas à pas pour récupérer son archive,
+  déplié là où l'on importe (#914).
 - Tableau de bord : la distance de toutes les sorties
   passe devant le pourcentage de la zone (#918).
 - Export Strava : les activités d'un autre sport (vélo, natation, ski
@@ -82,6 +90,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
+  boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).

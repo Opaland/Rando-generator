@@ -294,9 +294,9 @@
   --texte-secondaire: 0.85rem; /* second niveau de lecture courant */
   --texte-courant: 0.9rem; /* le plus employé : listes, aides, boutons */
   --texte-corps: 0.9375rem; /* corps de page, égal à celui du body */
-  --texte-titre: 1rem; /* titre de section repliable */
-  --texte-titre-fort: 1.15rem; /* titre marqué, en-tête de panneau */
-  --texte-vedette: 1.35rem; /* ce qu'on doit lire en premier */
+  --texte-titre: 1rem; /* ligne de titre courte, hors des trois rangs */
+  --texte-titre-fort: 1.15rem; /* titre-2 : une section */
+  --texte-vedette: 1.35rem; /* titre-1 : le nom de ce qu'on regarde */
 
   /* Trois tailles d'affichage pour les pourcentages de progression. Trois
      surfaces différentes, trois hiérarchies : la fiche flottante, le
@@ -488,6 +488,46 @@ h3 {
   font-family: var(--font-display);
   letter-spacing: -0.01em;
   margin: 0;
+}
+
+/*
+  Trois rangs de titre, et pas un de plus (#730). L'audit du 02/12 en
+  comptait douze, dont trois pour un même « titre de section ».
+
+  - `titre-1` : le nom de ce qu'on regarde — une fiche, le guide ;
+  - `titre-2` : une section du panneau ;
+  - `titre-3` : une rubrique dans une section, une légende de réglage.
+
+  Pas de capitales : à taille égale elles prennent plus de largeur, ce qui
+  compte en gros texte, et un mot y perd la silhouette qui le fait
+  reconnaître. La proposition « Cartouche » en gardait au troisième rang ;
+  décidé autrement le 27/12, au jugement (§2).
+
+  La feuille d'un composant place son titre (marge, élision) ; elle ne redit
+  ni sa taille, ni sa graisse, ni sa couleur — `tests/unit/titres.test.ts`.
+*/
+.titre-1,
+.titre-2,
+.titre-3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--encre);
+}
+
+.titre-1 {
+  font-size: var(--texte-vedette);
+}
+
+.titre-2 {
+  font-size: var(--texte-titre-fort);
+}
+
+.titre-3 {
+  font-size: var(--texte-secondaire);
+  letter-spacing: 0;
+  color: var(--encre-douce);
 }
 
 button {
@@ -989,6 +1029,19 @@ label:has(> input[type="radio"]) {
   font-size: var(--texte-mention);
   color: var(--encre-douce);
   transition: transform 0.15s;
+}
+
+/*
+  La boîte interne d'un `<details>` reprend la grille de sa section (#979).
+
+  Les navigateurs récents placent tout ce qui suit le `<summary>` dans
+  `::details-content`. La section, en grille, n'a alors plus que deux
+  enfants : son `gap` ne séparait que le titre du reste, et le reste se
+  collait. Un navigateur qui ignore ce pseudo-élément ignore la règle.
+*/
+details:has(> .acc-summary)::details-content {
+  display: grid;
+  gap: inherit;
 }
 
 details[open] > .acc-summary::after {

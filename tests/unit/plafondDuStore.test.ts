@@ -146,6 +146,9 @@ const PLAFONDS: Record<string, number> = {
   'comptageDuFond.ts': 100,
   // Un `.gz` déposé seul (#976), hors de `lecture.ts` qui touche le sien.
   'gzipSeul.ts': 45,
+  // Le verrou d'écran d'une sortie (#913) : la règle, puis son branchement.
+  'ecranAllume.ts': 130,
+  'ecranTenu.ts': 45,
   // 112 lignes, dont la moitié en commentaire de champ : les filtres de
   // « Trouver une sortie », sortis des `useState` de la liste pour survivre
   // à un changement d'onglet (#761). La place d'un filtre, pas d'une tranche.

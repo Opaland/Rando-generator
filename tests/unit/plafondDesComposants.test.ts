@@ -32,7 +32,11 @@ const PLAFONDS: Record<string, number> = {
   // 27/12 : les faits d'une ligne (durée, eau, effort) sortis dans
   // FaitsDeLaLigne.tsx avec la ligne du réseau de sentiers (#911) : 572
   // après. Redescendu de 625, comme About.tsx après son découpage.
-  'ItineraryList.tsx': 590,
+  // 545 le même jour : la ligne et le parcours groupé (#912) dans leurs
+  // composants. Redescendu de 590.
+  'ItineraryList.tsx': 565,
+  'LigneDItineraire.tsx': 125,
+  'ParcoursDansLaListe.tsx': 80,
   'FaitsDeLaLigne.tsx': 95,
   // Sorti d'ItineraryDetail.tsx le 27/12 (#911) : 33 lignes.
   'BoutonExporterGpx.tsx': 45,
@@ -79,6 +83,7 @@ const PLAFONDS: Record<string, number> = {
   'AlerteDeSortie.tsx': 50,
   'ChiffresDuBilan.tsx': 70,
   'RetoursDImport.tsx': 60,
+  'VenirDeStrava.tsx': 55,
   'Dashboard.tsx': 295,
   // 36 lignes : la ligne « Réseau du Département » du tableau de bord
   // (#909), sortie de Dashboard.tsx qui touchait son plafond. La place d'une
@@ -88,6 +93,7 @@ const PLAFONDS: Record<string, number> = {
   // sorties de MapLegend.tsx qui touchait son plafond (#909).
   'LegendeDuFond.tsx': 50,
   'Enregistreur.tsx': 225,
+  'EcranTenu.tsx': 30,
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
   'CustomItineraries.tsx': 200,

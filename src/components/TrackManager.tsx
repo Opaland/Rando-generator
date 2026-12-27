@@ -4,6 +4,7 @@ import { etoilesDeSortie } from '../core/affichage.ts'
 import { formatDenivele, formatKm, importProgressLabel } from '../lib/format.ts'
 import { outingLabel } from '../core/outing.ts'
 import { listerDeclarations } from '../core/declaratif.ts'
+import { VenirDeStrava } from './VenirDeStrava.tsx'
 import { RetoursDImport } from './RetoursDImport.tsx'
 import {
   preparerHistorique,
@@ -128,7 +129,7 @@ export function TrackManager() {
   return (
     <details className={styles.section} open>
       <summary className="acc-summary">
-        <h2 id="tracks-title" className={styles.title}>
+        <h2 id="tracks-title" className="titre-2">
           Mes traces
         </h2>
       </summary>
@@ -177,6 +178,7 @@ export function TrackManager() {
           pouvez aussi déposer l’archive d’export de Strava ou Garmin, telle
           quelle : elle est ouverte ici, sur votre appareil.
         </p>
+        <VenirDeStrava />
         <input
           ref={inputRef}
           type="file"
@@ -390,7 +392,7 @@ export function TrackManager() {
       */}
       {declarations.length > 0 && (
         <section className={styles.declarations} data-testid="declarations">
-          <h3 className={styles.declarationsTitre}>
+          <h3 className={`titre-3 ${styles.declarationsTitre}`}>
             Déclarés sans trace ({declarations.length})
           </h3>
           <p className={styles.declarationsAide}>
