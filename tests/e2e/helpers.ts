@@ -395,6 +395,60 @@ export function pilatTroisGr(): unknown {
 }
 
 /**
+ * Un long parcours en tronçons, comme OSM les range (#912) : numéro sur la
+ * mère seulement, étapes dans le désordre, une variante qui double la
+ * deuxième étape, et une étape partagée avec un second parcours.
+ *
+ * La première étape est exactement la trace de `buildGpx`.
+ */
+export function grEnTroncons(): unknown {
+  const PAS = 0.03
+  const etape = (id: number, tags: Record<string, string>, rang: number, lat = 45.4) => ({
+    type: 'relation',
+    id,
+    tags: { type: 'route', route: 'hiking', network: 'nwn', ...tags },
+    members: [
+      {
+        type: 'way',
+        ref: id * 10,
+        role: '',
+        geometry: Array.from({ length: 41 }, (_, k) => ({ lat, lon: 4.5 + (rang + k / 40) * PAS })),
+      },
+    ],
+  })
+  const mere = (id: number, ref: string, name: string, filles: number[]) => ({
+    type: 'relation',
+    id,
+    tags: { type: 'superroute', route: 'hiking', network: 'nwn', ref, name },
+    members: filles.map((f) => ({ type: 'relation', ref: f, role: '' })),
+  })
+  return {
+    elements: [
+      etape(9502, { from: 'Bessat', to: 'Colombier' }, 1),
+      etape(9503, { from: 'Colombier', to: 'Pélussin' }, 2),
+      etape(9501, { from: 'Rochetaillée', to: 'Bessat' }, 0),
+      etape(
+        9504,
+        { from: 'Bessat', to: 'Colombier', name: 'Le Grand Tour, Bessat - Colombier, variante haute' },
+        1,
+        45.42,
+      ),
+      etape(9505, { from: 'Pélussin', to: 'Rochetaillée' }, 0, 45.35),
+      mere(9500, 'GR 900', 'Le Grand Tour', [9502, 9503, 9501, 9504]),
+      mere(9700, 'GR 901', 'Le Petit Tour', [9501, 9505]),
+      {
+        type: 'relation',
+        id: 9600,
+        tags: { type: 'route', route: 'hiking', network: 'lwn', name: 'Boucle du lac' },
+        members: [
+          { type: 'way', ref: 96000, role: '', geometry: [{ lat: 45.3, lon: 4.4 }, { lat: 45.31, lon: 4.41 }] },
+        ],
+      },
+    ],
+  }
+}
+
+/**
  * La fixture du Pilat, son GR 7 requalifié en itinéraire international.
  *
  * Passage par `unknown` : la fixture est typée par son propre littéral JSON,
