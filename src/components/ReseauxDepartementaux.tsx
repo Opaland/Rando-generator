@@ -31,7 +31,7 @@ function Producteur({ credit }: { credit: CreditDepartemental }) {
       ©&nbsp;
       {credit.devant}
       <a href={credit.lien} target="_blank" rel="noreferrer">
-        {credit.qui.replace("'", '’')}
+        {credit.qui}
       </a>
       {credit.licence ? `, ${credit.licence}` : ''}
     </>

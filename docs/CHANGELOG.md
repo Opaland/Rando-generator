@@ -116,6 +116,11 @@ _Rien pour l'instant._
 
 - Stockage plein pendant une sortie : la poignée le dit depuis tous les
   onglets, et en gros texte l’avis ne pousse plus « Pause » et « Terminer » (#1013).
+- Choisir une zone y mène la carte aussitôt, sans attendre Overpass (#774).
+- Quand aucun itinéraire ne correspond, la liste dit quel critère élargir (#744).
+- Un même nom de Département s’écrit partout avec la même apostrophe, ’ (#889).
+- La légende de la carte dit « réseau du Département », sans « balisé » : ce
+  mot était faux pour plusieurs Départements (#857).
 - En gros texte au téléphone, « Emporter » est à l’écran à l’ouverture de la
   fiche : le jalon et l’effort passent sous les actions (#1040).
 - Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous

@@ -140,7 +140,7 @@ export const PROVINCE_NORD: Credit = {
  */
 export const DEPARTEMENT_ISERE: Credit = {
   quoi: 'Réseau balisé',
-  qui: "Département de l'Isère",
+  qui: "Département de l’Isère",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://opendata.isere.fr/explore/dataset/plan-departemental-des-itineraires-de-promenades-et-de-randonnees-departement-de/',
 }
@@ -155,7 +155,7 @@ export const DEPARTEMENT_ISERE: Credit = {
  */
 export const DEPARTEMENT_AIN: Credit = {
   quoi: 'Réseau balisé',
-  qui: "Département de l'Ain",
+  qui: "Département de l’Ain",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/pdipr-itineraire',
 }
@@ -353,7 +353,7 @@ export const DEPARTEMENT_DORDOGNE: Credit = {
 export const DEPARTEMENT_COTES_D_ARMOR: Credit = {
   // Le titre du jeu dit « inscrits », sa description ne parle pas de balisage.
   quoi: 'Itinéraires inscrits',
-  qui: "Département des Côtes-d'Armor",
+  qui: "Département des Côtes-d’Armor",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://datarmor.cotesdarmor.fr/datasets/itineraires-de-randonnee-inscrits-au-pdipr-du-departement-des-cotes-darmor',
 }
