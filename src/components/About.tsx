@@ -70,6 +70,8 @@ export function About({
             sortie survive à un onglet fermé. Gardez l’écran allumé&nbsp;: sur
             certains téléphones, dont Android, un écran verrouillé suspend la
             localisation, et le chemin fait pendant ce temps n’est pas compté.
+            Sentiers demande au navigateur de ne pas l’éteindre et vous dit s’il
+            l’a obtenu.
             <strong> Elle n’est envoyée à personne</strong>, ni pendant, ni
             après. Aucun serveur n’est contacté pour enregistrer, et il n’y a
             rien à désactiver pour que ce soit vrai&nbsp;: il n’existe pas de

@@ -56,6 +56,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Pendant une sortie enregistrée, l'écran ne s'éteint plus tout seul quand
+  le navigateur l'accepte, et l'écran de la sortie dit s'il l'a accepté
+  (#913).
 - Tableau de bord : la distance de toutes les sorties
   passe devant le pourcentage de la zone (#918).
 - Export Strava : les activités d'un autre sport (vélo, natation, ski
