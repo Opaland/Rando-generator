@@ -67,7 +67,7 @@ export function RouteDrawer() {
       </p>
 
       {drawError && (
-        <p className={styles.error} role="alert" data-testid="route-drawer-error">
+        <p className={`avis avis-erreur ${styles.error}`} role="alert" data-testid="route-drawer-error">
           {drawError}
         </p>
       )}

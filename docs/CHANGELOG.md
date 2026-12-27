@@ -59,6 +59,8 @@ _Rien pour l'instant._
 - Pendant une sortie enregistrée, l'écran ne s'éteint plus tout seul quand
   le navigateur l'accepte, et l'écran de la sortie dit s'il l'a accepté
   (#913).
+- « Je viens de Strava » : le chemin pas à pas pour récupérer son archive,
+  déplié là où l'on importe (#914).
 - Tableau de bord : la distance de toutes les sorties
   passe devant le pourcentage de la zone (#918).
 - Export Strava : les activités d'un autre sport (vélo, natation, ski

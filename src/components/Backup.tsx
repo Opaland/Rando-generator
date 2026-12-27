@@ -71,7 +71,7 @@ export function Backup() {
       )}
 
       {webkit && (
-        <p className={styles.avertissement} data-testid="stockage-webkit">
+        <p className={`avis avis-attention ${styles.avertissement}`} data-testid="stockage-webkit">
           Sur iPhone, iPad et Safari, les données d’un site peuvent être
           effacées après sept jours sans visite. Exportez une sauvegarde&nbsp;:
           c’est la seule copie qui ne dépende pas du navigateur.
