@@ -80,6 +80,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
+  emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).
