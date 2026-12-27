@@ -35,11 +35,9 @@ test('sans sortie, le tableau de bord mène à l’ajout de sorties, pas au bila
   // L'onglet a changé, et ce qu'on y cherche est peint — pas seulement monté
   // (CLAUDE.md §1bis) : la feuille met un instant à s'ouvrir.
   await expect(page.getByTestId('onglet-sorties')).toHaveAttribute('aria-current', 'page')
-  // Les deux façons d'ajouter une sortie sont sous cet onglet : enregistrer,
-  // tout en haut, et importer, juste dessous — atteint en faisant défiler.
-  await expect.poll(() => estAlEcran(page, 'sortie-demarrer')).toBe(true)
-  await page.getByTestId('gpx-browse').scrollIntoViewIfNeeded()
+  // Droit à l'import, sans défiler (#914). Enregistrer est juste au-dessus.
   await expect.poll(() => estAlEcran(page, 'gpx-browse')).toBe(true)
+  await expect(page.getByTestId('gpx-browse')).toBeFocused()
 
   // Une sortie plus tard, le bilan a de quoi dire : son bouton revient.
   await page.getByTestId('gpx-input').setInputFiles({

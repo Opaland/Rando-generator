@@ -66,8 +66,8 @@ test('revenir sur « Carte » ramène en haut de la colonne', async ({ page }) =
 })
 
 /**
- * La barre est en position fixe : sans réserve en bas de colonne, le pied de
- * page finit derrière elle. Ce qui s'y trouve n'est pas décoratif — le lien
+ * Quand la barre était fixée en bas, sans réserve en bas de colonne, le pied
+ * de page finissait derrière elle. Ce qui s'y trouve n'est pas décoratif — le lien
  * « Pourquoi Sentiers ? » et la mention des sources, exigée par l'ODbL et la
  * Licence Ouverte.
  *
@@ -87,36 +87,69 @@ test('le pied de la colonne ne passe pas sous la barre', async ({ page }) => {
 })
 
 /**
+ * Les onglets sont **au-dessus du panneau qu'ils commandent** (#736).
+ *
+ * Ils étaient étirés en bas d'écran sur 1 280 px : « Réglages » tombait à
+ * 730 px du panneau qu'il fait défiler, sous la carte. La demande du 23/08
+ * tient toujours — la barre est là, sur PC aussi ; c'est sa place qui change.
+ */
+for (const largeur of [820, 1024, 1280, 1600]) {
+  test(`à ${String(largeur)} px, la barre coiffe le panneau`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 800 })
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await expect(page.getByTestId('barre-onglets')).toBeVisible()
+
+    const boite = async (id: string) => {
+      const b = await page.getByTestId(id).boundingBox()
+      if (!b) throw new Error(`${id} sans boîte`)
+      return b
+    }
+    await expect
+      .poll(async () => {
+        const barre = await boite('barre-onglets')
+        const panneau = await boite('sidebar')
+        return {
+          memeLargeur: Math.abs(barre.width - panneau.width) <= 1 && Math.abs(barre.x - panneau.x) <= 1,
+          posee: Math.abs(barre.y + barre.height - panneau.y) <= 1,
+        }
+      })
+      .toEqual({ memeLargeur: true, posee: true })
+  })
+}
+
+/**
  * L'invariant, plutôt que la liste des surfaces qu'il protège.
  *
- * Le premier jet posait la barre **par-dessus** la carte et réservait sa
- * hauteur dans la colonne. Le rappel du guide de démarrage devenait
- * inatteignable — `nav` interceptait le clic — et il n'était pas seul :
- * `RouteDrawer`, la fiche d'itinéraire et le bouton de localisation
- * s'ancrent tous à douze pixels du bas de la carte. Quatre rustines, une par
- * surface, et rien pour la cinquième (CLAUDE.md §4).
- *
- * Ce qui est gardé ici est donc l'invariant : **sur grand écran, la barre
- * commence là où le contenu s'arrête**. Une surface ancrée en bas de carte
- * ajoutée demain est couverte sans qu'on y pense, et un futur retour à un
- * recouvrement rend ce test rouge quelle que soit la façon dont il s'y prend.
+ * Le premier jet posait la barre **par-dessus** la carte : le rappel du guide
+ * devenait inatteignable, puis `RouteDrawer`, la fiche et « Ma position »,
+ * tous ancrés au bas de la carte. Quatre rustines, et rien pour la cinquième
+ * (CLAUDE.md §4). Ce qui est gardé : **sur grand écran, la barre ne recouvre
+ * pas la carte**, et la carte descend jusqu'au bas de l'écran.
  *
  * Sur téléphone c'est l'inverse, et c'est délibéré : la barre recouvre la
  * carte (audit mobile, constat M1) parce que la hauteur y est rare.
  * `maquette-onglets.spec.ts` garde ce cas-là.
  */
-test('la barre commence là où le contenu s’arrête', async ({ page }) => {
+test('la barre ne recouvre pas la carte, qui descend jusqu’en bas', async ({ page }) => {
   await mockExternalNetwork(page)
   await page.goto('/')
 
   const barre = await page.getByTestId('barre-onglets').boundingBox()
-  const contenu = await page.getByTestId('layout').boundingBox()
+  const carte = await page.locator('main').boundingBox()
   expect(barre).not.toBeNull()
-  expect(contenu).not.toBeNull()
-  if (!barre || !contenu) return
+  expect(carte).not.toBeNull()
+  if (!barre || !carte) return
 
-  expect(
-    barre.y,
-    'la barre mord sur le contenu : tout ce qui s’ancre en bas de carte passe dessous',
-  ).toBeGreaterThanOrEqual(contenu.y + contenu.height)
+  expect(barre.x + barre.width).toBeLessThanOrEqual(carte.x + 0.5)
+  expect(carte.y + carte.height).toBeGreaterThanOrEqual(ORDINATEUR.height - 0.5)
+})
+
+test('panneau replié, les onglets partent avec lui et reviennent avec lui', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await page.goto('/')
+  await page.getByTestId('panneau-replier').click()
+  await expect(page.getByTestId('barre-onglets')).toHaveCount(0)
+  await page.getByTestId('panneau-rendre').click()
+  await expect(page.getByTestId('barre-onglets')).toBeVisible()
 })

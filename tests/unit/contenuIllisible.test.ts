@@ -36,11 +36,11 @@ describe('un contenu qui n’est pas du XML dit ce qu’il est', () => {
     expect(message).not.toMatch(/GPX|XML/)
   })
 
-  it('un fichier compressé seul (gzip)', async () => {
+  it('un fichier encore compressé une fois ouvert (gzip)', async () => {
     // L'en-tête d'un flux gzip (RFC 1952) : c'est lui seul qui est regardé.
     const gzip = new Uint8Array([0x1f, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0x03, 0x2b])
     const message = await messageDe(gzip, 'sortie.gpx.gz')
-    expect(message).toMatch(/compressé/)
+    expect(message).toMatch(/encore compressé/)
     expect(message).toMatch(/décompressez/i)
   })
 

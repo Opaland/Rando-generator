@@ -282,14 +282,13 @@ describe('l’erreur de géolocalisation', () => {
   })
 
   /*
-    Une sortie démarrée pendant que la précédente se range encore, puis ce
-    rangement échoue : « sortie non rangée » est posé en plein
-    enregistrement. Ni la position suivante ni une pause ne doivent
-    l'effacer — elles ne retirent que l'alerte de signal perdu (#954).
+    La précédente n'existe plus qu'en mémoire, et démarrer a effacé son
+    tampon : le conseil de l'exporter reste, quoi qu'il arrive à la suivante
+    (#954, #1013). Le rangement échoue avant ou après le départ de celle-ci.
   */
-  it.each(['une position', 'une pause'])(
-    'garde « sortie non rangée » malgré %s de la sortie suivante',
-    async (quoi) => {
+  it.each(['avant', 'après'])(
+    'garde « exportez-la » quand le rangement échoue %s le départ de la suivante',
+    async (quand) => {
       await marcher(2)
       let ecrire: (ecrite: boolean) => void = () => undefined
       rangement = () =>
@@ -297,21 +296,22 @@ describe('l’erreur de géolocalisation', () => {
           ecrire = r
         })
       const fin = tranche.actions.terminerSortie()
+      if (quand === 'avant') {
+        ecrire(false)
+        await fin
+      }
       tranche.actions.demarrerSortie()
       ecrire(false)
       await fin
-      const message = etat.sortieErreur
-      expect(message).toMatch(/reproposée/)
+      expect(etat.sortieInterrompue).toBe('non-ecrite')
 
-      if (quoi === 'une position') {
-        horloge += 4000
-        tranche.surPosition(position(7))
-        expect(etat.enregistrement.points).toHaveLength(1)
-      } else {
-        tranche.actions.suspendreSortie()
-      }
-
-      expect(etat.sortieErreur).toBe(message)
+      horloge += 4000
+      tranche.surPosition(position(7))
+      tranche.surErreurGeo({ code: 2, message: '' } as GeolocationPositionError)
+      expect(etat.sortieErreur).toMatch(/l’enregistrement continue/i)
+      tranche.actions.suspendreSortie()
+      await tranche.actions.abandonnerSortie()
+      expect(etat.sortieInterrompue).toBe('non-ecrite')
     },
   )
 
@@ -724,6 +724,102 @@ describe('la reprise au démarrage', () => {
   })
 })
 
+describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () => {
+  /** Une application rouverte après que le système l'a fermée en marche. */
+  async function rouvrir(): Promise<TrancheSortie> {
+    await marcher(4)
+    etat = etatSortieInitial()
+    const apres = creerTrancheSortie(ports())
+    apres.attendreLeTampon()
+    horloge = T0 + 60_000
+    return apres
+  }
+
+  it('range l’ancienne avec les autres au lieu de l’effacer, et le dit', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect(rangees.map((t) => t.points.length)).toEqual([4])
+    expect(etat.enregistrement.etat).toBe('enregistrement')
+    expect(etat.sortieReprise).toBe(false)
+    expect(etat.sortieInterrompue).toBe('rangee')
+  })
+
+  it('écrit la nouvelle depuis son premier point', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    for (let i = 100; i < 102; i++) apres.surPosition(position(i))
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    const enBase = await base.lirePointsEnregistres()
+    expect(enBase.map((p) => p.instant)).toEqual([T0 + 100_000, T0 + 101_000])
+    expect((await base.lireEntete())?.demarreA).toBe(T0 + 60_000)
+  })
+
+  it('ne la repropose pas par-dessus une sortie démarrée puis terminée', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    const fini = apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await fini
+    expect(rangees.map((t) => t.points.length)).toEqual([4])
+    expect(etat.enregistrement.etat).toBe('repos')
+  })
+
+  it('ne range pas deux fois une sortie finie avant l’ouverture de la base', async () => {
+    const apres = creerTrancheSortie(ports())
+    apres.attendreLeTampon()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 1; i < 4; i++) apres.surPosition(position(i))
+    await apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect((await base.listTracks()).map((t) => t.points.length)).toEqual([3])
+    expect(await base.compterPointsEnregistres()).toBe(0)
+    expect(await base.lireEntete()).toBeUndefined()
+  })
+
+  it('le dit quand cette sortie-là ne s’écrit pas non plus', async () => {
+    base = { ...base, saveTrack: () => Promise.reject(new Error('quota dépassé (test)')) }
+    const apres = creerTrancheSortie(ports())
+    apres.attendreLeTampon()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 1; i < 4; i++) apres.surPosition(position(i))
+    await apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect(etat.sortieErreur).toMatch(/exportez-la en GPX/)
+  })
+
+  it('écrit encore quand la retenue est demandée deux fois', async () => {
+    const apres = await rouvrir()
+    apres.attendreLeTampon()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect((await base.lireEntete())?.demarreA).toBe(T0 + 60_000)
+  })
+
+  it('dit quand l’ancienne n’a pas pu être écrite', async () => {
+    const apres = await rouvrir()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(base)
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+  })
+
+  it('n’attend pas pour toujours quand il n’y a pas de base', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(null)
+    await apres.ecrituresTerminees()
+    expect(etat.enregistrement.etat).toBe('enregistrement')
+  })
+})
+
 describe('sans stockage local', () => {
   it('laisse la sortie se dérouler en mémoire', async () => {
     base = null as unknown as SentiersDb
@@ -735,5 +831,135 @@ describe('sans stockage local', () => {
     expect(etat.enregistrement.points).toHaveLength(2)
     await sansBase.actions.terminerSortie()
     expect(rangees).toHaveLength(1)
+  })
+})
+
+describe('le disque refuse la sortie en cours (#1003)', () => {
+  /** Une base dont on coupe et rétablit les écritures de la sortie. */
+  function disqueQuiRefuse(refuse: () => boolean): SentiersDb {
+    const vraie = base
+    const ou = <T>(ecrire: (v: T) => Promise<void>) => (v: T) =>
+      refuse() ? Promise.reject(new Error('quota dépassé (test)')) : ecrire(v)
+    base = {
+      ...vraie,
+      ecrireEntete: ou((v) => vraie.ecrireEntete(v)),
+      ajouterPointsEnregistres: ou((v) => vraie.ajouterPointsEnregistres(v)),
+    }
+    tranche = creerTrancheSortie(ports())
+    return vraie
+  }
+  async function terminerSansPlace() {
+    rangement = () => Promise.resolve(false)
+    horloge = T0 + 30_000
+    await tranche.actions.terminerSortie()
+    await tranche.ecrituresTerminees()
+  }
+  async function relancer() {
+    etat = etatSortieInitial()
+    await creerTrancheSortie(ports()).reprendreAuDemarrage(base)
+  }
+
+  it('le dit pendant la sortie, et ne promet pas de la reproposer', async () => {
+    disqueQuiRefuse(() => true)
+    await marcher(4)
+    expect(etat.disqueRefuse).toBe(true)
+
+    await terminerSansPlace()
+    expect(etat.disqueRefuse).toBe(false)
+    expect(etat.sortieErreur).not.toMatch(/reproposée/)
+    expect(etat.sortieErreur).toMatch(/en GPX/)
+    // Et c'est vrai : il n'y a rien à reproposer.
+    await relancer()
+    expect(etat.enregistrement.etat).toBe('repos')
+  })
+
+  it('se tait dès que la place revient, en-tête comprise', async () => {
+    let plein = true
+    disqueQuiRefuse(() => plein)
+    await marcher(3)
+    expect(etat.disqueRefuse).toBe(true)
+
+    plein = false
+    tranche.surPosition(position(4))
+    await tranche.ecrituresTerminees()
+    expect(etat.disqueRefuse).toBe(false)
+    // L'en-tête avait été refusée au départ : sans elle, rien ne se relit.
+    await relancer()
+    expect(etat.enregistrement.points).toHaveLength(4)
+  })
+
+  it('retente à la fin, et promet la reprise si tout y est', async () => {
+    let plein = false
+    disqueQuiRefuse(() => plein)
+    await marcher(3)
+    plein = true
+    tranche.surPosition(position(4))
+    await tranche.ecrituresTerminees()
+    expect(etat.disqueRefuse).toBe(true)
+
+    plein = false
+    await terminerSansPlace()
+    expect(etat.sortieErreur).toMatch(/reproposée/)
+    await relancer()
+    expect(etat.enregistrement.points).toHaveLength(4)
+  })
+
+  /*
+    Une autre sortie démarrée puis finie pendant que la première se range :
+    `garder` se croyait encore chez lui, et ajoutait au tampon des points qui
+    n'étaient pas de la même marche.
+  */
+  it.each(['abandonnée', 'terminée'])(
+    'ne mêle pas une sortie à la suivante, déjà %s',
+    async (issue) => {
+      await marcher(4)
+      let ecrire: (ecrite: boolean) => void = () => undefined
+      rangement = () =>
+        new Promise((r) => {
+          ecrire = r
+        })
+      const fin = tranche.actions.terminerSortie()
+      const refuserLaPremiere = ecrire
+
+      rangement = () => Promise.resolve(false)
+      horloge = T0 + 100_000
+      tranche.actions.demarrerSortie()
+      for (const i of [101, 102]) {
+        horloge = T0 + i * 1000
+        tranche.surPosition(position(i))
+      }
+      if (issue === 'abandonnée') await tranche.actions.abandonnerSortie()
+      else await tranche.actions.terminerSortie()
+
+      refuserLaPremiere(false)
+      await fin
+      await tranche.ecrituresTerminees()
+      expect(await base.compterPointsEnregistres()).toBe(issue === 'abandonnée' ? 0 : 2)
+      expect(etat.sortieErreur).toMatch(/exportez-la en GPX/)
+    },
+  )
+
+  it('n’écrit pas une sortie par-dessus celle que le disque a refusé d’effacer', async () => {
+    await marcher(3)
+    let refuse = true
+    const vraie = base
+    base = {
+      ...vraie,
+      effacerEnregistrement: () =>
+        refuse
+          ? Promise.reject(new Error('quota dépassé (test)'))
+          : vraie.effacerEnregistrement(),
+    }
+    await tranche.actions.terminerSortie()
+    tranche.actions.demarrerSortie()
+    await tranche.ecrituresTerminees()
+    expect(etat.disqueRefuse).toBe(true)
+
+    refuse = false
+    horloge = T0 + 60_000
+    tranche.surPosition(position(60))
+    await tranche.ecrituresTerminees()
+    expect(etat.disqueRefuse).toBe(false)
+    expect(await vraie.compterPointsEnregistres()).toBe(1)
   })
 })

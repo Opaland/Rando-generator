@@ -23,7 +23,7 @@ interface ConnectivityState {
   cacheFallback: boolean
 }
 
-type ConnectivityEvent = 'online' | 'offline' | 'cache-fallback'
+type ConnectivityEvent = 'online' | 'offline' | 'cache-fallback' | 'cache-lache'
 
 export function initialConnectivity(navigatorOnline: boolean): ConnectivityState {
   return { navigatorOnline, cacheFallback: false }
@@ -53,5 +53,10 @@ export function reduceConnectivity(
     case 'cache-fallback':
       if (state.cacheFallback) return state
       return { ...state, cacheFallback: true }
+    case 'cache-lache':
+      // Le réseau a fini par répondre (#1006). `navigatorOnline` n'est pas
+      // touché : hors ligne, le cache HTTP du navigateur répond aussi.
+      if (!state.cacheFallback) return state
+      return { ...state, cacheFallback: false }
   }
 }
