@@ -118,7 +118,8 @@ _Rien pour l'instant._
 #### Nouveautés — technical enablers
 
 - La CI ne tourne plus qu'une fois par PR, et joue les parcours en quatre
-  parts simultanées (#1016).
+  parts simultanées ; `main` ne rejoue pas les parcours que la PR vient de
+  passer (#1016).
 - Le coût de chaque appel réel à Claude est conservé (#903).
 - La relecture Claude des PR a son budget et son suivi (#904).
 - Ce changelog (#908).
