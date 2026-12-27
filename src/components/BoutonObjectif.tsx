@@ -1,5 +1,4 @@
 import { useAppStore } from '../store/appStore.ts'
-import styles from './BoutonObjectif.module.css'
 
 /**
  * Épingler se décide en regardant l'itinéraire (issue #13) : sur sa carte et
@@ -18,7 +17,7 @@ export function BoutonObjectif({
   return (
     <button
       type="button"
-      className={objectif ? styles.objectifActif : styles.objectif}
+      className="btn-secondary"
       aria-pressed={objectif}
       data-testid={testId}
       onClick={() => void basculerObjectif(itineraryId)}

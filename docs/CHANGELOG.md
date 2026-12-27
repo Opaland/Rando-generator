@@ -52,12 +52,15 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — technical enablers
 
-_Rien pour l'instant._
+- Une garde compare la longueur dite par la fiche, la barre de réseau et le
+  bilan (#742).
 
 ### Applicatif
 
 #### Nouveautés — features
 
+- Après un import, l'application dit ce qui a avancé sur la zone et mène à
+  la progression ; les étoiles d'une sortie ont leur légende (#769).
 - « Je l'ai déjà fait » se lit dans la liste, sur l'étape et sur le GR
   entier : les kilomètres déclarés y sont écrits à côté des mesurés, et ne
   comptent plus dans ce qui reste (#994).
@@ -81,6 +84,8 @@ _Rien pour l'instant._
 - La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
   Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
+- La fiche d'un itinéraire a une action en tête, l'emporter hors ligne ; les
+  autres sont secondaires ou des liens (#735).
 - Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
   de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
   par la légende (#917).
@@ -90,6 +95,15 @@ _Rien pour l'instant._
   au lieu d'un bilan en image vide (#914).
 - Export Strava : les sorties reprennent le nom donné dans Strava, au lieu
   de leur numéro de fichier, et ce nom tient sur deux lignes (#910).
+- Objectifs : ce qu'il reste à parcourir s'emporte en GPX, une trace par
+  portion (#928).
+- L'action, la sélection et les liens passent à l'encre ; le rouge est rendu
+  au balisage des GR (#952, #965).
+- Trois rangs de titre, sans capitales, au lieu de douze styles ; le nom
+  d'une boucle se lit en entier dans sa fiche (#983).
+- Barre d'onglets : des icônes tracées à la place des émojis (#943).
+- Au bureau, les onglets sont en tête du panneau qu'ils commandent, et la
+  carte descend jusqu'en bas de l'écran (#736).
 
 #### Nouveautés — enablers
 
@@ -131,6 +145,8 @@ _Rien pour l'instant._
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
+- Au survol, un lien garde son encre au lieu de prendre la couleur de la
+  suppression (#980).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).
 - Commandes de carte : noms en français et liseré de focus de l'application
@@ -148,6 +164,16 @@ _Rien pour l'instant._
   l'écran (#913).
 - Enregistrement : le retour du signal ou une pause n'effacent plus que
   l'alerte de signal perdu — « sortie non rangée » reste affichée (#954).
+- Sections repliables : l'écart prévu entre les blocs s'applique de nouveau
+  partout ; dans neuf sections sur dix, tout se collait sous le titre (#984).
+- Recherche par numéro : « GR34 » trouve « GR 34 » (#933).
+- Fiche au téléphone : un nom long ne l'élargit plus hors de l'écran (#931).
+- Démonstration au téléphone : le cadrage se reprend quand le crédit se
+  replie (#929).
+- Légende : « parcouru » et « restant » montrent ce que la carte peint (#930).
+- L'annonce de jalon nomme l'itinéraire ; le guide dit « numéro » (#932).
+- Thème sombre : la balise du logo reste blanche (#934).
+- Plus aucune commande au noir du navigateur (#940).
 
 #### Nouveautés — technical enablers
 
@@ -159,3 +185,9 @@ _Rien pour l'instant._
 - Ce changelog (#908).
 - Revue stratégique du 26/12, quatre personas de plus, audit design et
   proposition de direction artistique « Cartouche » avec sa planche (#938).
+- Système visuel : un avis en cinq tons au socle (#975), dix familles de
+  bouton et leur budget (#945, #950, #973), `DESIGN_SYSTEM.md` recompté et
+  comparé au CSS à chaque `npm run listes` (#992).
+- Hook de démarrage : une CI en cours n'est plus annoncée « en échec » (#927),
+  et seules les poussées sur `main` sont lues (#972).
+- Cap du 26/12 et audit design (#935).

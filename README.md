@@ -338,6 +338,10 @@ par le CLI Playwright.
     est dessinée sur l'appareil et ne contient aucune coordonnée : des totaux
     et des noms d'itinéraires publics, rien d'autre.
 
+    D'abord, une randonnée s'**emporte** : c'est le premier bouton de sa
+    fiche. Il garde sur l'appareil le fond de carte et le relief le long du
+    tracé, pour le jour où il n'y aura pas de réseau.
+
     Une fiche permet aussi de **suivre l'itinéraire comme objectif**.
     Un objectif dit ce qu'il reste, et le donne à **emporter** : un GPX des
     portions non parcourues, une trace par portion, à charger dans une
@@ -559,9 +563,10 @@ panneau. Elle reste basse au retour, quand la zone vient du cache
 (`positionInitiale`, `core/maquetteOnglets.ts`).
 
 Le panneau se range en **quatre onglets** — Carte, Sorties, Progression,
-Réglages —, dans une barre toujours visible. Sur téléphone, chaque onglet
+Réglages. Sur téléphone, la barre reste en bas de l'écran et chaque onglet
 montre ses seules sections ; sur grand écran, où le panneau a la place de
-tout montrer, l'onglet amène à sa première section. Chaque section reste un
+tout montrer, elle est en tête du panneau, se replie avec lui, et l'onglet
+amène à sa première section. Chaque section reste un
 accordéon repliable. Sur téléphone, Progression sans zone le dit, et son
 bouton « Choisir une zone » mène à l'onglet Carte (#764).
 
