@@ -1206,7 +1206,7 @@ aside :is(button, label, p, li, h2, h3, span, output) {
   background-attachment: local, local, scroll, scroll;
 }
 
-/* Un grand pourcentage et sa portée sur la même ligne (#737). Sans « de la
+/* Un grand chiffre et sa portée sur la même ligne (#737). Sans « de la
    zone » ou « de cet itinéraire », deux « 0 % » se lisaient comme un seul. */
 .avec-portee {
   display: flex;
