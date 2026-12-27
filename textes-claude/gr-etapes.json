@@ -1,4 +1,97 @@
 {
+ "7500197": {
+  "cle": "7500197",
+  "faits": {
+   "ref": "GR 70",
+   "nom": "Chemin de Stevenson - Part 2",
+   "km": 27.1,
+   "etapes": [
+    {
+     "etape": 1,
+     "km": 20.7,
+     "couchage": {
+      "nom": "Auberge de la mère Cadenette"
+     }
+    },
+    {
+     "etape": 2,
+     "km": 12.4,
+     "couchage": null
+    }
+   ],
+   "pointsDEau": 15
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 70, « Chemin de Stevenson - Part 2 », couvre 27.1 km selon les faits, répartis ici en étapes calculées automatiquement qui ne correspondent pas à celles d’un topo-guide. L’étape 1, la plus longue avec 20.7 km, se termine près de l’Auberge de la mère Cadenette, où vous pourrez envisager de dormir. L’étape 2 compte 12.4 km. Pour l’eau, 15 points ont été repérés le long de l’itinéraire.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011288,
+  "date": "2026-12-27T10:39:58.844Z",
+  "version": 1
+ },
+ "7500492": {
+  "cle": "7500492",
+  "faits": {
+   "ref": "GR 70",
+   "nom": "Chemin de Stevenson - Part 3",
+   "km": 28.5,
+   "etapes": [
+    {
+     "etape": 1,
+     "km": 18.2,
+     "couchage": {
+      "nom": "Abri du Devez"
+     }
+    },
+    {
+     "etape": 2,
+     "km": 15.1,
+     "couchage": null
+    }
+   ],
+   "pointsDEau": 15
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 70, Chemin de Stevenson - Part 3, totalise environ 28,5 km, et le découpage proposé ici est un calcul automatique, non celui d'un topo-guide. L'étape 1, la plus longue, couvre 18,2 km et se termine près de l'Abri du Devez, où vous pourrez envisager de passer la nuit. L'étape 2 fait 15,1 km. Pour l'eau, 15 points ont été recensés le long de l'itinéraire.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012044,
+  "date": "2026-12-27T10:40:03.513Z",
+  "version": 1
+ },
+ "7500734": {
+  "cle": "7500734",
+  "faits": {
+   "ref": "GR 70",
+   "nom": "Chemin de Stevenson - Part 5",
+   "km": 30,
+   "etapes": [
+    {
+     "etape": 1,
+     "km": 15.2,
+     "couchage": {
+      "nom": "Gîte et Table d'Hôtes de l'Estampe"
+     }
+    },
+    {
+     "etape": 2,
+     "km": 19.1,
+     "couchage": null
+    }
+   ],
+   "pointsDEau": 13
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 70, Chemin de Stevenson - Part 5, couvre 30 km, découpés ici par calcul en 2 étapes qui ne reprennent pas celles d’un topo-guide. La première étape fait 15,2 km et se termine près du Gîte et Table d’Hôtes de l’Estampe, où vous pourrez passer la nuit. L’étape 2, plus longue avec 19,1 km, demande davantage d’effort, et aucun couchage n’a été repéré près de sa fin. Sur l’ensemble du parcours, 13 points d’eau ont été recensés.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.015052,
+  "date": "2026-12-27T10:40:13.381Z",
+  "version": 1
+ },
  "12484370": {
   "cle": "12484370",
   "faits": {
