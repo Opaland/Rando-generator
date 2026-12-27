@@ -88,6 +88,10 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Stockage plein pendant l'enregistrement : l'écran le dit aussitôt, et ne
+  promet plus de reproposer une sortie qui n'a pas pu être gardée (#1003).
+- Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
+  elle est rangée avec les autres, et l'application le dit (#1000).
 - Le navigateur est prié de garder les données dès qu'on restaure une
   sauvegarde, enregistre une sortie, déclare un parcours ou importe un
   itinéraire, et plus seulement des traces (#1005).
