@@ -82,6 +82,12 @@ export function CeQuiSort() {
           précise ni le nom de vos fichiers.
         </li>
         <li>
+          <strong>Suricate</strong> (sentinelles.sportsdenature.fr), seulement
+          si vous suivez le lien «&nbsp;Signaler un problème&nbsp;» d’une
+          fiche&nbsp;: votre navigateur ouvre leur formulaire, et Sentiers n’y
+          envoie rien.
+        </li>
+        <li>
           Enfin, le site est servi par <strong>GitHub Pages</strong>, qui
           voit passer la demande de la page et de ses fichiers, comme tout
           hébergeur. Nous n’y avons ni compte utilisateur ni mesure

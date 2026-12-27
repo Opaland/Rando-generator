@@ -34,6 +34,7 @@ import { lienOpenStreetMap } from '../core/lienOsm.ts'
 import { mentionDeSource } from '../core/gpxExport.ts'
 import { BoutonExporterGpx } from './BoutonExporterGpx.tsx'
 import { BoutonEmporter } from './BoutonEmporter.tsx'
+import { SignalerUnProbleme } from './SignalerUnProbleme.tsx'
 import { BoutonObjectif } from './BoutonObjectif.tsx'
 import { DeclarerParcouru } from './DeclarerParcouru.tsx'
 import { EtapesDeLItineraire } from './EtapesDeLItineraire.tsx'
@@ -402,6 +403,9 @@ export function ItineraryDetail() {
           />
         )}
       </div>
+
+      {/* Un tracé personnel n'est pas balisé : personne à prévenir. */}
+      {itin.network !== 'PERSO' && <SignalerUnProbleme sentier={displayName(itin)} />}
 
       {itin.details && (
         <section

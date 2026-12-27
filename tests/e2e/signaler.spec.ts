@@ -1,0 +1,39 @@
+import { test, expect } from '@playwright/test'
+import {
+  afficherTousLesReseaux,
+  estAlEcran,
+  fermerLeGuide,
+  hasMap,
+  mockElevation,
+  mockExternalNetwork,
+  ouvrirLaFicheDuGr7,
+} from './helpers.ts'
+
+/**
+ * Signaler un problème de balisage : la fiche renvoie vers Suricate (#800).
+ *
+ * Suricate ne documente aucun paramètre d'adresse (lu le 27/12) : le lien
+ * ouvre son formulaire, et la fiche dit quoi y écrire. Rien n'est envoyé
+ * depuis Sentiers.
+ */
+test('la fiche ouvre Suricate, sans rien lui envoyer, et « À propos » le dit', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await mockElevation(page)
+  await page.goto('/')
+  test.skip(!(await hasMap(page)), 'WebGL indisponible dans ce navigateur headless')
+  await fermerLeGuide(page)
+  await page.getByTestId('zone-pilat').click()
+  await expect(page.getByTestId('zone-meta')).toContainText('3 itinéraires', { timeout: 15_000 })
+  await afficherTousLesReseaux(page)
+  await ouvrirLaFicheDuGr7(page, false)
+
+  const lien = page.getByTestId('detail-signaler')
+  await expect(lien).toHaveAttribute('href', 'https://sentinelles.sportsdenature.fr/')
+  await expect(lien).toHaveAttribute('target', '_blank')
+  await expect(lien).toHaveAttribute('rel', 'noreferrer')
+  await lien.scrollIntoViewIfNeeded()
+  await expect.poll(() => estAlEcran(page, 'detail-signaler')).toBe(true)
+  await expect(page.getByTestId('detail-signaler-mode')).toContainText('GR 7')
+
+  await expect(page.getByTestId('about-sortant')).toContainText('Suricate')
+})

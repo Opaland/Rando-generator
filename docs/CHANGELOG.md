@@ -56,6 +56,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- La fiche renvoie vers Suricate pour signaler un balisage effacé ou un
+  danger (#800).
 - « Je viens de Strava » : le chemin pas à pas pour récupérer son archive,
   déplié là où l'on importe (#914).
 - Tableau de bord : la distance de toutes les sorties
