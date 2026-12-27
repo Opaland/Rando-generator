@@ -179,7 +179,7 @@ export function etatDuBilan(compte: {
 }
 
 /**
- * La phrase sous le grand pourcentage.
+ * La phrase sous le pourcentage du tableau de bord.
  *
  * Pour Sylvie, le zéro reste vrai : c'est le pourcentage **mesuré**, et #158
  * interdit de le gonfler avec du déclaratif. Ce qui change, c'est qu'on
