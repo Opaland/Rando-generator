@@ -33,7 +33,15 @@ afterEach(() => {
 /** Un navigateur qui compte les demandes, et un module dont le drapeau est neuf. */
 async function ouvrir() {
   const persist = vi.fn(() => Promise.resolve(true))
+  let recevoir: PositionCallback = () => undefined
   vi.stubGlobal('navigator', {
+    geolocation: {
+      watchPosition: (surPosition: PositionCallback) => {
+        recevoir = surPosition
+        return 1
+      },
+      clearWatch: () => undefined,
+    },
     storage: {
       persisted: () => Promise.resolve(false),
       persist,
@@ -43,7 +51,15 @@ async function ouvrir() {
   vi.resetModules()
   const { useAppStore } = await import('../../src/store/appStore.ts')
   await useAppStore.getState().init()
-  return { persist, etat: () => useAppStore.getState() }
+  const marcher = (n: number) => {
+    for (let i = 0; i < n; i += 1) {
+      recevoir({
+        coords: { longitude: 4.5 + i * 0.001, latitude: 45.4, accuracy: 5, altitude: null },
+        timestamp: Date.now() + i * 1000,
+      } as GeolocationPosition)
+    }
+  }
+  return { persist, marcher, etat: () => useAppStore.getState() }
 }
 const demandeeUneFois = (persist: () => unknown) =>
   vi.waitFor(() => {
@@ -67,6 +83,16 @@ describe('la persistance du stockage', () => {
     await etat().importGpxFiles([new File(['ceci n’est pas du GPX'], 'cassé.gpx')])
     expect(etat().importErrors).toHaveLength(1)
     expect(persist).not.toHaveBeenCalled()
+  })
+
+  it('se demande aussi à la fin d’une sortie enregistrée, pas à son départ', async () => {
+    const { persist, marcher, etat } = await ouvrir()
+    etat().demarrerSortie()
+    marcher(3)
+    expect(persist).not.toHaveBeenCalled()
+    await etat().terminerSortie()
+    expect(etat().tracks).toHaveLength(1)
+    await demandeeUneFois(persist)
   })
 
   it('se demande aussi en déclarant un parcours', async () => {

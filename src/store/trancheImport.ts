@@ -145,7 +145,6 @@ export interface DependancesImport {
   baseOuverte: () => Promise<SentiersDb | null>
   /** Recalcule la complétion après une modification des traces. */
   recompute: () => Promise<void>
-  /** Demande au navigateur de ne pas évincer le stockage (issue #159). */
   /** « Maintenant, importez les vôtres » : la démonstration s'efface. */
   sortirDeLaDemonstration: () => Promise<void>
   /** Ferme la fiche détail si elle montre l'itinéraire supprimé. */
