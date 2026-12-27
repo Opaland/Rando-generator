@@ -1,8 +1,7 @@
 import type { ItineraryFacts } from '../core/discovery.ts'
 import { isCompleted } from '../core/milestones.ts'
-import { nomDuTroncon } from '../core/parcoursEnTroncons.ts'
 import type { Itinerary } from '../core/types.ts'
-import { displayName, formatKm, formatPct } from '../lib/format.ts'
+import { formatKm, formatPct } from '../lib/format.ts'
 import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
 import { BalisePeinte } from './BalisePeinte.tsx'
 import { FaitsDeLaLigne } from './FaitsDeLaLigne.tsx'
@@ -13,8 +12,8 @@ import styles from './ItineraryList.module.css'
  * Une ligne de la liste, seule ou dans son parcours (#912). Sortie
  * d'`ItineraryList.tsx` le 27/12, quand elle a eu deux endroits où paraître.
  *
- * Dans son parcours, elle se nomme par ses villes : douze lignes « GR 70 »
- * sous un titre « GR 70 » ne diraient rien.
+ * Son titre lui est donné : dans son parcours, elle se nomme par ses villes
+ * — douze lignes « GR 70 » sous un titre « GR 70 » ne diraient rien.
  */
 export function LigneDItineraire({
   itin,
@@ -24,7 +23,7 @@ export function LigneDItineraire({
   troue,
   selected,
   seuilBoucle,
-  dansUnParcours,
+  titre,
   onSelect,
 }: {
   itin: Itinerary
@@ -36,10 +35,9 @@ export function LigneDItineraire({
   troue: boolean
   selected: boolean
   seuilBoucle: number
-  dansUnParcours: boolean
+  titre: string
   onSelect: (id: number | null) => void
 }) {
-  const titre = dansUnParcours ? nomDuTroncon(itin) : displayName(itin)
   const sousTitre = itin.name !== titre ? itin.name : null
   return (
     <button

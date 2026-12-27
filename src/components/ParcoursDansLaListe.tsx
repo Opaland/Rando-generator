@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react'
-import type { ParcoursEnTroncons } from '../core/parcoursEnTroncons.ts'
+import {
+  aDesVariantes,
+  titresDesTroncons,
+  type ParcoursEnTroncons,
+} from '../core/parcoursEnTroncons.ts'
 import type { Itinerary } from '../core/types.ts'
 import { formatKm, formatPct, nomComplet } from '../lib/format.ts'
 import { ProgressBalise } from './ProgressBalise.tsx'
@@ -26,14 +30,15 @@ export function ParcoursDansLaListe({
   /** Ceux de ses tronçons que les filtres laissent passer. */
   affiches: Itinerary[]
   avancement: { total: number; fait: number; pct: number }
-  ligne: (itin: Itinerary) => ReactNode
+  ligne: (itin: Itinerary, titre: string) => ReactNode
 }) {
   const nom = nomComplet(parcours)
   const charges = parcours.troncons.length
+  const titres = titresDesTroncons(parcours.troncons)
   const compte =
-    affiches.length === charges
-      ? `${String(charges)} tronçons chargés`
-      : `${String(affiches.length)} sur ${String(charges)} tronçons chargés`
+    (affiches.length === charges ? '' : `${String(affiches.length)} sur `) +
+    `${String(charges)} tronçons chargés` +
+    (aDesVariantes(parcours.troncons) ? ', variantes comprises' : '')
   return (
     <li>
       <details open className={styles.parcours} data-testid="parcours-groupe">
@@ -45,17 +50,21 @@ export function ParcoursDansLaListe({
               {formatKm(avancement.fait)} faits, reste{' '}
               {formatKm(avancement.total - avancement.fait)}
             </span>
-            <ProgressBalise
-              pct={avancement.pct}
-              {...(parcours.troncons[0] ? { network: parcours.troncons[0].network } : {})}
-              label={`Progression ${nom}`}
-            />
+            {/* Le pourcentage est écrit à côté : dans un résumé, qui se lit
+                d'un trait comme un bouton, la barre n'ajoute que du bruit. */}
+            <span aria-hidden="true">
+              <ProgressBalise
+                pct={avancement.pct}
+                {...(parcours.troncons[0] ? { network: parcours.troncons[0].network } : {})}
+                label={`Progression ${nom}`}
+              />
+            </span>
           </span>
           <span className={styles.rowPct}>{formatPct(avancement.pct)}</span>
         </summary>
         <ol className={styles.list}>
           {affiches.map((itin) => (
-            <li key={itin.osmRelationId}>{ligne(itin)}</li>
+            <li key={itin.osmRelationId}>{ligne(itin, titres.get(itin.osmRelationId) ?? '')}</li>
           ))}
         </ol>
       </details>

@@ -313,20 +313,22 @@ export function ItineraryList() {
     « reste 180 km » ne doit pas dépendre d'une case décochée.
   */
   const groupes = useMemo(() => {
-    const { parcours } = grouperLesTroncons(itineraries)
-    return parcours.map((p) => ({
-      parcours: p,
-      avancement: avancementDuParcours(p.troncons, matching?.samples ?? []),
-    }))
+    const { parcours, seuls } = grouperLesTroncons(itineraries)
+    return {
+      seuls: new Set(seuls),
+      parcours: parcours.map((p) => ({
+        parcours: p,
+        avancement: avancementDuParcours(p.troncons, matching?.samples ?? []),
+      })),
+    }
   }, [itineraries, matching])
 
   const lignes = useMemo(() => {
     const visibles = new Set(rows)
     const pctOf = (id: number) => resultById.get(id)?.pct ?? 0
     const minutesOf = (id: number) => factsById.get(id)?.minutes ?? 0
-    const enGroupe = new Set(groupes.flatMap((g) => g.parcours.troncons))
     const toutes = [
-      ...groupes
+      ...groupes.parcours
         .map((g) => ({ ...g, affiches: g.parcours.troncons.filter((t) => visibles.has(t)) }))
         .filter((g) => g.affiches.length > 0)
         .map((g) => ({
@@ -335,10 +337,10 @@ export function ItineraryList() {
           nom: nomComplet(g.parcours),
           pct: g.avancement.pct,
           metres: g.avancement.total,
-          minutes: g.affiches.reduce((s, t) => s + minutesOf(t.osmRelationId), 0),
+          minutes: g.parcours.troncons.reduce((s, t) => s + minutesOf(t.osmRelationId), 0),
         })),
       ...rows
-        .filter((itin) => !enGroupe.has(itin))
+        .filter((itin) => groupes.seuls.has(itin))
         .map((itin) => ({
           parcours: undefined,
           itin,
@@ -364,7 +366,7 @@ export function ItineraryList() {
     })
   }, [rows, groupes, sortKey, resultById, factsById])
 
-  const ligne = (itin: Itinerary, dansUnParcours: boolean) => (
+  const ligne = (itin: Itinerary, titre: string) => (
     <LigneDItineraire
       itin={itin}
       pct={resultById.get(itin.osmRelationId)?.pct ?? 0}
@@ -373,7 +375,7 @@ export function ItineraryList() {
       troue={trouesById.get(itin.osmRelationId) === true}
       selected={selectedItineraryId === itin.osmRelationId}
       seuilBoucle={seuilBoucle}
-      dansUnParcours={dansUnParcours}
+      titre={titre}
       onSelect={selectItinerary}
     />
   )
@@ -533,10 +535,10 @@ export function ItineraryList() {
               parcours={l.parcours}
               affiches={l.affiches}
               avancement={l.avancement}
-              ligne={(itin) => ligne(itin, true)}
+              ligne={ligne}
             />
           ) : (
-            <li key={l.itin.osmRelationId}>{ligne(l.itin, false)}</li>
+            <li key={l.itin.osmRelationId}>{ligne(l.itin, displayName(l.itin))}</li>
           ),
         )}
       </ul>

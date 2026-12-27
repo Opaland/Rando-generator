@@ -10,6 +10,7 @@ import {
   mockTilesOk,
   ONGLETS,
   estAlEcran,
+  grEnTroncons,
   pilatTroisGr,
 } from './helpers.ts'
 
@@ -184,6 +185,12 @@ const ETATS = [
     du 17/12, §6quinquies).
   */
   'progression sans zone',
+  /*
+    #912 : un GR en tronçons a son cadre et son résumé dans la liste, et
+    aucune fixture des états précédents n'en contient (relecture du 27/12,
+    §6quinquies).
+  */
+  'parcours groupé',
 ] as const
 type Etat = (typeof ETATS)[number]
 
@@ -221,6 +228,7 @@ async function atteindre(
   // Depuis #594 (volet 2), l'unique GR d'une zone n'est plus replié : le
   // Pilat d'origine n'a plus rien à masquer. Trois GR, pour qu'il y en ait.
   if (etat === 'réseaux masqués') overpass.setFixture(pilatTroisGr())
+  if (etat === 'parcours groupé') overpass.setFixture(grEnTroncons())
   /*
     Pour mesurer le bouton qui déplie les points d'intérêt, il faut qu'il y
     ait de quoi replier : la fixture ordinaire compte trop peu de points.
@@ -327,6 +335,11 @@ async function atteindre(
   }
   await afficherTousLesReseaux(page)
   if (etat === 'zone chargée' || etat === 'mode simple') return
+  if (etat === 'parcours groupé') {
+    if (compact) await ouvrirOnglet(page, 'progression')
+    await expect(page.getByTestId('parcours-groupe').first()).toBeVisible()
+    return
+  }
 
   if (etat === 'tracé ouvert') {
     if (compact) await ouvrirOnglet(page, 'sorties')

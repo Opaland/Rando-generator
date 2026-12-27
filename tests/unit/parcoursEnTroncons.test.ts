@@ -3,9 +3,11 @@ import { runMatching } from '../../src/core/matching.ts'
 import { parseOverpassResponse } from '../../src/core/overpass.ts'
 import {
   avancementDuParcours,
+  aDesVariantes,
   grouperLesTroncons,
   nomDuTroncon,
   texteDesParcours,
+  titresDesTroncons,
 } from '../../src/core/parcoursEnTroncons.ts'
 import type { Itinerary, PartieDe } from '../../src/core/types.ts'
 import gr70 from '../fixtures/overpass/gr70.json'
@@ -77,20 +79,22 @@ describe('grouperLesTroncons', () => {
     expect(ids(parcours[0]?.troncons ?? [])).toEqual([2, 3, 1])
   })
 
-  it('range la variante après l’étape qu’elle double, pas à sa place', () => {
+  it('remet les villes dans l’ordre, et la variante après l’étape qu’elle double', () => {
+    // Le rang seul rendrait [3, 1, 2, 4].
     const { parcours } = grouperLesTroncons([
-      troncon(1, [GR(0)], ['A', 'B']),
-      troncon(2, [GR(1)], ['B', 'C']),
-      troncon(3, [GR(2)], ['C', 'D']),
+      troncon(1, [GR(1)], ['A', 'B']),
+      troncon(2, [GR(2)], ['B', 'C']),
+      troncon(3, [GR(0)], ['C', 'D']),
       troncon(4, [GR(3)], ['B', 'C']),
     ])
     expect(ids(parcours[0]?.troncons ?? [])).toEqual([1, 2, 3, 4])
   })
 
-  it('n’en perd aucun quand le parcours est une boucle', () => {
+  it('n’en perd aucun quand le parcours est une boucle, et la suit', () => {
+    // Le rang seul rendrait [3, 2, 1].
     const { parcours } = grouperLesTroncons([
-      troncon(1, [GR(1)], ['B', 'C']),
-      troncon(2, [GR(2)], ['C', 'A']),
+      troncon(1, [GR(2)], ['B', 'C']),
+      troncon(2, [GR(1)], ['C', 'A']),
       troncon(3, [GR(0)], ['A', 'B']),
     ])
     expect(ids(parcours[0]?.troncons ?? [])).toEqual([3, 1, 2])
@@ -149,6 +153,24 @@ describe('avancementDuParcours', () => {
 })
 
 describe('les noms', () => {
+  it('distingue par leur nom les tronçons qui vont d’une même ville à une même autre', () => {
+    const principal = { ...troncon(1, [], ['La Rance', 'Erquy']), name: 'GR 34, La Rance - Erquy' }
+    const variante = { ...principal, osmRelationId: 2, name: 'La Rance - Erquy, variante du Nick' }
+    const suite = troncon(3, [], ['Erquy', 'Brehec'])
+    expect([...titresDesTroncons([principal, variante, suite]).values()]).toEqual([
+      'GR 34, La Rance - Erquy',
+      'La Rance - Erquy, variante du Nick',
+      'Erquy – Brehec',
+    ])
+  })
+
+  it('reconnaît une variante au mot, pas à ses lettres', () => {
+    const nomme = (name: string) => [{ ...troncon(1, []), name }]
+    expect(aDesVariantes(nomme('GR 5 - Variante Belfort'))).toBe(true)
+    expect(aDesVariantes(nomme('Alpes Variant Canal'))).toBe(true)
+    expect(aDesVariantes(nomme('Chemin des Invariants'))).toBe(false)
+  })
+
   it('nomme un tronçon par ses villes, sinon par son nom', () => {
     expect(nomDuTroncon(troncon(1, [], ['Luc', 'Langogne']))).toBe('Luc – Langogne')
     expect(nomDuTroncon(troncon(1, []))).toBe('Part 1')

@@ -141,6 +141,36 @@ export function nomDuTroncon(itin: Itinerary): string {
 }
 
 /**
+ * Le titre de chaque tronçon, distinct des autres quand OSM le permet.
+ *
+ * Sept tronçons du GR 34 vont de La Rance à Erquy : leurs villes ne les
+ * distinguent pas, leur nom si (« variante pointe du Nick »). Quand un titre
+ * revient, c'est donc le nom entier qui sert.
+ */
+export function titresDesTroncons(troncons: Itinerary[]): Map<number, string> {
+  const compte = new Map<string, number>()
+  for (const t of troncons) {
+    const titre = nomDuTroncon(t)
+    compte.set(titre, (compte.get(titre) ?? 0) + 1)
+  }
+  return new Map(
+    troncons.map((t) => {
+      const titre = nomDuTroncon(t)
+      return [t.osmRelationId, (compte.get(titre) ?? 0) > 1 ? (t.name ?? titre) : titre]
+    }),
+  )
+}
+
+/**
+ * Le total compte-t-il des variantes ? Il le dit alors : qui a marché tout
+ * le tracé principal du GR 34 lirait sinon « reste 70 km » sans comprendre.
+ * Lu dans le nom, faute de mieux : OSM ne les marque pas autrement ici.
+ */
+export function aDesVariantes(troncons: Itinerary[]): boolean {
+  return troncons.some((t) => /\bvariante?\b/i.test(t.name ?? ''))
+}
+
+/**
  * Ce que la recherche lit en plus du nom : ses parcours et ses villes.
  * « Tignes – Briançon » ne porte pas « GR 5 » ; qui cherche « GR 5 » le veut.
  */
