@@ -112,6 +112,8 @@ _Rien pour l'instant._
   suppression (#980).
 - Emporter : s'il manque des tuiles, un appui redemande celles-là seulement,
   et un appareil plein est annoncé comme tel (#1008).
+- Nouveau téléphone : le guide propose de restaurer une sauvegarde, et celle
+  qu'on dépose parmi ses traces est restaurée au lieu d'être refusée (#1004).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).
 - Commandes de carte : noms en français et liseré de focus de l'application

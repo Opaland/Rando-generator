@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { gunzipSync } from 'node:zlib'
-import { afficherTousLesReseaux, mockExternalNetwork, buildGpx, estAlEcran } from './helpers.ts'
+import { afficherTousLesReseaux, mockExternalNetwork, buildGpx, estAlEcran, ouvrirOnglet } from './helpers.ts'
 
 /**
  * Sauvegarde complète (issue #132).
@@ -246,4 +246,72 @@ test('une déclaration seule se sauvegarde', async ({ page }) => {
   }
   expect(json.tracks).toHaveLength(0)
   expect(json.parcoursDeclares).toHaveLength(1)
+})
+
+/**
+ * #1004 — le téléphone neuf, sans passer par « Réglages ».
+ *
+ * À 360 × 640, le plus petit écran servi : le guide y couvre la carte, c'est
+ * tout ce que voit quelqu'un qui arrive avec sa sauvegarde.
+ */
+test.describe('sur un téléphone neuf', () => {
+  test.use({ viewport: { width: 360, height: 640 }, hasTouch: true })
+
+  const sauvegarde = (version: number) => ({
+    name: 'sauvegarde-sentiers-2026-12-01.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        format: 'sentiers-sauvegarde',
+        version,
+        exportedAt: '2026-12-01T10:00:00.000Z',
+        tracks: [
+          {
+            id: 'a',
+            filename: 'ancienne.gpx',
+            points: [
+              [4.5, 45.4],
+              [4.51, 45.41],
+              [4.52, 45.42],
+            ],
+            date: null,
+            importedAt: '2026-12-01T10:00:00.000Z',
+          },
+        ],
+        customItineraries: [],
+        parcoursDeclares: [],
+        settings: {},
+      }),
+    ),
+  })
+
+  test('le guide propose de restaurer, et rend les sorties', async ({ page }) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await page.getByTestId('guide-restaurer').scrollIntoViewIfNeeded()
+    await expect.poll(() => estAlEcran(page, 'guide-restaurer')).toBe(true)
+
+    const choix = page.waitForEvent('filechooser')
+    await page.getByTestId('guide-restaurer').click()
+    await (await choix).setFiles(sauvegarde(1))
+
+    await expect(page.getByTestId('onboarding')).toHaveCount(0)
+    await ouvrirOnglet(page, 'sorties')
+    await expect(page.getByTestId('tracks-list')).toContainText('ancienne.gpx')
+    await expect(page.getByTestId('gpx-avis')).toContainText('1 trace ajoutée')
+  })
+
+  test('un refus se lit dans le guide, qui couvre le reste', async ({ page }) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    const choix = page.waitForEvent('filechooser')
+    await page.getByTestId('guide-restaurer').click()
+    await (await choix).setFiles(sauvegarde(999))
+    await expect
+      .poll(() => estAlEcran(page, 'guide-refus'), {
+        message: 'le refus n’est pas à l’écran',
+      })
+      .toBe(true)
+    await expect(page.getByTestId('guide-refus')).toContainText('plus récente')
+  })
 })
