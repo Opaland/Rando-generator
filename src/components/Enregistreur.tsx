@@ -74,7 +74,6 @@ export function Enregistreur() {
       <AlerteDeSortie />
 
       <AvisDInterruption />
-      <AvisDisquePlein />
 
       {auRepos ? (
         <>
@@ -200,6 +199,9 @@ export function Enregistreur() {
               }}
             />
           </div>
+          {/* Sous les boutons, comme le profil : en gros texte, au-dessus, il
+              les poussait sous le pli (#1013). */}
+          <AvisDisquePlein />
           {/* Sous les boutons : au-dessus, il les poussait hors de l'écran
               du téléphone, « Reprendre » compris (#1002). */}
           {/*

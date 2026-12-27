@@ -3,6 +3,7 @@ import {
   activerLeGrosTexte,
   mockExternalNetwork,
   fermerLeGuide,
+  ouvrirOnglet,
   installerGeolocalisationPilotee,
   emettrePosition,
   suivisDePosition,
@@ -630,6 +631,10 @@ test("stockage plein en pleine sortie : c'est dit pendant la marche, et rien n'e
   await expect
     .poll(() => estAlEcran(page, "sortie-disque-plein"), { timeout: 10_000 })
     .toBe(true);
+  // Et la poignée le dit, seule visible sous les autres onglets (#1013).
+  await ouvrirOnglet(page, "carte");
+  await expect(page.getByTestId("sheet-handle-texte")).toHaveText(/Stockage plein/);
+  await ouvrirOnglet(page, "sorties");
 
   await page.getByTestId("sortie-terminer").click();
   const alerte = page.getByTestId("sortie-erreur");
