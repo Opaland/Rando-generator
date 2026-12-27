@@ -88,6 +88,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
+  boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
