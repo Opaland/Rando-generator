@@ -108,9 +108,11 @@ export function messageDeRestauration(
   const le = new Date(faits.telechargeeLe).toLocaleDateString('fr-FR')
   const raison = {
     age: `Tracés téléchargés le ${le}. « Actualiser les tracés » ira chercher les corrections apportées depuis.`,
-    // Schéma 1 : sans le balisage peint ; avant : sans le revêtement non plus
-    // (`SCHEMA_ZONE`). « comme » reste vrai pour l'un et l'autre.
-    ancienne: `Tracés enregistrés par une version précédente de Sentiers, le ${le} : des informations ajoutées depuis, comme le balisage peint, n’y figurent pas. « Actualiser les tracés » les ajoute.`,
+    // Schéma 2 : sans les relations mères (#912) — des étapes de GR
+    // manquent, les réseaux de sentiers sont en miettes ; schéma 1 : sans le
+    // balisage peint non plus ; avant : ni le revêtement (`SCHEMA_ZONE`).
+    // « comme » reste vrai pour les trois, et nomme ce qui manque à tous.
+    ancienne: `Tracés enregistrés par une version précédente de Sentiers, le ${le} : des informations ajoutées depuis, comme les étapes de GR qui manquaient, n’y figurent pas. « Actualiser les tracés » les ajoute.`,
     future: `Tracés enregistrés par une version plus récente de Sentiers, le ${le}. Rechargez la page pour passer à cette version, ou utilisez « Actualiser les tracés » pour les relire avec celle-ci.`,
   }[faits.perimee]
   return raison + (diagnostic === null ? '' : ` ${diagnostic}`)

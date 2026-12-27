@@ -35,9 +35,18 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Bugs corrigés
 
+- Le total en kilomètres du bilan et des réseaux est la longueur réelle
+  des chemins : il la dépassait jusqu'à +26 % sur un sentier en tronçons
+  courts. Le parcouru en est la part que dit le pourcentage, lequel ne
+  change pas (#966).
 - Points d'intérêt : les couchages sont demandés à part (#906).
 - Export Strava : les parcours planifiés du dossier `routes/` ne sont plus
   importés comme des sorties (#910, première partie).
+- Un GR découpé en relations de relations arrive entier : la recherche
+  « GR 34 » ne rendait rien, le GR 70 avait un trou de deux étapes, le GR 5
+  six tronçons sur vingt-sept (#912).
+- Les tronçons sans nom d'un réseau de sentiers sont rangés sous leur
+  réseau : l'Isère passe de 5 346 « itinéraires » à 434 (#911, la cause).
 
 #### Nouveautés — technical enablers
 
@@ -47,6 +56,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Tableau de bord : la distance de toutes les sorties
+  passe devant le pourcentage de la zone (#918).
 - Export Strava : les activités d'un autre sport (vélo, natation, ski
   alpin…) ne sont plus importées, et l'import dit combien, dans un cadre
   à part des erreurs (#910).
@@ -69,6 +80,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
+  emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).

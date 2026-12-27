@@ -14,12 +14,12 @@
 }
 
 /* Le panneau de contrôle replié garde 52 px en bas de carte : la fiche
-   s'arrête au-dessus, sinon sa poignée intercepte le clic sur « Voir le
-   détail » — ce que le test tactile a constaté avant moi. */
+   s'arrête au-dessus, sinon sa poignée intercepte le clic sur « Voir la
+   fiche » — ce que le test tactile a constaté avant moi. */
 /* Sur grand écran, ces lignes sont des enfants de la grille comme les autres.
    Au téléphone, la carte couvrait zoom et boussole, parfois tout le fond
-   (319 à 371 px, #584). Tranché par Cédric le 31/10 : titre, ✕ et « Voir le
-   détail » ; le reste est dans la fiche, à un toucher. */
+   (319 à 371 px, #584). Tranché par Cédric le 31/10 : titre, ✕ et « Voir la
+   fiche » ; le reste est dans la fiche, à un toucher. */
 .resume {
   display: contents;
 }
@@ -32,12 +32,12 @@
   .card {
     /* Au-dessus de la feuille repliée. En navigation par onglets, la
        feuille est elle-même remontée : sans quoi la fiche se retrouvait
-       dessous, et le lien « voir le détail » devenait inatteignable. */
+       dessous, et le lien « voir la fiche » devenait inatteignable. */
     bottom: 56px;
   }
 
   /* La fiche suit la feuille quand la barre d'onglets la fait remonter :
-     sinon elle passe dessous, et le lien « voir le détail » devient
+     sinon elle passe dessous, et le lien « voir la fiche » devient
      inatteignable au doigt. */
   :root[data-maquette='onglets'] .card {
     bottom: calc(
