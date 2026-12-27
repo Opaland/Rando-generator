@@ -114,6 +114,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- La légende de la carte dit « réseau du Département », sans « balisé » : ce
+  mot était faux pour plusieurs Départements (#857).
 - En gros texte au téléphone, « Emporter » est à l’écran à l’ouverture de la
   fiche : le jalon et l’effort passent sous les actions (#1040).
 - Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous
