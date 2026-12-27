@@ -171,24 +171,6 @@
   overflow: hidden;
 }
 
-.view3d,
-.view3dActive {
-  flex: none;
-  border: 1px solid var(--encre);
-  border-radius: var(--rayon-md);
-  padding: var(--espace-5) var(--espace-6);
-  min-height: 44px;
-  background: var(--blanc-carte);
-  color: var(--encre);
-  font-size: var(--texte-secondaire);
-  font-weight: 600;
-}
-
-.view3dActive {
-  background: var(--panneau-inverse);
-  color: var(--encre-inverse);
-}
-
 .stats {
   display: grid;
   gap: var(--espace-3);

@@ -59,12 +59,8 @@ export const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
   [`${FILET} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 14.4px | 600`]: 'action secondaire survolée',
   // À résorber (#729) : variantes d'une des familles ci-dessus.
   [`${PAPIER} | ${DOUCE} | 0px none ${DOUCE} | 6px | 21.6px | 400`]: 'replier le panneau (croix sur fond)',
-  [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 14px | 600`]: 'action secondaire à 14 px (relief)',
-  [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 13.6px | 600`]: 'action secondaire à 13,6 px (relief)',
   [`${BLANC} | ${ENCRE} | 1px solid ${FILET} | 6px | 14px | 400`]: 'rouvrir le guide, à 14 px',
   [`${BLANC} | ${ENCRE} | 1px solid ${FILET} | 6px | 12.48px | 400`]: 'rouvrir le guide, à 12,48 px',
-  [`${AUCUN} | ${DOUCE} | 1px solid ${FILET} | 4px | 14px | 400`]: 'objectif, à 14 px',
-  [`${AUCUN} | ${DOUCE} | 1px solid ${FILET} | 4px | 13.6px | 400`]: 'objectif, à 13,6 px',
 }
 
 /**
