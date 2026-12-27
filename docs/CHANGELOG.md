@@ -114,6 +114,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- En gros texte au téléphone, « Emporter » est à l’écran à l’ouverture de la
+  fiche : le jalon et l’effort passent sous les actions (#1040).
 - Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous
   les onglets, et un fichier illisible se dit sous les boutons (#1039).
 - Au téléphone, l'itinéraire choisi se cadre sur la carte que la feuille,
