@@ -282,14 +282,13 @@ describe('l’erreur de géolocalisation', () => {
   })
 
   /*
-    Une sortie démarrée pendant que la précédente se range encore, puis ce
-    rangement échoue : « sortie non rangée » est posé en plein
-    enregistrement. Ni la position suivante ni une pause ne doivent
-    l'effacer — elles ne retirent que l'alerte de signal perdu (#954).
+    La précédente n'existe plus qu'en mémoire, et démarrer a effacé son
+    tampon : le conseil de l'exporter reste, quoi qu'il arrive à la suivante
+    (#954, #1013). Le rangement échoue avant ou après le départ de celle-ci.
   */
-  it.each(['une position', 'une pause'])(
-    'garde « sortie non rangée » malgré %s de la sortie suivante',
-    async (quoi) => {
+  it.each(['avant', 'après'])(
+    'garde « exportez-la » quand le rangement échoue %s le départ de la suivante',
+    async (quand) => {
       await marcher(2)
       let ecrire: (ecrite: boolean) => void = () => undefined
       rangement = () =>
@@ -297,22 +296,22 @@ describe('l’erreur de géolocalisation', () => {
           ecrire = r
         })
       const fin = tranche.actions.terminerSortie()
+      if (quand === 'avant') {
+        ecrire(false)
+        await fin
+      }
       tranche.actions.demarrerSortie()
       ecrire(false)
       await fin
-      const message = etat.sortieErreur
-      // Rien à reproposer : la sortie suivante a déjà effacé le tampon (#1003).
-      expect(message).toMatch(/exportez-la en GPX/)
+      expect(etat.sortieInterrompue).toBe('non-ecrite')
 
-      if (quoi === 'une position') {
-        horloge += 4000
-        tranche.surPosition(position(7))
-        expect(etat.enregistrement.points).toHaveLength(1)
-      } else {
-        tranche.actions.suspendreSortie()
-      }
-
-      expect(etat.sortieErreur).toBe(message)
+      horloge += 4000
+      tranche.surPosition(position(7))
+      tranche.surErreurGeo({ code: 2, message: '' } as GeolocationPositionError)
+      expect(etat.sortieErreur).toMatch(/l’enregistrement continue/i)
+      tranche.actions.suspendreSortie()
+      await tranche.actions.abandonnerSortie()
+      expect(etat.sortieInterrompue).toBe('non-ecrite')
     },
   )
 
@@ -780,6 +779,19 @@ describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () =
     expect((await base.listTracks()).map((t) => t.points.length)).toEqual([3])
     expect(await base.compterPointsEnregistres()).toBe(0)
     expect(await base.lireEntete()).toBeUndefined()
+  })
+
+  it('le dit quand cette sortie-là ne s’écrit pas non plus', async () => {
+    base = { ...base, saveTrack: () => Promise.reject(new Error('quota dépassé (test)')) }
+    const apres = creerTrancheSortie(ports())
+    apres.attendreLeTampon()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 1; i < 4; i++) apres.surPosition(position(i))
+    await apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect(etat.sortieErreur).toMatch(/exportez-la en GPX/)
   })
 
   it('écrit encore quand la retenue est demandée deux fois', async () => {

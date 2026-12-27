@@ -1,6 +1,5 @@
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useAppStore } from '../store/appStore.ts'
-import { parleDeLaPrecedente } from '../store/sortieInterrompue.ts'
 import styles from './Enregistreur.module.css'
 
 /**
@@ -18,8 +17,7 @@ export function AlerteDeSortie() {
     (s) =>
       s.enregistrement.etat !== 'repos' &&
       s.db !== null &&
-      !s.disqueRefuse &&
-      !parleDeLaPrecedente(s.sortieErreur),
+      !s.disqueRefuse,
   )
   const ref = useDefilerVersAlerte<HTMLParagraphElement>(message !== null, message ?? '')
   if (message === null) return null

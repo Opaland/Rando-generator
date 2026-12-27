@@ -94,6 +94,12 @@ _Rien pour l'instant._
   sans fin (#1015).
 - Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
   ligne : la version d'avant reste (#1001).
+- Le conseil d'exporter une sortie que l'appareil n'a pas pu garder reste à
+  l'écran quand on en démarre une autre (#1013).
+- Un fichier déposé pendant l'ouverture de Sentiers ne s'affiche et ne compte
+  plus deux fois (#1014).
+- « Abandonner » une sortie demande confirmation : un seul appui jetait
+  des heures de marche (#999).
 - Stockage plein pendant l'enregistrement : l'écran le dit aussitôt, et ne
   promet plus de reproposer une sortie qui n'a pas pu être gardée (#1003).
 - Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
@@ -103,14 +109,6 @@ _Rien pour l'instant._
   itinéraire, et plus seulement des traces (#1005).
 - Une sortie retrouvée en pause après une fermeture s'affiche dès
   l'ouverture, au lieu d'attendre sous « Sorties » (#1002).
-- Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
-  ligne : la version d'avant reste (#1001).
-- Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
-  elle est rangée avec les autres, et l'application le dit (#1000).
-- « Abandonner » une sortie demande confirmation : un seul appui jetait
-  des heures de marche (#999).
-- Un fichier déposé pendant l'ouverture de Sentiers ne s'affiche et ne compte
-  plus deux fois (#1014).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
   boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
