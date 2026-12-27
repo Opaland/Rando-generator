@@ -180,8 +180,9 @@ const PLAFONDS: Record<string, number> = {
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
   'sauvegardeDeposee.ts': 75,
+  'trancheImport.ts': 480,
+  'baseProtegee.ts': 45,
   // 481 : l'import de `ajouterLesNeufs`, plutôt qu'une seconde règle d'ajout (#1014).
-  'trancheImport.ts': 481,
   'enregistrementSlice.ts': 370,
   // Sorties de la tranche ci-dessus le 27/12 (#1000), qui touchait son plafond.
   'fileDEcriture.ts': 65,

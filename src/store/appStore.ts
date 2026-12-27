@@ -1,3 +1,4 @@
+import { baseProtegee } from './baseProtegee.ts'
 import { create } from 'zustand'
 import type { Lieu } from '../core/geocode.ts'
 import type { ParcoursDeclare } from '../core/declaratif.ts'
@@ -623,7 +624,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       sortie.attendreLeTampon()
       let db: SentiersDb | null = null
       try {
-        ouvertureBase = openSentiersDb()
+        ouvertureBase = openSentiersDb().then((base) => baseProtegee(base, protegerLeStockage))
         db = await ouvertureBase
         set({ db })
       } catch (error) {
@@ -955,7 +956,6 @@ export const useAppStore = create<AppState>()((set, get) => {
       etat: () => get(),
       baseOuverte,
       recompute,
-      protegerLeStockage,
       sortirDeLaDemonstration: () => sortirDeLaDemonstration(get),
       /*
         La fiche se ferme si elle montre l'itinéraire qu'on supprime.

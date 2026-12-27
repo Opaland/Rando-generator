@@ -88,6 +88,11 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Le navigateur est prié de garder les données dès qu'on restaure une
+  sauvegarde, enregistre une sortie, déclare un parcours ou importe un
+  itinéraire, et plus seulement des traces (#1005).
+- Une sortie retrouvée en pause après une fermeture s'affiche dès
+  l'ouverture, au lieu d'attendre sous « Sorties » (#1002).
 - Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
   ligne : la version d'avant reste (#1001).
 - Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
