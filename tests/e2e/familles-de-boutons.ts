@@ -55,16 +55,14 @@ export const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
   [`${BLANC} | ${ENCRE} | 1px solid ${FILET} | 6px | 15px | 400`]: 'ligne de liste',
   [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 15px | 400`]: 'ligne de liste choisie',
   [`${AUCUN} | ${DOUCE} | 0px none ${DOUCE} | 6px | 21.6px | 400`]: 'fermer (croix)',
-  // Un état, pas un dessin de plus : le pointeur y est resté après un clic.
+  // Des états, pas des dessins de plus : le pointeur y est resté après un clic.
+  ['color(srgb 0.272941 0.312627 0.283373) | rgb(250, 247, 242) | 1px solid color(srgb 0.272941 0.312627 0.283373) | 6px | 14.4px | 600']:
+    'action principale survolée',
   [`${FILET} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 14.4px | 600`]: 'action secondaire survolée',
   // À résorber (#729) : variantes d'une des familles ci-dessus.
   [`${PAPIER} | ${DOUCE} | 0px none ${DOUCE} | 6px | 21.6px | 400`]: 'replier le panneau (croix sur fond)',
-  [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 14px | 600`]: 'action secondaire à 14 px (relief)',
-  [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 13.6px | 600`]: 'action secondaire à 13,6 px (relief)',
   [`${BLANC} | ${ENCRE} | 1px solid ${FILET} | 6px | 14px | 400`]: 'rouvrir le guide, à 14 px',
   [`${BLANC} | ${ENCRE} | 1px solid ${FILET} | 6px | 12.48px | 400`]: 'rouvrir le guide, à 12,48 px',
-  [`${AUCUN} | ${DOUCE} | 1px solid ${FILET} | 4px | 14px | 400`]: 'objectif, à 14 px',
-  [`${AUCUN} | ${DOUCE} | 1px solid ${FILET} | 4px | 13.6px | 400`]: 'objectif, à 13,6 px',
 }
 
 /**

@@ -194,7 +194,13 @@
   background: var(--blanc-carte);
 }
 
+/* Collée au bas de la partie visible du panneau : à sa place, après la liste
+   des zones, l'attente était sous la barre d'onglets au téléphone (#848). La
+   faire défiler jusqu'à l'œil aurait déplacé la liste sous le doigt. Sans
+   `z-index` : en gros texte, elle montait sur la poignée de la feuille. */
 .waiting {
+  position: sticky;
+  bottom: 0;
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
   font-size: var(--texte-courant);
