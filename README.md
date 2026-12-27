@@ -21,7 +21,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   d'un itinéraire emporté, celle du départ d'un itinéraire dont on ouvre la
   fiche (pour savoir si le plan le couvre) et jusqu'à cent points de
   l'itinéraire dont on ouvre le profil ; l'API Adresse le nom de
-  commune tapé ; et l'hébergeur la demande de la page. « À propos » le
+  commune tapé ; et l'hébergeur la demande de la page. Le lien « Signaler un
+  problème » d'une fiche ouvre Suricate, à qui Sentiers n'envoie rien. « À propos » le
   détaille dans l'application (issue #168).
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
   propre clé d'API Anthropic dans Réglages, et Claude écrit le bilan de votre
@@ -174,7 +175,9 @@ par le CLI Playwright.
    nom, de poteau à poteau : l'application demande aussi ces relations mères,
    rend une étape faite de morceaux comme un seul itinéraire, et un réseau
    comme un seul objet — sans durée ni étapes, il n'a ni début ni fin (#912,
-   #911). Les départements sont chargés **un par
+   #911). Dans la liste, les tronçons **chargés** d'un même GR sont réunis
+   sous son nom, dans l'ordre de la marche, avec les kilomètres faits et ce
+   qu'il en reste. Les départements sont chargés **un par
    un** : une requête couvrant toute la région dépasserait le délai d'Overpass
    et le quota de stockage du navigateur. La requête Overpass peut
    prendre jusqu'à 3 min, le délai qu'on lui accorde ; le résultat est mis en cache 30 jours dans le
@@ -187,12 +190,15 @@ par le CLI Playwright.
    Nord », data.gouv.nc) s'ajoutent au GR® NC1 déjà présent dans OSM.
 2. **Enregistrer une sortie** : « Démarrer », marcher, « Terminer ». La
    sortie devient une trace comme les autres — appariée, comptée,
-   exportable. Elle se met en pause, s'abandonne sans rien laisser, et
+   exportable. Elle se met en pause, s'abandonne sans rien laisser —
+   après confirmation —, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
    qu'entre la mort de l'onglet et le retour, personne ne sait ce qui s'est
-   passé. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
+   passé — ou rangée avec les autres si l'on en démarre une nouvelle
+   aussitôt. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
    reprend le tracé à la position suivante ; seule la localisation refusée la
-   met en pause. La position relevée **ne quitte jamais le navigateur**, y compris
+   met en pause. Si le stockage est plein, elle le dit pendant la marche. La
+   position relevée **ne quitte jamais le navigateur**, y compris
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
    téléphones, dont Android (mesuré sur un Pixel 7), un écran verrouillé
    suspend la localisation sans erreur ; l'écran de la sortie, « À propos »
@@ -203,8 +209,9 @@ par le CLI Playwright.
    mesurée, donc pas encore annoncée : `docs/PROTOCOLE_BATTERIE.md` dit ce
    qu'il faut relever.
 3. **Importer des traces** — GPX, FIT, TCX, ou une archive ZIP qui en
-   contient (multi-fichiers, drag & drop). « Je viens de Strava » déplie,
-   au même endroit, le chemin pour récupérer son archive. Dans un export Strava, les
+   contient (multi-fichiers, drag & drop), compressés en `.gz` ou non.
+   « Je viens de Strava » déplie, au même endroit, le chemin pour récupérer
+   son archive. Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
    d'activités est reconnu, et les activités d'un autre sport — vélo,
    natation, ski alpin… — ne sont pas importées : l'import dit combien.
@@ -343,6 +350,11 @@ par le CLI Playwright.
     bilan et la sauvegarde, c'est un chemin hors de l'appareil qui passe par
     vous et non par un serveur : sans compte ni serveur, il n'y a pas de
     « partager par mail ».
+
+    Balisage effacé ou danger sur le terrain ? La fiche d'un itinéraire
+    balisé **signale** le problème à **Suricate**, l'outil national français qui le
+    transmet au gestionnaire : un lien ouvre leur formulaire, rien n'est
+    envoyé depuis Sentiers (#800).
 
 ### Déclarer un parcours, sans trace GPX
 
@@ -487,7 +499,10 @@ rien.
 L'application s'installe et se relance **sans réseau** une fois visitée
 (service worker, `public/sw.js`). Fonctionnent hors connexion :
 
-- l'application elle-même et son interface ;
+- l'application elle-même et son interface — une mise à jour qui n'arrive pas
+  entière est refusée, et la version d'avant reste ; un réseau présent mais
+  muet n'est attendu que quatre secondes, y compris pour le profil d'une
+  randonnée emportée ;
 - les **tracés et traces GPX** déjà chargés (IndexedDB, indépendamment du
   service worker) ;
 - les **fonds de carte déjà consultés** — les autres tuiles resteront grises ;

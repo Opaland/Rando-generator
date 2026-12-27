@@ -8,13 +8,18 @@ import { useDeborde } from '../lib/deborde.ts'
 import {
   formatDenivele,
   displayName,
+  nomComplet,
   formatAnciennete,
   formatKm,
   formatPct,
 } from '../lib/format.ts'
 import { POI_OVERNIGHT } from '../lib/poiDisplay.ts'
 import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
-import { estUnReseauDeSentiers, PHRASE_RESEAU_DE_SENTIERS } from '../core/network.ts'
+import {
+  estUnReseauDeSentiers,
+  seSignale,
+  PHRASE_RESEAU_DE_SENTIERS,
+} from '../core/network.ts'
 import { decrireBalisage } from '../core/balisage.ts'
 import { BalisePeinte } from './BalisePeinte.tsx'
 import { partsDeRevetement } from '../core/revetement.ts'
@@ -34,6 +39,7 @@ import { lienOpenStreetMap } from '../core/lienOsm.ts'
 import { mentionDeSource } from '../core/gpxExport.ts'
 import { BoutonExporterGpx } from './BoutonExporterGpx.tsx'
 import { BoutonEmporter } from './BoutonEmporter.tsx'
+import { SignalerUnProbleme } from './SignalerUnProbleme.tsx'
 import { BoutonObjectif } from './BoutonObjectif.tsx'
 import { DeclarerParcouru } from './DeclarerParcouru.tsx'
 import { EtapesDeLItineraire } from './EtapesDeLItineraire.tsx'
@@ -402,6 +408,8 @@ export function ItineraryDetail() {
           />
         )}
       </div>
+
+      {seSignale(itin) && <SignalerUnProbleme sentier={nomComplet(itin)} />}
 
       {itin.details && (
         <section
