@@ -124,7 +124,8 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
       await ports.enfiler(async () => {
         const base = ports.base()
         if (!base || !seulementSi()) return
-        if ((enteteDue?.demarreA ?? sortieGardee) !== e.demarreA) return
+        const contenue = enteteDue?.demarreA ?? (effacementDu ? null : sortieGardee)
+        if (contenue !== e.demarreA) return
         try {
           await rattraper(base, e)
           entiere = true
