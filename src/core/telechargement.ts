@@ -36,9 +36,16 @@ export interface ProgresTelechargement {
   total: number
   /** Octets réellement reçus, cumulés. Mesuré, jamais estimé. */
   octets: number
-  /** Adresses que le réseau a refusées ; le reste est en cache. */
+  /** Combien d'adresses manquent, réseau ou place ; le reste est en cache. */
   echecs: number
   fini: boolean
+  /**
+   * Lesquelles manquent, au compte rendu final : c'est ce qu'on redemande
+   * (#1008). Absent d'un service worker d'avant, comme `plein`.
+   */
+  manquantes?: string[]
+  /** L'appareil n'avait plus de place : le téléchargement s'est arrêté là. */
+  plein?: boolean
 }
 
 /** Une tuile de fond de carte, cachée par le service worker depuis toujours. */
@@ -253,8 +260,10 @@ export function libelleTelechargement(
     return `${String(progres.faites)} / ${String(progres.total)} · ${poids}`
   }
   if (progres.echecs <= 0) return `Emportée · ${poids}`
-  const accord = progres.echecs === 1 ? 'manquante' : 'manquantes'
-  return `Emportée · ${poids} · ${String(progres.echecs)} ${accord}`
+  // Il en manque : le bouton redevient une action, et dit laquelle (#1008).
+  return progres.echecs === 1
+    ? 'Télécharger la tuile manquante'
+    : `Télécharger les ${String(progres.echecs)} tuiles manquantes`
 }
 
 /**

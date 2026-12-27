@@ -10,6 +10,7 @@ import type { LonLat } from '../core/types.ts'
 import { useCouvertureDuFond } from '../lib/useCouvertureDuFond.ts'
 import { tuileTemoin } from '../core/couvertureDuFond.ts'
 import { emporter, emporterPois } from '../lib/emporter.ts'
+import { formatOctets } from '../lib/format.ts'
 import { conteneurServiceWorker } from '../lib/serviceWorker.ts'
 import { fetchPoisOuEchec } from '../core/poi.ts'
 import { useAppStore } from '../store/appStore.ts'
@@ -83,6 +84,7 @@ export function BoutonEmporter({
 
   const enCours = progres !== null && !progres.fini
   const fini = progres?.fini === true
+  const incomplet = fini && progres.echecs > 0
 
   // Pas pendant un téléchargement lancé avant la réponse : il continuerait
   // sans rien pour le suivre ni l'arrêter (relecture adverse du 27/10).
@@ -100,19 +102,26 @@ export function BoutonEmporter({
         type="button"
         className="btn-primary"
         data-testid="itinerary-detail-emporter"
-        disabled={adresses.length === 0 || enCours || fini}
+        disabled={adresses.length === 0 || enCours || (fini && !incomplet)}
         onClick={() => {
-          const stop = emporter(
-            conteneurServiceWorker(),
-            adresses,
-            setProgres,
-          )
+          // Relancer ne redemande que ce qui manque, et le poids s'ajoute (#1008).
+          const demandees =
+            incomplet && progres.manquantes?.length
+              ? progres.manquantes
+              : adresses
+          const dejaRecus =
+            demandees === adresses ? 0 : (progres?.octets ?? 0)
+          const stop = emporter(conteneurServiceWorker(), demandees, (p) => {
+            setProgres({ ...p, octets: p.octets + dejaRecus })
+          })
           if (!stop) {
             setSansServiceWorker(true)
             return
           }
           arreter.current = stop
-          if (base) {
+          // Au second appui, seuls des points d'intérêt manqués repartent.
+          const poisADemander = progres === null || poisEmportes === false
+          if (base && poisADemander) {
             void emporterPois(
               {
                 recuperer: (trace) => fetchPoisOuEchec(trace),
@@ -122,13 +131,13 @@ export function BoutonEmporter({
               itineraryId,
               coords,
             ).then(setPoisEmportes)
-          } else {
+          } else if (poisADemander) {
             setPoisEmportes(false)
           }
           setProgres({
             faites: 0,
-            total: adresses.length,
-            octets: 0,
+            total: demandees.length,
+            octets: dejaRecus,
             echecs: 0,
             fini: false,
           })
@@ -153,11 +162,12 @@ export function BoutonEmporter({
           reste.
         </p>
       )}
-      {fini && progres.echecs > 0 && (
-        <p className={styles.aide} data-testid="emporter-manquantes">
-          Le réseau a refusé {progres.echecs} tuile
-          {progres.echecs > 1 ? 's' : ''} : autant de carrés gris là-bas.
-          Relancez depuis une meilleure connexion pour les compléter.
+      {incomplet && (
+        <p className={styles.aide} role="status" data-testid="emporter-manquantes">
+          {formatOctets(progres.octets)} emportés.{' '}
+          {progres.plein
+            ? 'Cet appareil n’a plus de place pour le reste : libérez-en, puis relancez.'
+            : 'Le réseau a refusé le reste : autant de carrés gris là-bas. Relancez depuis une meilleure connexion.'}
         </p>
       )}
       {poisEmportes === false && (

@@ -110,6 +110,8 @@ _Rien pour l'instant._
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
 - Au survol, un lien garde son encre au lieu de prendre la couleur de la
   suppression (#980).
+- Emporter : s'il manque des tuiles, un appui redemande celles-là seulement,
+  et un appareil plein est annoncé comme tel (#1008).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).
 - Commandes de carte : noms en français et liseré de focus de l'application
