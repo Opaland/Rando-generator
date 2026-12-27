@@ -62,7 +62,7 @@ interface EtatSauvegarde {
    * était déjà là. Le dire évite de croire que le fichier était vide.
    */
   backupMessage: string | null
-  /** Pourquoi la dernière sauvegarde demandée n'a rien donné, ou `null`. */
+  /** Pourquoi le dernier enregistrement ou la dernière restauration a échoué. */
   sauvegardeErreur: string | null
 }
 
@@ -175,15 +175,18 @@ export function trancheSauvegarde(
       // mémoire, comptées dans les statistiques, jusqu'au rechargement
       // suivant (trouvé à la revue du sprint 2).
       await deps.quitterLaDemonstration()
+      deps.set({ sauvegardeErreur: null, backupMessage: null })
       let backup
       try {
         backup = await lireArchiveBackup(await file.arrayBuffer())
       } catch (error) {
-        deps.signalerErreurImport(
-          `${file.name} : ${
-            error instanceof BackupError ? error.message : 'lecture impossible.'
-          }`,
-        )
+        const message = `${file.name} : ${
+          error instanceof BackupError ? error.message : 'lecture impossible.'
+        }`
+        // Dans les deux : sous le bouton qu'on vient de toucher, et dans la
+        // liste des imports, sous « Sorties » (#1039).
+        deps.set({ sauvegardeErreur: message })
+        deps.signalerErreurImport(message)
         return
       }
 
