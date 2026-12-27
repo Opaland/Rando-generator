@@ -90,6 +90,27 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Avec du réseau qui ne répond pas, l'application déjà visitée s'ouvre au
+  bout de quatre secondes au lieu de rester blanche (#1006).
+- De même, le profil d'une randonnée emportée s'affiche au lieu d'être attendu
+  sans fin (#1015).
+- Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
+  ligne : la version d'avant reste (#1001).
+- Le conseil d'exporter une sortie que l'appareil n'a pas pu garder reste à
+  l'écran quand on en démarre une autre (#1013).
+- Un fichier déposé pendant l'ouverture de Sentiers ne s'affiche et ne compte
+  plus deux fois (#1014).
+- « Abandonner » une sortie demande confirmation : un seul appui jetait
+  des heures de marche (#999).
+- Stockage plein pendant l'enregistrement : l'écran le dit aussitôt, et ne
+  promet plus de reproposer une sortie qui n'a pas pu être gardée (#1003).
+- Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
+  elle est rangée avec les autres, et l'application le dit (#1000).
+- Le navigateur est prié de garder les données dès qu'on restaure une
+  sauvegarde, enregistre une sortie, déclare un parcours ou importe un
+  itinéraire, et plus seulement des traces (#1005).
+- Une sortie retrouvée en pause après une fermeture s'affiche dès
+  l'ouverture, au lieu d'attendre sous « Sorties » (#1002).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
   boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
@@ -115,6 +136,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — technical enablers
 
+- La CI ne tourne plus qu'une fois par PR, et joue les parcours en quatre
+  parts simultanées ; `main` ne rejoue pas les parcours que la PR vient de
+  passer (#1016).
 - Le coût de chaque appel réel à Claude est conservé (#903).
 - La relecture Claude des PR a son budget et son suivi (#904).
 - Ce changelog (#908).

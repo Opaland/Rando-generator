@@ -126,11 +126,11 @@ const arretsDemandes = new Set()
  */
 let secoursCache = false
 
-/** Prévient les pages ouvertes que l'application tourne sur le cache. */
+/** Dit aux pages ouvertes si l'application tourne sur le cache. */
 async function signalerSecours() {
   const pages = await self.clients.matchAll({ includeUncontrolled: true })
   for (const page of pages) {
-    page.postMessage({ type: CONNECTIVITY_MESSAGE, cacheFallback: true })
+    page.postMessage({ type: CONNECTIVITY_MESSAGE, cacheFallback: secoursCache })
   }
 }
 
@@ -157,19 +157,61 @@ self.addEventListener('message', (event) => {
   else event.source?.postMessage(reponse)
 })
 
+const PAGES = ['./', './index.html']
+
+/** Sans ce fichier du précache, l'application ne s'ouvre pas. */
+function estVital(url) {
+  return PAGES.includes(url) || /\.(js|css)$/.test(url)
+}
+
+/**
+ * La page rangée est-elle bien celle de cette version ? Un relais qui n'est
+ * pas encore à jour peut rendre celle d'avant, dont les scripts ne sont pas
+ * dans ce cache : hors ligne, elle resterait blanche.
+ */
+async function verifierLaPage(cache) {
+  for (const page of PAGES) {
+    const html = await (await cache.match(page)).text()
+    for (const [script] of html.matchAll(/\.\/assets\/[\w.-]+\.(?:js|css)/g)) {
+      if (!self.__PRECACHE__.includes(script)) throw new Error(`page d'une autre version : ${script}`)
+    }
+  }
+}
+
+/*
+ * Tout ou rien, pour ce qui est vital (#1001).
+ *
+ * Une image ou un jeu de données qui manque n'empêche pas l'application de
+ * s'ouvrir. La page et ses scripts, si : on échoue alors, et le navigateur
+ * garde la version d'avant, qui est complète. Se dire installé quand même
+ * laissait l'activation la supprimer.
+ */
+async function installer() {
+  const dejaLa = await caches.has(CACHE_APP)
+  const cache = await caches.open(CACHE_APP)
+  const fichiers = self.__PRECACHE__.length ? self.__PRECACHE__ : PAGES
+  try {
+    // `reload` : l'hébergeur laisse dix minutes à une page dans le cache du
+    // navigateur, qui rendrait donc volontiers celle de la version d'avant.
+    // `allSettled` : rien ne doit encore s'écrire quand on efface plus bas.
+    const issues = await Promise.allSettled(
+      fichiers.map((url) => cache.add(new Request(url, { cache: 'reload' }))),
+    )
+    issues.forEach((issue, i) => {
+      if (issue.status === 'rejected' && estVital(fichiers[i])) throw issue.reason
+    })
+    await verifierLaPage(cache)
+  } catch (erreur) {
+    // Un essai raté ne laisse rien derrière lui — sauf si ce cache servait
+    // déjà : quand seul ce fichier-ci change, l'empreinte reste la même.
+    if (!dejaLa) await caches.delete(CACHE_APP)
+    throw erreur
+  }
+  await self.skipWaiting()
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(CACHE_APP)
-      const fichiers = self.__PRECACHE__.length
-        ? self.__PRECACHE__
-        : ['./', './index.html']
-      // allSettled plutôt que addAll : un seul fichier manquant ne doit pas
-      // faire échouer l'installation entière.
-      await Promise.allSettled(fichiers.map((url) => cache.add(url)))
-      await self.skipWaiting()
-    })(),
-  )
+  event.waitUntil(installer())
 })
 
 self.addEventListener('activate', (event) => {
@@ -261,25 +303,90 @@ async function rangerSansBloquer(cache, request, reponse) {
   }
 }
 
-/** Réseau d'abord, cache en secours : l'application reste à jour si possible. */
+/**
+ * La page de l'application, déjà rangée par l'installation de cette version ?
+ * On n'y touche plus : celle d'une version plus récente, rangée sur la
+ * nôtre, réclamerait hors ligne des scripts que ce cache n'a pas (#1001).
+ * Avec ou sans paramètre, c'est la même page : hors ligne, le secours la rend.
+ */
+async function pageDejaTenue(cache, request) {
+  const adresse = request.url.split(/[?#]/)[0]
+  return (
+    PAGES.some((page) => new URL(page, self.location.href).href === adresse) &&
+    (await cache.match('./index.html', OPTIONS_MATCH)) !== undefined
+  )
+}
+
+/**
+ * Ce qu'on laisse au réseau avant d'ouvrir la copie gardée. Un jugement, pas
+ * une mesure : assez pour un réseau lent qui répond, assez peu pour qu'on ne
+ * croie pas l'application en panne (#1006). Sans copie, on attend toujours.
+ */
+const DELAI_RESEAU_MS = 4000
+
+/** Le réseau a manqué, ou il répond de nouveau : la page l'apprend. */
+function noterSecours(actif) {
+  if (!actif && !secoursCache) return
+  secoursCache = actif
+  void signalerSecours()
+}
+
+/**
+ * Réseau d'abord, cache en secours : l'application reste à jour si possible.
+ *
+ * « En secours » vaut aussi pour un réseau qui se dit présent et ne répond
+ * pas : une barre en forêt laissait l'écran blanc sans fin, là où le mode
+ * avion ouvrait l'application (#1006).
+ */
 async function reseauPuisCache(request, cacheName, secours) {
   const cache = await caches.open(cacheName)
-  try {
-    const reponse = await fetch(request)
-    if (reponse && reponse.ok) await rangerSansBloquer(cache, request, reponse)
-    secoursCache = false
-    return reponse
-  } catch (erreur) {
-    const enCache =
-      (await cache.match(request, OPTIONS_MATCH)) ??
-      (secours && (await cache.match(secours, OPTIONS_MATCH)))
-    if (enCache) {
-      secoursCache = true
-      void signalerSecours()
-      return enCache
+  const demande = fetch(request).then(async (reponse) => {
+    if (reponse && reponse.ok && !(await pageDejaTenue(cache, request))) {
+      await rangerSansBloquer(cache, request, reponse)
     }
-    throw erreur
+    noterSecours(false)
+    return reponse
+  })
+  return reponseOuCopie(
+    demande,
+    async () =>
+      (await cache.match(request, OPTIONS_MATCH)) ??
+      (secours && (await cache.match(secours, OPTIONS_MATCH))),
+  )
+}
+
+/** La réponse du réseau, ou la copie s'il échoue ou se tait trop longtemps. */
+async function reponseOuCopie(demande, trouverCopie) {
+  let minuteur
+  const tropLong = new Promise((resoudre) => {
+    minuteur = setTimeout(resoudre, DELAI_RESEAU_MS)
+  })
+  let erreur
+  const reponse = await Promise.race([demande, tropLong]).catch((e) => {
+    erreur = e
+  })
+  clearTimeout(minuteur)
+  if (reponse) return reponse
+
+  const copie = await trouverCopie()
+  if (!copie) {
+    if (erreur) throw erreur
+    return demande
   }
+  // La réponse peut encore venir, ou échouer : plus personne ne l'attend.
+  demande.catch(() => undefined)
+  noterSecours(true)
+  return copie
+}
+
+/**
+ * Un script ou une feuille de style de l'application : son nom porte
+ * l'empreinte de son contenu, la copie gardée est donc la bonne. La
+ * redemander faisait attendre chacun d'eux sur un réseau muet (#1006).
+ */
+async function fichierDeLApplication(request) {
+  const cache = await caches.open(CACHE_APP)
+  return (await cache.match(request, OPTIONS_MATCH)) ?? reseauPuisCache(request, CACHE_APP)
 }
 
 /**
@@ -322,6 +429,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(reseauPuisCache(request, CACHE_APP, './index.html'))
     return
   }
+  if (url.href.startsWith(new URL('./assets/', self.location.href).href)) {
+    event.respondWith(fichierDeLApplication(request))
+    return
+  }
   if (url.origin === self.location.origin) {
     event.respondWith(reseauPuisCache(request, CACHE_APP))
     return
@@ -346,18 +457,10 @@ self.addEventListener('fetch', (event) => {
 
 /** Réseau d'abord, puis ce qu'on avait emporté — et rien de plus. */
 async function reseauPuisTerrain(request) {
-  try {
-    return await fetch(request)
-  } catch (erreur) {
+  return reponseOuCopie(fetch(request), async () => {
     const cache = await caches.open(CACHE_TERRAIN)
-    const emporte = await cache.match(request, OPTIONS_MATCH)
-    if (emporte) {
-      secoursCache = true
-      void signalerSecours()
-      return emporte
-    }
-    throw erreur
-  }
+    return cache.match(request, OPTIONS_MATCH)
+  })
 }
 
 /*
