@@ -90,6 +90,10 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Les liens du crédit de la carte s'ouvrent dans un nouvel onglet : un doigt
+  à côté d'un sentier quittait Sentiers, et arrêtait la sortie en cours (#864).
+- « Abandonner » une sortie demande confirmation : un seul appui jetait
+  des heures de marche (#999).
 - Avec du réseau qui ne répond pas, l'application déjà visitée s'ouvre au
   bout de quatre secondes au lieu de rester blanche (#1006).
 - De même, le profil d'une randonnée emportée s'affiche au lieu d'être attendu
@@ -100,8 +104,6 @@ _Rien pour l'instant._
   l'écran quand on en démarre une autre (#1013).
 - Un fichier déposé pendant l'ouverture de Sentiers ne s'affiche et ne compte
   plus deux fois (#1014).
-- « Abandonner » une sortie demande confirmation : un seul appui jetait
-  des heures de marche (#999).
 - Stockage plein pendant l'enregistrement : l'écran le dit aussitôt, et ne
   promet plus de reproposer une sortie qui n'a pas pu être gardée (#1003).
 - Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
