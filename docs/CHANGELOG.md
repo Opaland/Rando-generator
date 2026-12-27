@@ -90,6 +90,8 @@ _Rien pour l'instant._
 - Trois rangs de titre, sans capitales, au lieu de douze styles ; le nom
   d'une boucle se lit en entier dans sa fiche (#983).
 - Barre d'onglets : des icônes tracées à la place des émojis (#943).
+- Au bureau, les onglets sont en tête du panneau qu'ils commandent, et la
+  carte descend jusqu'en bas de l'écran (#736).
 
 #### Nouveautés — enablers
 
