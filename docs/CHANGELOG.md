@@ -58,6 +58,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- La fiche renvoie vers Suricate pour signaler un balisage effacé ou un
+  danger (#800).
 - Accueil : une phrase dit ce qu'on obtient, et « Ajouter mes sorties » mène
   droit à l'import, comme le bouton du tableau de bord (#914).
 - Un GR découpé en tronçons tient en une ligne de la liste : kilomètres

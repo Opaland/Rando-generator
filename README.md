@@ -21,7 +21,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   d'un itinéraire emporté, celle du départ d'un itinéraire dont on ouvre la
   fiche (pour savoir si le plan le couvre) et jusqu'à cent points de
   l'itinéraire dont on ouvre le profil ; l'API Adresse le nom de
-  commune tapé ; et l'hébergeur la demande de la page. « À propos » le
+  commune tapé ; et l'hébergeur la demande de la page. Le lien « Signaler un
+  problème » d'une fiche ouvre Suricate, à qui Sentiers n'envoie rien. « À propos » le
   détaille dans l'application (issue #168).
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
   propre clé d'API Anthropic dans Réglages, et Claude écrit le bilan de votre
@@ -349,6 +350,11 @@ par le CLI Playwright.
     bilan et la sauvegarde, c'est un chemin hors de l'appareil qui passe par
     vous et non par un serveur : sans compte ni serveur, il n'y a pas de
     « partager par mail ».
+
+    Balisage effacé ou danger sur le terrain ? La fiche d'un itinéraire
+    balisé **signale** le problème à **Suricate**, l'outil national français qui le
+    transmet au gestionnaire : un lien ouvre leur formulaire, rien n'est
+    envoyé depuis Sentiers (#800).
 
 ### Déclarer un parcours, sans trace GPX
 

@@ -69,6 +69,8 @@ const PLAFONDS: Record<string, number> = {
   // La liste nominative des tiers, sortie d'About.tsx le 11/11 : 88 lignes.
   // Une entrée par tiers, et chacun coûte une dizaine de lignes.
   'CeQuiSort.tsx': 110,
+  // Le lien Suricate, à part de la fiche (#800) : 29 lignes le 27/12.
+  'SignalerUnProbleme.tsx': 40,
   'BoutonObjectif.tsx': 45,
   // 43 le 26/12 : sorti d'Objectifs.tsx, qui passait son plafond avec lui (#801).
   'EmporterLeReste.tsx': 50,
