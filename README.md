@@ -189,7 +189,8 @@ par le CLI Playwright.
    Nord », data.gouv.nc) s'ajoutent au GR® NC1 déjà présent dans OSM.
 2. **Enregistrer une sortie** : « Démarrer », marcher, « Terminer ». La
    sortie devient une trace comme les autres — appariée, comptée,
-   exportable. Elle se met en pause, s'abandonne sans rien laisser, et
+   exportable. Elle se met en pause, s'abandonne sans rien laisser —
+   après confirmation —, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
    qu'entre la mort de l'onglet et le retour, personne ne sait ce qui s'est
    passé. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
