@@ -157,37 +157,61 @@ self.addEventListener('message', (event) => {
   else event.source?.postMessage(reponse)
 })
 
+const PAGES = ['./', './index.html']
+
 /** Sans ce fichier du précache, l'application ne s'ouvre pas. */
 function estVital(url) {
-  return url === './' || url === './index.html' || /\.(js|css)$/.test(url)
+  return PAGES.includes(url) || /\.(js|css)$/.test(url)
+}
+
+/**
+ * La page rangée est-elle bien celle de cette version ? Un relais qui n'est
+ * pas encore à jour peut rendre celle d'avant, dont les scripts ne sont pas
+ * dans ce cache : hors ligne, elle resterait blanche.
+ */
+async function verifierLaPage(cache) {
+  for (const page of PAGES) {
+    const html = await (await cache.match(page)).text()
+    for (const [script] of html.matchAll(/\.\/assets\/[\w.-]+\.(?:js|css)/g)) {
+      if (!self.__PRECACHE__.includes(script)) throw new Error(`page d'une autre version : ${script}`)
+    }
+  }
+}
+
+/*
+ * Tout ou rien, pour ce qui est vital (#1001).
+ *
+ * Une image ou un jeu de données qui manque n'empêche pas l'application de
+ * s'ouvrir. La page et ses scripts, si : on échoue alors, et le navigateur
+ * garde la version d'avant, qui est complète. Se dire installé quand même
+ * laissait l'activation la supprimer.
+ */
+async function installer() {
+  const dejaLa = await caches.has(CACHE_APP)
+  const cache = await caches.open(CACHE_APP)
+  const fichiers = self.__PRECACHE__.length ? self.__PRECACHE__ : PAGES
+  try {
+    // `reload` : l'hébergeur laisse dix minutes à une page dans le cache du
+    // navigateur, qui rendrait donc volontiers celle de la version d'avant.
+    // `allSettled` : rien ne doit encore s'écrire quand on efface plus bas.
+    const issues = await Promise.allSettled(
+      fichiers.map((url) => cache.add(new Request(url, { cache: 'reload' }))),
+    )
+    issues.forEach((issue, i) => {
+      if (issue.status === 'rejected' && estVital(fichiers[i])) throw issue.reason
+    })
+    await verifierLaPage(cache)
+  } catch (erreur) {
+    // Un essai raté ne laisse rien derrière lui — sauf si ce cache servait
+    // déjà : quand seul ce fichier-ci change, l'empreinte reste la même.
+    if (!dejaLa) await caches.delete(CACHE_APP)
+    throw erreur
+  }
+  await self.skipWaiting()
 }
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(CACHE_APP)
-      const fichiers = self.__PRECACHE__.length
-        ? self.__PRECACHE__
-        : ['./', './index.html']
-      /*
-        Une image ou un jeu de données qui manque n'empêche pas l'application
-        de s'ouvrir. La page et ses scripts, si : on échoue alors, et le
-        navigateur garde la version d'avant, qui est complète. Se dire
-        installé quand même laissait l'activation la supprimer (#1001).
-
-        Le cache entamé n'est pas effacé : si seule la forme de ce fichier a
-        changé, il porte le même nom que celui qui sert en ce moment.
-      */
-      await Promise.all(
-        fichiers.map((url) =>
-          cache.add(url).catch((erreur) => {
-            if (estVital(url)) throw erreur
-          }),
-        ),
-      )
-      await self.skipWaiting()
-    })(),
-  )
+  event.waitUntil(installer())
 })
 
 self.addEventListener('activate', (event) => {
@@ -280,15 +304,16 @@ async function rangerSansBloquer(cache, request, reponse) {
 }
 
 /**
- * Déjà rangé par l'installation de cette version ? On n'y touche plus : la
- * page d'une version plus récente, rangée sur la nôtre, réclamerait hors
- * ligne des scripts que ce cache n'a pas (#1001).
+ * La page de l'application, déjà rangée par l'installation de cette version ?
+ * On n'y touche plus : celle d'une version plus récente, rangée sur la
+ * nôtre, réclamerait hors ligne des scripts que ce cache n'a pas (#1001).
+ * Avec ou sans paramètre, c'est la même page : hors ligne, le secours la rend.
  */
-async function tenuParLePrecache(cache, request) {
+async function pageDejaTenue(cache, request) {
   const adresse = request.url.split(/[?#]/)[0]
   return (
-    self.__PRECACHE__.some((url) => new URL(url, self.location.href).href === adresse) &&
-    (await cache.match(request, OPTIONS_MATCH)) !== undefined
+    PAGES.some((page) => new URL(page, self.location.href).href === adresse) &&
+    (await cache.match('./index.html', OPTIONS_MATCH)) !== undefined
   )
 }
 
@@ -297,7 +322,7 @@ async function reseauPuisCache(request, cacheName, secours) {
   const cache = await caches.open(cacheName)
   try {
     const reponse = await fetch(request)
-    if (reponse && reponse.ok && !(await tenuParLePrecache(cache, request))) {
+    if (reponse && reponse.ok && !(await pageDejaTenue(cache, request))) {
       await rangerSansBloquer(cache, request, reponse)
     }
     secoursCache = false
