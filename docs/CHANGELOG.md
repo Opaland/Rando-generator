@@ -114,6 +114,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Stockage plein pendant une sortie : la poignée le dit depuis tous les
+  onglets, et en gros texte l’avis ne pousse plus « Pause » et « Terminer » (#1013).
 - En gros texte au téléphone, « Emporter » est à l’écran à l’ouverture de la
   fiche : le jalon et l’effort passent sous les actions (#1040).
 - Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous

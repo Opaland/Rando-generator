@@ -25,14 +25,20 @@ interface EtatPoignee {
    * feuille repliée rien d'autre ne le dit (#848).
    */
   zoneEnRoute: boolean
+  /** Le disque refuse la sortie en cours (#1013). */
+  disqueRefuse?: boolean
 }
 
 export function libellePoignee({
   sortie,
   pourcentage,
   zoneEnRoute,
+  disqueRefuse = false,
 }: EtatPoignee): string {
   if (sortie !== null) {
+    // Devant les chiffres : l'avis vit sous « Sorties », et la poignée est
+    // tout ce qu'on voit de la sortie ailleurs (#1013).
+    if (disqueRefuse) return 'Stockage plein : non enregistrée'
     // Avant la première position, il n'y a rien à afficher qui ne soit un
     // zéro — et accueillir quelqu'un par un zéro est le défaut que U5 a
     // corrigé ailleurs. On dit ce qui est vrai : une sortie a commencé.
