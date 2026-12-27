@@ -248,17 +248,26 @@
     « choisi » et « GR » se peignaient avec le même jeton de balisage :
     impossible de changer la couleur de l'action sans repeindre le GR.
 
-    Ces jetons valent aujourd'hui le rouge, tous : ce lot ne déplace aucune
-    couleur. Ce qu'il rend possible, c'est de décider de la couleur de
-    l'action en une ligne, ici (#733).
+    Décidé le 26/12 (#733) : tous passent à l'encre, et le rouge est rendu
+    au balisage GR. Le focus garde son jeton à lui, `--couleur-focus`.
 
     `-lisible` est la variante qui se lit en tant que texte, comme pour le
     balisage : elle suit le thème sombre.
   */
-  --action: var(--rouge-balisage);
-  --action-lisible: var(--rouge-balisage-lisible);
-  --selection: var(--rouge-balisage);
-  --selection-lisible: var(--rouge-balisage-lisible);
+  /* Décidé le 26/12 (#733) : l'action est à l'encre, le rouge est rendu au
+     balisage GR. `--sur-action` est le papier, qui s'inverse avec l'encre :
+     13,79:1 en clair, et le bouton reste lisible en thème sombre, où un
+     texte blanc sur une encre claire ne l'aurait pas été. */
+  --action: var(--encre);
+  --sur-action: var(--papier);
+  /* Un texte d'action (lien, bouton-lien, coche) est à l'encre et souligné :
+     la forme le distingue, plus la teinte (WCAG 1.4.1). */
+  --action-lisible: var(--encre);
+  /* Ce qui est choisi ou survolé : l'encre aussi. Sur un aplat de sélection,
+     le texte est au papier, pour la même raison que `--sur-action`. */
+  --selection: var(--encre);
+  --selection-lisible: var(--encre);
+  --sur-selection: var(--papier);
 
   /* Typographie : pas de police distante (les données ne quittent pas le
      navigateur, les requêtes de polices non plus). */
@@ -656,12 +665,14 @@ a:focus-visible,
 .btn-primary {
   background: var(--action);
   border-color: var(--action);
-  color: var(--texte-sur-couleur);
+  color: var(--sur-action);
 }
 
+/* Le survol éclaircit l'aplat d'un cran vers le papier. 82 % est tranché au
+   jugement (§2) : assez pour se voir, pas assez pour passer pour désactivé. */
 .btn-primary:hover:not(:disabled) {
-  background: #a50d26;
-  border-color: #a50d26;
+  background: color-mix(in srgb, var(--action) 82%, var(--papier));
+  border-color: color-mix(in srgb, var(--action) 82%, var(--papier));
 }
 
 .btn-secondary {
@@ -748,6 +759,13 @@ a:focus-visible,
 .avis-echec {
   --avis-bord: var(--erreur-bord);
   --avis-fond: var(--papier);
+}
+
+/* Un ton, pas une variante : ce qui détruit se dit à la brique de l'erreur.
+   Les autres liens sont à l'encre, et le rouge du balisage ne veut plus dire
+   « agir » (#733). */
+.btn-link.btn-danger {
+  color: var(--danger-texte);
 }
 
 .btn-link:hover:not(:disabled) {
@@ -1319,7 +1337,7 @@ aside :is(button, label, p, li, h2, h3, span, output) {
     /* Les deux couleurs qui doivent s'éclaircir, et non s'assombrir. */
     --jaune-pr-lisible: #e5c14e;
     --orange-grp-lisible: #eba063;
-    /* Le rouge d'action : 2,94:1 en balisage sur ce fond, 7,16:1 ici. */
+    /* Le rouge écrit en tant que texte : 2,94:1 en balisage sur ce fond, 7,16:1 ici. */
     --rouge-balisage-lisible: #ff8087;
     /* Le liseré de focus suit : 2,94:1 en balisage, sous le seuil de 3:1
        d'un indicateur non textuel (#748). */

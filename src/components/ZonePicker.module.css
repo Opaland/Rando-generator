@@ -141,7 +141,7 @@
 .zoneActive {
   border-color: var(--selection);
   background: var(--selection);
-  color: var(--texte-sur-couleur);
+  color: var(--sur-selection);
   font-weight: 600;
 }
 
