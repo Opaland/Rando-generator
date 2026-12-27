@@ -112,11 +112,6 @@ export function Enregistreur() {
               <dd data-testid="sortie-distance">
                 {formatDistance(chiffres.distanceMetres)}
               </dd>
-              {pourquoi.distance !== null && (
-                <dd className={styles.pourquoi} data-testid="sortie-distance-pourquoi">
-                  {pourquoi.distance}
-                </dd>
-              )}
             </div>
             <div className={styles.chiffre}>
               <dt>Durée</dt>
@@ -131,13 +126,20 @@ export function Enregistreur() {
                   ? '—'
                   : `${String(Math.round(chiffres.deniveleMetres))} m`}
               </dd>
-              {pourquoi.denivele !== null && (
-                <dd className={styles.pourquoi} data-testid="sortie-denivele-pourquoi">
-                  {pourquoi.denivele}
-                </dd>
-              )}
             </div>
           </dl>
+          {/* Sous les trois chiffres, en pleine largeur : dans sa colonne de
+              110 px, la phrase prenait sept lignes (#978). */}
+          {pourquoi.distance !== null && (
+            <p className={styles.aide} data-testid="sortie-distance-pourquoi">
+              {pourquoi.distance}
+            </p>
+          )}
+          {pourquoi.denivele !== null && (
+            <p className={styles.aide} data-testid="sortie-denivele-pourquoi">
+              {pourquoi.denivele}
+            </p>
+          )}
           {enMarche && <EcranTenu />}
           {chiffres.points === 0 && (
             <p className={styles.aide} data-testid="sortie-attente">
@@ -162,7 +164,7 @@ export function Enregistreur() {
             {actions.includes('suspendre') && (
               <button
                 type="button"
-                className={styles.action}
+                className={`btn-secondary ${styles.action}`}
                 data-testid="sortie-pause"
                 onClick={() => {
                   suspendreSortie()
@@ -174,7 +176,7 @@ export function Enregistreur() {
             {actions.includes('reprendre') && (
               <button
                 type="button"
-                className={styles.action}
+                className={`btn-secondary ${styles.action}`}
                 data-testid="sortie-reprendre"
                 onClick={() => {
                   poursuivreSortie()
