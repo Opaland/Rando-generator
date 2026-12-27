@@ -94,6 +94,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Au téléphone, « + » et « − » zooment sur le milieu de ce qu'on voit de la
+  carte, et non sous la feuille ; les recentrages visent le même point (#815).
 - Au téléphone, le chargement d'une zone se voit : l'attente se pose au bas
   du panneau sans déplacer la liste, et la poignée le dit feuille repliée (#848).
 - Les liens du crédit de la carte s'ouvrent dans un nouvel onglet : un doigt
