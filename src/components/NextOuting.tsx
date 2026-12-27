@@ -53,7 +53,7 @@ export function NextOuting() {
   return (
     <details className={styles.section} data-testid="next-outing" open>
       <summary className="acc-summary">
-        <h2 className={styles.title}>Prochaine sortie</h2>
+        <h2 className="titre-2">Prochaine sortie</h2>
       </summary>
       <p className={styles.hint}>
         Le plus long tronçon qu’il vous reste d’un seul tenant, pondéré par la

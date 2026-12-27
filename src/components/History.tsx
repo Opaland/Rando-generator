@@ -63,7 +63,7 @@ export function History() {
   return (
     <details className={styles.section} data-testid="history" open>
       <summary className="acc-summary">
-        <h2 className={styles.title}>Mes sorties</h2>
+        <h2 className="titre-2">Mes sorties</h2>
       </summary>
 
       <p className={styles.totals} data-testid="history-totals">
