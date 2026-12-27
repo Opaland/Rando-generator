@@ -30,6 +30,7 @@ import styles from './TrackManager.module.css'
 import { dateAffichee } from '../core/valeurLue.ts'
 import { emprise, empriseDesNouvelles } from '../core/emprise.ts'
 import { BilanDImport } from './BilanDImport.tsx'
+import type { MatchResult } from '../core/matching.ts'
 import type { Track } from '../core/types.ts'
 
 export function TrackManager({
@@ -55,15 +56,16 @@ export function TrackManager({
   const [dragOver, setDragOver] = useState(false)
   const [importing, setImporting] = useState(false)
   // Ce que le dernier import a changé, et l'état qu'il décrit : une trace
-  // retirée ou une autre zone le périment.
+  // retirée, une autre zone ou un nouveau calcul le périment.
   const [bilan, setBilan] = useState<{
-    texte: string
+    phrase: string
+    chiffre: boolean
     traces: Track[]
-    zone: string | null
+    calcul: MatchResult | null
   } | null>(null)
-  const zoneKey = useAppStore((s) => s.zoneKey)
+  const matching = useAppStore((s) => s.matching)
   const bilanAJour =
-    bilan && bilan.traces === tracks && bilan.zone === zoneKey ? bilan : null
+    bilan && bilan.traces === tracks && bilan.calcul === matching ? bilan : null
   const [recherche, setRecherche] = useState('')
   const [tri, setTri] = useState<CritereTri>('date')
   // Les années dépliées à la main, par-dessus celle qui l'est par défaut.
@@ -99,32 +101,16 @@ export function TrackManager({
   const runImport = async (files: File[]) => {
     setImporting(true)
     setBilan(null)
-    // Compter les traces ajoutées, et non les fichiers moins les erreurs :
-    // une archive en contient plusieurs, un fichier peut être importé tout
-    // en signalant quelque chose, et un doublon n'est plus une erreur.
     const etatAvant = useAppStore.getState()
-    const avant = etatAvant.tracks
     await importGpxFiles(files)
     setImporting(false)
-    const apres = useAppStore.getState().tracks
-    const imported = apres.length - avant.length
+    const etat = useAppStore.getState()
     // Montrer ce qui vient d'arriver : la carte restait sur la zone, et la
     // trace y faisait quelques pixels (#743).
-    const cadre = empriseDesNouvelles(avant, apres)
-    if (cadre) useAppStore.getState().focusOnBounds(cadre)
-    if (imported > 0) {
-      const etat = useAppStore.getState()
-      setBilan({
-        traces: etat.tracks,
-        zone: etat.zoneKey,
-        texte: bilanDeLImport({
-          ajoutees: imported,
-          // Les trois sorties de la démonstration ne sont pas un acquis.
-          avant: etatAvant.demonstration ? null : (etatAvant.matching?.global ?? null),
-          apres: etat.matching?.global ?? null,
-        }),
-      })
-    }
+    const cadre = empriseDesNouvelles(etatAvant.tracks, etat.tracks)
+    if (cadre) etat.focusOnBounds(cadre)
+    const fait = bilanDeLImport(etatAvant, etat)
+    setBilan(fait && { ...fait, traces: etat.tracks, calcul: etat.matching })
   }
 
   const onDrop = (event: DragEvent) => {
@@ -221,8 +207,8 @@ export function TrackManager({
 
       {bilanAJour && (
         <BilanDImport
-          texte={bilanAJour.texte}
-          onVoirLaProgression={zoneKey === null ? null : onVoirLaProgression}
+          texte={bilanAJour.phrase}
+          onVoirLaProgression={bilanAJour.chiffre ? onVoirLaProgression : null}
         />
       )}
 

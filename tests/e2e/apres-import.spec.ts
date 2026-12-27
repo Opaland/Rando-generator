@@ -3,6 +3,7 @@ import {
   buildGpx,
   estAlEcran,
   fermerLeGuide,
+  mockBoucles,
   mockExternalNetwork,
   ouvrirOnglet,
 } from './helpers.ts'
@@ -43,4 +44,17 @@ test('sans zone, il dit ce qui manque pour lire un chiffre', async ({ page }) =>
   await page.getByTestId('gpx-input').setInputFiles(trace)
   await expect(page.getByTestId('gpx-import-success')).toContainText('Choisissez une zone')
   await expect(page.getByTestId('import-voir-progression')).toHaveCount(0)
+})
+
+test('la première vraie trace après l’exemple est annoncée', async ({ page }) => {
+  // L'import retire les trois sorties de l'exemple : compté par différence,
+  // il en restait « −2 », et rien ne se disait.
+  await mockExternalNetwork(page)
+  await mockBoucles(page)
+  await page.goto('/')
+  await page.getByTestId('voir-un-exemple').click()
+  await expect(page.getByTestId('demo-banner')).toBeVisible({ timeout: 10_000 })
+  await ouvrirOnglet(page, 'sorties')
+  await page.getByTestId('gpx-input').setInputFiles(trace)
+  await expect(page.getByTestId('gpx-import-success')).toContainText('1 trace importée')
 })

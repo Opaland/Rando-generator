@@ -12,7 +12,7 @@ export function BilanDImport({
   onVoirLaProgression,
 }: {
   texte: string
-  /** `null` sans zone : il n'y aurait pas de chiffre à voir. */
+  /** `null` quand il n'y a pas encore de chiffre à voir. */
   onVoirLaProgression: (() => void) | null
 }) {
   const ref = useDefilerVersAlerte<HTMLParagraphElement>(true, texte)
