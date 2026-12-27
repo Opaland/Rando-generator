@@ -352,7 +352,7 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
             continue
           }
           const nomDeBase = file.name.replace(
-            /\.(gpx|fit|tcx|geojson|json)$/i,
+            /(\.(gpx|fit|tcx|geojson|json))?(\.gz)?$/i,
             '',
           )
           const db = await deps.baseOuverte()

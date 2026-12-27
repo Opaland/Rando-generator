@@ -200,7 +200,7 @@ par le CLI Playwright.
    mesurée, donc pas encore annoncée : `docs/PROTOCOLE_BATTERIE.md` dit ce
    qu'il faut relever.
 3. **Importer des traces** — GPX, FIT, TCX, ou une archive ZIP qui en
-   contient (multi-fichiers, drag & drop). Dans un export Strava, les
+   contient (multi-fichiers, drag & drop), compressés en `.gz` ou non. Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
    d'activités est reconnu, et les activités d'un autre sport — vélo,
    natation, ski alpin… — ne sont pas importées : l'import dit combien.

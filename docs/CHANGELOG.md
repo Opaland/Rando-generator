@@ -35,6 +35,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Bugs corrigés
 
+- Un `.gpx.gz`, `.fit.gz` ou `.tcx.gz` déposé seul est lu, comme dans une
+  archive (#976).
 - Le total en kilomètres du bilan et des réseaux est la longueur réelle
   des chemins : il la dépassait jusqu'à +26 % sur un sentier en tronçons
   courts. Le parcouru en est la part que dit le pourcentage, lequel ne
