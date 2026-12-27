@@ -179,7 +179,8 @@ const PLAFONDS: Record<string, number> = {
   'reseauxVisibles.ts': 100,
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
-  'trancheImport.ts': 480,
+  // 481 : l'import de `ajouterLesNeufs`, plutôt qu'une seconde règle d'ajout (#1014).
+  'trancheImport.ts': 481,
   'enregistrementSlice.ts': 370,
   'trancheTrace.ts': 360,
   'trancheFiche.ts': 260,

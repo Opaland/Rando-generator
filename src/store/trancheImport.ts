@@ -34,6 +34,7 @@
  * choses distinctes.
  */
 
+import { ajouterLesNeufs } from '../core/backup.ts'
 import { GpxError, deniveleParTroncons, trackFingerprint } from '../core/gpx.ts'
 import { FitError } from '../core/fit.ts'
 import { TcxError } from '../core/tcx.ts'
@@ -310,7 +311,7 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
         }
       }
       await deposerLeResultatDeLImport(deps, imported, errors, (a, etat) => ({
-        tracks: [...etat.tracks, ...a],
+        tracks: ajouterLesNeufs(etat.tracks, a, 0, (t) => t.id), // déjà relues au démarrage (#1014)
       }))
       if (doublons.length > 0) {
         deps.set((state) => ({
