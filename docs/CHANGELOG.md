@@ -58,6 +58,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Accueil : une phrase dit ce qu'on obtient, et « Ajouter mes sorties » mène
+  droit à l'import, comme le bouton du tableau de bord (#914).
 - Un GR découpé en tronçons tient en une ligne de la liste : kilomètres
   faits, ce qu'il en reste, et ses tronçons « Ville – Ville » dans l'ordre
   de la marche. Chercher « GR 5 » les retrouve même sans ce numéro (#912).
