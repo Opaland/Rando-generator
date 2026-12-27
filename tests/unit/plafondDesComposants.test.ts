@@ -89,6 +89,7 @@ const PLAFONDS: Record<string, number> = {
   // sorties de MapLegend.tsx qui touchait son plafond (#909).
   'LegendeDuFond.tsx': 50,
   'Enregistreur.tsx': 225,
+  'EcranTenu.tsx': 30,
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
   'CustomItineraries.tsx': 200,
