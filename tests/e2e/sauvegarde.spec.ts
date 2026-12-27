@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { gunzipSync } from 'node:zlib'
-import { afficherTousLesReseaux, mockExternalNetwork, buildGpx, estAlEcran } from './helpers.ts'
+import { afficherTousLesReseaux, mockExternalNetwork, buildGpx, estAlEcran, fermerLeGuide, ouvrirOnglet } from './helpers.ts'
 
 /**
  * Sauvegarde complète (issue #132).
@@ -272,4 +272,48 @@ test('une sauvegarde qui échoue le dit, à l’écran', async ({ page }) => {
   await expect(erreur).toContainText('aucun fichier n’a été enregistré')
   await expect.poll(() => estAlEcran(page, 'sauvegarde-erreur')).toBe(true)
   await expect(page.getByTestId('backup-export')).toBeEnabled()
+})
+
+// Issue #1039 : la réponse à « Restaurer » se peignait sous la barre d'onglets
+// (réussite), ou sur un autre onglet (échec).
+test.describe('au téléphone, restaurer répond à l’écran', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  async function ouvrirSauvegarde(page: import('@playwright/test').Page) {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await fermerLeGuide(page)
+    await ouvrirOnglet(page, 'reglages')
+    await page.getByTestId('backup').locator('summary').click()
+  }
+
+  test('la confirmation n’est pas sous les onglets', async ({ page }) => {
+    await ouvrirSauvegarde(page)
+    await page.getByTestId('backup-input').setInputFiles({
+      name: 'sauvegarde.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          format: 'sentiers-sauvegarde',
+          version: 1,
+          exportedAt: '2026-12-01T10:00:00.000Z',
+          settings: {},
+          tracks: [],
+          customItineraries: [],
+          parcoursDeclares: [],
+        }),
+      ),
+    })
+    await expect.poll(() => estAlEcran(page, 'backup-message')).toBe(true)
+  })
+
+  test('un fichier abîmé se dit sous les boutons', async ({ page }) => {
+    await ouvrirSauvegarde(page)
+    await page.getByTestId('backup-input').setInputFiles({
+      name: 'abime.json.gz',
+      mimeType: 'application/gzip',
+      buffer: Buffer.from('ceci n’est pas une sauvegarde'),
+    })
+    await expect.poll(() => estAlEcran(page, 'sauvegarde-erreur')).toBe(true)
+  })
 })

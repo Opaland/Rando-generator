@@ -128,7 +128,10 @@ const PLAFONDS: Record<string, number> = {
   'RouteDrawer.tsx': 170,
   // Relevé de 165 le 27/12 (#1007) : l'échec d'une sauvegarde se dit sous le
   // bouton qui l'a lancée, en six lignes qui n'ont de sens qu'ici.
-  'Backup.tsx': 172,
+  // Relevé de 172 le 27/12 (#1039) : les deux réponses passent par
+  // ReponseAmenee, dont l'appel tient sur plus de lignes qu'un `<p>`.
+  'Backup.tsx': 175,
+  'ReponseAmenee.tsx': 40,
   'Objectifs.tsx': 160,
   'InstallButton.tsx': 150,
   'History.tsx': 150,

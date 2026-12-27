@@ -23,6 +23,23 @@ Questions ouvertes à Cédric, à revérifier à chaque passage (commentaire de
 sa main, ou libellé `question` retiré) : #840, #795, #796, #797, #838,
 #804 à #807, et les `question` de l'audit.
 
+## Tailles et quota du jour (Cédric, 27/12)
+
+Chaque issue ouverte porte une étiquette de taille (sauf #957 et #962, qui ne
+sont pas du travail). Au début d'un passage : étiqueter les nouvelles, puis
+prendre **au plus 1 L, 2 M, 4 S et 8 XS**. Ce sont des plafonds : ne pas
+compenser une taille manquante par une plus grosse, ne pas créer d'issue pour
+remplir.
+
+- `taille-XS` : un texte, un style ou un réglage, une vingtaine de lignes.
+- `taille-S` : un seul écran ou une seule fonction, une centaine de lignes.
+- `taille-M` : plusieurs fichiers, quatre cents lignes au plus.
+- `taille-L` : une fonction complète, moteur et écran.
+- `taille-XL` : à découper avant d'être pris.
+
+Le quota ne lève aucun interdit : une issue `question`, ou qui attend Cédric,
+garde sa taille et ne se prend pas. Les défauts passent avant le reste.
+
 ## Pièges mesurés pendant les passages de décembre
 
 Chacun a coûté au moins une fois une porte, un faux vert ou une relance.
