@@ -34,6 +34,7 @@ test('la fiche ouvre Suricate, sans rien lui envoyer, et « À propos » le dit'
   await lien.scrollIntoViewIfNeeded()
   await expect.poll(() => estAlEcran(page, 'detail-signaler')).toBe(true)
   await expect(page.getByTestId('detail-signaler-mode')).toContainText('GR 7')
+  await expect(page.getByTestId('detail-signaler-mode')).toContainText('en France')
 
   // Le plancher de WCAG 2.5.8, puis rien sur le papier (#552).
   expect((await lien.boundingBox())?.height).toBeGreaterThanOrEqual(24)

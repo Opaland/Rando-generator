@@ -346,7 +346,7 @@ par le CLI Playwright.
     « partager par mail ».
 
     Balisage effacé ou danger sur le terrain ? La fiche d'un itinéraire
-    balisé **signale** le problème à **Suricate**, l'outil national qui le
+    balisé **signale** le problème à **Suricate**, l'outil national français qui le
     transmet au gestionnaire : un lien ouvre leur formulaire, rien n'est
     envoyé depuis Sentiers (#800).
 

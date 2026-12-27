@@ -21,7 +21,7 @@ export function SignalerUnProbleme({ sentier }: { sentier: string }) {
         Signaler un problème sur ce sentier (Suricate) →
       </a>
       <p className={styles.hint} data-testid="detail-signaler-mode">
-        Balisage effacé, danger&nbsp;: dans le formulaire, nommez le sentier
+        Balisage effacé ou danger, en France&nbsp;: dans le formulaire, nommez le sentier
         ({sentier}) et placez le point sur sa carte. Sentiers n’y envoie rien.
       </p>
     </div>
