@@ -85,6 +85,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Stockage plein pendant l'enregistrement : l'écran le dit aussitôt, et ne
+  promet plus de reproposer une sortie qui n'a pas pu être gardée (#1003).
 - Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
   elle est rangée avec les autres, et l'application le dit (#1000).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres

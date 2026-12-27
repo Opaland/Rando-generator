@@ -193,7 +193,8 @@ par le CLI Playwright.
    passé — ou rangée avec les autres si l'on en démarre une nouvelle
    aussitôt. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
    reprend le tracé à la position suivante ; seule la localisation refusée la
-   met en pause. La position relevée **ne quitte jamais le navigateur**, y compris
+   met en pause. Si le stockage est plein, elle le dit pendant la marche. La
+   position relevée **ne quitte jamais le navigateur**, y compris
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
    téléphones, dont Android (mesuré sur un Pixel 7), un écran verrouillé
    suspend la localisation sans erreur ; l'écran de la sortie, « À propos »

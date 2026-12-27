@@ -9,6 +9,7 @@ import { formatChrono, formatDistance } from '../lib/format.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
 import { AlerteDeSortie } from './AlerteDeSortie.tsx'
 import { AvisDInterruption } from './AvisDInterruption.tsx'
+import { AvisDisquePlein } from './AvisDisquePlein.tsx'
 import { EcranTenu } from './EcranTenu.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import styles from './Enregistreur.module.css'
@@ -39,7 +40,6 @@ import styles from './Enregistreur.module.css'
 export function Enregistreur() {
   const enregistrement = useAppStore((s) => s.enregistrement)
   const sortieReprise = useAppStore((s) => s.sortieReprise)
-  const sortieErreur = useAppStore((s) => s.sortieErreur)
   const demarrerSortie = useAppStore((s) => s.demarrerSortie)
   const suspendreSortie = useAppStore((s) => s.suspendreSortie)
   const poursuivreSortie = useAppStore((s) => s.poursuivreSortie)
@@ -70,11 +70,10 @@ export function Enregistreur() {
     <section className={styles.section} data-testid="enregistreur">
       <h2 className="titre-2">Enregistrer une sortie</h2>
 
-      {sortieErreur !== null && (
-        <AlerteDeSortie message={sortieErreur} auRepos={auRepos} />
-      )}
+      <AlerteDeSortie />
 
       <AvisDInterruption />
+      <AvisDisquePlein />
 
       {auRepos ? (
         <>

@@ -8,17 +8,14 @@ import {
   terminer as terminerEnregistrement,
   type Enregistrement,
 } from '../core/recorder.ts'
-import {
-  entete,
-  pointsAEcrire,
-  reprendreApresInterruption,
-} from '../core/reprise.ts'
+import { reprendreApresInterruption } from '../core/reprise.ts'
 import { versTrace } from '../core/sortieEnCours.ts'
 import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../core/geolocation.ts'
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import { creerFileDEcriture } from './fileDEcriture.ts'
-import { MESSAGE_SORTIE_NON_RANGEE, rangerApresCoup, rangerLInterrompue } from './sortieInterrompue.ts'
+import { messageNonRangee, rangerApresCoup, rangerLInterrompue } from './sortieInterrompue.ts'
+import { creerTampon } from './tamponDeSortie.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
 
 /**
@@ -49,6 +46,8 @@ export interface EtatSortie {
   sortieErreur: string | null
   /** Ce qu'est devenue la sortie d'avant, retrouvée trop tard (#1000). */
   sortieInterrompue: 'rangee' | 'non-ecrite' | null
+  /** Le disque refuse la sortie en cours, qui n'est plus qu'en mémoire (#1003). */
+  disqueRefuse: boolean
 }
 
 export function etatSortieInitial(): EtatSortie {
@@ -57,6 +56,7 @@ export function etatSortieInitial(): EtatSortie {
     sortieReprise: false,
     sortieErreur: null,
     sortieInterrompue: null,
+    disqueRefuse: false,
   }
 }
 
@@ -116,62 +116,18 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
   /** Une sortie a démarré pendant que les écritures étaient retenues. */
   let demarreeAvantLecture = false
 
-  /**
-   * Combien de points de la sortie en cours sont déjà sur le disque.
-   *
-   * `null` veut dire « on ne sait plus » : la valeur sera relue en base au
-   * prochain tour. C'est l'état après une écriture ratée, et c'est le seul
-   * moment où la question se repose.
-   *
-   * Ce compteur remplace une lecture de `count()` avant **chaque** point.
-   * Mesuré sur une sortie de deux mille points : les cent dernières
-   * écritures coûtaient 95 ms contre 23 ms pour les cent premières — un
-   * facteur quatre qui grandissait avec la sortie, c'est-à-dire qui
-   * s'aggravait à mesure que la batterie baissait. Ce n'était pas l'ajout
-   * qui coûtait, c'était le comptage.
-   *
-   * Il reste exact parce que la file sérialise tout : il n'avance qu'après
-   * une écriture réussie, et se remet à `null` sinon.
-   */
-  let pointsEcrits: number | null = null
-
-  function ecrireEntete(e: Enregistrement): Promise<void> {
-    return enfiler(async () => {
-      const base = ports.base()
-      if (!base) return
-      await base.ecrireEntete(entete(e, maintenant()))
-    })
-  }
-
-  function viderLeTampon(
-    seulementSi: () => boolean = () => true,
-  ): Promise<void> {
-    return enfiler(async () => {
-      const base = ports.base()
-      if (!base || !seulementSi()) return
-      await base.effacerEnregistrement()
-      pointsEcrits = 0
-    })
-  }
-
-  /** Écrit sur le disque les points que le disque n'a pas encore vus. */
-  function ecrirePointsEnAttente(e: Enregistrement): Promise<void> {
-    return enfiler(async () => {
-      const base = ports.base()
-      if (!base) return
-      try {
-        pointsEcrits ??= await base.compterPointsEnregistres()
-        const aEcrire = pointsAEcrire(e, pointsEcrits)
-        await base.ajouterPointsEnregistres(aEcrire)
-        pointsEcrits += aEcrire.length
-      } catch {
-        // Quota ou base fermée : la sortie continue en mémoire, et on ne
-        // sait plus où en est le disque. Le prochain point relira le compte
-        // et réécrira ce qui manque.
-        pointsEcrits = null
-      }
-    })
-  }
+  const tampon = creerTampon({
+    base: ports.base,
+    enfiler,
+    maintenant,
+    // Posé au changement seulement : chaque point repeindrait sinon l'écran.
+    dire: (refuse) => {
+      const { disqueRefuse, enregistrement } = ports.lire()
+      if (refuse === disqueRefuse || (refuse && enregistrement.etat === 'repos')) return
+      ports.poser({ disqueRefuse: refuse })
+    },
+  })
+  const auRepos = () => ports.lire().enregistrement.etat === 'repos'
 
   const actions: ActionsSortie = {
     /**
@@ -199,10 +155,11 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         enregistrement: debut,
         sortieReprise: false,
         sortieErreur: null,
+        disqueRefuse: false,
         sortieInterrompue: null,
       })
-      void viderLeTampon()
-      void ecrireEntete(debut)
+      void tampon.vider()
+      void tampon.ecrireEntete(debut)
     },
 
     suspendreSortie() {
@@ -212,7 +169,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       )
       const sortieErreur = sansSignalPerdu(ports.lire().sortieErreur)
       ports.poser({ enregistrement: suspendu, sortieErreur })
-      void ecrireEntete(suspendu)
+      void tampon.ecrireEntete(suspendu)
     },
 
     poursuivreSortie() {
@@ -227,7 +184,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         ports.poser({ sortieErreur: null })
       }
       ports.poser({ enregistrement: repris, sortieReprise: false })
-      void ecrireEntete(repris)
+      void tampon.ecrireEntete(repris)
     },
 
     /**
@@ -248,11 +205,12 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         enregistrement: enregistreurVide(),
         sortieReprise: false,
         sortieErreur: null,
+        disqueRefuse: false,
       })
       // Une sortie sans le moindre point ne produit rien : il n'y a rien à
       // apparier, et une trace vide dans l'historique ne dit rien à personne.
       if (!trace) {
-        await viderLeTampon()
+        await tampon.vider()
         return
       }
       // Le tampon ne se vide qu'une fois la trace sur le disque : c'est lui
@@ -263,14 +221,18 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       if (!ecrite) {
         if (avantLecture) {
           void enfiler(async () => {
-            if (await rangerApresCoup(trace, ports)) pointsEcrits = 0
+            if (await rangerApresCoup(trace, ports)) tampon.contient(0)
           })
-        } else if (ports.base()) ports.poser({ sortieErreur: MESSAGE_SORTIE_NON_RANGEE })
+        } else if (ports.base()) {
+          // Une promesse de reprise se vérifie avant de s'écrire (#1003).
+          const gardee = await tampon.garder(fini, auRepos)
+          ports.poser({ sortieErreur: messageNonRangee(gardee) })
+        }
         return
       }
       // Le rangement attend l'appariement. Une sortie démarrée entre-temps a
       // déjà effacé ce tampon et écrit le sien : ne pas l'emporter avec.
-      await viderLeTampon(() => ports.lire().enregistrement.etat === 'repos')
+      await tampon.vider(auRepos)
     },
 
     async abandonnerSortie() {
@@ -279,8 +241,9 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         enregistrement: abandonnerEnregistrement(ports.lire().enregistrement),
         sortieReprise: false,
         sortieErreur: null,
+        disqueRefuse: false,
       })
-      await viderLeTampon()
+      await tampon.vider()
     },
   }
 
@@ -306,7 +269,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       if (suivant === enCours) return
       const sortieErreur = sansSignalPerdu(ports.lire().sortieErreur)
       ports.poser({ enregistrement: suivant, sortieErreur })
-      void ecrirePointsEnAttente(suivant)
+      void tampon.ecrirePoints(suivant)
     },
 
     surErreurGeo(erreur) {
@@ -321,7 +284,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       }
       const suspendu = suspendreEnregistrement(enCours, maintenant())
       ports.poser({ enregistrement: suspendu, sortieErreur })
-      void ecrireEntete(suspendu)
+      void tampon.ecrireEntete(suspendu)
     },
 
     /**
@@ -349,10 +312,10 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         }
         if (ports.lire().enregistrement.etat !== 'repos') return
         // Ce qui a été relu est exactement ce qui est sur le disque.
-        pointsEcrits = repris.points.length
+        tampon.contient(repris.points.length)
         ports.poser({ enregistrement: repris, sortieReprise: true })
         file.relacher()
-        await ecrireEntete(repris)
+        await tampon.ecrireEntete(repris)
       } catch {
         // Un tampon illisible ne doit pas empêcher l'application d'ouvrir.
       } finally {

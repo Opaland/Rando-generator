@@ -15,6 +15,19 @@ export const MESSAGE_SORTIE_NON_RANGEE =
   'reproposée au prochain lancement de Sentiers si vous ne démarrez pas ' +
   'd’autre sortie d’ici là.'
 
+/** Quand le tampon non plus n'a pas pu tout garder : rien à promettre (#1003). */
+export const MESSAGE_SORTIE_SANS_COPIE =
+  'La sortie n’a pas pu être enregistrée sur l’appareil (stockage plein ou ' +
+  'indisponible). Elle disparaîtra à la fermeture de Sentiers : exportez-la ' +
+  'en GPX, dans « Mes traces », avant de fermer.'
+
+export const messageNonRangee = (gardee: boolean): string =>
+  gardee ? MESSAGE_SORTIE_NON_RANGEE : MESSAGE_SORTIE_SANS_COPIE
+
+/** L'alerte parle-t-elle de la sortie d'avant, plutôt que de celle en cours ? */
+export const parleDeLaPrecedente = (alerte: string | null): boolean =>
+  alerte === MESSAGE_SORTIE_NON_RANGEE || alerte === MESSAGE_SORTIE_SANS_COPIE
+
 /**
  * Range comme une trace la sortie interrompue, quand une autre a démarré
  * avant qu'on l'ait relue (#1000). L'effacement demandé par `demarrerSortie`

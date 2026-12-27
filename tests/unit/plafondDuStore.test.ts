@@ -180,10 +180,11 @@ const PLAFONDS: Record<string, number> = {
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
   'trancheImport.ts': 480,
-  'enregistrementSlice.ts': 370,
+  'enregistrementSlice.ts': 340,
   // Sorties de la tranche ci-dessus le 27/12 (#1000), qui touchait son plafond.
   'fileDEcriture.ts': 65,
   'sortieInterrompue.ts': 70,
+  'tamponDeSortie.ts': 130,
   'trancheTrace.ts': 360,
   'trancheFiche.ts': 260,
   'lecture.ts': 220,
