@@ -150,9 +150,19 @@ if (muets.length > 0) {
   exemptés tombait de 2 à 1 sans qu'aucune erreur ne le signale — ce
   contrôle ne garde que ce qu'il échoue à voir manquer, pas ce qu'il
   compte en moins.
+
+  Et le 27/12, deux fois encore : l'export et les étapes étaient sortis de la
+  liste avec leur composant (#911, #796), puis les actions entières (#735) —
+  « 0 boutons de fiche, tous nommés ». Un mot dont le bouton n'est plus lu
+  fait maintenant échouer le script (`perdusFiche`, plus bas).
 */
 const FICHE = [
   'src/components/ItineraryDetail.tsx',
+  'src/components/ActionsDeLaFiche.tsx',
+  'src/components/BoutonEmporter.tsx',
+  'src/components/BoutonExporterGpx.tsx',
+  'src/components/DeclarerParcouru.tsx',
+  'src/components/EtapesDeLItineraire.tsx',
   'src/components/PoiSection.tsx',
 ]
 
@@ -192,9 +202,26 @@ const MOT_ATTENDU_FICHE = {
   'itinerary-detail-close': null,
   'poi-deplier': null,
   'detail-3d-toggle': 'incliner',
+  'itinerary-detail-emporter': 'emporte',
+  'declare-ouvrir': 'déclarer',
+  // Les deux boutons du formulaire que « Je l'ai déjà fait » ouvre.
+  'declare-valider': null,
+  'declare-annuler': null,
   'itinerary-detail-export': 'exporte',
   'itinerary-detail-imprimer': 'imprime',
   'etapes-export': 'étapes',
+}
+
+const perdusFiche = Object.keys(MOT_ATTENDU_FICHE).filter(
+  (id) => !boutonsDeLaFiche.includes(id),
+)
+if (perdusFiche.length > 0) {
+  console.error(
+    `Bouton(s) de la fiche qui ne sont plus lus : ${perdusFiche.join(', ')}\n` +
+      `Déplacé dans un autre composant ? L'ajouter à FICHE. Supprimé ? Retirer` +
+      ` son mot de MOT_ATTENDU_FICHE.`,
+  )
+  process.exit(1)
 }
 
 const inconnusFiche = boutonsDeLaFiche.filter(

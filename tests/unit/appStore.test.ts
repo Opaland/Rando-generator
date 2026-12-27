@@ -1395,6 +1395,51 @@ describe('archives d’export', () => {
     expect(useAppStore.getState().importErrors).toEqual([])
   })
 
+  it('un .gpx.gz déposé seul se lit comme dans une archive (#976)', async () => {
+    // Le conseil donné pour une archive trop grosse est de l'extraire : ce
+    // qui en sort, dans un export Strava, ce sont des .gz.
+    await useAppStore.getState().init()
+    await useAppStore
+      .getState()
+      .importGpxFiles([
+        new File([(await gzip(gpx(ligne(10)))) as BlobPart], '2.gpx.gz'),
+      ])
+    expect(useAppStore.getState().importErrors).toEqual([])
+    expect(useAppStore.getState().tracks.map((t) => t.filename)).toEqual(['2.gpx'])
+  })
+
+  it('un .gpx.gz donné comme itinéraire se lit aussi, sans garder .gpx.gz dans son nom (#976)', async () => {
+    await useAppStore.getState().init()
+    await useAppStore
+      .getState()
+      .importCustomGpx([
+        new File([(await gzip(gpx(ligne(10)))) as BlobPart], 'tour-du-lac.gpx.gz'),
+        new File([(await gzip(gpx(ligne(12, 45.41)))) as BlobPart], 'crete.gz'),
+      ])
+    expect(useAppStore.getState().importErrors).toEqual([])
+    expect(useAppStore.getState().customItineraries.map((i) => i.name)).toEqual([
+      'tour-du-lac',
+      'crete',
+    ])
+  })
+
+  it('un .gz abîmé le dit, et n’empêche pas les autres (#976)', async () => {
+    const abime = new Uint8Array([0x1f, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0x03, 0xff, 0xff])
+    await useAppStore.getState().init()
+    await useAppStore
+      .getState()
+      .importGpxFiles([
+        new File([abime], 'casse.gpx.gz'),
+        new File([gpx(ligne(10))], 'bon.gpx'),
+      ])
+    expect(useAppStore.getState().tracks.map((t) => t.filename)).toEqual(['bon.gpx'])
+    expect(useAppStore.getState().importErrors).toHaveLength(1)
+    expect(useAppStore.getState().importErrors[0]).toMatch(/^casse\.gpx\.gz : .*endommagé/)
+    // Même phrase dans « Mes itinéraires », qui trie ses erreurs par type.
+    await useAppStore.getState().importCustomGpx([new File([abime], 'autre.gpx.gz')])
+    expect(useAppStore.getState().importErrors.at(-1)).toMatch(/^autre\.gpx\.gz : .*endommagé/)
+  })
+
   it('dit clairement qu’une archive ne contient aucune trace', async () => {
     const archive = await buildZip([{ nom: 'profile.csv', contenu: 'x' }])
     await useAppStore.getState().init()

@@ -46,7 +46,7 @@ export function PoiSection({
 }: PoiSectionProps) {
   return (
     <section className={styles.section} aria-labelledby="poi-title">
-      <h4 id="poi-title" className={styles.sectionTitle}>
+      <h4 id="poi-title" className={`titre-3 ${styles.sectionTitle}`}>
         Points d’intérêt
       </h4>
       {poisLoading && (

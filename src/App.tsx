@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
+import { parSelecteur, parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
 import { useRetourFermeLaFiche } from './lib/retourFermeLaFiche.ts'
 import { About } from './components/About.tsx'
 import { Backup } from './components/Backup.tsx'
@@ -143,14 +143,18 @@ function App() {
   const grosTexte = useAppStore((s) => s.grosTexte)
   const guideFerme = useAppStore((s) => s.guideFerme)
   const setGuideFerme = useAppStore((s) => s.setGuideFerme)
-  const panneauReplie = useAppStore((s) => s.panneauReplie)
+  // Une sortie retrouvée en pause se montre même panneau replié ; le réglage
+  // de la personne reste, et reprend dès qu'elle a repris ou fini (#1002).
+  const panneauReplie = useAppStore((s) => s.panneauReplie && !s.sortieReprise)
   const setPanneauReplie = useAppStore((s) => s.setPanneauReplie)
   const sections = sectionsVisibles(modeAffichage)
   const enregistrement = useAppStore((s) => s.enregistrement)
   const donnees = {
     itineraires: hasZoneData,
     itinerairesPerso: hasCustomData,
-    traces: hasTracks,
+    // Une sortie en cours en est une : le guide couvrait celle qu'on retrouve
+    // en pause après une fermeture (#1002).
+    traces: hasTracks || enregistrement.etat !== 'repos',
     chargement: zoneLoading,
   }
 
@@ -298,6 +302,11 @@ function App() {
     if (contenu) contenu.inert = contenuHorsDAtteinte(position, compact)
   }, [position, compact])
 
+  const viserLAncre = (ancre: string) => {
+    ancreVisee.current = ancre
+    setDemandeDAncre((n) => n + 1)
+  }
+
   /**
    * Changer d'onglet, c'est demander à voir ce qu'il contient.
    *
@@ -311,11 +320,13 @@ function App() {
    * Sans cela, on arrivait au milieu de la liste des itinéraires parce qu'on
    * avait fait défiler celle des traces.
    */
-  const changerDOnglet = (onglet: Onglet) => {
+  const changerDOnglet = (onglet: Onglet, section?: SectionApp) => {
     setOngletActif(onglet)
+    const ancre = section ? ancreDeSection(section) : ancreDeLOnglet(onglet)
     if (filtrage) {
       setFeuille(positionPourOnglet(onglet, position, hasZoneData))
       panneauRef.current?.scrollTo({ top: 0 })
+      if (section) viserLAncre(ancre)
       return
     }
     // Sur grand écran rien n'est caché : il n'y a rien à ouvrir, il y a un
@@ -323,8 +334,19 @@ function App() {
     // défiler une colonne absente — et l'effet ci-dessous attend ce rendu
     // plutôt que de parier sur une image.
     if (panneauReplie) void setPanneauReplie(false)
-    ancreVisee.current = ancreDeLOnglet(onglet)
-    setDemandeDAncre((n) => n + 1)
+    viserLAncre(ancre)
+  }
+
+  // « Ajouter mes sorties » mène à l'import, pas en tête de l'onglet : au
+  // téléphone, « Enregistrer une sortie » le poussait hors de l'écran (#914).
+  // Le bouton part avec son écran : le focus va à l'import, ou au titre de la
+  // section si elle est repliée.
+  const allerImporter = () => {
+    rendreLeFocusA(
+      parTestId('gpx-browse'),
+      parSelecteur(`[data-ancre="${ancreDeSection('traces')}"] summary`),
+    )
+    changerDOnglet('sorties', 'traces')
   }
 
   /**
@@ -376,6 +398,15 @@ function App() {
         // Même geste pour le tracé (#546) : on trace sur la carte, la
         // feuille à mi-course recouvrait le panneau de tracé tout entier.
         if (etat.drawMode && !precedent.drawMode) setFeuille('repliee')
+        // L'application s'est arrêtée en pleine marche et la sortie attend,
+        // en pause. Dite sous « Sorties » seulement, on rangeait le
+        // téléphone en croyant qu'elle enregistrait (#1002).
+        if (etat.sortieReprise && !precedent.sortieReprise) {
+          setOngletActif('sorties')
+          setFeuille('moitie')
+          ancreVisee.current = ancreDeLOnglet('sorties')
+          setDemandeDAncre((n) => n + 1)
+        }
       }),
     [],
   )
@@ -383,6 +414,14 @@ function App() {
   useEffect(() => {
     void init()
   }, [init])
+
+  const barreOnglets = onglets && (
+    <BarreOnglets
+      actif={ongletActif}
+      onChange={changerDOnglet}
+      sortie={temoinDeSortie(enregistrement)}
+    />
+  )
 
   return (
     /*
@@ -460,6 +499,10 @@ function App() {
       )}
 
       <div className={styles.layout} data-testid="layout">
+        {/* Au bureau, en tête du panneau qu'elle commande, et repliée avec lui
+            (#736) ; avant lui dans le document, pour que Tab suive l'œil. Au
+            téléphone, elle est fixée en bas et vient après le contenu. */}
+        {panneauLarge && !panneauReplie && barreOnglets}
         <aside
           ref={panneauRef}
           className={`${styles.sidebar} ${styles[position]}`}
@@ -562,9 +605,7 @@ function App() {
             {sections.tableauDeBord && visible('tableauDeBord') && (
               <Ancre section="tableauDeBord">
                 <Dashboard
-                  onAjouterDesSorties={() => {
-                    changerDOnglet('sorties')
-                  }}
+                  onAjouterDesSorties={allerImporter}
                 />
               </Ancre>
             )}
@@ -654,7 +695,7 @@ function App() {
               Et c'est désormais le **même composant**, ce que le commentaire
               ci-dessus promettait déjà. Sur grand écran, panneau replié, rien
               ne disait qu'une sortie s'enregistrait : la barre d'onglets, qui
-              porte le témoin sur téléphone, n'existe pas à cette largeur. Deux
+              porte le témoin sur téléphone, est repliée avec le panneau. Deux
               surfaces, une seule règle.
             */}
             <span aria-hidden="true">›</span>
@@ -674,7 +715,9 @@ function App() {
           >
             <MapView />
           </Suspense>
-          {guideDemarrageVisible(donnees, guideFerme) && <EmptyState />}
+          {guideDemarrageVisible(donnees, guideFerme) && (
+            <EmptyState onAjouterDesSorties={allerImporter} />
+          )}
           {rappelGuideVisible(donnees, guideFerme) && (
             <button
               type="button"
@@ -746,13 +789,7 @@ function App() {
         {MARQUES_FFRANDONNEE}
       </footer>
 
-      {onglets && (
-        <BarreOnglets
-          actif={ongletActif}
-          onChange={changerDOnglet}
-          sortie={temoinDeSortie(enregistrement)}
-        />
-      )}
+      {compact && barreOnglets}
 
       <About
         open={aboutOpen}

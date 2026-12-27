@@ -5,6 +5,7 @@ import {
   type ErrorEvent as MapErrorEvent,
 } from 'maplibre-gl'
 import { creerCompteurDeRepli } from '../../lib/compteurDeRepli.ts'
+import { zoomerSurCeQuOnVoit } from './ceQuiRecouvre.ts'
 import {
   ATTRIBUTION,
   ATTRIBUTION_OSM,
@@ -99,6 +100,7 @@ export function useMapInstance(
       return
     }
     map.addControl(new NavigationControl(), 'top-right')
+    zoomerSurCeQuOnVoit(map)
     mapRef.current = map
     // Exposé en lecture pour les tests e2e (état du fond de carte et des sources).
     ;(window as { __sentiersMap?: MaplibreMap }).__sentiersMap = map
