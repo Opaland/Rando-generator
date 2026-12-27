@@ -95,6 +95,12 @@
   padding-right: 44px; /* la largeur du bouton, définie par .btn-icon-close */
 }
 
+.promesse {
+  margin: 0;
+  font-size: var(--texte-courant);
+  font-weight: 600;
+}
+
 .steps {
   margin: 0;
   padding-left: var(--espace-8);
@@ -119,14 +125,22 @@
   (les deux sont à l'encre depuis #733).
   Deux couleurs pour la même intention, et personne ne l'avait décidé
   (AUDIT_UX.md, constat U9). Le commentaire d'origine justifiait l'emphase,
-  pas la couleur : « c'est le seul bouton de cette carte, il n'a pas à se
-  disputer l'attention » — ce que `.btn-primary` fait déjà.
-
-  Ne reste ici que ce qui est propre à cette carte : le bouton ne s'étire
-  pas sur toute la largeur.
+  pas la couleur : « il n'a pas à se disputer l'attention » — ce que
+  `.btn-primary` fait déjà. « Ajouter mes sorties », à côté, est secondaire.
 */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-4);
+}
+
+/* Côte à côte à 390 px. Plus étroit, ou en gros texte, ils s'empilent. */
+.actions button {
+  flex: 1 1 auto;
+  padding-inline: var(--espace-4);
+}
+
 .demo {
-  justify-self: start;
   cursor: pointer;
 }
 

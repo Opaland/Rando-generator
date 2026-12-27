@@ -56,6 +56,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Accueil : une phrase dit ce qu'on obtient, et « Ajouter mes sorties » mène
+  droit à l'import, comme le bouton du tableau de bord (#914).
 - « Je viens de Strava » : le chemin pas à pas pour récupérer son archive,
   déplié là où l'on importe (#914).
 - Tableau de bord : la distance de toutes les sorties

@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
+import { parSelecteur, parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
 import { useRetourFermeLaFiche } from './lib/retourFermeLaFiche.ts'
 import { About } from './components/About.tsx'
 import { Backup } from './components/Backup.tsx'
@@ -298,6 +298,11 @@ function App() {
     if (contenu) contenu.inert = contenuHorsDAtteinte(position, compact)
   }, [position, compact])
 
+  const viserLAncre = (ancre: string) => {
+    ancreVisee.current = ancre
+    setDemandeDAncre((n) => n + 1)
+  }
+
   /**
    * Changer d'onglet, c'est demander à voir ce qu'il contient.
    *
@@ -311,11 +316,13 @@ function App() {
    * Sans cela, on arrivait au milieu de la liste des itinéraires parce qu'on
    * avait fait défiler celle des traces.
    */
-  const changerDOnglet = (onglet: Onglet) => {
+  const changerDOnglet = (onglet: Onglet, section?: SectionApp) => {
     setOngletActif(onglet)
+    const ancre = section ? ancreDeSection(section) : ancreDeLOnglet(onglet)
     if (filtrage) {
       setFeuille(positionPourOnglet(onglet, position, hasZoneData))
       panneauRef.current?.scrollTo({ top: 0 })
+      if (section) viserLAncre(ancre)
       return
     }
     // Sur grand écran rien n'est caché : il n'y a rien à ouvrir, il y a un
@@ -323,8 +330,19 @@ function App() {
     // défiler une colonne absente — et l'effet ci-dessous attend ce rendu
     // plutôt que de parier sur une image.
     if (panneauReplie) void setPanneauReplie(false)
-    ancreVisee.current = ancreDeLOnglet(onglet)
-    setDemandeDAncre((n) => n + 1)
+    viserLAncre(ancre)
+  }
+
+  // « Ajouter mes sorties » mène à l'import, pas en tête de l'onglet : au
+  // téléphone, « Enregistrer une sortie » le poussait hors de l'écran (#914).
+  // Le bouton part avec son écran : le focus va à l'import, ou au titre de la
+  // section si elle est repliée.
+  const allerImporter = () => {
+    rendreLeFocusA(
+      parTestId('gpx-browse'),
+      parSelecteur(`[data-ancre="${ancreDeSection('traces')}"] summary`),
+    )
+    changerDOnglet('sorties', 'traces')
   }
 
   /**
@@ -562,9 +580,7 @@ function App() {
             {sections.tableauDeBord && visible('tableauDeBord') && (
               <Ancre section="tableauDeBord">
                 <Dashboard
-                  onAjouterDesSorties={() => {
-                    changerDOnglet('sorties')
-                  }}
+                  onAjouterDesSorties={allerImporter}
                 />
               </Ancre>
             )}
@@ -674,7 +690,9 @@ function App() {
           >
             <MapView />
           </Suspense>
-          {guideDemarrageVisible(donnees, guideFerme) && <EmptyState />}
+          {guideDemarrageVisible(donnees, guideFerme) && (
+            <EmptyState onAjouterDesSorties={allerImporter} />
+          )}
           {rappelGuideVisible(donnees, guideFerme) && (
             <button
               type="button"

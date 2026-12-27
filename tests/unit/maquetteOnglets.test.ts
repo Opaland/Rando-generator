@@ -233,9 +233,8 @@ describe('positionPourOnglet', () => {
  * renvoyait pas le bouton : recouvert, non cliquable. C'est pourtant le seul
  * chemin qui montre le produit à quelqu'un qui n'a encore aucune trace.
  *
- * Remonter le guide au-dessus de la feuille a été envisagé et écarté : le
- * guide dit « choisissez une zone **dans le panneau** », il ne peut pas le
- * recouvrir en le désignant. C'est la feuille qui lui laisse la place, et
+ * Remonter le guide au-dessus de la feuille a été envisagé et écarté : la
+ * zone que demande sa première étape se choisit dans cette feuille. C'est la feuille qui lui laisse la place, et
  * qui la reprend dès qu'il est fermé.
  */
 describe('positionInitiale', () => {
