@@ -299,6 +299,11 @@ async function atteindre(
       'Un nom de sentier',
       { timeout: 15_000 },
     )
+    if (etat === 'sorties ouvert') {
+      // #914 : replié par défaut, donc jamais mesuré tant qu'on ne l'ouvre pas.
+      await page.getByTestId('venir-de-strava').locator('summary').click()
+      await expect(page.getByTestId('venir-de-strava-etapes')).toBeVisible()
+    }
     if (etat === 'reglages ouvert') {
       if (compact) await ouvrirOnglet(page, 'reglages')
       await expect(page.getByTestId('settings')).toBeVisible()

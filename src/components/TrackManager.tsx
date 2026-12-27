@@ -4,6 +4,7 @@ import { etoilesDeSortie } from '../core/affichage.ts'
 import { formatDenivele, formatKm, importProgressLabel } from '../lib/format.ts'
 import { outingLabel } from '../core/outing.ts'
 import { listerDeclarations } from '../core/declaratif.ts'
+import { VenirDeStrava } from './VenirDeStrava.tsx'
 import { RetoursDImport } from './RetoursDImport.tsx'
 import {
   preparerHistorique,
@@ -177,6 +178,7 @@ export function TrackManager() {
           pouvez aussi déposer l’archive d’export de Strava ou Garmin, telle
           quelle : elle est ouverte ici, sur votre appareil.
         </p>
+        <VenirDeStrava />
         <input
           ref={inputRef}
           type="file"
