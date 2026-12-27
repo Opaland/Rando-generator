@@ -52,7 +52,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — technical enablers
 
-_Rien pour l'instant._
+- Une garde compare la longueur dite par la fiche, la barre de réseau et le
+  bilan (#742).
 
 ### Applicatif
 
