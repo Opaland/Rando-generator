@@ -46,6 +46,51 @@
   color: var(--encre-douce);
 }
 
+/* « Je viens de Strava » (#914) : replié, sous la phrase d'import. */
+.strava {
+  margin: var(--espace-3) 0 0;
+  font-size: var(--texte-appui);
+  text-align: left;
+}
+
+.stravaTitre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-3);
+  /* Au doigt, `src/index.css` porte tout `summary` à 44 px. */
+  min-height: var(--cible-mini);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* `display: flex` retire le triangle du navigateur : sans signe, le titre
+   se lisait comme un lien vers Strava. Même « ▾ » que `.acc-summary`. */
+.stravaTitre::after {
+  content: "▾";
+  content: "▾" / "";
+  font-size: var(--texte-mention);
+  color: var(--encre-douce);
+}
+
+.strava[open] > .stravaTitre::after {
+  transform: rotate(180deg);
+}
+
+.stravaEtapes {
+  margin: var(--espace-2) 0 0;
+  padding-left: var(--espace-6);
+}
+
+.stravaEtapes li + li {
+  margin-top: var(--espace-2);
+}
+
+.stravaUne {
+  margin: var(--espace-3) 0 0;
+  color: var(--encre-douce);
+}
+
 .importing {
   margin: 0;
   padding: var(--espace-3) var(--espace-5);
