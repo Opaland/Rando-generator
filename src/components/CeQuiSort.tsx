@@ -22,7 +22,8 @@ export function CeQuiSort() {
       <ul>
         <li>
           <strong>Overpass</strong> (overpass-api.de, avec un miroir chez
-          kumi.systems) reçoit la <strong>zone demandée</strong>, la{' '}
+          kumi.systems) reçoit la <strong>zone demandée</strong> quand ce
+          site n’en a pas d’extrait récent, la{' '}
           <strong>référence tapée</strong> («&nbsp;GR&nbsp;7&nbsp;») ou un{' '}
           <strong>rayon autour d’un point</strong>, quand vous chargez une
           zone ou lancez une recherche (12&nbsp;km, puis 25&nbsp;km si rien

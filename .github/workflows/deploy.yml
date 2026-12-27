@@ -53,6 +53,26 @@ jobs:
           mkdir -p "$RUNNER_TEMP/donnees"
           git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/donnees"
           node scripts/claude-nuit/textes-publiables.mjs "$RUNNER_TEMP/donnees/textes-claude" dist/data/textes-claude
+      - name: Joindre les extraits de zone (branche donnees-zones)
+        # Écrits chaque semaine par « Extraits de zone » (#915). Mêmes règles
+        # que les textes : branche absente admise, lecture ratée en échec,
+        # et seuls passent les extraits relus sous le nom d'une zone connue.
+        run: |
+          set +e
+          git ls-remote --exit-code --heads origin donnees-zones > /dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "Aucun extrait de zone (branche absente)."
+            exit 0
+          elif [ "$code" -ne 0 ]; then
+            echo "Lecture de donnees-zones impossible (code $code)." >&2
+            exit 1
+          fi
+          git fetch --depth=1 origin donnees-zones
+          mkdir -p "$RUNNER_TEMP/zones"
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/zones"
+          node scripts/extraits-de-zone.mjs publier "$RUNNER_TEMP/zones" dist/data/zones
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
       - name: Publier l'artefact du site
