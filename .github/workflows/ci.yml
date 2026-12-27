@@ -1,7 +1,12 @@
 name: CI
 
+# Une fois par poussée, et non deux (#1016) : `push` et `pull_request` partaient
+# ensemble sur une branche qui a une PR. Celui de la PR est gardé, il éprouve
+# le résultat de la fusion avec `main`. Une branche sans PR n'a donc pas de CI.
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 # Une nouvelle poussée sur la même branche annule la précédente.
@@ -48,6 +53,28 @@ jobs:
         # d'écrire que ce contrôle lit. Il refuse d'ailleurs un rapport plus
         # vieux que les sources.
         run: npm run ports
+      - name: Build
+        run: npm run build
+
+  # Les parcours dans Chromium, en quatre parts qui tournent en même temps
+  # (#1016). D'un seul bloc, ils prenaient 13 des 16 minutes de la CI, mesuré le
+  # 27/12, et les PR s'attendaient les unes les autres. Quatre est un jugement :
+  # au-delà, l'installation (environ une minute et demie) pèserait autant que
+  # les tests. Une part rouge n'arrête pas les autres : on veut tous les échecs.
+  e2e:
+    runs-on: ubuntu-24.04 # comme `checks`, et pour la même raison (#825)
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
       - name: Build
         run: npm run build
       - name: Cache des navigateurs Playwright
@@ -97,7 +124,7 @@ jobs:
           exit 1
         timeout-minutes: 12
       - name: Tests e2e
-        run: npm run e2e
+        run: npm run e2e -- --shard=${{ matrix.part }}/4
         # Une borne, et une seule chose à ne pas rater : elle doit être
         # au-dessus du pire cas **observé**, pas du cas ordinaire.
         #
@@ -118,6 +145,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.part }}
           path: playwright-report/
           retention-days: 7

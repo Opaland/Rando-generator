@@ -56,6 +56,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Un GR découpé en tronçons tient en une ligne de la liste : kilomètres
+  faits, ce qu'il en reste, et ses tronçons « Ville – Ville » dans l'ordre
+  de la marche. Chercher « GR 5 » les retrouve même sans ce numéro (#912).
 - Pendant une sortie enregistrée, l'écran ne s'éteint plus tout seul quand
   le navigateur l'accepte, et l'écran de la sortie dit s'il l'a accepté
   (#913).
@@ -112,6 +115,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — technical enablers
 
+- La CI ne tourne plus qu'une fois par PR, et joue les parcours en quatre
+  parts simultanées (#1016).
 - Le coût de chaque appel réel à Claude est conservé (#903).
 - La relecture Claude des PR a son budget et son suivi (#904).
 - Ce changelog (#908).
