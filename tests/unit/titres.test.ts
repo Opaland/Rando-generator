@@ -34,6 +34,7 @@ const SANS_RANG: Readonly<Record<string, string>> = {
   'App.tsx h1': 'la marque, dans l’en-tête : un logotype, pas un titre de contenu',
   'RedactionClaude.tsx summary': 'dépli dans une phrase, au corps du texte',
   'QuestionsClaude.tsx summary': 'dépli dans une phrase, au corps du texte',
+  'VenirDeStrava.tsx summary': 'dépli sous la phrase d’import, à sa taille',
 }
 
 /** Ce que le rang dit, et que la feuille locale n'a donc plus à dire. */
