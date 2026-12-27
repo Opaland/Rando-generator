@@ -68,6 +68,11 @@ export function ItineraryList() {
   const poisZoneTronque = useAppStore((s) => s.poisZoneTronque)
   const chargerPoisDeLaZone = useAppStore((s) => s.chargerPoisDeLaZone)
   const matching = useAppStore((s) => s.matching)
+  const parcoursDeclares = useAppStore((s) => s.parcoursDeclares)
+  const coches = useMemo(
+    () => new Set(parcoursDeclares.map((d) => d.itineraryId)),
+    [parcoursDeclares],
+  )
   const selectedItineraryId = useAppStore((s) => s.selectedItineraryId)
   const selectItinerary = useAppStore((s) => s.selectItinerary)
   const seuilBoucle = useAppStore((s) => s.completionPct)
@@ -318,10 +323,10 @@ export function ItineraryList() {
       seuls: new Set(seuls),
       parcours: parcours.map((p) => ({
         parcours: p,
-        avancement: avancementDuParcours(p.troncons, matching?.samples ?? []),
+        avancement: avancementDuParcours(p.troncons, matching?.samples ?? [], coches),
       })),
     }
-  }, [itineraries, matching])
+  }, [itineraries, matching, coches])
 
   const lignes = useMemo(() => {
     const visibles = new Set(rows)
@@ -375,6 +380,7 @@ export function ItineraryList() {
       troue={trouesById.get(itin.osmRelationId) === true}
       selected={selectedItineraryId === itin.osmRelationId}
       seuilBoucle={seuilBoucle}
+      declare={coches.has(itin.osmRelationId)}
       titre={titre}
       onSelect={selectItinerary}
     />

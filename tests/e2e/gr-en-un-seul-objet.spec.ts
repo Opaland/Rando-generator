@@ -79,6 +79,25 @@ test('le total fait et restant suit les traces, pas les filtres', async ({ page 
   await expect(avancement).toHaveText(apres)
 })
 
+test('une étape cochée sans trace se lit sur la ligne et sur le parcours', async ({ page }) => {
+  const etape = groupe(page).getByRole('button', { name: /Colombier – Pélussin/ })
+  await etape.click()
+  await page.getByTestId('itinerary-card-detail-link').click()
+  await page.getByTestId('declare-ouvrir').click()
+  await page.getByTestId('declare-valider').click()
+  await expect(page.getByTestId('declare-etat')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await ouvrirOnglet(page, 'progression')
+
+  await expect(groupe(page).getByTestId('ligne-declaree')).toHaveCount(1)
+  await expect(etape.getByTestId('ligne-declaree')).toBeVisible()
+  // À côté du mesuré, jamais dedans ; et ce n'est plus à faire.
+  await expect(groupe(page).getByTestId('parcours-avancement')).toHaveText(
+    '0 km faits, 2,3 km déclarés, reste 7 km',
+  )
+  await expect(groupe(page).locator('summary')).toContainText('0 %')
+})
+
 test('« GR 900 » retrouve des tronçons qui ne portent pas ce numéro', async ({ page }) => {
   await page.getByTestId('list-filter').fill('GR 900')
   await expect(groupe(page).getByRole('button')).toHaveCount(4)

@@ -56,6 +56,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- « Je l'ai déjà fait » se lit dans la liste, sur l'étape et sur le GR
+  entier : les kilomètres déclarés y sont écrits à côté des mesurés, et ne
+  comptent plus dans ce qui reste (#994).
 - Un GR découpé en tronçons tient en une ligne de la liste : kilomètres
   faits, ce qu'il en reste, et ses tronçons « Ville – Ville » dans l'ordre
   de la marche. Chercher « GR 5 » les retrouve même sans ce numéro (#912).

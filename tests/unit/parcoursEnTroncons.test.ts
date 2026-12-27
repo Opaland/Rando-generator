@@ -146,9 +146,30 @@ describe('avancementDuParcours', () => {
     expect(pct).toBeCloseTo(50, 5)
   })
 
+  it('compte le déclaré à part, sans ce qui est déjà mesuré', () => {
+    const a = makeItinerary(1, [{ osmWayId: 1, coords: straightLine(4, 45, 1_000, 100) }])
+    const b = makeItinerary(2, [{ osmWayId: 2, coords: straightLine(4.2, 45, 1_000, 100) }])
+    const c = makeItinerary(3, [{ osmWayId: 3, coords: straightLine(4.4, 45, 1_000, 100) }])
+    const { samples } = runMatching([a, b, c], a.ways[0]?.coords ?? [], {
+      toleranceMeters: 50,
+      computedAt: 'x',
+    })
+    // « a » est mesuré **et** coché : la mesure prime, il ne compte qu'une fois.
+    const { fait, declare, pct, reste } = avancementDuParcours([a, b, c], samples, new Set([1, 2]))
+    expect(fait).toBeCloseTo(1_000, 0)
+    expect(declare).toBeCloseTo(1_000, 0)
+    expect(reste).toBeCloseTo(1_000, 0)
+    // Le pourcentage reste celui des traces (#158).
+    expect(pct).toBeCloseTo(33.33, 1)
+  })
+
   it('dit zéro, pas NaN, sans aucune trace', () => {
     const a = makeItinerary(1, [{ osmWayId: 1, coords: straightLine(4, 45, 1_000, 100) }])
-    expect(avancementDuParcours([a], [])).toMatchObject({ fait: 0, pct: 0 })
+    expect(avancementDuParcours([a], [])).toMatchObject({
+      fait: 0,
+      declare: 0,
+      pct: 0,
+    })
   })
 })
 
