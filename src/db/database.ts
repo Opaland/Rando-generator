@@ -74,7 +74,12 @@ export interface CachedZone {
  * - **1** = les tags de revêtement des chemins membres (issue #179) ;
  * - **2** = `osmc:symbol` et `operator`, le balisage peint sur l'arbre
  *   (issue #286, livré le 24/08 — et l'incrément oublié jusqu'au 28,
- *   issue #371).
+ *   issue #371) ;
+ * - **3** = les relations mères (#912, #911) : les étapes d'un GR sans
+ *   chemin à elles, les tronçons sans nom rangés sous leur réseau, et les
+ *   champs `extremites`, `partieDe`, `forme`. Une copie plus ancienne est
+ *   **fausse**, pas seulement muette : le GR 70 y a un trou de 60 km, et
+ *   l'Isère y compte 5 000 « itinéraires » de quelques centaines de mètres.
  *
  * La consigne ci-dessus existait depuis le 22/08 et n'a pas suffi : #286 est
  * passé deux jours plus tard sans que personne ne la relise. C'est pourquoi
@@ -82,7 +87,7 @@ export interface CachedZone {
  * `tests/unit/schemaDeZone.test.ts` compare à ce que le parseur écrit — une
  * consigne qu'il faut penser à lire ne garde rien (§6quater).
  */
-export const SCHEMA_ZONE = 2
+export const SCHEMA_ZONE = 3
 
 /**
  * Les champs qu'une zone en cache peut porter, au schéma courant.
@@ -125,6 +130,9 @@ export const CHAMPS_MIS_EN_CACHE: readonly {
   { champ: 'osmUpdatedAt', depuis: 1 },
   { champ: 'osmcSymbol', depuis: 2 },
   { champ: 'operator', depuis: 2 },
+  { champ: 'extremites', depuis: 3 },
+  { champ: 'partieDe', depuis: 3 },
+  { champ: 'forme', depuis: 3 },
 ]
 
 /**

@@ -169,7 +169,12 @@ par le CLI Playwright.
    cherchés sur la France entière puisqu'aucune zone ne les contient. Sont
    retenues les relations OSM `route=hiking`, `foot`, `walking` (les boucles
    locales type cartoguides sont souvent taguées `foot`) et `pilgrimage`
-   (certains chemins de Saint-Jacques). Les départements sont chargés **un par
+   (certains chemins de Saint-Jacques). OpenStreetMap range un long parcours
+   en **relations de relations**, et un réseau de sentiers en tronçons sans
+   nom, de poteau à poteau : l'application demande aussi ces relations mères,
+   rend une étape faite de morceaux comme un seul itinéraire, et un réseau
+   comme un seul objet — sans durée ni étapes, il n'a ni début ni fin (#912,
+   #911). Les départements sont chargés **un par
    un** : une requête couvrant toute la région dépasserait le délai d'Overpass
    et le quota de stockage du navigateur. La requête Overpass peut
    prendre jusqu'à 3 min, le délai qu'on lui accorde ; le résultat est mis en cache 30 jours dans le
