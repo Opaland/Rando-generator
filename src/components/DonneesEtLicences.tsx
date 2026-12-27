@@ -13,7 +13,7 @@ import { ReseauxDepartementaux } from './ReseauxDepartementaux.tsx'
 export function DonneesEtLicences() {
   return (
     <section>
-      <h3>Données et licences</h3>
+      <h3 className="titre-2">Données et licences</h3>
       <ul>
         <li>
           Les tracés d’itinéraires proviennent d’

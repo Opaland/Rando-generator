@@ -78,7 +78,7 @@ export function EmptyState() {
         >
           ×
         </button>
-        <h2 id="guide-titre" className={styles.title}>Bienvenue sur Sentiers</h2>
+        <h2 id="guide-titre" className={`titre-1 ${styles.title}`}>Bienvenue sur Sentiers</h2>
         {/*
           Ce qui défile quand l'écran est court, et rien d'autre : le titre
           reste en haut, « Voir un exemple » reste en bas. Voir le

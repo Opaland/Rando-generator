@@ -67,7 +67,7 @@ export function Enregistreur() {
 
   return (
     <section className={styles.section} data-testid="enregistreur">
-      <h2 className={styles.titre}>Enregistrer une sortie</h2>
+      <h2 className="titre-2">Enregistrer une sortie</h2>
 
       {sortieErreur !== null && (
         <AlerteDeSortie message={sortieErreur} auRepos={auRepos} />
