@@ -768,8 +768,10 @@ a:focus-visible,
   color: var(--danger-texte);
 }
 
+/* Au survol, le trait répond et la teinte ne bouge pas : la brique est
+   réservée à `.btn-danger` (#980). */
 .btn-link:hover:not(:disabled) {
-  color: var(--danger-texte);
+  text-decoration-thickness: 2px;
 }
 
 /*
