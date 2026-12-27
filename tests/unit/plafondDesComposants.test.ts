@@ -48,6 +48,7 @@ const PLAFONDS: Record<string, number> = {
   'EtapesDeLItineraire.tsx': 165,
   'PoiSection.tsx': 250,
   'AvisDInterruption.tsx': 50,
+  'AvisDisquePlein.tsx': 35,
   'TrackManager.tsx': 580,
   'ElevationChart.tsx': 495,
   // 407 le 09/12 : les commandes du choix de zone se désactivent pendant un

@@ -1,4 +1,6 @@
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
+import { useAppStore } from '../store/appStore.ts'
+import { parleDeLaPrecedente } from '../store/sortieInterrompue.ts'
 import styles from './Enregistreur.module.css'
 
 /**
@@ -9,22 +11,27 @@ import styles from './Enregistreur.module.css'
  * panneau qui défile, elle pouvait naître sous la barre d'onglets : vue le
  * 26/12 à 1 280 × 720, son centre était recouvert (#913).
  */
-export function AlerteDeSortie({
-  message,
-  auRepos,
-}: {
-  message: string
-  auRepos: boolean
-}) {
-  const ref = useDefilerVersAlerte<HTMLParagraphElement>(true, message)
+export function AlerteDeSortie() {
+  const message = useAppStore((s) => s.sortieErreur)
+  // Ce qui a été marché est sur le disque : seulement alors, on le dit.
+  const enregistree = useAppStore(
+    (s) =>
+      s.enregistrement.etat !== 'repos' &&
+      s.db !== null &&
+      !s.disqueRefuse &&
+      !parleDeLaPrecedente(s.sortieErreur),
+  )
+  const ref = useDefilerVersAlerte<HTMLParagraphElement>(message !== null, message ?? '')
+  if (message === null) return null
   return (
     <p ref={ref} className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-erreur">
       {message}
       {/*
         Au repos, une sortie que le disque a refusée se dit encore après
-        « Terminer » (#560) — sans la promesse de cette seconde phrase.
+        « Terminer » (#560) — sans la promesse de cette seconde phrase. De
+        même tant que le disque refuse la sortie en cours (#1003).
       */}
-      {auRepos ? '' : ' Ce qui a été marché est enregistré.'}
+      {enregistree ? ' Ce qui a été marché est enregistré.' : ''}
     </p>
   )
 }
