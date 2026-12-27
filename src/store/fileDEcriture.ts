@@ -32,6 +32,9 @@ export function creerFileDEcriture(): FileDEcriture {
       return chaine
     },
     retenir() {
+      // Appelée deux fois (StrictMode, en développement) : un second verrou
+      // aurait remplacé le premier, que plus rien n'aurait ouvert.
+      if (ouvrir) return
       const ouverte = new Promise<void>((resoudre) => {
         ouvrir = resoudre
       })

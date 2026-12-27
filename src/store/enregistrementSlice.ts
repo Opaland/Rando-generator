@@ -18,7 +18,7 @@ import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../co
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import { creerFileDEcriture } from './fileDEcriture.ts'
-import { rangerLInterrompue } from './sortieInterrompue.ts'
+import { MESSAGE_SORTIE_NON_RANGEE, rangerApresCoup, rangerLInterrompue } from './sortieInterrompue.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
 
 /**
@@ -47,6 +47,8 @@ export interface EtatSortie {
    */
   sortieReprise: boolean
   sortieErreur: string | null
+  /** Ce qu'est devenue la sortie d'avant, retrouvée trop tard (#1000). */
+  sortieInterrompue: 'rangee' | 'non-ecrite' | null
 }
 
 export function etatSortieInitial(): EtatSortie {
@@ -54,6 +56,7 @@ export function etatSortieInitial(): EtatSortie {
     enregistrement: enregistreurVide(),
     sortieReprise: false,
     sortieErreur: null,
+    sortieInterrompue: null,
   }
 }
 
@@ -104,18 +107,6 @@ export interface TrancheSortie {
 
 const MESSAGE_SANS_GEOLOCALISATION =
   'Votre navigateur ne fournit pas la localisation.'
-
-/**
- * La promesse de reprise est tenue par `reprendreAuDemarrage`, qui relit le
- * tampon laissé en place — vérifié par un test (#560). Elle cesse de l'être
- * si une autre sortie démarre d'ici là, puisque démarrer efface le tampon :
- * le message le dit plutôt que de le taire.
- */
-export const MESSAGE_SORTIE_NON_RANGEE =
-  'La sortie n’a pas pu être enregistrée sur l’appareil (stockage plein ou ' +
-  'indisponible). Elle reste visible pendant cette visite, et sera ' +
-  'reproposée au prochain lancement de Sentiers si vous ne démarrez pas ' +
-  'd’autre sortie d’ici là.'
 
 export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
   const maintenant = ports.maintenant ?? (() => Date.now())
@@ -208,6 +199,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         enregistrement: debut,
         sortieReprise: false,
         sortieErreur: null,
+        sortieInterrompue: null,
       })
       void viderLeTampon()
       void ecrireEntete(debut)
@@ -266,9 +258,14 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       // Le tampon ne se vide qu'une fois la trace sur le disque : c'est lui
       // qui la garde jusque-là. L'inverse a perdu des sorties entières sur
       // un quota plein, sans un mot (#560).
+      const avantLecture = file.retenue()
       const ecrite = await ports.rangerTrace(trace)
       if (!ecrite) {
-        if (ports.base()) ports.poser({ sortieErreur: MESSAGE_SORTIE_NON_RANGEE })
+        if (avantLecture) {
+          void enfiler(async () => {
+            if (await rangerApresCoup(trace, ports)) pointsEcrits = 0
+          })
+        } else if (ports.base()) ports.poser({ sortieErreur: MESSAGE_SORTIE_NON_RANGEE })
         return
       }
       // Le rangement attend l'appariement. Une sortie démarrée entre-temps a

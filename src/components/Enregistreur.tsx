@@ -8,6 +8,7 @@ import {
 import { formatChrono, formatDistance } from '../lib/format.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
 import { AlerteDeSortie } from './AlerteDeSortie.tsx'
+import { AvisDInterruption } from './AvisDInterruption.tsx'
 import { EcranTenu } from './EcranTenu.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import styles from './Enregistreur.module.css'
@@ -72,6 +73,8 @@ export function Enregistreur() {
       {sortieErreur !== null && (
         <AlerteDeSortie message={sortieErreur} auRepos={auRepos} />
       )}
+
+      <AvisDInterruption />
 
       {auRepos ? (
         <>

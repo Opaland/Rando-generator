@@ -7,10 +7,6 @@ import {
   type PortsSortie,
   type TrancheSortie,
 } from '../../src/store/enregistrementSlice.ts'
-import {
-  MESSAGE_ANCIENNE_NON_RANGEE,
-  MESSAGE_ANCIENNE_RANGEE,
-} from '../../src/store/sortieInterrompue.ts'
 import { openSentiersDb, type SentiersDb } from '../../src/db/database.ts'
 import { entete } from '../../src/core/reprise.ts'
 import { enregistreurVide } from '../../src/core/recorder.ts'
@@ -747,7 +743,7 @@ describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () =
     expect(rangees.map((t) => t.points.length)).toEqual([4])
     expect(etat.enregistrement.etat).toBe('enregistrement')
     expect(etat.sortieReprise).toBe(false)
-    expect(etat.sortieErreur).toBe(MESSAGE_ANCIENNE_RANGEE)
+    expect(etat.sortieInterrompue).toBe('rangee')
   })
 
   it('écrit la nouvelle depuis son premier point', async () => {
@@ -771,12 +767,35 @@ describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () =
     expect(etat.enregistrement.etat).toBe('repos')
   })
 
+  it('ne range pas deux fois une sortie finie avant l’ouverture de la base', async () => {
+    const apres = creerTrancheSortie(ports())
+    apres.attendreLeTampon()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 1; i < 4; i++) apres.surPosition(position(i))
+    await apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect((await base.listTracks()).map((t) => t.points.length)).toEqual([3])
+    expect(await base.compterPointsEnregistres()).toBe(0)
+    expect(await base.lireEntete()).toBeUndefined()
+  })
+
+  it('écrit encore quand la retenue est demandée deux fois', async () => {
+    const apres = await rouvrir()
+    apres.attendreLeTampon()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect((await base.lireEntete())?.demarreA).toBe(T0 + 60_000)
+  })
+
   it('dit quand l’ancienne n’a pas pu être écrite', async () => {
     const apres = await rouvrir()
     rangement = () => Promise.resolve(false)
     apres.actions.demarrerSortie()
     await apres.reprendreAuDemarrage(base)
-    expect(etat.sortieErreur).toBe(MESSAGE_ANCIENNE_NON_RANGEE)
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
   })
 
   it('n’attend pas pour toujours quand il n’y a pas de base', async () => {
