@@ -183,7 +183,7 @@ export function ZonePicker() {
       {zoneError && (
         <p
           ref={alerteZone}
-          className={styles.error}
+          className={`avis avis-erreur ${styles.error}`}
           role="alert"
           data-testid="zone-error"
         >
@@ -345,7 +345,7 @@ export function ZonePicker() {
       </details>
 
       {zoneLoading && (
-        <div className={styles.waiting} role="status" data-testid="zone-loading">
+        <div className={`avis avis-attention ${styles.waiting}`} role="status" data-testid="zone-loading">
           <span className={styles.spinner} aria-hidden="true" />
           <span className={styles.waitingText}>
             {STAGE_TEXT[zoneLoadStage ?? 'requesting']}

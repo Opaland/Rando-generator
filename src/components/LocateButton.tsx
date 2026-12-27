@@ -23,7 +23,7 @@ export function LocateButton({ avant = null }: { avant?: ReactNode } = {}) {
     <div className={styles.wrapper}>
       {avant}
       {geoError && (
-        <p className={styles.error} role="alert" data-testid="geo-error">
+        <p className={`avis avis-erreur ${styles.error}`} role="alert" data-testid="geo-error">
           {geoError}
         </p>
       )}

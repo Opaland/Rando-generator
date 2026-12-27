@@ -26,7 +26,7 @@ export function RetoursDImport() {
   return (
     <div ref={ref} className={styles.retours}>
       {avis.length > 0 && (
-        <div className={styles.avis} role="status" data-testid="gpx-avis">
+        <div className={`avis avis-neutre ${styles.avis}`} role="status" data-testid="gpx-avis">
           <ul>
             {avis.map((ligne) => (
               <li key={ligne}>{ligne}</li>
@@ -35,7 +35,7 @@ export function RetoursDImport() {
         </div>
       )}
       {erreurs.length > 0 && (
-        <div className={styles.errors} role="alert" data-testid="gpx-errors">
+        <div className={`avis avis-erreur ${styles.errors}`} role="alert" data-testid="gpx-errors">
           <ul>
             {erreurs.map((err) => (
               <li key={err}>{err}</li>
