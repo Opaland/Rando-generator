@@ -148,13 +148,10 @@
   min-width: 0;
 }
 
-/* Deux lignes, au-delà on coupe : la règle du sous-titre (U10). Une boucle
-   locale n'a pas de référence, son nom n'est donc écrit en entier qu'ici. */
+/* Jamais coupé : c'est le seul endroit où le nom s'écrit en entier. Il l'était
+   à deux lignes, puis trois ; un tronçon nommé par ses deux villes en demande
+   cinq dans une police large, et la ville d'arrivée disparaissait (#912). */
 .name {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   overflow-wrap: anywhere;
 }
 

@@ -8,7 +8,8 @@ import { useAppStore } from '../store/appStore.ts'
 import { GROUPES } from './zoneGroupes.ts'
 import styles from './ZonePicker.module.css'
 
-const STAGE_TEXT: Record<'requesting' | 'retrying' | 'processing', string> = {
+const STAGE_TEXT: Record<'extrait' | 'requesting' | 'retrying' | 'processing', string> = {
+  extrait: 'Ouverture de la zone…',
   requesting:
     'Interrogation d’OpenStreetMap… jusqu’à 3 minutes.',
   retrying:

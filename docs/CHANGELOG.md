@@ -59,6 +59,9 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — features
 
+- Une zone de la liste s'ouvre depuis un extrait servi par le site, refait
+  chaque semaine, au lieu d'attendre un serveur OpenStreetMap ; « Actualiser
+  les tracés » va toujours à la source (#915).
 - Après un import, l'application dit ce qui a avancé sur la zone et mène à
   la progression ; les étoiles d'une sortie ont leur légende (#769).
 - « Je l'ai déjà fait » se lit dans la liste, sur l'étape et sur le GR
@@ -145,6 +148,10 @@ _Rien pour l'instant._
   l'ouverture, au lieu d'attendre sous « Sorties » (#1002).
 - Une sauvegarde qui échoue le dit, au lieu de laisser croire la copie
   faite (#1007).
+- Un tronçon de GR se nomme par ses villes, « GR 70 · Luc – Langogne »,
+  dans la fiche, les objectifs, les suggestions et les exports : ils
+  s'appelaient tous « GR 70 ». Au téléphone, un titre long ne sort plus la
+  croix de la carte résumé (#912).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
   boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,

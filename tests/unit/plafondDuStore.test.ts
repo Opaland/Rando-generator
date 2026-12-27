@@ -104,8 +104,14 @@ const PLAFONDS: Record<string, number> = {
     Relevé de 485 à 487 le 15/12 (#837) : une réponse de points d'intérêt
     arrivée après un changement de zone est jetée. La règle vit dans
     `poisDeZone.ts` ; ici, son import et l'appel qui la consulte.
+
+    Relevé de 487 à 494 le 27/12 (#915) : l'extrait servi par le site passe
+    avant Overpass. La règle vit dans `extraitServi.ts` ; ici, son import et
+    l'appel, dans l'entonnoir que tous les chemins de zone traversent.
   */
-  'trancheZone.ts': 487,
+  'trancheZone.ts': 494,
+  // L'extrait de zone servi par le site, et quand il l'emporte (#915).
+  'extraitServi.ts': 95,
   /*
     Sorti de `trancheZone.ts` le 16/09 en écrivant le GR Nord : 85 lignes.
     Le plafond laissait la place d'une troisième source (Ain, Isère — #87)

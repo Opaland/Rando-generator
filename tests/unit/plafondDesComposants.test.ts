@@ -60,7 +60,8 @@ const PLAFONDS: Record<string, number> = {
   // sous-composant.
   // 418 le 23/12 : la région live qui dit la fin d'un chargement (#753) doit
   // exister avant que la ligne de la zone arrive, donc à côté d'elle.
-  'ZonePicker.tsx': 418,
+  // 419 le 27/12 (#915) : ce qu'on lit pendant qu'un extrait du site s'ouvre.
+  'ZonePicker.tsx': 419,
   // « Données et licences » sortie dans DonneesEtLicences.tsx le 18/10 : le
   // PDIPR de l'Isère (#87) portait About.tsx à 342 lignes. Redescendu de 325
   // à 270 (253 après) : un plafond qu'on ne redescend pas après un découpage

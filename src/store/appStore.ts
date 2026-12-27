@@ -132,7 +132,7 @@ function fusionner<T extends { id: string } | { osmRelationId: number }>(
 
 
 /** Étape affichée pendant zoneLoading, pour un retour visuel non figé. */
-type ZoneLoadStage = 'requesting' | 'retrying' | 'processing' | null
+type ZoneLoadStage = 'extrait' | 'requesting' | 'retrying' | 'processing' | null
 
 /**
  * Une trace mise de côté parce qu'elle ressemble à une autre déjà importée.
