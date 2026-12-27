@@ -75,6 +75,26 @@
   gap: var(--espace-3);
 }
 
+/* Un long parcours et ses tronçons (#912) : un cadre, pour qu'on voie où il
+   finit. Le résumé porte `.acc-summary` — chevron et plancher de cible. */
+.parcours {
+  border: 1px solid var(--gris-vert-clair);
+  border-radius: var(--rayon-md);
+  padding: var(--espace-3);
+}
+
+.parcours > summary {
+  padding: var(--espace-2) var(--espace-3);
+}
+
+.parcours > summary > .rowMain {
+  flex: 1;
+}
+
+.parcours > .list {
+  margin-top: var(--espace-3);
+}
+
 .row,
 .rowSelected {
   width: 100%;

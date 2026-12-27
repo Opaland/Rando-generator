@@ -174,7 +174,9 @@ par le CLI Playwright.
    nom, de poteau à poteau : l'application demande aussi ces relations mères,
    rend une étape faite de morceaux comme un seul itinéraire, et un réseau
    comme un seul objet — sans durée ni étapes, il n'a ni début ni fin (#912,
-   #911). Les départements sont chargés **un par
+   #911). Dans la liste, les tronçons **chargés** d'un même GR sont réunis
+   sous son nom, dans l'ordre de la marche, avec les kilomètres faits et ce
+   qu'il en reste. Les départements sont chargés **un par
    un** : une requête couvrant toute la région dépasserait le délai d'Overpass
    et le quota de stockage du navigateur. La requête Overpass peut
    prendre jusqu'à 3 min, le délai qu'on lui accorde ; le résultat est mis en cache 30 jours dans le

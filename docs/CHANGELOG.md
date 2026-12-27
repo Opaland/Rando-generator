@@ -56,6 +56,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Un GR découpé en tronçons tient en une ligne de la liste : kilomètres
+  faits, ce qu'il en reste, et ses tronçons « Ville – Ville » dans l'ordre
+  de la marche. Chercher « GR 5 » les retrouve même sans ce numéro (#912).
 - Tableau de bord : la distance de toutes les sorties
   passe devant le pourcentage de la zone (#918).
 - Export Strava : les activités d'un autre sport (vélo, natation, ski
