@@ -56,58 +56,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
-- Un GR découpé en tronçons tient en une ligne de la liste : kilomètres
-  faits, ce qu'il en reste, et ses tronçons « Ville – Ville » dans l'ordre
-  de la marche. Chercher « GR 5 » les retrouve même sans ce numéro (#912).
-- Tableau de bord : la distance de toutes les sorties
-  passe devant le pourcentage de la zone (#918).
-- Export Strava : les activités d'un autre sport (vélo, natation, ski
-  alpin…) ne sont plus importées, et l'import dit combien, dans un cadre
-  à part des erreurs (#910).
-- La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
-  Claude, seulement si ses nombres s'y retrouvent (#947).
-- Chaque grand pourcentage dit sa portée (#892).
-- Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
-  de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
-  par la légende (#917).
-- La zone affichée et le compte de la liste sont annoncés aux lecteurs
-  d'écran (#885).
-- Tableau de bord sans sortie : le bouton propose « Ajouter mes sorties »
-  au lieu d'un bilan en image vide (#914).
-- Export Strava : les sorties reprennent le nom donné dans Strava, au lieu
-  de leur numéro de fichier, et ce nom tient sur deux lignes (#910).
-
-#### Nouveautés — enablers
-
-_Rien pour l'instant._
-
-#### Bugs corrigés
-
-- Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
-  emporter (#770).
-- « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
-- Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
-  de focus parasite (#886).
-- Commandes de carte : noms en français et liseré de focus de l'application
-  (#893).
-- Texte agrandi par le navigateur : onglets entiers, boutons de carte dans la
-  page (#894), icônes effacées quand les onglets passent sur deux rangées
-  (#897).
-- Thème sombre : le texte et la croix des bulles de point d'intérêt se lisent
-  (#896).
-- Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
-- Overpass limité : un long délai se lit en heures, plus en centaines de
-  minutes (#939).
-- Enregistrement : un signal GPS perdu un instant ne met plus la sortie en
-  pause ; seule la localisation refusée l'arrête, et l'alerte s'amène à
-  l'écran (#913).
-- Enregistrement : le retour du signal ou une pause n'effacent plus que
-  l'alerte de signal perdu — « sortie non rangée » reste affichée (#954).
-
-#### Nouveautés — technical enablers
-
-- Le coût de chaque appel réel à Claude est conservé (#903).
-- La relecture Claude des PR a son budget et son suivi (#904).
-- Ce changelog (#908).
-- Revue stratégique du 26/12, quatre personas de plus, audit design et
-  proposition de direction artistique « Cartouche » avec sa planche (#938).
+- Pendant une sortie enregistrée, l'écran ne s'éteint plus tout seul quand
+  le navigateur l'accepte, et l'écran de la sortie dit s'il l'a accepté
+  (#913).
+- « Je viens de Strava » : le chemin pas à pas pour récupérer son archive,
+  déplié là où l'on importe (#914).

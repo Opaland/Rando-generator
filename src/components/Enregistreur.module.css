@@ -3,13 +3,6 @@
   gap: var(--espace-4);
 }
 
-.titre {
-  font-size: var(--texte-titre);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--encre-douce);
-}
-
 .demarrer {
   justify-self: start;
   cursor: pointer;
@@ -27,12 +20,6 @@
   font-size: var(--texte-secondaire);
   padding: var(--espace-3) var(--espace-4);
   border-radius: var(--rayon-md);
-  border-left: 4px solid var(--encre-douce);
-  background: var(--papier);
-}
-
-.erreur {
-  border-left-color: var(--erreur-bord);
 }
 
 /*

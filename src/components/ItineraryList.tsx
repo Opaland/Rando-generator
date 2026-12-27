@@ -399,7 +399,7 @@ export function ItineraryList() {
   return (
     <details className={styles.section} open>
       <summary className="acc-summary">
-        <h2 id="list-title" className={styles.title}>
+        <h2 id="list-title" className="titre-2">
           Itinéraires ({rows.length})
         </h2>
       </summary>

@@ -39,7 +39,7 @@ export function About({
             <span />
             <span />
           </span>
-          <h2 id="about-title">À propos de Sentiers</h2>
+          <h2 className="titre-1" id="about-title">À propos de Sentiers</h2>
           <button
             type="button"
             className="btn-icon-close"
@@ -51,7 +51,7 @@ export function About({
         </header>
 
         <section data-testid="about-local">
-          <h3>Vos traces restent chez vous</h3>
+          <h3 className="titre-2">Vos traces restent chez vous</h3>
           <p>
             Vos traces — GPX, FIT, TCX — sont lues et analysées{' '}
             <strong>uniquement dans votre navigateur</strong>, et stockées
@@ -70,6 +70,8 @@ export function About({
             sortie survive à un onglet fermé. Gardez l’écran allumé&nbsp;: sur
             certains téléphones, dont Android, un écran verrouillé suspend la
             localisation, et le chemin fait pendant ce temps n’est pas compté.
+            Sentiers demande au navigateur de ne pas l’éteindre et vous dit s’il
+            l’a obtenu.
             <strong> Elle n’est envoyée à personne</strong>, ni pendant, ni
             après. Aucun serveur n’est contacté pour enregistrer, et il n’y a
             rien à désactiver pour que ce soit vrai&nbsp;: il n’existe pas de
@@ -97,7 +99,7 @@ export function About({
         <DonneesEtLicences />
 
         <section>
-          <h3>GR, GR de Pays, PR : qu’est-ce que c’est&nbsp;?</h3>
+          <h3 className="titre-2">GR, GR de Pays, PR : qu’est-ce que c’est&nbsp;?</h3>
           <p>
             Ce sont les trois familles d’itinéraires balisés par la FFRandonnée
             et ses comités, reconnaissables à leurs marques peintes sur les
@@ -164,7 +166,7 @@ export function About({
         </section>
 
         <section>
-          <h3>Marques</h3>
+          <h3 className="titre-2">Marques</h3>
           <p>
             GR®, GR de Pays® et PR® sont des marques de la FFRandonnée. Cette
             application est indépendante et fondée sur les données
@@ -173,7 +175,7 @@ export function About({
         </section>
 
         <section>
-          <h3>Prudence sur les sentiers</h3>
+          <h3 className="titre-2">Prudence sur les sentiers</h3>
           <p>
             Les tracés affichés sont issus de contributions bénévoles et peuvent
             être incomplets ou datés. Sentiers est un outil de suivi, pas un
@@ -183,7 +185,7 @@ export function About({
         </section>
 
         <section>
-          <h3>Comment est calculée la progression ?</h3>
+          <h3 className="titre-2">Comment est calculée la progression ?</h3>
           <p>
             Chaque itinéraire est échantillonné tous les 100 mètres ; un point
             est « parcouru » si l’une de vos traces passe à moins de la

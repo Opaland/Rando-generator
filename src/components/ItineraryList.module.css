@@ -3,13 +3,6 @@
   gap: var(--espace-5);
 }
 
-.title {
-  font-size: var(--texte-titre);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--encre-douce);
-}
-
 .filters {
   display: grid;
   gap: var(--espace-4);
@@ -229,9 +222,6 @@
 
 .discoverySummary {
   cursor: pointer;
-  font-size: var(--texte-secondaire);
-  color: var(--encre-douce);
-  letter-spacing: 0.02em;
   /* Vingt pixels avant le 24/08 : ce `summary` ne portait pas la classe
      commune `.acc-summary` et avait échappé au plancher. Nommer la règle
      plutôt que la recopier aurait été mieux — mais la classe commune porte

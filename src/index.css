@@ -294,9 +294,9 @@
   --texte-secondaire: 0.85rem; /* second niveau de lecture courant */
   --texte-courant: 0.9rem; /* le plus employé : listes, aides, boutons */
   --texte-corps: 0.9375rem; /* corps de page, égal à celui du body */
-  --texte-titre: 1rem; /* titre de section repliable */
-  --texte-titre-fort: 1.15rem; /* titre marqué, en-tête de panneau */
-  --texte-vedette: 1.35rem; /* ce qu'on doit lire en premier */
+  --texte-titre: 1rem; /* ligne de titre courte, hors des trois rangs */
+  --texte-titre-fort: 1.15rem; /* titre-2 : une section */
+  --texte-vedette: 1.35rem; /* titre-1 : le nom de ce qu'on regarde */
 
   /* Trois tailles d'affichage pour les pourcentages de progression. Trois
      surfaces différentes, trois hiérarchies : la fiche flottante, le
@@ -488,6 +488,46 @@ h3 {
   font-family: var(--font-display);
   letter-spacing: -0.01em;
   margin: 0;
+}
+
+/*
+  Trois rangs de titre, et pas un de plus (#730). L'audit du 02/12 en
+  comptait douze, dont trois pour un même « titre de section ».
+
+  - `titre-1` : le nom de ce qu'on regarde — une fiche, le guide ;
+  - `titre-2` : une section du panneau ;
+  - `titre-3` : une rubrique dans une section, une légende de réglage.
+
+  Pas de capitales : à taille égale elles prennent plus de largeur, ce qui
+  compte en gros texte, et un mot y perd la silhouette qui le fait
+  reconnaître. La proposition « Cartouche » en gardait au troisième rang ;
+  décidé autrement le 27/12, au jugement (§2).
+
+  La feuille d'un composant place son titre (marge, élision) ; elle ne redit
+  ni sa taille, ni sa graisse, ni sa couleur — `tests/unit/titres.test.ts`.
+*/
+.titre-1,
+.titre-2,
+.titre-3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--encre);
+}
+
+.titre-1 {
+  font-size: var(--texte-vedette);
+}
+
+.titre-2 {
+  font-size: var(--texte-titre-fort);
+}
+
+.titre-3 {
+  font-size: var(--texte-secondaire);
+  letter-spacing: 0;
+  color: var(--encre-douce);
 }
 
 button {
@@ -711,6 +751,54 @@ a:focus-visible,
   min-width: 44px;
   color: var(--action-lisible);
   text-decoration: underline;
+}
+
+/*
+  L'avis : un filet à gauche et un fond, pour ce que l'application a à dire
+  hors du fil du texte — une erreur, une attente, une mise en garde (#728).
+
+  Le motif était recopié dix-neuf fois dans douze feuilles, avec deux jaunes
+  pour le même ton. Il vit ici, et `npm run listes` refuse un filet gauche
+  écrit ailleurs sans être nommé (scripts/jumelles/19-filets.mjs).
+
+  Ne sont posés ici que le filet et le fond — ce qui dit le ton. La marge,
+  le retrait et la taille du texte restent à la feuille qui place l'avis.
+
+  Cinq tons, par ce qu'ils disent :
+  - attention : à savoir avant de continuer, ou en cours ;
+  - erreur : quelque chose a échoué, et bloque ;
+  - neutre : c'est fait, ou c'est une précision ;
+  - discret : inhabituel sans être une panne ;
+  - echec : le discret quand il a vraiment échoué.
+*/
+.avis {
+  border-left: 4px solid var(--avis-bord);
+  background: var(--avis-fond);
+}
+
+.avis-attention {
+  --avis-bord: var(--attention-bord);
+  --avis-fond: var(--attention-fond);
+}
+
+.avis-erreur {
+  --avis-bord: var(--erreur-bord);
+  --avis-fond: var(--erreur-fond);
+}
+
+.avis-neutre {
+  --avis-bord: var(--encre);
+  --avis-fond: var(--gris-vert-clair);
+}
+
+.avis-discret {
+  --avis-bord: var(--encre-douce);
+  --avis-fond: var(--papier);
+}
+
+.avis-echec {
+  --avis-bord: var(--erreur-bord);
+  --avis-fond: var(--papier);
 }
 
 /* Un ton, pas une variante : ce qui détruit se dit à la brique de l'erreur.

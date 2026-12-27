@@ -8,6 +8,7 @@ import {
 import { formatChrono, formatDistance } from '../lib/format.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
 import { AlerteDeSortie } from './AlerteDeSortie.tsx'
+import { EcranTenu } from './EcranTenu.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import styles from './Enregistreur.module.css'
 
@@ -66,7 +67,7 @@ export function Enregistreur() {
 
   return (
     <section className={styles.section} data-testid="enregistreur">
-      <h2 className={styles.titre}>Enregistrer une sortie</h2>
+      <h2 className="titre-2">Enregistrer une sortie</h2>
 
       {sortieErreur !== null && (
         <AlerteDeSortie message={sortieErreur} auRepos={auRepos} />
@@ -98,7 +99,7 @@ export function Enregistreur() {
       ) : (
         <>
           {sortieReprise && (
-            <p className={styles.reprise} role="status" data-testid="sortie-reprise">
+            <p className={`avis avis-discret ${styles.reprise}`} role="status" data-testid="sortie-reprise">
               Sortie retrouvée. Elle est <strong>en pause</strong> : l’appli
               s’est arrêtée en cours de route et personne ne sait ce qui s’est
               passé depuis. Reprenez si vous marchez toujours.
@@ -137,6 +138,7 @@ export function Enregistreur() {
               )}
             </div>
           </dl>
+          {enMarche && <EcranTenu />}
           {chiffres.points === 0 && (
             <p className={styles.aide} data-testid="sortie-attente">
               En attente de la première position…

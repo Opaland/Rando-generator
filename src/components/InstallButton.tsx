@@ -104,7 +104,7 @@ export function InstallButton() {
 
   if (issue === 'installee') {
     return (
-      <p className={styles.issue} role="status" data-testid="installation-confirmee">
+      <p className={`avis avis-discret ${styles.issue}`} role="status" data-testid="installation-confirmee">
         Sentiers est installée.
       </p>
     )
@@ -112,7 +112,7 @@ export function InstallButton() {
 
   if (issue === 'refusee') {
     return (
-      <p className={styles.issue} role="status" data-testid="installation-refusee">
+      <p className={`avis avis-discret ${styles.issue}`} role="status" data-testid="installation-refusee">
         Installation annulée. Vous pourrez réessayer si votre navigateur
         propose à nouveau l’installation.
       </p>
@@ -122,7 +122,7 @@ export function InstallButton() {
   if (issue === 'echec') {
     return (
       <p
-        className={`${styles.issue} ${styles.issueEchec}`}
+        className={`avis avis-echec ${styles.issue}`}
         role="alert"
         data-testid="installation-echec"
       >

@@ -20,7 +20,6 @@
 }
 
 .content h3 {
-  font-size: var(--texte-titre);
   margin: 0 0 var(--espace-2);
 }
 
@@ -48,5 +47,4 @@
 
 .header h2 {
   flex: 1;
-  font-size: var(--texte-vedette);
 }
