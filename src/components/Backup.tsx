@@ -20,6 +20,7 @@ export function Backup() {
   const exporterSauvegarde = useAppStore((s) => s.exporterSauvegarde)
   const importerSauvegarde = useAppStore((s) => s.importerSauvegarde)
   const backupMessage = useAppStore((s) => s.backupMessage)
+  const sauvegardeErreur = useAppStore((s) => s.sauvegardeErreur)
   const clearBackupMessage = useAppStore((s) => s.clearBackupMessage)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [enCours, setEnCours] = useState(false)
@@ -103,6 +104,12 @@ export function Backup() {
           Restaurer une sauvegarde
         </button>
       </div>
+
+      {sauvegardeErreur && (
+        <p className="avis avis-echec" role="alert" data-testid="sauvegarde-erreur">
+          {sauvegardeErreur}
+        </p>
+      )}
 
       <input
         ref={inputRef}
