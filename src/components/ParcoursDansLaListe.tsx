@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import {
   aDesVariantes,
   titresDesTroncons,
+  type AvancementDuParcours,
   type ParcoursEnTroncons,
 } from '../core/parcoursEnTroncons.ts'
 import type { Itinerary } from '../core/types.ts'
@@ -29,7 +30,7 @@ export function ParcoursDansLaListe({
   parcours: ParcoursEnTroncons
   /** Ceux de ses tronçons que les filtres laissent passer. */
   affiches: Itinerary[]
-  avancement: { total: number; fait: number; pct: number }
+  avancement: AvancementDuParcours
   ligne: (itin: Itinerary, titre: string) => ReactNode
 }) {
   const nom = nomComplet(parcours)
@@ -47,8 +48,9 @@ export function ParcoursDansLaListe({
             <span className={styles.rowName}>{nom}</span>
             <span className={styles.rowFacts}>{compte}</span>
             <span className={styles.rowFacts} data-testid="parcours-avancement">
-              {formatKm(avancement.fait)} faits, reste{' '}
-              {formatKm(avancement.total - avancement.fait)}
+              {formatKm(avancement.fait)} faits
+              {avancement.declare > 0 && `, ${formatKm(avancement.declare)} déclarés`}, reste{' '}
+              {formatKm(avancement.reste)}
             </span>
             {/* Le pourcentage est écrit à côté : dans un résumé, qui se lit
                 d'un trait comme un bouton, la barre n'ajoute que du bruit. */}

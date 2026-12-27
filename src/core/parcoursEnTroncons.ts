@@ -103,17 +103,33 @@ function dansLOrdreDeLaMarche(membres: Membre[]): Itinerary[] {
     .map((m) => m.itin)
 }
 
+export interface AvancementDuParcours {
+  total: number
+  /** Mesuré par les traces. */
+  fait: number
+  /** Coché à la main, et pas déjà mesuré. */
+  declare: number
+  reste: number
+  /** Celui des traces seules. */
+  pct: number
+}
+
 /**
  * Fait et total d'un ensemble de tronçons, un chemin partagé compté une fois.
  *
  * La même règle que les totaux du tableau de bord (`computeCompletion`,
  * #966) : le pourcentage est celui des échantillons, le total la longueur
  * exacte des chemins, le parcouru la part qu'en dit le pourcentage.
+ *
+ * Le **déclaré** (« je l'ai déjà fait », sans trace) se compte à part, comme
+ * dans `chiffresDeCompletion` : la mesure prime, et le pourcentage ne bouge
+ * pas (#158). Il n'est en revanche plus à faire : `reste` l'exclut (#994).
  */
 export function avancementDuParcours(
   troncons: Itinerary[],
-  samples: readonly Pick<Sample, 'wayId' | 'done'>[],
-): { total: number; fait: number; pct: number } {
+  samples: readonly Pick<Sample, 'wayId' | 'done' | 'itineraryIds'>[],
+  coches: ReadonlySet<number> = new Set(),
+): AvancementDuParcours {
   const chemins = new Set<number>()
   let total = 0
   for (const { ways } of troncons) {
@@ -124,14 +140,18 @@ export function avancementDuParcours(
     }
   }
   let faits = 0
+  let declares = 0
   let vus = 0
   for (const s of samples) {
     if (!chemins.has(s.wayId)) continue
     vus += 1
     if (s.done) faits += 1
+    else if (s.itineraryIds.some((id) => coches.has(id))) declares += 1
   }
   const pct = vus === 0 ? 0 : (faits / vus) * 100
-  return { total, fait: (pct / 100) * total, pct }
+  const fait = (pct / 100) * total
+  const declare = vus === 0 ? 0 : (declares / vus) * total
+  return { total, fait, declare, reste: Math.max(0, total - fait - declare), pct }
 }
 
 /** « Luc – Langogne » : dans son parcours, un tronçon se reconnaît à ses villes. */

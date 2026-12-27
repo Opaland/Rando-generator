@@ -58,6 +58,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- « Je l'ai déjà fait » se lit dans la liste, sur l'étape et sur le GR
+  entier : les kilomètres déclarés y sont écrits à côté des mesurés, et ne
+  comptent plus dans ce qui reste (#994).
 - La fiche renvoie vers Suricate pour signaler un balisage effacé ou un
   danger (#800).
 - Accueil : une phrase dit ce qu'on obtient, et « Ajouter mes sorties » mène

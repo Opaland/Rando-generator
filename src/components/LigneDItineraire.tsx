@@ -23,6 +23,7 @@ export function LigneDItineraire({
   troue,
   selected,
   seuilBoucle,
+  declare,
   titre,
   onSelect,
 }: {
@@ -35,6 +36,8 @@ export function LigneDItineraire({
   troue: boolean
   selected: boolean
   seuilBoucle: number
+  /** Coché « je l'ai déjà fait », sans trace (#158). */
+  declare: boolean
   titre: string
   onSelect: (id: number | null) => void
 }) {
@@ -81,6 +84,13 @@ export function LigneDItineraire({
         </span>
         {sousTitre && <span className={styles.rowSub}>{sousTitre}</span>}
         <FaitsDeLaLigne itin={itin} facts={facts} eau={eau} />
+        {/* En toutes lettres, et pas un « ✓ » : la coche dit « bouclé »,
+            mesuré. Rien quand les traces le bouclent déjà. */}
+        {declare && !isCompleted(pct, seuilBoucle) && (
+          <span className={styles.rowFacts} data-testid="ligne-declaree">
+            déclaré fait, sans trace
+          </span>
+        )}
         <ProgressBalise
           pct={pct}
           network={itin.network}
