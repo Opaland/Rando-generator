@@ -5,9 +5,9 @@
    contraire le 23/08 — « pour le menu en bas met le tout le temps même sur
    PC » — et elle est rendue à toutes les largeurs depuis.
 
-   Ce qui change avec la largeur n'est plus sa présence mais son office :
-   sur téléphone elle filtre les sections, sur grand écran elle amène à
-   celle qu'on désigne (voir `ancreDeLOnglet`). */
+   Ce qui change avec la largeur est sa place et son office : sur téléphone
+   elle est en bas et filtre les sections, sur grand écran elle coiffe le
+   panneau et amène à celle qu'on désigne (voir `ancreDeLOnglet`, #736). */
 .barre {
   position: fixed;
   inset: auto 0 0 0;
@@ -160,6 +160,31 @@
 
   .icone:not(:has(.temoin)) {
     display: none;
+  }
+}
+
+/*
+  Au bureau, la barre coiffe le panneau (#736). `src/App.module.css` lui donne
+  sa case ; ici, elle quitte le bas de l'écran.
+
+  `width: 0` avec un minimum de 100 % : c'est le panneau qui fait la largeur
+  de la colonne, la barre la prend et ne l'élargit pas.
+*/
+@media (min-width: 801px) {
+  .barre {
+    position: static;
+    grid-area: 1 / 1;
+    width: 0;
+    min-width: 100%;
+    padding-bottom: 0;
+    box-shadow: none;
+    border-right: 1px solid var(--gris-vert-clair);
+    border-bottom: 1px solid var(--gris-vert-clair);
+  }
+
+  /* Le trait de l'onglet actif touche le contenu qu'il désigne : en bas. */
+  .onglet[aria-current='page'] {
+    box-shadow: inset 0 -3px 0 var(--selection);
   }
 }
 
