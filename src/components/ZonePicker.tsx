@@ -10,7 +10,7 @@ import styles from './ZonePicker.module.css'
 
 const STAGE_TEXT: Record<'requesting' | 'retrying' | 'processing', string> = {
   requesting:
-    'Interrogation d’OpenStreetMap… cela peut prendre jusqu’à 3 minutes selon la charge des serveurs.',
+    'Interrogation d’OpenStreetMap… jusqu’à 3 minutes.',
   retrying:
     'Premier serveur injoignable, nouvelle tentative sur un second serveur…',
   processing: 'Réponse reçue, traitement des tracés…',
@@ -373,9 +373,8 @@ export function ZonePicker() {
             Annuler
           </button>
           <span className={styles.dontReload}>
-            Ne rechargez pas la page : la requête repartirait de zéro et
-            chargerait un peu plus les serveurs. Une fois reçue, la zone est
-            gardée sur votre appareil — les fois suivantes sont immédiates.
+            Ne rechargez pas la page : tout repartirait de zéro. La zone sera
+            ensuite gardée sur votre appareil.
           </span>
         </div>
       )}

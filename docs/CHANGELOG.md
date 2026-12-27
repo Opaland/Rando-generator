@@ -85,6 +85,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Au téléphone, le chargement d'une zone se voit : l'attente se pose au bas
+  du panneau sans déplacer la liste, et la poignée le dit feuille repliée (#848).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
