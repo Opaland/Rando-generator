@@ -100,9 +100,8 @@ export function Enregistreur() {
         <>
           {sortieReprise && (
             <p className={`avis avis-discret ${styles.reprise}`} role="status" data-testid="sortie-reprise">
-              Sortie retrouvée. Elle est <strong>en pause</strong> : l’appli
-              s’est arrêtée en cours de route et personne ne sait ce qui s’est
-              passé depuis. Reprenez si vous marchez toujours.
+              Sortie retrouvée, <strong>en pause</strong> : l’appli s’était
+              arrêtée. Reprenez si vous marchez toujours.
             </p>
           )}
 

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import {
+  activerLeGrosTexte,
   mockExternalNetwork,
   fermerLeGuide,
   installerGeolocalisationPilotee,
@@ -595,6 +596,7 @@ test.describe("la sortie retrouvée en pause se voit dès l'ouverture (#1002)", 
   // on rangeait le téléphone en croyant que la marche s'enregistrait.
   for (const vue of [
     { nom: "au téléphone", width: 390, height: 844, replie: false },
+    { nom: "au téléphone, en gros texte", width: 390, height: 844, replie: false, gros: true },
     { nom: "au bureau, panneau replié", width: 1280, height: 800, replie: true },
   ]) {
     test(vue.nom, async ({ page }) => {
@@ -603,6 +605,7 @@ test.describe("la sortie retrouvée en pause se voit dès l'ouverture (#1002)", 
       await installerGeolocalisationPilotee(page);
       await page.goto("/");
       await fermerLeGuide(page);
+      if (vue.gros) await activerLeGrosTexte(page, true);
       if (vue.replie) await page.getByTestId("panneau-replier").click();
       await page.getByTestId("demarrer-rapide").click();
       await marcher(page, 4);
