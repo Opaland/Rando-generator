@@ -192,6 +192,7 @@ interface AppState
   zoneLoadBytes: number
   /** Compte rendu du dernier import de sauvegarde, à afficher puis effacer. */
   backupMessage: string | null
+  sauvegardeErreur: string | null
 
 
   /**
@@ -596,6 +597,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     stockage: null,
     ...AFFICHAGE_PAR_DEFAUT,
     backupMessage: null,
+    sauvegardeErreur: null,
     ...RECHERCHE_AU_REPOS,
     ...OBJECTIFS_AU_REPOS,
     parcoursDeclares: [],

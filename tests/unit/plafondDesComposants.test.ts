@@ -121,7 +121,9 @@ const PLAFONDS: Record<string, number> = {
   // la relecture adverse : la réponse caduque, et l'écran qui le dit.
   'QuestionsClaude.tsx': 175,
   'RouteDrawer.tsx': 170,
-  'Backup.tsx': 165,
+  // Relevé de 165 le 27/12 (#1007) : l'échec d'une sauvegarde se dit sous le
+  // bouton qui l'a lancée, en six lignes qui n'ont de sens qu'ici.
+  'Backup.tsx': 172,
   'Objectifs.tsx': 160,
   'InstallButton.tsx': 150,
   'History.tsx': 150,

@@ -247,3 +247,29 @@ test('une déclaration seule se sauvegarde', async ({ page }) => {
   expect(json.tracks).toHaveLength(0)
   expect(json.parcoursDeclares).toHaveLength(1)
 })
+
+test('une sauvegarde qui échoue le dit, à l’écran', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await page.addInitScript(() => {
+    // La mémoire qui cède, ou une chaîne trop longue : l'export n'aboutit pas.
+    Object.defineProperty(window, 'CompressionStream', {
+      value: function () {
+        throw new RangeError('Invalid string length')
+      },
+    })
+  })
+  await page.goto('/')
+  await page.getByTestId('gpx-input').setInputFiles({
+    name: 'sortie.gpx',
+    mimeType: 'application/gpx+xml',
+    buffer: Buffer.from(buildGpx(15), 'utf-8'),
+  })
+  await expect(page.getByTestId('tracks-list')).toContainText('sortie.gpx')
+  await page.getByTestId('backup').locator('summary').click()
+  await page.getByTestId('backup-export').click()
+
+  const erreur = page.getByTestId('sauvegarde-erreur')
+  await expect(erreur).toContainText('aucun fichier n’a été enregistré')
+  await expect.poll(() => estAlEcran(page, 'sauvegarde-erreur')).toBe(true)
+  await expect(page.getByTestId('backup-export')).toBeEnabled()
+})
