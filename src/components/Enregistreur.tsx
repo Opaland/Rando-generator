@@ -8,6 +8,7 @@ import {
 import { formatChrono, formatDistance } from '../lib/format.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
 import { AlerteDeSortie } from './AlerteDeSortie.tsx'
+import { ConfirmDeleteButton } from './ConfirmDeleteButton.tsx'
 import { EcranTenu } from './EcranTenu.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import styles from './Enregistreur.module.css'
@@ -200,18 +201,17 @@ export function Enregistreur() {
               passer : démarrer par accident arrive — une poche, un appui de
               trop — et personne ne veut d'une sortie fantôme de trois mètres
               dans son historique. `terminer` produit une trace, celui-ci
-              n'en produit aucune, d'où la confirmation.
+              n'en produit aucune, d'où la confirmation — annoncée ici,
+              et absente jusqu'au 27/12 (#999).
             */}
-            <button
-              type="button"
-              className={styles.abandonner}
-              data-testid="sortie-abandonner"
-              onClick={() => {
+            <ConfirmDeleteButton
+              label="Abandonner la sortie, sans la garder"
+              texte="Abandonner"
+              testId="sortie-abandonner"
+              onConfirm={() => {
                 void abandonnerSortie()
               }}
-            >
-              Abandonner
-            </button>
+            />
           </div>
         </>
       )}

@@ -88,6 +88,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- « Abandonner » une sortie demande confirmation : un seul appui jetait
+  des heures de marche (#999).
 - Un fichier déposé pendant l'ouverture de Sentiers ne s'affiche et ne compte
   plus deux fois (#1014).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
