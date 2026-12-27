@@ -85,6 +85,7 @@ export interface DoublonEnAttente {
 /** Ce que l'import ajoute à l'état du store. */
 export interface EtatImport {
   importErrors: string[]
+  importAvis: string[] // laissé de côté exprès, pas une erreur (#910)
   importDoublons: DoublonEnAttente[]
   /** Avancement d'un import en cours, `null` au repos. */
   importProgress: { done: number; total: number; filename: string } | null
@@ -93,13 +94,14 @@ export interface EtatImport {
 /**
  * L'import au repos.
  *
- * Trois champs seulement, mais nommés ensemble pour la même raison que
+ * Quatre champs seulement, mais nommés ensemble pour la même raison que
  * `FICHE_FERMEE` : l'état initial du store et la fin de chaque import
  * doivent dire la même chose, et deux listes à garder d'accord finissent
  * toujours par diverger.
  */
 export const IMPORT_AU_REPOS: EtatImport = {
   importErrors: [],
+  importAvis: [],
   importDoublons: [],
   importProgress: null,
 }
@@ -194,7 +196,6 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
       // « Maintenant, importez les vôtres » : la démonstration s'efface au
       // premier vrai fichier.
       await deps.sortirDeLaDemonstration()
-      const errors: string[] = []
       const imported: Track[] = []
       const developpement = await developperArchives(
         [...files],
@@ -202,7 +203,8 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
           deps.set({ importProgress: { done, total, filename } })
         },
       )
-      errors.push(...developpement.erreurs)
+      const errors = [...developpement.erreurs]
+      deps.set((e) => ({ importAvis: [...new Set([...e.importAvis, ...developpement.avis])] }))
       const liste = developpement.fichiers
       const knownFingerprints = new Map(
         deps.etat().tracks.map((t) => [trackFingerprint(t.points), t.filename]),
@@ -434,7 +436,7 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
     },
 
     clearImportErrors() {
-      deps.set({ importErrors: [] })
+      deps.set({ importErrors: [], importAvis: [] })
     },
 
     async importerDoublon(id) {

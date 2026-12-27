@@ -14,7 +14,7 @@ import {
   reprendreApresInterruption,
 } from '../core/reprise.ts'
 import { versTrace } from '../core/sortieEnCours.ts'
-import { erreurSansRetour, messagePendantLaSortie } from '../core/geolocation.ts'
+import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../core/geolocation.ts'
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
@@ -228,8 +228,8 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         ports.lire().enregistrement,
         maintenant(),
       )
-      // En pause, « l'enregistrement continue » serait faux : l'alerte se tait.
-      ports.poser({ enregistrement: suspendu, sortieErreur: null })
+      const sortieErreur = sansSignalPerdu(ports.lire().sortieErreur)
+      ports.poser({ enregistrement: suspendu, sortieErreur })
       void ecrireEntete(suspendu)
     },
 
@@ -315,7 +315,8 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         altitude: position.coords.altitude,
       })
       if (suivant === enCours) return
-      ports.poser({ enregistrement: suivant, sortieErreur: null })
+      const sortieErreur = sansSignalPerdu(ports.lire().sortieErreur)
+      ports.poser({ enregistrement: suivant, sortieErreur })
       void ecrirePointsEnAttente(suivant)
     },
 

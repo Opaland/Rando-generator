@@ -47,6 +47,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Export Strava : les activités d'un autre sport (vélo, natation, ski
+  alpin…) ne sont plus importées, et l'import dit combien, dans un cadre
+  à part des erreurs (#910).
 - La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
   Claude, seulement si ses nombres s'y retrouvent (#947).
 - Chaque grand pourcentage dit sa portée (#892).
@@ -82,6 +85,8 @@ _Rien pour l'instant._
 - Enregistrement : un signal GPS perdu un instant ne met plus la sortie en
   pause ; seule la localisation refusée l'arrête, et l'alerte s'amène à
   l'écran (#913).
+- Enregistrement : le retour du signal ou une pause n'effacent plus que
+  l'alerte de signal perdu — « sortie non rangée » reste affichée (#954).
 
 #### Nouveautés — technical enablers
 
