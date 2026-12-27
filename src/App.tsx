@@ -141,20 +141,20 @@ function App() {
   const zoneRestoredAtStartup = useAppStore((s) => s.zoneRestoredAtStartup)
   const modeAffichage = useAppStore((s) => s.modeAffichage)
   const grosTexte = useAppStore((s) => s.grosTexte)
-  // Une sortie en cours range le guide : il couvrait celle qu'on retrouve en
-  // pause après une fermeture (#1002).
-  const guideFerme = useAppStore(
-    (s) => s.guideFerme || s.enregistrement.etat !== 'repos',
-  )
+  const guideFerme = useAppStore((s) => s.guideFerme)
   const setGuideFerme = useAppStore((s) => s.setGuideFerme)
-  const panneauReplie = useAppStore((s) => s.panneauReplie)
+  // Une sortie retrouvée en pause se montre même panneau replié ; le réglage
+  // de la personne reste, et reprend dès qu'elle a repris ou fini (#1002).
+  const panneauReplie = useAppStore((s) => s.panneauReplie && !s.sortieReprise)
   const setPanneauReplie = useAppStore((s) => s.setPanneauReplie)
   const sections = sectionsVisibles(modeAffichage)
   const enregistrement = useAppStore((s) => s.enregistrement)
   const donnees = {
     itineraires: hasZoneData,
     itinerairesPerso: hasCustomData,
-    traces: hasTracks,
+    // Une sortie en cours en est une : le guide couvrait celle qu'on retrouve
+    // en pause après une fermeture (#1002).
+    traces: hasTracks || enregistrement.etat !== 'repos',
     chargement: zoneLoading,
   }
 
