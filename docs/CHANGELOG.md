@@ -59,6 +59,9 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — features
 
+- Une zone de la liste s'ouvre depuis un extrait servi par le site, refait
+  chaque semaine, au lieu d'attendre un serveur OpenStreetMap ; « Actualiser
+  les tracés » va toujours à la source (#915).
 - Après un import, l'application dit ce qui a avancé sur la zone et mène à
   la progression ; les étoiles d'une sortie ont leur légende (#769).
 - « Je l'ai déjà fait » se lit dans la liste, sur l'étape et sur le GR

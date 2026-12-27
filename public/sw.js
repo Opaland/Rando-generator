@@ -429,6 +429,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(reseauPuisCache(request, CACHE_APP, './index.html'))
     return
   }
+  // Un extrait de zone vit déjà dans la base de l'appareil (#915) : le garder
+  // ici aussi doublerait sa place, prise sur celle des cartes emportées.
+  if (url.origin === self.location.origin && url.pathname.includes('/data/zones/')) return
   if (url.href.startsWith(new URL('./assets/', self.location.href).href)) {
     event.respondWith(fichierDeLApplication(request))
     return

@@ -14,7 +14,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   IndexedDB pour les traces et les zones, en `localStorage` pour les huit
   réglages — dont l'écriture, elle, est synchrone (issue #203).
 - **Ce qui sort quand même** : afficher une carte, c'est demander des images à
-  quelqu'un. Overpass reçoit la zone ou la référence cherchée, un rayon autour d'un
+  quelqu'un. Overpass reçoit la zone cherchée quand le site n'en a pas
+  d'extrait récent, la référence cherchée, un rayon autour d'un
   lieu (12 km, puis 25 km si rien n'y est trouvé), et la forme de
   l'itinéraire dont on ouvre la fiche (pour les points d'intérêt à
   proximité) ; la Géoplateforme IGN les tuiles regardées, celles du corridor
@@ -179,7 +180,11 @@ par le CLI Playwright.
    sous son nom, dans l'ordre de la marche, avec les kilomètres faits et ce
    qu'il en reste. Les départements sont chargés **un par
    un** : une requête couvrant toute la région dépasserait le délai d'Overpass
-   et le quota de stockage du navigateur. La requête Overpass peut
+   et le quota de stockage du navigateur. Une zone de la liste s'ouvre
+   depuis un **extrait servi par le site**, refait chaque semaine et daté à
+   l'écran (#915) ; il est tiré d'OpenStreetMap, sous licence ODbL comme lui.
+   Sans extrait récent, pour une recherche, ou avec « Actualiser les tracés »,
+   l'application interroge Overpass. La requête Overpass peut
    prendre jusqu'à 3 min, le délai qu'on lui accorde ; le résultat est mis en cache 30 jours dans le
    navigateur (bouton « Actualiser les tracés » pour forcer). Pour les zones
    couvrant la Métropole de Lyon, les **55 boucles communales** du jeu open
@@ -674,6 +679,11 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
 - **Coloration « parcouru »** à la résolution de l'échantillonnage (100 m),
   au-dessus du tracé précis en gris : lisible et sans calcul de projection
   coûteux.
+- **Extraits de zone** (`src/core/extraitDeZone.ts`,
+  `scripts/extraits-de-zone.mjs`) : écrits par le flux hebdomadaire
+  « Extraits de zone » sur la branche `donnees-zones`, joints au site par le
+  déploiement. Sans perte : arrondir les coordonnées aurait divisé le poids
+  par deux, et changé la complétion.
 - **Cache Overpass** : en cas d'échec des deux miroirs, on retombe sur le
   cache même périmé, avec un message honnête.
 - **« Incliner la carte »** : une inclinaison de caméra MapLibre

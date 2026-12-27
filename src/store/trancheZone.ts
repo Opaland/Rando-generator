@@ -32,6 +32,7 @@
  * **il se prend avant tout `await`, sans exception.**
  */
 
+import { aUnExtrait, copieOuExtrait } from './extraitServi.ts'
 import {
   buildAroundQuery,
   buildRefQuery,
@@ -66,7 +67,7 @@ import {
 import type { Itinerary, PointOfInterest } from '../core/types.ts'
 
 /** Où en est un chargement de zone, pour l'annoncer plutôt que le taire. */
-type ZoneLoadStage = 'requesting' | 'retrying' | 'processing' | null
+type ZoneLoadStage = 'extrait' | 'requesting' | 'retrying' | 'processing' | null
 
 /** Ce que la zone ajoute à l'état du store. */
 interface EtatZone {
@@ -196,7 +197,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
     deps.set({
       zoneLoading: true,
       zoneError: null,
-      zoneLoadStage: 'requesting',
+      zoneLoadStage: !force && aUnExtrait(zoneKey) ? 'extrait' : 'requesting',
       zoneLoadBytes: 0,
     })
     const attente = { relance: false }
@@ -216,6 +217,11 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       }
       if (!isCurrent()) return null
       const now = new Date().toISOString()
+      // « Actualiser » va toujours à la source (#915).
+      if (!force) {
+        cached = await copieOuExtrait(zoneKey, cached, now, deps.baseOuverte)
+        if (!isCurrent()) return null
+      }
       if (cached && !force && zoneUtilisable(cached, now)) {
         if (differer(cached.itineraries.length)) return 0
         deps.setItineraries(
