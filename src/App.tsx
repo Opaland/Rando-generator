@@ -749,6 +749,7 @@ function App() {
               // itinéraire ; le départ rapide revient à la fermeture.
               !(compact && detailOuvert !== null) && (
                 <DemarrerRapide
+                  nomme={!hasZoneData}
                   onDemarrer={() => {
                     changerDOnglet('sorties')
                   }}

@@ -111,6 +111,9 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Au téléphone, le bouton ▶ de la carte dit « Démarrer » (#738).
+- Au téléphone, « Voir un exemple » cadre une boucle à demi marchée, où l'on
+  voit le parcouru et le restant, au lieu de 55 miettes (#914).
 - Au téléphone, « + » et « − » zooment sur le milieu de ce qu'on voit de la
   carte, et non sous la feuille ; les recentrages visent le même point (#815).
 - Au téléphone, le chargement d'une zone se voit : l'attente se pose au bas
