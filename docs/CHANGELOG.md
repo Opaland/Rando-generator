@@ -110,6 +110,8 @@ _Rien pour l'instant._
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
+- « Mes sorties » : à un seul mois, plus de barre qui remplit la largeur sans
+  rien comparer (#1022).
 - Au survol, un lien garde son encre au lieu de prendre la couleur de la
   suppression (#980).
 - Emporter : s'il manque des tuiles, un appui redemande celles-là seulement,
