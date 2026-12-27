@@ -220,7 +220,7 @@ describe('buildZoneQuery', () => {
   it('propose les Côtes-d’Armor dans un groupe Bretagne', () => {
     const zone = ZONES.find((z) => z.id === 'cotes-d-armor')
     expect(zone?.group).toBe('bretagne')
-    expect(zone?.label).toBe("Côtes-d'Armor")
+    expect(zone?.label).toBe('Côtes-d’Armor')
     const q = buildZoneQuery('cotes-d-armor')
     expect(q).toContain(`"name"="Côtes-d'Armor"`)
     expect(q).toContain('"admin_level"="6"')

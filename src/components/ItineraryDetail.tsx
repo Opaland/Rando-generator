@@ -330,6 +330,12 @@ export function ItineraryDetail() {
           {formatKm(done)} parcourus · {formatKm(Math.max(0, total - done))}{' '}
           restants
         </p>
+        {/* Avant le jalon et l'effort, qui les cachaient en gros texte (#1040). */}
+        <ActionsDeLaFiche
+          itin={itin}
+          itineraryId={detailItineraryId}
+          reseau={reseau}
+        />
         <p className={styles.km} data-testid="itinerary-detail-milestone">
           {phraseDeJalon(pct, total, seuilBoucle)}
         </p>
@@ -349,11 +355,6 @@ export function ItineraryDetail() {
         <p className={styles.effort} data-testid={reseau ? 'detail-reseau' : 'detail-effort'}>
           {reseau ? PHRASE_RESEAU_DE_SENTIERS : libelleEffort(itineraryFacts(itin))}
         </p>
-        <ActionsDeLaFiche
-          itin={itin}
-          itineraryId={detailItineraryId}
-          reseau={reseau}
-        />
       </div>
 
       {seSignale(itin) && <SignalerUnProbleme sentier={nomComplet(itin)} />}
