@@ -56,6 +56,8 @@ _Rien pour l'instant._
 
 #### Nouveautés — features
 
+- Après un import, l'application dit ce qui a avancé sur la zone et mène à
+  la progression ; les étoiles d'une sortie ont leur légende (#769).
 - Pendant une sortie enregistrée, l'écran ne s'éteint plus tout seul quand
   le navigateur l'accepte, et l'écran de la sortie dit s'il l'a accepté
   (#913).

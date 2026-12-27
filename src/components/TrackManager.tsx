@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
+import { useMemo, useRef, useState, type DragEvent } from 'react'
 import { useAppStore } from '../store/appStore.ts'
-import { etoilesDeSortie } from '../core/affichage.ts'
+import { LEGENDE_DES_ETOILES, etoilesDeSortie } from '../core/affichage.ts'
+import { bilanDeLImport } from '../core/apresImport.ts'
 import { formatDenivele, formatKm, importProgressLabel } from '../lib/format.ts'
 import { outingLabel } from '../core/outing.ts'
 import { listerDeclarations } from '../core/declaratif.ts'
@@ -28,10 +29,14 @@ import { RecitDeSortie } from './RecitDeSortie.tsx'
 import styles from './TrackManager.module.css'
 import { dateAffichee } from '../core/valeurLue.ts'
 import { emprise, empriseDesNouvelles } from '../core/emprise.ts'
+import { BilanDImport } from './BilanDImport.tsx'
+import type { Track } from '../core/types.ts'
 
-const SUCCESS_TIMEOUT_MS = 4000
-
-export function TrackManager() {
+export function TrackManager({
+  onVoirLaProgression,
+}: {
+  onVoirLaProgression: () => void
+}) {
   const tracks = useAppStore((s) => s.tracks)
   const itineraires = useAppStore((s) => s.itineraries)
   const itinerairesPersos = useAppStore((s) => s.customItineraries)
@@ -49,20 +54,21 @@ export function TrackManager() {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [dragOver, setDragOver] = useState(false)
   const [importing, setImporting] = useState(false)
-  const [successMsg, setSuccessMsg] = useState<string | null>(null)
+  // Ce que le dernier import a changé, et l'état qu'il décrit : une trace
+  // retirée ou une autre zone le périment.
+  const [bilan, setBilan] = useState<{
+    texte: string
+    traces: Track[]
+    zone: string | null
+  } | null>(null)
+  const zoneKey = useAppStore((s) => s.zoneKey)
+  const bilanAJour =
+    bilan && bilan.traces === tracks && bilan.zone === zoneKey ? bilan : null
   const [recherche, setRecherche] = useState('')
   const [tri, setTri] = useState<CritereTri>('date')
   // Les années dépliées à la main, par-dessus celle qui l'est par défaut.
   const [depliees, setDepliees] = useState<Record<string, boolean>>({})
   const [toutAfficher, setToutAfficher] = useState<Record<string, boolean>>({})
-  const successTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(
-    () => () => {
-      if (successTimer.current) clearTimeout(successTimer.current)
-    },
-    [],
-  )
 
   // Une seule mesure de longueur par trace, et non une par rendu : sur huit
   // cents traces de dix mille points, le rendu recalculait huit millions de
@@ -92,11 +98,12 @@ export function TrackManager() {
 
   const runImport = async (files: File[]) => {
     setImporting(true)
-    setSuccessMsg(null)
+    setBilan(null)
     // Compter les traces ajoutées, et non les fichiers moins les erreurs :
     // une archive en contient plusieurs, un fichier peut être importé tout
     // en signalant quelque chose, et un doublon n'est plus une erreur.
-    const avant = useAppStore.getState().tracks
+    const etatAvant = useAppStore.getState()
+    const avant = etatAvant.tracks
     await importGpxFiles(files)
     setImporting(false)
     const apres = useAppStore.getState().tracks
@@ -106,13 +113,17 @@ export function TrackManager() {
     const cadre = empriseDesNouvelles(avant, apres)
     if (cadre) useAppStore.getState().focusOnBounds(cadre)
     if (imported > 0) {
-      setSuccessMsg(
-        imported === 1 ? '1 trace importée.' : `${imported} traces importées.`,
-      )
-      if (successTimer.current) clearTimeout(successTimer.current)
-      successTimer.current = setTimeout(() => {
-        setSuccessMsg(null)
-      }, SUCCESS_TIMEOUT_MS)
+      const etat = useAppStore.getState()
+      setBilan({
+        traces: etat.tracks,
+        zone: etat.zoneKey,
+        texte: bilanDeLImport({
+          ajoutees: imported,
+          // Les trois sorties de la démonstration ne sont pas un acquis.
+          avant: etatAvant.demonstration ? null : (etatAvant.matching?.global ?? null),
+          apres: etat.matching?.global ?? null,
+        }),
+      })
     }
   }
 
@@ -208,15 +219,11 @@ export function TrackManager() {
         </p>
       )}
 
-      {successMsg && (
-        <p
-          className={`avis avis-neutre ${styles.success}`}
-          role="status"
-          aria-live="polite"
-          data-testid="gpx-import-success"
-        >
-          {successMsg}
-        </p>
+      {bilanAJour && (
+        <BilanDImport
+          texte={bilanAJour.texte}
+          onVoirLaProgression={zoneKey === null ? null : onVoirLaProgression}
+        />
       )}
 
       <RetoursDImport />
@@ -537,6 +544,9 @@ function ItemTrace({
                   </p>
                 )
               })()}
+              <p className={styles.outingHint} data-testid="outing-etoiles-legende">
+                {LEGENDE_DES_ETOILES}
+              </p>
               <ul className={styles.outingList}>
                 {outingDetail.highlights.map((fait) => (
                   <li key={fait.itineraryId}>
