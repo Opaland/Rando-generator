@@ -129,6 +129,8 @@ _Rien pour l'instant._
   et un appareil plein est annoncé comme tel (#1008).
 - Nouveau téléphone : une sauvegarde déposée parmi ses traces est restaurée, au
   lieu d'être refusée (#1004).
+- L'exemple, au téléphone : le bandeau « Démonstration » tient sur deux lignes
+  et ne cache plus le chiffre principal (#1025).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).
 - Commandes de carte : noms en français et liseré de focus de l'application
