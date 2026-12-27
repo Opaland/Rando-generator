@@ -148,13 +148,10 @@
   min-width: 0;
 }
 
-/* Trois lignes, au-delà on coupe. Deux suffisaient aux boucles locales ; un
-   tronçon se nomme par ses deux villes, et la seconde disparaissait (#912). */
+/* Jamais coupé : c'est le seul endroit où le nom s'écrit en entier. Il l'était
+   à deux lignes, puis trois ; un tronçon nommé par ses deux villes en demande
+   cinq dans une police large, et la ville d'arrivée disparaissait (#912). */
 .name {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   overflow-wrap: anywhere;
 }
 
