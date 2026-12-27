@@ -2,12 +2,14 @@ import { useEffect, type RefObject } from 'react'
 import { LngLatBounds, type Map as MaplibreMap } from 'maplibre-gl'
 import { itineraryCoords } from '../../core/mapdata.ts'
 import { bearingDegrees } from '../../core/geo.ts'
+import { boucleAMontrer } from '../../core/demonstration.ts'
 import { empriseACadrer } from '../../core/emprisesDeZone.ts'
 import {
   margeBasseCadrable,
   margeBassePanneau,
   margeBasseRecouverte,
 } from '../../lib/mapPadding.ts'
+import { REQUETE_COMPACTE } from '../../lib/ecran.ts'
 import { useAppStore } from '../../store/appStore.ts'
 import type { LonLat } from '../../core/types.ts'
 
@@ -79,16 +81,25 @@ export function useMapCamera(
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
-    const source = itineraries.length > 0 ? itineraries : customItineraries
+    // Au téléphone, l'exemple montre une boucle et non 55 miettes (#914).
+    const { zoneKey, demonstration } = useAppStore.getState()
+    const boucle =
+      demonstration && window.matchMedia(REQUETE_COMPACTE).matches
+        ? boucleAMontrer(itineraries)
+        : null
+    const source = boucle
+      ? [boucle]
+      : itineraries.length > 0
+        ? itineraries
+        : customItineraries
     // L'emprise de la zone, et non celle de ce qu'elle a rapporté : un GR de
     // grande traversée y arrive en entier et emportait le cadrage (#578).
     //
-    // La clé se lit sans s'abonner. Chaque chargement la pose dans le même
-    // `set` que les itinéraires (`setItineraries`), donc l'effet repart déjà
-    // avec elle ; la seule à changer seule est la sortie de démonstration,
+    // La clé et le drapeau se lisent sans s'abonner. Chaque chargement les pose dans le
+    // même `set` que les itinéraires (`setItineraries`), donc l'effet repart
+    // déjà avec eux ; ils ne changent seuls qu'à la sortie de démonstration,
     // et y recadrer arrachait la carte à ce qu'on regardait (revue du
     // sprint 1, `demonstration.spec.ts`).
-    const { zoneKey } = useAppStore.getState()
     // Au téléphone, la zone se choisit dans la feuille, qui reste ouverte sur
     // le bas de la carte : sans marge, le sud de la zone tombait dessous
     // (démonstration du sprint 1, au nom de Paul). Même règle que la fiche.

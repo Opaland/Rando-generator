@@ -76,6 +76,16 @@ export function construireDemonstration(
   return sorties
 }
 
+/**
+ * La boucle à montrer d'abord sur un petit écran : celle de la dernière
+ * sortie, qui s'arrête en chemin — seule à porter à la fois du parcouru et du
+ * restant. Cadrées toutes, les 55 boucles étaient des miettes (#914).
+ */
+export function boucleAMontrer(itineraires: Itinerary[]): Itinerary | null {
+  const id = construireDemonstration(itineraires).at(-1)?.itineraire
+  return itineraires.find((i) => i.osmRelationId === id) ?? null
+}
+
 /** Concatène les géométries d'un itinéraire en une seule suite de points. */
 function pointsDe(itineraire: Itinerary): LonLat[] {
   return itineraire.ways.flatMap((way) => way.coords)

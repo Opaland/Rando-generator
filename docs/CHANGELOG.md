@@ -85,6 +85,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Au téléphone, « Voir un exemple » cadre une boucle à demi marchée, où l'on
+  voit le parcouru et le restant, au lieu de 55 miettes (#914).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
