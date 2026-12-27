@@ -179,6 +179,7 @@ const PLAFONDS: Record<string, number> = {
   'reseauxVisibles.ts': 100,
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
+  'sauvegardeDeposee.ts': 75,
   'trancheImport.ts': 480,
   'enregistrementSlice.ts': 370,
   'trancheTrace.ts': 360,

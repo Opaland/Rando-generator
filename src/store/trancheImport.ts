@@ -49,6 +49,7 @@ import {
   lireItineraires,
   parseTraceFile,
 } from './lecture.ts'
+import { tracesDuDepot } from './sauvegardeDeposee.ts'
 import {
   messagePointsHorsLimites,
   messageTropEspacee,
@@ -147,6 +148,8 @@ export interface DependancesImport {
   recompute: () => Promise<void>
   /** Demande au navigateur de ne pas évincer le stockage (issue #159). */
   protegerLeStockage: () => Promise<void>
+  /** Restaure une sauvegarde et rend le compte rendu, `null` si refusée. */
+  restaurer: (fichier: File) => Promise<string | null>
   /** « Maintenant, importez les vôtres » : la démonstration s'efface. */
   sortirDeLaDemonstration: () => Promise<void>
   /** Ferme la fiche détail si elle montre l'itinéraire supprimé. */
@@ -193,12 +196,9 @@ export interface ActionsImport {
 export function trancheImport(deps: DependancesImport): ActionsImport {
   return {
     async importGpxFiles(files) {
-      // « Maintenant, importez les vôtres » : la démonstration s'efface au
-      // premier vrai fichier.
-      await deps.sortirDeLaDemonstration()
       const imported: Track[] = []
       const developpement = await developperArchives(
-        [...files],
+        await tracesDuDepot(files, deps),
         (filename, done, total) => {
           deps.set({ importProgress: { done, total, filename } })
         },
@@ -321,12 +321,9 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
     },
 
     async importCustomGpx(files) {
-      // « Maintenant, importez les vôtres » : la démonstration s'efface au
-      // premier vrai fichier.
-      await deps.sortirDeLaDemonstration()
       const errors: string[] = []
       const imported: Itinerary[] = []
-      const liste = [...files]
+      const liste = await tracesDuDepot(files, deps)
       for (const [index, file] of liste.entries()) {
         try {
           deps.set({

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
+import { importerEtCadrer } from '../lib/importerEtCadrer.ts'
 import styles from './EmptyState.module.css'
 
 /**
@@ -15,6 +16,8 @@ export function EmptyState() {
   const setGuideFerme = useAppStore((s) => s.setGuideFerme)
   const fermerGuide = () => setGuideFerme(true)
   const [prepare, setPrepare] = useState(false)
+  const choisir = useRef<HTMLInputElement>(null)
+  const refus = useAppStore((s) => s.importErrors)
   const carte = useRef<HTMLDivElement>(null)
 
   /*
@@ -111,10 +114,43 @@ export function EmptyState() {
               pourcentages, kilomètres restants.
             </li>
           </ol>
+          {/* Le téléphone neuf : le bouton de « Réglages » est replié, et
+              l'affichage simple ne le montre pas (#1004). */}
+          <p className={styles.restaurer}>
+            Vous aviez déjà Sentiers ailleurs ?{' '}
+            <button
+              type="button"
+              className="btn-link"
+              data-testid="guide-restaurer"
+              onClick={() => choisir.current?.click()}
+            >
+              Restaurer une sauvegarde
+            </button>
+          </p>
+          <input
+            ref={choisir}
+            type="file"
+            accept=".gz,.json,application/gzip,application/json"
+            hidden
+            onChange={(event) => {
+              const fichiers = [...(event.target.files ?? [])]
+              event.target.value = ''
+              if (fichiers.length === 0) return
+              // Seul le dernier refus compte ici : le guide n'a pas de « OK ».
+              useAppStore.getState().clearImportErrors()
+              void importerEtCadrer(fichiers)
+            }}
+          />
+          {/* Le guide couvre le panneau, où ce refus s'affiche d'ordinaire. */}
+          {refus.length > 0 && (
+            <p ref={(p) => p?.scrollIntoView({ block: 'nearest' })} className={`avis avis-erreur ${styles.refus}`} role="alert" data-testid="guide-refus">
+              {refus.join(' ')}
+            </p>
+          )}
           <p className={styles.demoAide}>
-            Des boucles réelles de la Métropole de Lyon et trois sorties
-            fictives, pour voir à quoi ressemblent les chiffres. Rien n’est
-            enregistré.
+            L’exemple montre des boucles réelles de la Métropole de Lyon et
+            trois sorties fictives, pour voir à quoi ressemblent les chiffres.
+            Rien n’est enregistré.
           </p>
           <p className={styles.privacy}>
             Vos traces sont lues et gardées dans votre navigateur : elles ne

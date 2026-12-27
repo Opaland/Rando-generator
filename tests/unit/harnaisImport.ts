@@ -104,6 +104,7 @@ export function espionner(depart: Partial<EtatPartage> = {}): Espion {
         etat = { ...etat, ...suite }
       },
       etat: () => etat,
+      restaurer: () => Promise.resolve(null),
       /*
         Le transtypage est assumé : écrire un `SentiersDb` entier serait du
         décor. Le prix est que TypeScript ne dira rien le jour où la tranche
