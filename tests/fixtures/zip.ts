@@ -71,7 +71,7 @@ async function comprimer(source: Uint8Array): Promise<Uint8Array> {
 }
 
 /** Compresse en gzip — le format des `.gpx.gz` des archives Strava. */
-export async function gzip(contenu: string): Promise<Uint8Array> {
+export async function gzip(contenu: string | Uint8Array): Promise<Uint8Array> {
   return comprimerEn(octets(contenu), 'gzip')
 }
 

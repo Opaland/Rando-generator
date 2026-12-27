@@ -113,7 +113,7 @@ export function CustomItineraries() {
       <input
         ref={inputRef}
         type="file"
-        accept=".gpx,.fit,.tcx,.geojson,.json,application/gpx+xml,application/geo+json"
+        accept=".gpx,.fit,.tcx,.gz,.geojson,.json,application/gpx+xml,application/gzip,application/geo+json"
         multiple
         hidden
         data-testid="custom-input"

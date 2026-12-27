@@ -84,7 +84,7 @@ describe('quand une archive résiste', () => {
       () => undefined,
     )
 
-    expect(erreurs).toEqual(['disque-mort.zip : lecture impossible.'])
+    expect(erreurs).toEqual(['disque-mort.zip : lecture impossible. Si le fichier est très lourd, essayez depuis un ordinateur.'])
     // Ce qui compte autant : le fichier suivant n'est pas perdu.
     expect(fichiers.map((f) => f.name)).toEqual(['trace.gpx'])
   })
