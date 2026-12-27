@@ -242,3 +242,45 @@ describe('init — la zone en cache ne se restaure pas pendant une démonstratio
     expect(useAppStore.getState().zoneRestoredAtStartup).toBe(false)
   })
 })
+
+describe('init — « Démarrer » touché avant que la sortie interrompue soit relue (#1000)', () => {
+  it('garde les deux : l’ancienne rangée, la nouvelle en cours', async () => {
+    // Le bouton est à l'écran avant la base. Il vidait un tampon que
+    // personne n'avait lu : des heures de marche, sans un mot.
+    vi.stubGlobal('navigator', {
+      geolocation: { watchPosition: () => 1, clearWatch: () => undefined },
+    })
+    await useAppStore.getState().init()
+    const db0 = useAppStore.getState().db!
+    const debut = Date.parse('2026-12-27T08:00:00Z')
+    await db0.ecrireEntete({
+      version: 1,
+      etat: 'enregistrement',
+      demarreA: debut,
+      termineA: null,
+      intervalles: [{ debut, fin: null }],
+      ecritA: debut,
+    })
+    await db0.ajouterPointsEnregistres(
+      [0, 1, 2].map((i) => ({
+        lon: 4.5 + i / 1000,
+        lat: 45.4,
+        instant: debut + i * 60_000,
+        precisionMetres: 8,
+        altitude: null,
+      })),
+    )
+
+    useAppStore.setState(etatInitial, true)
+    oublierReglagesTouches()
+    const demarrage = useAppStore.getState().init()
+    useAppStore.getState().demarrerSortie()
+    await demarrage
+
+    const { tracks, enregistrement, db } = useAppStore.getState()
+    expect(tracks.map((t) => t.points.length)).toEqual([3])
+    expect((await db!.listTracks()).map((t) => t.id)).toEqual([`sortie-${String(debut)}`])
+    expect(enregistrement.etat).toBe('enregistrement')
+    await useAppStore.getState().abandonnerSortie()
+  })
+})

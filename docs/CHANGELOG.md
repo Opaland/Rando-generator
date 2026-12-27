@@ -88,6 +88,14 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
+  ligne : la version d'avant reste (#1001).
+- Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
+  elle est rangée avec les autres, et l'application le dit (#1000).
+- « Abandonner » une sortie demande confirmation : un seul appui jetait
+  des heures de marche (#999).
+- Un fichier déposé pendant l'ouverture de Sentiers ne s'affiche et ne compte
+  plus deux fois (#1014).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
   boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
@@ -115,6 +123,9 @@ _Rien pour l'instant._
 
 #### Nouveautés — technical enablers
 
+- La CI ne tourne plus qu'une fois par PR, et joue les parcours en quatre
+  parts simultanées ; `main` ne rejoue pas les parcours que la PR vient de
+  passer (#1016).
 - Le coût de chaque appel réel à Claude est conservé (#903).
 - La relecture Claude des PR a son budget et son suivi (#904).
 - Ce changelog (#908).
