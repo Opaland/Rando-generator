@@ -1,4 +1,4 @@
-import type { Network } from './types.ts'
+import type { Itinerary, Network } from './types.ts'
 
 /**
  * Classe un itinéraire depuis ses tags OSM :
@@ -48,3 +48,24 @@ export function classifyNetwork(
   if (ref.startsWith('PR')) return 'PR'
   return 'INCONNU'
 }
+
+/**
+ * Un réseau de sentiers plutôt qu'un parcours (#911) : des tronçons de
+ * poteau à poteau, rangés par OpenStreetMap sous une relation
+ * `type=network`. On n'en marche pas « le début » ni « la fin » : ni durée,
+ * ni étapes, ni profil, et ses morceaux disjoints ne sont pas des trous.
+ *
+ * Nommée, parce que cinq endroits la consultent (§4).
+ */
+export function estUnReseauDeSentiers(itineraire: Pick<Itinerary, 'forme'>): boolean {
+  return itineraire.forme === 'reseau'
+}
+
+/** Ce qu'on dit d'un réseau là où un parcours annonce sa durée. */
+export const LIBELLE_RESEAU_DE_SENTIERS = 'réseau de sentiers'
+
+/** La phrase de la fiche, à la place de l'effort, des étapes et du profil. */
+export const PHRASE_RESEAU_DE_SENTIERS =
+  'Un réseau de sentiers balisés, fait de tronçons qui vont d’un poteau à ' +
+  'l’autre : il n’a ni début ni fin. Ni durée, ni étapes, ni profil — ' +
+  'seulement ce que vous en avez parcouru.'
