@@ -18,7 +18,7 @@ export function AlerteDeSortie({
 }) {
   const ref = useDefilerVersAlerte<HTMLParagraphElement>(true, message)
   return (
-    <p ref={ref} className={styles.erreur} role="alert" data-testid="sortie-erreur">
+    <p ref={ref} className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-erreur">
       {message}
       {/*
         Au repos, une sortie que le disque a refusée se dit encore après

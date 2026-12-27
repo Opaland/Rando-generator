@@ -49,7 +49,7 @@ export function UpdateBanner() {
   if (!disponible) return null
 
   return (
-    <div className={styles.bandeau} role="status" data-testid="update-banner">
+    <div className={`avis avis-attention ${styles.bandeau}`} role="status" data-testid="update-banner">
       <p className={styles.texte}>
         <strong>Nouvelle version disponible.</strong> Vos données restent
         intactes, y compris un enregistrement en cours.

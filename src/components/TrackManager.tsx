@@ -198,7 +198,7 @@ export function TrackManager() {
 
       {importing && (
         <p
-          className={styles.importing}
+          className={`avis avis-attention ${styles.importing}`}
           role="status"
           data-testid="gpx-importing"
         >
@@ -210,7 +210,7 @@ export function TrackManager() {
 
       {successMsg && (
         <p
-          className={styles.success}
+          className={`avis avis-neutre ${styles.success}`}
           role="status"
           aria-live="polite"
           data-testid="gpx-import-success"
@@ -222,7 +222,7 @@ export function TrackManager() {
       <RetoursDImport />
 
       {importDoublons.length > 0 && (
-        <div className={styles.doublons} data-testid="gpx-doublons">
+        <div className={`avis avis-attention ${styles.doublons}`} data-testid="gpx-doublons">
           <p>
             {importDoublons.length === 1
               ? 'Une trace ressemble à une sortie déjà importée.'

@@ -713,6 +713,54 @@ a:focus-visible,
   text-decoration: underline;
 }
 
+/*
+  L'avis : un filet à gauche et un fond, pour ce que l'application a à dire
+  hors du fil du texte — une erreur, une attente, une mise en garde (#728).
+
+  Le motif était recopié dix-neuf fois dans douze feuilles, avec deux jaunes
+  pour le même ton. Il vit ici, et `npm run listes` refuse un filet gauche
+  écrit ailleurs sans être nommé (scripts/jumelles/19-filets.mjs).
+
+  Ne sont posés ici que le filet et le fond — ce qui dit le ton. La marge,
+  le retrait et la taille du texte restent à la feuille qui place l'avis.
+
+  Cinq tons, par ce qu'ils disent :
+  - attention : à savoir avant de continuer, ou en cours ;
+  - erreur : quelque chose a échoué, et bloque ;
+  - neutre : c'est fait, ou c'est une précision ;
+  - discret : inhabituel sans être une panne ;
+  - echec : le discret quand il a vraiment échoué.
+*/
+.avis {
+  border-left: 4px solid var(--avis-bord);
+  background: var(--avis-fond);
+}
+
+.avis-attention {
+  --avis-bord: var(--attention-bord);
+  --avis-fond: var(--attention-fond);
+}
+
+.avis-erreur {
+  --avis-bord: var(--erreur-bord);
+  --avis-fond: var(--erreur-fond);
+}
+
+.avis-neutre {
+  --avis-bord: var(--encre);
+  --avis-fond: var(--gris-vert-clair);
+}
+
+.avis-discret {
+  --avis-bord: var(--encre-douce);
+  --avis-fond: var(--papier);
+}
+
+.avis-echec {
+  --avis-bord: var(--erreur-bord);
+  --avis-fond: var(--papier);
+}
+
 /* Un ton, pas une variante : ce qui détruit se dit à la brique de l'erreur.
    Les autres liens sont à l'encre, et le rouge du balisage ne veut plus dire
    « agir » (#733). */

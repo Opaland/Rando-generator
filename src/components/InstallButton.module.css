@@ -22,10 +22,4 @@
   font-size: var(--texte-secondaire);
   padding: var(--espace-3) var(--espace-4);
   border-radius: var(--rayon-md);
-  border-left: 4px solid var(--encre-douce);
-  background: var(--papier);
-}
-
-.issueEchec {
-  border-left-color: var(--erreur-bord);
 }
