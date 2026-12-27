@@ -98,7 +98,7 @@ export function BoutonEmporter({
     <div className={styles.bloc} data-testid="emporter-bloc">
       <button
         type="button"
-        className="btn-secondary"
+        className="btn-primary"
         data-testid="itinerary-detail-emporter"
         disabled={adresses.length === 0 || enCours || fini}
         onClick={() => {

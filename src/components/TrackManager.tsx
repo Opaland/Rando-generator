@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
+import { useMemo, useRef, useState, type DragEvent } from 'react'
 import { useAppStore } from '../store/appStore.ts'
-import { etoilesDeSortie } from '../core/affichage.ts'
+import { LEGENDE_DES_ETOILES, etoilesDeSortie } from '../core/affichage.ts'
+import { bilanDeLImport } from '../core/apresImport.ts'
 import { formatDenivele, formatKm, importProgressLabel } from '../lib/format.ts'
 import { outingLabel } from '../core/outing.ts'
 import { listerDeclarations } from '../core/declaratif.ts'
@@ -28,10 +29,15 @@ import { RecitDeSortie } from './RecitDeSortie.tsx'
 import styles from './TrackManager.module.css'
 import { dateAffichee } from '../core/valeurLue.ts'
 import { emprise, empriseDesNouvelles } from '../core/emprise.ts'
+import { BilanDImport } from './BilanDImport.tsx'
+import type { MatchResult } from '../core/matching.ts'
+import type { Track } from '../core/types.ts'
 
-const SUCCESS_TIMEOUT_MS = 4000
-
-export function TrackManager() {
+export function TrackManager({
+  onVoirLaProgression,
+}: {
+  onVoirLaProgression: () => void
+}) {
   const tracks = useAppStore((s) => s.tracks)
   const itineraires = useAppStore((s) => s.itineraries)
   const itinerairesPersos = useAppStore((s) => s.customItineraries)
@@ -49,20 +55,22 @@ export function TrackManager() {
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [dragOver, setDragOver] = useState(false)
   const [importing, setImporting] = useState(false)
-  const [successMsg, setSuccessMsg] = useState<string | null>(null)
+  // Ce que le dernier import a changé, et l'état qu'il décrit : une trace
+  // retirée, une autre zone ou un nouveau calcul le périment.
+  const [bilan, setBilan] = useState<{
+    phrase: string
+    chiffre: boolean
+    traces: Track[]
+    calcul: MatchResult | null
+  } | null>(null)
+  const matching = useAppStore((s) => s.matching)
+  const bilanAJour =
+    bilan && bilan.traces === tracks && bilan.calcul === matching ? bilan : null
   const [recherche, setRecherche] = useState('')
   const [tri, setTri] = useState<CritereTri>('date')
   // Les années dépliées à la main, par-dessus celle qui l'est par défaut.
   const [depliees, setDepliees] = useState<Record<string, boolean>>({})
   const [toutAfficher, setToutAfficher] = useState<Record<string, boolean>>({})
-  const successTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  useEffect(
-    () => () => {
-      if (successTimer.current) clearTimeout(successTimer.current)
-    },
-    [],
-  )
 
   // Une seule mesure de longueur par trace, et non une par rendu : sur huit
   // cents traces de dix mille points, le rendu recalculait huit millions de
@@ -92,28 +100,17 @@ export function TrackManager() {
 
   const runImport = async (files: File[]) => {
     setImporting(true)
-    setSuccessMsg(null)
-    // Compter les traces ajoutées, et non les fichiers moins les erreurs :
-    // une archive en contient plusieurs, un fichier peut être importé tout
-    // en signalant quelque chose, et un doublon n'est plus une erreur.
-    const avant = useAppStore.getState().tracks
+    setBilan(null)
+    const etatAvant = useAppStore.getState()
     await importGpxFiles(files)
     setImporting(false)
-    const apres = useAppStore.getState().tracks
-    const imported = apres.length - avant.length
+    const etat = useAppStore.getState()
     // Montrer ce qui vient d'arriver : la carte restait sur la zone, et la
     // trace y faisait quelques pixels (#743).
-    const cadre = empriseDesNouvelles(avant, apres)
-    if (cadre) useAppStore.getState().focusOnBounds(cadre)
-    if (imported > 0) {
-      setSuccessMsg(
-        imported === 1 ? '1 trace importée.' : `${imported} traces importées.`,
-      )
-      if (successTimer.current) clearTimeout(successTimer.current)
-      successTimer.current = setTimeout(() => {
-        setSuccessMsg(null)
-      }, SUCCESS_TIMEOUT_MS)
-    }
+    const cadre = empriseDesNouvelles(etatAvant.tracks, etat.tracks)
+    if (cadre) etat.focusOnBounds(cadre)
+    const fait = bilanDeLImport(etatAvant, etat)
+    setBilan(fait && { ...fait, traces: etat.tracks, calcul: etat.matching })
   }
 
   const onDrop = (event: DragEvent) => {
@@ -129,7 +126,7 @@ export function TrackManager() {
   return (
     <details className={styles.section} open>
       <summary className="acc-summary">
-        <h2 id="tracks-title" className={styles.title}>
+        <h2 id="tracks-title" className="titre-2">
           Mes traces
         </h2>
       </summary>
@@ -182,7 +179,7 @@ export function TrackManager() {
         <input
           ref={inputRef}
           type="file"
-          accept=".gpx,.fit,.tcx,.zip,application/gpx+xml,application/vnd.ant.fit,application/zip"
+          accept=".gpx,.fit,.tcx,.gz,.zip,application/gpx+xml,application/vnd.ant.fit,application/gzip,application/zip"
           multiple
           hidden
           data-testid="gpx-input"
@@ -208,15 +205,11 @@ export function TrackManager() {
         </p>
       )}
 
-      {successMsg && (
-        <p
-          className={`avis avis-neutre ${styles.success}`}
-          role="status"
-          aria-live="polite"
-          data-testid="gpx-import-success"
-        >
-          {successMsg}
-        </p>
+      {bilanAJour && (
+        <BilanDImport
+          texte={bilanAJour.phrase}
+          onVoirLaProgression={bilanAJour.chiffre ? onVoirLaProgression : null}
+        />
       )}
 
       <RetoursDImport />
@@ -392,7 +385,7 @@ export function TrackManager() {
       */}
       {declarations.length > 0 && (
         <section className={styles.declarations} data-testid="declarations">
-          <h3 className={styles.declarationsTitre}>
+          <h3 className={`titre-3 ${styles.declarationsTitre}`}>
             Déclarés sans trace ({declarations.length})
           </h3>
           <p className={styles.declarationsAide}>
@@ -537,6 +530,9 @@ function ItemTrace({
                   </p>
                 )
               })()}
+              <p className={styles.outingHint} data-testid="outing-etoiles-legende">
+                {LEGENDE_DES_ETOILES}
+              </p>
               <ul className={styles.outingList}>
                 {outingDetail.highlights.map((fait) => (
                   <li key={fait.itineraryId}>

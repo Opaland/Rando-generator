@@ -43,7 +43,7 @@ export function RouteDrawer() {
       }}
     >
       <header className={styles.header}>
-        <h3 className={styles.title}>Tracer un itinéraire</h3>
+        <h3 className={`titre-1 ${styles.title}`}>Tracer un itinéraire</h3>
         <button
           type="button"
           className="btn-icon-close"

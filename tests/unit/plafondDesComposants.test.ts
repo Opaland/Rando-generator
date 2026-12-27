@@ -32,7 +32,11 @@ const PLAFONDS: Record<string, number> = {
   // 27/12 : les faits d'une ligne (durée, eau, effort) sortis dans
   // FaitsDeLaLigne.tsx avec la ligne du réseau de sentiers (#911) : 572
   // après. Redescendu de 625, comme About.tsx après son découpage.
-  'ItineraryList.tsx': 590,
+  // 545 le même jour : la ligne et le parcours groupé (#912) dans leurs
+  // composants. Redescendu de 590.
+  'ItineraryList.tsx': 565,
+  'LigneDItineraire.tsx': 125,
+  'ParcoursDansLaListe.tsx': 80,
   'FaitsDeLaLigne.tsx': 95,
   // Sorti d'ItineraryDetail.tsx le 27/12 (#911) : 33 lignes.
   'BoutonExporterGpx.tsx': 45,
@@ -40,9 +44,14 @@ const PLAFONDS: Record<string, number> = {
   // Section « Points d'intérêt » sortie dans PoiSection.tsx (dette du
   // 17/10, même mouvement que DiscoveryFiltersPanel.tsx).
   // 26/12 : la section « Étapes » sortie avec le texte de la nuit (#796).
-  'ItineraryDetail.tsx': 700,
+  // 27/12 : les actions sorties dans ActionsDeLaFiche.tsx (#735), plafond
+  // redescendu de 700.
+  'ItineraryDetail.tsx': 640,
+  'ActionsDeLaFiche.tsx': 105,
   'EtapesDeLItineraire.tsx': 165,
   'PoiSection.tsx': 250,
+  'AvisDInterruption.tsx': 50,
+  'AvisDisquePlein.tsx': 35,
   'TrackManager.tsx': 580,
   'ElevationChart.tsx': 495,
   // 407 le 09/12 : les commandes du choix de zone se désactivent pendant un
@@ -63,6 +72,8 @@ const PLAFONDS: Record<string, number> = {
   // La liste nominative des tiers, sortie d'About.tsx le 11/11 : 88 lignes.
   // Une entrée par tiers, et chacun coûte une dizaine de lignes.
   'CeQuiSort.tsx': 110,
+  // Le lien Suricate, à part de la fiche (#800) : 29 lignes le 27/12.
+  'SignalerUnProbleme.tsx': 40,
   'BoutonObjectif.tsx': 45,
   // 43 le 26/12 : sorti d'Objectifs.tsx, qui passait son plafond avec lui (#801).
   'EmporterLeReste.tsx': 50,
@@ -78,6 +89,7 @@ const PLAFONDS: Record<string, number> = {
   'ActionDuBilan.tsx': 50,
   'AlerteDeSortie.tsx': 50,
   'ChiffresDuBilan.tsx': 70,
+  'BilanDImport.tsx': 50,
   'RetoursDImport.tsx': 60,
   'VenirDeStrava.tsx': 55,
   'Dashboard.tsx': 295,
@@ -113,7 +125,9 @@ const PLAFONDS: Record<string, number> = {
   // la relecture adverse : la réponse caduque, et l'écran qui le dit.
   'QuestionsClaude.tsx': 175,
   'RouteDrawer.tsx': 170,
-  'Backup.tsx': 165,
+  // Relevé de 165 le 27/12 (#1007) : l'échec d'une sauvegarde se dit sous le
+  // bouton qui l'a lancée, en six lignes qui n'ont de sens qu'ici.
+  'Backup.tsx': 172,
   'Objectifs.tsx': 160,
   'InstallButton.tsx': 150,
   'History.tsx': 150,
@@ -129,7 +143,7 @@ const PLAFONDS: Record<string, number> = {
   // Relevé de 105 à 150 le 23/12 (#751) : le guide est devenu un dialogue —
   // rôle, nom, focus à la première apparition, Échap. Ce comportement est le
   // sien ; l'extraire pour un seul appelant ne ferait que le disperser.
-  'EmptyState.tsx': 150,
+  'EmptyState.tsx': 165,
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,

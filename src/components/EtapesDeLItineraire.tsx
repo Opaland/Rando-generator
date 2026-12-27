@@ -67,7 +67,7 @@ export function EtapesDeLItineraire({
 
   return (
     <section className={styles.section} aria-labelledby="stages-title">
-              <h4 id="stages-title" className={styles.sectionTitle}>
+              <h4 id="stages-title" className={`titre-3 ${styles.sectionTitle}`}>
                 Étapes
               </h4>
               <p className={styles.hint} data-testid="etapes-explication">
