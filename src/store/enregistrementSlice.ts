@@ -221,7 +221,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       if (!ecrite) {
         if (avantLecture) {
           void enfiler(async () => {
-            if (await rangerApresCoup(trace, ports)) tampon.contient(0)
+            if (await rangerApresCoup(trace, ports)) tampon.contient(0, null)
           })
         } else if (ports.base()) {
           // Une promesse de reprise se vérifie avant de s'écrire (#1003).
@@ -312,7 +312,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         }
         if (ports.lire().enregistrement.etat !== 'repos') return
         // Ce qui a été relu est exactement ce qui est sur le disque.
-        tampon.contient(repris.points.length)
+        tampon.contient(repris.points.length, repris.demarreA)
         ports.poser({ enregistrement: repris, sortieReprise: true })
         file.relacher()
         await tampon.ecrireEntete(repris)

@@ -17,6 +17,7 @@ export function AlerteDeSortie() {
   const enregistree = useAppStore(
     (s) =>
       s.enregistrement.etat !== 'repos' &&
+      s.db !== null &&
       !s.disqueRefuse &&
       !parleDeLaPrecedente(s.sortieErreur),
   )

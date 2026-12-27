@@ -18,8 +18,8 @@ export const MESSAGE_SORTIE_NON_RANGEE =
 /** Quand le tampon non plus n'a pas pu tout garder : rien à promettre (#1003). */
 export const MESSAGE_SORTIE_SANS_COPIE =
   'La sortie n’a pas pu être enregistrée sur l’appareil (stockage plein ou ' +
-  'indisponible). Elle disparaîtra à la fermeture de Sentiers : exportez-la ' +
-  'en GPX, dans « Mes traces », avant de fermer.'
+  'indisponible). Elle disparaîtra, au moins en partie, à la fermeture de ' +
+  'Sentiers : exportez-la en GPX, dans « Mes traces », avant de fermer.'
 
 export const messageNonRangee = (gardee: boolean): string =>
   gardee ? MESSAGE_SORTIE_NON_RANGEE : MESSAGE_SORTIE_SANS_COPIE

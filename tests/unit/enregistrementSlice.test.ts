@@ -891,4 +891,63 @@ describe('le disque refuse la sortie en cours (#1003)', () => {
     await relancer()
     expect(etat.enregistrement.points).toHaveLength(4)
   })
+
+  /*
+    Une autre sortie démarrée puis finie pendant que la première se range :
+    `garder` se croyait encore chez lui, et ajoutait au tampon des points qui
+    n'étaient pas de la même marche.
+  */
+  it.each(['abandonnée', 'terminée'])(
+    'ne mêle pas une sortie à la suivante, déjà %s',
+    async (issue) => {
+      await marcher(4)
+      let ecrire: (ecrite: boolean) => void = () => undefined
+      rangement = () =>
+        new Promise((r) => {
+          ecrire = r
+        })
+      const fin = tranche.actions.terminerSortie()
+      const refuserLaPremiere = ecrire
+
+      rangement = () => Promise.resolve(false)
+      horloge = T0 + 100_000
+      tranche.actions.demarrerSortie()
+      for (const i of [101, 102]) {
+        horloge = T0 + i * 1000
+        tranche.surPosition(position(i))
+      }
+      if (issue === 'abandonnée') await tranche.actions.abandonnerSortie()
+      else await tranche.actions.terminerSortie()
+
+      refuserLaPremiere(false)
+      await fin
+      await tranche.ecrituresTerminees()
+      expect(await base.compterPointsEnregistres()).toBe(issue === 'abandonnée' ? 0 : 2)
+      expect(etat.sortieErreur).toMatch(/exportez-la en GPX/)
+    },
+  )
+
+  it('n’écrit pas une sortie par-dessus celle que le disque a refusé d’effacer', async () => {
+    await marcher(3)
+    let refuse = true
+    const vraie = base
+    base = {
+      ...vraie,
+      effacerEnregistrement: () =>
+        refuse
+          ? Promise.reject(new Error('quota dépassé (test)'))
+          : vraie.effacerEnregistrement(),
+    }
+    await tranche.actions.terminerSortie()
+    tranche.actions.demarrerSortie()
+    await tranche.ecrituresTerminees()
+    expect(etat.disqueRefuse).toBe(true)
+
+    refuse = false
+    horloge = T0 + 60_000
+    tranche.surPosition(position(60))
+    await tranche.ecrituresTerminees()
+    expect(etat.disqueRefuse).toBe(false)
+    expect(await vraie.compterPointsEnregistres()).toBe(1)
+  })
 })

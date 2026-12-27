@@ -21,7 +21,7 @@ export interface TamponDeSortie {
    */
   garder: (e: Enregistrement, seulementSi: () => boolean) => Promise<boolean>
   /** Ce que le disque contient, quand c'est un autre qui vient de le savoir. */
-  contient: (points: number) => void
+  contient: (points: number, sortie: number | null) => void
 }
 
 /** La sortie en cours, sur le disque : son en-tête et ses points. */
@@ -46,10 +46,31 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
   let pointsEcrits: number | null = null
   /** L'en-tête que le disque a refusé : sans lui, les points ne se relisent pas. */
   let enteteDue: Enregistrement | null = null
+  /** Le disque a refusé d'effacer : ses points sont ceux d'une autre sortie. */
+  let effacementDu = false
+  /**
+   * L'instant de départ de la sortie que le disque contient. Une autre a pu
+   * démarrer puis finir pendant qu'on rangeait la première : sans ce repère,
+   * `garder` ajoutait les points de l'une à ceux de l'autre.
+   */
+  let sortieGardee: number | null = null
+
+  async function solder(base: SentiersDb): Promise<void> {
+    if (effacementDu) {
+      await base.effacerEnregistrement()
+      effacementDu = false
+      pointsEcrits = 0
+      sortieGardee = null
+    }
+    if (enteteDue) {
+      await base.ecrireEntete(entete(enteteDue, ports.maintenant()))
+      sortieGardee = enteteDue.demarreA
+      enteteDue = null
+    }
+  }
 
   async function rattraper(base: SentiersDb, e: Enregistrement): Promise<void> {
-    if (enteteDue) await base.ecrireEntete(entete(enteteDue, ports.maintenant()))
-    enteteDue = null
+    await solder(base)
     pointsEcrits ??= await base.compterPointsEnregistres()
     const aEcrire = pointsAEcrire(e, pointsEcrits)
     await base.ajouterPointsEnregistres(aEcrire)
@@ -63,8 +84,7 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
         if (!base) return
         enteteDue = e
         try {
-          await base.ecrireEntete(entete(e, ports.maintenant()))
-          enteteDue = null
+          await solder(base)
         } catch {
           ports.dire(true)
         }
@@ -90,9 +110,13 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
       ports.enfiler(async () => {
         const base = ports.base()
         if (!base || !seulementSi()) return
-        await base.effacerEnregistrement()
-        pointsEcrits = 0
+        effacementDu = true
         enteteDue = null
+        try {
+          await solder(base)
+        } catch {
+          ports.dire(true)
+        }
       }),
 
     async garder(e, seulementSi) {
@@ -100,6 +124,7 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
       await ports.enfiler(async () => {
         const base = ports.base()
         if (!base || !seulementSi()) return
+        if ((enteteDue?.demarreA ?? sortieGardee) !== e.demarreA) return
         try {
           await rattraper(base, e)
           entiere = true
@@ -110,8 +135,9 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
       return entiere
     },
 
-    contient(points) {
+    contient(points, sortie) {
       pointsEcrits = points
+      sortieGardee = sortie
     },
   }
 }

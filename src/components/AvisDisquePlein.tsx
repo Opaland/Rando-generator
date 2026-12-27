@@ -1,3 +1,4 @@
+import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useAppStore } from '../store/appStore.ts'
 import styles from './Enregistreur.module.css'
 
@@ -8,9 +9,10 @@ import styles from './Enregistreur.module.css'
  */
 export function AvisDisquePlein() {
   const refuse = useAppStore((s) => s.disqueRefuse)
+  const ref = useDefilerVersAlerte<HTMLParagraphElement>(refuse, 'disque')
   if (!refuse) return null
   return (
-    <p className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-disque-plein">
+    <p ref={ref} className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-disque-plein">
       Stockage plein ou indisponible : la suite n’est plus enregistrée sur
       l’appareil. Gardez Sentiers ouvert et libérez de la place.
     </p>
