@@ -3,13 +3,6 @@
   gap: var(--espace-5);
 }
 
-.title {
-  font-size: var(--texte-titre);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--encre-douce);
-}
-
 /*
   Deux colonnes tant qu'elles ont de quoi tenir, une seule sinon.
 
@@ -155,10 +148,6 @@
   /* `-var(…)` n'est pas une valeur : la déclaration entière tombait, marge
      calculée 0 (trouvé par Inès le 22/10, #585). */
   margin: var(--espace-2) 0 calc(-1 * var(--espace-2));
-  font-size: var(--texte-appui);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--encre-douce);
 }
 
 .featured {
@@ -208,8 +197,6 @@
 .waiting {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  border-left: 4px solid var(--jaune-pr);
-  background: var(--attention-fond);
   font-size: var(--texte-courant);
   display: flex;
   align-items: center;
@@ -262,8 +249,6 @@
 .error {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  border-left: 4px solid var(--erreur-bord);
-  background: var(--erreur-fond);
   font-size: var(--texte-courant);
 }
 

@@ -69,13 +69,13 @@ export function Settings() {
         <h2
           id="settings-title"
           data-testid="settings-title"
-          className={styles.title}
+          className="titre-2"
         >
           Précision de suivi GPS
         </h2>
       </summary>
       <fieldset className={styles.fieldset}>
-        <legend className={styles.legend}>
+        <legend className={`titre-3 ${styles.legend}`}>
           Quand compter un sentier comme parcouru
         </legend>
         <div className={styles.niveaux} data-testid="tolerance-niveaux">
@@ -106,7 +106,7 @@ export function Settings() {
           rideau — et c'est le seul endroit qui dit la vérité quand une
           sauvegarde ancienne porte une valeur intermédiaire. */}
       <details className={styles.detail}>
-        <summary className={styles.detailTitre} data-testid="tolerance-detail">
+        <summary className={`titre-3 ${styles.detailTitre}`} data-testid="tolerance-detail">
           {niveauActuel === null
             ? `Réglage personnalisé : ${String(shown)} m`
             : `La distance exacte : ${String(shown)} m`}
@@ -137,7 +137,7 @@ export function Settings() {
       </details>
 
       <fieldset className={styles.fieldset}>
-        <legend className={styles.legend}>Seuil « bouclé »</legend>
+        <legend className={`titre-3 ${styles.legend}`}>Seuil « bouclé »</legend>
         <div className={styles.choices} data-testid="completion-choices">
           {COMPLETION_CHOICES.map((seuil) => (
             <label key={seuil} className={styles.choice}>

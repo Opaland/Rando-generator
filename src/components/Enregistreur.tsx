@@ -8,6 +8,7 @@ import {
 import { formatChrono, formatDistance } from '../lib/format.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
 import { AlerteDeSortie } from './AlerteDeSortie.tsx'
+import { EcranTenu } from './EcranTenu.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import styles from './Enregistreur.module.css'
 
@@ -66,7 +67,7 @@ export function Enregistreur() {
 
   return (
     <section className={styles.section} data-testid="enregistreur">
-      <h2 className={styles.titre}>Enregistrer une sortie</h2>
+      <h2 className="titre-2">Enregistrer une sortie</h2>
 
       {sortieErreur !== null && (
         <AlerteDeSortie message={sortieErreur} auRepos={auRepos} />
@@ -98,7 +99,7 @@ export function Enregistreur() {
       ) : (
         <>
           {sortieReprise && (
-            <p className={styles.reprise} role="status" data-testid="sortie-reprise">
+            <p className={`avis avis-discret ${styles.reprise}`} role="status" data-testid="sortie-reprise">
               Sortie retrouvée. Elle est <strong>en pause</strong> : l’appli
               s’est arrêtée en cours de route et personne ne sait ce qui s’est
               passé depuis. Reprenez si vous marchez toujours.
@@ -111,11 +112,6 @@ export function Enregistreur() {
               <dd data-testid="sortie-distance">
                 {formatDistance(chiffres.distanceMetres)}
               </dd>
-              {pourquoi.distance !== null && (
-                <dd className={styles.pourquoi} data-testid="sortie-distance-pourquoi">
-                  {pourquoi.distance}
-                </dd>
-              )}
             </div>
             <div className={styles.chiffre}>
               <dt>Durée</dt>
@@ -130,13 +126,21 @@ export function Enregistreur() {
                   ? '—'
                   : `${String(Math.round(chiffres.deniveleMetres))} m`}
               </dd>
-              {pourquoi.denivele !== null && (
-                <dd className={styles.pourquoi} data-testid="sortie-denivele-pourquoi">
-                  {pourquoi.denivele}
-                </dd>
-              )}
             </div>
           </dl>
+          {/* Sous les trois chiffres, en pleine largeur : dans sa colonne de
+              110 px, la phrase prenait sept lignes (#978). */}
+          {pourquoi.distance !== null && (
+            <p className={styles.aide} data-testid="sortie-distance-pourquoi">
+              {pourquoi.distance}
+            </p>
+          )}
+          {pourquoi.denivele !== null && (
+            <p className={styles.aide} data-testid="sortie-denivele-pourquoi">
+              {pourquoi.denivele}
+            </p>
+          )}
+          {enMarche && <EcranTenu />}
           {chiffres.points === 0 && (
             <p className={styles.aide} data-testid="sortie-attente">
               En attente de la première position…
@@ -160,7 +164,7 @@ export function Enregistreur() {
             {actions.includes('suspendre') && (
               <button
                 type="button"
-                className={styles.action}
+                className={`btn-secondary ${styles.action}`}
                 data-testid="sortie-pause"
                 onClick={() => {
                   suspendreSortie()
@@ -172,7 +176,7 @@ export function Enregistreur() {
             {actions.includes('reprendre') && (
               <button
                 type="button"
-                className={styles.action}
+                className={`btn-secondary ${styles.action}`}
                 data-testid="sortie-reprendre"
                 onClick={() => {
                   poursuivreSortie()

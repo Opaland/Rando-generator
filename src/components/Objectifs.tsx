@@ -41,7 +41,7 @@ export function Objectifs() {
   return (
     <details className={styles.section} data-testid="objectifs" open>
       <summary className="acc-summary">
-        <h2 id="objectifs-title" className={styles.title}>
+        <h2 id="objectifs-title" className="titre-2">
           Mes objectifs
         </h2>
       </summary>
