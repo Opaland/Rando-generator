@@ -123,7 +123,7 @@ export function ZonePicker() {
             setOuvert(!deplie)
           }}
         >
-          <h2 id="zone-title" className={styles.title}>
+          <h2 id="zone-title" className="titre-2">
             Zone
             {zoneLabel && (
               <span className={styles.zoneActiveName}> · {zoneLabel}</span>
@@ -262,7 +262,7 @@ export function ZonePicker() {
       >
         {GROUPES.map((groupe) => (
           <Fragment key={groupe.id}>
-            <p className={styles.groupTitle} id={`${groupe.id}-title`}>
+            <p className={`titre-3 ${styles.groupTitle}`} id={`${groupe.id}-title`}>
               {groupe.titre}
             </p>
             <div
@@ -287,7 +287,7 @@ export function ZonePicker() {
           </Fragment>
         ))}
 
-        <p className={styles.groupTitle} id="featured-title">
+        <p className={`titre-3 ${styles.groupTitle}`} id="featured-title">
           Grands itinéraires
         </p>
         <div

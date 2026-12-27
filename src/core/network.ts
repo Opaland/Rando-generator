@@ -69,3 +69,15 @@ export const PHRASE_RESEAU_DE_SENTIERS =
   'Un réseau de sentiers balisés, fait de tronçons qui vont d’un poteau à ' +
   'l’autre : il n’a ni début ni fin. Ni durée, ni étapes, ni profil — ' +
   'seulement ce que vous en avez parcouru.'
+
+/**
+ * Peut-on signaler un balisage sur cet itinéraire (#800) ?
+ *
+ * Pas sur un réseau de sentiers, qui n'est pas un sentier ; pas sans balisage
+ * constaté (`INCONNU`, #284) ; pas sur un tracé `PERSO` — importé ou dessiné,
+ * il suit peut-être un chemin balisé, mais Sentiers ne sait pas lequel nommer.
+ */
+export function seSignale(itineraire: Pick<Itinerary, 'network' | 'forme'>): boolean {
+  const { network } = itineraire
+  return network !== 'PERSO' && network !== 'INCONNU' && !estUnReseauDeSentiers(itineraire)
+}

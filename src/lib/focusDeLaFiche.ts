@@ -29,10 +29,14 @@ export function useFocusDeLaFiche(
     toujours le focus à la liste.
   */
   const dernierFocus = useRef<HTMLElement | null>(null)
+  // La ligne d'où l'on est parti : un tronçon partagé en a une par parcours
+  // (#912), et chercher par identifiant rendrait toujours la première.
+  const derniereLigne = useRef<HTMLElement | null>(null)
   useEffect(() => {
     const noter = (evenement: FocusEvent) => {
       if (precedente.current === null && evenement.target instanceof HTMLElement) {
         dernierFocus.current = evenement.target
+        if (evenement.target.dataset.itineraire) derniereLigne.current = evenement.target
       }
     }
     document.addEventListener('focusin', noter)
@@ -59,12 +63,16 @@ export function useFocusDeLaFiche(
         focus tombait sur la ligne de la liste alors que le lien était là
         une demi-seconde plus tard.
       */
+      const ligne = derniereLigne.current
       const cadre = requestAnimationFrame(() => {
         const nom = origine?.dataset.testid
         const cible =
           (origine?.isConnected === true ? origine : null) ??
           (nom
             ? document.querySelector<HTMLElement>(`[data-testid="${nom}"]`)
+            : null) ??
+          (ligne?.isConnected === true && ligne.dataset.itineraire === String(avant)
+            ? ligne
             : null) ??
           document.querySelector<HTMLElement>(
             `[data-itineraire="${String(avant)}"]`,

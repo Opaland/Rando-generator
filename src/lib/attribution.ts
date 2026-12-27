@@ -393,10 +393,15 @@ function entreParentheses(credit: Credit): string {
   return credit.licence === undefined ? '' : ` (${credit.licence})`
 }
 
-/** Un crédit en HTML, le nom du producteur cliquable. */
+/**
+ * Un crédit en HTML, le nom du producteur cliquable.
+ *
+ * Dans un nouvel onglet (#864) : le crédit est posé sur la carte, un doigt qui
+ * vise un sentier y tombe, et quitter la page arrête la sortie en cours.
+ */
 function enHtml(credit: Credit): string {
   const devant = credit.devant ?? ''
-  return `${credit.quoi} © ${devant}<a href="${credit.lien}">${credit.qui}</a>${entreParentheses(credit)}`
+  return `${credit.quoi} © ${devant}<a href="${credit.lien}" target="_blank" rel="noreferrer">${credit.qui}</a>${entreParentheses(credit)}`
 }
 
 /** Le même crédit en texte nu — pour un canevas, ou pour du papier. */
