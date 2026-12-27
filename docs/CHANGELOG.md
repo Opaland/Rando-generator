@@ -85,6 +85,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
+  elle est rangée avec les autres, et l'application le dit (#1000).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
   boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,

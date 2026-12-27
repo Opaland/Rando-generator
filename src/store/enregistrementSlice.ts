@@ -17,6 +17,8 @@ import { versTrace } from '../core/sortieEnCours.ts'
 import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../core/geolocation.ts'
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
+import { creerFileDEcriture } from './fileDEcriture.ts'
+import { rangerLInterrompue } from './sortieInterrompue.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
 
 /**
@@ -92,8 +94,10 @@ export interface TrancheSortie {
   /** Branché sur la veille partagée par le store. */
   surPosition: (position: GeolocationPosition) => void
   surErreurGeo: (erreur: GeolocationPositionError) => void
-  /** Au démarrage : retrouve une sortie que personne n'a terminée. */
-  reprendreAuDemarrage: (base: SentiersDb) => Promise<void>
+  /** Avant d'ouvrir la base : personne n'a encore relu le tampon (#1000). */
+  attendreLeTampon: () => void
+  /** Retrouve une sortie que personne n'a terminée ; `null` sans stockage. */
+  reprendreAuDemarrage: (base: SentiersDb | null) => Promise<void>
   /** Attend que les écritures en attente soient allées au disque. */
   ecrituresTerminees: () => Promise<void>
 }
@@ -116,25 +120,10 @@ export const MESSAGE_SORTIE_NON_RANGEE =
 export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
   const maintenant = ports.maintenant ?? (() => Date.now())
 
-  /**
-   * Toutes les écritures de la sortie passent par ici, dans l'ordre.
-   *
-   * Elles ne peuvent pas se chevaucher, et ce n'est pas une précaution
-   * théorique : la première version effaçait l'ancien tampon **en
-   * parallèle** des premières positions, et l'effacement gagnait la course.
-   * Une sortie démarrée puis rechargée revenait vide — mesuré, quatre
-   * points écrits, zéro relu. Le défaut ne se voyait qu'au rechargement,
-   * c'est-à-dire au seul moment qui compte.
-   */
-  let chaine: Promise<void> = Promise.resolve()
-
-  function enfiler(tache: () => Promise<void>): Promise<void> {
-    const suivante = chaine.then(tache, tache).catch(() => {
-      // Une écriture ratée — quota, base fermée — ne bloque pas les suivantes.
-    })
-    chaine = suivante
-    return suivante
-  }
+  const file = creerFileDEcriture()
+  const { enfiler } = file
+  /** Une sortie a démarré pendant que les écritures étaient retenues. */
+  let demarreeAvantLecture = false
 
   /**
    * Combien de points de la sortie en cours sont déjà sur le disque.
@@ -213,6 +202,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       // quelques secondes. Sans cela, une vraie trace allait se ranger à
       // côté de trois sorties fictives, dans le même pourcentage.
       ports.quitterDemonstration()
+      demarreeAvantLecture = file.retenue()
       const debut = demarrerEnregistrement(enregistreurVide(), maintenant())
       ports.poser({
         enregistrement: debut,
@@ -300,6 +290,8 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
   return {
     actions,
 
+    attendreLeTampon: file.retenir,
+
     surPosition(position) {
       const enCours = ports.lire().enregistrement
       // Pas de garde sur l'état ici : `ajouterPoint` refuse déjà tout ce
@@ -343,27 +335,35 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
      *
      * Elle ne s'impose qu'à un enregistreur au repos : si la personne a déjà
      * démarré une sortie pendant que la base s'ouvrait, c'est la sienne qui
-     * compte — la même course que sur les réglages, réglée de la même façon.
+     * compte. L'interrompue n'est pas jetée pour autant : elle est rangée.
      */
     async reprendreAuDemarrage(base) {
       try {
-        const tete = await base.lireEntete()
-        if (!tete) return
+        const tete = await base?.lireEntete()
+        if (!base || !tete) return
         const repris = reprendreApresInterruption(
           tete,
           await base.lirePointsEnregistres(),
         )
         if (!repris) return
+        if (demarreeAvantLecture) {
+          await rangerLInterrompue(repris, ports, maintenant())
+          return
+        }
         if (ports.lire().enregistrement.etat !== 'repos') return
         // Ce qui a été relu est exactement ce qui est sur le disque.
         pointsEcrits = repris.points.length
         ports.poser({ enregistrement: repris, sortieReprise: true })
+        file.relacher()
         await ecrireEntete(repris)
       } catch {
         // Un tampon illisible ne doit pas empêcher l'application d'ouvrir.
+      } finally {
+        file.relacher()
+        demarreeAvantLecture = false
       }
     },
 
-    ecrituresTerminees: () => chaine,
+    ecrituresTerminees: file.terminees,
   }
 }

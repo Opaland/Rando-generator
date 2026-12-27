@@ -7,6 +7,10 @@ import {
   type PortsSortie,
   type TrancheSortie,
 } from '../../src/store/enregistrementSlice.ts'
+import {
+  MESSAGE_ANCIENNE_NON_RANGEE,
+  MESSAGE_ANCIENNE_RANGEE,
+} from '../../src/store/sortieInterrompue.ts'
 import { openSentiersDb, type SentiersDb } from '../../src/db/database.ts'
 import { entete } from '../../src/core/reprise.ts'
 import { enregistreurVide } from '../../src/core/recorder.ts'
@@ -721,6 +725,66 @@ describe('la reprise au démarrage', () => {
     } as unknown as SentiersDb
     await expect(tranche.reprendreAuDemarrage(cassee)).resolves.toBeUndefined()
     expect(etat.enregistrement.etat).toBe('repos')
+  })
+})
+
+describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () => {
+  /** Une application rouverte après que le système l'a fermée en marche. */
+  async function rouvrir(): Promise<TrancheSortie> {
+    await marcher(4)
+    etat = etatSortieInitial()
+    const apres = creerTrancheSortie(ports())
+    apres.attendreLeTampon()
+    horloge = T0 + 60_000
+    return apres
+  }
+
+  it('range l’ancienne avec les autres au lieu de l’effacer, et le dit', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect(rangees.map((t) => t.points.length)).toEqual([4])
+    expect(etat.enregistrement.etat).toBe('enregistrement')
+    expect(etat.sortieReprise).toBe(false)
+    expect(etat.sortieErreur).toBe(MESSAGE_ANCIENNE_RANGEE)
+  })
+
+  it('écrit la nouvelle depuis son premier point', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    for (let i = 100; i < 102; i++) apres.surPosition(position(i))
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    const enBase = await base.lirePointsEnregistres()
+    expect(enBase.map((p) => p.instant)).toEqual([T0 + 100_000, T0 + 101_000])
+    expect((await base.lireEntete())?.demarreA).toBe(T0 + 60_000)
+  })
+
+  it('ne la repropose pas par-dessus une sortie démarrée puis terminée', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    const fini = apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await fini
+    expect(rangees.map((t) => t.points.length)).toEqual([4])
+    expect(etat.enregistrement.etat).toBe('repos')
+  })
+
+  it('dit quand l’ancienne n’a pas pu être écrite', async () => {
+    const apres = await rouvrir()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(base)
+    expect(etat.sortieErreur).toBe(MESSAGE_ANCIENNE_NON_RANGEE)
+  })
+
+  it('n’attend pas pour toujours quand il n’y a pas de base', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(null)
+    await apres.ecrituresTerminees()
+    expect(etat.enregistrement.etat).toBe('enregistrement')
   })
 })
 
