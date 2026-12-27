@@ -188,7 +188,12 @@ test("une sortie abandonnée ne laisse aucune trace", async ({ page }) => {
   // que le jour où la distance s'est mise à s'afficher en mètres.
   await expect(page.getByTestId("sortie-distance")).not.toHaveText("0 m");
 
+  // Un appui à côté de « Terminer » jetait des heures de marche (#999).
   await page.getByTestId("sortie-abandonner").click();
+  await expect(page.getByTestId("sortie-distance")).not.toHaveText("0 m");
+  await expect.poll(() => pointsEnBase(page), { timeout: 10_000 }).toBeGreaterThan(0);
+
+  await page.getByTestId("sortie-abandonner-confirm").click();
   await expect(page.getByTestId("sortie-demarrer")).toBeVisible();
   await page.waitForTimeout(500);
   await expect(page.getByTestId("tracks-empty")).toBeVisible();
