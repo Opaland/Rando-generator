@@ -8,6 +8,7 @@ import {
 import { formatChrono, formatDistance } from '../lib/format.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
 import { AlerteDeSortie } from './AlerteDeSortie.tsx'
+import { EcranTenu } from './EcranTenu.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import styles from './Enregistreur.module.css'
 
@@ -137,6 +138,7 @@ export function Enregistreur() {
               )}
             </div>
           </dl>
+          {enMarche && <EcranTenu />}
           {chiffres.points === 0 && (
             <p className={styles.aide} data-testid="sortie-attente">
               En attente de la première position…
