@@ -347,6 +347,16 @@ async function reseauPuisCache(request, cacheName, secours) {
     noterSecours(false)
     return reponse
   })
+  return reponseOuCopie(
+    demande,
+    async () =>
+      (await cache.match(request, OPTIONS_MATCH)) ??
+      (secours && (await cache.match(secours, OPTIONS_MATCH))),
+  )
+}
+
+/** La réponse du réseau, ou la copie s'il échoue ou se tait trop longtemps. */
+async function reponseOuCopie(demande, trouverCopie) {
   let minuteur
   const tropLong = new Promise((resoudre) => {
     minuteur = setTimeout(resoudre, DELAI_RESEAU_MS)
@@ -358,17 +368,15 @@ async function reseauPuisCache(request, cacheName, secours) {
   clearTimeout(minuteur)
   if (reponse) return reponse
 
-  const enCache =
-    (await cache.match(request, OPTIONS_MATCH)) ??
-    (secours && (await cache.match(secours, OPTIONS_MATCH)))
-  if (!enCache) {
+  const copie = await trouverCopie()
+  if (!copie) {
     if (erreur) throw erreur
     return demande
   }
   // La réponse peut encore venir, ou échouer : plus personne ne l'attend.
   demande.catch(() => undefined)
   noterSecours(true)
-  return enCache
+  return copie
 }
 
 /**
@@ -449,17 +457,10 @@ self.addEventListener('fetch', (event) => {
 
 /** Réseau d'abord, puis ce qu'on avait emporté — et rien de plus. */
 async function reseauPuisTerrain(request) {
-  try {
-    return await fetch(request)
-  } catch (erreur) {
+  return reponseOuCopie(fetch(request), async () => {
     const cache = await caches.open(CACHE_TERRAIN)
-    const emporte = await cache.match(request, OPTIONS_MATCH)
-    if (emporte) {
-      noterSecours(true)
-      return emporte
-    }
-    throw erreur
-  }
+    return cache.match(request, OPTIONS_MATCH)
+  })
 }
 
 /*

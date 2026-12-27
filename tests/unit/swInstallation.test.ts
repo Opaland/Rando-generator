@@ -269,6 +269,16 @@ describe('un réseau qui se dit présent et ne répond pas', () => {
     expect(await script).toBe('index-v1.js@v1')
   })
 
+  it('rend le profil d’une randonnée emportée, au lieu de l’attendre sans fin', async () => {
+    const { nav, v1 } = await installee()
+    const profil = 'https://data.geopf.fr/altimetrie/1.0/profil.json'
+    const terrain = await nav.caches.open('sentiers-v1-terrain')
+    await terrain.put({ url: profil }, reponse('emporté'))
+    const demande = v1.demander(profil)
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(await demande).toBe('emporté')
+  })
+
   it('attend la réponse quand il n’y a rien de gardé', async () => {
     const { nav, v1 } = await installee()
     const demande = v1.demander('./data/inconnu.json')
