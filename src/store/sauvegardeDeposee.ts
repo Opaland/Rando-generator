@@ -33,7 +33,7 @@ export async function tracesDuDepot(
     }
     const dit = await deps.restaurer(fichier)
     if (dit === null) continue
-    const avis = `${fichier.name} est une sauvegarde de Sentiers, restaurée ici. ${dit}`
+    const avis = `${fichier.name} : sauvegarde de Sentiers. ${dit}`
     deps.set((e: EtatImport) => ({
       importAvis: [...new Set([...e.importAvis, avis])],
     }))

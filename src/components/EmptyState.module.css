@@ -134,15 +134,6 @@
   cursor: default;
 }
 
-.restaurer {
-  margin: 0;
-}
-
-.refus {
-  margin: 0;
-  padding: var(--espace-4) var(--espace-5);
-}
-
 .demoAide {
   margin: 0;
   font-size: var(--texte-appui);

@@ -27,8 +27,7 @@ import { useContoursDeZone } from '../lib/useContoursDeZone.ts'
 import { RecitDeSortie } from './RecitDeSortie.tsx'
 import styles from './TrackManager.module.css'
 import { dateAffichee } from '../core/valeurLue.ts'
-import { emprise } from '../core/emprise.ts'
-import { importerEtCadrer } from '../lib/importerEtCadrer.ts'
+import { emprise, empriseDesNouvelles } from '../core/emprise.ts'
 
 const SUCCESS_TIMEOUT_MS = 4000
 
@@ -38,6 +37,7 @@ export function TrackManager() {
   const itinerairesPersos = useAppStore((s) => s.customItineraries)
   const parcoursDeclares = useAppStore((s) => s.parcoursDeclares)
   const retirerParcoursDeclare = useAppStore((s) => s.retirerParcoursDeclare)
+  const importGpxFiles = useAppStore((s) => s.importGpxFiles)
   const importProgress = useAppStore((s) => s.importProgress)
   const outingDetail = useAppStore((s) => s.outingDetail)
   const toggleOutingDetail = useAppStore((s) => s.toggleOutingDetail)
@@ -93,8 +93,18 @@ export function TrackManager() {
   const runImport = async (files: File[]) => {
     setImporting(true)
     setSuccessMsg(null)
-    const imported = await importerEtCadrer(files)
+    // Compter les traces ajoutées, et non les fichiers moins les erreurs :
+    // une archive en contient plusieurs, un fichier peut être importé tout
+    // en signalant quelque chose, et un doublon n'est plus une erreur.
+    const avant = useAppStore.getState().tracks
+    await importGpxFiles(files)
     setImporting(false)
+    const apres = useAppStore.getState().tracks
+    const imported = apres.length - avant.length
+    // Montrer ce qui vient d'arriver : la carte restait sur la zone, et la
+    // trace y faisait quelques pixels (#743).
+    const cadre = empriseDesNouvelles(avant, apres)
+    if (cadre) useAppStore.getState().focusOnBounds(cadre)
     if (imported > 0) {
       setSuccessMsg(
         imported === 1 ? '1 trace importée.' : `${imported} traces importées.`,
@@ -173,7 +183,7 @@ export function TrackManager() {
         <input
           ref={inputRef}
           type="file"
-          accept=".gpx,.fit,.tcx,.zip,.json,.gz,application/gpx+xml,application/vnd.ant.fit,application/zip,application/gzip,application/json"
+          accept=".gpx,.fit,.tcx,.gz,.zip,.json,application/gpx+xml,application/vnd.ant.fit,application/gzip,application/zip,application/json"
           multiple
           hidden
           data-testid="gpx-input"
