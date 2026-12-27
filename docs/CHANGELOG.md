@@ -88,6 +88,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Les liens du crédit de la carte s'ouvrent dans un nouvel onglet : un doigt
+  à côté d'un sentier quittait Sentiers, et arrêtait la sortie en cours (#864).
 - « Abandonner » une sortie demande confirmation : un seul appui jetait
   des heures de marche (#999).
 - Un fichier déposé pendant l'ouverture de Sentiers ne s'affiche et ne compte
