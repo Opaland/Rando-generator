@@ -221,6 +221,15 @@ describe('exporterSauvegarde', () => {
     expect(etat().sauvegardeErreur).toBeNull()
   })
 
+  it('dit aussi sous « Sauvegarde » qu’un fichier ne se lit pas (#1039)', async () => {
+    const { deps, etat, erreurs } = banc()
+    await trancheSauvegarde(deps).importerSauvegarde(
+      new File(['pas une sauvegarde'], 'abime.json.gz'),
+    )
+    expect(etat().sauvegardeErreur).toContain('abime.json.gz')
+    expect(erreurs).toEqual([etat().sauvegardeErreur])
+  })
+
   it('sort de la démonstration avant de lire quoi que ce soit', async () => {
     /*
       L'ordre est le test. Exporter en démonstration rapporterait des sorties
@@ -279,7 +288,10 @@ describe('importerSauvegarde', () => {
     expect(erreurs).toHaveLength(1)
     expect(erreurs[0]).toContain('oups.gz')
     // Et rien n'a été écrit : un fichier illisible ne touche pas aux données.
-    expect(ecrits).toHaveLength(0)
+    const cles = ecrits.flatMap((e) => Object.keys(e))
+    expect(cles).not.toContain('tracks')
+    expect(cles).not.toContain('customItineraries')
+    expect(cles).not.toContain('parcoursDeclares')
   })
 
   it('ajoute ce qui manque sans toucher à ce qui est là', async () => {

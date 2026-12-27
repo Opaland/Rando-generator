@@ -114,6 +114,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous
+  les onglets, et un fichier illisible se dit sous les boutons (#1039).
 - Au téléphone, l'itinéraire choisi se cadre sur la carte que la feuille,
   une fois repliée, laisse libre (revue de passage du 27/12).
 - Au téléphone, le bouton ▶ de la carte dit « Démarrer » (#738).
