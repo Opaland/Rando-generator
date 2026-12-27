@@ -143,14 +143,18 @@ function App() {
   const grosTexte = useAppStore((s) => s.grosTexte)
   const guideFerme = useAppStore((s) => s.guideFerme)
   const setGuideFerme = useAppStore((s) => s.setGuideFerme)
-  const panneauReplie = useAppStore((s) => s.panneauReplie)
+  // Une sortie retrouvée en pause se montre même panneau replié ; le réglage
+  // de la personne reste, et reprend dès qu'elle a repris ou fini (#1002).
+  const panneauReplie = useAppStore((s) => s.panneauReplie && !s.sortieReprise)
   const setPanneauReplie = useAppStore((s) => s.setPanneauReplie)
   const sections = sectionsVisibles(modeAffichage)
   const enregistrement = useAppStore((s) => s.enregistrement)
   const donnees = {
     itineraires: hasZoneData,
     itinerairesPerso: hasCustomData,
-    traces: hasTracks,
+    // Une sortie en cours en est une : le guide couvrait celle qu'on retrouve
+    // en pause après une fermeture (#1002).
+    traces: hasTracks || enregistrement.etat !== 'repos',
     chargement: zoneLoading,
   }
 
@@ -376,6 +380,15 @@ function App() {
         // Même geste pour le tracé (#546) : on trace sur la carte, la
         // feuille à mi-course recouvrait le panneau de tracé tout entier.
         if (etat.drawMode && !precedent.drawMode) setFeuille('repliee')
+        // L'application s'est arrêtée en pleine marche et la sortie attend,
+        // en pause. Dite sous « Sorties » seulement, on rangeait le
+        // téléphone en croyant qu'elle enregistrait (#1002).
+        if (etat.sortieReprise && !precedent.sortieReprise) {
+          setOngletActif('sorties')
+          setFeuille('moitie')
+          ancreVisee.current = ancreDeLOnglet('sorties')
+          setDemandeDAncre((n) => n + 1)
+        }
       }),
     [],
   )
