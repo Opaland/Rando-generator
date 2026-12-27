@@ -32,7 +32,11 @@ const PLAFONDS: Record<string, number> = {
   // 27/12 : les faits d'une ligne (durée, eau, effort) sortis dans
   // FaitsDeLaLigne.tsx avec la ligne du réseau de sentiers (#911) : 572
   // après. Redescendu de 625, comme About.tsx après son découpage.
-  'ItineraryList.tsx': 590,
+  // 545 le même jour : la ligne et le parcours groupé (#912) dans leurs
+  // composants. Redescendu de 590.
+  'ItineraryList.tsx': 565,
+  'LigneDItineraire.tsx': 125,
+  'ParcoursDansLaListe.tsx': 80,
   'FaitsDeLaLigne.tsx': 95,
   // Sorti d'ItineraryDetail.tsx le 27/12 (#911) : 33 lignes.
   'BoutonExporterGpx.tsx': 45,
