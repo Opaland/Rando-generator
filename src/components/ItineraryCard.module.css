@@ -10,6 +10,9 @@
   box-shadow: var(--ombre-feuille);
   padding: var(--espace-6) var(--espace-7);
   display: grid;
+  /* Sans minimum nul, la colonne prend la largeur du titre et sort la croix
+     de l'écran (#912). */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espace-4);
 }
 
@@ -85,12 +88,16 @@
   gap: var(--espace-4);
 }
 
+/* Trois lignes, au-delà on coupe : un tronçon se nomme par ses deux villes, et
+   la seconde est celle où l'on va. Le nombre est tranché au jugement (§2). */
 .name {
   flex: 1;
   min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .badge {

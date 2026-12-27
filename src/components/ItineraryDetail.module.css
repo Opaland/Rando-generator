@@ -148,11 +148,11 @@
   min-width: 0;
 }
 
-/* Deux lignes, au-delà on coupe : la règle du sous-titre (U10). Une boucle
-   locale n'a pas de référence, son nom n'est donc écrit en entier qu'ici. */
+/* Trois lignes, au-delà on coupe. Deux suffisaient aux boucles locales ; un
+   tronçon se nomme par ses deux villes, et la seconde disparaissait (#912). */
 .name {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: anywhere;
