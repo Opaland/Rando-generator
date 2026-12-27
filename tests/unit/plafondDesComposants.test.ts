@@ -50,6 +50,7 @@ const PLAFONDS: Record<string, number> = {
   'ActionsDeLaFiche.tsx': 105,
   'EtapesDeLItineraire.tsx': 165,
   'PoiSection.tsx': 250,
+  'AvisDInterruption.tsx': 50,
   'TrackManager.tsx': 580,
   'ElevationChart.tsx': 495,
   // 407 le 09/12 : les commandes du choix de zone se désactivent pendant un
@@ -136,7 +137,7 @@ const PLAFONDS: Record<string, number> = {
   // Relevé de 105 à 150 le 23/12 (#751) : le guide est devenu un dialogue —
   // rôle, nom, focus à la première apparition, Échap. Ce comportement est le
   // sien ; l'extraire pour un seul appelant ne ferait que le disperser.
-  'EmptyState.tsx': 195,
+  'EmptyState.tsx': 150,
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,

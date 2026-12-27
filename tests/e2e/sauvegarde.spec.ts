@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { gunzipSync } from 'node:zlib'
 import { afficherTousLesReseaux, mockExternalNetwork, buildGpx, estAlEcran, ouvrirOnglet } from './helpers.ts'
 
@@ -249,10 +249,9 @@ test('une déclaration seule se sauvegarde', async ({ page }) => {
 })
 
 /**
- * #1004 — le téléphone neuf, sans passer par « Réglages ».
- *
- * À 360 × 640, le plus petit écran servi : le guide y couvre la carte, c'est
- * tout ce que voit quelqu'un qui arrive avec sa sauvegarde.
+ * #1004 — le téléphone neuf, sans passer par « Réglages » : on dépose sa
+ * sauvegarde là où l'on ajoute ses sorties. À 360 × 640, le plus petit écran
+ * servi.
  */
 test.describe('sur un téléphone neuf', () => {
   test.use({ viewport: { width: 360, height: 640 }, hasTouch: true })
@@ -285,33 +284,26 @@ test.describe('sur un téléphone neuf', () => {
     ),
   })
 
-  test('le guide propose de restaurer, et rend les sorties', async ({ page }) => {
+  const deposer = async (page: Page, version: number) => {
     await mockExternalNetwork(page)
     await page.goto('/')
-    await page.getByTestId('guide-restaurer').scrollIntoViewIfNeeded()
-    await expect.poll(() => estAlEcran(page, 'guide-restaurer')).toBe(true)
-
-    const choix = page.waitForEvent('filechooser')
-    await page.getByTestId('guide-restaurer').click()
-    await (await choix).setFiles(sauvegarde(1))
-
-    await expect(page.getByTestId('onboarding')).toHaveCount(0)
+    await page.getByTestId('onboarding-fermer').click()
     await ouvrirOnglet(page, 'sorties')
+    const choix = page.waitForEvent('filechooser')
+    await page.getByTestId('gpx-browse').click()
+    await (await choix).setFiles(sauvegarde(version))
+  }
+
+  test('sa sauvegarde rend les sorties, et le dit à l’écran', async ({ page }) => {
+    await deposer(page, 1)
     await expect(page.getByTestId('tracks-list')).toContainText('ancienne.gpx')
     await expect(page.getByTestId('gpx-avis')).toContainText('1 trace ajoutée')
+    await expect.poll(() => estAlEcran(page, 'gpx-avis')).toBe(true)
   })
 
-  test('un refus se lit dans le guide, qui couvre le reste', async ({ page }) => {
-    await mockExternalNetwork(page)
-    await page.goto('/')
-    const choix = page.waitForEvent('filechooser')
-    await page.getByTestId('guide-restaurer').click()
-    await (await choix).setFiles(sauvegarde(999))
-    await expect
-      .poll(() => estAlEcran(page, 'guide-refus'), {
-        message: 'le refus n’est pas à l’écran',
-      })
-      .toBe(true)
-    await expect(page.getByTestId('guide-refus')).toContainText('plus récente')
+  test('un refus dit sa vraie raison', async ({ page }) => {
+    await deposer(page, 999)
+    await expect(page.getByTestId('gpx-errors')).toContainText('plus récente')
+    await expect.poll(() => estAlEcran(page, 'gpx-errors')).toBe(true)
   })
 })

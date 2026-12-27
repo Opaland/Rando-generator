@@ -103,6 +103,17 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Le navigateur est prié de garder les données dès qu'on restaure une
+  sauvegarde, enregistre une sortie, déclare un parcours ou importe un
+  itinéraire, et plus seulement des traces (#1005).
+- Une sortie retrouvée en pause après une fermeture s'affiche dès
+  l'ouverture, au lieu d'attendre sous « Sorties » (#1002).
+- Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
+  ligne : la version d'avant reste (#1001).
+- Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
+  elle est rangée avec les autres, et l'application le dit (#1000).
+- « Abandonner » une sortie demande confirmation : un seul appui jetait
+  des heures de marche (#999).
 - Un fichier déposé pendant l'ouverture de Sentiers ne s'affiche et ne compte
   plus deux fois (#1014).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
@@ -116,8 +127,8 @@ _Rien pour l'instant._
   suppression (#980).
 - Emporter : s'il manque des tuiles, un appui redemande celles-là seulement,
   et un appareil plein est annoncé comme tel (#1008).
-- Nouveau téléphone : le guide propose de restaurer une sauvegarde, et celle
-  qu'on dépose parmi ses traces est restaurée au lieu d'être refusée (#1004).
+- Nouveau téléphone : une sauvegarde déposée parmi ses traces est restaurée, au
+  lieu d'être refusée (#1004).
 - Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
   de focus parasite (#886).
 - Commandes de carte : noms en français et liseré de focus de l'application
@@ -149,7 +160,8 @@ _Rien pour l'instant._
 #### Nouveautés — technical enablers
 
 - La CI ne tourne plus qu'une fois par PR, et joue les parcours en quatre
-  parts simultanées (#1016).
+  parts simultanées ; `main` ne rejoue pas les parcours que la PR vient de
+  passer (#1016).
 - Le coût de chaque appel réel à Claude est conservé (#903).
 - La relecture Claude des PR a son budget et son suivi (#904).
 - Ce changelog (#908).

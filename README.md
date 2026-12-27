@@ -189,10 +189,12 @@ par le CLI Playwright.
    Nord », data.gouv.nc) s'ajoutent au GR® NC1 déjà présent dans OSM.
 2. **Enregistrer une sortie** : « Démarrer », marcher, « Terminer ». La
    sortie devient une trace comme les autres — appariée, comptée,
-   exportable. Elle se met en pause, s'abandonne sans rien laisser, et
+   exportable. Elle se met en pause, s'abandonne sans rien laisser —
+   après confirmation —, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
    qu'entre la mort de l'onglet et le retour, personne ne sait ce qui s'est
-   passé. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
+   passé — ou rangée avec les autres si l'on en démarre une nouvelle
+   aussitôt. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
    reprend le tracé à la position suivante ; seule la localisation refusée la
    met en pause. La position relevée **ne quitte jamais le navigateur**, y compris
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
@@ -493,7 +495,8 @@ rien.
 L'application s'installe et se relance **sans réseau** une fois visitée
 (service worker, `public/sw.js`). Fonctionnent hors connexion :
 
-- l'application elle-même et son interface ;
+- l'application elle-même et son interface — une mise à jour qui n'arrive pas
+  entière est refusée, et la version d'avant reste ;
 - les **tracés et traces GPX** déjà chargés (IndexedDB, indépendamment du
   service worker) ;
 - les **fonds de carte déjà consultés** — les autres tuiles resteront grises ;

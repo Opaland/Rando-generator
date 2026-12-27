@@ -2030,7 +2030,7 @@ describe('une sauvegarde déposée parmi les traces', () => {
     expect(etat.tracks.map((t) => t.filename)).toEqual(['ancienne.gpx', 'neuve.gpx'])
     expect(etat.importErrors).toEqual([])
     expect(etat.importAvis).toEqual([
-      'sauvegarde-sentiers-2026-12-01.json est une sauvegarde de Sentiers, restaurée ici. 1 trace ajoutée.',
+      'sauvegarde-sentiers-2026-12-01.json : sauvegarde de Sentiers. 1 trace ajoutée.',
     ])
     // Dit une fois, à l'endroit où l'on regarde.
     expect(etat.backupMessage).toBeNull()
