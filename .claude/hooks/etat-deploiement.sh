@@ -22,7 +22,11 @@ fi
 
 # Vingt runs, et non trois : « Relecture Claude » tourne à chaque PR, et trois
 # de ses runs suffisaient à pousser un déploiement en échec hors de la fenêtre.
-etat=$(gh run list --repo "$depot" --branch main --limit 20 \
+#
+# `--event push` : seule une poussée dit l'état de la branche. Un lancement
+# manuel de « Relecture Claude » sur `main`, en échec sur son plafond de
+# dépense, a fait annoncer un déploiement rouge le 26/12 (#968).
+etat=$(gh run list --repo "$depot" --branch main --event push --limit 20 \
   --json name,conclusion,headSha,createdAt 2>/dev/null) || etat=""
 
 if [ -z "$etat" ] || [ "$etat" = "[]" ]; then

@@ -23,6 +23,7 @@ interface Run {
   conclusion: string | null
   headSha: string
   createdAt: string
+  event?: string
 }
 
 function annonce(runs: Run[]): string {
@@ -34,11 +35,14 @@ function annonce(runs: Run[]): string {
     [
       '#!/usr/bin/env bash',
       'limite=30',
+      'evenement=',
       'while [ $# -gt 0 ]; do',
       '  if [ "$1" = "--limit" ]; then limite=$2; shift; fi',
+      '  if [ "$1" = "--event" ]; then evenement=$2; shift; fi',
       '  shift',
       'done',
-      `jq -c --argjson n "$limite" '.[:$n]' "${join(dossier, 'runs.json')}"`,
+      // Comme le vrai : `--event` filtre **avant** `--limit`.
+      `jq -c --argjson n "$limite" --arg e "$evenement" 'map(select($e == "" or (.event // "push") == $e)) | .[:$n]' "${join(dossier, 'runs.json')}"`,
       '',
     ].join('\n'),
   )
@@ -109,5 +113,18 @@ describe('etat-deploiement.sh', () => {
       run('Déploiement GitHub Pages', 'failure', '2026-12-26T08:00:00Z'),
     ])
     expect(texte).toContain('EN ÉCHEC')
+  })
+
+  it('un lancement manuel en échec n’est pas l’état de main (#968)', () => {
+    // Le 26/12 : « Relecture Claude », lancée à la main sur `main`, a échoué
+    // sur son plafond de dépense — et le hook a annoncé un déploiement en
+    // échec. Seule une poussée dit l'état de la branche.
+    const texte = annonce([
+      { ...run('Relecture Claude', 'failure', '2026-12-26T19:00:00Z'), event: 'workflow_dispatch' },
+      run('CI', 'success', '2026-12-26T18:00:00Z'),
+      run('Déploiement GitHub Pages', 'success', '2026-12-26T18:00:00Z'),
+    ])
+    expect(texte).not.toContain('EN ÉCHEC')
+    expect(texte).toContain('CI: success')
   })
 })
