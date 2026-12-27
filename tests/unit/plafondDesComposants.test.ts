@@ -89,6 +89,7 @@ const PLAFONDS: Record<string, number> = {
   'ActionDuBilan.tsx': 50,
   'AlerteDeSortie.tsx': 50,
   'ChiffresDuBilan.tsx': 70,
+  'BilanDImport.tsx': 50,
   'RetoursDImport.tsx': 60,
   'VenirDeStrava.tsx': 55,
   'Dashboard.tsx': 295,

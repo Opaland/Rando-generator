@@ -59,6 +59,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — features
 
+- Après un import, l'application dit ce qui a avancé sur la zone et mène à
+  la progression ; les étoiles d'une sortie ont leur légende (#769).
 - « Je l'ai déjà fait » se lit dans la liste, sur l'étape et sur le GR
   entier : les kilomètres déclarés y sont écrits à côté des mesurés, et ne
   comptent plus dans ce qui reste (#994).

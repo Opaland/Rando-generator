@@ -582,7 +582,11 @@ function App() {
             )}
             {sections.traces && visible('traces') && (
               <Ancre section="traces">
-                <TrackManager />
+                <TrackManager
+                  onVoirLaProgression={() => {
+                    changerDOnglet('progression')
+                  }}
+                />
               </Ancre>
             )}
             {sections.itineraires && visible('itinerairesPerso') && (
