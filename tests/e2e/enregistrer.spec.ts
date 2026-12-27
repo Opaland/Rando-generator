@@ -589,3 +589,22 @@ test("aucune altitude reçue : pas de profil, plutôt qu'une ligne plate à zér
   );
   await expect(page.getByTestId("sortie-profil")).toHaveCount(0);
 });
+
+test("au téléphone, la sortie retrouvée en pause se voit dès l'ouverture (#1002)", async ({
+  page,
+}) => {
+  // Le message n'était que sous « Sorties », et le guide couvrait l'écran :
+  // on rangeait le téléphone en croyant que la marche s'enregistrait.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ouvrir(page);
+  await page.getByTestId("demarrer-rapide").click();
+  await marcher(page, 4);
+  await expect.poll(() => pointsEnBase(page), { timeout: 10_000 }).toBe(4);
+
+  // Rien n'est touché après l'ouverture : c'est ce que voit qui rouvre.
+  await page.reload();
+  await expect
+    .poll(() => estAlEcran(page, "sortie-reprise"), { timeout: 15_000 })
+    .toBe(true);
+  await expect.poll(() => estAlEcran(page, "sortie-reprendre")).toBe(true);
+});

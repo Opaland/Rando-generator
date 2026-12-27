@@ -85,6 +85,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Une sortie retrouvée en pause après une fermeture s'affiche dès
+  l'ouverture, au lieu d'attendre sous « Sorties » (#1002).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
   boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,

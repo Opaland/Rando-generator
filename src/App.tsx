@@ -141,7 +141,11 @@ function App() {
   const zoneRestoredAtStartup = useAppStore((s) => s.zoneRestoredAtStartup)
   const modeAffichage = useAppStore((s) => s.modeAffichage)
   const grosTexte = useAppStore((s) => s.grosTexte)
-  const guideFerme = useAppStore((s) => s.guideFerme)
+  // Une sortie en cours range le guide : il couvrait celle qu'on retrouve en
+  // pause après une fermeture (#1002).
+  const guideFerme = useAppStore(
+    (s) => s.guideFerme || s.enregistrement.etat !== 'repos',
+  )
   const setGuideFerme = useAppStore((s) => s.setGuideFerme)
   const panneauReplie = useAppStore((s) => s.panneauReplie)
   const setPanneauReplie = useAppStore((s) => s.setPanneauReplie)
@@ -376,6 +380,15 @@ function App() {
         // Même geste pour le tracé (#546) : on trace sur la carte, la
         // feuille à mi-course recouvrait le panneau de tracé tout entier.
         if (etat.drawMode && !precedent.drawMode) setFeuille('repliee')
+        // L'application s'est arrêtée en pleine marche et la sortie attend,
+        // en pause. Dite sous « Sorties » seulement, on rangeait le
+        // téléphone en croyant qu'elle enregistrait (#1002).
+        if (etat.sortieReprise && !precedent.sortieReprise) {
+          setOngletActif('sorties')
+          setFeuille('moitie')
+          ancreVisee.current = ancreDeLOnglet('sorties')
+          setDemandeDAncre((n) => n + 1)
+        }
       }),
     [],
   )

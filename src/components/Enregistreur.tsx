@@ -146,20 +146,6 @@ export function Enregistreur() {
               En attente de la première position…
             </p>
           )}
-          {/*
-            Le dénivelé porte déjà l'explication d'une altitude absente
-            (`pourquoi.denivele`, issue #500) : afficher un profil ici serait
-            soit vide, soit — pire — une ligne plate à zéro. `fillElevationGaps`
-            comble un trou entre deux relevés connus, pas l'absence totale de
-            donnée, et un aplat à zéro se lirait comme un terrain plat plutôt
-            que comme un chiffre qu'on n'a pas.
-          */}
-          {profil !== null && chiffres.deniveleMetres !== null && (
-            <div data-testid="sortie-profil">
-              <ElevationChart profile={profil} />
-            </div>
-          )}
-
           <div className={styles.actions}>
             {actions.includes('suspendre') && (
               <button
@@ -213,6 +199,21 @@ export function Enregistreur() {
               Abandonner
             </button>
           </div>
+          {/* Sous les boutons : au-dessus, il les poussait hors de l'écran
+              du téléphone, « Reprendre » compris (#1002). */}
+          {/*
+            Le dénivelé porte déjà l'explication d'une altitude absente
+            (`pourquoi.denivele`, issue #500) : afficher un profil ici serait
+            soit vide, soit — pire — une ligne plate à zéro. `fillElevationGaps`
+            comble un trou entre deux relevés connus, pas l'absence totale de
+            donnée, et un aplat à zéro se lirait comme un terrain plat plutôt
+            que comme un chiffre qu'on n'a pas.
+          */}
+          {profil !== null && chiffres.deniveleMetres !== null && (
+            <div data-testid="sortie-profil">
+              <ElevationChart profile={profil} />
+            </div>
+          )}
         </>
       )}
     </section>
