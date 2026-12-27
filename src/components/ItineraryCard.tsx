@@ -48,7 +48,7 @@ export function ItineraryCard() {
         >
           {NETWORK_BADGES[itin.network]}
         </span>
-        <h3 className={styles.name}>{displayName(itin)}</h3>
+        <h3 className={`titre-2 ${styles.name}`}>{displayName(itin)}</h3>
         <button
           type="button"
           className="btn-icon-close"

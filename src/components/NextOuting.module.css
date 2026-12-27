@@ -3,13 +3,6 @@
   gap: var(--espace-4);
 }
 
-.title {
-  font-size: var(--texte-titre);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--encre-douce);
-}
-
 .hint {
   margin: 0;
   font-size: var(--texte-appui);
@@ -113,7 +106,6 @@
 .INCONNU {
   background: var(--prune-inconnu);
 }
-
 
 .main {
   display: grid;

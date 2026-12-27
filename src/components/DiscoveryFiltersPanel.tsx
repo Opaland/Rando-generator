@@ -90,7 +90,7 @@ export function DiscoveryFiltersPanel({
   const pose = depuisQuestion ?? {}
   return (
     <details className={styles.discovery} data-testid="discovery-filters">
-      <summary className={styles.discoverySummary}>
+      <summary className={`titre-3 ${styles.discoverySummary}`}>
         Trouver une sortie{filtresActifs ? ' — filtres actifs' : ''}
       </summary>
       {/*
