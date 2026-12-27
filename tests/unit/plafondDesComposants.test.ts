@@ -77,6 +77,7 @@ const PLAFONDS: Record<string, number> = {
   'ReseauxDepartementaux.tsx': 100,
   'ActionDuBilan.tsx': 50,
   'AlerteDeSortie.tsx': 50,
+  'ChiffresDuBilan.tsx': 70,
   'RetoursDImport.tsx': 60,
   'Dashboard.tsx': 295,
   // 36 lignes : la ligne « Réseau du Département » du tableau de bord

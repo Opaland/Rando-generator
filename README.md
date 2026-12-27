@@ -234,7 +234,8 @@ par le CLI Playwright.
    embarqués avec l'application : aucune position ne part pour ça.
 6. **Lire sa progression** : carte colorée (gris = non parcouru, couleur du
    balisage = parcouru — une légende compacte rappelle le code couleur par
-   réseau), tableau de bord (% global, km faits/restants, répartition
+   réseau), tableau de bord (distance de toutes vos sorties
+   en premier, puis % global de la zone, km faits/restants, répartition
    par réseau, top 5), liste triable/filtrable.
 
    **Les grands itinéraires sont repliés par défaut** — les GR et les
