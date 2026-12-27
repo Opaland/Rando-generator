@@ -25,6 +25,7 @@
  * store », ce qui rend le couplage visible quand il grandit.
  */
 
+import { estUnReseauDeSentiers } from '../core/network.ts'
 import type {
   ElevationProfile,
   Itinerary,
@@ -148,7 +149,10 @@ export function trancheFiche(deps: DependancesFiche): ActionsFiche {
       })
 
       const itineraire = deps.itineraireParId(id)
-      const coords = itineraire ? itineraryCoords(itineraire) : []
+      // Un réseau n'a ni profil ni « le long du chemin » (#911) : pas de
+      // requête de 1 600 km à l'altimétrie ni aux points d'intérêt.
+      const coords =
+        itineraire && !estUnReseauDeSentiers(itineraire) ? itineraryCoords(itineraire) : []
       const encoreLa = () =>
         courante === sequence && deps.etatFiche().detailItineraryId === id
 
