@@ -88,6 +88,12 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Avec du réseau qui ne répond pas, l'application déjà visitée s'ouvre au
+  bout de quatre secondes au lieu de rester blanche (#1006).
+- De même, le profil d'une randonnée emportée s'affiche au lieu d'être attendu
+  sans fin (#1015).
+- Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
+  ligne : la version d'avant reste (#1001).
 - Stockage plein pendant l'enregistrement : l'écran le dit aussitôt, et ne
   promet plus de reproposer une sortie qui n'a pas pu être gardée (#1003).
 - Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
