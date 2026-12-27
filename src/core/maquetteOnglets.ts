@@ -125,7 +125,7 @@ export { MAX_SECTIONS_PAR_ONGLET }
 /**
  * Identifiants d'ancrage des sections, pour amener à l'une d'elles.
  *
- * La barre d'onglets est visible à toutes les largeurs depuis le 23/08. Sur
+ * La barre d'onglets existe à toutes les largeurs depuis le 23/08. Sur
  * téléphone elle **filtre** les sections ; sur grand écran, le panneau
  * colonne continue de tout montrer et cliquer un onglet **amène à sa
  * première section**.

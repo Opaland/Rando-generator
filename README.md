@@ -563,9 +563,10 @@ panneau. Elle reste basse au retour, quand la zone vient du cache
 (`positionInitiale`, `core/maquetteOnglets.ts`).
 
 Le panneau se range en **quatre onglets** — Carte, Sorties, Progression,
-Réglages —, dans une barre toujours visible. Sur téléphone, chaque onglet
+Réglages. Sur téléphone, la barre reste en bas de l'écran et chaque onglet
 montre ses seules sections ; sur grand écran, où le panneau a la place de
-tout montrer, l'onglet amène à sa première section. Chaque section reste un
+tout montrer, elle est en tête du panneau, se replie avec lui, et l'onglet
+amène à sa première section. Chaque section reste un
 accordéon repliable. Sur téléphone, Progression sans zone le dit, et son
 bouton « Choisir une zone » mène à l'onglet Carte (#764).
 

@@ -92,6 +92,8 @@ _Rien pour l'instant._
   au lieu d'un bilan en image vide (#914).
 - Export Strava : les sorties reprennent le nom donné dans Strava, au lieu
   de leur numéro de fichier, et ce nom tient sur deux lignes (#910).
+- Au bureau, les onglets sont en tête du panneau qu'ils commandent, et la
+  carte descend jusqu'en bas de l'écran (#736).
 
 #### Nouveautés — enablers
 

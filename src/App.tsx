@@ -415,6 +415,14 @@ function App() {
     void init()
   }, [init])
 
+  const barreOnglets = onglets && (
+    <BarreOnglets
+      actif={ongletActif}
+      onChange={changerDOnglet}
+      sortie={temoinDeSortie(enregistrement)}
+    />
+  )
+
   return (
     /*
       Nommé pour la feuille de style d'impression (issue #386) : elle a
@@ -491,6 +499,10 @@ function App() {
       )}
 
       <div className={styles.layout} data-testid="layout">
+        {/* Au bureau, en tête du panneau qu'elle commande, et repliée avec lui
+            (#736) ; avant lui dans le document, pour que Tab suive l'œil. Au
+            téléphone, elle est fixée en bas et vient après le contenu. */}
+        {panneauLarge && !panneauReplie && barreOnglets}
         <aside
           ref={panneauRef}
           className={`${styles.sidebar} ${styles[position]}`}
@@ -683,7 +695,7 @@ function App() {
               Et c'est désormais le **même composant**, ce que le commentaire
               ci-dessus promettait déjà. Sur grand écran, panneau replié, rien
               ne disait qu'une sortie s'enregistrait : la barre d'onglets, qui
-              porte le témoin sur téléphone, n'existe pas à cette largeur. Deux
+              porte le témoin sur téléphone, est repliée avec le panneau. Deux
               surfaces, une seule règle.
             */}
             <span aria-hidden="true">›</span>
@@ -777,13 +789,7 @@ function App() {
         {MARQUES_FFRANDONNEE}
       </footer>
 
-      {onglets && (
-        <BarreOnglets
-          actif={ongletActif}
-          onChange={changerDOnglet}
-          sortie={temoinDeSortie(enregistrement)}
-        />
-      )}
+      {compact && barreOnglets}
 
       <About
         open={aboutOpen}
