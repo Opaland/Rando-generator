@@ -1,7 +1,7 @@
 import styles from './Dashboard.module.css'
 
 /**
- * Le bouton sous le grand chiffre du tableau de bord.
+ * Le bouton sous les chiffres du tableau de bord.
  *
  * Sans rien de mesuré ni de déclaré, « enregistrer mon bilan en image »
  * proposait le bilan de rien (#914, parcours du 26/12) : le bouton propose

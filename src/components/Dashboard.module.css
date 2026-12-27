@@ -46,6 +46,21 @@
   color: var(--texte-sur-couleur);
 }
 
+/* Le pourcentage quand les kilomètres marchés le précèdent (#918) : même
+   police, un cran en dessous. */
+.secondPct {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--texte-chiffre-s);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--texte-sur-couleur);
+}
+
+.marche {
+  margin: 0;
+}
+
 .globalDetail {
   margin: 0;
   font-size: var(--texte-courant);
