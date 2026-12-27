@@ -943,6 +943,19 @@ label:has(> input[type="radio"]) {
   transition: transform 0.15s;
 }
 
+/*
+  La boîte interne d'un `<details>` reprend la grille de sa section (#979).
+
+  Les navigateurs récents placent tout ce qui suit le `<summary>` dans
+  `::details-content`. La section, en grille, n'a alors plus que deux
+  enfants : son `gap` ne séparait que le titre du reste, et le reste se
+  collait. Un navigateur qui ignore ce pseudo-élément ignore la règle.
+*/
+details:has(> .acc-summary)::details-content {
+  display: grid;
+  gap: inherit;
+}
+
 details[open] > .acc-summary::after {
   transform: rotate(180deg);
 }
