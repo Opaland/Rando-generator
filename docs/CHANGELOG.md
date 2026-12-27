@@ -85,6 +85,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Au téléphone, « + » et « − » zooment sur ce qu'on voit de la carte, et ne
+  sortent plus de la zone choisie (#815).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,
   emporter (#770).
 - « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).

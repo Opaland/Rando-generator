@@ -6,8 +6,8 @@ import { empriseACadrer } from '../../core/emprisesDeZone.ts'
 import {
   margeBasseCadrable,
   margeBassePanneau,
-  margeBasseRecouverte,
 } from '../../lib/mapPadding.ts'
+import { recouvrementDuBas } from './ceQuiRecouvre.ts'
 import { useAppStore } from '../../store/appStore.ts'
 import type { LonLat } from '../../core/types.ts'
 
@@ -31,25 +31,13 @@ function bordsHorsDuPanneau(map: MaplibreMap): {
   right: number
   bottom: number
 } {
-  const panneau = document
-    .querySelector('[data-testid="sidebar"]')
-    ?.getBoundingClientRect()
-  // La fiche d'un itinéraire n'est pas dans le panneau : au téléphone, c'est
-  // elle qui recouvre le bas quand on touche une étape (revue du 21/12).
-  const fiche = document
-    .querySelector('[data-testid="itinerary-detail"]')
-    ?.getBoundingClientRect()
-  const credit = map
-    .getContainer()
-    .querySelector('.maplibregl-ctrl-attrib')
-    ?.getBoundingClientRect()
   const cadre = map.getContainer().getBoundingClientRect()
   // Feuille pleine, la marge dépassait la carte et MapLibre refusait de
   // cadrer : la zone choisie n'était nulle part à l'écran (#704).
   const recouvre = margeBasseCadrable(
     cadre,
     BORD_DE_CADRAGE,
-    margeBasseRecouverte(cadre, [panneau, fiche, credit]),
+    recouvrementDuBas(map),
   )
   const b = BORD_DE_CADRAGE
   return { top: b, left: b, right: b, bottom: b + recouvre }
