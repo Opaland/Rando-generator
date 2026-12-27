@@ -167,14 +167,14 @@ export function BoutonEmporter({
           {formatOctets(progres.octets)} emportés.{' '}
           {progres.plein
             ? 'Cet appareil n’a plus de place pour le reste : libérez-en, puis relancez.'
-            : 'Le réseau a refusé le reste : autant de carrés gris là-bas. Relancez depuis une meilleure connexion.'}
+            : 'Le réseau a refusé le reste : sans lui, la carte aura des trous ou le profil manquera. Relancez depuis une meilleure connexion.'}
         </p>
       )}
       {poisEmportes === false && (
         <p className={styles.aide} data-testid="emporter-sans-poi">
           Les points d’intérêt n’ont pas pu être emportés : sans réseau, la
-          fiche n’aura ni points d’eau ni refuges. Le fond de carte et le
-          relief, eux, sont là.
+          fiche n’aura ni points d’eau ni refuges.
+          {!incomplet && ' Le fond de carte et le relief, eux, sont là.'}
         </p>
       )}
       {sansServiceWorker && (

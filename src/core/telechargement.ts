@@ -261,9 +261,10 @@ export function libelleTelechargement(
   }
   if (progres.echecs <= 0) return `Emportée · ${poids}`
   // Il en manque : le bouton redevient une action, et dit laquelle (#1008).
+  // « Élément » et non « tuile » : le profil d'altitude est du compte.
   return progres.echecs === 1
-    ? 'Télécharger la tuile manquante'
-    : `Télécharger les ${String(progres.echecs)} tuiles manquantes`
+    ? 'Télécharger l’élément manquant'
+    : `Télécharger les ${String(progres.echecs)} éléments manquants`
 }
 
 /**

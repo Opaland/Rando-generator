@@ -292,7 +292,7 @@ test.describe('emporter une randonnée depuis la fiche', () => {
       [MESSAGE_PROGRES, urls.length] as const,
     )
     const manque = page.getByTestId('emporter-manquantes')
-    await expect(bouton).toHaveText('Télécharger les 2 tuiles manquantes')
+    await expect(bouton).toHaveText('Télécharger les 2 éléments manquants')
     await expect(manque).toContainText('5 Mo emportés')
     await expect(manque).toContainText('plus de place')
 
