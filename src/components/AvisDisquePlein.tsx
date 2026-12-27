@@ -11,9 +11,8 @@ export function AvisDisquePlein() {
   if (!refuse) return null
   return (
     <p className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-disque-plein">
-      Stockage plein ou indisponible : la suite de cette sortie n’est pas
-      enregistrée sur l’appareil. Gardez Sentiers ouvert, et libérez de la
-      place si vous le pouvez.
+      Stockage plein ou indisponible : la suite n’est plus enregistrée sur
+      l’appareil. Gardez Sentiers ouvert et libérez de la place.
     </p>
   )
 }
