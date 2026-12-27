@@ -215,3 +215,13 @@ test('l’Ain montre son réseau balisé, et la légende le nomme', async ({ pag
     .poll(() => estAlEcran(page, 'legende-reseau-de-fond'), { timeout: 5_000 })
     .toBe(true)
 })
+
+// Issue #857 : « balisé » est faux pour les jeux de chemins inscrits.
+test('la légende ne dit pas que le réseau du Département est balisé', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await page.goto('/')
+  await page.getByTestId('zone-isere').click()
+  await expect(page.getByTestId('legende-reseau-de-fond')).toHaveText('réseau du Département', {
+    timeout: 15_000,
+  })
+})
