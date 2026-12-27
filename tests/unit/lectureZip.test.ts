@@ -4,10 +4,11 @@ import {
   entreesDeTrace,
   listZipEntries,
   looksLikeZip,
+  ouvrirUnGzip,
   readZipEntry,
   type ZipEntry,
 } from '../../src/core/zip.ts'
-import { buildZip } from '../fixtures/zip.ts'
+import { buildZip, gzip } from '../fixtures/zip.ts'
 
 /**
  * Le lecteur ZIP devant des archives comme on en reçoit.
@@ -246,3 +247,15 @@ describe('looksLikeZip et ZipError', () => {
     finiraient pile au dernier octet de l'archive n'existent pas — la fin
     d'archive vient après eux, sur 22 octets au moins.
 */
+
+describe('ouvrirUnGzip', () => {
+  it('garde le plafond d’une entrée d’archive : une bombe n’est pas ouverte (#976)', async () => {
+    const compresse = await gzip('a'.repeat(5_000))
+    const copie = new Uint8Array(compresse).buffer
+    await expect(ouvrirUnGzip(copie, 'gros.gpx.gz', { tailleMax: 1_000 })).rejects.toThrow(
+      /se décompresse au-delà/,
+    )
+    const lu = await ouvrirUnGzip(copie, 'gros.gpx.gz', { tailleMax: 5_000 })
+    expect(lu.byteLength).toBe(5_000)
+  })
+})

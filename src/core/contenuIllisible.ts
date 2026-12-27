@@ -1,3 +1,5 @@
+import { looksLikeGzip } from './zip.ts'
+
 /**
  * Ce qu'est un fichier quand ce n'est pas du XML (#567, point 3).
  *
@@ -11,9 +13,6 @@
 
 /** L'en-tête de fin d'une archive ZIP — seul, il fait une archive vide. */
 const SIGNATURE_ZIP_FIN = 0x06054b50
-
-/** Les deux premiers octets de tout flux gzip (RFC 1952, §2.3.1). */
-const GZIP = [0x1f, 0x8b] as const
 
 /**
  * Le message pour un contenu qu'aucun lecteur ne prendra, ou `null` quand il
@@ -30,8 +29,10 @@ export function pourquoiIllisible(
   ) {
     return 'Cette archive ZIP est vide : elle ne contient aucun fichier.'
   }
-  if (octets[0] === GZIP[0] && octets[1] === GZIP[1]) {
-    return 'Ce fichier est compressé (gzip). Les .gz se lisent à l’intérieur d’une archive ZIP, pas seuls : décompressez-le d’abord, ou déposez l’archive d’origine.'
+  // Un `.gz` déposé seul est ouvert avant d'arriver ici (#976). Restent celui
+  // qui l'était deux fois, et le gzip rangé dans une archive sans son `.gz`.
+  if (looksLikeGzip(buffer)) {
+    return 'Ce fichier est encore compressé (gzip) : décompressez-le, puis déposez-le seul.'
   }
   // La marque d'ordre d'octets et les blancs ne disent rien du format.
   const debut = texte.replace(/^\uFEFF/, '').trimStart()
