@@ -208,8 +208,6 @@
 .waiting {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  border-left: 4px solid var(--jaune-pr);
-  background: var(--attention-fond);
   font-size: var(--texte-courant);
   display: flex;
   align-items: center;
@@ -262,8 +260,6 @@
 .error {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  border-left: 4px solid var(--erreur-bord);
-  background: var(--erreur-fond);
   font-size: var(--texte-courant);
 }
 

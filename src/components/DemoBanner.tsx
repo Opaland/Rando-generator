@@ -23,7 +23,7 @@ export function DemoBanner() {
   if (!demonstration) return null
 
   return (
-    <div ref={bandeau} className={styles.bandeau} role="status" data-testid="demo-banner">
+    <div ref={bandeau} className={`avis avis-attention ${styles.bandeau}`} role="status" data-testid="demo-banner">
       <p className={styles.texte}>
         <strong>Démonstration.</strong> Ces trois sorties sont fictives, les
         boucles sont réelles. Rien n’est enregistré : importez vos propres

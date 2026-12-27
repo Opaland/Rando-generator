@@ -127,14 +127,14 @@ export function CustomItineraries() {
       />
 
       {importing && (
-        <p className={styles.importing} role="status" data-testid="custom-importing">
+        <p className={`avis avis-attention ${styles.importing}`} role="status" data-testid="custom-importing">
           Import en cours…
         </p>
       )}
 
       {successMsg && (
         <p
-          className={styles.success}
+          className={`avis avis-neutre ${styles.success}`}
           role="status"
           aria-live="polite"
           data-testid="custom-import-success"
