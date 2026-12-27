@@ -10,6 +10,7 @@ import styles from './DemoBanner.module.css'
  * Une démonstration doit être visiblement une démonstration : sans quoi
  * l'utilisateur croit voir ses données, et le produit ment. Elle se quitte
  * d'un seul geste, et n'a de toute façon rien écrit en base.
+ * Deux lignes au plus : il cachait le chiffre qu'on vient voir (#1025).
  */
 export function DemoBanner() {
   const demonstration = useAppStore((s) => s.demonstration)
@@ -25,14 +26,14 @@ export function DemoBanner() {
   return (
     <div ref={bandeau} className={`avis avis-attention ${styles.bandeau}`} role="status" data-testid="demo-banner">
       <p className={styles.texte}>
-        <strong>Démonstration.</strong> Ces trois sorties sont fictives, les
-        boucles sont réelles. Rien n’est enregistré : importez vos propres
-        traces pour voir vos vrais chiffres.
+        <strong>Démonstration</strong> : trois sorties fictives sur des boucles
+        réelles.
       </p>
       <button
         type="button"
-        className={`btn-secondary ${styles.quitter}`}
+        className={`btn-link ${styles.quitter}`}
         data-testid="demo-quitter"
+        aria-label="Quitter la démonstration"
         disabled={sortie}
         onClick={() => {
           setSortie(true)
@@ -41,7 +42,7 @@ export function DemoBanner() {
           )
         }}
       >
-        Quitter la démonstration
+        Quitter
       </button>
     </div>
   )
