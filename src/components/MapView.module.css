@@ -7,8 +7,6 @@
   margin: var(--espace-8) auto;
   max-width: 420px;
   padding: var(--espace-6) var(--espace-7);
-  background: var(--erreur-fond);
-  border-left: 4px solid var(--erreur-bord);
   border-radius: var(--rayon-sm);
 }
 

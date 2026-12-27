@@ -217,7 +217,7 @@ export function PoiSection({
       )}
 
       {hasSleepingSpot && (
-        <p className={styles.poiCaveat} data-testid="detail-poi-caveat">
+        <p className={`avis avis-attention ${styles.poiCaveat}`} data-testid="detail-poi-caveat">
           « Couchage libre » regroupe refuges non gardés, cabanes et appentis
           : gratuits et sans réservation, mais ni garantis ouverts ni
           entretenus. Ces informations viennent d’OpenStreetMap et peuvent

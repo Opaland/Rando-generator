@@ -56,23 +56,17 @@
 .importing {
   margin: 0;
   padding: var(--espace-3) var(--espace-5);
-  border-left: 4px solid var(--jaune-pr);
-  background: var(--attention-fond);
   font-size: var(--texte-secondaire);
 }
 
 .success {
   margin: 0;
   padding: var(--espace-3) var(--espace-5);
-  border-left: 4px solid var(--encre);
-  background: var(--gris-vert-clair);
   font-size: var(--texte-secondaire);
 }
 
 .errors {
   padding: var(--espace-4) var(--espace-5);
-  border-left: 4px solid var(--erreur-bord);
-  background: var(--erreur-fond);
   font-size: var(--texte-courant);
 }
 
@@ -85,8 +79,6 @@
    donc ni son rouge ni son rôle d'alerte. */
 .avis {
   padding: var(--espace-4) var(--espace-5);
-  border-left: 4px solid var(--encre);
-  background: var(--gris-vert-clair);
   font-size: var(--texte-courant);
 }
 
@@ -110,8 +102,6 @@
 
 .doublons {
   padding: var(--espace-4) var(--espace-5);
-  border-left: 4px solid var(--attention-bord);
-  background: var(--attention-fond);
   font-size: var(--texte-courant);
 }
 
