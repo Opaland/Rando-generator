@@ -11,7 +11,6 @@ import {
   PROXIMITES,
   TOUTES_LONGUEURS,
   itineraryFacts,
-  matchesFilters,
   type DiscoveryFilters,
 } from '../core/discovery.ts'
 import { DiscoveryFiltersPanel } from './DiscoveryFiltersPanel.tsx'
@@ -19,7 +18,6 @@ import { assessItinerary, hasGaps } from '../core/dataQuality.ts'
 import {
   avancementDuParcours,
   grouperLesTroncons,
-  texteDesParcours,
 } from '../core/parcoursEnTroncons.ts'
 import type { Itinerary, LonLat, Network } from '../core/types.ts'
 import { displayName, nomComplet } from '../lib/format.ts'
@@ -36,7 +34,8 @@ import {
   useFiltresDeSortie,
   type SortKey,
 } from '../store/filtresDeSortie.ts'
-import { pourChercher } from '../core/texte.ts'
+import { criteresAElargir, phraseDeListeVide, } from '../core/listeVide.ts'
+import { criteresDeListe } from './criteresDeListe.ts'
 import styles from './ItineraryList.module.css'
 
 /*
@@ -287,29 +286,16 @@ export function ItineraryList() {
     [itineraries, depuis],
   )
 
-  const rows = useMemo(() => {
-    const normalizedQuery = pourChercher(query.trim())
-    const filtered = itineraries.filter((itin) => {
-      /*
-        Le palier d'eau (issue #156). Écarter un itinéraire sans détour connu
-        n'est pas dire qu'il n'a pas d'eau : c'est dire qu'on n'en a pas
-        trouvé dans le rayon examiné. La phrase sous la liste le rappelle,
-        parce que le filtre seul ne peut pas le dire.
-      */
-      if (palierEau !== null) {
-        const eau = detoursById.get(itin.osmRelationId)?.water
-        if (eau === null || eau === undefined || eau > palierEau) return false
-      }
-      if (!networks.has(itin.network)) return false
-      const facts = factsById.get(itin.osmRelationId)
-      if (facts && !matchesFilters(facts, filters)) return false
-      if (!normalizedQuery) return true
-      return pourChercher(
-        `${itin.ref ?? ''} ${itin.name ?? ''} ${texteDesParcours(itin)}`,
-      ).includes(normalizedQuery)
-    })
-    return filtered
-  }, [itineraries, query, networks, factsById, filters, palierEau, detoursById])
+  // Les mêmes critères filtrent la liste et disent, vide, lequel élargir (#744).
+  const criteres = useMemo(
+    () => criteresDeListe({ query, networks, factsById, filters, palierEau, detoursById }),
+    [query, networks, factsById, filters, palierEau, detoursById],
+  )
+
+  const rows = useMemo(
+    () => itineraries.filter((itin) => criteres.every((c) => c.passe(itin))),
+    [itineraries, criteres],
+  )
 
   /*
     Un long parcours est une ligne parmi les autres (#912) : il se trie sur
@@ -528,8 +514,7 @@ export function ItineraryList() {
 
       {rows.length === 0 && (
         <p className={styles.hint} data-testid="list-empty">
-          Aucun itinéraire ne correspond. Élargissez les critères — ou chargez
-          une zone voisine.
+          {phraseDeListeVide(criteresAElargir(itineraries, criteres))}
         </p>
       )}
 
