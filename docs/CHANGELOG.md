@@ -35,6 +35,10 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Bugs corrigés
 
+- Le total en kilomètres du bilan et des réseaux est la longueur réelle
+  des chemins : il la dépassait jusqu'à +26 % sur un sentier en tronçons
+  courts. Le parcouru en est la part que dit le pourcentage, lequel ne
+  change pas (#966).
 - Points d'intérêt : les couchages sont demandés à part (#906).
 - Export Strava : les parcours planifiés du dossier `routes/` ne sont plus
   importés comme des sorties (#910, première partie).

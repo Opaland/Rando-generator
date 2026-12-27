@@ -1,5 +1,5 @@
 import { displayName, formatKm } from '../lib/format.ts'
-import { STEP_METERS, type Itinerary, type Network, type Sample } from './types.ts'
+import { type Itinerary, type Network, type Sample } from './types.ts'
 
 /**
  * « J'ai fait celui-là » — le parcours déclaré, sans trace GPX (issue #158).
@@ -84,7 +84,6 @@ export function chiffresDeCompletion(
     samples: readonly Pick<Sample, 'done' | 'itineraryIds'>[]
   },
   declares: ParcoursDeclare[],
-  stepMeters: number = STEP_METERS,
 ): ChiffresCompletion {
   const coches = new Set(declares.map((d) => d.itineraryId))
   let declaresEchantillons = 0
@@ -94,13 +93,16 @@ export function chiffresDeCompletion(
       declaresEchantillons += 1
     }
   }
-  const declaresMetres = declaresEchantillons * stepMeters
+  // La part se compte en échantillons, le même décompte que la mesure ; les
+  // mètres en sont la part sur la longueur exacte des ways (#966).
   const total = mesure.global.totalMeters
+  const part =
+    mesure.samples.length > 0 ? declaresEchantillons / mesure.samples.length : 0
   return {
     pctMesure: mesure.global.pct,
-    pctDeclare: total > 0 ? (declaresMetres / total) * 100 : 0,
+    pctDeclare: part * 100,
     metresMesures: mesure.global.doneMeters,
-    metresDeclares: declaresMetres,
+    metresDeclares: part * total,
     metresTotal: total,
   }
 }
