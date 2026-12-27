@@ -85,6 +85,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
+  ligne : la version d'avant reste (#1001).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
   boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,

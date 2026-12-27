@@ -157,6 +157,11 @@ self.addEventListener('message', (event) => {
   else event.source?.postMessage(reponse)
 })
 
+/** Sans ce fichier du précache, l'application ne s'ouvre pas. */
+function estVital(url) {
+  return url === './' || url === './index.html' || /\.(js|css)$/.test(url)
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
@@ -164,9 +169,22 @@ self.addEventListener('install', (event) => {
       const fichiers = self.__PRECACHE__.length
         ? self.__PRECACHE__
         : ['./', './index.html']
-      // allSettled plutôt que addAll : un seul fichier manquant ne doit pas
-      // faire échouer l'installation entière.
-      await Promise.allSettled(fichiers.map((url) => cache.add(url)))
+      /*
+        Une image ou un jeu de données qui manque n'empêche pas l'application
+        de s'ouvrir. La page et ses scripts, si : on échoue alors, et le
+        navigateur garde la version d'avant, qui est complète. Se dire
+        installé quand même laissait l'activation la supprimer (#1001).
+
+        Le cache entamé n'est pas effacé : si seule la forme de ce fichier a
+        changé, il porte le même nom que celui qui sert en ce moment.
+      */
+      await Promise.all(
+        fichiers.map((url) =>
+          cache.add(url).catch((erreur) => {
+            if (estVital(url)) throw erreur
+          }),
+        ),
+      )
       await self.skipWaiting()
     })(),
   )
@@ -261,12 +279,27 @@ async function rangerSansBloquer(cache, request, reponse) {
   }
 }
 
+/**
+ * Déjà rangé par l'installation de cette version ? On n'y touche plus : la
+ * page d'une version plus récente, rangée sur la nôtre, réclamerait hors
+ * ligne des scripts que ce cache n'a pas (#1001).
+ */
+async function tenuParLePrecache(cache, request) {
+  const adresse = request.url.split(/[?#]/)[0]
+  return (
+    self.__PRECACHE__.some((url) => new URL(url, self.location.href).href === adresse) &&
+    (await cache.match(request, OPTIONS_MATCH)) !== undefined
+  )
+}
+
 /** Réseau d'abord, cache en secours : l'application reste à jour si possible. */
 async function reseauPuisCache(request, cacheName, secours) {
   const cache = await caches.open(cacheName)
   try {
     const reponse = await fetch(request)
-    if (reponse && reponse.ok) await rangerSansBloquer(cache, request, reponse)
+    if (reponse && reponse.ok && !(await tenuParLePrecache(cache, request))) {
+      await rangerSansBloquer(cache, request, reponse)
+    }
     secoursCache = false
     return reponse
   } catch (erreur) {
