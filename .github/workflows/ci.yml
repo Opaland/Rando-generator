@@ -61,7 +61,13 @@ jobs:
   # 27/12, et les PR s'attendaient les unes les autres. Quatre est un jugement :
   # au-delà, l'installation (environ une minute et demie) pèserait autant que
   # les tests. Une part rouge n'arrête pas les autres : on veut tous les échecs.
+  #
+  # Sur les PR seulement : on ne fusionne qu'une branche qui contient `main`,
+  # son contenu est donc exactement celui que `main` reçoit. Le rejouer
+  # occupait les deux ou trois exécutants du compte pendant que la PR suivante
+  # attendait. `checks` reste sur `main`, et `deploy.yml` y sonde la page.
   e2e:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04 # comme `checks`, et pour la même raison (#825)
     strategy:
       fail-fast: false
