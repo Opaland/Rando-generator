@@ -114,6 +114,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Sans stockage, une sortie finie avant l’ouverture de la base le dit ; et le
+  bouton de repli, sans effet sur une sortie retrouvée en pause, n’est plus proposé (#1012).
 - Stockage plein pendant une sortie : la poignée le dit depuis tous les
   onglets, et en gros texte l’avis ne pousse plus « Pause » et « Terminer » (#1013).
 - Choisir une zone y mène la carte aussitôt, sans attendre Overpass (#774).

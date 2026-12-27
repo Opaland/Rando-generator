@@ -678,6 +678,8 @@ test.describe("la sortie retrouvée en pause se voit dès l'ouverture (#1002)", 
         .toBe(true);
       await expect.poll(() => estAlEcran(page, "sortie-reprendre")).toBe(true);
       await expect(page.getByTestId("guide-dialogue")).toHaveCount(0);
+      // Et pas de bouton de repli qui ne ferait rien (#1012).
+      await expect(page.getByTestId("panneau-replier")).toHaveCount(0);
       await expect(page.getByTestId("onboarding-rouvrir")).toHaveCount(0);
     });
   }
