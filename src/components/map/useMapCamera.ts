@@ -46,6 +46,66 @@ function bordsHorsDuPanneau(map: MaplibreMap): {
 }
 
 /**
+ * Cadre, puis reprend tant que la mise en page mesurée n'est pas celle qui
+ * reste (26/12, `cadrage-demonstration.spec.ts`). Rend de quoi arrêter.
+ *
+ * « Voir un exemple », à 390 × 664 : la feuille vient de passer à
+ * mi-hauteur, sa hauteur est encore en transition, et le crédit est déplié
+ * au-dessus d'elle. Le cadrage réservait ses 393 px ; 35 ms plus tard
+ * `useCreditReplie` le repliait, et la place réservée restait vide. Le choix
+ * d'un itinéraire a le même défaut dans l'autre sens : la feuille se replie
+ * pendant qu'on la mesure (27/12, `cadrage-selection.spec.ts`).
+ *
+ * Deux signaux, donc, et eux seuls : la classe du crédit, et la fin de la
+ * transition de la feuille. Le premier ne recadre pas pendant que la feuille
+ * bouge, son rectangle n'étant alors celui d'aucun état.
+ *
+ * Ce que la reprise ne fait **pas** : suivre la personne. Elle s'arrête à son
+ * premier geste, où qu'il tombe — la carte, la feuille, le clavier. Recadrer
+ * quand elle replie la feuille est la question de #872, qui se décide et ne
+ * se glisse pas ici.
+ */
+function cadrerJusquaCeQuePose(
+  map: MaplibreMap,
+  bounds: LngLatBounds,
+  options: { duration: number; maxZoom?: number },
+): () => void {
+  let margeBasse = -1
+  const cadrer = () => {
+    const padding = bordsHorsDuPanneau(map)
+    if (padding.bottom === margeBasse) return
+    margeBasse = padding.bottom
+    map.fitBounds(bounds, { ...options, padding })
+  }
+  cadrer()
+
+  const panneau = document.querySelector('[data-testid="sidebar"]')
+  const credit = map.getContainer().querySelector('.maplibregl-ctrl-attrib')
+  const GESTES = ['pointerdown', 'wheel', 'keydown'] as const
+  const reprendre = () => {
+    if (panneau && panneau.getAnimations().length > 0) return
+    cadrer()
+  }
+  // Les transitions des enfants de la feuille remontent jusqu'à elle :
+  // seule la sienne dit que sa hauteur est posée.
+  const feuillePosee = (evenement: Event) => {
+    if (evenement.target === panneau) reprendre()
+  }
+  const observateur = new MutationObserver(reprendre)
+  const lacher = () => {
+    observateur.disconnect()
+    panneau?.removeEventListener('transitionend', feuillePosee)
+    for (const geste of GESTES) document.removeEventListener(geste, lacher, true)
+  }
+  if (credit) {
+    observateur.observe(credit, { attributes: true, attributeFilter: ['class'] })
+  }
+  panneau?.addEventListener('transitionend', feuillePosee)
+  for (const geste of GESTES) document.addEventListener(geste, lacher, true)
+  return lacher
+}
+
+/**
  * Tout ce qui déplace la caméra : cadrage de la zone, zoom sur la sélection,
  * vue 3D, recentrages demandés depuis la fiche détail.
  *
@@ -113,59 +173,7 @@ export function useMapCamera(
     if (!bounds) return
     const aCadrer = bounds
 
-    let margeBasse = -1
-    const cadrer = () => {
-      const padding = bordsHorsDuPanneau(map)
-      if (padding.bottom === margeBasse) return
-      margeBasse = padding.bottom
-      map.fitBounds(aCadrer, { padding, duration: 400 })
-    }
-    cadrer()
-
-    /*
-      Le cadrage se reprend tant que la mise en page qu'il a mesurée n'est pas
-      celle qui reste (26/12, `cadrage-demonstration.spec.ts`).
-
-      « Voir un exemple », à 390 × 664 : la feuille vient de passer à
-      mi-hauteur, sa hauteur est encore en transition, et le crédit est
-      déplié au-dessus d'elle. Le cadrage réservait ses 393 px ; 35 ms plus
-      tard `useCreditReplie` le repliait (il recouvrait « Ma position »), et
-      la place réservée restait vide — les boucles sur 3,7 % de la carte.
-
-      Deux signaux, donc, et eux seuls : la classe du crédit, et la fin de
-      la transition de la feuille. Le premier ne recadre pas pendant que la
-      feuille bouge, son rectangle n'étant alors celui d'aucun état.
-
-      Ce que la reprise ne fait **pas** : suivre la personne. Elle s'arrête
-      à son premier geste, où qu'il tombe — la carte, la feuille, le clavier.
-      Recadrer quand elle replie la feuille est la question de #872, qui se
-      décide et ne se glisse pas ici ; et une fiche ouverte plus tard ne doit
-      pas rappeler le cadrage de la zone.
-    */
-    const panneau = document.querySelector('[data-testid="sidebar"]')
-    const credit = map.getContainer().querySelector('.maplibregl-ctrl-attrib')
-    const GESTES = ['pointerdown', 'wheel', 'keydown'] as const
-    const reprendre = () => {
-      if (panneau && panneau.getAnimations().length > 0) return
-      cadrer()
-    }
-    // Les transitions des enfants de la feuille remontent jusqu'à elle :
-    // seule la sienne dit que sa hauteur est posée.
-    const feuillePosee = (evenement: Event) => {
-      if (evenement.target === panneau) reprendre()
-    }
-    const observateur = new MutationObserver(reprendre)
-    const lacher = () => {
-      observateur.disconnect()
-      panneau?.removeEventListener('transitionend', feuillePosee)
-      for (const geste of GESTES) document.removeEventListener(geste, lacher, true)
-    }
-    if (credit) {
-      observateur.observe(credit, { attributes: true, attributeFilter: ['class'] })
-    }
-    panneau?.addEventListener('transitionend', feuillePosee)
-    for (const geste of GESTES) document.addEventListener(geste, lacher, true)
-    return lacher
+    return cadrerJusquaCeQuePose(map, aCadrer, { duration: 400 })
   }, [mapRef, itineraries, customItineraries, ready])
 
   // Zoom sur l'itinéraire quand il est sélectionné (liste ou clic carte).
@@ -178,9 +186,8 @@ export function useMapCamera(
     if (!itin) return
     const bounds = new LngLatBounds()
     for (const [lon, lat] of itineraryCoords(itin)) bounds.extend([lon, lat])
-    if (!bounds.isEmpty()) {
-      map.fitBounds(bounds, { padding: bordsHorsDuPanneau(map), duration: 500, maxZoom: 15 })
-    }
+    if (bounds.isEmpty()) return
+    return cadrerJusquaCeQuePose(map, bounds, { duration: 500, maxZoom: 15 })
     // Ne dépend QUE de la sélection : re-zoomer sur les mêmes coordonnées à
     // chaque recalcul de matching serait agaçant (perte de la position pan/zoom
     // de l'utilisateur pendant qu'il regarde la carte).

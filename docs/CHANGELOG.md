@@ -114,6 +114,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Au téléphone, l'itinéraire choisi se cadre sur la carte que la feuille,
+  une fois repliée, laisse libre (revue de passage du 27/12).
 - Au téléphone, le bouton ▶ de la carte dit « Démarrer » (#738).
 - Au téléphone, « Voir un exemple » cadre une boucle à demi marchée, où l'on
   voit le parcouru et le restant, au lieu de 55 miettes (#914).
