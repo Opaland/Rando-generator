@@ -88,6 +88,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Une mise à jour ratée sur réseau faible ne ferme plus l'application hors
+  ligne : la version d'avant reste (#1001).
 - Toucher « Démarrer » dès l'ouverture n'efface plus la sortie interrompue :
   elle est rangée avec les autres, et l'application le dit (#1000).
 - « Abandonner » une sortie demande confirmation : un seul appui jetait

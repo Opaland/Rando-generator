@@ -491,7 +491,8 @@ rien.
 L'application s'installe et se relance **sans réseau** une fois visitée
 (service worker, `public/sw.js`). Fonctionnent hors connexion :
 
-- l'application elle-même et son interface ;
+- l'application elle-même et son interface — une mise à jour qui n'arrive pas
+  entière est refusée, et la version d'avant reste ;
 - les **tracés et traces GPX** déjà chargés (IndexedDB, indépendamment du
   service worker) ;
 - les **fonds de carte déjà consultés** — les autres tuiles resteront grises ;
