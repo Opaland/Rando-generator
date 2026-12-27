@@ -85,6 +85,9 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Le navigateur est prié de garder les données dès qu'on restaure une
+  sauvegarde, enregistre une sortie, déclare un parcours ou importe un
+  itinéraire, et plus seulement des traces (#1005).
 - Pendant une sortie, « Pause » et « Reprendre » ont le dessin des autres
   boutons, et l'explication d'un chiffre vide tient sur deux lignes (#978).
 - Le lien de la carte résumé annonce ce que la fiche permet : imprimer,

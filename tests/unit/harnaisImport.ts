@@ -2,7 +2,7 @@
  * De quoi faire tourner la tranche d'import hors du store, et regarder ce
  * qu'elle appelle.
  *
- * Extrait de `importSansRien.test.ts` au moment où un second fichier en a eu
+ * Extrait d’un test d’import (retiré depuis, #1005) au moment où un second fichier en a eu
  * besoin — pas après. Le §4ter dit qu'on ne sait pas qu'on recopie au moment
  * où on le fait ; ici on le savait, donc il n'y avait pas de raison
  * d'attendre la troisième copie pour le nommer.
@@ -20,7 +20,6 @@ import {
 
 /** Ce que la tranche a appelé, et combien de fois. */
 export interface Appels {
-  protegerLeStockage: number
   recompute: number
   sortirDeLaDemonstration: number
   /** Les identifiants passés à `fermerLaFicheSi`, dans l'ordre. */
@@ -58,7 +57,6 @@ export function espionner(depart: Partial<EtatPartage> = {}): Espion {
   }
   const allocateur = new AllocateurPerso()
   const appels: Appels = {
-    protegerLeStockage: 0,
     recompute: 0,
     sortirDeLaDemonstration: 0,
     fermerLaFicheSi: [],
@@ -117,10 +115,6 @@ export function espionner(depart: Partial<EtatPartage> = {}): Espion {
         >),
       recompute: () => {
         appels.recompute += 1
-        return Promise.resolve()
-      },
-      protegerLeStockage: () => {
-        appels.protegerLeStockage += 1
         return Promise.resolve()
       },
       sortirDeLaDemonstration: () => {
