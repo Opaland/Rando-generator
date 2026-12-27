@@ -16,21 +16,25 @@ import { mockBoucles, mockExternalNetwork, waitForMapReady } from './helpers.ts'
  * C'est la famille du §6ter — une mesure unique d'un état qui met un temps
  * non nul à s'établir —, côté application cette fois.
  *
- * Ce qui est demandé ici n'est pas un zoom : c'est que les boucles touchent
- * les deux bords du cadrage, celui du haut de la carte et celui de la
- * feuille **une fois posée**. Le bord est celui de `useMapCamera.ts`
+ * Ce qui est demandé ici n'est pas un zoom : c'est que la boucle montrée
+ * remplisse le cadrage, au milieu de ce que la feuille **une fois posée**
+ * laisse libre. Le bord est celui de `useMapCamera.ts`
  * (`BORD_DE_CADRAGE`) ; la tolérance, de quelques pixels, couvre l'arrondi
  * de la projection et n'a pas d'autre sens.
  */
 const BORD = 48
 const TOLERANCE = 8
-/** L'emprise des cinq boucles de `mockBoucles` : plus haute que large. */
-const BOUCLES = { ouest: 4.8, est: 4.829, sud: 45.72, nord: 45.8 }
+/**
+ * La boucle de la sortie inachevée, troisième de `mockBoucles` : une ligne
+ * plate. Au téléphone c'est elle qu'on cadre, et non les 55 (#914) — elle
+ * touche donc les bords gauche et droit, au milieu de la carte libre.
+ */
+const BOUCLE = { ouest: 4.8, est: 4.829, lat: 45.76 }
 
 test.describe('téléphone (390 × 664, au doigt)', () => {
   test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true })
 
-  test('la démonstration cadre ses boucles sur la carte libre, feuille posée et crédit replié', async ({
+  test('la démonstration cadre une boucle sur la carte libre, feuille posée et crédit replié', async ({
     page,
   }) => {
     await mockExternalNetwork(page)
@@ -55,15 +59,16 @@ test.describe('téléphone (390 × 664, au doigt)', () => {
         if (!map || !feuille || map.isMoving()) return 'en vol'
         if (feuille.getAnimations().length > 0) return 'feuille en mouvement'
         const carte = map.getContainer().getBoundingClientRect()
-        const milieu = (b.ouest + b.est) / 2
+        const gauche = map.project([b.ouest, b.lat])
+        const droite = map.project([b.est, b.lat])
+        const libre = feuille.getBoundingClientRect().top - carte.top
         return {
-          // Écarts aux deux bords du cadrage, en pixels d'écran.
-          auNord: Math.round(map.project([milieu, b.nord]).y),
-          auSud: Math.round(
-            feuille.getBoundingClientRect().top - (carte.top + map.project([milieu, b.sud]).y),
-          ),
+          // Écarts aux bords du cadrage et à son milieu, en pixels d'écran.
+          aGauche: Math.round(gauche.x),
+          aDroite: Math.round(carte.width - droite.x),
+          auMilieu: Math.round(gauche.y - libre / 2),
         }
-      }, BOUCLES)
+      }, BOUCLE)
 
     // Convergence, pas photo : le cadrage est animé et la feuille aussi (§1bis).
     await expect
@@ -71,11 +76,11 @@ test.describe('téléphone (390 × 664, au doigt)', () => {
         async () => {
           const m = await mesure()
           if (typeof m === 'string') return m
-          return (
-            Math.abs(m.auNord - BORD) <= TOLERANCE && Math.abs(m.auSud - BORD) <= TOLERANCE
-              ? 'cadré'
-              : `nord à ${String(m.auNord)} px du haut, sud à ${String(m.auSud)} px de la feuille`
-          )
+          return Math.abs(m.aGauche - BORD) <= TOLERANCE &&
+            Math.abs(m.aDroite - BORD) <= TOLERANCE &&
+            Math.abs(m.auMilieu) <= TOLERANCE
+            ? 'cadré'
+            : JSON.stringify(m)
         },
         { timeout: 15_000 },
       )

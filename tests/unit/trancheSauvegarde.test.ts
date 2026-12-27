@@ -119,7 +119,7 @@ function banc(
   etat: LectureSauvegarde = etatInitial(),
   base: ReturnType<typeof baseFactice>['base'] | null = null,
 ) {
-  type Suivi = LectureSauvegarde & { backupMessage?: string | null }
+  type Suivi = LectureSauvegarde & { backupMessage?: string | null; sauvegardeErreur?: string | null }
   const journal: string[] = []
   const telechargements: { nom: string; contenu: Blob }[] = []
   const ecrits: Parameters<DependancesSauvegarde['set']>[0][] = []
@@ -201,6 +201,24 @@ describe('exporterSauvegarde', () => {
     expect(telechargements).toHaveLength(1)
     expect(telechargements[0]?.nom).toContain('2026-08-26')
     expect(telechargements[0]?.contenu.type).toBe('application/gzip')
+  })
+
+  it('dit qu’aucun fichier n’est parti, puis l’oublie quand ça marche', async () => {
+    // Trop de points pour une seule chaîne, mémoire qui cède : l'échec
+    // remontait dans le vide, et le bouton redevenait cliquable (#1007).
+    const { deps, etat } = banc()
+    const telecharger = deps.telecharger
+    deps.telecharger = () => {
+      throw new RangeError('Invalid string length')
+    }
+    await trancheSauvegarde(deps).exporterSauvegarde()
+    expect(etat().sauvegardeErreur).toContain('aucun fichier n’a été enregistré')
+    // Le texte du moteur n'aide personne.
+    expect(etat().sauvegardeErreur).not.toContain('string length')
+
+    deps.telecharger = telecharger
+    await trancheSauvegarde(deps).exporterSauvegarde()
+    expect(etat().sauvegardeErreur).toBeNull()
   })
 
   it('sort de la démonstration avant de lire quoi que ce soit', async () => {

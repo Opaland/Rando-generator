@@ -167,6 +167,9 @@ export function sectionsVisibles(mode: ModeAffichage): Sections {
  */
 const ETOILES_SEUILS = { troisieme: 75, deuxieme: 40 } as const
 
+/** Écrite depuis les seuils : la légende ne peut pas en dire d'autres (#769). */
+export const LEGENDE_DES_ETOILES = `Deux étoiles dès ${String(ETOILES_SEUILS.deuxieme)} % d’un même itinéraire en une sortie, trois dès ${String(ETOILES_SEUILS.troisieme)} %.`
+
 /**
  * Étoiles d'une sortie, d'après la part d'itinéraires balisés qu'elle couvre.
  *

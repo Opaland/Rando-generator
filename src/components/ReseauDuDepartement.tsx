@@ -24,7 +24,7 @@ export function ReseauDuDepartement() {
   if (fond.doneMeters <= 0 || autreZoneEnRoute) return null
   return (
     <div className={styles.fond} data-testid="reseau-du-departement">
-      <h3 className={styles.subtitle}>Réseau du Département</h3>
+      <h3 className={`titre-3 ${styles.subtitle}`}>Réseau du Département</h3>
       <p className={styles.fondChiffre} data-testid="reseau-du-departement-km">
         <strong>{formatKm(fond.doneMeters)}</strong> parcourus sur{' '}
         {formatKm(fond.totalMeters)} · {formatPct(fond.pct)}

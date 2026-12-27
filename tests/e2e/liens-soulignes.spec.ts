@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockBoucles, mockExternalNetwork, surChaqueOnglet, waitForMapReady } from './helpers.ts'
+import { mockBoucles, mockExternalNetwork, ouvrirOnglet, surChaqueOnglet, waitForMapReady } from './helpers.ts'
 
 /**
  * Depuis #733, un texte d'action — lien ou bouton-lien — est à l'encre, comme
@@ -49,4 +49,31 @@ test.describe('téléphone (390 × 664, au doigt)', () => {
     expect(lus).toBeGreaterThan(3)
     expect(nus).toEqual([])
   })
+})
+
+/**
+ * Au survol, c'est la **forme** qui répond, pas la teinte (#980). Un lien
+ * d'action prenait la brique de `.btn-danger` : « Choisissez vos fichiers »
+ * ressemblait à « Supprimer » au moment de cliquer dessus.
+ *
+ * Vu rouge avec `color: var(--danger-texte)` au survol.
+ */
+test('au survol, un lien garde son encre et épaissit son soulignement', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await page.goto('/')
+  await waitForMapReady(page)
+  await ouvrirOnglet(page, 'sorties')
+  const lien = page.getByTestId('gpx-browse')
+  const lire = () =>
+    lien.evaluate((e) => {
+      const style = getComputedStyle(e)
+      return { couleur: style.color, trait: Number.parseFloat(style.textDecorationThickness) || 0 }
+    })
+  const repos = await lire()
+  await lien.scrollIntoViewIfNeeded()
+  await lien.hover()
+  // La couleur a une transition : on attend l'état posé (§6ter).
+  await expect.poll(async () => (await lire()).trait).toBeGreaterThan(repos.trait)
+  await page.waitForTimeout(300)
+  expect((await lire()).couleur).toBe(repos.couleur)
 })

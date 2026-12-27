@@ -1,3 +1,4 @@
+import { baseProtegee } from './baseProtegee.ts'
 import { create } from 'zustand'
 import type { Lieu } from '../core/geocode.ts'
 import type { ParcoursDeclare } from '../core/declaratif.ts'
@@ -191,6 +192,7 @@ interface AppState
   zoneLoadBytes: number
   /** Compte rendu du dernier import de sauvegarde, à afficher puis effacer. */
   backupMessage: string | null
+  sauvegardeErreur: string | null
 
 
   /**
@@ -595,6 +597,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     stockage: null,
     ...AFFICHAGE_PAR_DEFAUT,
     backupMessage: null,
+    sauvegardeErreur: null,
     ...RECHERCHE_AU_REPOS,
     ...OBJECTIFS_AU_REPOS,
     parcoursDeclares: [],
@@ -619,9 +622,10 @@ export const useAppStore = create<AppState>()((set, get) => {
 
     async init() {
       const lectureFaite = lectureCommencee()
+      sortie.attendreLeTampon()
       let db: SentiersDb | null = null
       try {
-        ouvertureBase = openSentiersDb()
+        ouvertureBase = openSentiersDb().then((base) => baseProtegee(base, protegerLeStockage))
         db = await ouvertureBase
         set({ db })
       } catch (error) {
@@ -632,6 +636,8 @@ export const useAppStore = create<AppState>()((set, get) => {
               : 'Le stockage local est indisponible : vos données ne seront pas conservées.',
         })
       }
+      // Avant les traces : « Démarrer » est déjà à l'écran (#1000).
+      await sortie.reprendreAuDemarrage(db)
       if (!db) {
         lectureFaite()
         set({ demarrageFini: true }) // #751
@@ -743,8 +749,6 @@ export const useAppStore = create<AppState>()((set, get) => {
         ),
       }))
       lectureFaite(poisEmportes)
-
-      await sortie.reprendreAuDemarrage(db)
 
       // Rattrapage : ce qui a été importé pendant l'ouverture de la base n'y a
       // pas été écrit, faute de base à ce moment-là. Sans cela la trace
@@ -953,7 +957,6 @@ export const useAppStore = create<AppState>()((set, get) => {
       etat: () => get(),
       baseOuverte,
       recompute,
-      protegerLeStockage,
       sortirDeLaDemonstration: () => sortirDeLaDemonstration(get),
       /*
         La fiche se ferme si elle montre l'itinéraire qu'on supprime.

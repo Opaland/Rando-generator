@@ -87,7 +87,6 @@
 
 .name {
   flex: 1;
-  font-size: var(--texte-titre-fort);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

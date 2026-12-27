@@ -18,7 +18,7 @@ export function ReglageClaude() {
 
   return (
     <fieldset className={styles.bloc} data-testid="reglage-claude">
-      <legend className={styles.titre}>Claude (facultatif)</legend>
+      <legend className={`titre-3 ${styles.titre}`}>Claude (facultatif)</legend>
       <p className={styles.aide}>
         Avec votre propre clé d’API Anthropic, Claude peut écrire le bilan
         de votre saison, raconter une sortie ou répondre à une question sur

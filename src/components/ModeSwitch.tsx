@@ -20,7 +20,7 @@ export function ModeSwitch() {
     // geste qu'on ne devine pas, à la personne qui en a le plus besoin.
     <details className={styles.section} data-testid="mode-affichage" open>
       <summary className="acc-summary">
-        <h2 className={styles.title} data-testid="affichage-title">
+        <h2 className={`titre-2 ${styles.title}`} data-testid="affichage-title">
           Affichage
         </h2>
       </summary>
@@ -47,7 +47,7 @@ export function ModeSwitch() {
       </label>
 
       <fieldset className={styles.fieldset}>
-        <legend className={styles.legend}>Ce qui est à l’écran</legend>
+        <legend className={`titre-3 ${styles.legend}`}>Ce qui est à l’écran</legend>
         <div className={styles.modes}>
           {MODES_AFFICHAGE.map((mode) => (
             <label key={mode.id} className={styles.mode}>

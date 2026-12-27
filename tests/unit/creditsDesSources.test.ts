@@ -47,9 +47,9 @@ import { makeItinerary, straightLine } from '../fixtures/synthetic.ts'
 describe('les crédits composés rendent ce qui était écrit à la main', () => {
   it('l’attribution du fond IGN, au caractère près', () => {
     expect(ATTRIBUTION).toBe(
-      'Fond © <a href="https://www.ign.fr/">IGN</a> (Plan IGN, licence' +
+      'Fond © <a href="https://www.ign.fr/" target="_blank" rel="noreferrer">IGN</a> (Plan IGN, licence' +
         ' ouverte Etalab 2.0) · Itinéraires © les contributeurs <a' +
-        ' href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' +
+        ' href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>' +
         ' (ODbL)',
     )
   })
@@ -57,7 +57,7 @@ describe('les crédits composés rendent ce qui était écrit à la main', () =>
   it('celle du miroir OSM, au caractère près', () => {
     expect(ATTRIBUTION_OSM).toBe(
       'Fond et itinéraires © les contributeurs <a' +
-        ' href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' +
+        ' href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>' +
         ' (ODbL)',
     )
   })
