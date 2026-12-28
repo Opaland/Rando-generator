@@ -313,8 +313,8 @@ describe('jeuPdiprPour', () => {
     obligatoire.
   */
   it.each([
-    ['isere', "Département de l'Isère"],
-    ['ain', "Département de l'Ain"],
+    ['isere', "Département de l’Isère"],
+    ['ain', "Département de l’Ain"],
     ['rhone', 'Département du Rhône'],
     ['puy-de-dome', 'Département du Puy-de-Dôme (CD63-2026)'],
   ])('crédite le Département avec le jeu de « %s »', (zone, qui) => {
@@ -679,7 +679,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu des Côtes-d’Armor pour leur zone', () => {
     const jeu = jeuPdiprPour('cotes-d-armor')
     expect(jeu?.fichier).toBe('data/pdipr-cotes-d-armor.json')
-    expect(jeu?.credit.qui).toBe("Département des Côtes-d'Armor")
+    expect(jeu?.credit.qui).toBe('Département des Côtes-d’Armor')
     expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
   })
 

@@ -71,7 +71,11 @@ export async function rangerLInterrompue(
  */
 export async function rangerApresCoup(trace: Track, ports: PortsSortie): Promise<boolean> {
   const base = ports.base()
-  if (!base) return false
+  if (!base) {
+    // Aucun stockage : la trace n'est qu'en mémoire, et il faut le dire (#1012).
+    direNonRangee(false, ports)
+    return false
+  }
   try {
     await base.saveTrack(trace)
   } catch {

@@ -147,6 +147,7 @@ function App() {
   // de la personne reste, et reprend dès qu'elle a repris ou fini (#1002).
   const panneauReplie = useAppStore((s) => s.panneauReplie && !s.sortieReprise)
   const setPanneauReplie = useAppStore((s) => s.setPanneauReplie)
+  const sortieReprise = useAppStore((s) => s.sortieReprise)
   const sections = sectionsVisibles(modeAffichage)
   const enregistrement = useAppStore((s) => s.enregistrement)
   const donnees = {
@@ -521,19 +522,22 @@ function App() {
             pendant `.rendrePanneau` n'existe qu'une fois replié : les deux
             conditions dérivent du même booléen, jamais recopiées.
           */}
-          <button
-            type="button"
-            className={styles.replier}
-            data-testid="panneau-replier"
-            aria-label="Replier le panneau et agrandir la carte"
-            aria-controls="panneau-de-controle"
-            aria-expanded={true}
-            onClick={() => {
-              void setPanneauReplie(true)
-            }}
-          >
-            ‹
-          </button>
+          {/* Pas tant qu'une sortie retrouvée tient le panneau ouvert : sans effet (#1012). */}
+          {!sortieReprise && (
+            <button
+              type="button"
+              className={styles.replier}
+              data-testid="panneau-replier"
+              aria-label="Replier le panneau et agrandir la carte"
+              aria-controls="panneau-de-controle"
+              aria-expanded={true}
+              onClick={() => {
+                void setPanneauReplie(true)
+              }}
+            >
+              ‹
+            </button>
+          )}
           {/*
             Poignée de la feuille : n'existe qu'en dessous de 800 px (masquée
             en CSS au-dessus). Un seul bouton pour trois positions, dont le

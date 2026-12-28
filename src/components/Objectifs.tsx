@@ -1,8 +1,10 @@
+import { appariementDe } from '../core/appariementDe.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
 import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
 import { EmporterLeReste } from './EmporterLeReste.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
+import { SortieQuiAvance } from './SortieQuiAvance.tsx'
 import styles from './Objectifs.module.css'
 
 /** Tronçons montrés par objectif : au-delà, ce n'est plus un plan, c'est une liste. */
@@ -21,6 +23,7 @@ export function Objectifs() {
   const itineraries = useAppStore((s) => s.itineraries)
   const customItineraries = useAppStore((s) => s.customItineraries)
   const matching = useAppStore((s) => s.matching)
+  const customMatching = useAppStore((s) => s.customMatching)
   const resumeDeLObjectif = useAppStore((s) => s.resumeDeLObjectif)
   const basculerObjectif = useAppStore((s) => s.basculerObjectif)
   const selectItinerary = useAppStore((s) => s.selectItinerary)
@@ -56,6 +59,7 @@ export function Objectifs() {
         <ul className={styles.list} data-testid="objectifs-list">
           {lignes.map(({ itineraire, resume }) => {
             if (!itineraire) return null
+            const appariement = appariementDe(itineraire, { matching, customMatching })
             const nom = displayName(itineraire)
             return (
               <li key={itineraire.osmRelationId} className={styles.item}>
@@ -86,7 +90,7 @@ export function Objectifs() {
                   </button>
                 </div>
 
-                {!matching || !resume ? (
+                {!appariement || !resume ? (
                   <p className={styles.hint}>Calcul en cours…</p>
                 ) : (
                   <>
@@ -132,10 +136,11 @@ export function Objectifs() {
                         tronçons, plus courts.
                       </p>
                     )}
+                    <SortieQuiAvance itineraire={itineraire} samples={appariement.samples} />
                     {resume.troncons.length > 0 && (
                       <EmporterLeReste
                         itineraire={itineraire}
-                        samples={matching.samples}
+                        samples={appariement.samples}
                       />
                     )}
                   </>

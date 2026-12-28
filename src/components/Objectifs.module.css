@@ -179,3 +179,15 @@
 .aller {
   color: var(--encre-douce);
 }
+
+/* « La sortie qui fait le plus avancer » (#802). */
+.sortie p {
+  margin: 0.25rem 0;
+}
+
+.reglages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}

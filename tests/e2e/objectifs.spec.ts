@@ -69,6 +69,17 @@ test('épingler un itinéraire montre ce qu’il reste, et y emmène', async ({
   await expect(objectifs).toContainText(/à parcourir/)
   await expect(page.getByTestId('troncon-1001-0')).toContainText(/d’un trait/)
 
+  // La sortie qui fait le plus avancer (#802) : un gain, et il suit le choix.
+  const gain = page.getByTestId('objectif-sortie-gain-1001')
+  await expect(gain).toContainText(/nouveaux, soit \+/)
+  const enAllerRetour = await gain.textContent()
+  await page.getByTestId('objectif-sortie-forme-1001').selectOption('traversee')
+  await page.getByTestId('objectif-sortie-distance-1001').selectOption('5')
+  await expect(gain).not.toHaveText(enAllerRetour ?? '')
+  await page.getByTestId('objectif-sortie-depart-1001').click()
+  await expect(page.getByTestId('itinerary-card')).toBeVisible()
+  await page.getByTestId('itinerary-card-close').click()
+
   // « Y aller » pose la carte sur le tronçon : l'itinéraire est sélectionné
   // et la carte a bougé.
   await page.getByTestId('troncon-1001-0').click()

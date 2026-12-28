@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react'
+import { useEffect, type RefObject, useRef } from 'react'
 import { LngLatBounds, type Map as MaplibreMap } from 'maplibre-gl'
 import { itineraryCoords } from '../../core/mapdata.ts'
 import { bearingDegrees } from '../../core/geo.ts'
@@ -125,6 +125,25 @@ export function useMapCamera(
   const focusTarget = useAppStore((s) => s.focusTarget)
   const focusBounds = useAppStore((s) => s.focusBounds)
 
+  // La zone choisie, avant que son réseau n'arrive : Overpass peut mettre des
+  // minutes, et le réseau du Département était déjà là, hors de l'écran (#774).
+  const zoneDemandee = useAppStore((s) => s.zoneDemandee)
+  const demandee = useRef<string | null>(null)
+  useEffect(() => {
+    const map = mapRef.current
+    const avant = demandee.current
+    demandee.current = zoneDemandee
+    // Demande abandonnée ou en échec : retour à la zone affichée.
+    const { zoneKey } = useAppStore.getState()
+    const retour = avant !== null && avant !== zoneKey ? zoneKey : null
+    const emprise = empriseACadrer(zoneDemandee ?? retour)
+    if (!map || !ready || !emprise) return
+    const [ouest, sud, est, nord] = emprise
+    return cadrerJusquaCeQuePose(map, new LngLatBounds([ouest, sud], [est, nord]), {
+      duration: 400,
+    })
+  }, [mapRef, ready, zoneDemandee])
+
   // Cadrage sur la zone chargée (ou sur les itinéraires persos sans zone).
   useEffect(() => {
     const map = mapRef.current
@@ -180,6 +199,9 @@ export function useMapCamera(
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || selectedItineraryId === null) return
+    // « y aller » sélectionne et vise un point du même geste : cadrer tout
+    // l'itinéraire reprendrait la main à la fin de la transition (#802).
+    if (useAppStore.getState().focusTarget) return
     const itin =
       itineraries.find((i) => i.osmRelationId === selectedItineraryId) ??
       customItineraries.find((i) => i.osmRelationId === selectedItineraryId)

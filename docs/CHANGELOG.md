@@ -60,6 +60,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — features
 
+- Objectifs : pour une distance choisie, en aller-retour ou en traversée, la
+  portion balisée qui fait le plus avancer, et ce qu’elle rapporte (#802).
 - Une zone de la liste s'ouvre depuis un extrait servi par le site, refait
   chaque semaine, au lieu d'attendre un serveur OpenStreetMap ; « Actualiser
   les tracés » va toujours à la source (#915).
@@ -115,6 +117,20 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Zone annulée ou injoignable : la carte revient à la zone affichée (#774).
+- Un objectif sur un itinéraire personnel n’est plus dit « bouclé » quand rien
+  n’est parcouru (#1051).
+- Sans stockage, une sortie finie avant l’ouverture de la base le dit ; et le
+  bouton de repli, sans effet sur une sortie retrouvée en pause, n’est plus proposé (#1012).
+- Stockage plein pendant une sortie : la poignée le dit depuis tous les
+  onglets, et en gros texte l’avis ne pousse plus « Pause » et « Terminer » (#1013).
+- Choisir une zone y mène la carte aussitôt, sans attendre Overpass (#774).
+- Quand aucun itinéraire ne correspond, la liste dit quel critère élargir (#744).
+- Un même nom de Département s’écrit partout avec la même apostrophe, ’ (#889).
+- La légende de la carte dit « réseau du Département », sans « balisé » : ce
+  mot était faux pour plusieurs Départements (#857).
+- En gros texte au téléphone, « Emporter » est à l’écran à l’ouverture de la
+  fiche : le jalon et l’effort passent sous les actions (#1040).
 - Restaurer une sauvegarde répond à l’écran : la confirmation n’est plus sous
   les onglets, et un fichier illisible se dit sous les boutons (#1039).
 - Au téléphone, l'itinéraire choisi se cadre sur la carte que la feuille,

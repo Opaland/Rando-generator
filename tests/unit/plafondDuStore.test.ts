@@ -78,7 +78,8 @@ const PLAFONDS: Record<string, number> = {
     démarrage est fini (`demarrageFini`), depuis ses deux sorties. C'est la
     composition elle-même, elle ne peut pas vivre ailleurs.
   */
-  'appStore.ts': 1_110,
+  // +1 le 27/12 (#774) : `zoneDemandee`, l'état que la carte lit.
+  'appStore.ts': 1_111,
   /*
     Descendu de 540 à 530 le 01/09, quand la recherche de lieu est sortie
     (#454) : 510 lignes après. Un plafond qu'on ne redescend pas après un
@@ -109,7 +110,9 @@ const PLAFONDS: Record<string, number> = {
     avant Overpass. La règle vit dans `extraitServi.ts` ; ici, son import et
     l'appel, dans l'entonnoir que tous les chemins de zone traversent.
   */
-  'trancheZone.ts': 494,
+  // +4 le 27/12 (#774) : `loadZone` pose la zone demandée, puis la rend.
+  // +1 : la demande ne se rend pas sous les pieds d'un chargement plus récent.
+  'trancheZone.ts': 499,
   // L'extrait de zone servi par le site, et quand il l'emporte (#915).
   'extraitServi.ts': 95,
   /*
