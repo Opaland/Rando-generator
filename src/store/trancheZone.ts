@@ -400,7 +400,8 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       // rafraîchissement de la zone affichée.
       if (zoneId !== deps.etat().zoneKey) deps.set({ zoneDemandee: zoneId })
       await loadFromOverpass(zoneId, zone.label, buildZoneQuery(zoneId), options.force ?? false)
-      deps.set({ zoneDemandee: null })
+      // Pas si un chargement plus récent est en route : sa demande est la sienne.
+      if (!deps.etat().zoneLoading) deps.set({ zoneDemandee: null })
       void abandonnerLeReseauDe(demande, deps.etat().zoneKey)
       await mergeLocalBoucles(zoneId)
     },
@@ -455,7 +456,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       // Invalide le chargement en cours : sa promesse continue en arrière-plan
       // (le cache en profitera si elle aboutit) mais ne touchera plus l'UI.
       zoneLoadSequence += 1
-      deps.set({ zoneLoading: false, zoneLoadStage: null, zoneLoadBytes: 0 })
+      deps.set({ zoneLoading: false, zoneLoadStage: null, zoneLoadBytes: 0, zoneDemandee: null })
       void chargerReseauDeFond(deps.etat().zoneKey) // revient à la zone affichée (#700)
     },
 

@@ -114,6 +114,7 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Zone annulée ou injoignable : la carte revient à la zone affichée (#774).
 - Sans stockage, une sortie finie avant l’ouverture de la base le dit ; et le
   bouton de repli, sans effet sur une sortie retrouvée en pause, n’est plus proposé (#1012).
 - Stockage plein pendant une sortie : la poignée le dit depuis tous les

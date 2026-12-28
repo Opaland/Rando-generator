@@ -23,3 +23,40 @@ test('choisir une zone y mène la carte avant la réponse d’Overpass', async (
     )
     .toBe(true)
 })
+
+/** La zone demandée n'arrive pas : la carte revient à celle qui est affichée. */
+for (const issue of ['annulation', 'échec'] as const) {
+  test(`après ${issue}, la carte revient à la zone affichée (#774)`, async ({ page }) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await fermerLeGuide(page)
+    await page.getByTestId('zone-pilat').click()
+    await expect(page.getByTestId('zone-meta')).toContainText('3 itinéraires', {
+      timeout: 15_000,
+    })
+    // Le Pilat est entre 4,3° et 4,9° est ; l'Allier à l'ouest de 4,1°.
+    const longitude = () =>
+      page.evaluate(
+        () =>
+          (window as unknown as { __sentiersMap: { getCenter: () => { lng: number } } })
+            .__sentiersMap.getCenter().lng,
+      )
+    let echouer = () => {}
+    await page.route('**/api/interpreter', (route) => {
+      echouer = () => void route.fulfill({ status: 400, body: 'non' })
+    })
+    await page.getByTestId('zone-allier').click()
+    await expect.poll(longitude).toBeLessThan(4.1)
+
+    if (issue === 'annulation') await page.getByTestId('zone-cancel').click()
+    else {
+      await expect
+        .poll(async () => {
+          echouer()
+          return page.getByTestId('zone-error').count()
+        })
+        .toBe(1)
+    }
+    await expect.poll(longitude).toBeGreaterThan(4.3)
+  })
+}
