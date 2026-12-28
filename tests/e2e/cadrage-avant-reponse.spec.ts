@@ -41,10 +41,13 @@ for (const issue of ['annulation', 'échec'] as const) {
           (window as unknown as { __sentiersMap: { getCenter: () => { lng: number } } })
             .__sentiersMap.getCenter().lng,
       )
-    let echouer = () => {}
+    // Chaque requête n'est répondue qu'une fois : répondre deux fois lève
+    // « Route is already handled » quand l'attente reboucle.
+    const enAttente: (() => void)[] = []
     await page.route('**/api/interpreter', (route) => {
-      echouer = () => void route.fulfill({ status: 400, body: 'non' })
+      enAttente.push(() => void route.fulfill({ status: 400, body: 'non' }))
     })
+    const echouer = () => enAttente.shift()?.()
     await page.getByTestId('zone-allier').click()
     await expect.poll(longitude).toBeLessThan(4.1)
 

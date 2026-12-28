@@ -209,17 +209,44 @@ export function nommerLesEntrees(
   noms: Map<string, string>,
   racine = '',
 ): string[] {
-  const dejaVus = new Map<string, number>()
-  return chemins.map((chemin) => {
-    const feuille = feuilleSansGz(chemin)
+  const lues = chemins.map((chemin) => {
     const relatif = chemin.toLowerCase()
     const nom = relatif.startsWith(racine)
       ? noms.get(relatif.slice(racine.length))
       : undefined
-    if (nom === undefined) return feuille
-    const fois = (dejaVus.get(nom) ?? 0) + 1
-    dejaVus.set(nom, fois)
-    return fois > 1 ? `${nom} (${fois})` : nom
+    return { feuille: feuilleSansGz(chemin), nom }
+  })
+  // Chaque nom est d'abord réservé à un seul porteur : les fichiers gardés,
+  // puis les activités. « Rando (2) » peut être un vrai nom, et `5.gpx` un
+  // fichier présent dans deux dossiers (#948).
+  const pris = new Set<string>()
+  const rendus: (string | undefined)[] = []
+  const reserver = (deFichier: boolean) => {
+    lues.forEach(({ feuille, nom }, i) => {
+      const voulu = nom ?? feuille
+      if ((nom === undefined) !== deFichier || pris.has(voulu)) return
+      pris.add(voulu)
+      rendus[i] = voulu
+    })
+  }
+  reserver(true)
+  reserver(false)
+  // Le dernier numéro essayé par nom : un export en répète des milliers.
+  const suivant = new Map<string, number>()
+  return lues.map(({ feuille, nom }, i) => {
+    const rendu = rendus[i]
+    if (rendu !== undefined) return rendu
+    const voulu = nom ?? feuille
+    // Avant l'extension : « sortie (2).gpx » reste une trace nommée
+    // « sortie (2) », là où « sortie.gpx (2) » gardait son extension.
+    const [, corps = voulu, extension = ''] = /^(.*?)(\.(?:gpx|fit|tcx))?$/i.exec(voulu) ?? []
+    const numerote = (n: number) => `${corps} (${n})${extension}`
+    let n = suivant.get(voulu) ?? 2
+    while (pris.has(numerote(n))) n++
+    const libre = numerote(n)
+    suivant.set(voulu, n + 1)
+    pris.add(libre)
+    return libre
   })
 }
 

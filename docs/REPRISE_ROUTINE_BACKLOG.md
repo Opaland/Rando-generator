@@ -1,6 +1,6 @@
 # Reprendre la routine du backlog dans un contexte neuf
 
-La routine « Sentiers — backlog autonome » se déclenche un jour sur deux dans
+La routine « Sentiers — backlog autonome » se déclenche chaque jour (depuis le 28/12) dans
 la même session. Le 21/12, Cédric a demandé de repartir d'un contexte propre :
 ce fichier porte ce que la conversation savait et que le dépôt ne disait pas
 encore. Le prompt de la routine renvoie ici ; `CLAUDE.md` et `AGENTS.md` font
@@ -39,6 +39,20 @@ remplir.
 
 Le quota ne lève aucun interdit : une issue `question`, ou qui attend Cédric,
 garde sa taille et ne se prend pas. Les défauts passent avant le reste.
+
+## Passage quotidien, une PR, une release (Cédric, 28/12)
+
+- Le passage est **quotidien** (8 h 47, heure de Paris), dans la session
+  maître.
+- **Une seule PR par passage**, un commit par issue.
+- La PR porte la **release** : numéro (`X.0.0` refonte ou rupture, `x.Y.0`
+  nouveauté visible, `x.y.Z` corrections), `package.json`,
+  `src/core/version.ts` (trois points pour un randonneur), section datée du
+  changelog, documentation. Après la fusion, `release.yml` pose le tag et la
+  release quand la CI de `main` est verte (le vérifier) ; puis état des
+  issues et nettoyage des branches.
+- Maintenances mensuelles, chacune sa tâche programmée : CI le 5, code le 15,
+  tests le 25, refacto le 29.
 
 ## Pièges mesurés pendant les passages de décembre
 

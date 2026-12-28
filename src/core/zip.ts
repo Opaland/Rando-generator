@@ -227,15 +227,19 @@ export async function readZipEntry(
   }
 
   // Les archives Strava contiennent des `.gpx.gz` : le ZIP les stocke tels
-  // quels, la compression est à l'intérieur.
-  return entry.name.toLowerCase().endsWith('.gz')
+  // quels, la compression est à l'intérieur. Reconnue au contenu, comme pour
+  // un fichier déposé seul (#985).
+  return enGzip(contenu)
     ? decompresser(contenu, 'gzip', tailleMax, entry.name)
     : contenu
 }
 
 /** Un flux gzip se reconnaît à ses deux premiers octets (RFC 1952, §2.3.1). */
 export function looksLikeGzip(buffer: ArrayBuffer): boolean {
-  const octets = new Uint8Array(buffer, 0, Math.min(2, buffer.byteLength))
+  return enGzip(new Uint8Array(buffer, 0, Math.min(2, buffer.byteLength)))
+}
+
+function enGzip(octets: Uint8Array): boolean {
   return octets[0] === 0x1f && octets[1] === 0x8b
 }
 

@@ -15,6 +15,7 @@ import {
   entreesDeTrace,
   listZipEntries,
   looksLikeZip,
+  looksLikeGzip,
   readZipEntry,
   racineDUnExportStrava,
   type ZipEntry,
@@ -110,7 +111,8 @@ export async function developperArchives(
   const sortie: File[] = []
   const erreurs: string[] = []
   const lesAvis: string[] = []
-  for (const fichier of fichiers) {
+  for (const depose of fichiers) {
+    let fichier = depose
     let buffer: ArrayBuffer
     try {
       buffer = await fichier.arrayBuffer()
@@ -120,13 +122,19 @@ export async function developperArchives(
       )
       continue
     }
-    if (!looksLikeZip(buffer)) {
+    // Un `export.zip.gz` est une archive : le test ZIP se fait après (#985).
+    if (looksLikeGzip(buffer)) {
       try {
-        sortie.push(await sansGzip(fichier, buffer))
+        fichier = await sansGzip(fichier, buffer)
+        buffer = await fichier.arrayBuffer()
       } catch (error) {
         const dit = error instanceof GpxError ? error.message : 'lecture impossible.'
-        erreurs.push(`${fichier.name} : ${dit}`)
+        erreurs.push(`${depose.name} : ${dit}`)
+        continue
       }
+    }
+    if (!looksLikeZip(buffer)) {
+      sortie.push(fichier)
       continue
     }
     try {

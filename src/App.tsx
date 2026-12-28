@@ -9,6 +9,7 @@ import {
 import { parSelecteur, parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
 import { useRetourFermeLaFiche } from './lib/retourFermeLaFiche.ts'
 import { About } from './components/About.tsx'
+import { Version } from './components/Version.tsx'
 import { Backup } from './components/Backup.tsx'
 import { CustomItineraries } from './components/CustomItineraries.tsx'
 import { Dashboard } from './components/Dashboard.tsx'
@@ -668,6 +669,9 @@ function App() {
               >
                 Pourquoi Sentiers&nbsp;?
               </a>
+              {/* Au pied et non dans l'en-tête : à 320 px ou à 200 %, il
+                  le faisait passer à la ligne ou déborder. */}
+              <Version />
               {/*
                 Composé, plus recopié (issue #386). La formule de l'IGN change
                 au passage : ce pied disait « Fond de carte © IGN (Etalab

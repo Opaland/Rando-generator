@@ -115,6 +115,7 @@ function navigateur() {
         let recue: Promise<Reponse> | null = null
         ecouteurs.get('fetch')?.({
           request: { url: absolue(url), method: 'GET', mode },
+          waitUntil: () => undefined,
           respondWith: (p: Promise<Reponse>) => (recue = p),
         })
         try {

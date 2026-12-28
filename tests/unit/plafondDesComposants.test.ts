@@ -70,6 +70,8 @@ const PLAFONDS: Record<string, number> = {
   // 11/11 (206 après) : « Ce qui sort » part dans CeQuiSort.tsx quand Claude
   // (#673) s'y ajoute.
   'About.tsx': 210,
+  // Le numéro de version et ses trois points (release 1.0.0).
+  'Version.tsx': 70,
   // La liste nominative des tiers, sortie d'About.tsx le 11/11 : 88 lignes.
   // Une entrée par tiers, et chacun coûte une dizaine de lignes.
   'CeQuiSort.tsx': 110,

@@ -17,7 +17,16 @@ Les rubriques :
 Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 23/12 : ce qui précède se lit dans les PR fusionnées.
 
-## Depuis le 23/12
+À chaque release : `X.0.0` pour une refonte ou une rupture (données locales
+comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
+La section « Depuis » prend alors le numéro et la date, et les trois points
+montrés dans l'application sont réécrits (`src/core/version.ts`).
+
+## Depuis la 1.0.0
+
+Rien encore.
+
+## 1.0.0 — 28/12
 
 ### Moteur
 
@@ -40,6 +49,10 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Bugs corrigés
 
+- Une archive compressée (`.zip.gz`) s’ouvre, et un fichier compressé sans son
+  extension dans une archive est lu, jusqu’à 64 Mo décompressés (#985).
+- Export Strava : plus d’homonymes entre sorties, et un nom en cyrillique ou en
+  japonais ne s’exporte plus en « itineraire » (#948).
 - Un `.gpx.gz`, `.fit.gz` ou `.tcx.gz` déposé seul est lu, comme dans une
   archive (#976).
 - Le total en kilomètres du bilan et des réseaux est la longueur réelle
@@ -57,6 +70,7 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — technical enablers
 
+- Le tag et la release GitHub d'une version sont posés par la CI (#1064).
 - Une garde compare la longueur dite par la fiche, la barre de réseau et le
   bilan (#742).
 
@@ -121,6 +135,10 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Après un rechargement, le réseau du Département d’un petit jeu ne disparaît
+  plus de la carte (#847).
+- Après un réseau muet, le bandeau « Hors connexion » s’efface quand la réponse
+  finit par arriver (#1015).
 - Zone annulée ou injoignable : la carte revient à la zone affichée (#774).
 - Un objectif sur un itinéraire personnel n’est plus dit « bouclé » quand rien
   n’est parcouru (#1051).
