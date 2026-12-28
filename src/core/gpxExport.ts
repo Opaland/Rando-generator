@@ -330,7 +330,9 @@ export function gpxDocumentFromTrack(track: Track): string {
 /** Nom de fichier sûr, sans accent ni caractère interdit par les systèmes. */
 export function gpxFilename(name: string): string {
   const slug = pourChercher(name)
-    .replace(/[^a-z0-9]+/g, '-')
+    // Les lettres de tout alphabet : un nom japonais ou cyrillique rendait
+    // toutes ces sorties sous le même nom (#948).
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '')
   return `sentiers-${slug || 'itineraire'}.gpx`
 }
