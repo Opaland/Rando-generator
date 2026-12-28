@@ -9,6 +9,7 @@ import {
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_DOUBS,
   DEPARTEMENT_FINISTERE,
+  DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
   DEPARTEMENT_GARD,
   DEPARTEMENT_HAUTS_DE_SEINE,
@@ -244,6 +245,14 @@ const EMPRISE_COTES_D_ARMOR: Emprise = { ouest: -3.74, est: -1.85, sud: 48.03, n
 const EMPRISE_FINISTERE: Emprise = { ouest: -5.04, est: -3.33, sud: 47.72, nord: 48.8 }
 
 /**
+ * L'emprise de la Loire-Atlantique, à environ 5 km près.
+ *
+ * Mesurée le 27/12 sur l'export GeoJSON : les 256 764 points s'étendent de
+ * −2,559 à −0,930° E et de 46,922 à 47,804° N. Garde, pas filtre.
+ */
+const EMPRISE_LOIRE_ATLANTIQUE: Emprise = { ouest: -2.63, est: -0.86, sud: 46.87, nord: 47.85 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -279,7 +288,8 @@ interface JeuPdipr {
  * Alpes-de-Haute-Provence depuis le 11/12 ; le Doubs depuis le 13/12 ;
  * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12 ; le
  * Gard depuis le 16/12 ; la Dordogne depuis le 21/12 ; les Côtes-d'Armor
- * depuis le 22/12 ; le Finistère depuis le 25/12.
+ * depuis le 22/12 ; le Finistère depuis le 25/12 ; la Loire-Atlantique depuis
+ * le 27/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -522,6 +532,17 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-finistere.json',
     emprise: EMPRISE_FINISTERE,
     credit: DEPARTEMENT_FINISTERE,
+  },
+  /*
+    La Loire-Atlantique depuis le 27/12 : 394 itinéraires entiers et nommés
+    (383 PR, 5 GR, 5 GR de Pays, 1 non classé), dont 8 « chemins de
+    préservation » et 8 accessibles PMR. Aucun champ de diffusion
+    (`pdipr_inscription` est vide partout) : tout est montré.
+  */
+  'loire-atlantique': {
+    fichier: 'data/pdipr-loire-atlantique.json',
+    emprise: EMPRISE_LOIRE_ATLANTIQUE,
+    credit: DEPARTEMENT_LOIRE_ATLANTIQUE,
   },
 }
 

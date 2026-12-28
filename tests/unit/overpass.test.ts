@@ -226,6 +226,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* La Loire-Atlantique, le 27/12 : une région neuve dans la liste. */
+  it('propose la Loire-Atlantique dans le groupe Pays de la Loire', () => {
+    const zone = ZONES.find((z) => z.id === 'loire-atlantique')
+    expect(zone?.group).toBe('pays-de-la-loire')
+    expect(zone?.label).toBe('Loire-Atlantique')
+    const q = buildZoneQuery('loire-atlantique')
+    expect(q).toContain('"name"="Loire-Atlantique"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   /* Le Finistère, le 25/12 : relation 102430, mesurée sur Nominatim. */
   it('propose le Finistère dans le groupe Bretagne', () => {
     const zone = ZONES.find((z) => z.id === 'finistere')

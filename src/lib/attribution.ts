@@ -372,6 +372,17 @@ export const DEPARTEMENT_FINISTERE: Credit = {
   lien: 'https://www.data.gouv.fr/datasets/671fac0d3cfffcc9eb48a7f7',
 }
 
+/**
+ * Le PDIPR de Loire-Atlantique (#87, 27/12), publié par le Département sur
+ * son portail en Licence Ouverte 2.0 (`license_url` de la fiche).
+ */
+export const DEPARTEMENT_LOIRE_ATLANTIQUE: Credit = {
+  quoi: 'Itinéraires inscrits',
+  qui: 'Département de Loire-Atlantique',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data.loire-atlantique.fr/explore/dataset/224400028_itineraires-de-promenade-et-de-randonnee-en-loire-atlantique-pdipr/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,
