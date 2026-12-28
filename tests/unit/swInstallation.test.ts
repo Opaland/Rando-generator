@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 import swSource from '../../public/sw.js?raw'
 
 /**
@@ -38,12 +38,17 @@ const reponse = (corps: string): Reponse => ({
 function navigateur() {
   const noms = new Map<string, Map<string, Reponse>>()
   let reseau: (url: string) => Reponse | null = () => null
+  /** Connecté, mais rien ne répond : ni réponse, ni erreur. */
+  let muet = false
+  let repondre: (r: Reponse) => void = () => undefined
+  const annonces: unknown[] = []
   /** Le cache HTTP : dix minutes chez l'hébergeur, et `reload` le saute. */
   const http = new Map<string, Reponse>()
   const chercher = (r: string | Requete) => {
     const url = absolue(typeof r === 'string' ? r : r.url)
     const gardee = typeof r !== 'string' && r.cache === 'reload' ? undefined : http.get(url)
     const recue = gardee ?? reseau(url)
+    if (muet) return new Promise<Reponse>((resoudre) => (repondre = resoudre))
     return recue ? Promise.resolve(recue) : Promise.reject(new TypeError('hors ligne'))
   }
   const caches = {
@@ -72,7 +77,9 @@ function navigateur() {
       location: { origin: 'https://exemple.test', href: `${SITE}sw.js` },
       addEventListener: (type: string, f: (e: unknown) => void) => ecouteurs.set(type, f),
       skipWaiting: () => Promise.resolve(),
-      clients: { matchAll: () => Promise.resolve([]), claim: () => Promise.resolve() },
+      clients: {
+        matchAll: () => Promise.resolve([{ postMessage: (m: unknown) => annonces.push(m) }]),
+        claim: () => Promise.resolve() },
     }
     const source = swSource
       .replace('__EMPREINTE__', empreinte)
@@ -121,6 +128,13 @@ function navigateur() {
   return {
     version,
     caches,
+    annonces,
+    seTaire: () => {
+      muet = true
+    },
+    repondreEnfin: (r: Reponse) => {
+      repondre(r)
+    },
     garderEnHttp: (url: string, r: Reponse) => http.set(absolue(url), r),
     regler: (f: (url: string) => Reponse | null) => {
       reseau = f
@@ -213,5 +227,63 @@ describe('une mise à jour du service worker (#1001)', () => {
 
     nav.regler(() => null)
     expect(await v1.demander('./icon.svg')).toBe('icon.svg@v2')
+  })
+})
+
+/**
+ * Une barre de réseau et rien qui réponde (#1006). Le service worker
+ * attendait sans limite, pour la page puis pour chaque script : écran blanc,
+ * là où le mode avion ouvrait l'application.
+ */
+describe('un réseau qui se dit présent et ne répond pas', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+  async function installee() {
+    const nav = navigateur()
+    nav.regler(servir('v1'))
+    const v1 = nav.version('v1', V1)
+    expect(await v1.livrer()).toBe(true)
+    vi.useFakeTimers()
+    nav.seTaire()
+    return { nav, v1 }
+  }
+
+  it('ouvre la page gardée après un délai, et le dit', async () => {
+    const { nav, v1 } = await installee()
+    const ouverte = v1.demander('./', 'navigate')
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(await ouverte).toBe(page('v1'))
+    expect(nav.annonces.at(-1)).toMatchObject({ cacheFallback: true })
+
+    // Il répond enfin : le bandeau « Hors connexion » n'a plus lieu d'être.
+    nav.repondreEnfin(reponse(page('v1')))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(nav.annonces.at(-1)).toMatchObject({ cacheFallback: false })
+  })
+
+  it('sert les scripts aussitôt : leur nom dit qu’ils sont les bons', async () => {
+    const { v1 } = await installee()
+    const script = v1.demander('./assets/index-v1.js')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(await script).toBe('index-v1.js@v1')
+  })
+
+  it('rend le profil d’une randonnée emportée, au lieu de l’attendre sans fin', async () => {
+    const { nav, v1 } = await installee()
+    const profil = 'https://data.geopf.fr/altimetrie/1.0/profil.json'
+    const terrain = await nav.caches.open('sentiers-v1-terrain')
+    await terrain.put({ url: profil }, reponse('emporté'))
+    const demande = v1.demander(profil)
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(await demande).toBe('emporté')
+  })
+
+  it('attend la réponse quand il n’y a rien de gardé', async () => {
+    const { nav, v1 } = await installee()
+    const demande = v1.demander('./data/inconnu.json')
+    await vi.advanceTimersByTimeAsync(20_000)
+    nav.repondreEnfin(reponse('enfin'))
+    expect(await demande).toBe('enfin')
   })
 })
