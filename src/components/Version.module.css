@@ -1,12 +1,3 @@
-/* À côté du nom, et serré : avec l'espacement du socle il passait à la
-   ligne à 320 px et l'en-tête montait de 60 à 114 px. Le dessin reste celui
-   du socle (`.btn-sur-sombre`) ; `button` devant pour passer après lui. */
-button.numero {
-  flex: none;
-  min-width: 44px;
-  padding-inline: var(--espace-2);
-}
-
 .dialog {
   border: none;
   border-radius: var(--rayon-lg);

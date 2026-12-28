@@ -237,9 +237,13 @@ export function nommerLesEntrees(
     const rendu = rendus[i]
     if (rendu !== undefined) return rendu
     const voulu = nom ?? feuille
+    // Avant l'extension : « sortie (2).gpx » reste une trace nommée
+    // « sortie (2) », là où « sortie.gpx (2) » gardait son extension.
+    const [, corps = voulu, extension = ''] = /^(.*?)(\.(?:gpx|fit|tcx))?$/i.exec(voulu) ?? []
+    const numerote = (n: number) => `${corps} (${n})${extension}`
     let n = suivant.get(voulu) ?? 2
-    while (pris.has(`${voulu} (${n})`)) n++
-    const libre = `${voulu} (${n})`
+    while (pris.has(numerote(n))) n++
+    const libre = numerote(n)
     suivant.set(voulu, n + 1)
     pris.add(libre)
     return libre

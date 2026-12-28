@@ -1,6 +1,6 @@
 # Reprendre la routine du backlog dans un contexte neuf
 
-La routine « Sentiers — backlog autonome » se déclenche un jour sur deux dans
+La routine « Sentiers — backlog autonome » se déclenche chaque jour (depuis le 28/12) dans
 la même session. Le 21/12, Cédric a demandé de repartir d'un contexte propre :
 ce fichier porte ce que la conversation savait et que le dépôt ne disait pas
 encore. Le prompt de la routine renvoie ici ; `CLAUDE.md` et `AGENTS.md` font

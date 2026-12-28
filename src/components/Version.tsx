@@ -13,8 +13,8 @@ export function Version() {
     <>
       <button
         type="button"
-        className={`btn-sur-sombre ${styles.numero}`}
-        aria-label={`Version ${VERSION} : voir les nouveautés`}
+        className="btn-link"
+        aria-label={`v${VERSION} : voir les nouveautés`}
         data-testid="version-open"
         onClick={() => dialog.current?.showModal()}
       >
@@ -44,7 +44,7 @@ export function Version() {
               <li key={point}>{point}</li>
             ))}
           </ul>
-          <a href={VERSIONS} target="_blank" rel="noreferrer">
+          <a className="btn-link" href={VERSIONS} target="_blank" rel="noreferrer">
             Toutes les versions
           </a>
         </div>

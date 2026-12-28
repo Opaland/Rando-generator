@@ -25,7 +25,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   commune tapé ; et l'hébergeur la demande de la page. Le lien « Signaler un
   problème » d'une fiche ouvre Suricate, à qui Sentiers n'envoie rien. « À propos » le
   détaille dans l'application (issue #168).
-- **La version**, affichée en haut de l'application : un clic dit en trois
+- **La version**, affichée au bas du panneau : un clic dit en trois
   points ce qu'elle apporte.
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
   propre clé d'API Anthropic dans Réglages, et Claude écrit le bilan de votre

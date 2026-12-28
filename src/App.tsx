@@ -452,7 +452,6 @@ function App() {
             <span />
           </span>
           <h1 className={styles.brandName}>Sentiers</h1>
-          <Version />
         </div>
         {/*
           Sur grand écran seulement. Au téléphone, même raccourcie, la phrase
@@ -670,6 +669,9 @@ function App() {
               >
                 Pourquoi Sentiers&nbsp;?
               </a>
+              {/* Au pied et non dans l'en-tête : à 320 px ou à 200 %, il
+                  le faisait passer à la ligne ou déborder. */}
+              <Version />
               {/*
                 Composé, plus recopié (issue #386). La formule de l'IGN change
                 au passage : ce pied disait « Fond de carte © IGN (Etalab

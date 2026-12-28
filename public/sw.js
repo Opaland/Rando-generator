@@ -363,6 +363,12 @@ async function reponseOuCopie(demande, trouverCopie, event) {
     minuteur = setTimeout(resoudre, DELAI_RESEAU_MS)
   })
   let erreur
+  // Une réponse arrivée pendant qu'on cherche la copie : le réseau va bien.
+  let repondue = false
+  demande.then(
+    () => (repondue = true),
+    () => undefined,
+  )
   const reponse = await Promise.race([demande, tropLong]).catch((e) => {
     erreur = e
   })
@@ -378,7 +384,7 @@ async function reponseOuCopie(demande, trouverCopie, event) {
   // service worker avant, et « Hors connexion » reste affiché (#1015).
   const tardive = demande.catch(() => undefined)
   event?.waitUntil(tardive)
-  noterSecours(true)
+  if (!repondue) noterSecours(true)
   return copie
 }
 

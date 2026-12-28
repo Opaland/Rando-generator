@@ -192,6 +192,8 @@ const ETATS = [
     §6quinquies).
   */
   'parcours groupé',
+  // La fenêtre des nouveautés, derrière le numéro de version (§6quinquies).
+  'version ouverte',
 ] as const
 type Etat = (typeof ETATS)[number]
 
@@ -246,6 +248,11 @@ async function atteindre(
   await page.goto('/')
   await fermerLeGuide(page)
   if (etat === 'accueil') return
+  if (etat === 'version ouverte') {
+    await page.getByTestId('version-open').click()
+    await expect(page.getByTestId('version-dialog')).toBeVisible()
+    return
+  }
   if (etat === 'progression sans zone') {
     if (compact) await ouvrirOnglet(page, 'progression')
     /*

@@ -14,11 +14,11 @@ describe('noms des sorties (#948)', () => {
 
   it('ne donne pas à une activité le nom d’un fichier gardé', () => {
     const noms = new Map([['a.gpx', '5.gpx']])
-    expect(nommerLesEntrees(['a.gpx', '5.gpx'], noms)).toEqual(['5.gpx (2)', '5.gpx'])
+    expect(nommerLesEntrees(['a.gpx', '5.gpx'], noms)).toEqual(['5 (2).gpx', '5.gpx'])
   })
 
   it('numérote le même fichier présent dans deux dossiers', () => {
-    expect(nommerLesEntrees(['a/5.gpx', 'b/5.gpx'], new Map())).toEqual(['5.gpx', '5.gpx (2)'])
+    expect(nommerLesEntrees(['a/5.gpx', 'b/5.gpx'], new Map())).toEqual(['5.gpx', '5 (2).gpx'])
   })
 
   it('laisse son nom à une activité réellement numérotée', () => {
@@ -35,7 +35,12 @@ describe('noms des sorties (#948)', () => {
   })
 
   it('ne coupe pas un nom japonais à ses marques', () => {
-    expect(gpxFilename('ガイド').normalize('NFC')).toBe('sentiers-ガイド.gpx')
+    expect(gpxFilename('ガイド')).toBe('sentiers-ガイド.gpx')
+  })
+
+  it('ne retire les accents que des lettres latines', () => {
+    expect(gpxFilename('Йога à Crêt')).toBe('sentiers-йога-a-cret.gpx')
+    expect(gpxFilename('한글')).toBe('sentiers-한글.gpx')
   })
 
   it('garde les lettres des autres alphabets dans le nom exporté', () => {

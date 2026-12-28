@@ -1,6 +1,5 @@
 import type { Itinerary, LonLat, Network, Track } from './types.ts'
 import { tranchesDe } from './segmentsDeTrace.ts'
-import { pourChercher } from './texte.ts'
 
 /**
  * Export GPX : de quoi charger un itinéraire dans une montre, un GPS ou une
@@ -329,7 +328,13 @@ export function gpxDocumentFromTrack(track: Track): string {
 
 /** Nom de fichier sûr, sans accent ni caractère interdit par les systèmes. */
 export function gpxFilename(name: string): string {
-  const slug = pourChercher(name)
+  // Les accents ne tombent que des lettres latines : ailleurs, « й » est une
+  // lettre, et le tout est recomposé.
+  const slug = name
+    .normalize('NFD')
+    .replace(/(\p{Script=Latin})[\u0300-\u036f]+/gu, '$1')
+    .normalize('NFC')
+    .toLowerCase()
     // Les lettres de tout alphabet : un nom japonais ou cyrillique rendait
     // toutes ces sorties sous le même nom (#948).
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')

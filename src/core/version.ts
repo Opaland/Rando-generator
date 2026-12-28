@@ -6,7 +6,7 @@
 export const VERSION = '1.0.0'
 
 export const NOUVEAUTES = [
-  'Pour 5 à 20 km, l’application montre où partir pour avancer le plus dans vos sentiers.',
-  'Là où le Département le publie, son réseau balisé est en fond de carte, avec les kilomètres déjà parcourus.',
+  'Pour 5 à 20 km, l’application montre où partir pour avancer le plus sur un itinéraire mis en objectif.',
+  'Là où c’est publié, les chemins inscrits par le Département sont en fond de carte, avec les kilomètres déjà parcourus.',
   'Sur un réseau faible ou muet, l’application et vos randonnées emportées s’ouvrent quand même.',
 ] as const

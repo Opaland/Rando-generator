@@ -4,8 +4,12 @@ import swSource from '../../public/sw.js?raw'
 /** #1015 : ce qui restait du réseau présent mais muet (#1006). */
 type Evenement = { waitUntil: (p: Promise<unknown>) => void }
 
-function charger(fetch: () => Promise<unknown>, dits: boolean[] = []) {
-  const cache = { match: () => Promise.resolve('la copie'), put: () => Promise.resolve() }
+function charger(
+  fetch: () => Promise<unknown>,
+  dits: boolean[] = [],
+  match: () => Promise<unknown> = () => Promise.resolve('la copie'),
+) {
+  const cache = { match, put: () => Promise.resolve() }
   const self = {
     __PRECACHE__: [],
     location: { origin: 'https://exemple.test', href: 'https://exemple.test/sw.js' },
@@ -76,5 +80,20 @@ describe('réseau muet (#1015)', () => {
       await Promise.all(retenues)
       expect(dits, chemin).toEqual([true, false])
     }
+  })
+
+  it('ne dit pas « Hors connexion » si la réponse arrive pendant la recherche de la copie', async () => {
+    const dans = <T>(ms: number, rendu: T) =>
+      new Promise<T>((resoudre) => {
+        setTimeout(() => {
+          resoudre(rendu)
+        }, ms)
+      })
+    const dits: boolean[] = []
+    const sw = charger(() => dans(4500, { ok: false }), dits, () => dans(1000, 'la copie'))
+    const rendu = sw.reseauPuisCache(requete, 'c')
+    await vi.advanceTimersByTimeAsync(6000)
+    expect(await rendu).toBe('la copie')
+    expect(dits).toEqual([])
   })
 })

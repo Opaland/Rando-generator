@@ -11,6 +11,8 @@ for (const [largeur, hauteur] of [
     await page.goto('/')
     await fermerLeGuide(page)
 
+    // Au pied du panneau : sur téléphone, il faut y descendre.
+    await page.getByTestId('version-open').scrollIntoViewIfNeeded()
     await expect.poll(() => estAlEcran(page, 'version-open')).toBe(true)
     await page.getByTestId('version-open').click()
     const dialog = page.getByTestId('version-dialog')
