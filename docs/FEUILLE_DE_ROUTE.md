@@ -248,6 +248,8 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
     la Loire ») ;
   - **Charente** — **livrée le 28/12**, en réseau de fond (les boucles publiées
     par le Département), avec sa zone (groupe « Nouvelle-Aquitaine ») ;
+  - **Hérault** — **livré le 28/12**, en réseau de fond (les itinéraires publiés
+    par le Département), avec sa zone (groupe « Occitanie ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.
