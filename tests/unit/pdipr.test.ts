@@ -748,6 +748,25 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /* Charente, le 28/12 : circuits validés par le Département, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone charente avec son crédit', () => {
+    const jeu = jeuPdiprPour('charente')
+    expect(jeu?.fichier).toBe('data/pdipr-charente.json')
+    expect(jeu?.credit.qui).toBe('Département de la Charente - 22/12/2026')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de charente les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('charente')
+    expect(jeu).not.toBeNull()
+    const extremes = [[-0.4209, 45.7111], [0.8908, 45.9333], [0.1111, 45.2176], [0.5418, 46.0776]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [0.15, 45.65]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

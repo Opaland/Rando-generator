@@ -186,6 +186,7 @@ const ILE_DE_FRANCE_DEPARTEMENTS: { id: string; label: string; name: string }[] 
  */
 const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'dordogne', label: 'Dordogne', name: 'Dordogne' },
+  { id: 'charente', label: 'Charente', name: 'Charente' },
 ]
 
 /**

@@ -246,6 +246,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Charente, le 28/12. */
+  it('propose Charente dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'charente')
+    expect(zone?.group).toBe('nouvelle-aquitaine')
+    expect(zone?.label).toBe('Charente')
+    const q = buildZoneQuery('charente')
+    expect(q).toContain('"name"="Charente"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

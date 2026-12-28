@@ -8,6 +8,7 @@ import {
   DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_DOUBS,
+  DEPARTEMENT_CHARENTE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -251,6 +252,12 @@ const EMPRISE_FINISTERE: Emprise = { ouest: -5.04, est: -3.33, sud: 47.72, nord:
  * −2,559 à −0,930° E et de 46,922 à 47,804° N. Garde, pas filtre.
  */
 const EMPRISE_LOIRE_ATLANTIQUE: Emprise = { ouest: -2.63, est: -0.86, sud: 46.87, nord: 47.85 }
+
+/**
+ * L'emprise de la zone Charente, à environ 5 km près, mesurée le 28/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_CHARENTE: Emprise = { ouest: -0.49, est: 0.96, sud: 45.17, nord: 46.12 }
 
 /**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
@@ -543,6 +550,14 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-loire-atlantique.json',
     emprise: EMPRISE_LOIRE_ATLANTIQUE,
     credit: DEPARTEMENT_LOIRE_ATLANTIQUE,
+  },
+  /*
+    La Charente depuis le 28/12 : 227 boucles validées par le Département (476 lignes), dont une variante « temporaire » montrée avec le reste. Aucun champ de diffusion : tout est montré.
+  */
+  charente: {
+    fichier: 'data/pdipr-charente.json',
+    emprise: EMPRISE_CHARENTE,
+    credit: DEPARTEMENT_CHARENTE,
   },
 }
 

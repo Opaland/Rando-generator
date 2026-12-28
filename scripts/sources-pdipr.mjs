@@ -254,6 +254,13 @@ export const SOURCES_PDIPR = {
     source: "Département de Loire-Atlantique — PDIPR, Licence Ouverte 2.0",
     nom: "Loire-Atlantique",
   },
+  "charente": {
+    url:
+      "https://services8.arcgis.com/Mu477K6amNa9Pa6f/arcgis/rest/services/v_pipr_circuit/FeatureServer/3/query" +
+      "?where=1%3D1&outFields=fid&outSR=4326&f=geojson&resultRecordCount=1000",
+    source: "Département de la Charente - 22/12/2026 — boucles de randonnée, Licence Ouverte 2.0",
+    nom: "Charente",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

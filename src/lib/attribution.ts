@@ -383,6 +383,14 @@ export const DEPARTEMENT_LOIRE_ATLANTIQUE: Credit = {
   lien: 'https://data.loire-atlantique.fr/explore/dataset/224400028_itineraires-de-promenade-et-de-randonnee-en-loire-atlantique-pdipr/',
 }
 
+/** Le PDIPR de la zone Charente (#87, 28/12) : les boucles publiées par le Département sur data16.lacharente.fr, Licence Ouverte 2.0 ; la date de mise à jour est celle que la licence demande. */
+export const DEPARTEMENT_CHARENTE: Credit = {
+  quoi: 'Boucles de randonnée',
+  qui: 'Département de la Charente - 22/12/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data16.lacharente.fr/datasets/6973ffa240bb4b1ab6b86a7112820694_0',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,
