@@ -328,3 +328,11 @@ ne s'efface pas (CLAUDE.md §4bis).
   5 m) → pour un WFS, regarder les décimales ; demander le Lambert-93 natif
   (`projection: "Lambert-93"`) et recouper avec la couche WGS84 : un écart de
   plusieurs mètres n'est pas une « reprojection », c'est une cause à trouver.
+- 2026-12-28 — Loire-Atlantique — le nombre d'enregistrements n'est pas le
+  nombre d'itinéraires (394 fiches, 391 identifiants) → compter les
+  identifiants distincts avant d'écrire « N itinéraires ».
+- 2026-12-28 — tous — les clés de `contours-de-zone.json` sont les
+  **sélecteurs** de zone, pas les identifiants : une fusion « ancien fichier
+  + nouveau contour » écrite sur l'identifiant échoue, et le script suivant
+  commite tous les contours régénérés.
+

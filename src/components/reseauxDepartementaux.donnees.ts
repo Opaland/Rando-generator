@@ -5,6 +5,7 @@ import {
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
+  DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_HAUTS_DE_SEINE,
   DEPARTEMENT_LOIRET,
@@ -61,6 +62,11 @@ export const TRONCONS_SANS_NOM: readonly {
   {
     ou: 'Dans le Finistère',
     credit: DEPARTEMENT_FINISTERE,
+    reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
+  {
+    ou: 'En Loire-Atlantique',
+    credit: DEPARTEMENT_LOIRE_ATLANTIQUE,
     reseau: 'réseau des itinéraires que le Département y inscrit',
   },
 ]

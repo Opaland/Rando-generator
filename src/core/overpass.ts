@@ -27,7 +27,7 @@ export const PIRE_ATTENTE_OVERPASS_MS =
 const DELAI_SERVEUR_S = OVERPASS_TIMEOUT_MS / 1000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'pays-de-la-loire' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -197,6 +197,14 @@ const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'finistere', label: 'Finistère', name: 'Finistère' },
 ]
 
+/**
+ * Les Pays de la Loire, département par département — la Loire-Atlantique
+ * (27/12), venue pour son PDIPR en Licence Ouverte 2.0.
+ */
+const PAYS_DE_LA_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'loire-atlantique', label: 'Loire-Atlantique', name: 'Loire-Atlantique' },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -277,6 +285,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'bretagne' as const,
+  })),
+  ...PAYS_DE_LA_LOIRE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'pays-de-la-loire' as const,
   })),
   {
     id: 'nouvelle-caledonie',
