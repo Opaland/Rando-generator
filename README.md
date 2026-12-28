@@ -74,7 +74,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   inscrits du Finistère (Source : Conseil départemental du Finistère -
   02/02/2024, Licence Ouverte 2.0, PDIPR) et itinéraires inscrits de
   Loire-Atlantique © Département de Loire-Atlantique (Licence Ouverte 2.0,
-  PDIPR) et boucles de randonnée de la Charente © Département de la Charente - 22/12/2026 (Licence Ouverte 2.0) et itinéraires de l’Hérault © Département de l’Hérault (Hérault Data) - 02/12/2026 (Licence Ouverte 2.0), dessinés en fond sans
+  PDIPR) et boucles de randonnée de la Charente © Département de la Charente - 22/12/2026 (Licence Ouverte 2.0) et itinéraires de l’Hérault © Département de l’Hérault (Hérault Data) - 02/12/2026 (Licence Ouverte 2.0) et chemins inscrits d’Indre-et-Loire © Département d’Indre-et-Loire - 04/05/2026 (Licence Ouverte 2.0), dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -128,7 +128,7 @@ par le CLI Playwright.
    **Alpes-de-Haute-Provence** (en Provence-Alpes-Côte d'Azur), le
    **Doubs** (en Bourgogne-Franche-Comté), la **Dordogne** (en
    Nouvelle-Aquitaine), les **Côtes-d'Armor** et le **Finistère** (en Bretagne), la
-   **Loire-Atlantique** (en Pays de la Loire) et la **Charente** (en Nouvelle-Aquitaine) et l'**Hérault** (en Occitanie) — venus
+   **Loire-Atlantique** (en Pays de la Loire) et la **Charente** (en Nouvelle-Aquitaine) et l'**Hérault** (en Occitanie) et l'**Indre-et-Loire** (en Centre-Val de Loire) — venus
    pour leur réseau balisé ouvert —, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
@@ -164,7 +164,7 @@ par le CLI Playwright.
    sans leur nom ; dans le **Finistère**, les itinéraires inscrits (GR, PR,
    anciennes voies ferrées, canal de Nantes à Brest), sans leur nom ; en
    **Loire-Atlantique**, les itinéraires inscrits (PR, GR de Pays et GR,
-   pédestres, équestres et VTT), sans leur nom ; en **Charente**, les boucles que le Département publie, sans leur nom ; dans l'**Hérault**, les itinéraires pédestres, VTT, trail et cyclables que le Département publie, sans leur nom. Partout
+   pédestres, équestres et VTT), sans leur nom ; en **Charente**, les boucles que le Département publie, sans leur nom ; dans l'**Hérault**, les itinéraires pédestres, VTT, trail et cyclables que le Département publie, sans leur nom ; en **Indre-et-Loire**, les chemins inscrits au plan (pas un réseau balisé). Partout
    où un tel réseau est dessiné, ce que vos traces en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
@@ -602,7 +602,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault, Indre-et-Loire en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
