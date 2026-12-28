@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseReseauPdipr, jeuPdiprPour } from '../../src/core/pdipr.ts'
+import { parseReseauPdipr, jeuPdiprPour, pageTronquee } from '../../src/core/pdipr.ts'
 
 /*
   Une emprise de test, et non celle de l'Isère : calculée au chargement du
@@ -313,8 +313,8 @@ describe('jeuPdiprPour', () => {
     obligatoire.
   */
   it.each([
-    ['isere', "Département de l'Isère"],
-    ['ain', "Département de l'Ain"],
+    ['isere', "Département de l’Isère"],
+    ['ain', "Département de l’Ain"],
     ['rhone', 'Département du Rhône'],
     ['puy-de-dome', 'Département du Puy-de-Dôme (CD63-2026)'],
   ])('crédite le Département avec le jeu de « %s »', (zone, qui) => {
@@ -679,7 +679,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu des Côtes-d’Armor pour leur zone', () => {
     const jeu = jeuPdiprPour('cotes-d-armor')
     expect(jeu?.fichier).toBe('data/pdipr-cotes-d-armor.json')
-    expect(jeu?.credit.qui).toBe("Département des Côtes-d'Armor")
+    expect(jeu?.credit.qui).toBe('Département des Côtes-d’Armor')
     expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
   })
 
@@ -729,6 +729,131 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /* La Loire-Atlantique, le 27/12 : PDIPR du Département, Licence Ouverte 2.0. */
+  it('désigne le jeu de Loire-Atlantique pour sa zone, avec son crédit', () => {
+    const jeu = jeuPdiprPour('loire-atlantique')
+    expect(jeu?.fichier).toBe('data/pdipr-loire-atlantique.json')
+    expect(jeu?.credit.qui).toBe('Département de Loire-Atlantique')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de Loire-Atlantique les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('loire-atlantique')
+    expect(jeu).not.toBeNull()
+    const extremes = [[-2.5588, 47.3744], [-0.9301, 47.3996], [-1.7683, 46.9218], [-1.4464, 47.8035]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [-1.6, 47.3]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  /* Charente, le 28/12 : circuits validés par le Département, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone charente avec son crédit', () => {
+    const jeu = jeuPdiprPour('charente')
+    expect(jeu?.fichier).toBe('data/pdipr-charente.json')
+    expect(jeu?.credit.qui).toBe('Département de la Charente - 22/12/2026')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de charente les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('charente')
+    expect(jeu).not.toBeNull()
+    const extremes = [[-0.4209, 45.7111], [0.8908, 45.9333], [0.1111, 45.2176], [0.5418, 46.0776]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [0.15, 45.65]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  /* Hérault, le 28/12 : circuits publiés par le Département, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone herault avec son crédit', () => {
+    const jeu = jeuPdiprPour('herault')
+    expect(jeu?.fichier).toBe('data/pdipr-herault.json')
+    expect(jeu?.credit.qui).toBe("Département de l’Hérault (Hérault Data) - 02/12/2026")
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de herault les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('herault')
+    expect(jeu).not.toBeNull()
+    const extremes = [[2.526, 43.3275], [4.1818, 43.7212], [3.2337, 43.2201], [3.7499, 43.9248]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [3.4, 43.6]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it('écarte de l’Hérault l’escalade et la via ferrata, pas les chemins', () => {
+    const retenir = jeuPdiprPour('herault')?.retenir
+    expect(retenir?.({ categorie: 'Itinéraire', discipline: 'Randonnée pédestre' })).toBe(true)
+    expect(retenir?.({ categorie: 'Itinéraire', discipline: 'VTT' })).toBe(true)
+    expect(retenir?.({ categorie: 'Itinéraire', discipline: 'Escalade' })).toBe(false)
+    expect(retenir?.({ categorie: 'Itinéraire', discipline: 'Via-Ferrata' })).toBe(false)
+    expect(retenir?.({ categorie: 'Site', discipline: 'Escalade' })).toBe(false)
+  })
+
+  /* Indre-et-Loire, le 28/12 : chemins inscrits au PDIPR, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone indre-et-loire avec son crédit', () => {
+    const jeu = jeuPdiprPour('indre-et-loire')
+    expect(jeu?.fichier).toBe('data/pdipr-indre-et-loire.json')
+    expect(jeu?.credit.qui).toBe('Département d’Indre-et-Loire - 04/05/2026')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de indre-et-loire les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('indre-et-loire')
+    expect(jeu).not.toBeNull()
+    const extremes = [[0.0579, 47.2037], [1.3575, 47.1123], [0.9656, 46.7459], [0.6726, 47.6958]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [0.7, 47.25]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it('écarte d’Indre-et-Loire les chemins désinscrits ou annoncés aliénés', () => {
+    const retenir = jeuPdiprPour('indre-et-loire')?.retenir
+    expect(retenir?.({ declass: ' ', commentair: ' ' })).toBe(true)
+    expect(retenir?.({ declass: 'Non', commentair: 'Commune de La Ferriere' })).toBe(true)
+    expect(retenir?.({ declass: 'Oui', commentair: ' ' })).toBe(false)
+    expect(retenir?.({ declass: ' ', commentair: 'Suite courrier du 4 avril 2024' })).toBe(false)
+  })
+
+  /* Maine-et-Loire, le 28/12 : tronçons inscrits au PDIPR, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone maine-et-loire avec son crédit', () => {
+    const jeu = jeuPdiprPour('maine-et-loire')
+    expect(jeu?.fichier).toBe('data/pdipr-maine-et-loire.json')
+    expect(jeu?.credit.qui).toBe('Département de Maine-et-Loire - 08/06/2023')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de maine-et-loire les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('maine-et-loire')
+    expect(jeu).not.toBeNull()
+    const extremes = [[-1.3396, 47.3038], [0.2166, 47.4596], [-0.7821, 47.0012], [-1.2034, 47.7952]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [-0.5, 47.4]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it('écarte du Maine-et-Loire les tronçons non inscrits au plan', () => {
+    const retenir = jeuPdiprPour('maine-et-loire')?.retenir
+    expect(retenir?.({ tpdipr_pdipr: 'Oui' })).toBe(true)
+    expect(retenir?.({ tpdipr_pdipr: 'Non' })).toBe(false)
+  })
+
+  it('dit tronquée une dernière page revenue pleine, pas une page entamée', () => {
+    const page = 'https://exemple.test/query?resultRecordCount=2000&resultOffset=20000'
+    expect(pageTronquee(page, 2000)).toBe(true)
+    expect(pageTronquee(page, 983)).toBe(false)
+    expect(pageTronquee('https://exemple.test/export/geojson', 100000)).toBe(false)
+  })
+
   /*
     Le Pas-de-Calais, le 26/12 : copie 2021 du jeu du Département publiée par
     Madada (data.gouv.fr, Licence Ouverte 1.0), acceptée par Cédric le 08/12.
@@ -754,6 +879,21 @@ describe('jeuPdiprPour', () => {
       jeu!.emprise,
     )
     expect(reseau.features).toHaveLength(4)
+  })
+
+  it.each([
+    ['Ancien tracé du GR 127', false],
+    ['GR L. Anvien tracé du PR', false],
+    ['Délibération défavorable', false],
+    ["Actualisation de l'itinéraire. Tronçon à créer", false],
+    ['Autorisation de passage annulée', false],
+    ['Autorisation de passage refusée', false],
+    ['Chemin supprimé (CM 22/10/2008)', false],
+    ["Actualisation de l'itinéraire", true],
+    ['Ex GR 120', true],
+    ['', true],
+  ])('au Pas-de-Calais, « %s » est embarqué : %s (#960)', (observation, garde) => {
+    expect(jeuPdiprPour('pas-de-calais')?.retenir?.({ OBSERVATIO: observation })).toBe(garde)
   })
 
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {

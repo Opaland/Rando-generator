@@ -238,6 +238,15 @@ test.describe('la page déployée', () => {
       .waitFor({ state: 'visible', timeout: 60_000 })
       .catch(() => {})
 
+    // Depuis #915 la zone vient d'un extrait du site : c'est « Actualiser »
+    // qui sort vers Overpass, et c'est cette sortie qu'on éprouve.
+    const actualiser = page.getByTestId('zone-refresh')
+    if (await actualiser.isVisible()) {
+      const versOverpass = page.waitForRequest(/\/api\/interpreter/, { timeout: 20_000 })
+      await actualiser.click()
+      await versOverpass
+    }
+
     const apres = await violations()
     expect(
       apres,

@@ -16,21 +16,29 @@ import { mockBoucles, mockExternalNetwork, waitForMapReady } from './helpers.ts'
  * C'est la famille du §6ter — une mesure unique d'un état qui met un temps
  * non nul à s'établir —, côté application cette fois.
  *
- * Ce qui est demandé ici n'est pas un zoom : c'est que les boucles touchent
- * les deux bords du cadrage, celui du haut de la carte et celui de la
- * feuille **une fois posée**. Le bord est celui de `useMapCamera.ts`
+ * Ce qui est demandé ici n'est pas un zoom : c'est que la boucle montrée
+ * remplisse le cadrage, au milieu de ce que la feuille **une fois posée**
+ * laisse libre. Le bord est celui de `useMapCamera.ts`
  * (`BORD_DE_CADRAGE`) ; la tolérance, de quelques pixels, couvre l'arrondi
  * de la projection et n'a pas d'autre sens.
  */
 const BORD = 48
 const TOLERANCE = 8
-/** L'emprise des cinq boucles de `mockBoucles` : plus haute que large. */
-const BOUCLES = { ouest: 4.8, est: 4.829, sud: 45.72, nord: 45.8 }
+/**
+ * La boucle de la sortie inachevée, troisième de `mockBoucles` : une ligne
+ * plate. Au téléphone c'est elle qu'on cadre, et non les 55 (#914) — elle
+ * touche donc les bords gauche et droit, au milieu de la carte libre.
+ *
+ * Libre, c'est sous la légende et l'air qu'on lui laisse (#1033), et
+ * au-dessus du bord que garde la feuille.
+ */
+const JEU_SOUS_LA_LEGENDE = 12
+const BOUCLE = { ouest: 4.8, est: 4.829, lat: 45.76 }
 
 test.describe('téléphone (390 × 664, au doigt)', () => {
   test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true })
 
-  test('la démonstration cadre ses boucles sur la carte libre, feuille posée et crédit replié', async ({
+  test('la démonstration cadre une boucle sur la carte libre, feuille posée et crédit replié', async ({
     page,
   }) => {
     await mockExternalNetwork(page)
@@ -52,18 +60,21 @@ test.describe('téléphone (390 × 664, au doigt)', () => {
           }
         ).__sentiersMap
         const feuille = document.querySelector('[data-testid="sidebar"]')
-        if (!map || !feuille || map.isMoving()) return 'en vol'
+        const legende = document.querySelector('[data-testid="map-legend"]')
+        if (!map || !feuille || !legende || map.isMoving()) return 'en vol'
         if (feuille.getAnimations().length > 0) return 'feuille en mouvement'
         const carte = map.getContainer().getBoundingClientRect()
-        const milieu = (b.ouest + b.est) / 2
+        const gauche = map.project([b.ouest, b.lat])
+        const droite = map.project([b.est, b.lat])
+        const haut = legende.getBoundingClientRect().bottom - carte.top + b.jeu
+        const bas = feuille.getBoundingClientRect().top - carte.top - b.bord
         return {
-          // Écarts aux deux bords du cadrage, en pixels d'écran.
-          auNord: Math.round(map.project([milieu, b.nord]).y),
-          auSud: Math.round(
-            feuille.getBoundingClientRect().top - (carte.top + map.project([milieu, b.sud]).y),
-          ),
+          // Écarts aux bords du cadrage et à son milieu, en pixels d'écran.
+          aGauche: Math.round(gauche.x),
+          aDroite: Math.round(carte.width - droite.x),
+          auMilieu: Math.round(gauche.y - (haut + bas) / 2),
         }
-      }, BOUCLES)
+      }, { ...BOUCLE, jeu: JEU_SOUS_LA_LEGENDE, bord: BORD })
 
     // Convergence, pas photo : le cadrage est animé et la feuille aussi (§1bis).
     await expect
@@ -71,14 +82,115 @@ test.describe('téléphone (390 × 664, au doigt)', () => {
         async () => {
           const m = await mesure()
           if (typeof m === 'string') return m
-          return (
-            Math.abs(m.auNord - BORD) <= TOLERANCE && Math.abs(m.auSud - BORD) <= TOLERANCE
-              ? 'cadré'
-              : `nord à ${String(m.auNord)} px du haut, sud à ${String(m.auSud)} px de la feuille`
-          )
+          return Math.abs(m.aGauche - BORD) <= TOLERANCE &&
+            Math.abs(m.aDroite - BORD) <= TOLERANCE &&
+            Math.abs(m.auMilieu) <= TOLERANCE
+            ? 'cadré'
+            : JSON.stringify(m)
         },
         { timeout: 15_000 },
       )
       .toBe('cadré')
   })
 })
+
+/**
+ * #1033 — la boucle ci-dessus est plate, au milieu de la carte : elle ne
+ * pouvait pas voir que la légende cachait le haut d'une vraie. Celle-ci est
+ * un rectangle, plus haut que large une fois projeté.
+ */
+const RECTANGLE = { ouest: 4.8, est: 4.81, sud: 45.7, nord: 45.72 }
+
+for (const ecran of [
+  { width: 390, height: 844 },
+  { width: 390, height: 664 },
+  { width: 320, height: 568 },
+]) {
+  test.describe(`légende, à ${String(ecran.width)} × ${String(ecran.height)}`, () => {
+    test.use({ viewport: ecran, hasTouch: true, isMobile: true })
+
+    test('la légende ne cache pas le haut de la boucle montrée', async ({ page }) => {
+      await mockExternalNetwork(page)
+      const { ouest, est, sud, nord } = RECTANGLE
+      const features = [1, 2, 3].map((gid) => ({
+        type: 'Feature',
+        properties: { gid, nom: `Boucle ${String(gid)}`, commune_depart: 'Lyon' },
+        geometry: {
+          type: 'MultiLineString',
+          coordinates: [
+            [
+              [ouest, sud],
+              [est, sud],
+              [est, nord],
+              [ouest, nord],
+              [ouest, sud],
+            ].map(([lon = 0, lat = 0]) => [lon + (gid - 3) * 0.1, lat]),
+          ],
+        },
+      }))
+      await page.route('**/data/boucles-metropole-lyon.json', (route) =>
+        route.fulfill({ json: { type: 'FeatureCollection', features } }),
+      )
+      await page.goto('/')
+      await waitForMapReady(page)
+      await page.getByTestId('voir-un-exemple').click()
+      await expect(page.getByTestId('demo-banner')).toBeVisible({ timeout: 10_000 })
+
+      const mesure = () =>
+        page.evaluate((b) => {
+          const map = (
+            window as unknown as {
+              __sentiersMap?: {
+                isMoving: () => boolean
+                project: (p: [number, number]) => { x: number; y: number }
+                getContainer: () => HTMLElement
+              }
+            }
+          ).__sentiersMap
+          const feuille = document.querySelector('[data-testid="sidebar"]')
+          const legende = document.querySelector('[data-testid="map-legend"]')
+          if (!map || !feuille || !legende || map.isMoving()) return 'en vol'
+          if (feuille.getAnimations().length > 0) return 'feuille en mouvement'
+          const carte = map.getContainer().getBoundingClientRect()
+          const haut = carte.top + map.project([b.ouest, b.nord]).y
+          const bas = carte.top + map.project([b.ouest, b.sud]).y
+          if (haut < legende.getBoundingClientRect().bottom) return 'sous la légende'
+          if (bas > feuille.getBoundingClientRect().top) return 'sous la feuille'
+          // Une boucle ramenée à une miette passerait sinon entre les deux.
+          return bas - haut >= 60 ? 'visible' : `${String(Math.round(bas - haut))} px de haut`
+        }, RECTANGLE)
+      // Le cadrage est animé et la feuille aussi : convergence, pas photo.
+      await expect.poll(mesure, { timeout: 15_000 }).toBe('visible')
+
+      // La légende gagne une ligne après coup, comme quand le réseau du
+      // Département arrive : le cadrage la suit, tant qu'on n'a rien touché.
+      await page.getByTestId('map-legend').evaluate((e: HTMLElement) => {
+        e.append(Object.assign(document.createElement('div'), { textContent: 'Une ligne de plus' }))
+      })
+      await expect.poll(mesure, { timeout: 5_000 }).toBe('visible')
+
+      // « + » garde au milieu ce qui vient d'être cadré.
+      const milieu = () =>
+        page.evaluate((b) => {
+          const map = (
+            window as unknown as {
+              __sentiersMap: {
+                isMoving: () => boolean
+                getZoom: () => number
+                project: (p: [number, number]) => { y: number }
+              }
+            }
+          ).__sentiersMap
+          const y = (map.project([b.ouest, b.nord]).y + map.project([b.ouest, b.sud]).y) / 2
+          return map.isMoving() ? null : { y, zoom: map.getZoom() }
+        }, RECTANGLE)
+      await expect.poll(milieu).not.toBeNull()
+      const avant = await milieu()
+      await page.locator('.maplibregl-ctrl-zoom-in').click()
+      await expect
+        .poll(async () => (await milieu())?.zoom ?? 0)
+        .toBeGreaterThan((avant?.zoom ?? Infinity) + 0.9)
+      expect(Math.abs(((await milieu())?.y ?? Infinity) - (avant?.y ?? 0))).toBeLessThan(5)
+    })
+  })
+}

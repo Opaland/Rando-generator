@@ -23,8 +23,15 @@ commits, commentaires, issues, PR).
   impact attendu.
 - **Un correctif = une PR** : une branche partie de `main` à jour, un seul sujet,
   `Closes #n` dans la description. **Jamais de commit direct sur `main`.**
+- **Exception — en passage de routine, une seule PR pour tout le passage**
+  (Cédric, 28/12), un commit par issue relu avant la fusion. Au passage
+  quotidien, la branche est `release/vX.Y.Z` et porte la release (version,
+  changelog, documentation). La routine PDIPR garde sa propre PR.
 - Une PR n'est fusionnée (en squash) que si la CI est verte ; la fusion ferme
   l'issue.
+- **Exception — les PR Dependabot** (Cédric, 28/12) se fusionnent seules,
+  contrôles verts, par `.github/workflows/dependabot-fusion.yml` ; celles qui
+  touchent aux flux restent à fusionner à la main.
 - Juste avant de fusionner : fusionner `main` à jour dans la branche, relancer
   `node scripts/generer-integrations.mjs` si `.claude/` a bougé, et attendre la
   CI verte sur **ce** commit — deux PR vertes séparément peuvent casser `main`.

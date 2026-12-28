@@ -1,5 +1,6 @@
 import { resumeObjectif, type ResumeObjectif } from '../core/objectifs.ts'
 import { STEP_METERS, type Itinerary } from '../core/types.ts'
+import { appariementDe } from '../core/appariementDe.ts'
 import type { MatchResult } from '../core/matching.ts'
 
 /**
@@ -50,6 +51,7 @@ interface DependancesObjectifs {
   lire: () => {
     objectifs: number[]
     matching: MatchResult | null
+    customMatching: MatchResult | null
     itineraries: Itinerary[]
     customItineraries: Itinerary[]
   }
@@ -81,12 +83,13 @@ export function trancheObjectifs(
     },
 
     resumeDeLObjectif(id) {
-      const { matching, itineraries, customItineraries } = deps.lire()
+      const { matching, customMatching, itineraries, customItineraries } = deps.lire()
       const itineraire = [...itineraries, ...customItineraries].find(
         (i) => i.osmRelationId === id,
       )
-      if (!itineraire || !matching) return null
-      return resumeObjectif(itineraire, matching.samples, STEP_METERS)
+      const appariement = itineraire && appariementDe(itineraire, { matching, customMatching })
+      if (!itineraire || !appariement) return null
+      return resumeObjectif(itineraire, appariement.samples, STEP_METERS)
     },
   }
 }

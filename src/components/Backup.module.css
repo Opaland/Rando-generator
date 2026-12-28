@@ -3,13 +3,6 @@
   gap: var(--espace-4);
 }
 
-.title {
-  font-size: var(--texte-titre);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--encre-douce);
-}
-
 .hint {
   margin: 0;
   font-size: var(--texte-secondaire);
@@ -50,8 +43,6 @@
   /* Une information à connaître, pas une erreur : le jeton « à vous de
      voir » plutôt que le rouge (issue #169). */
   margin: 0;
-  border-left: 4px solid var(--attention-bord);
-  background: var(--attention-fond);
   padding: var(--espace-4) var(--espace-5);
   font-size: var(--texte-secondaire);
 }

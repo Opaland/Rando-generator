@@ -123,7 +123,11 @@ export default defineConfig({
   ...(CIBLE === undefined
     ? {
         webServer: {
-          command: 'npm run preview',
+          // Vite 8.4 refuse un second `preview` tant que le PID du premier
+          // répond : un serveur tout juste tué, encore en zombie, faisait
+          // échouer `monkey` lancé juste après `e2e`. Le port reste gardé
+          // par `url` et `reuseExistingServer`.
+          command: 'npm run preview -- --bypass-lock',
           url: 'http://localhost:4173',
           reuseExistingServer: !process.env.CI,
         },

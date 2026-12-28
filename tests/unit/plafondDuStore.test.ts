@@ -78,7 +78,9 @@ const PLAFONDS: Record<string, number> = {
     démarrage est fini (`demarrageFini`), depuis ses deux sorties. C'est la
     composition elle-même, elle ne peut pas vivre ailleurs.
   */
-  'appStore.ts': 1_110,
+  // +1 le 27/12 (#774) : `zoneDemandee`, l'état que la carte lit.
+  // +2 le 28/12 (#1004) : l'import et le branchement de `restaurerEtDire`.
+  'appStore.ts': 1_113,
   /*
     Descendu de 540 à 530 le 01/09, quand la recherche de lieu est sortie
     (#454) : 510 lignes après. Un plafond qu'on ne redescend pas après un
@@ -104,8 +106,16 @@ const PLAFONDS: Record<string, number> = {
     Relevé de 485 à 487 le 15/12 (#837) : une réponse de points d'intérêt
     arrivée après un changement de zone est jetée. La règle vit dans
     `poisDeZone.ts` ; ici, son import et l'appel qui la consulte.
+
+    Relevé de 487 à 494 le 27/12 (#915) : l'extrait servi par le site passe
+    avant Overpass. La règle vit dans `extraitServi.ts` ; ici, son import et
+    l'appel, dans l'entonnoir que tous les chemins de zone traversent.
   */
-  'trancheZone.ts': 487,
+  // +4 le 27/12 (#774) : `loadZone` pose la zone demandée, puis la rend.
+  // +1 : la demande ne se rend pas sous les pieds d'un chargement plus récent.
+  'trancheZone.ts': 499,
+  // L'extrait de zone servi par le site, et quand il l'emporte (#915).
+  'extraitServi.ts': 95,
   /*
     Sorti de `trancheZone.ts` le 16/09 en écrivant le GR Nord : 85 lignes.
     Le plafond laissait la place d'une troisième source (Ain, Isère — #87)
@@ -144,6 +154,11 @@ const PLAFONDS: Record<string, number> = {
   // Hors de `reseauDeFond.ts`, qui touchait son plafond, et hors
   // d'`appStore.ts` (#155). La place d'une garde, pas d'une tranche.
   'comptageDuFond.ts': 100,
+  // Un `.gz` déposé seul (#976), hors de `lecture.ts` qui touche le sien.
+  'gzipSeul.ts': 45,
+  // Le verrou d'écran d'une sortie (#913) : la règle, puis son branchement.
+  'ecranAllume.ts': 130,
+  'ecranTenu.ts': 45,
   // 112 lignes, dont la moitié en commentaire de champ : les filtres de
   // « Trouver une sortie », sortis des `useState` de la liste pour survivre
   // à un changement d'onglet (#761). La place d'un filtre, pas d'une tranche.
@@ -176,11 +191,18 @@ const PLAFONDS: Record<string, number> = {
   'reseauxVisibles.ts': 100,
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
+  'sauvegardeDeposee.ts': 75,
   'trancheImport.ts': 480,
-  'enregistrementSlice.ts': 370,
+  'baseProtegee.ts': 45,
+  'enregistrementSlice.ts': 340,
+  // Sorties de la tranche ci-dessus le 27/12 (#1000), qui touchait son plafond.
+  'fileDEcriture.ts': 65,
+  'sortieInterrompue.ts': 110,
+  'tamponDeSortie.ts': 160,
   'trancheTrace.ts': 360,
   'trancheFiche.ts': 260,
-  'lecture.ts': 220,
+  // 224 le 28/12 : un gzip se reconnaît avant le test ZIP (#985).
+  'lecture.ts': 224,
   'veilleGeo.ts': 130,
   // La clé d'API Anthropic de chacun (#673) : 74 lignes le 11/11, dont la
   // moitié dit où elle est gardée et pourquoi. Une clé, deux gestes.

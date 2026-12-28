@@ -39,7 +39,7 @@ test('le repli IGN → OSM conserve les tracés affichés', async ({ page }) => 
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   const stats = () =>
     page.evaluate(

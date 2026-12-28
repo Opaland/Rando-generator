@@ -1,5 +1,6 @@
 import { displayName, formatKm } from '../lib/format.ts'
 import { STEP_METERS, type Itinerary, type Network, type Sample } from './types.ts'
+import { metresDe, partFaite } from './sampling.ts'
 
 /**
  * « J'ai fait celui-là » — le parcours déclaré, sans trace GPX (issue #158).
@@ -70,7 +71,8 @@ interface ChiffresCompletion {
  * peut afficher l'un en croyant montrer l'autre.
  *
  * **Comptés dans la même unité** (#564) : les échantillons du matching, où un
- * way partagé ne compte qu'une fois. Le déclaré prenait la longueur exacte
+ * way partagé ne compte qu'une fois — chacun pour sa part de la longueur de
+ * son chemin depuis #971 (`metresDe`). Le déclaré prenait la longueur exacte
  * des itinéraires cochés sur un total en échantillons — deux GR qui partagent
  * un way, cochés, faisaient 121,2 % ; un itinéraire fragmenté coché en entier,
  * 30 %. Un échantillon est déclaré s'il n'est pas déjà mesuré et qu'il
@@ -81,24 +83,23 @@ interface ChiffresCompletion {
 export function chiffresDeCompletion(
   mesure: {
     global: { doneMeters: number; totalMeters: number; pct: number }
-    samples: readonly Pick<Sample, 'done' | 'itineraryIds'>[]
+    samples: readonly Pick<Sample, 'done' | 'itineraryIds' | 'metres'>[]
   },
   declares: ParcoursDeclare[],
-  stepMeters: number = STEP_METERS,
 ): ChiffresCompletion {
   const coches = new Set(declares.map((d) => d.itineraryId))
-  let declaresEchantillons = 0
+  let declaresMetres = 0
   for (const echantillon of mesure.samples) {
     if (echantillon.done) continue
     if (echantillon.itineraryIds.some((id) => coches.has(id))) {
-      declaresEchantillons += 1
+      // La même unité que le total d'en face : `metresDe`, et rien d'autre.
+      declaresMetres += metresDe(echantillon, STEP_METERS)
     }
   }
-  const declaresMetres = declaresEchantillons * stepMeters
   const total = mesure.global.totalMeters
   return {
     pctMesure: mesure.global.pct,
-    pctDeclare: total > 0 ? (declaresMetres / total) * 100 : 0,
+    pctDeclare: partFaite(declaresMetres, total),
     metresMesures: mesure.global.doneMeters,
     metresDeclares: declaresMetres,
     metresTotal: total,
@@ -179,7 +180,7 @@ export function etatDuBilan(compte: {
 }
 
 /**
- * La phrase sous le grand pourcentage.
+ * La phrase sous le pourcentage du tableau de bord.
  *
  * Pour Sylvie, le zéro reste vrai : c'est le pourcentage **mesuré**, et #158
  * interdit de le gonfler avec du déclaratif. Ce qui change, c'est qu'on

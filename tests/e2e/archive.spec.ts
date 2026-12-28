@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test'
-import { afficherTousLesReseaux, mockExternalNetwork } from './helpers.ts'
+import {
+  afficherTousLesReseaux,
+  estAlEcran,
+  fermerLeGuide,
+  mockExternalNetwork,
+  ouvrirOnglet,
+} from './helpers.ts'
 import { buildZip, gzip } from '../fixtures/zip.ts'
 
 /**
@@ -53,7 +59,7 @@ test('une archive d’export s’ouvre sur l’appareil et livre ses traces', as
   await expect(page.getByTestId('tracks-list')).toContainText('1001.gpx')
   await expect(page.getByTestId('tracks-list')).toContainText('1002.gpx')
   // Ensemble, elles couvrent le GR 7 comme le ferait un seul fichier.
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   // Le CSV et la photo ne sont pas des erreurs : ils ne nous concernent pas.
   await expect(page.getByTestId('gpx-errors')).toHaveCount(0)
 })
@@ -74,4 +80,50 @@ test('une archive sans trace le dit, au lieu de ne rien faire', async ({
   })
 
   await expect(page.getByTestId('gpx-errors')).toContainText(/aucune trace/i)
+})
+
+/*
+  #910 : 1 693 km de vélo entraient dans « ce que j'ai marché ». Un export
+  Strava dit le sport de chaque activité : ce qu'on reconnaît comme un autre
+  sport n'est pas importé, et l'écran le dit en le comptant.
+*/
+test.describe('au téléphone (390 × 844, au doigt)', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+
+  test('un export Strava laisse le vélo de côté et le dit', async ({ page }) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await fermerLeGuide(page)
+    await ouvrirOnglet(page, 'sorties')
+
+    const archive = await buildZip([
+      {
+        nom: 'activities.csv',
+        contenu: [
+          'Activity ID,Activity Date,Activity Name,Activity Type,Filename',
+          '1,x,Tour du lac,Hike,activities/1.gpx',
+          '2,x,Boulot,Ride,activities/2.gpx',
+          '3,x,Retour,Ride,activities/3.gpx',
+        ].join('\n'),
+      },
+      { nom: 'activities/1.gpx', contenu: gpxLeLongDuGr7(0, 76) },
+      { nom: 'activities/2.gpx', contenu: gpxLeLongDuGr7(75, 76) },
+      { nom: 'activities/3.gpx', contenu: gpxLeLongDuGr7(150, 76) },
+    ])
+    await page.getByTestId('gpx-input').setInputFiles({
+      name: 'export.zip',
+      mimeType: 'application/zip',
+      buffer: Buffer.from(archive),
+    })
+
+    await expect(page.getByTestId('tracks-list')).toContainText('Tour du lac')
+    await expect(page.getByTestId('tracks-list')).not.toContainText('Boulot')
+    await expect(page.getByTestId('gpx-avis')).toContainText(
+      '2 activités d’un autre sport n’ont pas été importées (2 × Ride)',
+    )
+    await expect.poll(() => estAlEcran(page, 'gpx-avis')).toBe(true)
+    // Un choix, pas une panne : pas dans le cadre des erreurs.
+    await expect(page.getByTestId('gpx-errors')).toHaveCount(0)
+    await page.screenshot({ path: process.env.CAPTURE_910 ?? 'test-results/sport.png' })
+  })
 })

@@ -57,11 +57,13 @@ function matchResult(samples: Sample[]): MatchResult {
 function banc({
   objectifs = [],
   matching = null,
+  customMatching = null,
   itineraries = [],
   customItineraries = [],
 }: {
   objectifs?: number[]
   matching?: MatchResult | null
+  customMatching?: MatchResult | null
   itineraries?: Itinerary[]
   customItineraries?: Itinerary[]
 } = {}) {
@@ -70,7 +72,13 @@ function banc({
   let etat: EtatObjectifs = { objectifs }
 
   const actions = trancheObjectifs({
-    lire: () => ({ objectifs: etat.objectifs, matching, itineraries, customItineraries }),
+    lire: () => ({
+      objectifs: etat.objectifs,
+      matching,
+      customMatching,
+      itineraries,
+      customItineraries,
+    }),
     set: (partiel) => {
       journal.push('appliquer')
       etat = { ...etat, ...partiel }
@@ -138,9 +146,13 @@ describe('resumeDeLObjectif', () => {
     const perso: Itinerary = { ...GR7, osmRelationId: -1, network: 'PERSO' }
     const b = banc({
       customItineraries: [perso],
-      matching: matchResult(echantillons([true, false, false])),
+      // L'appariement des sentiers balisés ne connaît pas ce tracé (#1051).
+      matching: matchResult([]),
+      customMatching: matchResult(
+        echantillons([true, false, false]).map((s) => ({ ...s, itineraryIds: [-1] })),
+      ),
     })
-    expect(b.actions.resumeDeLObjectif(-1)).not.toBeNull()
+    expect(b.actions.resumeDeLObjectif(-1)?.remainingMeters).toBe(200)
   })
 
   it('rend ce qu’il reste à marcher, calculé depuis les échantillons', () => {
@@ -162,6 +174,7 @@ describe('resumeDeLObjectif', () => {
       itineraries: [GR7],
       customItineraries: [second],
       matching: matchResult([]),
+      customMatching: matchResult([]),
     })
     expect(b.actions.resumeDeLObjectif(99)?.itineraryId).toBe(99)
   })

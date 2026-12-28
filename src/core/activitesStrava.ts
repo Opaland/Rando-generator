@@ -1,14 +1,13 @@
 /**
- * Le `activities.csv` d'un export de compte Strava, lu pour une seule chose :
- * le nom que la personne a donné à chaque sortie (#910).
+ * Le `activities.csv` d'un export de compte Strava, lu pour deux choses
+ * (#910) : le nom que la personne a donné à chaque sortie, et son sport.
  *
  * Sans lui, les sorties d'une archive portent leur numéro de fichier
- * (`4557037315.gpx`), et il faut les reconnaître à ce numéro.
+ * (`4557037315.gpx`), et le vélo entre avec la marche.
  *
- * Ce module ne lit ni le sport ni la date. La date vient de la trace, qui la
- * porte ; le sport demanderait de savoir comment Strava l'écrit dans chaque
- * langue de compte, et ce code n'a vu aucun export réel — seulement une
- * archive reconstituée le 26/12.
+ * Ce module ne lit pas la date : elle vient de la trace, qui la porte. Et
+ * ce code n'a vu aucun export réel — seulement une archive reconstituée le
+ * 26/12. D'où la prudence du tri par sport, plus bas.
  */
 
 /**
@@ -74,27 +73,120 @@ function nomPropre(brut: string): string {
   return Array.from(propre).slice(0, LONGUEUR_MAX_DU_NOM).join('').trim()
 }
 
+const EN_TETES_DU_TYPE = ['activity type', "type d'activité"]
+
+/** Une colonne du CSV, rangée par le fichier de l'activité. */
+function colonneParFichier(
+  csv: string,
+  enTetes: string[],
+  propre: (brut: string) => string,
+): Map<string, string> {
+  const valeurs = new Map<string, string>()
+  const lignes = lignesDuCsv(csv)
+  const enTete = (lignes[0] ?? []).map((cellule) =>
+    cellule.trim().toLowerCase().replaceAll('’', "'"),
+  )
+  const colonne = enTete.findIndex((c) => enTetes.includes(c))
+  const colonneFichier = enTete.findIndex((c) => EN_TETES_DU_FICHIER.includes(c))
+  for (const ligne of lignes.slice(1)) {
+    const fichier = (ligne[colonneFichier] ?? '').trim().toLowerCase()
+    const valeur = propre(ligne[colonne] ?? '')
+    if (fichier !== '' && valeur !== '') valeurs.set(fichier, valeur)
+  }
+  return valeurs
+}
+
 /**
  * Le nom de chaque activité, rangé par le chemin de son fichier dans
  * l'archive, en minuscules. Vide si le tableau n'est pas celui qu'on connaît.
  */
 export function nomsDesActivites(csv: string): Map<string, string> {
-  const noms = new Map<string, string>()
-  const lignes = lignesDuCsv(csv)
-  // L'apostrophe typographique vaut la droite : on ne sait pas laquelle
-  // Strava écrit.
-  const enTete = (lignes[0] ?? []).map((cellule) =>
-    cellule.trim().toLowerCase().replaceAll('’', "'"),
-  )
-  const colonneNom = enTete.findIndex((c) => EN_TETES_DU_NOM.includes(c))
-  const colonneFichier = enTete.findIndex((c) => EN_TETES_DU_FICHIER.includes(c))
-  // Colonne introuvable : `ligne[-1]` n'existe pas, donc rien n'est nommé.
-  for (const ligne of lignes.slice(1)) {
-    const fichier = (ligne[colonneFichier] ?? '').trim().toLowerCase()
-    const nom = nomPropre(ligne[colonneNom] ?? '')
-    if (fichier !== '' && nom !== '') noms.set(fichier, nom)
-  }
-  return noms
+  return colonneParFichier(csv, EN_TETES_DU_NOM, nomPropre)
+}
+
+/** Le type d'activité que Strava a noté, tel quel, rangé par son fichier. */
+export function sportsDesActivites(csv: string): Map<string, string> {
+  return colonneParFichier(csv, EN_TETES_DU_TYPE, nomPropre)
+}
+
+/*
+  Les sports qu'on **reconnaît** comme n'étant pas à pied (#910).
+
+  Strava écrit le type dans la langue du compte, et aucun vrai export n'a
+  été vu : la liste est donc faite de mots, cherchés entiers, en anglais et
+  en français, plutôt que de libellés exacts. Tranché au jugement le 26/12 :
+
+  - on n'écarte que la roue, l'eau et la glisse de station. Tout le reste —
+    type inconnu, vide, langue non prévue — est gardé : une sortie de trop
+    se supprime, une randonnée écartée à tort ne se voit pas ;
+  - le ski de randonnée et les raquettes sont gardés : on y monte à pied,
+    souvent par les mêmes chemins. Le ski de fond aussi, faute de savoir.
+*/
+const MOTS_D_UN_AUTRE_SPORT = [
+  'ride', 'bike', 'cycling', 'cyclisme', 'vélo', 'velo', 'vtt', 'gravel',
+  'handcycle', 'velomobile', 'vélomobile', 'swim', 'natation', 'nage',
+  'kayak', 'kayaking', 'canoe', 'canoeing', 'canoë', 'rowing', 'row',
+  'aviron', 'rameur', 'sail', 'voile', 'surf', 'surfing', 'kitesurf',
+  'kitesurfing', 'windsurf', 'windsurfing', 'paddling', 'paddle',
+  'snowboard', 'skate', 'skateboard', 'skateboarding', 'roller',
+  'rollerski', 'golf', 'wheelchair',
+]
+const SPORTS_ENTIERS = [
+  'alpine ski', 'ski alpin', 'downhill skiing', 'ski de descente',
+  'inline skate', 'ice skate', 'patin à glace',
+]
+
+/**
+ * Vrai si ce type d'activité est reconnu comme un autre sport que la marche.
+ *
+ * Les libellés collés de l'API (« EBikeRide ») sont décollés d'abord, au
+ * cas où l'export les écrirait ainsi, et un « é » décomposé est recomposé :
+ * `\p{L}` ne compte pas l'accent à part comme une lettre.
+ */
+export function sportAutreQuAPied(type: string): boolean {
+  const propre = type
+    .normalize('NFC')
+    .replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')
+    .trim()
+    .toLowerCase()
+  if (SPORTS_ENTIERS.includes(propre)) return true
+  return propre
+    .split(/[^\p{L}]+/u)
+    .some((mot) => MOTS_D_UN_AUTRE_SPORT.includes(mot))
+}
+
+/**
+ * Trie les entrées d'un export : lesquelles garder, et combien d'activités
+ * sont écartées pour chaque sport reconnu comme n'étant pas à pied.
+ */
+export function ecarterLesAutresSports(
+  chemins: string[],
+  sports: Map<string, string>,
+  racine = '',
+): { gardes: boolean[]; ecartes: Map<string, number> } {
+  const ecartes = new Map<string, number>()
+  const gardes = chemins.map((chemin) => {
+    const relatif = chemin.toLowerCase()
+    const sport = relatif.startsWith(racine)
+      ? sports.get(relatif.slice(racine.length))
+      : undefined
+    if (sport === undefined || !sportAutreQuAPied(sport)) return true
+    ecartes.set(sport, (ecartes.get(sport) ?? 0) + 1)
+    return false
+  })
+  return { gardes, ecartes }
+}
+
+/** La phrase qui dit ce qui n'a pas été importé, ou `null` s'il n'y a rien. */
+export function phraseDesSportsEcartes(ecartes: Map<string, number>): string | null {
+  const total = [...ecartes.values()].reduce((somme, n) => somme + n, 0)
+  if (total === 0) return null
+  const detail = [...ecartes].map(([sport, n]) => `${String(n)} × ${sport}`).join(', ')
+  const debut =
+    total === 1
+      ? '1 activité d’un autre sport n’a pas été importée'
+      : `${String(total)} activités d’un autre sport n’ont pas été importées`
+  return `${debut} (${detail}). Sentiers compte ce qui est fait à pied.`
 }
 
 /** Le dernier segment d'un chemin, sans le `.gz` : le contenu est décompressé. */
@@ -117,16 +209,74 @@ export function nommerLesEntrees(
   noms: Map<string, string>,
   racine = '',
 ): string[] {
-  const dejaVus = new Map<string, number>()
-  return chemins.map((chemin) => {
-    const feuille = feuilleSansGz(chemin)
+  const lues = chemins.map((chemin) => {
     const relatif = chemin.toLowerCase()
     const nom = relatif.startsWith(racine)
       ? noms.get(relatif.slice(racine.length))
       : undefined
-    if (nom === undefined) return feuille
-    const fois = (dejaVus.get(nom) ?? 0) + 1
-    dejaVus.set(nom, fois)
-    return fois > 1 ? `${nom} (${fois})` : nom
+    return { feuille: feuilleSansGz(chemin), nom }
   })
+  // Chaque nom est d'abord réservé à un seul porteur : les fichiers gardés,
+  // puis les activités. « Rando (2) » peut être un vrai nom, et `5.gpx` un
+  // fichier présent dans deux dossiers (#948).
+  const pris = new Set<string>()
+  const rendus: (string | undefined)[] = []
+  const reserver = (deFichier: boolean) => {
+    lues.forEach(({ feuille, nom }, i) => {
+      const voulu = nom ?? feuille
+      if ((nom === undefined) !== deFichier || pris.has(voulu)) return
+      pris.add(voulu)
+      rendus[i] = voulu
+    })
+  }
+  reserver(true)
+  reserver(false)
+  // Le dernier numéro essayé par nom : un export en répète des milliers.
+  const suivant = new Map<string, number>()
+  return lues.map(({ feuille, nom }, i) => {
+    const rendu = rendus[i]
+    if (rendu !== undefined) return rendu
+    const voulu = nom ?? feuille
+    // Avant l'extension : « sortie (2).gpx » reste une trace nommée
+    // « sortie (2) », là où « sortie.gpx (2) » gardait son extension.
+    const [, corps = voulu, extension = ''] = /^(.*?)(\.(?:gpx|fit|tcx))?$/i.exec(voulu) ?? []
+    const numerote = (n: number) => `${corps} (${n})${extension}`
+    let n = suivant.get(voulu) ?? 2
+    while (pris.has(numerote(n))) n++
+    const libre = numerote(n)
+    suivant.set(voulu, n + 1)
+    pris.add(libre)
+    return libre
+  })
+}
+
+/** Ce qu'un export Strava dit de ses traces : noms, tri par sport, avis. */
+export interface LectureDeLExport {
+  noms: string[]
+  gardes: boolean[]
+  avis: string | null
+}
+
+/**
+ * Lit `activities.csv` pour les traces d'une archive. Sans CSV (`null`),
+ * chaque trace garde son nom de fichier et toutes sont gardées.
+ */
+export function lireLExportStrava(
+  csv: string | null,
+  chemins: string[],
+  racine = '',
+): LectureDeLExport {
+  if (csv === null) {
+    return {
+      noms: nommerLesEntrees(chemins, new Map(), ''),
+      gardes: chemins.map(() => true),
+      avis: null,
+    }
+  }
+  const tri = ecarterLesAutresSports(chemins, sportsDesActivites(csv), racine)
+  return {
+    noms: nommerLesEntrees(chemins, nomsDesActivites(csv), racine),
+    gardes: tri.gardes,
+    avis: phraseDesSportsEcartes(tri.ecartes),
+  }
 }

@@ -1,0 +1,47 @@
+# Mises à jour des dépendances (#663). Les PR dont la CI est verte sont
+# fusionnées par `.github/workflows/dependabot-fusion.yml`.
+#
+# Les majeures de npm et de Docker sont écartées : React 19, ou Node 24 face au
+# Node 22 de la CI, se décident et ne se fusionnent pas tout seuls. `ignore`
+# par `update-types` ne retient pas les mises à jour de sécurité.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dette]
+    commit-message:
+      prefix: Dépendances
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+
+  # Les majeures restent : `@v4` ne bouge que par elles. Ces PR touchent aux
+  # flux, que le jeton d'un flux ne peut pas fusionner : elles se font à la main.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [dette, ci]
+    commit-message:
+      prefix: Dépendances
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [dette]
+    commit-message:
+      prefix: Dépendances
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']

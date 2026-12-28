@@ -1,0 +1,48 @@
+name: Release
+
+# Le tag `vX.Y.Z` et la release GitHub, posés d'eux-mêmes quand `main` porte
+# une version qui n'en a pas encore. Après la CI et seulement si elle est
+# verte : un tag ne désigne jamais un commit rouge.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Jamais deux releases à la fois, et aucune n'est annulée en route.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    # `event == 'push'` écarte la CI d'une PR dont la branche s'appellerait
+    # `main` chez quelqu'un d'autre : ce job écrit dans le dépôt.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Publier la version si elle ne l'est pas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version est déjà publiée."
+            exit 0
+          fi
+          node --experimental-strip-types scripts/release/ecrire-notes.mjs "$version" > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" --target "$(git rev-parse HEAD)" \
+            --title "Sentiers $version" --notes-file "$RUNNER_TEMP/notes.md"

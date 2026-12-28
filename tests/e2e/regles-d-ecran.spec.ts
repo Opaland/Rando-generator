@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { boutonsPeints, EXCEPTIONS_DE_BOUTONS, FAMILLES_DE_BOUTONS } from './familles-de-boutons.ts'
 import {
   afficherTousLesReseaux,
   activerLeGrosTexte,
@@ -10,6 +11,7 @@ import {
   mockTilesOk,
   ONGLETS,
   estAlEcran,
+  grEnTroncons,
   pilatTroisGr,
 } from './helpers.ts'
 
@@ -184,6 +186,14 @@ const ETATS = [
     du 17/12, §6quinquies).
   */
   'progression sans zone',
+  /*
+    #912 : un GR en tronçons a son cadre et son résumé dans la liste, et
+    aucune fixture des états précédents n'en contient (relecture du 27/12,
+    §6quinquies).
+  */
+  'parcours groupé',
+  // La fenêtre des nouveautés, derrière le numéro de version (§6quinquies).
+  'version ouverte',
 ] as const
 type Etat = (typeof ETATS)[number]
 
@@ -221,6 +231,7 @@ async function atteindre(
   // Depuis #594 (volet 2), l'unique GR d'une zone n'est plus replié : le
   // Pilat d'origine n'a plus rien à masquer. Trois GR, pour qu'il y en ait.
   if (etat === 'réseaux masqués') overpass.setFixture(pilatTroisGr())
+  if (etat === 'parcours groupé') overpass.setFixture(grEnTroncons())
   /*
     Pour mesurer le bouton qui déplie les points d'intérêt, il faut qu'il y
     ait de quoi replier : la fixture ordinaire compte trop peu de points.
@@ -237,6 +248,11 @@ async function atteindre(
   await page.goto('/')
   await fermerLeGuide(page)
   if (etat === 'accueil') return
+  if (etat === 'version ouverte') {
+    await page.getByTestId('version-open').click()
+    await expect(page.getByTestId('version-dialog')).toBeVisible()
+    return
+  }
   if (etat === 'progression sans zone') {
     if (compact) await ouvrirOnglet(page, 'progression')
     /*
@@ -298,6 +314,11 @@ async function atteindre(
       'Un nom de sentier',
       { timeout: 15_000 },
     )
+    if (etat === 'sorties ouvert') {
+      // #914 : replié par défaut, donc jamais mesuré tant qu'on ne l'ouvre pas.
+      await page.getByTestId('venir-de-strava').locator('summary').click()
+      await expect(page.getByTestId('venir-de-strava-etapes')).toBeVisible()
+    }
     if (etat === 'reglages ouvert') {
       if (compact) await ouvrirOnglet(page, 'reglages')
       await expect(page.getByTestId('settings')).toBeVisible()
@@ -327,6 +348,11 @@ async function atteindre(
   }
   await afficherTousLesReseaux(page)
   if (etat === 'zone chargée' || etat === 'mode simple') return
+  if (etat === 'parcours groupé') {
+    if (compact) await ouvrirOnglet(page, 'progression')
+    await expect(page.getByTestId('parcours-groupe').first()).toBeVisible()
+    return
+  }
 
   if (etat === 'tracé ouvert') {
     if (compact) await ouvrirOnglet(page, 'sorties')
@@ -630,68 +656,6 @@ async function debordementsEnLargeur(page: Page) {
           `${el.tagName.toLowerCase()}.${el.className.slice(0, 24)}`,
         contenu: el.scrollWidth,
         cadre: el.clientWidth,
-      })
-    }
-    return trouves
-  })
-}
-
-/**
- * Les familles de boutons peints, par leur signature : fond, style de bord,
- * rayon (#726). Mesurées le 03/12 sur les onze états aux quatre largeurs,
- * thème clair — treize signatures, dont une native. Les noms sont donnés au
- * jugement ; les signatures, elles, sont mesurées. Il en reste douze depuis
- * #785 : le « secondaire pâle » `rgb(252, 253, 252)` était une teinte de
- * transition de survol, relevée par une mesure unique.
- *
- * Cette liste ne doit que **décroître** : la consolidation (#728, #729,
- * #730) en retire, une famille neuve est une décision écrite ici. Les quatre
- * dernières sont celles que la consolidation doit résorber (#729).
- */
-const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
-  'rgb(200, 16, 46) | solid | 6px': 'action principale',
-  'rgb(231, 233, 228) | solid | 6px': 'action secondaire',
-  'rgb(255, 255, 255) | solid | 6px': 'ligne de liste ou bouton de fiche',
-  'rgba(0, 0, 0, 0) | none | 0px': 'onglet',
-  'rgba(0, 0, 0, 0) | none | 6px': 'discret (fermer, actualiser, parcourir)',
-  'rgb(250, 247, 242) | none | 14px 14px 0px 0px': 'poignée de feuille',
-  'rgb(250, 247, 242) | solid | 22px': 'flottant de carte',
-  // À résorber (#729) : variantes d'une des familles ci-dessus.
-  'rgba(0, 0, 0, 0) | solid | 4px': 'contour, rayon 4 (objectif, partager)',
-  'rgba(0, 0, 0, 0) | solid | 6px': 'contour, rayon 6 (À propos)',
-  'rgb(250, 247, 242) | none | 6px': 'replier le panneau',
-  'rgb(255, 255, 255) | solid | 4px': 'ligne, rayon 4 (points d’intérêt)',
-}
-
-/**
- * Les boutons tolérés **par leur nom**, hors des familles, et pourquoi.
- * Le style natif du navigateur (bord `outset`) n'est une famille de
- * personne : il est exclu de la liste ci-dessus, et chaque bouton qui le
- * porterait serait nommé ici jusqu'à son correctif. Vide depuis #727.
- */
-const EXCEPTIONS_DE_BOUTONS: Readonly<Record<string, string>> = {}
-
-/** Les boutons peints (mesure de la question 4) et leur signature. */
-async function boutonsPeints(page: Page): Promise<{ quoi: string; cle: string }[]> {
-  return page.evaluate(() => {
-    const trouves: { quoi: string; cle: string }[] = []
-    const selecteur = 'button, [role="button"], input[type="submit"], input[type="button"]'
-    for (const el of document.querySelectorAll<HTMLElement>(selecteur)) {
-      // Les commandes de MapLibre ne sont pas les nôtres (A2, #749).
-      if (el.closest('.maplibregl-ctrl')) continue
-      // Un bouton désactivé se peint à part, et c'est voulu (boutons.spec.ts).
-      if ((el as HTMLButtonElement).disabled) continue
-      const r = el.getBoundingClientRect()
-      if (r.width === 0 || r.height === 0) continue
-      const x = r.left + r.width / 2
-      const y = r.top + r.height / 2
-      if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue
-      const dessus = document.elementFromPoint(x, y)
-      if (!dessus || !(el === dessus || el.contains(dessus))) continue
-      const st = getComputedStyle(el)
-      trouves.push({
-        quoi: el.getAttribute('data-testid') ?? `${el.tagName.toLowerCase()}.${el.className.slice(0, 30)}`,
-        cle: [st.backgroundColor, st.borderStyle, st.borderRadius].join(' | '),
       })
     }
     return trouves
@@ -1012,7 +976,7 @@ for (const vue of LARGEURS) {
             await expect
               .soft.poll(horsFamille, {
                 message:
-                  'boutons hors des familles connues (tests/e2e/regles-d-ecran.spec.ts, FAMILLES_DE_BOUTONS)',
+                  'boutons hors des familles connues (tests/e2e/familles-de-boutons.ts, FAMILLES_DE_BOUTONS)',
                 timeout: 5_000,
               })
               .toEqual([])

@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { gunzipSync } from 'node:zlib'
-import { afficherTousLesReseaux, mockExternalNetwork, buildGpx, estAlEcran } from './helpers.ts'
+import { afficherTousLesReseaux, mockExternalNetwork, buildGpx, estAlEcran, fermerLeGuide, ouvrirOnglet } from './helpers.ts'
 
 /**
  * Sauvegarde complète (issue #132).
@@ -35,7 +35,7 @@ test('une sauvegarde s’enregistre, et se relit sur un appareil vierge', async 
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   await page.getByTestId('backup').locator('summary').click()
   const { fichier, contenu } = await telecharger(page)
@@ -89,7 +89,7 @@ test('une sauvegarde s’enregistre, et se relit sur un appareil vierge', async 
   await expect(page.getByTestId('backup-message')).toContainText(
     '1 trace ajoutée',
   )
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %', {
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %', {
     timeout: 15_000,
   })
   await expect(page.getByTestId('tracks-list')).toContainText('gr7.gpx')
@@ -246,4 +246,134 @@ test('une déclaration seule se sauvegarde', async ({ page }) => {
   }
   expect(json.tracks).toHaveLength(0)
   expect(json.parcoursDeclares).toHaveLength(1)
+})
+
+test('une sauvegarde qui échoue le dit, à l’écran', async ({ page }) => {
+  await mockExternalNetwork(page)
+  await page.addInitScript(() => {
+    // La mémoire qui cède, ou une chaîne trop longue : l'export n'aboutit pas.
+    Object.defineProperty(window, 'CompressionStream', {
+      value: function () {
+        throw new RangeError('Invalid string length')
+      },
+    })
+  })
+  await page.goto('/')
+  await page.getByTestId('gpx-input').setInputFiles({
+    name: 'sortie.gpx',
+    mimeType: 'application/gpx+xml',
+    buffer: Buffer.from(buildGpx(15), 'utf-8'),
+  })
+  await expect(page.getByTestId('tracks-list')).toContainText('sortie.gpx')
+  await page.getByTestId('backup').locator('summary').click()
+  await page.getByTestId('backup-export').click()
+
+  const erreur = page.getByTestId('sauvegarde-erreur')
+  await expect(erreur).toContainText('aucun fichier n’a été enregistré')
+  await expect.poll(() => estAlEcran(page, 'sauvegarde-erreur')).toBe(true)
+  await expect(page.getByTestId('backup-export')).toBeEnabled()
+})
+
+// Issue #1039 : la réponse à « Restaurer » se peignait sous la barre d'onglets
+// (réussite), ou sur un autre onglet (échec).
+test.describe('au téléphone, restaurer répond à l’écran', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  async function ouvrirSauvegarde(page: import('@playwright/test').Page) {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await fermerLeGuide(page)
+    await ouvrirOnglet(page, 'reglages')
+    await page.getByTestId('backup').locator('summary').click()
+  }
+
+  test('la confirmation n’est pas sous les onglets', async ({ page }) => {
+    await ouvrirSauvegarde(page)
+    await page.getByTestId('backup-input').setInputFiles({
+      name: 'sauvegarde.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          format: 'sentiers-sauvegarde',
+          version: 1,
+          exportedAt: '2026-12-01T10:00:00.000Z',
+          settings: {},
+          tracks: [],
+          customItineraries: [],
+          parcoursDeclares: [],
+        }),
+      ),
+    })
+    await expect.poll(() => estAlEcran(page, 'backup-message')).toBe(true)
+  })
+
+  test('un fichier abîmé se dit sous les boutons', async ({ page }) => {
+    await ouvrirSauvegarde(page)
+    await page.getByTestId('backup-input').setInputFiles({
+      name: 'abime.json.gz',
+      mimeType: 'application/gzip',
+      buffer: Buffer.from('ceci n’est pas une sauvegarde'),
+    })
+    await expect.poll(() => estAlEcran(page, 'sauvegarde-erreur')).toBe(true)
+  })
+})
+
+/**
+ * #1004 — le téléphone neuf, sans passer par « Réglages » : on dépose sa
+ * sauvegarde là où l'on ajoute ses sorties. À 360 × 640, le plus petit écran
+ * servi.
+ */
+test.describe('sur un téléphone neuf', () => {
+  test.use({ viewport: { width: 360, height: 640 }, hasTouch: true })
+
+  const sauvegarde = (version: number) => ({
+    name: 'sauvegarde-sentiers-2026-12-01.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        format: 'sentiers-sauvegarde',
+        version,
+        exportedAt: '2026-12-01T10:00:00.000Z',
+        tracks: [
+          {
+            id: 'a',
+            filename: 'ancienne.gpx',
+            points: [
+              [4.5, 45.4],
+              [4.51, 45.41],
+              [4.52, 45.42],
+            ],
+            date: null,
+            importedAt: '2026-12-01T10:00:00.000Z',
+          },
+        ],
+        customItineraries: [],
+        parcoursDeclares: [],
+        settings: {},
+      }),
+    ),
+  })
+
+  const deposer = async (page: Page, version: number) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await page.getByTestId('onboarding-fermer').click()
+    await ouvrirOnglet(page, 'sorties')
+    const choix = page.waitForEvent('filechooser')
+    await page.getByTestId('gpx-browse').click()
+    await (await choix).setFiles(sauvegarde(version))
+  }
+
+  test('sa sauvegarde rend les sorties, et le dit à l’écran', async ({ page }) => {
+    await deposer(page, 1)
+    await expect(page.getByTestId('tracks-list')).toContainText('ancienne.gpx')
+    await expect(page.getByTestId('gpx-avis')).toContainText('1 trace ajoutée')
+    await expect.poll(() => estAlEcran(page, 'gpx-avis')).toBe(true)
+  })
+
+  test('un refus dit sa vraie raison', async ({ page }) => {
+    await deposer(page, 999)
+    await expect(page.getByTestId('gpx-errors')).toContainText('plus récente')
+    await expect.poll(() => estAlEcran(page, 'gpx-errors')).toBe(true)
+  })
 })

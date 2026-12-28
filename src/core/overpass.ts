@@ -1,6 +1,6 @@
 import { classifyNetwork } from './network.ts'
 import { polylineLengthMeters } from './sampling.ts'
-import type { Itinerary, LonLat, TrailWay } from './types.ts'
+import type { Itinerary, LonLat, PartieDe, TrailWay } from './types.ts'
 
 /** Erreur Overpass, message affichable tel quel à l'utilisateur. */
 export class OverpassError extends Error {
@@ -27,7 +27,7 @@ export const PIRE_ATTENTE_OVERPASS_MS =
 const DELAI_SERVEUR_S = OVERPASS_TIMEOUT_MS / 1000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'hauts-de-france' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'pays-de-la-loire' | 'hauts-de-france' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -130,7 +130,8 @@ const NOUVELLE_CALEDONIE_SELECTORS = [
 /**
  * L'Occitanie, département par département — la Haute-Garonne (07/12), le
  * Gers (08/12) et le Gard (16/12), chacun ajouté pour son PDIPR en Licence Ouverte 2.0,
- * depuis que Cédric a étendu la routine PDIPR à toute la France (04/12). Les
+ * depuis que Cédric a étendu la routine PDIPR à toute la France (04/12) ; l'Hérault
+ * (28/12) de même. Les
  * autres départements de la région arrivent avec le leur, un par un : une
  * zone sans réseau de fond n'apporterait rien que la recherche par lieu ne
  * donne déjà (#504).
@@ -139,16 +140,19 @@ const OCCITANIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'haute-garonne', label: 'Haute-Garonne', name: 'Haute-Garonne' },
   { id: 'gers', label: 'Gers', name: 'Gers' },
   { id: 'gard', label: 'Gard', name: 'Gard' },
+  { id: 'herault', label: 'Hérault', name: 'Hérault' },
 ]
 
 /**
  * Le Centre-Val de Loire, département par département — le Loiret (10/12),
  * venu pour son PDIPR en Licence Ouverte 2.0, comme ceux de l'Occitanie ;
- * l'Eure-et-Loir (14/12), pour le sien, sous la même licence.
+ * l'Eure-et-Loir (14/12) et l'Indre-et-Loire (28/12), pour le leur, sous la même
+ * licence.
  */
 const CENTRE_VAL_DE_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'loiret', label: 'Loiret', name: 'Loiret' },
   { id: 'eure-et-loir', label: 'Eure-et-Loir', name: 'Eure-et-Loir' },
+  { id: 'indre-et-loire', label: 'Indre-et-Loire', name: 'Indre-et-Loire' },
 ]
 
 /**
@@ -181,11 +185,12 @@ const ILE_DE_FRANCE_DEPARTEMENTS: { id: string; label: string; name: string }[] 
 ]
 
 /**
- * La Nouvelle-Aquitaine, département par département — la Dordogne (21/12),
- * venue pour son PDIPR en Licence Ouverte 2.0.
+ * La Nouvelle-Aquitaine, département par département — la Dordogne (21/12) et
+ * la Charente (28/12), venues pour leur PDIPR en Licence Ouverte 2.0.
  */
 const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'dordogne', label: 'Dordogne', name: 'Dordogne' },
+  { id: 'charente', label: 'Charente', name: 'Charente' },
 ]
 
 /**
@@ -193,7 +198,7 @@ const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string
  * Finistère (26/12), venus pour leur PDIPR en Licence Ouverte 2.0.
  */
 const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
-  { id: 'cotes-d-armor', label: "Côtes-d'Armor", name: "Côtes-d'Armor" },
+  { id: 'cotes-d-armor', label: 'Côtes-d’Armor', name: "Côtes-d'Armor" },
   { id: 'finistere', label: 'Finistère', name: 'Finistère' },
 ]
 
@@ -203,6 +208,16 @@ const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
  */
 const HAUTS_DE_FRANCE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'pas-de-calais', label: 'Pas-de-Calais', name: 'Pas-de-Calais' },
+]
+
+/**
+ * Les Pays de la Loire, département par département — la Loire-Atlantique
+ * (27/12) et le Maine-et-Loire (28/12), venus pour leur PDIPR en Licence
+ * Ouverte 2.0.
+ */
+const PAYS_DE_LA_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'loire-atlantique', label: 'Loire-Atlantique', name: 'Loire-Atlantique' },
+  { id: 'maine-et-loire', label: 'Maine-et-Loire', name: 'Maine-et-Loire' },
 ]
 
 /** Zones prédéfinies proposées dans l'UI. */
@@ -292,6 +307,12 @@ export const ZONES: OverpassZone[] = [
     areaSelectors: [departementSelector(dept.name)],
     group: 'hauts-de-france' as const,
   })),
+  ...PAYS_DE_LA_LOIRE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'pays-de-la-loire' as const,
+  })),
   {
     id: 'nouvelle-caledonie',
     label: 'Nouvelle-Calédonie',
@@ -328,7 +349,8 @@ export const FEATURED_ROUTES: FeaturedRoute[] = [
  * pilgrimage, sous lequel sont parfois cartographiés les chemins de
  * Saint-Jacques et autres itinéraires de pèlerinage.
  */
-const ROUTE_FILTER = '["route"~"^(hiking|foot|walking|pilgrimage)$"]'
+const ROUTES_A_PIED = ['hiking', 'foot', 'walking', 'pilgrimage']
+const ROUTE_FILTER = `["route"~"^(${ROUTES_A_PIED.join('|')})$"]`
 
 /**
  * La fin commune aux trois requêtes : les relations avec leur géométrie,
@@ -343,9 +365,30 @@ const ROUTE_FILTER = '["route"~"^(hiking|foot|walking|pilgrimage)$"]'
  * sur la donnée réelle : les tags seuls coûtent +24 %, soit 129 octets par
  * chemin, là où la géométrie pèse l'essentiel.
  */
-const SORTIE_AVEC_TAGS = `.itineraires out meta geom;
+const SORTIE_DES_ITINERAIRES = `.itineraires out meta geom;
 way(r.itineraires);
 out tags;`
+
+/**
+ * Les relations mères, sans géométrie : qui range quoi (#912, #911).
+ *
+ * OpenStreetMap découpe un long parcours en relations de relations, et un
+ * réseau de sentiers en tronçons de poteau à poteau sans nom. Une mère sans
+ * chemin à elle n'est « dans » aucune zone : il faut la demander par ses
+ * filles. Mesuré le 26/12 : en Isère, 4 968 relations sans nom sur 5 348 ont
+ * une mère nommée ; les étapes 7 et 8 du GR 70 n'ont aucun chemin à elles.
+ *
+ * Deux rangs : le morceau, l'étape, le GR. `out meta` et non `geom` — ce
+ * qu'on lit d'une mère est sa liste de membres, 150 ko pour les 3 054
+ * tronçons du plus gros réseau de l'Isère, quand la zone en pèse 41 Mo.
+ */
+const MERES_DES_ITINERAIRES = `rel(br.itineraires)->.m1;
+rel(br.m1)->.m2;
+((.m1; .m2;); - .itineraires;);
+out meta;`
+
+const SORTIE_AVEC_TAGS = `${SORTIE_DES_ITINERAIRES}
+${MERES_DES_ITINERAIRES}`
 
 /** Requête Overpass : toutes les relations d'itinéraires pédestres d'une zone. */
 export function buildZoneQuery(zoneId: string): string {
@@ -403,10 +446,44 @@ export function buildRefQuery(ref: string): string {
     // que le balisage met son espace, et « 34A » reste « 34A ».
     .replace(/(\p{L})(?=\d)/gu, '$1 ?')
   const escaped = echapperQL(litteral)
+  const memeNumero = `["ref"~"^${escaped}$",i]`
+  // Le numéro ne suffit pas (#912). Les étapes 7 et 8 du GR 70 sont des
+  // relations de relations, que le filtre de zone ne voit pas faute de
+  // chemins ; leurs morceaux n'ont pas de numéro. Et « GR 5 » ne rendait que
+  // six relations : les vingt-cinq tronçons français sont rangés sous une
+  // mère sans numéro, elle-même fille d'une « GR 5 ». On remonte donc de deux
+  // rangs jusqu'aux mères de même numéro (les souches), et on redescend de
+  // trois, en ne gardant que ce qui est en France — le GR 5 commence aux
+  // Pays-Bas.
+  //
+  // Et la souche se cherche aussi **sans** la zone : le GR 34 n'a aucune
+  // relation à chemins qui porte son numéro — seulement une mère, que
+  // `(area.fr)` ne voit pas. La recherche « GR 34 » ne rendait donc rien,
+  // sur 2 000 km de sentier côtier (mesuré le 26/12). Ce qui en descend
+  // reste filtré par la France.
+  //
+  // Seule cette lignée sert de mère dans la réponse : avec toutes les mères,
+  // chercher « GR 5 » ferait apparaître l'E2 et le réseau du pays de Gex,
+  // réduits aux morceaux qu'ils partagent avec lui. Et de la lignée, seules
+  // les mères de ce qui est rendu : « GR 5 Nederland » et « GR 5 België »
+  // n'ont aucune fille en France, et passaient pour deux tracés perdus
+  // (relecture du 27/12, sur la requête réelle).
   return `[out:json][timeout:${String(DELAI_SERVEUR_S)}];
 area["ISO3166-1"="FR"]["admin_level"="2"]->.fr;
-relation${ROUTE_FILTER}["ref"~"^${escaped}$",i](area.fr)->.itineraires;
-${SORTIE_AVEC_TAGS}`
+relation${ROUTE_FILTER}${memeNumero}(area.fr)->.itineraires;
+rel(br.itineraires)->.a1;
+rel(br.a1)->.a2;
+(rel.a1${memeNumero}; rel.a2${memeNumero}; relation${ROUTE_FILTER}${memeNumero}["type"="superroute"];)->.souches;
+rel(r.souches)->.d1;
+rel(r.d1)->.d2;
+rel(r.d2)->.d3;
+(.itineraires; rel.d1(area.fr); rel.d2(area.fr); rel.d3(area.fr);)->.itineraires;
+${SORTIE_DES_ITINERAIRES}
+(.souches; .d1; .d2;)->.lignee;
+rel(br.itineraires)->.m1;
+rel(br.m1)->.m2;
+((rel.m1.lignee; rel.m2.lignee;); - .itineraires;);
+out meta;`
 }
 
 /**
@@ -522,11 +599,6 @@ export function estUnePageDErreurOverpass(texte: string): boolean {
 }
 
 /**
- * Convertit une réponse Overpass (relations avec `out geom`) en itinéraires.
- * Les membres non-way ou sans géométrie sont ignorés, les ways répétés dans
- * une relation sont dédupliqués, les relations sans géométrie sont écartées.
- */
-/**
  * Les seuls tags de chemin qu'on retient (issue #179).
  *
  * Tout garder coûterait sans servir : mesuré sur 3 489 chemins réels, les
@@ -626,27 +698,121 @@ export function relationsPerdues(
   itineraires: Itinerary[],
 ): number[] {
   const rendus = new Set(itineraires.map((i) => i.osmRelationId))
-  const perdues: number[] = []
+  const parId = new Map<number, OverpassElement>()
   for (const element of data.elements) {
-    if (element.type !== 'relation') continue
+    if (element.type === 'relation') parId.set(element.id, element)
+  }
+  const fillesDe = (element: OverpassElement) =>
+    (element.members ?? []).filter((m) => m.type === 'relation')
+  // Rendue, ou mère — à n'importe quel rang — d'une relation rendue. Depuis
+  // #912 la réponse contient deux rangs de mères : l'E4 européen nomme sa
+  // partie française, qui nomme les tronçons. Le tracé est là, plus bas.
+  //
+  // Ou rangée dans sa mère : ses chemins sont alors parmi ceux qui sont
+  // rendus. On le lit aux chemins eux-mêmes, pas à la règle qui range —
+  // même raison que plus haut.
+  const cheminsRendus = new Set<number>()
+  for (const itineraire of itineraires) {
+    for (const chemin of itineraire.ways) cheminsRendus.add(chemin.osmWayId)
+  }
+  const aUnTrace = (id: number, vues: Set<number>): boolean => {
+    if (rendus.has(id)) return true
+    if (vues.has(id)) return false
+    vues.add(id)
+    const element = parId.get(id)
+    if (!element) return false
+    if ((element.members ?? []).some((m) => m.type === 'way' && cheminsRendus.has(m.ref))) {
+      return true
+    }
+    return fillesDe(element).some((m) => aUnTrace(m.ref, vues))
+  }
+  const perdues: number[] = []
+  for (const element of parId.values()) {
     // Sans tag `route`, ce n'est pas un itinéraire : une limite
     // administrative ou un multipolygone n'a rien à faire dans la liste.
     if (element.tags?.route === undefined) continue
-    if (rendus.has(element.id)) continue
-    const filles = (element.members ?? []).filter((m) => m.type === 'relation')
     // Sans fille, on ne sait pas que le tracé existe : voir ci-dessus.
-    if (filles.length === 0) continue
-    if (filles.some((m) => rendus.has(m.ref))) continue
+    if (fillesDe(element).length === 0) continue
+    if (aUnTrace(element.id, new Set())) continue
     perdues.push(element.id)
   }
   return perdues
 }
 
+/** Ni nom ni numéro : OSM ne dit pas comment s'appelle cette relation. */
+function estSansNom(tags: Record<string, string>): boolean {
+  return !tags.name && !tags.ref
+}
+
+function aDesExtremites(tags: Record<string, string>): boolean {
+  return Boolean(tags.from?.trim() && tags.to?.trim())
+}
+
+/**
+ * Une relation qui peut en ranger d'autres : un réseau de sentiers, ou un
+ * itinéraire à pied (`superroute` ou `route`, OSM emploie les deux). Un tour
+ * à VTT qui emprunte un sentier n'en fait pas un tronçon de VTT.
+ */
+function peutEtreMere(tags: Record<string, string>): boolean {
+  return tags.type === 'network' || ROUTES_A_PIED.includes(tags.route ?? '')
+}
+
+/** Ce qui suit le nom d'un parcours réduit à ce qu'il a rangé. */
+export const LIBELLE_TRONCONS_SANS_NOM = 'tronçons sans nom'
+
+/**
+ * Une mère range-t-elle cette fille en elle, au lieu de la laisser paraître ?
+ *
+ * Oui quand la fille n'a ni nom ni numéro, et :
+ *
+ * - qu'elle n'a pas non plus d'extrémités — une miette, qu'on ne saurait
+ *   appeler que par son identifiant ;
+ * - ou que la mère va elle-même d'un lieu à un autre : la fille est alors un
+ *   bout d'étape (« Pont de Montvert → col de la Planette » dans l'étape
+ *   « Le Pont-de-Montvert → Florac » du GR 70).
+ *
+ * Non quand la mère n'a pas d'extrémités et la fille oui : « Tignes →
+ * Briançon » sous « GR 5 France » est une étape, pas une miette.
+ *
+ * Aucun seuil ici (§2) : la règle ne lit que la présence de tags.
+ */
+function absorbe(mere: Record<string, string>, fille: Record<string, string>): boolean {
+  if (!estSansNom(fille)) return false
+  return !aDesExtremites(fille) || aDesExtremites(mere)
+}
+
+/**
+ * Convertit une réponse Overpass (relations avec `out geom`) en itinéraires.
+ * Les membres sans géométrie sont ignorés, les chemins répétés dédupliqués,
+ * les relations sans tracé écartées.
+ *
+ * ## Les relations mères (#912, #911)
+ *
+ * Une relation peut en nommer d'autres parmi ses membres. Deux cas, mesurés
+ * le 26/12 sur la donnée réelle :
+ *
+ * - **le long parcours découpé** : le GR 70 est une relation de douze
+ *   relations, dont deux (étapes 7 et 8) sont à leur tour des relations de
+ *   morceaux sans nom. Sans dépliage, ces deux étapes n'ont aucun chemin et
+ *   disparaissent : un trou de 60 km sur la carte ;
+ * - **le réseau de sentiers** : en Isère, 4 968 relations sur 5 348 sont des
+ *   tronçons de poteau à poteau, sans nom, rangés sous 21 réseaux nommés.
+ *   Rendus un par un, ils faisaient « 183 itinéraires bouclés » de quelques
+ *   centaines de mètres.
+ *
+ * La mère reçoit les chemins des filles qu'elle absorbe (voir `absorbe`),
+ * dans l'ordre de ses membres. Une fille absorbée par toutes ses mères ne
+ * paraît plus seule ; une fille que l'une de ses mères n'absorbe pas reste un
+ * itinéraire, pour que cette mère-là ne perde pas un tronçon.
+ *
+ * Les longueurs ne changent pas : ce sont les mêmes chemins, rangés
+ * autrement. Ce qui change est le **nombre** d'itinéraires, donc ce qu'on
+ * appelle « bouclé ».
+ */
 export function parseOverpassResponse(
   data: OverpassResponse,
   fetchedAt: string,
 ): Itinerary[] {
-  const itineraries: Itinerary[] = []
   // Les chemins arrivent après les relations dans la réponse, et sont
   // partagés entre itinéraires : on les indexe une fois.
   const tagsParWay = new Map<number, TrailWay['tags']>()
@@ -655,25 +821,120 @@ export function parseOverpassResponse(
     const utiles = tagsUtiles(element.tags)
     if (utiles) tagsParWay.set(element.id, utiles)
   }
-  for (const element of data.elements) {
-    if (element.type !== 'relation') continue
-    const seenWayIds = new Set<number>()
-    const ways: TrailWay[] = []
-    for (const member of element.members ?? []) {
-      if (member.type !== 'way' || !member.geometry) continue
-      if (seenWayIds.has(member.ref)) continue
-      seenWayIds.add(member.ref)
-      const coords: LonLat[] = member.geometry.map((g) => [g.lon, g.lat])
-      const tags = tagsParWay.get(member.ref)
-      ways.push(tags ? { osmWayId: member.ref, coords, tags } : { osmWayId: member.ref, coords })
-    }
-    if (ways.length === 0) continue
 
-    const tags = element.tags ?? {}
+  const relations = new Map<number, OverpassElement>()
+  for (const element of data.elements) {
+    // La première occurrence : une requête peut rendre deux fois une relation.
+    if (element.type === 'relation' && !relations.has(element.id)) {
+      relations.set(element.id, element)
+    }
+  }
+  const tagsDe = (r: OverpassElement) => r.tags ?? {}
+
+  // Qui est mère de qui, parmi ce que la réponse contient.
+  const meresDe = new Map<number, OverpassElement[]>()
+  for (const mere of relations.values()) {
+    if (!peutEtreMere(tagsDe(mere))) continue
+    for (const membre of mere.members ?? []) {
+      if (membre.type !== 'relation' || membre.ref === mere.id) continue
+      if (!relations.has(membre.ref)) continue
+      const connues = meresDe.get(membre.ref) ?? []
+      if (!connues.includes(mere)) connues.push(mere)
+      meresDe.set(membre.ref, connues)
+    }
+  }
+
+  const absorbeePar = (fille: OverpassElement): OverpassElement[] =>
+    (meresDe.get(fille.id) ?? []).filter((m) => absorbe(tagsDe(m), tagsDe(fille)))
+
+  /** Ses chemins, et ceux des filles qu'elle absorbe, dans l'ordre des membres. */
+  const cheminsDe = (
+    relation: OverpassElement,
+    vues: Set<number>,
+    chemins: Map<number, TrailWay>,
+    couvertes: Set<number>,
+  ): void => {
+    if (vues.has(relation.id)) return
+    vues.add(relation.id)
+    couvertes.add(relation.id)
+    for (const membre of relation.members ?? []) {
+      if (membre.type === 'way') {
+        if (!membre.geometry || chemins.has(membre.ref)) continue
+        const coords: LonLat[] = membre.geometry.map((g) => [g.lon, g.lat])
+        const tags = tagsParWay.get(membre.ref)
+        chemins.set(
+          membre.ref,
+          tags ? { osmWayId: membre.ref, coords, tags } : { osmWayId: membre.ref, coords },
+        )
+      } else if (membre.type === 'relation') {
+        const fille = relations.get(membre.ref)
+        if (fille && absorbeePar(fille).includes(relation)) {
+          cheminsDe(fille, vues, chemins, couvertes)
+        }
+      }
+    }
+  }
+
+  /** Les mères dont elle est un tronçon : nommées, et pas des réseaux. */
+  const partieDe = (relation: OverpassElement): PartieDe[] =>
+    (meresDe.get(relation.id) ?? [])
+      .filter((m) => tagsDe(m).type !== 'network' && !estSansNom(tagsDe(m)))
+      .filter((m) => !absorbe(tagsDe(m), tagsDe(relation)))
+      .map((m) => ({
+        osmRelationId: m.id,
+        ref: tagsDe(m).ref ?? null,
+        name: tagsDe(m).name ?? null,
+        rang: (m.members ?? [])
+          .filter((x) => x.type === 'relation')
+          .findIndex((x) => x.ref === relation.id),
+      }))
+
+  const itineraries: Itinerary[] = []
+  const couvertes = new Set<number>()
+  const rendre = (element: OverpassElement): void => {
+    const chemins = new Map<number, TrailWay>()
+    cheminsDe(element, new Set(), chemins, couvertes)
+    const ways = [...chemins.values()]
+    if (ways.length === 0) return
+
+    const tags = tagsDe(element)
+    const meres = partieDe(element)
+    const nom = nomDeRelation(tags)
+    // La mère d'un parcours dont des tronçons paraissent à part ne porte
+    // plus, elle, que ce qu'elle a rangé : « GR 5 France » serait 129 km de
+    // miettes sous le nom du parcours entier (relecture du 27/12). Elle dit
+    // donc ce qu'elle est, et se range après ses propres tronçons. Pas un
+    // réseau : lui est fait de ses miettes, c'est son nom qui est juste.
+    const filles = (element.members ?? []).filter((m) => m.type === 'relation')
+    const resteDeParcours =
+      !estSansNom(tags) &&
+      tags.type !== 'network' &&
+      filles.some((m) => {
+        const fille = relations.get(m.ref)
+        return (
+          fille !== undefined &&
+          fille !== element &&
+          (meresDe.get(fille.id) ?? []).includes(element) &&
+          !absorbe(tags, tagsDe(fille))
+        )
+      })
+    if (resteDeParcours) {
+      meres.push({
+        osmRelationId: element.id,
+        ref: tags.ref ?? null,
+        name: tags.name ?? null,
+        rang: filles.length,
+      })
+    }
     itineraries.push({
       osmRelationId: element.id,
       ref: tags.ref ?? null,
-      name: nomDeRelation(tags),
+      // Sans nom, le numéro reste le titre (`displayName`) et ceci le sous-titre.
+      name: !resteDeParcours
+        ? nom
+        : nom === null
+          ? LIBELLE_TRONCONS_SANS_NOM
+          : `${nom} — ${LIBELLE_TRONCONS_SANS_NOM}`,
       network: classifyNetwork(tags),
       ways,
       totalMeters: ways.reduce(
@@ -687,7 +948,25 @@ export function parseOverpassResponse(
       // deux `null` par relation.
       ...(tags['osmc:symbol'] ? { osmcSymbol: tags['osmc:symbol'] } : {}),
       ...(tags.operator ? { operator: tags.operator } : {}),
+      ...(aDesExtremites(tags)
+        ? { extremites: { depart: (tags.from ?? '').trim(), arrivee: (tags.to ?? '').trim() } }
+        : {}),
+      ...(meres.length > 0 ? { partieDe: meres } : {}),
+      ...(tags.type === 'network' ? { forme: 'reseau' as const } : {}),
     })
+  }
+
+  for (const element of relations.values()) {
+    const meres = meresDe.get(element.id) ?? []
+    // Paraît seule : celle qui n'a pas de mère, ou qu'une mère au moins
+    // laisse entière.
+    if (meres.length > 0 && absorbeePar(element).length === meres.length) continue
+    rendre(element)
+  }
+  // Ce que rien n'a recueilli — deux relations qui se nomment l'une l'autre.
+  // Un tracé ne se perd pas pour un défaut de rangement en amont.
+  for (const element of relations.values()) {
+    if (!couvertes.has(element.id)) rendre(element)
   }
   return itineraries
 }

@@ -1,14 +1,19 @@
 import {
+  DEPARTEMENT_PAS_DE_CALAIS,
   DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
+  DEPARTEMENT_CHARENTE,
+  DEPARTEMENT_HERAULT,
+  DEPARTEMENT_INDRE_ET_LOIRE,
+  DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
   DEPARTEMENT_HAUTE_GARONNE,
+  DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_HAUTS_DE_SEINE,
   DEPARTEMENT_LOIRET,
-  DEPARTEMENT_PAS_DE_CALAIS,
   DEPARTEMENT_RHONE,
   DEPARTEMENT_SAVOIE,
 } from '../lib/attribution.ts'
@@ -63,6 +68,31 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'Dans le Finistère',
     credit: DEPARTEMENT_FINISTERE,
     reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
+  {
+    ou: 'En Loire-Atlantique',
+    credit: DEPARTEMENT_LOIRE_ATLANTIQUE,
+    reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
+  {
+    ou: 'En Charente',
+    credit: DEPARTEMENT_CHARENTE,
+    reseau: 'réseau des boucles que le Département publie',
+  },
+  {
+    ou: "Dans l’Hérault",
+    credit: DEPARTEMENT_HERAULT,
+    reseau: 'réseau des itinéraires que le Département y publie',
+  },
+  {
+    ou: 'En Indre-et-Loire',
+    credit: DEPARTEMENT_INDRE_ET_LOIRE,
+    reseau: 'réseau des chemins que le Département y inscrit',
+  },
+  {
+    ou: 'En Maine-et-Loire',
+    credit: DEPARTEMENT_MAINE_ET_LOIRE,
+    reseau: 'réseau des chemins que le Département y inscrit',
   },
   {
     ou: 'Dans le Pas-de-Calais',

@@ -12,6 +12,8 @@ import { useHorloge } from '../lib/useHorloge.ts'
  */
 export function PoigneeTexte({ pourcentage }: { pourcentage: number | null }) {
   const enregistrement = useAppStore((s) => s.enregistrement)
+  const zoneEnRoute = useAppStore((s) => s.zoneLoading)
+  const disqueRefuse = useAppStore((s) => s.disqueRefuse)
   const enSortie = sortieOuverte(enregistrement)
   const maintenant = useHorloge(enSortie)
 
@@ -22,6 +24,8 @@ export function PoigneeTexte({ pourcentage }: { pourcentage: number | null }) {
           ? chiffresDeLaSortie(enregistrement, maintenant)
           : null,
         pourcentage,
+        zoneEnRoute,
+        disqueRefuse,
       })}
     </>
   )

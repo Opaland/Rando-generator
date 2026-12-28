@@ -62,6 +62,8 @@ interface EtatSauvegarde {
    * était déjà là. Le dire évite de croire que le fichier était vide.
    */
   backupMessage: string | null
+  /** Pourquoi le dernier enregistrement ou la dernière restauration a échoué. */
+  sauvegardeErreur: string | null
 }
 
 /** Ce que la sauvegarde ajoute aux actions du store. */
@@ -126,6 +128,11 @@ export interface DependancesSauvegarde {
   maintenant: () => string
 }
 
+const SAUVEGARDE_IMPOSSIBLE =
+  'La sauvegarde n’a pas pu être créée : aucun fichier n’a été enregistré. ' +
+  'Vos données restent dans ce navigateur. Fermez les autres onglets et ' +
+  'réessayez.'
+
 export function trancheSauvegarde(
   deps: DependancesSauvegarde,
 ): ActionsSauvegarde {
@@ -134,25 +141,33 @@ export function trancheSauvegarde(
       // Une sauvegarde de démonstration n'aurait aucun sens, et rapporterait
       // des sorties fictives dans les vraies données au moment de la relire.
       await deps.quitterLaDemonstration()
-      const etat = deps.lire()
-      const backup = buildBackup({
-        tracks: etat.tracks,
-        customItineraries: etat.customItineraries,
-        settings: {
-          toleranceMeters: etat.toleranceMeters,
-          completionPct: etat.completionPct,
-        },
-        // Sans cela, quinze PR cochés à la main disparaîtraient au premier
-        // changement de navigateur — et la sauvegarde, « la seule copie qui
-        // vous appartienne », mentirait par omission (issue #158).
-        parcoursDeclares: etat.parcoursDeclares,
-        exportedAt: deps.maintenant(),
-      })
-      const octets = await compresserBackup(serialiserBackup(backup))
-      deps.telecharger(
-        backupFilename(backup.exportedAt),
-        new Blob([octets as BlobPart], { type: 'application/gzip' }),
-      )
+      deps.set({ sauvegardeErreur: null })
+      try {
+        const etat = deps.lire()
+        const backup = buildBackup({
+          tracks: etat.tracks,
+          customItineraries: etat.customItineraries,
+          settings: {
+            toleranceMeters: etat.toleranceMeters,
+            completionPct: etat.completionPct,
+          },
+          // Sans cela, quinze PR cochés à la main disparaîtraient au premier
+          // changement de navigateur — et la sauvegarde, « la seule copie qui
+          // vous appartienne », mentirait par omission (issue #158).
+          parcoursDeclares: etat.parcoursDeclares,
+          exportedAt: deps.maintenant(),
+        })
+        const octets = await compresserBackup(serialiserBackup(backup))
+        deps.telecharger(
+          backupFilename(backup.exportedAt),
+          new Blob([octets as BlobPart], { type: 'application/gzip' }),
+        )
+      } catch {
+        // Tout tient dans une seule chaîne : au-delà d'environ dix millions
+        // de points le moteur refuse, et la mémoire d'un téléphone peut céder
+        // avant. Se taire laissait croire la copie faite (#1007).
+        deps.set({ sauvegardeErreur: SAUVEGARDE_IMPOSSIBLE })
+      }
     },
 
     async importerSauvegarde(file) {
@@ -160,15 +175,18 @@ export function trancheSauvegarde(
       // mémoire, comptées dans les statistiques, jusqu'au rechargement
       // suivant (trouvé à la revue du sprint 2).
       await deps.quitterLaDemonstration()
+      deps.set({ sauvegardeErreur: null, backupMessage: null })
       let backup
       try {
         backup = await lireArchiveBackup(await file.arrayBuffer())
       } catch (error) {
-        deps.signalerErreurImport(
-          `${file.name} : ${
-            error instanceof BackupError ? error.message : 'lecture impossible.'
-          }`,
-        )
+        const message = `${file.name} : ${
+          error instanceof BackupError ? error.message : 'lecture impossible.'
+        }`
+        // Dans les deux : sous le bouton qu'on vient de toucher, et dans la
+        // liste des imports, sous « Sorties » (#1039).
+        deps.set({ sauvegardeErreur: message })
+        deps.signalerErreurImport(message)
         return
       }
 

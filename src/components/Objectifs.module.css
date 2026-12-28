@@ -3,13 +3,6 @@
   gap: var(--espace-4);
 }
 
-.title {
-  font-size: var(--texte-titre);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--encre-douce);
-}
-
 .hint {
   margin: 0;
   font-size: var(--texte-secondaire);
@@ -110,7 +103,6 @@
   background: var(--prune-inconnu);
 }
 
-
 .nom {
   flex: 1;
   min-width: 0;
@@ -186,4 +178,16 @@
 
 .aller {
   color: var(--encre-douce);
+}
+
+/* « La sortie qui fait le plus avancer » (#802). */
+.sortie p {
+  margin: 0.25rem 0;
+}
+
+.reglages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
 }

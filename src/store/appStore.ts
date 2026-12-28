@@ -1,3 +1,4 @@
+import { baseProtegee } from './baseProtegee.ts'
 import { create } from 'zustand'
 import type { Lieu } from '../core/geocode.ts'
 import type { ParcoursDeclare } from '../core/declaratif.ts'
@@ -81,6 +82,7 @@ import {
   type EtatRecherche,
 } from './rechercheDeLieu.ts'
 import { trancheSauvegarde } from './trancheSauvegarde.ts'
+import { restaurerEtDire } from './sauvegardeDeposee.ts'
 import { DEMONSTRATION_AU_REPOS, trancheDemonstration, type AvisDeDemonstration } from './trancheDemonstration.ts'
 export type { DoublonEnAttente } from './trancheImport.ts'
 import {
@@ -131,7 +133,7 @@ function fusionner<T extends { id: string } | { osmRelationId: number }>(
 
 
 /** Étape affichée pendant zoneLoading, pour un retour visuel non figé. */
-type ZoneLoadStage = 'requesting' | 'retrying' | 'processing' | null
+type ZoneLoadStage = 'extrait' | 'requesting' | 'retrying' | 'processing' | null
 
 /**
  * Une trace mise de côté parce qu'elle ressemble à une autre déjà importée.
@@ -169,6 +171,8 @@ interface AppState
   itineraries: Itinerary[]
   zoneFetchedAt: string | null
   zoneLoading: boolean
+  /** La zone qu'on vient de choisir, tant qu'elle charge : la carte s'y rend (#774). */
+  zoneDemandee: string | null
   /**
    * Les POI de la zone entière (issue #156), et ce qu'on en sait.
    *
@@ -191,6 +195,7 @@ interface AppState
   zoneLoadBytes: number
   /** Compte rendu du dernier import de sauvegarde, à afficher puis effacer. */
   backupMessage: string | null
+  sauvegardeErreur: string | null
 
 
   /**
@@ -583,6 +588,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     itineraries: [],
     zoneFetchedAt: null,
     zoneLoading: false,
+    zoneDemandee: null,
     ...poisDeZoneVides(),
     zoneLoadStage: null,
     zoneLoadBytes: 0,
@@ -595,6 +601,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     stockage: null,
     ...AFFICHAGE_PAR_DEFAUT,
     backupMessage: null,
+    sauvegardeErreur: null,
     ...RECHERCHE_AU_REPOS,
     ...OBJECTIFS_AU_REPOS,
     parcoursDeclares: [],
@@ -619,9 +626,10 @@ export const useAppStore = create<AppState>()((set, get) => {
 
     async init() {
       const lectureFaite = lectureCommencee()
+      sortie.attendreLeTampon()
       let db: SentiersDb | null = null
       try {
-        ouvertureBase = openSentiersDb()
+        ouvertureBase = openSentiersDb().then((base) => baseProtegee(base, protegerLeStockage))
         db = await ouvertureBase
         set({ db })
       } catch (error) {
@@ -632,6 +640,8 @@ export const useAppStore = create<AppState>()((set, get) => {
               : 'Le stockage local est indisponible : vos données ne seront pas conservées.',
         })
       }
+      // Avant les traces : « Démarrer » est déjà à l'écran (#1000).
+      await sortie.reprendreAuDemarrage(db)
       if (!db) {
         lectureFaite()
         set({ demarrageFini: true }) // #751
@@ -743,8 +753,6 @@ export const useAppStore = create<AppState>()((set, get) => {
         ),
       }))
       lectureFaite(poisEmportes)
-
-      await sortie.reprendreAuDemarrage(db)
 
       // Rattrapage : ce qui a été importé pendant l'ouverture de la base n'y a
       // pas été écrit, faute de base à ce moment-là. Sans cela la trace
@@ -953,7 +961,6 @@ export const useAppStore = create<AppState>()((set, get) => {
       etat: () => get(),
       baseOuverte,
       recompute,
-      protegerLeStockage,
       sortirDeLaDemonstration: () => sortirDeLaDemonstration(get),
       /*
         La fiche se ferme si elle montre l'itinéraire qu'on supprime.
@@ -967,6 +974,7 @@ export const useAppStore = create<AppState>()((set, get) => {
         if (get().detailItineraryId === id) get().closeItineraryDetail()
       },
       identifiantsPerso,
+      restaurer: (fichier) => restaurerEtDire(fichier, get),
       oublierLesReferences: (id) => oublierLesReferences(id, get(), baseOuverte),
     }),
 

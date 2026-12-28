@@ -140,7 +140,7 @@ export const PROVINCE_NORD: Credit = {
  */
 export const DEPARTEMENT_ISERE: Credit = {
   quoi: 'Réseau balisé',
-  qui: "Département de l'Isère",
+  qui: "Département de l’Isère",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://opendata.isere.fr/explore/dataset/plan-departemental-des-itineraires-de-promenades-et-de-randonnees-departement-de/',
 }
@@ -155,7 +155,7 @@ export const DEPARTEMENT_ISERE: Credit = {
  */
 export const DEPARTEMENT_AIN: Credit = {
   quoi: 'Réseau balisé',
-  qui: "Département de l'Ain",
+  qui: "Département de l’Ain",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/pdipr-itineraire',
 }
@@ -353,7 +353,7 @@ export const DEPARTEMENT_DORDOGNE: Credit = {
 export const DEPARTEMENT_COTES_D_ARMOR: Credit = {
   // Le titre du jeu dit « inscrits », sa description ne parle pas de balisage.
   quoi: 'Itinéraires inscrits',
-  qui: "Département des Côtes-d'Armor",
+  qui: "Département des Côtes-d’Armor",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://datarmor.cotesdarmor.fr/datasets/itineraires-de-randonnee-inscrits-au-pdipr-du-departement-des-cotes-darmor',
 }
@@ -373,16 +373,46 @@ export const DEPARTEMENT_FINISTERE: Credit = {
 }
 
 /**
- * Le PDIPR du Pas-de-Calais (#87, 26/12) : la couche du SIG du Département,
- * publiée par Madada sur data.gouv.fr en 2021, Licence Ouverte 1.0 (`fr-lo`)
- * — la licence est posée par Madada, pas par le Département ; Cédric l'a
- * acceptée le 08/12, comme pour l'Allier.
+ * Le PDIPR de Loire-Atlantique (#87, 27/12), publié par le Département sur
+ * son portail en Licence Ouverte 2.0 (`license_url` de la fiche).
  */
-export const DEPARTEMENT_PAS_DE_CALAIS: Credit = {
+export const DEPARTEMENT_LOIRE_ATLANTIQUE: Credit = {
   quoi: 'Itinéraires inscrits',
-  qui: 'Département du Pas-de-Calais (copie 2021)',
-  licence: 'Licence Ouverte 1.0',
-  lien: 'https://www.data.gouv.fr/datasets/616d8beeb2c0d299aa11e606',
+  qui: 'Département de Loire-Atlantique',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data.loire-atlantique.fr/explore/dataset/224400028_itineraires-de-promenade-et-de-randonnee-en-loire-atlantique-pdipr/',
+}
+
+/** Le PDIPR de la zone Charente (#87, 28/12) : les boucles publiées par le Département sur data16.lacharente.fr, Licence Ouverte 2.0 ; la date de mise à jour est celle que la licence demande. */
+export const DEPARTEMENT_CHARENTE: Credit = {
+  quoi: 'Boucles de randonnée',
+  qui: 'Département de la Charente - 22/12/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data16.lacharente.fr/datasets/6973ffa240bb4b1ab6b86a7112820694_0',
+}
+
+/** Le PDIPR de la zone Hérault (#87, 28/12) : les circuits que le Département publie sur herault-data.fr, Licence Ouverte 2.0 ; la date de mise à jour est celle que la licence demande. */
+export const DEPARTEMENT_HERAULT: Credit = {
+  quoi: 'Itinéraires de randonnée',
+  qui: "Département de l’Hérault (Hérault Data) - 02/12/2026",
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.herault-data.fr/explore/dataset/pdipr_circuits/',
+}
+
+/** Le PDIPR de la zone Indre-et-Loire (#87, 28/12) : les chemins ruraux inscrits au plan, publiés par le Conseil départemental, Licence Ouverte 2.0 ; des chemins, pas des circuits balisés. */
+export const DEPARTEMENT_INDRE_ET_LOIRE: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département d’Indre-et-Loire - 04/05/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.arcgis.com/home/item.html?id=08331f2e02a04e2389353928e34f0ac5',
+}
+
+/** Le PDIPR de la zone Maine-et-Loire (#87, 28/12) : les tronçons d'itinérance inscrits au plan, publiés par le Département, Licence Ouverte 2.0. */
+export const DEPARTEMENT_MAINE_ET_LOIRE: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département de Maine-et-Loire - 08/06/2023',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data.maine-et-loire.fr/explore/dataset/224900019_troncons-ditinerance-touristique-en-maine-et-loire/',
 }
 
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
@@ -406,10 +436,15 @@ function entreParentheses(credit: Credit): string {
   return credit.licence === undefined ? '' : ` (${credit.licence})`
 }
 
-/** Un crédit en HTML, le nom du producteur cliquable. */
+/**
+ * Un crédit en HTML, le nom du producteur cliquable.
+ *
+ * Dans un nouvel onglet (#864) : le crédit est posé sur la carte, un doigt qui
+ * vise un sentier y tombe, et quitter la page arrête la sortie en cours.
+ */
 function enHtml(credit: Credit): string {
   const devant = credit.devant ?? ''
-  return `${credit.quoi} © ${devant}<a href="${credit.lien}">${credit.qui}</a>${entreParentheses(credit)}`
+  return `${credit.quoi} © ${devant}<a href="${credit.lien}" target="_blank" rel="noreferrer">${credit.qui}</a>${entreParentheses(credit)}`
 }
 
 /** Le même crédit en texte nu — pour un canevas, ou pour du papier. */
@@ -533,4 +568,17 @@ export function creditDesTracesPeints(peints: readonly Itinerary[]): string | nu
   })
   const credits = creditsDesSources(sources.filter((source) => embarques.has(source.author)))
   return credits.length === 0 ? null : attributionHtml(...credits)
+}
+
+/**
+ * Le PDIPR du Pas-de-Calais (#87, 26/12) : la couche du SIG du Département,
+ * publiée par Madada sur data.gouv.fr en 2021, Licence Ouverte 1.0 (`fr-lo`)
+ * — la licence est posée par Madada, pas par le Département ; Cédric l'a
+ * acceptée le 08/12, comme pour l'Allier.
+ */
+export const DEPARTEMENT_PAS_DE_CALAIS: Credit = {
+  quoi: 'Itinéraires inscrits',
+  qui: 'Département du Pas-de-Calais (copie 2021)',
+  licence: 'Licence Ouverte 1.0',
+  lien: 'https://www.data.gouv.fr/datasets/616d8beeb2c0d299aa11e606',
 }

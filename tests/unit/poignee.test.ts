@@ -17,13 +17,13 @@ import { libellePoignee } from '../../src/core/poignee.ts'
 
 describe('le libellé de la poignée', () => {
   it('dit ce que la feuille contient quand il n’y a rien à compter', () => {
-    expect(libellePoignee({ sortie: null, pourcentage: null })).toBe(
+    expect(libellePoignee({ sortie: null, pourcentage: null, zoneEnRoute: false })).toBe(
       'Zones, traces et réglages',
     )
   })
 
   it('dit la progression dès qu’il y a de quoi la calculer', () => {
-    expect(libellePoignee({ sortie: null, pourcentage: 54.5 })).toBe(
+    expect(libellePoignee({ sortie: null, pourcentage: 54.5, zoneEnRoute: false })).toBe(
       '54,5 % de la zone',
     )
   })
@@ -39,6 +39,7 @@ describe('le libellé de la poignée', () => {
       libellePoignee({
         sortie: { distanceMetres: 2_430, dureeEnMarcheMs: 2_520_000 },
         pourcentage: 54.5,
+        zoneEnRoute: true,
       }),
     ).toBe('2,4 km · 42:00')
   })
@@ -48,6 +49,7 @@ describe('le libellé de la poignée', () => {
       libellePoignee({
         sortie: { distanceMetres: 0, dureeEnMarcheMs: 0 },
         pourcentage: null,
+        zoneEnRoute: false,
       }),
     ).toBe('Sortie en cours')
   })
@@ -57,7 +59,29 @@ describe('le libellé de la poignée', () => {
       libellePoignee({
         sortie: { distanceMetres: 120, dureeEnMarcheMs: 65_000 },
         pourcentage: null,
+        zoneEnRoute: false,
       }),
     ).toBe('120 m · 1:05')
+  })
+
+  it('annonce le chargement d’une zone, avant le chiffre de l’ancienne (#848)', () => {
+    for (const pourcentage of [null, 54.5]) {
+      expect(libellePoignee({ sortie: null, pourcentage, zoneEnRoute: true })).toBe(
+        'Chargement de la zone…',
+      )
+    }
+  })
+})
+
+describe('quand le disque refuse la sortie (#1013)', () => {
+  it('le dit à la place des chiffres', () => {
+    expect(
+      libellePoignee({
+        sortie: { distanceMetres: 230, dureeEnMarcheMs: 6_000 },
+        pourcentage: 12,
+        zoneEnRoute: false,
+        disqueRefuse: true,
+      }),
+    ).toBe('Stockage plein : non enregistrée')
   })
 })

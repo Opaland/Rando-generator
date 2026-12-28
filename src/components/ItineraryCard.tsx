@@ -1,3 +1,4 @@
+import { appariementDe } from '../core/appariementDe.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { longueursDeLItineraire } from '../core/longueurAffichee.ts'
 import { phraseDeJalon } from '../core/milestones.ts'
@@ -27,7 +28,7 @@ export function ItineraryCard() {
     customItineraries.find((i) => i.osmRelationId === selectedItineraryId)
   if (!itin) return null
 
-  const relevantMatching = itin.network === 'PERSO' ? customMatching : matching
+  const relevantMatching = appariementDe(itin, { matching, customMatching })
   const result = relevantMatching?.results.find(
     (r) => r.itineraryId === selectedItineraryId,
   )
@@ -48,7 +49,7 @@ export function ItineraryCard() {
         >
           {NETWORK_BADGES[itin.network]}
         </span>
-        <h3 className={styles.name}>{displayName(itin)}</h3>
+        <h3 className={`titre-2 ${styles.name}`}>{displayName(itin)}</h3>
         <button
           type="button"
           className="btn-icon-close"
@@ -96,7 +97,7 @@ export function ItineraryCard() {
           openItineraryDetail(itin.osmRelationId)
         }}
       >
-        Voir le détail (altimétrie, points d’intérêt) →
+        Voir la fiche&nbsp;: relief, imprimer, emporter →
       </button>
     </aside>
   )

@@ -17,11 +17,11 @@ export function FinDeDemonstration() {
   const oublierFin = useAppStore((s) => s.oublierFinDeDemonstration)
   const avis = useDefilerVersAlerte<HTMLDivElement>(true)
   return (
-    <div ref={avis} className={styles.bandeau} role="status" data-testid="demo-terminee">
+    <div ref={avis} className={`avis avis-attention ${styles.fin}`} role="status" data-testid="demo-terminee">
       <p className={styles.texte} data-testid="demo-terminee-texte">Démonstration terminée : les sorties fictives sont retirées.</p>
       <button
         type="button"
-        className={`btn-secondary ${styles.quitter}`}
+        className={`btn-secondary ${styles.compris}`}
         onClick={() => {
           fermerEnRendantLeFocus(avis.current, oublierFin)
         }}

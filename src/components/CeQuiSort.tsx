@@ -11,7 +11,7 @@
 export function CeQuiSort() {
   return (
     <section data-testid="about-sortant">
-      <h3>Ce qui sort de votre appareil, et pour qui</h3>
+      <h3 className="titre-2">Ce qui sort de votre appareil, et pour qui</h3>
       <p>
         Sentiers n’a pas de serveur, mais il interroge des services publics
         tiers pour faire son travail. Ces services voient donc passer
@@ -22,7 +22,8 @@ export function CeQuiSort() {
       <ul>
         <li>
           <strong>Overpass</strong> (overpass-api.de, avec un miroir chez
-          kumi.systems) reçoit la <strong>zone demandée</strong>, la{' '}
+          kumi.systems) reçoit la <strong>zone demandée</strong> quand ce
+          site n’en a pas d’extrait récent, la{' '}
           <strong>référence tapée</strong> («&nbsp;GR&nbsp;7&nbsp;») ou un{' '}
           <strong>rayon autour d’un point</strong>, quand vous chargez une
           zone ou lancez une recherche (12&nbsp;km, puis 25&nbsp;km si rien
@@ -80,6 +81,12 @@ export function CeQuiSort() {
           que vos sorties traversent (départements, Parc du Pilat…) —,
           montrés avant l’envoi. Jamais une trace, une position, une date
           précise ni le nom de vos fichiers.
+        </li>
+        <li>
+          <strong>Suricate</strong> (sentinelles.sportsdenature.fr), seulement
+          si vous suivez le lien «&nbsp;Signaler un problème&nbsp;» d’une
+          fiche&nbsp;: votre navigateur ouvre leur formulaire, et Sentiers n’y
+          envoie rien.
         </li>
         <li>
           Enfin, le site est servi par <strong>GitHub Pages</strong>, qui

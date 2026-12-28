@@ -209,7 +209,8 @@ commande ou un test derrière, soit la phrase change.
 
 ## 6. Le protocole de développement
 
-Un item par PR. TDD sur `src/core`. Commits en français.
+Un item par PR, sauf en passage de routine : une PR pour tout le passage
+(`AGENTS.md`). TDD sur `src/core`. Commits en français.
 
 **La porte complète avant de committer** — `npm run porte` la lance, dans l'ordre de la CI dont elle lit les étapes (#667) ; la skill `/porte` dit pourquoi cet ordre :
 `lint`, `listes`, `textes`, `chemins`, `typecheck`, `coverage`, `ports`,
@@ -405,7 +406,7 @@ touché un fichier lu par `vite.config.ts`, on redémarre.
 Les règles d'écran (`tests/e2e/regles-d-ecran.spec.ts`) posent cinq
 questions mesurables — qu'est-ce qui est peint par-dessus quoi, qu'est-ce
 qui est écrasé, qu'est-ce qui déborde sans le dire, qu'est-ce qu'on ne peut
-pas toucher, qu'est-ce qui sort du cadre — à quatre largeurs et dans douze
+pas toucher, qu'est-ce qui sort du cadre — à quatre largeurs et dans quatorze
 états.
 
 Les états ne sont pas décoratifs. La première version n'auscultait

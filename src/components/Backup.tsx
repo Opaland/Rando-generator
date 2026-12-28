@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { estSafari } from '../core/stockage.ts'
 import { formatOctets } from '../lib/format.ts'
+import { ReponseAmenee } from './ReponseAmenee.tsx'
 import styles from './Backup.module.css'
 
 /**
@@ -20,6 +21,7 @@ export function Backup() {
   const exporterSauvegarde = useAppStore((s) => s.exporterSauvegarde)
   const importerSauvegarde = useAppStore((s) => s.importerSauvegarde)
   const backupMessage = useAppStore((s) => s.backupMessage)
+  const sauvegardeErreur = useAppStore((s) => s.sauvegardeErreur)
   const clearBackupMessage = useAppStore((s) => s.clearBackupMessage)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [enCours, setEnCours] = useState(false)
@@ -45,7 +47,7 @@ export function Backup() {
   return (
     <details className={styles.section} data-testid="backup">
       <summary className="acc-summary">
-        <h2 id="backup-title" className={styles.title}>
+        <h2 id="backup-title" className="titre-2">
           Sauvegarde
         </h2>
       </summary>
@@ -71,7 +73,7 @@ export function Backup() {
       )}
 
       {webkit && (
-        <p className={styles.avertissement} data-testid="stockage-webkit">
+        <p className={`avis avis-attention ${styles.avertissement}`} data-testid="stockage-webkit">
           Sur iPhone, iPad et Safari, les données d’un site peuvent être
           effacées après sept jours sans visite. Exportez une sauvegarde&nbsp;:
           c’est la seule copie qui ne dépende pas du navigateur.
@@ -103,6 +105,15 @@ export function Backup() {
           Restaurer une sauvegarde
         </button>
       </div>
+
+      {sauvegardeErreur && (
+        <ReponseAmenee
+          texte={sauvegardeErreur}
+          className="avis avis-echec"
+          role="alert"
+          testId="sauvegarde-erreur"
+        />
+      )}
 
       <input
         ref={inputRef}
@@ -141,13 +152,12 @@ export function Backup() {
       </p>
 
       {backupMessage && (
-        <p
+        <ReponseAmenee
+          texte={backupMessage}
           className={styles.message}
           role="status"
-          aria-live="polite"
-          data-testid="backup-message"
+          testId="backup-message"
         >
-          {backupMessage}
           <button
             type="button"
             className="btn-icon-close"
@@ -156,7 +166,7 @@ export function Backup() {
           >
             ×
           </button>
-        </p>
+        </ReponseAmenee>
       )}
     </details>
   )

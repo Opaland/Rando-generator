@@ -32,6 +32,7 @@
  * **il se prend avant tout `await`, sans exception.**
  */
 
+import { aUnExtrait, copieOuExtrait } from './extraitServi.ts'
 import {
   buildAroundQuery,
   buildRefQuery,
@@ -66,7 +67,7 @@ import {
 import type { Itinerary, PointOfInterest } from '../core/types.ts'
 
 /** Où en est un chargement de zone, pour l'annoncer plutôt que le taire. */
-type ZoneLoadStage = 'requesting' | 'retrying' | 'processing' | null
+type ZoneLoadStage = 'extrait' | 'requesting' | 'retrying' | 'processing' | null
 
 /** Ce que la zone ajoute à l'état du store. */
 interface EtatZone {
@@ -74,6 +75,7 @@ interface EtatZone {
   zoneLabel: string | null
   zoneError: string | null
   zoneLoading: boolean
+  zoneDemandee: string | null
   zoneLoadStage: ZoneLoadStage
   zoneLoadBytes: number
   poisZone: PointOfInterest[]
@@ -196,7 +198,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
     deps.set({
       zoneLoading: true,
       zoneError: null,
-      zoneLoadStage: 'requesting',
+      zoneLoadStage: !force && aUnExtrait(zoneKey) ? 'extrait' : 'requesting',
       zoneLoadBytes: 0,
     })
     const attente = { relance: false }
@@ -216,6 +218,11 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       }
       if (!isCurrent()) return null
       const now = new Date().toISOString()
+      // « Actualiser » va toujours à la source (#915).
+      if (!force) {
+        cached = await copieOuExtrait(zoneKey, cached, now, deps.baseOuverte)
+        if (!isCurrent()) return null
+      }
       if (cached && !force && zoneUtilisable(cached, now)) {
         if (differer(cached.itineraries.length)) return 0
         deps.setItineraries(
@@ -389,7 +396,12 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       const zone = ZONES.find((z) => z.id === zoneId)
       if (!zone) return
       const demande = demanderReseauDeFond(zoneId) // sans attendre Overpass (#700, #717)
+      // La carte s'y rend sans attendre Overpass (#774). Pas pour un simple
+      // rafraîchissement de la zone affichée.
+      if (zoneId !== deps.etat().zoneKey) deps.set({ zoneDemandee: zoneId })
       await loadFromOverpass(zoneId, zone.label, buildZoneQuery(zoneId), options.force ?? false)
+      // Pas si un chargement plus récent est en route : sa demande est la sienne.
+      if (!deps.etat().zoneLoading) deps.set({ zoneDemandee: null })
       void abandonnerLeReseauDe(demande, deps.etat().zoneKey)
       await mergeLocalBoucles(zoneId)
     },
@@ -444,7 +456,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       // Invalide le chargement en cours : sa promesse continue en arrière-plan
       // (le cache en profitera si elle aboutit) mais ne touchera plus l'UI.
       zoneLoadSequence += 1
-      deps.set({ zoneLoading: false, zoneLoadStage: null, zoneLoadBytes: 0 })
+      deps.set({ zoneLoading: false, zoneLoadStage: null, zoneLoadBytes: 0, zoneDemandee: null })
       void chargerReseauDeFond(deps.etat().zoneKey) // revient à la zone affichée (#700)
     },
 

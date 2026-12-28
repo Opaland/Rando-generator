@@ -1,5 +1,13 @@
 import { test, expect } from '@playwright/test'
-import { afficherTousLesReseaux, mockExternalNetwork, mockTilesOk, fermerLeGuide, hasMap } from './helpers.ts'
+import {
+  afficherTousLesReseaux,
+  emettrePosition,
+  fermerLeGuide,
+  hasMap,
+  installerGeolocalisationPilotee,
+  mockExternalNetwork,
+  mockTilesOk,
+} from './helpers.ts'
 import type { Page } from '@playwright/test'
 
 /**
@@ -224,3 +232,39 @@ for (const { largeur, hauteur } of ECRANS) {
     })
   })
 }
+
+/**
+ * #864 — le crédit est posé sur la carte : au téléphone, un doigt qui vise un
+ * sentier y tombe. Le lien remplaçait Sentiers par la page du producteur, et
+ * une page quittée arrête la sortie en cours.
+ */
+test.describe('un lien du crédit touché pendant une sortie', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('ne quitte pas Sentiers, et la sortie continue', async ({ page, context }) => {
+    await mockExternalNetwork(page)
+    await mockTilesOk(page)
+    await installerGeolocalisationPilotee(page)
+    await context.route('https://www.ign.fr/**', (route) => route.fulfill({ body: 'IGN' }))
+    await page.goto('/')
+    await fermerLeGuide(page)
+    test.skip(!(await hasMap(page)), 'WebGL indisponible')
+
+    await page.getByTestId('onglet-sorties').click()
+    await page.getByTestId('sortie-demarrer').click()
+    await emettrePosition(page, { lon: 4.505, lat: 45.4, altitude: 200 })
+    await expect(page.getByTestId('sortie-attente')).toHaveCount(0)
+    await page.getByTestId('onglet-carte').click()
+    await replierLaFeuille(page)
+
+    const lien = page.locator('.maplibregl-ctrl-attrib').getByRole('link', { name: 'IGN' })
+    if (!(await lien.isVisible())) await page.locator('.maplibregl-ctrl-attrib-button').click()
+    await lien.click()
+
+    // Sans le correctif, l'adresse devient celle de l'IGN dans cet onglet.
+    await expect.poll(() => context.pages().map((p) => new URL(p.url()).hostname)).toHaveLength(2)
+    expect(new URL(page.url()).hostname).not.toBe('www.ign.fr')
+    await page.getByTestId('onglet-sorties').click()
+    await expect(page.getByTestId('sortie-pause')).toBeVisible()
+  })
+})

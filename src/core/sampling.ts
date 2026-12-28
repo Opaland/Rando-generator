@@ -1,5 +1,5 @@
 import { distanceMeters, interpolate } from './geo.ts'
-import type { LonLat } from './types.ts'
+import type { LonLat, Sample } from './types.ts'
 
 /** Longueur d'une polyligne en mètres. */
 export function polylineLengthMeters(coords: LonLat[]): number {
@@ -96,4 +96,36 @@ export function slicePolyline(
     )
   }
   return portion.length >= 2 ? portion : []
+}
+
+/**
+ * Les mètres qu'un échantillon représente dans un total (#971).
+ *
+ * `sampleWay` pose un échantillon au départ de chaque chemin, puis un tous
+ * les `stepMeters` : compter « un échantillon = un pas » comptait chaque
+ * chemin au-dessus de sa longueur — dix chemins de 230 m faisaient 3 000 m,
+ * le GR 70 réel 320 km pour 270,6. Chaque échantillon porte donc sa part de
+ * la longueur de son chemin (`buildSamples`).
+ *
+ * Une seule fonction, pour que le mesuré et le déclaré restent dans la même
+ * unité (#564, §4) : qui additionne des échantillons en mètres passe par ici.
+ *
+ * Ce n'est **pas** une position : le k-ième échantillon d'un chemin reste à
+ * `k × stepMeters` de son départ, et ce qui découpe un tracé (étapes,
+ * tronçons restants, portions peintes) continue de compter en pas.
+ */
+export function metresDe(sample: Pick<Sample, 'metres'>, stepMeters: number): number {
+  return sample.metres ?? stepMeters
+}
+
+/**
+ * La part faite d'un total, en pourcentage (#971).
+ *
+ * Une somme de mètres traîne une poussière flottante : dix-huit échantillons
+ * sur vingt donnaient 89,99999999999999, et le « bouclé » à 90 % était
+ * manqué alors que l'écran affichait 90 %. L'arrondi au milliardième l'ôte,
+ * et rien d'autre : c'est trente microns sur un GR de 3 000 km.
+ */
+export function partFaite(fait: number, total: number): number {
+  return total > 0 ? Math.round((fait / total) * 1e11) / 1e9 : 0
 }

@@ -220,9 +220,19 @@ describe('buildZoneQuery', () => {
   it('propose les Côtes-d’Armor dans un groupe Bretagne', () => {
     const zone = ZONES.find((z) => z.id === 'cotes-d-armor')
     expect(zone?.group).toBe('bretagne')
-    expect(zone?.label).toBe("Côtes-d'Armor")
+    expect(zone?.label).toBe('Côtes-d’Armor')
     const q = buildZoneQuery('cotes-d-armor')
     expect(q).toContain(`"name"="Côtes-d'Armor"`)
+    expect(q).toContain('"admin_level"="6"')
+  })
+
+  /* La Loire-Atlantique, le 27/12 : une région neuve dans la liste. */
+  it('propose la Loire-Atlantique dans le groupe Pays de la Loire', () => {
+    const zone = ZONES.find((z) => z.id === 'loire-atlantique')
+    expect(zone?.group).toBe('pays-de-la-loire')
+    expect(zone?.label).toBe('Loire-Atlantique')
+    const q = buildZoneQuery('loire-atlantique')
+    expect(q).toContain('"name"="Loire-Atlantique"')
     expect(q).toContain('"admin_level"="6"')
   })
 
@@ -243,6 +253,46 @@ describe('buildZoneQuery', () => {
     expect(zone?.label).toBe('Pas-de-Calais')
     const q = buildZoneQuery('pas-de-calais')
     expect(q).toContain('"name"="Pas-de-Calais"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
+  /* Charente, le 28/12. */
+  it('propose Charente dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'charente')
+    expect(zone?.group).toBe('nouvelle-aquitaine')
+    expect(zone?.label).toBe('Charente')
+    const q = buildZoneQuery('charente')
+    expect(q).toContain('"name"="Charente"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
+  /* Hérault, le 28/12. */
+  it('propose Hérault dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'herault')
+    expect(zone?.group).toBe('occitanie')
+    expect(zone?.label).toBe('Hérault')
+    const q = buildZoneQuery('herault')
+    expect(q).toContain('"name"="Hérault"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
+  /* Indre-et-Loire, le 28/12. */
+  it('propose Indre-et-Loire dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'indre-et-loire')
+    expect(zone?.group).toBe('centre-val-de-loire')
+    expect(zone?.label).toBe('Indre-et-Loire')
+    const q = buildZoneQuery('indre-et-loire')
+    expect(q).toContain('"name"="Indre-et-Loire"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
+  /* Maine-et-Loire, le 28/12. */
+  it('propose Maine-et-Loire dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'maine-et-loire')
+    expect(zone?.group).toBe('pays-de-la-loire')
+    expect(zone?.label).toBe('Maine-et-Loire')
+    const q = buildZoneQuery('maine-et-loire')
+    expect(q).toContain('"name"="Maine-et-Loire"')
     expect(q).toContain('"admin_level"="6"')
   })
 
@@ -387,8 +437,12 @@ describe('buildRefQuery — échappement Overpass QL (issue #164)', () => {
     // utilisateur : ce n'est pas une faille, c'est une entrée mal échappée.
     const charge = 'GR"]["name"~"pwn'
     const q = buildRefQuery(charge)
-    // Un seul filtre de ref, et il reconnaît la charge à la lettre.
-    expect(q.match(/\["ref"~/g)).toHaveLength(1)
+    // Un seul filtre de ref, écrit quatre fois à l'identique depuis #912
+    // (les itinéraires, deux rangs de mères, la souche hors zone), et il
+    // reconnaît la charge à la lettre.
+    const filtres = q.match(/\["ref"~.*?",i\]/g) ?? []
+    expect(filtres).toHaveLength(4)
+    expect(new Set(filtres).size).toBe(1)
     expect(q).not.toContain('["name"~')
     expect(regexVueParOverpass(q).test(charge)).toBe(true)
   })

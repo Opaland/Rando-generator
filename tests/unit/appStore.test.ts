@@ -1395,6 +1395,51 @@ describe('archives d’export', () => {
     expect(useAppStore.getState().importErrors).toEqual([])
   })
 
+  it('un .gpx.gz déposé seul se lit comme dans une archive (#976)', async () => {
+    // Le conseil donné pour une archive trop grosse est de l'extraire : ce
+    // qui en sort, dans un export Strava, ce sont des .gz.
+    await useAppStore.getState().init()
+    await useAppStore
+      .getState()
+      .importGpxFiles([
+        new File([(await gzip(gpx(ligne(10)))) as BlobPart], '2.gpx.gz'),
+      ])
+    expect(useAppStore.getState().importErrors).toEqual([])
+    expect(useAppStore.getState().tracks.map((t) => t.filename)).toEqual(['2.gpx'])
+  })
+
+  it('un .gpx.gz donné comme itinéraire se lit aussi, sans garder .gpx.gz dans son nom (#976)', async () => {
+    await useAppStore.getState().init()
+    await useAppStore
+      .getState()
+      .importCustomGpx([
+        new File([(await gzip(gpx(ligne(10)))) as BlobPart], 'tour-du-lac.gpx.gz'),
+        new File([(await gzip(gpx(ligne(12, 45.41)))) as BlobPart], 'crete.gz'),
+      ])
+    expect(useAppStore.getState().importErrors).toEqual([])
+    expect(useAppStore.getState().customItineraries.map((i) => i.name)).toEqual([
+      'tour-du-lac',
+      'crete',
+    ])
+  })
+
+  it('un .gz abîmé le dit, et n’empêche pas les autres (#976)', async () => {
+    const abime = new Uint8Array([0x1f, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0x03, 0xff, 0xff])
+    await useAppStore.getState().init()
+    await useAppStore
+      .getState()
+      .importGpxFiles([
+        new File([abime], 'casse.gpx.gz'),
+        new File([gpx(ligne(10))], 'bon.gpx'),
+      ])
+    expect(useAppStore.getState().tracks.map((t) => t.filename)).toEqual(['bon.gpx'])
+    expect(useAppStore.getState().importErrors).toHaveLength(1)
+    expect(useAppStore.getState().importErrors[0]).toMatch(/^casse\.gpx\.gz : .*endommagé/)
+    // Même phrase dans « Mes itinéraires », qui trie ses erreurs par type.
+    await useAppStore.getState().importCustomGpx([new File([abime], 'autre.gpx.gz')])
+    expect(useAppStore.getState().importErrors.at(-1)).toMatch(/^autre\.gpx\.gz : .*endommagé/)
+  })
+
   it('dit clairement qu’une archive ne contient aucune trace', async () => {
     const archive = await buildZip([{ nom: 'profile.csv', contenu: 'x' }])
     await useAppStore.getState().init()
@@ -1992,5 +2037,62 @@ describe('changer de zone oublie les points d’intérêt de l’ancienne (#837)
     expect(useAppStore.getState().zoneKey).toBe('isere')
     expect(useAppStore.getState().poisZone).toEqual([])
     expect(useAppStore.getState().poisZoneTronque).toBe(false)
+  })
+})
+
+/** #1004 : sur un téléphone neuf, on la dépose là où l'on ajoute ses sorties. */
+describe('une sauvegarde déposée parmi les traces', () => {
+  const sauvegarde = (version?: number) => {
+    const texte = serialiserBackup(
+      buildBackup({
+        tracks: [
+          {
+            id: 'ancienne',
+            filename: 'ancienne.gpx',
+            points: ligne(10),
+            date: null,
+            importedAt: '2026-12-01T10:00:00.000Z',
+          },
+        ],
+        customItineraries: [],
+        parcoursDeclares: [],
+        settings: { toleranceMeters: 25, completionPct: 95 },
+        exportedAt: '2026-12-01T10:00:00.000Z',
+      }),
+    )
+    return new File(
+      [version ? texte.replace(/"version":\s*\d+/, `"version":${String(version)}`) : texte],
+      'sauvegarde-sentiers-2026-12-01.json',
+    )
+  }
+
+  it('est restaurée, et les autres fichiers sont importés', async () => {
+    await useAppStore.getState().init()
+    await useAppStore
+      .getState()
+      .importGpxFiles([sauvegarde(), fichierGpx('neuve.gpx', ligne(20))])
+    const etat = useAppStore.getState()
+    expect(etat.tracks.map((t) => t.filename)).toEqual(['ancienne.gpx', 'neuve.gpx'])
+    expect(etat.importErrors).toEqual([])
+    expect(etat.importAvis).toEqual([
+      'sauvegarde-sentiers-2026-12-01.json : sauvegarde de Sentiers. 1 trace ajoutée.',
+    ])
+    // Dit une fois, à l'endroit où l'on regarde.
+    expect(etat.backupMessage).toBeNull()
+  })
+
+  it('l’est aussi depuis « Mes itinéraires »', async () => {
+    await useAppStore.getState().init()
+    await useAppStore.getState().importCustomGpx([sauvegarde()])
+    expect(useAppStore.getState().tracks).toHaveLength(1)
+    expect(useAppStore.getState().importErrors).toEqual([])
+  })
+
+  it('dit pourquoi quand elle ne peut pas l’être', async () => {
+    await useAppStore.getState().init()
+    await useAppStore.getState().importGpxFiles([sauvegarde(999)])
+    expect(useAppStore.getState().importAvis).toEqual([])
+    expect(useAppStore.getState().importErrors).toHaveLength(1)
+    expect(useAppStore.getState().importErrors[0]).toContain('plus récente')
   })
 })

@@ -137,6 +137,28 @@ describe('displayName', () => {
     expect(displayName(itineraire('GR 7', 'Tour du Pilat'))).toBe('GR 7')
   })
 
+  /*
+    Les douze tronçons du GR 70 portent tous la ref « GR 70 » : objectifs,
+    suggestions et exports les donnaient sous le même nom (#912).
+  */
+  it('nomme un tronçon par son parcours et ses villes, dans une phrase aussi', () => {
+    const troncon: Itinerary = {
+      ...itineraire('GR 70', 'Chemin de Stevenson / Part 5'),
+      extremites: { depart: 'Luc', arrivee: 'Langogne' },
+      partieDe: [{ osmRelationId: 7, ref: 'GR 70', name: null, rang: 4 }],
+    }
+    expect(displayName(troncon)).toBe('GR 70 · Luc – Langogne')
+    expect(nomComplet(troncon)).toBe('GR 70 · Luc – Langogne')
+  })
+
+  it('laisse sa ref à un itinéraire entier, villes connues ou pas', () => {
+    const entier: Itinerary = {
+      ...itineraire('GR 7', 'Tour du Pilat'),
+      extremites: { depart: 'Condrieu', arrivee: 'Bourg-Argental' },
+    }
+    expect(displayName(entier)).toBe('GR 7')
+  })
+
   it('se replie sur le nom quand la ref manque', () => {
     expect(displayName(itineraire(null, 'Tour du Pilat'))).toBe('Tour du Pilat')
   })

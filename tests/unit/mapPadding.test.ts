@@ -3,6 +3,8 @@ import {
   margeBasseCadrable,
   margeBassePanneau,
   margeBasseRecouverte,
+  margeHauteCadrable,
+  margeHautePanneau,
   type Rect,
 } from '../../src/lib/mapPadding.ts'
 
@@ -105,6 +107,70 @@ describe('margeBasseCadrable', () => {
     // 48 + 688 + 48 = 784 : une hauteur nulle à cadrer ne se cadre pas.
     expect(margeBasseCadrable(carte, 48, 688)).toBe(0)
     expect(margeBasseCadrable(carte, 48, 687)).toBe(687)
+  })
+})
+
+/*
+  #1033, mesuré le 28/12 à 390 × 844 : la carte commence à 60 px, la légende
+  va de 68 à 139 px sur 322 px de large. Le cadrage ne laissait que 48 px en
+  haut, et la légende en couvre 79.
+*/
+describe('margeHautePanneau', () => {
+  const carte: Rect = { top: 60, bottom: 844, left: 0, right: 390, width: 390 }
+
+  it('compte ce que la légende en bandeau couvre du haut de la carte', () => {
+    const legende = rect({ top: 68, bottom: 139, left: 8, right: 330 })
+    expect(margeHautePanneau(carte, legende)).toBe(79)
+  })
+
+  it('la compte aussi sur un écran de 320 px, où elle n’en barre que 79 %', () => {
+    const etroite: Rect = { top: 60, bottom: 568, left: 0, right: 320, width: 320 }
+    const legende = rect({ top: 68, bottom: 139, left: 8, right: 260 })
+    expect(margeHautePanneau(etroite, legende)).toBe(79)
+  })
+
+  it('ne compte rien pour une légende dans un coin, au bureau', () => {
+    const large: Rect = { top: 64, bottom: 800, left: 390, right: 1280, width: 890 }
+    const legende = rect({ top: 76, bottom: 147, left: 402, right: 568 })
+    expect(margeHautePanneau(large, legende)).toBe(0)
+  })
+
+  it('ne compte rien pile à la moitié de la largeur', () => {
+    const moitie = rect({ top: 68, bottom: 139, left: 0, right: 195 })
+    expect(margeHautePanneau(carte, moitie)).toBe(0)
+  })
+
+  it('rend zéro sans légende, ou sur un cadre dégénéré', () => {
+    expect(margeHautePanneau(carte, null)).toBe(0)
+    expect(margeHautePanneau(rect({}), rect({ bottom: 10, right: 10 }))).toBe(0)
+  })
+})
+
+describe('margeHauteCadrable', () => {
+  const carte: Rect = { top: 60, bottom: 844, left: 0, right: 390, width: 390 }
+
+  it('pose le haut du cadrage sous la légende', () => {
+    // Feuille à mi-hauteur : 405 px couverts en bas, 235 px à cadrer.
+    expect(margeHauteCadrable(carte, 48, 79, 405)).toBe(91)
+  })
+
+  it('garde le bord commun sans légende', () => {
+    expect(margeHauteCadrable(carte, 48, 0, 405)).toBe(48)
+  })
+
+  it('garde le bord commun quand la légende le dépasse à peine', () => {
+    expect(margeHauteCadrable(carte, 48, 30, 405)).toBe(48)
+  })
+
+  it('renonce quand la légende prendrait plus de la moitié de la hauteur', () => {
+    // 784 - 96 - 602 = 86 px à cadrer ; sous la légende il en reste 43, la
+    // moitié juste. Un pixel de plus en bas, et elle prendrait davantage.
+    expect(margeHauteCadrable(carte, 48, 79, 602)).toBe(91)
+    expect(margeHauteCadrable(carte, 48, 79, 603)).toBe(48)
+  })
+
+  it('renonce quand il ne reste rien à cadrer', () => {
+    expect(margeHauteCadrable(carte, 48, 79, 700)).toBe(48)
   })
 })
 

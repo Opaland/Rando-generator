@@ -1,0 +1,85 @@
+# Les extraits de zone que le site sert (#915).
+#
+# Une fois par semaine, la question que chaque visiteur posait à Overpass est
+# posée ici pour tout le monde (`scripts/extraits-de-zone.mjs`), et la réponse
+# part sur la branche `donnees-zones`, que `deploy.yml` joint au site.
+#
+# Un seul commit sur cette branche, remplacé à chaque passage : cent
+# mégaoctets par semaine rendraient l'historique du dépôt intenable. C'est la
+# seule branche que ce flux touche, et il est le seul à y écrire.
+#
+# Le dimanche, 02:37 UTC : hors des heures chargées, et pas en même temps que
+# « Sources publiques » du lundi. Une zone refusée garde son extrait.
+
+name: Extraits de zone
+
+on:
+  schedule:
+    - cron: '37 2 * * 0'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: extraits-de-zone
+  cancel-in-progress: false
+
+jobs:
+  extraire:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # Le script lit la version du cache de zone dans `src/db`, qui importe
+      # `idb` : sans installation, il ne démarre pas.
+      - name: Installer
+        run: npm ci --ignore-scripts
+      - name: Reprendre les extraits précédents
+        id: reprise
+        run: |
+          mkdir -p "$RUNNER_TEMP/zones"
+          set +e
+          git ls-remote --exit-code --heads origin donnees-zones > /dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            git fetch --depth=1 origin donnees-zones
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/zones"
+          elif [ "$code" -ne 2 ]; then
+            echo "Lecture de donnees-zones impossible (code $code)." >&2
+            exit 1
+          fi
+      - name: Interroger Overpass, une zone à la fois
+        # Sa propre limite, sous celle du job : une panne large ne doit pas
+        # emporter les zones déjà obtenues avant qu'elles soient publiées.
+        timeout-minutes: 210
+        run: node scripts/extraits-de-zone.mjs extraire "$RUNNER_TEMP/zones"
+      - name: Remplacer donnees-zones et redéployer
+        # Même si une limite a coupé l'étape d'avant ; jamais si la reprise a
+        # échoué, sinon la branche serait remplacée par moins de zones.
+        if: ${{ !cancelled() && steps.reprise.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEPOT: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          node scripts/extraits-de-zone.mjs publier "$RUNNER_TEMP/zones" "$RUNNER_TEMP/publies"
+          cd "$RUNNER_TEMP/publies"
+          git init -q -b donnees-zones
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config http.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git add -A .
+          git commit -q -m "Extraits de zone du $(date -u +%d/%m)"
+          git push -q --force "$DEPOT" HEAD:donnees-zones
+          gh workflow run deploy.yml --ref main

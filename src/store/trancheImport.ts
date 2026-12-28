@@ -34,6 +34,7 @@
  * choses distinctes.
  */
 
+import { ajouterLesNeufs } from '../core/backup.ts'
 import { GpxError, deniveleParTroncons, trackFingerprint } from '../core/gpx.ts'
 import { FitError } from '../core/fit.ts'
 import { TcxError } from '../core/tcx.ts'
@@ -49,6 +50,7 @@ import {
   lireItineraires,
   parseTraceFile,
 } from './lecture.ts'
+import { tracesDuDepot } from './sauvegardeDeposee.ts'
 import {
   messagePointsHorsLimites,
   messageTropEspacee,
@@ -85,6 +87,7 @@ export interface DoublonEnAttente {
 /** Ce que l'import ajoute à l'état du store. */
 export interface EtatImport {
   importErrors: string[]
+  importAvis: string[] // laissé de côté exprès, pas une erreur (#910)
   importDoublons: DoublonEnAttente[]
   /** Avancement d'un import en cours, `null` au repos. */
   importProgress: { done: number; total: number; filename: string } | null
@@ -93,13 +96,14 @@ export interface EtatImport {
 /**
  * L'import au repos.
  *
- * Trois champs seulement, mais nommés ensemble pour la même raison que
+ * Quatre champs seulement, mais nommés ensemble pour la même raison que
  * `FICHE_FERMEE` : l'état initial du store et la fin de chaque import
  * doivent dire la même chose, et deux listes à garder d'accord finissent
  * toujours par diverger.
  */
 export const IMPORT_AU_REPOS: EtatImport = {
   importErrors: [],
+  importAvis: [],
   importDoublons: [],
   importProgress: null,
 }
@@ -143,8 +147,8 @@ export interface DependancesImport {
   baseOuverte: () => Promise<SentiersDb | null>
   /** Recalcule la complétion après une modification des traces. */
   recompute: () => Promise<void>
-  /** Demande au navigateur de ne pas évincer le stockage (issue #159). */
-  protegerLeStockage: () => Promise<void>
+  /** Restaure une sauvegarde et rend le compte rendu, `null` si refusée. */
+  restaurer: (fichier: File) => Promise<string | null>
   /** « Maintenant, importez les vôtres » : la démonstration s'efface. */
   sortirDeLaDemonstration: () => Promise<void>
   /** Ferme la fiche détail si elle montre l'itinéraire supprimé. */
@@ -191,18 +195,15 @@ export interface ActionsImport {
 export function trancheImport(deps: DependancesImport): ActionsImport {
   return {
     async importGpxFiles(files) {
-      // « Maintenant, importez les vôtres » : la démonstration s'efface au
-      // premier vrai fichier.
-      await deps.sortirDeLaDemonstration()
-      const errors: string[] = []
       const imported: Track[] = []
       const developpement = await developperArchives(
-        [...files],
+        await tracesDuDepot(files, deps),
         (filename, done, total) => {
           deps.set({ importProgress: { done, total, filename } })
         },
       )
-      errors.push(...developpement.erreurs)
+      const errors = [...developpement.erreurs]
+      deps.set((e) => ({ importAvis: [...new Set([...e.importAvis, ...developpement.avis])] }))
       const liste = developpement.fichiers
       const knownFingerprints = new Map(
         deps.etat().tracks.map((t) => [trackFingerprint(t.points), t.filename]),
@@ -308,23 +309,19 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
         }
       }
       await deposerLeResultatDeLImport(deps, imported, errors, (a, etat) => ({
-        tracks: [...etat.tracks, ...a],
+        tracks: ajouterLesNeufs(etat.tracks, a, 0, (t) => t.id), // déjà relues au démarrage (#1014)
       }))
       if (doublons.length > 0) {
         deps.set((state) => ({
           importDoublons: [...state.importDoublons, ...doublons],
         }))
       }
-      if (imported.length > 0) await deps.protegerLeStockage()
     },
 
     async importCustomGpx(files) {
-      // « Maintenant, importez les vôtres » : la démonstration s'efface au
-      // premier vrai fichier.
-      await deps.sortirDeLaDemonstration()
       const errors: string[] = []
       const imported: Itinerary[] = []
-      const liste = [...files]
+      const liste = await tracesDuDepot(files, deps)
       for (const [index, file] of liste.entries()) {
         try {
           deps.set({
@@ -350,7 +347,7 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
             continue
           }
           const nomDeBase = file.name.replace(
-            /\.(gpx|fit|tcx|geojson|json)$/i,
+            /(\.(gpx|fit|tcx|geojson|json))?(\.gz)?$/i,
             '',
           )
           const db = await deps.baseOuverte()
@@ -434,7 +431,7 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
     },
 
     clearImportErrors() {
-      deps.set({ importErrors: [] })
+      deps.set({ importErrors: [], importAvis: [] })
     },
 
     async importerDoublon(id) {

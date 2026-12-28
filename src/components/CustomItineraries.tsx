@@ -68,7 +68,7 @@ export function CustomItineraries() {
   return (
     <details className={styles.section} open>
       <summary className="acc-summary">
-        <h2 id="custom-title" className={styles.title}>
+        <h2 id="custom-title" className="titre-2">
           Mes itinéraires
         </h2>
       </summary>
@@ -113,7 +113,7 @@ export function CustomItineraries() {
       <input
         ref={inputRef}
         type="file"
-        accept=".gpx,.fit,.tcx,.geojson,.json,application/gpx+xml,application/geo+json"
+        accept=".gpx,.fit,.tcx,.gz,.geojson,.json,application/gpx+xml,application/gzip,application/geo+json"
         multiple
         hidden
         data-testid="custom-input"
@@ -127,14 +127,14 @@ export function CustomItineraries() {
       />
 
       {importing && (
-        <p className={styles.importing} role="status" data-testid="custom-importing">
+        <p className={`avis avis-attention ${styles.importing}`} role="status" data-testid="custom-importing">
           Import en cours…
         </p>
       )}
 
       {successMsg && (
         <p
-          className={styles.success}
+          className={`avis avis-neutre ${styles.success}`}
           role="status"
           aria-live="polite"
           data-testid="custom-import-success"

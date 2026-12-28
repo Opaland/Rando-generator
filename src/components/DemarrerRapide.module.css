@@ -6,13 +6,18 @@
   white-space: nowrap;
 }
 
-/* Même palier que LocateButton : le libellé cède la place à l'icône seule
-   une fois la carte étroite — à l'œil seulement. En `display: none`, il
-   quittait aussi l'arbre d'accessibilité, et l'icône étant `aria-hidden`,
-   le bouton n'avait plus de nom : un lecteur d'écran annonçait « bouton »,
-   sans plus (axe `button-name`, WCAG 4.1.2 — sonde du sprint 3, 21/10). */
+/* Même palier que LocateButton : une fois la carte étroite, le libellé cède
+   la place à l'icône — à l'œil seulement. En `display: none`, il quittait
+   aussi l'arbre d'accessibilité, et l'icône étant `aria-hidden`, le bouton
+   n'avait plus de nom (axe `button-name`, WCAG 4.1.2 — sonde du sprint 3,
+   21/10).
+
+   « Démarrer » reste peint tant qu'aucune zone n'est chargée (`.nomme`) :
+   réduit à ▶, c'était l'élément le plus voyant du premier écran, et rien ne
+   disait ce qu'il fait (#738). */
 @media (max-width: 800px) {
-  .bouton span:last-child {
+  .suite,
+  .bouton:not(.nomme) .mot {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -26,5 +31,22 @@
     padding: var(--espace-4);
     min-width: 44px;
     justify-content: center;
+  }
+
+  .bouton.nomme {
+    padding-inline: var(--espace-6);
+  }
+}
+
+/* En gros texte sur un écran étroit, le mot passerait sous « Guide de
+   démarrage », posé à la même hauteur : l'icône seule y revient. */
+@media (max-width: 379px) {
+  :global(:root[data-gros-texte='oui']) .nomme .mot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

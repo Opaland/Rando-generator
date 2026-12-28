@@ -5,7 +5,7 @@ import {
   distanceMeters,
   distanceToSegmentMeters,
 } from './geo.ts'
-import { sampleWay } from './sampling.ts'
+import { metresDe, partFaite, polylineLengthMeters, sampleWay } from './sampling.ts'
 import type {
   CompletionResult,
   Itinerary,
@@ -147,8 +147,11 @@ export function buildSamples(
 
   const samples: Sample[] = []
   for (const [wayId, { coords, itineraryIds }] of byWay) {
-    for (const [lon, lat] of sampleWay(coords, stepMeters)) {
-      samples.push({ lon, lat, wayId, itineraryIds, done: false })
+    const points = sampleWay(coords, stepMeters)
+    // Chacun porte sa part de la longueur du chemin : voir `metresDe`.
+    const metres = points.length > 0 ? polylineLengthMeters(coords) / points.length : 0
+    for (const [lon, lat] of points) {
+      samples.push({ lon, lat, wayId, itineraryIds, done: false, metres })
     }
   }
   return samples
@@ -587,13 +590,16 @@ function emptyStats(): AggregateStats {
 }
 
 function finalizePct(stats: AggregateStats): void {
-  stats.pct =
-    stats.totalMeters === 0 ? 0 : (stats.doneMeters / stats.totalMeters) * 100
+  stats.pct = partFaite(stats.doneMeters, stats.totalMeters)
 }
 
 /**
  * Agrège les échantillons matés en résultats : par itinéraire, globaux
  * (way partagé compté une fois) et par réseau.
+ *
+ * En mètres de chemin, pas en nombre d'échantillons (#971, `metresDe`) :
+ * chaque chemin pèse sa longueur, et le total est la somme des chemins,
+ * celle que la carte, la liste et la fiche annoncent déjà (#966).
  */
 function computeCompletion(
   samples: Sample[],
@@ -621,21 +627,22 @@ function computeCompletion(
   }
 
   for (const sample of samples) {
-    global.totalMeters += stepMeters
-    if (sample.done) global.doneMeters += stepMeters
+    const metres = metresDe(sample, stepMeters)
+    global.totalMeters += metres
+    if (sample.done) global.doneMeters += metres
 
     const seenNetworks = new Set<Network>()
     for (const itineraryId of sample.itineraryIds) {
       const counts = perItinerary.get(itineraryId)
       if (counts) {
-        counts.total += 1
-        if (sample.done) counts.done += 1
+        counts.total += metres
+        if (sample.done) counts.done += metres
       }
       const network = networkOf.get(itineraryId)
       if (network && !seenNetworks.has(network)) {
         seenNetworks.add(network)
-        byNetwork[network].totalMeters += stepMeters
-        if (sample.done) byNetwork[network].doneMeters += stepMeters
+        byNetwork[network].totalMeters += metres
+        if (sample.done) byNetwork[network].doneMeters += metres
       }
     }
   }
@@ -652,9 +659,9 @@ function computeCompletion(
     }
     return {
       itineraryId: itin.osmRelationId,
-      doneMeters: counts.done * stepMeters,
-      totalMeters: counts.total * stepMeters,
-      pct: counts.total === 0 ? 0 : (counts.done / counts.total) * 100,
+      doneMeters: counts.done,
+      totalMeters: counts.total,
+      pct: partFaite(counts.done, counts.total),
       computedAt,
     }
   })

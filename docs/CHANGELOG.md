@@ -14,80 +14,153 @@ Les rubriques :
 - **Bugs corrigés**
 - **Nouveautés — technical enablers** : outillage, CI, tests, dette.
 
-Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
+Chaque PR ajoute sa ligne, avec son numéro : une phrase courte, dans les mots
+de quelqu'un qui randonne, commençant par le sujet (« Sortie : », « Carte : »)
+dans les corrections. L'historique commence au
 23/12 : ce qui précède se lit dans les PR fusionnées.
 
-## Depuis le 23/12
+À chaque release : `X.0.0` pour une refonte ou une rupture (données locales
+comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
+La section « Depuis » prend alors le numéro et la date, et les trois points
+montrés dans l'application sont réécrits (`src/core/version.ts`).
+
+## Depuis la 1.0.0
 
 ### Moteur
 
 #### Nouveautés — features
 
-- Réseau PDIPR des Côtes-d'Armor en fond, avec sa zone (#888).
-- Réseau PDIPR du Finistère en fond, avec sa zone (#902).
-- Réseau PDIPR du Pas-de-Calais en fond, avec sa zone.
-- Le réseau du Département est compté à part : ce que les traces en ont
-  parcouru, en kilomètres, avec la règle d'appariement des itinéraires (#917).
-
-#### Nouveautés — enablers
-
-- Textes de la nuit : le découpage du GR 20 en étapes est écrit par Claude
-  (#901), puis celui de trois parties du GR 70.
+- Chemins du Département sur la carte : Pas-de-Calais, sans ceux qu’il signale anciens, refusés, supprimés ou à créer (#960).
 
 #### Bugs corrigés
 
-- Points d'intérêt : les couchages sont demandés à part (#906).
-- Export Strava : les parcours planifiés du dossier `routes/` ne sont plus
-  importés comme des sorties (#910, première partie).
+- Les pourcentages et les kilomètres parcourus pèsent chaque chemin à sa longueur : ils bougent tous une fois, surtout sur les boucles de moins de 5 km, et un itinéraire peut gagner ou perdre son « bouclé » (#971).
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
+- Sauvegarde : déposée parmi ses sorties, elle est restaurée au lieu d’être refusée (#1004).
+- Hors ligne : un « Emporter » incomplet se relance et ne redemande que ce qui manque ; un appareil plein est annoncé (#1008).
+- Exemple : au téléphone, le bandeau « Démonstration » ne cache plus le chiffre principal (#1025).
+- Mes sorties : à un seul mois, plus de barre pleine largeur qui ne compare rien (#1022).
+- Carte : « Ma position » et « Guide de démarrage » ont le même dessin (#729).
+- Couleurs : le rouge ne désigne plus que le balisage et les dangers ; le témoin d’enregistrement se lit en thème sombre (#732).
 
 #### Nouveautés — technical enablers
 
-_Rien pour l'instant._
+- Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
+- Outillage de construction mis à jour : Vite 8.4.6 (#1068).
+
+## 1.0.0 — 28/12
+
+### Moteur
+
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : Côtes-d'Armor (#888), Finistère (#902), Loire-Atlantique (#1055).
+- Chemins du Département aussi en Maine-et-Loire, Indre-et-Loire, Hérault et Charente (#1063).
+- Les kilomètres déjà parcourus sur ces chemins sont comptés à part (#917).
+
+#### Nouveautés — enablers
+
+- Le GR 20 et trois parties du GR 70 sont découpés en étapes par un texte écrit la nuit (#901).
+
+#### Bugs corrigés
+
+- Les archives compressées s’ouvrent, jusqu’à 64 Mo une fois décompressées (#985).
+- Un fichier `.gpx.gz`, `.fit.gz` ou `.tcx.gz` seul est lu (#976).
+- Export Strava : deux sorties de même nom ne se confondent plus, et les noms en cyrillique ou en japonais sont gardés (#948).
+- Export Strava : les parcours prévus mais jamais faits ne comptent plus (#910).
+- Le total des kilomètres est juste : il était gonflé, jusqu’à 26 % sur certains sentiers ; les pourcentages ne changent pas (#966).
+- Les GR découpés en morceaux, comme le GR 34, le GR 70 ou le GR 5, arrivent entiers (#912).
+- Les petits sentiers sans nom sont regroupés par réseau : l’Isère passe de 5 346 « itinéraires » à 434 (#911).
+- Les lieux où dormir sont cherchés à part des autres points d’intérêt (#906).
+
+#### Nouveautés — technical enablers
+
+- Le tag et la release GitHub sont créés automatiquement (#1064).
+- Un contrôle vérifie que les trois écrans donnent la même longueur (#742).
 
 ### Applicatif
 
 #### Nouveautés — features
 
-- La fiche du GR 20 montre, sous les étapes, un texte écrit la nuit par
-  Claude, seulement si ses nombres s'y retrouvent (#947).
-- Chaque grand pourcentage dit sa portée (#892).
-- Tableau de bord : une ligne « Réseau du Département », hors du pourcentage
-  de la zone ; sur la carte, ce qui en est parcouru est un trait foncé, nommé
-  par la légende (#917).
-- La zone affichée et le compte de la liste sont annoncés aux lecteurs
-  d'écran (#885).
-- Tableau de bord sans sortie : le bouton propose « Ajouter mes sorties »
-  au lieu d'un bilan en image vide (#914).
-- Export Strava : les sorties reprennent le nom donné dans Strava, au lieu
-  de leur numéro de fichier, et ce nom tient sur deux lignes (#910).
-
-#### Nouveautés — enablers
-
-_Rien pour l'instant._
+- Objectifs : l’application dit où partir pour avancer le plus sur un itinéraire choisi (#802).
+- Ce qu’il reste à parcourir s’emporte en GPX (#928).
+- Les zones de la liste s’ouvrent sans attendre les serveurs de cartes (#915).
+- Après un import, l’application dit ce qui a avancé (#769).
+- « Je l’ai déjà fait » se voit dans la liste, et ces kilomètres ne sont plus à parcourir (#994).
+- Un balisage effacé ou un danger se signale via Suricate (#800).
+- L’accueil dit à quoi sert l’application et mène droit à l’import (#914).
+- « Je viens de Strava » explique pas à pas comment récupérer ses sorties (#914).
+- Sans sortie importée, le bouton propose « Ajouter mes sorties » (#914).
+- Un GR en plusieurs tronçons tient sur une ligne, avec son avancement (#912).
+- L’écran reste allumé pendant une sortie, quand le navigateur le permet (#913).
+- Le tableau de bord met en avant la distance totale parcourue (#918).
+- Le tableau de bord compte les chemins du Département, visibles sur la carte (#917).
+- Export Strava : vélo, natation et ski ne sont plus importés, et c’est dit (#910).
+- Export Strava : les sorties gardent leur nom Strava (#910).
+- La fiche du GR 20 décrit ses étapes (#947).
+- « Emporter hors ligne » est l’action principale d’une fiche (#735).
+- Chaque pourcentage dit sur quoi il porte (#892).
+- La zone affichée et le nombre d’itinéraires sont lus par les lecteurs d’écran (#885).
+- Des couleurs plus lisibles, le rouge réservé aux GR (#952, #965).
+- Des titres plus simples et des noms de boucle affichés en entier (#983).
+- Des icônes à la place des émojis dans la barre d’onglets (#943).
+- Sur ordinateur, les onglets sont au-dessus du panneau et la carte prend toute la hauteur (#736).
 
 #### Bugs corrigés
 
-- « Tracer sur la carte » grisé dit pourquoi, au doigt aussi (#763).
-- Le guide de démarrage est un dialogue, pris au clavier (#884), sans liseré
-  de focus parasite (#886).
-- Commandes de carte : noms en français et liseré de focus de l'application
-  (#893).
-- Texte agrandi par le navigateur : onglets entiers, boutons de carte dans la
-  page (#894), icônes effacées quand les onglets passent sur deux rangées
-  (#897).
-- Thème sombre : le texte et la croix des bulles de point d'intérêt se lisent
-  (#896).
-- Crédit de la carte déplié au doigt : le (i) ne recouvre plus le texte (#905).
-- Overpass limité : un long délai se lit en heures, plus en centaines de
-  minutes (#939).
-- Enregistrement : un signal GPS perdu un instant ne met plus la sortie en
-  pause ; seule la localisation refusée l'arrête, et l'alerte s'amène à
-  l'écran (#913).
+- Sortie : toucher « Démarrer » dès l’ouverture n’efface plus la sortie interrompue (#1000).
+- Sortie : une sortie en pause réapparaît dès l’ouverture (#1002).
+- Sortie : « Abandonner » demande confirmation (#999).
+- Sortie : un signal GPS perdu un instant ne met plus en pause (#913).
+- Sortie : l’alerte « sortie non enregistrée » reste affichée (#954).
+- Sortie : sans stockage disponible, l’application le dit, et un bouton sans effet disparaît (#1012).
+- Sortie : un téléphone plein est signalé aussitôt (#1003, #1013).
+- Sortie : le conseil d’exporter une sortie non gardée reste à l’écran (#1013).
+- Sortie : « Pause » et « Reprendre » ressemblent aux autres boutons (#978).
+- Sauvegarde : restaurer répond à l’écran, même en cas d’échec (#1039).
+- Sauvegarde : un échec est signalé (#1007).
+- Données : le navigateur est prié de les conserver dès qu’il y a quelque chose à garder (#1005).
+- Import : un fichier déposé à l’ouverture ne compte plus deux fois (#1014).
+- Hors ligne : sur un réseau muet, l’application s’ouvre au bout de quatre secondes (#1006).
+- Hors ligne : le profil d’une randonnée emportée s’affiche (#1015).
+- Hors ligne : une mise à jour ratée n’empêche plus d’ouvrir l’application (#1001).
+- Hors ligne : le bandeau disparaît quand le réseau finit par répondre (#1015).
+- Carte : les chemins du Département ne disparaissent plus au rechargement (#847).
+- Carte : choisir une zone y mène aussitôt ; si on annule, la carte revient (#774).
+- Carte : la légende correspond à ce qui est dessiné (#857, #930).
+- Carte : « + », « − » et le recentrage visent la partie visible au téléphone (#815).
+- Carte : le chargement d’une zone se voit au téléphone (#848).
+- Carte : l’itinéraire choisi est bien cadré au téléphone (#1036).
+- Carte : « Voir un exemple » montre du parcouru et du restant (#914).
+- Carte : le bouton de départ dit « Démarrer » (#738).
+- Carte : les liens du crédit s’ouvrent à part et n’arrêtent plus la sortie (#864).
+- Carte : le crédit déplié ne cache plus son texte, et le cadrage se reprend quand il se replie (#905, #929).
+- Carte : les boutons sont nommés en français (#893).
+- Recherche : « GR34 » trouve « GR 34 » (#933).
+- Recherche : sans résultat, la liste dit quel critère élargir (#744).
+- Fiche, objectifs et exports : un tronçon de GR porte le nom de ses villes, et la croix du résumé reste à l’écran (#912).
+- Fiche : un nom long ne déborde plus au téléphone (#931).
+- Fiche : « Emporter » est visible à l’ouverture, même en gros texte (#1040).
+- Fiche : le lien du résumé annonce ce qu’on peut faire (#770).
+- Un objectif sur un itinéraire personnel jamais parcouru n’est plus annoncé « bouclé » (#1051).
+- « Tracer sur la carte » grisé dit pourquoi (#763).
+- Texte agrandi : onglets et boutons restent à l’écran (#894, #897).
+- Thème sombre : bulles et logo se lisent (#896, #934).
+- Clavier : le guide de démarrage se prend au clavier (#884, #886).
+- Présentation : liens, sections repliables et commandes harmonisés (#980, #984, #940).
+- Une longue attente des serveurs de cartes se lit en heures (#939).
+- Les annonces nomment l’itinéraire concerné (#932).
+- Les apostrophes des noms de Départements sont les mêmes partout (#889).
 
 #### Nouveautés — technical enablers
 
-- Le coût de chaque appel réel à Claude est conservé (#903).
-- La relecture Claude des PR a son budget et son suivi (#904).
+- Contrôles automatiques plus rapides (#1016) et démarrage de session corrigé (#927, #972).
+- Coût, budget et suivi des relectures par Claude (#903, #904).
 - Ce changelog (#908).
-- Revue stratégique du 26/12, quatre personas de plus, audit design et
-  proposition de direction artistique « Cartouche » avec sa planche (#938).
+- Revue stratégique et audit du design (#935, #938).
+- Système visuel : avis et boutons unifiés et documentés (#945, #950, #973, #975, #992).

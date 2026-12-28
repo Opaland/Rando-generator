@@ -248,17 +248,29 @@
     « choisi » et « GR » se peignaient avec le même jeton de balisage :
     impossible de changer la couleur de l'action sans repeindre le GR.
 
-    Ces jetons valent aujourd'hui le rouge, tous : ce lot ne déplace aucune
-    couleur. Ce qu'il rend possible, c'est de décider de la couleur de
-    l'action en une ligne, ici (#733).
+    Décidé le 26/12 (#733) : tous passent à l'encre, et le rouge est rendu
+    au balisage GR. Le focus garde son jeton à lui, `--couleur-focus`.
 
     `-lisible` est la variante qui se lit en tant que texte, comme pour le
     balisage : elle suit le thème sombre.
   */
-  --action: var(--rouge-balisage);
-  --action-lisible: var(--rouge-balisage-lisible);
-  --selection: var(--rouge-balisage);
-  --selection-lisible: var(--rouge-balisage-lisible);
+  /* Décidé le 26/12 (#733) : l'action est à l'encre, le rouge est rendu au
+     balisage GR. `--sur-action` est le papier, qui s'inverse avec l'encre :
+     13,79:1 en clair, et le bouton reste lisible en thème sombre, où un
+     texte blanc sur une encre claire ne l'aurait pas été. */
+  /* Une sortie s'enregistre : le rouge des témoins d'enregistrement, qui a la
+     valeur du balisage sans dire « GR » (#732). */
+  --enregistrement: var(--rouge-balisage);
+  --action: var(--encre);
+  --sur-action: var(--papier);
+  /* Un texte d'action (lien, bouton-lien, coche) est à l'encre et souligné :
+     la forme le distingue, plus la teinte (WCAG 1.4.1). */
+  --action-lisible: var(--encre);
+  /* Ce qui est choisi ou survolé : l'encre aussi. Sur un aplat de sélection,
+     le texte est au papier, pour la même raison que `--sur-action`. */
+  --selection: var(--encre);
+  --selection-lisible: var(--encre);
+  --sur-selection: var(--papier);
 
   /* Typographie : pas de police distante (les données ne quittent pas le
      navigateur, les requêtes de polices non plus). */
@@ -285,9 +297,9 @@
   --texte-secondaire: 0.85rem; /* second niveau de lecture courant */
   --texte-courant: 0.9rem; /* le plus employé : listes, aides, boutons */
   --texte-corps: 0.9375rem; /* corps de page, égal à celui du body */
-  --texte-titre: 1rem; /* titre de section repliable */
-  --texte-titre-fort: 1.15rem; /* titre marqué, en-tête de panneau */
-  --texte-vedette: 1.35rem; /* ce qu'on doit lire en premier */
+  --texte-titre: 1rem; /* ligne de titre courte, hors des trois rangs */
+  --texte-titre-fort: 1.15rem; /* titre-2 : une section */
+  --texte-vedette: 1.35rem; /* titre-1 : le nom de ce qu'on regarde */
 
   /* Trois tailles d'affichage pour les pourcentages de progression. Trois
      surfaces différentes, trois hiérarchies : la fiche flottante, le
@@ -481,6 +493,46 @@ h3 {
   margin: 0;
 }
 
+/*
+  Trois rangs de titre, et pas un de plus (#730). L'audit du 02/12 en
+  comptait douze, dont trois pour un même « titre de section ».
+
+  - `titre-1` : le nom de ce qu'on regarde — une fiche, le guide ;
+  - `titre-2` : une section du panneau ;
+  - `titre-3` : une rubrique dans une section, une légende de réglage.
+
+  Pas de capitales : à taille égale elles prennent plus de largeur, ce qui
+  compte en gros texte, et un mot y perd la silhouette qui le fait
+  reconnaître. La proposition « Cartouche » en gardait au troisième rang ;
+  décidé autrement le 27/12, au jugement (§2).
+
+  La feuille d'un composant place son titre (marge, élision) ; elle ne redit
+  ni sa taille, ni sa graisse, ni sa couleur — `tests/unit/titres.test.ts`.
+*/
+.titre-1,
+.titre-2,
+.titre-3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--encre);
+}
+
+.titre-1 {
+  font-size: var(--texte-vedette);
+}
+
+.titre-2 {
+  font-size: var(--texte-titre-fort);
+}
+
+.titre-3 {
+  font-size: var(--texte-secondaire);
+  letter-spacing: 0;
+  color: var(--encre-douce);
+}
+
 button {
   font: inherit;
   /* Un bouton n'hérite pas de la couleur du texte : sans cette ligne, le
@@ -637,6 +689,7 @@ a:focus-visible,
 .btn-primary,
 .btn-secondary,
 .btn-sur-sombre,
+.btn-carte,
 .btn-link {
   display: inline-flex;
   align-items: center;
@@ -656,12 +709,14 @@ a:focus-visible,
 .btn-primary {
   background: var(--action);
   border-color: var(--action);
-  color: var(--texte-sur-couleur);
+  color: var(--sur-action);
 }
 
+/* Le survol éclaircit l'aplat d'un cran vers le papier. 82 % est tranché au
+   jugement (§2) : assez pour se voir, pas assez pour passer pour désactivé. */
 .btn-primary:hover:not(:disabled) {
-  background: #a50d26;
-  border-color: #a50d26;
+  background: color-mix(in srgb, var(--action) 82%, var(--papier));
+  border-color: color-mix(in srgb, var(--action) 82%, var(--papier));
 }
 
 .btn-secondary {
@@ -693,6 +748,34 @@ a:focus-visible,
   background: rgba(var(--encre-inverse-rvb), 0.12);
 }
 
+/*
+  Une commande posée sur la carte : « Ma position », « Guide de démarrage ».
+  Chacune avait son dessin, à deux coins de la même carte (#729). L'ombre la
+  détache du fond, la pilule la distingue des boutons de panneau.
+*/
+.btn-carte {
+  gap: var(--espace-4);
+  /* La moitié de la hauteur : une pilule, pas une valeur de l'échelle des
+     rayons. La tokeniser la casserait au premier changement de palier. */
+  border-radius: 22px;
+  border-color: var(--gris-vert-clair);
+  background: var(--papier);
+  color: var(--encre);
+  box-shadow: var(--ombre-flottante);
+}
+
+.btn-carte:hover:not(:disabled) {
+  background: var(--blanc-carte);
+}
+
+/* Le suivi de position en marche : la couleur du point sur la carte. */
+.btn-carte[aria-pressed='true'],
+.btn-carte[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--bleu-position);
+  border-color: var(--bleu-position);
+  color: var(--texte-sur-couleur);
+}
+
 .btn-link {
   background: none;
   border: none;
@@ -702,8 +785,65 @@ a:focus-visible,
   text-decoration: underline;
 }
 
-.btn-link:hover:not(:disabled) {
+/*
+  L'avis : un filet à gauche et un fond, pour ce que l'application a à dire
+  hors du fil du texte — une erreur, une attente, une mise en garde (#728).
+
+  Le motif était recopié dix-neuf fois dans douze feuilles, avec deux jaunes
+  pour le même ton. Il vit ici, et `npm run listes` refuse un filet gauche
+  écrit ailleurs sans être nommé (scripts/jumelles/19-filets.mjs).
+
+  Ne sont posés ici que le filet et le fond — ce qui dit le ton. La marge,
+  le retrait et la taille du texte restent à la feuille qui place l'avis.
+
+  Cinq tons, par ce qu'ils disent :
+  - attention : à savoir avant de continuer, ou en cours ;
+  - erreur : quelque chose a échoué, et bloque ;
+  - neutre : c'est fait, ou c'est une précision ;
+  - discret : inhabituel sans être une panne ;
+  - echec : le discret quand il a vraiment échoué.
+*/
+.avis {
+  border-left: 4px solid var(--avis-bord);
+  background: var(--avis-fond);
+}
+
+.avis-attention {
+  --avis-bord: var(--attention-bord);
+  --avis-fond: var(--attention-fond);
+}
+
+.avis-erreur {
+  --avis-bord: var(--erreur-bord);
+  --avis-fond: var(--erreur-fond);
+}
+
+.avis-neutre {
+  --avis-bord: var(--encre);
+  --avis-fond: var(--gris-vert-clair);
+}
+
+.avis-discret {
+  --avis-bord: var(--encre-douce);
+  --avis-fond: var(--papier);
+}
+
+.avis-echec {
+  --avis-bord: var(--erreur-bord);
+  --avis-fond: var(--papier);
+}
+
+/* Un ton, pas une variante : ce qui détruit se dit à la brique de l'erreur.
+   Les autres liens sont à l'encre, et le rouge du balisage ne veut plus dire
+   « agir » (#733). */
+.btn-link.btn-danger {
   color: var(--danger-texte);
+}
+
+/* Au survol, le trait répond et la teinte ne bouge pas : la brique est
+   réservée à `.btn-danger` (#980). */
+.btn-link:hover:not(:disabled) {
+  text-decoration-thickness: 2px;
 }
 
 /*
@@ -925,6 +1065,19 @@ label:has(> input[type="radio"]) {
   transition: transform 0.15s;
 }
 
+/*
+  La boîte interne d'un `<details>` reprend la grille de sa section (#979).
+
+  Les navigateurs récents placent tout ce qui suit le `<summary>` dans
+  `::details-content`. La section, en grille, n'a alors plus que deux
+  enfants : son `gap` ne séparait que le titre du reste, et le reste se
+  collait. Un navigateur qui ignore ce pseudo-élément ignore la règle.
+*/
+details:has(> .acc-summary)::details-content {
+  display: grid;
+  gap: inherit;
+}
+
 details[open] > .acc-summary::after {
   transform: rotate(180deg);
 }
@@ -1140,7 +1293,7 @@ aside :is(button, label, p, li, h2, h3, span, output) {
   background-attachment: local, local, scroll, scroll;
 }
 
-/* Un grand pourcentage et sa portée sur la même ligne (#737). Sans « de la
+/* Un grand chiffre et sa portée sur la même ligne (#737). Sans « de la
    zone » ou « de cet itinéraire », deux « 0 % » se lisaient comme un seul. */
 .avec-portee {
   display: flex;
@@ -1271,11 +1424,13 @@ aside :is(button, label, p, li, h2, h3, span, output) {
     /* Les deux couleurs qui doivent s'éclaircir, et non s'assombrir. */
     --jaune-pr-lisible: #e5c14e;
     --orange-grp-lisible: #eba063;
-    /* Le rouge d'action : 2,94:1 en balisage sur ce fond, 7,16:1 ici. */
+    /* Le rouge écrit en tant que texte : 2,94:1 en balisage sur ce fond, 7,16:1 ici. */
     --rouge-balisage-lisible: #ff8087;
     /* Le liseré de focus suit : 2,94:1 en balisage, sous le seuil de 3:1
        d'un indicateur non textuel (#748). */
     --couleur-focus: var(--rouge-balisage-lisible);
+    /* 2,94:1 en balisage, sous les 3:1 d'un indicateur (WCAG 1.4.11). */
+    --enregistrement: var(--rouge-balisage-lisible);
     /* Le papier, en composantes, pour les fonds translucides : les panneaux
        qui flottent au-dessus de la carte portent de l'encre, et l'encre
        s'éclaircit ici. Un panneau resté crème les rendrait illisibles —
@@ -1431,6 +1586,8 @@ aside :is(button, label, p, li, h2, h3, span, output) {
   [data-testid='detail-3d-toggle'],
   [data-testid='itinerary-detail-export'],
   [data-testid='emporter-bloc'],
+  [data-testid='detail-signaler'],
+  [data-testid='detail-signaler-mode'],
   /* Ni le constat qui le remplace hors du plan IGN (#593). */
   [data-testid='fond-indisponible'],
   [data-testid='declare-bloc'],

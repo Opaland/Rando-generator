@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { construireDemonstration } from '../../src/core/demonstration.ts'
+import { boucleAMontrer, construireDemonstration } from '../../src/core/demonstration.ts'
 import type { Itinerary } from '../../src/core/types.ts'
 
 /**
@@ -125,5 +125,21 @@ describe('construireDemonstration', () => {
     const sorties = construireDemonstration(beaucoup)
     // Une démonstration, pas un import massif : quelques sorties suffisent.
     expect(sorties.length).toBeLessThanOrEqual(4)
+  })
+})
+
+describe('boucleAMontrer', () => {
+  it('rend la boucle de la sortie inachevée, celle qui a du parcouru et du restant', () => {
+    const boucles = [boucle(9, 40), boucle(2, 60, 0.1), boucle(5, 50, 0.2), boucle(7, 30, 0.3)]
+    const montree = boucleAMontrer(boucles)
+    const sortie = construireDemonstration(boucles).find(
+      (s) => s.itineraire === montree?.osmRelationId,
+    )
+    expect(montree?.osmRelationId).toBe(7)
+    expect(sortie?.points.length).toBeLessThan(30)
+  })
+
+  it('ne rend rien quand la démonstration n’a pas de quoi se faire', () => {
+    expect(boucleAMontrer([boucle(1, 40)])).toBeNull()
   })
 })

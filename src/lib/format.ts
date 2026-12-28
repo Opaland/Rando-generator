@@ -25,8 +25,8 @@ export function formatPct(pct: number): string {
   // La tolérance n'arrondit rien : elle absorbe l'erreur flottante.
   // `57 / 100 * 100` vaut 56,99999999999999 — tronqué sans elle, « 56,9 % »
   // (trouvé à la revue du 20/10, 512 paires sur les totaux jusqu'à 2 000).
-  // Un millionième de point est très en deçà du plus petit écart réel entre
-  // deux pourcentages d'échantillons, qui est de 100 / total.
+  // Un millionième de point : 3 cm sur un GR de 3 000 km, bien en deçà de ce
+  // que vaut un seul échantillon.
   return `${pctFormat.format(Math.floor(pct * 10 + 1e-6) / 10)} %`
 }
 
@@ -146,9 +146,23 @@ export function importProgressLabel(progress: {
     : `Lecture de ${progress.filename}…`
 }
 
-/** Nom affiché d'un itinéraire : ref OSM, sinon nom, sinon id. */
-export function displayName(itin: Itinerary): string {
-  return itin.ref ?? itin.name ?? `Itinéraire ${itin.osmRelationId}`
+type Nommable = Pick<
+  Itinerary,
+  'osmRelationId' | 'ref' | 'name' | 'extremites' | 'partieDe'
+>
+
+/**
+ * « GR 70 · Luc – Langogne », pour un tronçon qui porte la ref de son
+ * parcours : les douze du GR 70 s'appelleraient sinon tous « GR 70 » (#912).
+ */
+function nomDeTroncon({ ref, extremites, partieDe }: Nommable): string | null {
+  if (!ref || !extremites || !partieDe?.length) return null
+  return `${ref} · ${extremites.depart} – ${extremites.arrivee}`
+}
+
+/** Nom affiché d'un itinéraire : tronçon et ses villes, sinon ref, nom, id. */
+export function displayName(itin: Nommable): string {
+  return nomDeTroncon(itin) ?? itin.ref ?? itin.name ?? `Itinéraire ${itin.osmRelationId}`
 }
 
 /**
@@ -162,7 +176,9 @@ export function displayName(itin: Itinerary): string {
  * Le numéro n'est pas répété quand le nom le porte déjà, en mot entier —
  * « GR 7 — Vosges-Pyrénées » —, casse et accents à part.
  */
-export function nomComplet(itin: Pick<Itinerary, 'osmRelationId' | 'ref' | 'name'>): string {
+export function nomComplet(itin: Nommable): string {
+  const troncon = nomDeTroncon(itin)
+  if (troncon) return troncon
   const { ref, name } = itin
   if (!ref || !name) return ref ?? name ?? `Itinéraire ${itin.osmRelationId}`
   const mots = (texte: string) => pourChercher(texte).split(/[^\p{L}\p{N}]+/u).filter(Boolean)

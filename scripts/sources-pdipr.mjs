@@ -243,6 +243,49 @@ export const SOURCES_PDIPR = {
     nom: "Finistère",
   },
   /*
+    La Loire-Atlantique, le 27/12 : l'export GeoJSON du portail du
+    Département (WGS84), Licence Ouverte 2.0 (`license_url` de la fiche,
+    `lov2` sur data.gouv.fr).
+  */
+  "loire-atlantique": {
+    url:
+      "https://data.loire-atlantique.fr/api/explore/v2.1/catalog/datasets/" +
+      "224400028_itineraires-de-promenade-et-de-randonnee-en-loire-atlantique-pdipr/exports/geojson",
+    source: "Département de Loire-Atlantique — PDIPR, Licence Ouverte 2.0",
+    nom: "Loire-Atlantique",
+  },
+  "charente": {
+    url:
+      "https://services8.arcgis.com/Mu477K6amNa9Pa6f/arcgis/rest/services/v_pipr_circuit/FeatureServer/3/query" +
+      "?where=1%3D1&outFields=fid&outSR=4326&f=geojson&resultRecordCount=1000",
+    source: "Département de la Charente - 22/12/2026 — boucles de randonnée, Licence Ouverte 2.0",
+    nom: "Charente",
+  },
+  "herault": {
+    url:
+      "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets/pdipr_circuits/exports/geojson",
+    source: "Département de l'Hérault (Hérault Data) - 02/12/2026 — circuits PDIPR, Licence Ouverte 2.0",
+    nom: "Hérault",
+  },
+  "indre-et-loire": {
+    urls: Array.from(
+      { length: 11 },
+      (_, page) =>
+        "https://services-eu1.arcgis.com/pN4r55LW9lt5IhRc/arcgis/rest/services/Les_chemins_inscrits_au_PDIPR_/FeatureServer/0/query" +
+        "?where=1%3D1&outFields=declass,commentair&outSR=4326&orderByFields=FID&f=geojson" +
+        `&resultRecordCount=2000&resultOffset=${page * 2000}`,
+    ),
+    source: "Département d'Indre-et-Loire - 04/05/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0",
+    nom: "Indre-et-Loire",
+  },
+  "maine-et-loire": {
+    url:
+      "https://data.maine-et-loire.fr/api/explore/v2.1/catalog/datasets/" +
+      "224900019_troncons-ditinerance-touristique-en-maine-et-loire/exports/geojson",
+    source: "Département de Maine-et-Loire - 08/06/2023 — tronçons inscrits au PDIPR, Licence Ouverte 2.0",
+    nom: "Maine-et-Loire",
+  },
+  /*
     Le Pas-de-Calais, le 26/12 : la copie publiée par Madada sur data.gouv.fr
     (`pdiprpasdecalais.zip`, shapefile Lambert-93, `fr-lo`), acceptée par
     Cédric le 08/12. Comme l'Allier : on ouvre le zip, le `.shp` se donne sur
@@ -250,6 +293,9 @@ export const SOURCES_PDIPR = {
   */
   "pas-de-calais": {
     shapefile: "Lambert-93",
+    // Les tronçons que le Département signale dans ce champ ne sont pas
+    // embarqués (#960, décision de Cédric).
+    champ: "OBSERVATIO",
     source: "Département du Pas-de-Calais — PDIPR (copie Madada 2021, data.gouv.fr), Licence Ouverte 1.0",
     nom: "Pas-de-Calais",
   },
@@ -312,11 +358,18 @@ export async function exportBrut(zone, chemin) {
   const { shapefile } = SOURCES_PDIPR[zone];
   const adresses = adressesDe(zone);
   if (adresses.length > 0) {
+    const { pageTronquee } = await import("../src/core/pdipr.ts");
     const features = [];
+    let derniere = 0;
     for (const adresse of adresses) {
       const reponse = await fetch(adresse);
       if (!reponse.ok) throw new Error(`${adresse} → HTTP ${reponse.status}`);
-      features.push(...(await lireReponse(zone, await reponse.text())).features);
+      const page = (await lireReponse(zone, await reponse.text())).features;
+      derniere = page.length;
+      features.push(...page);
+    }
+    if (pageTronquee(adresses[adresses.length - 1], derniere)) {
+      throw new Error(`${zone} : la dernière page est pleine (${String(derniere)}), ajouter une page`);
     }
     return { type: "FeatureCollection", features };
   }
@@ -329,10 +382,25 @@ export async function exportBrut(zone, chemin) {
   const { lignesDuShapefile } = await import("../src/core/shapefile.ts");
   const { lambert93VersWgs84 } = await import("../src/core/lambert93.ts");
   const octets = readFileSync(chemin);
-  const lignes = lignesDuShapefile(
-    octets.buffer.slice(octets.byteOffset, octets.byteOffset + octets.byteLength),
+  const tampon = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+  // Quand un champ décide quoi embarquer (#960), la règle du jeu
+  // (`retenir`, `core/pdipr.ts`) se joue ici : après, les attributs sont perdus.
+  let garder;
+  const { champ } = SOURCES_PDIPR[zone];
+  if (champ) {
+    const { colonneDuDbf } = await import("../src/core/dbf.ts");
+    const { jeuPdiprPour } = await import("../src/core/pdipr.ts");
+    const { retenir } = jeuPdiprPour(zone);
+    const valeurs = colonneDuDbf(tampon(readFileSync(chemin.replace(/\.shp$/i, ".dbf"))), champ);
+    garder = (i) => retenir({ [champ]: valeurs[i] });
+  }
+  const lignes = lignesDuShapefile(tampon(octets), garder);
+  const collection = collectionDeLignes(
+    lignes.map((ligne) => ligne.map(([x, y]) => lambert93VersWgs84(x, y))),
   );
-  return collectionDeLignes(lignes.map((ligne) => ligne.map(([x, y]) => lambert93VersWgs84(x, y))));
+  // La préparation rejoue `retenir` sur ces objets : ils portent ce qu'il lit.
+  if (champ) collection.features.forEach((f) => (f.properties = { [champ]: "" }));
+  return collection;
 }
 
 /** La zone demandée sur la ligne de commande, ou une erreur qui dit les connues. */

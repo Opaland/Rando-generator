@@ -227,10 +227,43 @@ export async function readZipEntry(
   }
 
   // Les archives Strava contiennent des `.gpx.gz` : le ZIP les stocke tels
-  // quels, la compression est à l'intérieur.
-  return entry.name.toLowerCase().endsWith('.gz')
+  // quels, la compression est à l'intérieur. Reconnue au contenu, comme pour
+  // un fichier déposé seul (#985).
+  return enGzip(contenu)
     ? decompresser(contenu, 'gzip', tailleMax, entry.name)
     : contenu
+}
+
+/** Un flux gzip se reconnaît à ses deux premiers octets (RFC 1952, §2.3.1). */
+export function looksLikeGzip(buffer: ArrayBuffer): boolean {
+  return enGzip(new Uint8Array(buffer, 0, Math.min(2, buffer.byteLength)))
+}
+
+function enGzip(octets: Uint8Array): boolean {
+  return octets[0] === 0x1f && octets[1] === 0x8b
+}
+
+/**
+ * Le contenu d'un `.gz` déposé seul (#976) : le même décompresseur et le même
+ * plafond que pour un `.gpx.gz` rangé dans une archive.
+ */
+export async function ouvrirUnGzip(
+  buffer: ArrayBuffer,
+  nom: string,
+  options: LectureOptions = {},
+): Promise<Uint8Array> {
+  try {
+    return await decompresser(
+      new Uint8Array(buffer),
+      'gzip',
+      options.tailleMax ?? TAILLE_MAX_ENTREE,
+      nom,
+    )
+  } catch (error) {
+    // Un manque de mémoire n'est pas un fichier abîmé.
+    if (error instanceof ZipError || error instanceof RangeError) throw error
+    throw new ZipError('Ce fichier compressé (.gz) est endommagé ou incomplet.')
+  }
 }
 
 const EXTENSIONS_TRACE = ['.gpx', '.fit', '.tcx', '.gpx.gz', '.tcx.gz', '.fit.gz']

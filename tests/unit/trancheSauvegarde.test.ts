@@ -119,7 +119,7 @@ function banc(
   etat: LectureSauvegarde = etatInitial(),
   base: ReturnType<typeof baseFactice>['base'] | null = null,
 ) {
-  type Suivi = LectureSauvegarde & { backupMessage?: string | null }
+  type Suivi = LectureSauvegarde & { backupMessage?: string | null; sauvegardeErreur?: string | null }
   const journal: string[] = []
   const telechargements: { nom: string; contenu: Blob }[] = []
   const ecrits: Parameters<DependancesSauvegarde['set']>[0][] = []
@@ -203,6 +203,33 @@ describe('exporterSauvegarde', () => {
     expect(telechargements[0]?.contenu.type).toBe('application/gzip')
   })
 
+  it('dit qu’aucun fichier n’est parti, puis l’oublie quand ça marche', async () => {
+    // Trop de points pour une seule chaîne, mémoire qui cède : l'échec
+    // remontait dans le vide, et le bouton redevenait cliquable (#1007).
+    const { deps, etat } = banc()
+    const telecharger = deps.telecharger
+    deps.telecharger = () => {
+      throw new RangeError('Invalid string length')
+    }
+    await trancheSauvegarde(deps).exporterSauvegarde()
+    expect(etat().sauvegardeErreur).toContain('aucun fichier n’a été enregistré')
+    // Le texte du moteur n'aide personne.
+    expect(etat().sauvegardeErreur).not.toContain('string length')
+
+    deps.telecharger = telecharger
+    await trancheSauvegarde(deps).exporterSauvegarde()
+    expect(etat().sauvegardeErreur).toBeNull()
+  })
+
+  it('dit aussi sous « Sauvegarde » qu’un fichier ne se lit pas (#1039)', async () => {
+    const { deps, etat, erreurs } = banc()
+    await trancheSauvegarde(deps).importerSauvegarde(
+      new File(['pas une sauvegarde'], 'abime.json.gz'),
+    )
+    expect(etat().sauvegardeErreur).toContain('abime.json.gz')
+    expect(erreurs).toEqual([etat().sauvegardeErreur])
+  })
+
   it('sort de la démonstration avant de lire quoi que ce soit', async () => {
     /*
       L'ordre est le test. Exporter en démonstration rapporterait des sorties
@@ -261,7 +288,10 @@ describe('importerSauvegarde', () => {
     expect(erreurs).toHaveLength(1)
     expect(erreurs[0]).toContain('oups.gz')
     // Et rien n'a été écrit : un fichier illisible ne touche pas aux données.
-    expect(ecrits).toHaveLength(0)
+    const cles = ecrits.flatMap((e) => Object.keys(e))
+    expect(cles).not.toContain('tracks')
+    expect(cles).not.toContain('customItineraries')
+    expect(cles).not.toContain('parcoursDeclares')
   })
 
   it('ajoute ce qui manque sans toucher à ce qui est là', async () => {

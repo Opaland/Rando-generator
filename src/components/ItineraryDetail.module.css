@@ -148,11 +148,11 @@
   min-width: 0;
 }
 
+/* Jamais coupé : c'est le seul endroit où le nom s'écrit en entier. Il l'était
+   à deux lignes, puis trois ; un tronçon nommé par ses deux villes en demande
+   cinq dans une police large, et la ville d'arrivée disparaissait (#912). */
 .name {
-  font-size: var(--texte-titre-fort);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .sub {
@@ -166,24 +166,6 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.view3d,
-.view3dActive {
-  flex: none;
-  border: 1px solid var(--encre);
-  border-radius: var(--rayon-md);
-  padding: var(--espace-5) var(--espace-6);
-  min-height: 44px;
-  background: var(--blanc-carte);
-  color: var(--encre);
-  font-size: var(--texte-secondaire);
-  font-weight: 600;
-}
-
-.view3dActive {
-  background: var(--panneau-inverse);
-  color: var(--encre-inverse);
 }
 
 .stats {
@@ -214,10 +196,6 @@
 }
 
 .sectionTitle {
-  font-size: var(--texte-secondaire);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--encre-douce);
   margin: 0;
 }
 
@@ -299,8 +277,6 @@
 .poiCaveat {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  border-left: 4px solid var(--jaune-pr);
-  background: var(--attention-fond);
   font-size: var(--texte-appui);
 }
 

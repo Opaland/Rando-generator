@@ -243,9 +243,20 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
     « Bretagne ») ;
   - **Finistère** — **livré le 26/12**, en réseau de fond (les itinéraires
     inscrits par le Département), avec sa zone (groupe « Bretagne ») ;
-  - **Pas-de-Calais** — **livré le 27/12**, en réseau de fond (copie 2021
-    du jeu du Département publiée par Madada), avec sa zone (groupe
-    « Hauts-de-France ») ;
+  - **Loire-Atlantique** — **livrée le 28/12**, en réseau de fond (les
+    itinéraires inscrits par le Département), avec sa zone (groupe « Pays de
+    la Loire ») ;
+  - **Charente** — **livrée le 28/12**, en réseau de fond (les boucles publiées
+    par le Département), avec sa zone (groupe « Nouvelle-Aquitaine ») ;
+  - **Hérault** — **livré le 28/12**, en réseau de fond (les itinéraires publiés
+    par le Département), avec sa zone (groupe « Occitanie ») ;
+  - **Indre-et-Loire** — **livrée le 28/12**, en réseau de fond (les chemins
+    inscrits au plan), avec sa zone (groupe « Centre-Val de Loire ») ;
+  - **Maine-et-Loire** — **livré le 28/12**, en réseau de fond (les tronçons
+    inscrits au plan), avec sa zone (groupe « Pays de la Loire ») ;
+  - **Pas-de-Calais** — **livré le 28/12**, en réseau de fond (copie 2021 du
+    jeu du Département publiée par Madada, sans les tronçons qu'il signale),
+    avec sa zone (groupe « Hauts-de-France ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

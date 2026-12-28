@@ -8,12 +8,18 @@ import { useDeborde } from '../lib/deborde.ts'
 import {
   formatDenivele,
   displayName,
+  nomComplet,
   formatAnciennete,
   formatKm,
   formatPct,
 } from '../lib/format.ts'
 import { POI_OVERNIGHT } from '../lib/poiDisplay.ts'
 import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
+import {
+  estUnReseauDeSentiers,
+  seSignale,
+  PHRASE_RESEAU_DE_SENTIERS,
+} from '../core/network.ts'
 import { decrireBalisage } from '../core/balisage.ts'
 import { BalisePeinte } from './BalisePeinte.tsx'
 import { partsDeRevetement } from '../core/revetement.ts'
@@ -30,16 +36,9 @@ import { mentionPoisEmportes } from '../core/poisEmportes.ts'
 import { assessItinerary } from '../core/dataQuality.ts'
 import { recouvrementAvecTronc } from '../core/variantes.ts'
 import { lienOpenStreetMap } from '../core/lienOsm.ts'
-import {
-  attributionDe,
-  buildGpxDocument,
-  gpxFilename,
-  mentionDeSource,
-} from '../core/gpxExport.ts'
-import { downloadTextFile } from '../lib/download.ts'
-import { BoutonEmporter } from './BoutonEmporter.tsx'
-import { BoutonObjectif } from './BoutonObjectif.tsx'
-import { DeclarerParcouru } from './DeclarerParcouru.tsx'
+import { mentionDeSource } from '../core/gpxExport.ts'
+import { ActionsDeLaFiche } from './ActionsDeLaFiche.tsx'
+import { SignalerUnProbleme } from './SignalerUnProbleme.tsx'
 import { EtapesDeLItineraire } from './EtapesDeLItineraire.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import { PoiSection } from './PoiSection.tsx'
@@ -91,10 +90,8 @@ export function ItineraryDetail() {
   const poisLoading = useAppStore((s) => s.poisLoading)
   const poisSource = useAppStore((s) => s.poisSource)
   const poisRecuperesLe = useAppStore((s) => s.poisRecuperesLe)
-  const view3D = useAppStore((s) => s.view3D)
   const userPosition = useAppStore((s) => s.userPosition)
   const closeItineraryDetail = useAppStore((s) => s.closeItineraryDetail)
-  const toggleView3D = useAppStore((s) => s.toggleView3D)
   const focusOn = useAppStore((s) => s.focusOn)
 
   // Le focus entre dans la fiche et revient d'où il venait (#568).
@@ -187,6 +184,7 @@ export function ItineraryDetail() {
     Le découpage est fait une fois ici et passé aux trois consommateurs : le
     cumul, la pente et la courbe doivent couper aux mêmes endroits.
   */
+  const reseau = estUnReseauDeSentiers(itin)
   const interruptions = interruptionsDuTrace(itin)
   const troncons = elevationProfile
     ? tronconsContinus(elevationProfile, interruptions)
@@ -268,7 +266,7 @@ export function ItineraryDetail() {
             {NETWORK_BADGES[itin.network]}
           </span>
           <div className={styles.titleBlock}>
-            <h3 className={styles.name}>{displayName(itin)}</h3>
+            <h3 className={`titre-1 ${styles.name}`}>{displayName(itin)}</h3>
             {itin.ref && itin.name && <p className={styles.sub}>{itin.name}</p>}
             {/*
               Ce qui est peint sur l'arbre (#286).
@@ -312,15 +310,6 @@ export function ItineraryDetail() {
             ×
           </button>
         </div>
-        <button
-          type="button"
-          className={view3D ? styles.view3dActive : styles.view3d}
-          aria-pressed={view3D}
-          data-testid="detail-3d-toggle"
-          onClick={toggleView3D}
-        >
-          {view3D ? 'Remettre à plat' : 'Incliner la carte'}
-        </button>
       </header>
 
       <div className={styles.stats}>
@@ -341,6 +330,12 @@ export function ItineraryDetail() {
           {formatKm(done)} parcourus · {formatKm(Math.max(0, total - done))}{' '}
           restants
         </p>
+        {/* Avant le jalon et l'effort, qui les cachaient en gros texte (#1040). */}
+        <ActionsDeLaFiche
+          itin={itin}
+          itineraryId={detailItineraryId}
+          reseau={reseau}
+        />
         <p className={styles.km} data-testid="itinerary-detail-milestone">
           {phraseDeJalon(pct, total, seuilBoucle)}
         </p>
@@ -357,66 +352,12 @@ export function ItineraryDetail() {
             {mentionDeSource(itin)}
           </p>
         )}
-        <p className={styles.effort} data-testid="detail-effort">
-          {libelleEffort(itineraryFacts(itin))}
+        <p className={styles.effort} data-testid={reseau ? 'detail-reseau' : 'detail-effort'}>
+          {reseau ? PHRASE_RESEAU_DE_SENTIERS : libelleEffort(itineraryFacts(itin))}
         </p>
-        <button
-          type="button"
-          className="btn-secondary"
-          data-testid="itinerary-detail-export"
-          onClick={() => {
-            const label = displayName(itin)
-            downloadTextFile(
-              gpxFilename(label),
-              buildGpxDocument({
-                name: label,
-                coords: itineraryCoords(itin),
-                attribution: attributionDe(itin),
-                createdAt: new Date().toISOString(),
-              }),
-            )
-          }}
-        >
-          Exporter en GPX
-        </button>
-        <BoutonObjectif
-          itineraryId={detailItineraryId}
-          testId="itinerary-detail-objectif"
-        />
-        {/*
-          La feuille d'impression existait depuis le 28/08 et rien ne le
-          disait : `grep -i imprim` sur les sources, le README et le PRD ne
-          rendait que le CSS (issue #369). Une fonction qu'on ne découvre
-          qu'en devinant Ctrl+P n'est pas une fonction livrée — et c'est
-          Jeanine, 76 ans, qui n'a jamais eu de smartphone, que celle-ci
-          servait en premier.
-
-          `window.print()` et rien de plus : la mise en page est entièrement
-          dans le bloc `@media print` de `src/index.css`.
-        */}
-        <button
-          type="button"
-          className="btn-secondary"
-          data-testid="itinerary-detail-imprimer"
-          onClick={() => {
-            window.print()
-          }}
-        >
-          Imprimer cette fiche
-        </button>
-        {/* `key` : changer d'itinéraire remonte le bouton, ce qui recalcule
-            son corridor et oublie le téléchargement précédent. */}
-        <BoutonEmporter
-          key={detailItineraryId}
-          coords={itineraryCoords(itin)}
-          itineraryId={detailItineraryId}
-        />
-        {/* Issue #158 : sans trace GPX, « je l'ai fait » n'existait pas. */}
-        <DeclarerParcouru
-          key={`declare-${String(detailItineraryId)}`}
-          itineraryId={detailItineraryId}
-        />
       </div>
+
+      {seSignale(itin) && <SignalerUnProbleme sentier={nomComplet(itin)} />}
 
       {itin.details && (
         <section
@@ -424,7 +365,7 @@ export function ItineraryDetail() {
           aria-labelledby="local-title"
           data-testid="detail-local-info"
         >
-          <h4 id="local-title" className={styles.sectionTitle}>
+          <h4 id="local-title" className={`titre-3 ${styles.sectionTitle}`}>
             Infos pratiques
           </h4>
           <p className={styles.localMeta}>
@@ -499,7 +440,7 @@ export function ItineraryDetail() {
 
       {partsTerrain.length > 0 && (
         <section className={styles.section} data-testid="detail-sol">
-          <h4 className={styles.sectionTitle}>Sous les pieds</h4>
+          <h4 className={`titre-3 ${styles.sectionTitle}`}>Sous les pieds</h4>
           {solDecritParLaSource ? (
             <>
               <ul className={styles.quality}>
@@ -542,7 +483,7 @@ export function ItineraryDetail() {
 
       {(qualite.warnings.length > 0 || itin.osmUpdatedAt || recouvrement) && (
         <section className={styles.section} data-testid="detail-quality">
-          <h4 className={styles.sectionTitle}>Qualité de la donnée</h4>
+          <h4 className={`titre-3 ${styles.sectionTitle}`}>Qualité de la donnée</h4>
           <ul className={styles.quality}>
             {qualite.warnings.map((avertissement) => (
               <li key={avertissement}>{avertissement}</li>
@@ -599,92 +540,97 @@ export function ItineraryDetail() {
         </section>
       )}
 
-      <EtapesDeLItineraire
-        itin={itin}
-        samples={relevantMatching?.samples ?? []}
-        poisBruts={poisBruts}
-        poisLoading={poisLoading}
-        poisSource={poisSource}
-      />
+      {/* Ni étapes, ni profil, ni « le long du chemin » pour un réseau (#911). */}
+      {!reseau && (
+        <>
+        <EtapesDeLItineraire
+          itin={itin}
+          samples={relevantMatching?.samples ?? []}
+          poisBruts={poisBruts}
+          poisLoading={poisLoading}
+          poisSource={poisSource}
+        />
 
-      <section className={styles.section} aria-labelledby="elevation-title">
-        <h4 id="elevation-title" className={styles.sectionTitle}>
-          Profil altimétrique
-        </h4>
-        {elevationLoading && (
-          <p className={styles.hint} role="status">
-            Calcul du relief…
-          </p>
-        )}
-        {elevationError && (
-          <p className={styles.hint} role="status">
-            {elevationError}
-          </p>
-        )}
-        {/*
-          Le service a répondu — ce n'est pas `elevationError` — mais aucun
-          point n'a d'altitude exploitable : `statsCumulees` rend alors
-          `null` (#355, #505). Sans ce message, la section restait muette,
-          ce qui se lit comme un chargement resté bloqué et non comme une
-          absence de donnée — le cas mesuré le 11/09 pour la
-          Nouvelle-Calédonie, hors de la couverture du modèle de terrain de
-          l'IGN.
-        */}
-        {elevationProfile && !stats && (
-          <p
-            className={styles.hint}
-            role="status"
-            data-testid="elevation-indisponible"
-          >
-            Relief indisponible ici : le modèle numérique de terrain de
-            l’IGN ne couvre pas cette zone.
-          </p>
-        )}
-        {elevationProfile && stats && (
-          <>
-            {/* `key` : changer d'itinéraire remet à zéro le zoom et le
-                curseur du profil, sans effet de synchronisation. */}
-            <ElevationChart
-              key={detailItineraryId}
-              profile={elevationProfile}
-              /*
-                Pas de bandes de revêtement quand la source ne décrit pas le
-                sol (issue #317) : elles seraient toutes « inconnu », et leur
-                légende annoncerait « Relevé dans OpenStreetMap : 0 % » sur un
-                itinéraire dont OSM n'a jamais eu connaissance. La section
-                « Sous les pieds » le dit déjà, une fois, en toutes lettres.
-              */
-              bandes={solDecritParLaSource ? bandes : []}
-              interruptions={interruptions}
-            />
-            <p className={styles.elevationStats}>
-              {formatDenivele(stats.gain)} · {formatDenivele(stats.loss, '−')} ·{' '}
-              {Math.round(stats.min)}–{Math.round(stats.max)} m
+        <section className={styles.section} aria-labelledby="elevation-title">
+          <h4 id="elevation-title" className={`titre-3 ${styles.sectionTitle}`}>
+            Profil altimétrique
+          </h4>
+          {elevationLoading && (
+            <p className={styles.hint} role="status">
+              Calcul du relief…
             </p>
-            {pente && (
-              <p className={styles.pente} data-testid="pente-max">
-                <strong>Pente</strong> : {pente}
+          )}
+          {elevationError && (
+            <p className={styles.hint} role="status">
+              {elevationError}
+            </p>
+          )}
+          {/*
+            Le service a répondu — ce n'est pas `elevationError` — mais aucun
+            point n'a d'altitude exploitable : `statsCumulees` rend alors
+            `null` (#355, #505). Sans ce message, la section restait muette,
+            ce qui se lit comme un chargement resté bloqué et non comme une
+            absence de donnée — le cas mesuré le 11/09 pour la
+            Nouvelle-Calédonie, hors de la couverture du modèle de terrain de
+            l'IGN.
+          */}
+          {elevationProfile && !stats && (
+            <p
+              className={styles.hint}
+              role="status"
+              data-testid="elevation-indisponible"
+            >
+              Relief indisponible ici : le modèle numérique de terrain de
+              l’IGN ne couvre pas cette zone.
+            </p>
+          )}
+          {elevationProfile && stats && (
+            <>
+              {/* `key` : changer d'itinéraire remet à zéro le zoom et le
+                  curseur du profil, sans effet de synchronisation. */}
+              <ElevationChart
+                key={detailItineraryId}
+                profile={elevationProfile}
+                /*
+                  Pas de bandes de revêtement quand la source ne décrit pas le
+                  sol (issue #317) : elles seraient toutes « inconnu », et leur
+                  légende annoncerait « Relevé dans OpenStreetMap : 0 % » sur un
+                  itinéraire dont OSM n'a jamais eu connaissance. La section
+                  « Sous les pieds » le dit déjà, une fois, en toutes lettres.
+                */
+                bandes={solDecritParLaSource ? bandes : []}
+                interruptions={interruptions}
+              />
+              <p className={styles.elevationStats}>
+                {formatDenivele(stats.gain)} · {formatDenivele(stats.loss, '−')} ·{' '}
+                {Math.round(stats.min)}–{Math.round(stats.max)} m
               </p>
-            )}
-          </>
-        )}
-      </section>
+              {pente && (
+                <p className={styles.pente} data-testid="pente-max">
+                  <strong>Pente</strong> : {pente}
+                </p>
+              )}
+            </>
+          )}
+        </section>
 
-      <PoiSection
-        poisLoading={poisLoading}
-        mentionEmport={mentionEmport}
-        pois={pois}
-        poisSource={poisSource}
-        poisEcartes={poisEcartes}
-        poisAffiches={poisAffiches}
-        poisReplies={poisReplies}
-        poisDeplies={poisDeplies}
-        hasSleepingSpot={hasSleepingSpot}
-        onFocusPoi={focusOn}
-        onDeplierPois={() => {
-          setFicheDepliee(itin.osmRelationId)
-        }}
-      />
+        <PoiSection
+          poisLoading={poisLoading}
+          mentionEmport={mentionEmport}
+          pois={pois}
+          poisSource={poisSource}
+          poisEcartes={poisEcartes}
+          poisAffiches={poisAffiches}
+          poisReplies={poisReplies}
+          poisDeplies={poisDeplies}
+          hasSleepingSpot={hasSleepingSpot}
+          onFocusPoi={focusOn}
+          onDeplierPois={() => {
+            setFicheDepliee(itin.osmRelationId)
+          }}
+        />
+        </>
+      )}
     </aside>
   )
 }

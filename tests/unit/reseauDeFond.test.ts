@@ -17,6 +17,11 @@ import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
 import jeuFinistere from '../../public/data/pdipr-finistere.json?raw'
 import jeuPasDeCalais from '../../public/data/pdipr-pas-de-calais.json?raw'
+import jeuMaineEtLoire from '../../public/data/pdipr-maine-et-loire.json?raw'
+import jeuIndreEtLoire from '../../public/data/pdipr-indre-et-loire.json?raw'
+import jeuHerault from '../../public/data/pdipr-herault.json?raw'
+import jeuCharente from '../../public/data/pdipr-charente.json?raw'
+import jeuLoireAtlantique from '../../public/data/pdipr-loire-atlantique.json?raw'
 import jeuGard from '../../public/data/pdipr-gard.json?raw'
 import { jeuPdiprPour, parseReseauPdipr } from '../../src/core/pdipr.ts'
 import { parseBouclesGeoJSON } from '../../src/core/boucles.ts'
@@ -93,7 +98,7 @@ describe('chargerReseauDeFond', () => {
     fetchQuiRend(UN_TRONCON)
     const { chargerReseauDeFond, useReseauDeFond } = await moduleFrais()
     await chargerReseauDeFond('isere')
-    expect(useReseauDeFond.getState().attribution).toContain("Département de l'Isère")
+    expect(useReseauDeFond.getState().attribution).toContain("Département de l’Isère")
     const loire = chargerReseauDeFond('loire')
     expect(useReseauDeFond.getState().attribution).toBeNull()
     await loire
@@ -396,7 +401,7 @@ describe('le jeu embarqué de la Savoie', () => {
     await chargerReseauDeFond('loire')
     const demande = demanderReseauDeFond('isere')
     await vi.waitFor(() => {
-      expect(useReseauDeFond.getState().attribution).toContain("Département de l'Isère")
+      expect(useReseauDeFond.getState().attribution).toContain("Département de l’Isère")
     })
     await abandonnerLeReseauDe(demande, 'loire')
     expect(useReseauDeFond.getState().reseau.features).toEqual([])
@@ -470,10 +475,10 @@ describe('le jeu embarqué de la Savoie', () => {
     const isere = demanderReseauDeFond('isere')
     demanderReseauDeFond('ain')
     await vi.waitFor(() => {
-      expect(useReseauDeFond.getState().attribution).toContain("Département de l'Ain")
+      expect(useReseauDeFond.getState().attribution).toContain("Département de l’Ain")
     })
     await abandonnerLeReseauDe(isere, 'loire')
-    expect(useReseauDeFond.getState().attribution).toContain("Département de l'Ain")
+    expect(useReseauDeFond.getState().attribution).toContain("Département de l’Ain")
   })
 })
 
@@ -874,10 +879,139 @@ describe('le jeu embarqué du Finistère', () => {
   })
 })
 
+describe('le jeu embarqué de Loire-Atlantique', () => {
+  /* Export GeoJSON du portail (LO 2.0), le 27/12 : 394 fiches, 447 lignes. */
+  const brut = JSON.parse(jeuLoireAtlantique) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('loire-atlantique')
+    expect(jeu, 'la zone Loire-Atlantique ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 447 des 394 fiches', () => {
+    expect(lire().features).toHaveLength(447)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce(
+      (total, f) => total + f.geometry.coordinates.length,
+      0,
+    )
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toMatch(/Département de Loire-Atlantique.*Licence Ouverte 2\.0/)
+  })
+})
+
+describe('le jeu embarqué de la zone charente', () => {
+  const brut = JSON.parse(jeuCharente) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('charente')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 476 livrées', () => {
+    expect(lire().features).toHaveLength(476)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe("Département de la Charente - 22/12/2026 — boucles de randonnée, Licence Ouverte 2.0")
+  })
+})
+
+describe('le jeu embarqué de la zone herault', () => {
+  const brut = JSON.parse(jeuHerault) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('herault')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 669 livrées', () => {
+    expect(lire().features).toHaveLength(669)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe("Département de l'Hérault (Hérault Data) - 02/12/2026 — circuits PDIPR, Licence Ouverte 2.0")
+  })
+})
+
+describe('le jeu embarqué de la zone indre-et-loire', () => {
+  const brut = JSON.parse(jeuIndreEtLoire) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('indre-et-loire')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 20978 livrées', () => {
+    expect(lire().features).toHaveLength(20978)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe("Département d'Indre-et-Loire - 04/05/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0")
+  })
+})
+
+describe('le jeu embarqué de la zone maine-et-loire', () => {
+  const brut = JSON.parse(jeuMaineEtLoire) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('maine-et-loire')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 9311 livrées', () => {
+    expect(lire().features).toHaveLength(9311)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe("Département de Maine-et-Loire - 08/06/2023 — tronçons inscrits au PDIPR, Licence Ouverte 2.0")
+  })
+})
+
 describe('le jeu embarqué du Pas-de-Calais', () => {
   /*
     Le shapefile Lambert-93 de la copie Madada (LO 1.0), le 26/12 : 7 144
-    lignes, anciens tracés compris tant que Cédric n'a pas tranché (#960).
+    lignes, dont 984 non embarquées parce que le Département les signale (#960).
   */
   const brut = JSON.parse(jeuPasDeCalais) as {
     source?: string
@@ -885,11 +1019,11 @@ describe('le jeu embarqué du Pas-de-Calais', () => {
   }
   const lire = () => parseReseauPdipr(brut, jeuPdiprPour('pas-de-calais')!.emprise)
 
-  it('se lit en lignes : les 7 144 du fichier, sans en écarter', () => {
-    expect(lire().features).toHaveLength(7144)
+  it('se lit en lignes : les 6 160 du fichier, sans en écarter', () => {
+    expect(lire().features).toHaveLength(6160)
     expect(
       brut.features.reduce((total, f) => total + f.geometry.coordinates.length, 0),
-    ).toBe(7144)
+    ).toBe(6160)
   })
 
   it('dit d’où il vient', () => {

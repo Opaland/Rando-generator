@@ -1,11 +1,11 @@
 .bandeau {
   /* Le jaune « à vous de voir » plutôt que le rouge : ce n'est pas une
      erreur, c'est un état dans lequel on est entré volontairement. */
-  border-left: 4px solid var(--attention-bord);
-  background: var(--attention-fond);
-  padding: var(--espace-5) var(--espace-6);
-  display: grid;
-  gap: var(--espace-4);
+  padding: var(--espace-3) var(--espace-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-5);
 }
 
 .texte {
@@ -13,9 +13,17 @@
   font-size: var(--texte-secondaire);
 }
 
-/* La place du bouton seulement : son dessin est celui de `.btn-secondary`,
-   qu'il recopiait à un rayon et une graisse près
-   (`tests/e2e/familles-de-boutons.spec.ts`). */
 .quitter {
+  flex: none;
+}
+
+/* L'avis de fin est lu une fois, puis fermé : il garde sa place entière. */
+.fin {
+  padding: var(--espace-5) var(--espace-6);
+  display: grid;
+  gap: var(--espace-4);
+}
+
+.compris {
   justify-self: start;
 }

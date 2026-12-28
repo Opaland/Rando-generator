@@ -1,58 +1,121 @@
-import { useEffect, type RefObject } from 'react'
-import { LngLatBounds, type Map as MaplibreMap } from 'maplibre-gl'
+import { useEffect, type RefObject, useRef } from 'react'
+import { LngLatBounds, type LngLatBoundsLike, type Map as MaplibreMap } from 'maplibre-gl'
 import { itineraryCoords } from '../../core/mapdata.ts'
 import { bearingDegrees } from '../../core/geo.ts'
+import { boucleAMontrer } from '../../core/demonstration.ts'
 import { empriseACadrer } from '../../core/emprisesDeZone.ts'
+import { margeBasseCadrable, margeBassePanneau } from '../../lib/mapPadding.ts'
+import { REQUETE_COMPACTE } from '../../lib/ecran.ts'
 import {
-  margeBasseCadrable,
-  margeBassePanneau,
-  margeBasseRecouverte,
-} from '../../lib/mapPadding.ts'
+  BORD_DE_CADRAGE,
+  margeDuHaut,
+  recouvrementDuBas,
+  versLeMilieuVisible,
+} from './ceQuiRecouvre.ts'
 import { useAppStore } from '../../store/appStore.ts'
 import type { LonLat } from '../../core/types.ts'
 
-/**
- * Le bord laissé autour d'une zone ou d'un itinéraire cadré. Nommé parce que
- * `margeBasseCadrable` doit connaître celui que reçoit `fitBounds` : deux
- * nombres écrits à part finiraient par diverger (CLAUDE.md §4).
- */
-const BORD_DE_CADRAGE = 48
-
-/**
- * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
- * que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et le
- * crédit recouvrent de la carte. Nommé parce que deux cadrages s'en servent — la zone, et les
- * étapes et traces de `focusBounds` (#743, §4) ; le second, écrit à part
- * avec un bord plat, cachait le bas d'une trace sous la feuille.
- */
-function bordsHorsDuPanneau(map: MaplibreMap): {
+interface Bords {
   top: number
   left: number
   right: number
   bottom: number
-} {
-  const panneau = document
-    .querySelector('[data-testid="sidebar"]')
-    ?.getBoundingClientRect()
-  // La fiche d'un itinéraire n'est pas dans le panneau : au téléphone, c'est
-  // elle qui recouvre le bas quand on touche une étape (revue du 21/12).
-  const fiche = document
-    .querySelector('[data-testid="itinerary-detail"]')
-    ?.getBoundingClientRect()
-  const credit = map
-    .getContainer()
-    .querySelector('.maplibregl-ctrl-attrib')
-    ?.getBoundingClientRect()
+}
+
+/**
+ * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
+ * que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et le
+ * crédit recouvrent de la carte, le haut ce que la légende recouvre (#1033).
+ * Nommé parce que tous les `fitBounds` s'en servent (#743, §4) : écrit à part
+ * avec un bord plat, l'un d'eux cachait le bas d'une trace sous la feuille.
+ */
+function bordsHorsDuPanneau(map: MaplibreMap, bas = recouvrementDuBas(map)): Bords {
   const cadre = map.getContainer().getBoundingClientRect()
+  const b = BORD_DE_CADRAGE
   // Feuille pleine, la marge dépassait la carte et MapLibre refusait de
   // cadrer : la zone choisie n'était nulle part à l'écran (#704).
-  const recouvre = margeBasseCadrable(
-    cadre,
-    BORD_DE_CADRAGE,
-    margeBasseRecouverte(cadre, [panneau, fiche, credit]),
-  )
-  const b = BORD_DE_CADRAGE
-  return { top: b, left: b, right: b, bottom: b + recouvre }
+  const recouvre = margeBasseCadrable(cadre, b, bas)
+  return { top: margeDuHaut(map, recouvre), left: b, right: b, bottom: b + recouvre }
+}
+
+/** Une seule reprise par carte : deux se disputeraient la caméra. */
+const repriseEnCours = new WeakMap<MaplibreMap, () => void>()
+
+/**
+ * Cadre, puis reprend tant que la mise en page mesurée n'est pas celle qui
+ * reste (26/12, `cadrage-demonstration.spec.ts`). Rend de quoi arrêter.
+ *
+ * « Voir un exemple », à 390 × 664 : la feuille vient de passer à
+ * mi-hauteur, sa hauteur est encore en transition, et le crédit est déplié
+ * au-dessus d'elle. Le cadrage réservait ses 393 px ; 35 ms plus tard
+ * `useCreditReplie` le repliait, et la place réservée restait vide. Le choix
+ * d'un itinéraire a le même défaut dans l'autre sens : la feuille se replie
+ * pendant qu'on la mesure (27/12, `cadrage-selection.spec.ts`).
+ *
+ * Trois signaux, donc, et eux seuls : la classe du crédit, la fin de la
+ * transition de la feuille, et la taille de la légende — le réseau du
+ * Département lui ajoute une ligne quand il arrive, après le cadrage
+ * (#1033). Aucun ne recadre pendant que la feuille bouge, son rectangle
+ * n'étant alors celui d'aucun état.
+ *
+ * Ce que la reprise ne fait **pas** : suivre la personne. Elle s'arrête à son
+ * premier geste, où qu'il tombe — la carte, la feuille, le clavier. Recadrer
+ * quand elle replie la feuille est la question de #872, qui se décide et ne
+ * se glisse pas ici.
+ */
+function cadrerJusquaCeQuePose(
+  map: MaplibreMap,
+  bounds: LngLatBoundsLike,
+  options: { duration: number; maxZoom?: number },
+): () => void {
+  repriseEnCours.get(map)?.()
+  let marges = ''
+  const cadrer = () => {
+    const padding = bordsHorsDuPanneau(map)
+    const mesurees = `${String(padding.top)}/${String(padding.bottom)}`
+    if (mesurees === marges) return
+    marges = mesurees
+    map.fitBounds(bounds, { ...options, padding })
+  }
+  cadrer()
+
+  const panneau = document.querySelector('[data-testid="sidebar"]')
+  const credit = map.getContainer().querySelector('.maplibregl-ctrl-attrib')
+  const GESTES = ['pointerdown', 'wheel', 'keydown'] as const
+  const reprendre = () => {
+    if (panneau && panneau.getAnimations().length > 0) return
+    cadrer()
+  }
+  // Les transitions des enfants de la feuille remontent jusqu'à elle :
+  // seule la sienne dit que sa hauteur est posée.
+  const feuillePosee = (evenement: Event) => {
+    if (evenement.target === panneau) reprendre()
+  }
+  const observateur = new MutationObserver(reprendre)
+  const taille = new ResizeObserver(reprendre)
+  // La légende n'est là que si elle a quelque chose à nommer.
+  const suivreLaLegende = () => {
+    taille.disconnect()
+    const legende = map.getContainer().querySelector('[data-testid="map-legend"]')
+    if (legende) taille.observe(legende)
+  }
+  const presence = new MutationObserver(suivreLaLegende)
+  const lacher = () => {
+    observateur.disconnect()
+    taille.disconnect()
+    presence.disconnect()
+    panneau?.removeEventListener('transitionend', feuillePosee)
+    for (const geste of GESTES) document.removeEventListener(geste, lacher, true)
+  }
+  if (credit) {
+    observateur.observe(credit, { attributes: true, attributeFilter: ['class'] })
+  }
+  suivreLaLegende()
+  presence.observe(map.getContainer(), { childList: true })
+  panneau?.addEventListener('transitionend', feuillePosee)
+  for (const geste of GESTES) document.addEventListener(geste, lacher, true)
+  repriseEnCours.set(map, lacher)
+  return lacher
 }
 
 /**
@@ -75,20 +138,48 @@ export function useMapCamera(
   const focusTarget = useAppStore((s) => s.focusTarget)
   const focusBounds = useAppStore((s) => s.focusBounds)
 
+  // La zone choisie, avant que son réseau n'arrive : Overpass peut mettre des
+  // minutes, et le réseau du Département était déjà là, hors de l'écran (#774).
+  const zoneDemandee = useAppStore((s) => s.zoneDemandee)
+  const demandee = useRef<string | null>(null)
+  useEffect(() => {
+    const map = mapRef.current
+    const avant = demandee.current
+    demandee.current = zoneDemandee
+    // Demande abandonnée ou en échec : retour à la zone affichée.
+    const { zoneKey } = useAppStore.getState()
+    const retour = avant !== null && avant !== zoneKey ? zoneKey : null
+    const emprise = empriseACadrer(zoneDemandee ?? retour)
+    if (!map || !ready || !emprise) return
+    const [ouest, sud, est, nord] = emprise
+    return cadrerJusquaCeQuePose(map, new LngLatBounds([ouest, sud], [est, nord]), {
+      duration: 400,
+    })
+  }, [mapRef, ready, zoneDemandee])
+
   // Cadrage sur la zone chargée (ou sur les itinéraires persos sans zone).
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
-    const source = itineraries.length > 0 ? itineraries : customItineraries
+    // Au téléphone, l'exemple montre une boucle et non 55 miettes (#914).
+    const { zoneKey, demonstration } = useAppStore.getState()
+    const boucle =
+      demonstration && window.matchMedia(REQUETE_COMPACTE).matches
+        ? boucleAMontrer(itineraries)
+        : null
+    const source = boucle
+      ? [boucle]
+      : itineraries.length > 0
+        ? itineraries
+        : customItineraries
     // L'emprise de la zone, et non celle de ce qu'elle a rapporté : un GR de
     // grande traversée y arrive en entier et emportait le cadrage (#578).
     //
-    // La clé se lit sans s'abonner. Chaque chargement la pose dans le même
-    // `set` que les itinéraires (`setItineraries`), donc l'effet repart déjà
-    // avec elle ; la seule à changer seule est la sortie de démonstration,
+    // La clé et le drapeau se lisent sans s'abonner. Chaque chargement les pose dans le
+    // même `set` que les itinéraires (`setItineraries`), donc l'effet repart
+    // déjà avec eux ; ils ne changent seuls qu'à la sortie de démonstration,
     // et y recadrer arrachait la carte à ce qu'on regardait (revue du
     // sprint 1, `demonstration.spec.ts`).
-    const { zoneKey } = useAppStore.getState()
     // Au téléphone, la zone se choisit dans la feuille, qui reste ouverte sur
     // le bas de la carte : sans marge, le sud de la zone tombait dessous
     // (démonstration du sprint 1, au nom de Paul). Même règle que la fiche.
@@ -114,74 +205,24 @@ export function useMapCamera(
     if (!bounds) return
     const aCadrer = bounds
 
-    let margeBasse = -1
-    const cadrer = () => {
-      const padding = bordsHorsDuPanneau(map)
-      if (padding.bottom === margeBasse) return
-      margeBasse = padding.bottom
-      map.fitBounds(aCadrer, { padding, duration: 400 })
-    }
-    cadrer()
-
-    /*
-      Le cadrage se reprend tant que la mise en page qu'il a mesurée n'est pas
-      celle qui reste (26/12, `cadrage-demonstration.spec.ts`).
-
-      « Voir un exemple », à 390 × 664 : la feuille vient de passer à
-      mi-hauteur, sa hauteur est encore en transition, et le crédit est
-      déplié au-dessus d'elle. Le cadrage réservait ses 393 px ; 35 ms plus
-      tard `useCreditReplie` le repliait (il recouvrait « Ma position »), et
-      la place réservée restait vide — les boucles sur 3,7 % de la carte.
-
-      Deux signaux, donc, et eux seuls : la classe du crédit, et la fin de
-      la transition de la feuille. Le premier ne recadre pas pendant que la
-      feuille bouge, son rectangle n'étant alors celui d'aucun état.
-
-      Ce que la reprise ne fait **pas** : suivre la personne. Elle s'arrête
-      à son premier geste, où qu'il tombe — la carte, la feuille, le clavier.
-      Recadrer quand elle replie la feuille est la question de #872, qui se
-      décide et ne se glisse pas ici ; et une fiche ouverte plus tard ne doit
-      pas rappeler le cadrage de la zone.
-    */
-    const panneau = document.querySelector('[data-testid="sidebar"]')
-    const credit = map.getContainer().querySelector('.maplibregl-ctrl-attrib')
-    const GESTES = ['pointerdown', 'wheel', 'keydown'] as const
-    const reprendre = () => {
-      if (panneau && panneau.getAnimations().length > 0) return
-      cadrer()
-    }
-    // Les transitions des enfants de la feuille remontent jusqu'à elle :
-    // seule la sienne dit que sa hauteur est posée.
-    const feuillePosee = (evenement: Event) => {
-      if (evenement.target === panneau) reprendre()
-    }
-    const observateur = new MutationObserver(reprendre)
-    const lacher = () => {
-      observateur.disconnect()
-      panneau?.removeEventListener('transitionend', feuillePosee)
-      for (const geste of GESTES) document.removeEventListener(geste, lacher, true)
-    }
-    if (credit) {
-      observateur.observe(credit, { attributes: true, attributeFilter: ['class'] })
-    }
-    panneau?.addEventListener('transitionend', feuillePosee)
-    for (const geste of GESTES) document.addEventListener(geste, lacher, true)
-    return lacher
+    return cadrerJusquaCeQuePose(map, aCadrer, { duration: 400 })
   }, [mapRef, itineraries, customItineraries, ready])
 
   // Zoom sur l'itinéraire quand il est sélectionné (liste ou clic carte).
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || selectedItineraryId === null) return
+    // « y aller » sélectionne et vise un point du même geste : cadrer tout
+    // l'itinéraire reprendrait la main à la fin de la transition (#802).
+    if (useAppStore.getState().focusTarget) return
     const itin =
       itineraries.find((i) => i.osmRelationId === selectedItineraryId) ??
       customItineraries.find((i) => i.osmRelationId === selectedItineraryId)
     if (!itin) return
     const bounds = new LngLatBounds()
     for (const [lon, lat] of itineraryCoords(itin)) bounds.extend([lon, lat])
-    if (!bounds.isEmpty()) {
-      map.fitBounds(bounds, { padding: 64, duration: 500, maxZoom: 15 })
-    }
+    if (bounds.isEmpty()) return
+    return cadrerJusquaCeQuePose(map, bounds, { duration: 500, maxZoom: 15 })
     // Ne dépend QUE de la sélection : re-zoomer sur les mêmes coordonnées à
     // chaque recalcul de matching serait agaçant (perte de la position pan/zoom
     // de l'utilisateur pendant qu'il regarde la carte).
@@ -214,18 +255,8 @@ export function useMapCamera(
     // Ce que la fiche recouvre réellement du bas de la carte : la règle vit
     // dans lib/mapPadding, où elle est vérifiée sur les deux dispositions —
     // et où une piste écartée est écrite, pour qu'on ne la reprenne pas.
-    const recouvre = margeBasseCadrable(
-      cadre,
-      BORD_DE_CADRAGE,
-      margeBassePanneau(cadre, panneau),
-    )
     map.fitBounds(bounds, {
-      padding: {
-        top: BORD_DE_CADRAGE,
-        left: BORD_DE_CADRAGE,
-        right: BORD_DE_CADRAGE,
-        bottom: BORD_DE_CADRAGE + recouvre,
-      },
+      padding: bordsHorsDuPanneau(map, margeBassePanneau(cadre, panneau)),
       duration: 500,
       maxZoom: 15,
     })
@@ -260,7 +291,7 @@ export function useMapCamera(
     const bounds = new LngLatBounds()
     for (const [lon, lat] of coords) bounds.extend([lon, lat])
     const center = bounds.isEmpty() ? map.getCenter() : bounds.getCenter()
-    map.easeTo({ center, pitch: 60, bearing, duration: 900 })
+    map.easeTo({ center, pitch: 60, bearing, duration: 900, offset: versLeMilieuVisible(map) })
   }, [mapRef, view3D, detailItineraryId, itineraries, customItineraries, ready])
 
 
@@ -273,6 +304,7 @@ export function useMapCamera(
       center: focusTarget,
       zoom: Math.max(map.getZoom(), 15),
       duration: 500,
+      offset: versLeMilieuVisible(map),
     })
     useAppStore.getState().clearFocusTarget()
   }, [mapRef, focusTarget, ready])
@@ -284,12 +316,17 @@ export function useMapCamera(
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || !focusBounds) return
-    map.fitBounds(focusBounds, {
-      padding: bordsHorsDuPanneau(map),
-      duration: 500,
-      maxZoom: 14,
-    })
+    // Pas rendu à React : effacer la cible relance l'effet, et arrêterait la
+    // reprise aussitôt. Le geste suivant, ou le cadrage suivant, l'arrête.
+    cadrerJusquaCeQuePose(map, focusBounds, { duration: 500, maxZoom: 14 })
     useAppStore.getState().clearFocusBounds()
   }, [mapRef, focusBounds, ready])
+
+  useEffect(() => {
+    const map = mapRef.current
+    return () => {
+      if (map) repriseEnCours.get(map)?.()
+    }
+  }, [mapRef, ready])
 
 }

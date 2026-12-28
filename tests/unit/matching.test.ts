@@ -112,14 +112,59 @@ describe('runMatching — fixtures de matching', () => {
     const r2 = results.find((r) => r.itineraryId === 2)!
     // Chaque itinéraire compte le way partagé dans sa propre complétion.
     expect(r1.pct).toBe(100)
-    expect(r1.doneMeters).toBe(1100) // 11 échantillons × 100 m
-    expect(r2.doneMeters).toBe(1100)
-    expect(r2.totalMeters).toBe(2200)
+    // Un kilomètre de chemin, pas onze échantillons de 100 m (#971).
+    expect(r1.doneMeters).toBeCloseTo(1000, -1)
+    expect(r2.doneMeters).toBeCloseTo(1000, -1)
+    expect(r2.totalMeters).toBeCloseTo(2000, -1)
     expect(r2.pct).toBeCloseTo(50, 5)
     // En global, le way partagé n'est compté qu'une seule fois.
-    expect(global.totalMeters).toBe(2200) // 22 échantillons uniques × 100 m
-    expect(global.doneMeters).toBe(1100)
+    expect(global.totalMeters).toBeCloseTo(2000, -1) // deux ways de 1 km
+    expect(global.doneMeters).toBeCloseTo(1000, -1)
     expect(global.pct).toBeCloseTo(50, 5)
+  })
+
+  /*
+    #966. Les totaux valaient « échantillons × pas », et chaque way porte un
+    échantillon de plus que sa longueur ÷ pas : cinq kilomètres en ways de
+    80 m s'affichaient 6,3 km. La règle tranchée le 20/10 pour un itinéraire
+    (#564) vaut maintenant pour les totaux : la longueur exacte des ways,
+    et depuis #971 le parcouru et le pourcentage en découlent.
+  */
+  it.each([1, 5, 15, 63])(
+    'un sentier de 5 km en %i ways : 5 km au total, pas un échantillon de plus par way',
+    (combien) => {
+      const ligne = straightLine(4.5, LAT, 5000, 10)
+      const parWay = Math.floor((ligne.length - 1) / combien)
+      const ways = Array.from({ length: combien }, (_, i) => ({
+        osmWayId: i + 1,
+        coords: ligne.slice(
+          i * parWay,
+          i === combien - 1 ? ligne.length : (i + 1) * parWay + 1,
+        ),
+      }))
+      const { global, byNetwork } = runMatching([makeItinerary(1, ways)], ligne, opts())
+      expect(global.pct).toBe(100)
+      expect(global.totalMeters).toBeCloseTo(5000, -1)
+      expect(global.doneMeters).toBeCloseTo(5000, -1)
+      expect(byNetwork.GR.totalMeters).toBeCloseTo(5000, -1)
+      expect(byNetwork.GR.doneMeters).toBeCloseTo(5000, -1)
+    },
+  )
+
+  it('un way partagé par un GR et un PR compte dans les deux réseaux, une fois au total', () => {
+    const commun = straightLine(4.5, LAT, 1000, 100)
+    const { byNetwork, global } = runMatching(
+      [
+        makeItinerary(1, [{ osmWayId: 10, coords: commun }], { network: 'GR' }),
+        makeItinerary(2, [{ osmWayId: 10, coords: commun }], { network: 'PR', ref: 'PR TEST' }),
+      ],
+      commun,
+      opts(),
+    )
+    expect(byNetwork.GR.totalMeters).toBeCloseTo(1000, -1)
+    expect(byNetwork.PR.totalMeters).toBeCloseTo(1000, -1)
+    expect(global.totalMeters).toBeCloseTo(1000, -1)
+    expect(global.doneMeters).toBeCloseTo(1000, -1)
   })
 
   it('accepte les itinéraires persos (ids négatifs, réseau PERSO)', () => {
@@ -132,7 +177,7 @@ describe('runMatching — fixtures de matching', () => {
     const { results, byNetwork } = runMatching([itin], line, opts())
     expect(results[0]!.itineraryId).toBe(-1)
     expect(results[0]!.pct).toBe(100)
-    expect(byNetwork.PERSO.doneMeters).toBe(1100)
+    expect(byNetwork.PERSO.doneMeters).toBeCloseTo(1000, -1)
   })
 
   it('la tolérance reste paramétrable, mais ne suffit plus à elle seule', () => {
@@ -174,12 +219,12 @@ describe('runMatching — fixtures de matching', () => {
       ref: 'PR TEST',
     })
     const { byNetwork, global } = runMatching([itinGr, itinPr], gr, opts())
-    expect(byNetwork.GR.doneMeters).toBe(1100)
-    expect(byNetwork.GR.totalMeters).toBe(1100)
+    expect(byNetwork.GR.doneMeters).toBeCloseTo(1000, -1)
+    expect(byNetwork.GR.totalMeters).toBeCloseTo(1000, -1)
     expect(byNetwork.PR.doneMeters).toBe(0)
-    expect(byNetwork.PR.totalMeters).toBe(1100)
+    expect(byNetwork.PR.totalMeters).toBeCloseTo(1000, -1)
     expect(byNetwork.GRP.totalMeters).toBe(0)
-    expect(global.totalMeters).toBe(2200)
+    expect(global.totalMeters).toBeCloseTo(2000, -1)
   })
 
   /*

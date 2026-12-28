@@ -3,15 +3,7 @@
   gap: var(--espace-6);
 }
 
-/* Le tableau de bord est le résultat, pas un réglage : son titre porte plus
-   que les cinq autres sections, qui partagent volontairement le même style
-   discret. */
 .title {
-  font-family: var(--font-display);
-  font-size: var(--texte-titre-fort);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--encre);
   display: flex;
   align-items: center;
   gap: var(--espace-5);
@@ -21,7 +13,7 @@
   font-size: var(--texte-appui);
   text-transform: none;
   letter-spacing: 0;
-  color: var(--rouge-balisage-lisible);
+  color: var(--encre-douce);
 }
 
 .global {
@@ -44,6 +36,21 @@
      ligne suivante venait à sa rencontre (issue #173). */
   line-height: 1.1;
   color: var(--texte-sur-couleur);
+}
+
+/* Le pourcentage quand les kilomètres marchés le précèdent (#918) : même
+   police, un cran en dessous. */
+.secondPct {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--texte-chiffre-s);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--texte-sur-couleur);
+}
+
+.marche {
+  margin: 0;
 }
 
 .globalDetail {
@@ -82,7 +89,6 @@
 }
 
 .subtitle {
-  font-size: var(--texte-courant);
   margin: 0 0 var(--espace-3);
 }
 
@@ -142,8 +148,6 @@
   margin: 0 0 var(--espace-4);
   padding: var(--espace-3) var(--espace-4);
   font-size: var(--texte-secondaire);
-  border-left: 3px solid var(--rouge-balisage);
-  background: var(--gris-vert-clair);
   border-radius: 0 4px 4px 0;
 }
 

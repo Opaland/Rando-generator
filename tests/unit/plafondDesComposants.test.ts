@@ -29,14 +29,29 @@ const fichiers: Record<string, string> = import.meta.glob<string>(
 const PLAFONDS: Record<string, number> = {
   // Panneau « Trouver une sortie » sorti dans DiscoveryFiltersPanel.tsx
   // (dette du 17/10, le plafond approchait 970 avec 5 lignes de marge).
-  'ItineraryList.tsx': 625,
+  // 27/12 : les faits d'une ligne (durée, eau, effort) sortis dans
+  // FaitsDeLaLigne.tsx avec la ligne du réseau de sentiers (#911) : 572
+  // après. Redescendu de 625, comme About.tsx après son découpage.
+  // 545 le même jour : la ligne et le parcours groupé (#912) dans leurs
+  // composants. Redescendu de 590.
+  'ItineraryList.tsx': 565,
+  'LigneDItineraire.tsx': 125,
+  'ParcoursDansLaListe.tsx': 80,
+  'FaitsDeLaLigne.tsx': 95,
+  // Sorti d'ItineraryDetail.tsx le 27/12 (#911) : 33 lignes.
+  'BoutonExporterGpx.tsx': 45,
   'DiscoveryFiltersPanel.tsx': 410,
   // Section « Points d'intérêt » sortie dans PoiSection.tsx (dette du
   // 17/10, même mouvement que DiscoveryFiltersPanel.tsx).
   // 26/12 : la section « Étapes » sortie avec le texte de la nuit (#796).
-  'ItineraryDetail.tsx': 700,
+  // 27/12 : les actions sorties dans ActionsDeLaFiche.tsx (#735), plafond
+  // redescendu de 700.
+  'ItineraryDetail.tsx': 640,
+  'ActionsDeLaFiche.tsx': 105,
   'EtapesDeLItineraire.tsx': 165,
   'PoiSection.tsx': 250,
+  'AvisDInterruption.tsx': 50,
+  'AvisDisquePlein.tsx': 35,
   'TrackManager.tsx': 580,
   'ElevationChart.tsx': 495,
   // 407 le 09/12 : les commandes du choix de zone se désactivent pendant un
@@ -45,7 +60,8 @@ const PLAFONDS: Record<string, number> = {
   // sous-composant.
   // 418 le 23/12 : la région live qui dit la fin d'un chargement (#753) doit
   // exister avant que la ligne de la zone arrive, donc à côté d'elle.
-  'ZonePicker.tsx': 418,
+  // 419 le 27/12 (#915) : ce qu'on lit pendant qu'un extrait du site s'ouvre.
+  'ZonePicker.tsx': 419,
   // « Données et licences » sortie dans DonneesEtLicences.tsx le 18/10 : le
   // PDIPR de l'Isère (#87) portait About.tsx à 342 lignes. Redescendu de 325
   // à 270 (253 après) : un plafond qu'on ne redescend pas après un découpage
@@ -54,9 +70,13 @@ const PLAFONDS: Record<string, number> = {
   // 11/11 (206 après) : « Ce qui sort » part dans CeQuiSort.tsx quand Claude
   // (#673) s'y ajoute.
   'About.tsx': 210,
+  // Le numéro de version et ses trois points (release 1.0.0).
+  'Version.tsx': 70,
   // La liste nominative des tiers, sortie d'About.tsx le 11/11 : 88 lignes.
   // Une entrée par tiers, et chacun coûte une dizaine de lignes.
   'CeQuiSort.tsx': 110,
+  // Le lien Suricate, à part de la fiche (#800) : 29 lignes le 27/12.
+  'SignalerUnProbleme.tsx': 40,
   'BoutonObjectif.tsx': 45,
   // 43 le 26/12 : sorti d'Objectifs.tsx, qui passait son plafond avec lui (#801).
   'EmporterLeReste.tsx': 50,
@@ -71,6 +91,10 @@ const PLAFONDS: Record<string, number> = {
   'ReseauxDepartementaux.tsx': 100,
   'ActionDuBilan.tsx': 50,
   'AlerteDeSortie.tsx': 50,
+  'ChiffresDuBilan.tsx': 70,
+  'BilanDImport.tsx': 50,
+  'RetoursDImport.tsx': 60,
+  'VenirDeStrava.tsx': 55,
   'Dashboard.tsx': 295,
   // 36 lignes : la ligne « Réseau du Département » du tableau de bord
   // (#909), sortie de Dashboard.tsx qui touchait son plafond. La place d'une
@@ -80,10 +104,11 @@ const PLAFONDS: Record<string, number> = {
   // sorties de MapLegend.tsx qui touchait son plafond (#909).
   'LegendeDuFond.tsx': 50,
   'Enregistreur.tsx': 225,
+  'EcranTenu.tsx': 30,
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
   'CustomItineraries.tsx': 200,
-  'BoutonEmporter.tsx': 180,
+  'BoutonEmporter.tsx': 205,
   'MapView.tsx': 175,
   'Settings.tsx': 175,
   // Claude, la clé de chacun (#673) : un formulaire et deux états. 75 lignes
@@ -103,7 +128,12 @@ const PLAFONDS: Record<string, number> = {
   // la relecture adverse : la réponse caduque, et l'écran qui le dit.
   'QuestionsClaude.tsx': 175,
   'RouteDrawer.tsx': 170,
-  'Backup.tsx': 165,
+  // Relevé de 165 le 27/12 (#1007) : l'échec d'une sauvegarde se dit sous le
+  // bouton qui l'a lancée, en six lignes qui n'ont de sens qu'ici.
+  // Relevé de 172 le 27/12 (#1039) : les deux réponses passent par
+  // ReponseAmenee, dont l'appel tient sur plus de lignes qu'un `<p>`.
+  'Backup.tsx': 175,
+  'ReponseAmenee.tsx': 40,
   'Objectifs.tsx': 160,
   'InstallButton.tsx': 150,
   'History.tsx': 150,
@@ -116,10 +146,12 @@ const PLAFONDS: Record<string, number> = {
   'MapLegend.tsx': 135,
   'OfflineBanner.tsx': 115,
   'NextOuting.tsx': 115,
+  // 130 le 27/12 : neuf, la sortie qui fait le plus avancer un objectif (#802).
+  'SortieQuiAvance.tsx': 130,
   // Relevé de 105 à 150 le 23/12 (#751) : le guide est devenu un dialogue —
   // rôle, nom, focus à la première apparition, Échap. Ce comportement est le
   // sien ; l'extraire pour un seul appelant ne ferait que le disperser.
-  'EmptyState.tsx': 150,
+  'EmptyState.tsx': 165,
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,

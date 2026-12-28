@@ -1,8 +1,15 @@
 name: CI
 
+# Une fois par poussée, et non deux (#1016) : `push` et `pull_request` partaient
+# ensemble sur une branche qui a une PR. Celui de la PR est gardé, il éprouve
+# le résultat de la fusion avec `main`. Une branche sans PR n'a donc pas de CI.
 on:
   push:
+    branches:
+      - main
   pull_request:
+  # Pour « Fusion Dependabot », quand elle a mis une branche à jour elle-même.
+  workflow_dispatch:
 
 # Une nouvelle poussée sur la même branche annule la précédente.
 #
@@ -24,8 +31,8 @@ jobs:
     # 26.04 — les autres jobs, sans dépendances système, restent en latest.
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -50,8 +57,36 @@ jobs:
         run: npm run ports
       - name: Build
         run: npm run build
+
+  # Les parcours dans Chromium, en quatre parts qui tournent en même temps
+  # (#1016). D'un seul bloc, ils prenaient 13 des 16 minutes de la CI, mesuré le
+  # 27/12, et les PR s'attendaient les unes les autres. Quatre est un jugement :
+  # au-delà, l'installation (environ une minute et demie) pèserait autant que
+  # les tests. Une part rouge n'arrête pas les autres : on veut tous les échecs.
+  #
+  # Sur les PR (et à la demande), pas sur `main` : on ne fusionne qu'une branche qui contient `main`,
+  # son contenu est donc exactement celui que `main` reçoit. Le rejouer
+  # occupait les deux ou trois exécutants du compte pendant que la PR suivante
+  # attendait. `checks` reste sur `main`, et `deploy.yml` y sonde la page.
+  e2e:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04 # comme `checks`, et pour la même raison (#825)
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer les dépendances
+        run: npm ci
+      - name: Build
+        run: npm run build
       - name: Cache des navigateurs Playwright
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -97,7 +132,7 @@ jobs:
           exit 1
         timeout-minutes: 12
       - name: Tests e2e
-        run: npm run e2e
+        run: npm run e2e -- --shard=${{ matrix.part }}/4
         # Une borne, et une seule chose à ne pas rater : elle doit être
         # au-dessus du pire cas **observé**, pas du cas ordinaire.
         #
@@ -116,8 +151,8 @@ jobs:
           CI: 'true'
       - name: Rapport Playwright en cas d'échec
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.part }}
           path: playwright-report/
           retention-days: 7

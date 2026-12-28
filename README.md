@@ -14,15 +14,19 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   IndexedDB pour les traces et les zones, en `localStorage` pour les huit
   réglages — dont l'écriture, elle, est synchrone (issue #203).
 - **Ce qui sort quand même** : afficher une carte, c'est demander des images à
-  quelqu'un. Overpass reçoit la zone ou la référence cherchée, un rayon autour d'un
+  quelqu'un. Overpass reçoit la zone cherchée quand le site n'en a pas
+  d'extrait récent, la référence cherchée, un rayon autour d'un
   lieu (12 km, puis 25 km si rien n'y est trouvé), et la forme de
   l'itinéraire dont on ouvre la fiche (pour les points d'intérêt à
   proximité) ; la Géoplateforme IGN les tuiles regardées, celles du corridor
   d'un itinéraire emporté, celle du départ d'un itinéraire dont on ouvre la
   fiche (pour savoir si le plan le couvre) et jusqu'à cent points de
   l'itinéraire dont on ouvre le profil ; l'API Adresse le nom de
-  commune tapé ; et l'hébergeur la demande de la page. « À propos » le
+  commune tapé ; et l'hébergeur la demande de la page. Le lien « Signaler un
+  problème » d'une fiche ouvre Suricate, à qui Sentiers n'envoie rien. « À propos » le
   détaille dans l'application (issue #168).
+- **La version**, affichée au bas du panneau : un clic dit en trois
+  points ce qu'elle apporte.
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
   propre clé d'API Anthropic dans Réglages, et Claude écrit le bilan de votre
   saison dans « Mes sorties », raconte une sortie depuis sa fiche, ou répond
@@ -70,9 +74,16 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   boucles et liaisons) et itinéraires inscrits des Côtes-d'Armor ©
   Département des Côtes-d'Armor (Licence Ouverte 2.0, PDIPR) et itinéraires
   inscrits du Finistère (Source : Conseil départemental du Finistère -
-  02/02/2024, Licence Ouverte 2.0, PDIPR) et itinéraires inscrits du
-  Pas-de-Calais © Département du Pas-de-Calais (copie 2021, Licence Ouverte
-  1.0, PDIPR), dessinés en fond sans
+  02/02/2024, Licence Ouverte 2.0, PDIPR) et itinéraires inscrits de
+  Loire-Atlantique © Département de Loire-Atlantique (Licence Ouverte 2.0,
+  PDIPR) et boucles de randonnée de la Charente © Département de la
+  Charente - 22/12/2026 (Licence Ouverte 2.0) et itinéraires de l’Hérault ©
+  Département de l’Hérault (Hérault Data) - 02/12/2026 (Licence Ouverte 2.0)
+  et chemins inscrits d’Indre-et-Loire © Département d’Indre-et-Loire -
+  04/05/2026 (Licence Ouverte 2.0) et chemins inscrits du Maine-et-Loire ©
+  Département de Maine-et-Loire - 08/06/2023 (Licence Ouverte 2.0) et
+  itinéraires inscrits du Pas-de-Calais © Département du Pas-de-Calais (copie
+  2021, Licence Ouverte 1.0), dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
   ouverte Etalab 2.0) avec repli automatique sur les tuiles OSM.
@@ -120,13 +131,16 @@ par le CLI Playwright.
 1. **Charger une zone** : Rhône + Métropole de Lyon, Loire, PNR du Pilat, les
    trois, **n'importe quel département d'Auvergne-Rhône-Alpes**, le massif
    vosgien département par département (Meurthe-et-Moselle comprise, pour
-   son plan départemental de randonnée ouvert), la **Haute-Garonne** et le
-   **Gers** et le **Gard** (en Occitanie), le **Loiret** et l'**Eure-et-Loir** (en
-   Centre-Val de Loire), les **Hauts-de-Seine** (en Île-de-France), les
-   **Alpes-de-Haute-Provence** (en Provence-Alpes-Côte d'Azur), le
-   **Doubs** (en Bourgogne-Franche-Comté), la **Dordogne** (en
-   Nouvelle-Aquitaine), les **Côtes-d'Armor** et le **Finistère** (en Bretagne), le **Pas-de-Calais** (en Hauts-de-France) — venus
-   pour leur réseau balisé ouvert —, ou la
+   son plan départemental de randonnée ouvert), la **Haute-Garonne**, le
+   **Gers**, le **Gard** et l’**Hérault** (en Occitanie), le **Loiret**,
+   l'**Eure-et-Loir** et l’**Indre-et-Loire** (en Centre-Val de Loire), les
+   **Hauts-de-Seine** (en Île-de-France), les **Alpes-de-Haute-Provence** (en
+   Provence-Alpes-Côte d'Azur), le **Doubs** (en Bourgogne-Franche-Comté), la
+   **Dordogne** et la **Charente** (en Nouvelle-Aquitaine), les
+   **Côtes-d'Armor** et le **Finistère** (en Bretagne), la
+   **Loire-Atlantique** et le **Maine-et-Loire** (en Pays de la Loire), le
+   **Pas-de-Calais** (en Hauts-de-France) — venus
+   pour leur plan départemental de randonnée ouvert —, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
    Nord** © Province Nord ajoutées automatiquement ; sans profil
@@ -159,8 +173,14 @@ par le CLI Playwright.
    plan, sans leur nom ; dans les **Côtes-d'Armor**, les 572 itinéraires
    inscrits (pédestres, équestres, VTT, vélo, trail, « accessible à tous »),
    sans leur nom ; dans le **Finistère**, les itinéraires inscrits (GR, PR,
-   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom ; dans le
-   **Pas-de-Calais**, en tronçons sans nom. Partout
+   anciennes voies ferrées, canal de Nantes à Brest), sans leur nom ; en
+   **Loire-Atlantique**, les itinéraires inscrits (PR, GR de Pays et GR,
+   pédestres, équestres et VTT), sans leur nom ; en **Charente**, les boucles
+   que le Département publie, sans leur nom ; dans l’**Hérault**, les
+   itinéraires pédestres, VTT, trail et cyclables que le Département publie,
+   sans leur nom ; en **Indre-et-Loire**, les chemins inscrits au plan (pas un
+   réseau balisé), et en **Maine-et-Loire**, les tronçons inscrits au plan, GR
+   compris ; dans le **Pas-de-Calais**, en tronçons sans nom. Partout
    où un tel réseau est dessiné, ce que vos traces en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
@@ -172,9 +192,20 @@ par le CLI Playwright.
    cherchés sur la France entière puisqu'aucune zone ne les contient. Sont
    retenues les relations OSM `route=hiking`, `foot`, `walking` (les boucles
    locales type cartoguides sont souvent taguées `foot`) et `pilgrimage`
-   (certains chemins de Saint-Jacques). Les départements sont chargés **un par
+   (certains chemins de Saint-Jacques). OpenStreetMap range un long parcours
+   en **relations de relations**, et un réseau de sentiers en tronçons sans
+   nom, de poteau à poteau : l'application demande aussi ces relations mères,
+   rend une étape faite de morceaux comme un seul itinéraire, et un réseau
+   comme un seul objet — sans durée ni étapes, il n'a ni début ni fin (#912,
+   #911). Dans la liste, les tronçons **chargés** d'un même GR sont réunis
+   sous son nom, dans l'ordre de la marche, avec les kilomètres faits et ce
+   qu'il en reste. Les départements sont chargés **un par
    un** : une requête couvrant toute la région dépasserait le délai d'Overpass
-   et le quota de stockage du navigateur. La requête Overpass peut
+   et le quota de stockage du navigateur. Une zone de la liste s'ouvre
+   depuis un **extrait servi par le site**, refait chaque semaine et daté à
+   l'écran (#915) ; il est tiré d'OpenStreetMap, sous licence ODbL comme lui.
+   Sans extrait récent, pour une recherche, ou avec « Actualiser les tracés »,
+   l'application interroge Overpass. La requête Overpass peut
    prendre jusqu'à 3 min, le délai qu'on lui accorde ; le résultat est mis en cache 30 jours dans le
    navigateur (bouton « Actualiser les tracés » pour forcer). Pour les zones
    couvrant la Métropole de Lyon, les **55 boucles communales** du jeu open
@@ -185,22 +216,32 @@ par le CLI Playwright.
    Nord », data.gouv.nc) s'ajoutent au GR® NC1 déjà présent dans OSM.
 2. **Enregistrer une sortie** : « Démarrer », marcher, « Terminer ». La
    sortie devient une trace comme les autres — appariée, comptée,
-   exportable. Elle se met en pause, s'abandonne sans rien laisser, et
+   exportable. Elle se met en pause, s'abandonne sans rien laisser —
+   après confirmation —, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
    qu'entre la mort de l'onglet et le retour, personne ne sait ce qui s'est
-   passé. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
+   passé — ou rangée avec les autres si l'on en démarre une nouvelle
+   aussitôt. Un signal GPS perdu un instant ne l'arrête pas : elle le dit et
    reprend le tracé à la position suivante ; seule la localisation refusée la
-   met en pause. La position relevée **ne quitte jamais le navigateur**, y compris
+   met en pause. Si le stockage est plein, elle le dit pendant la marche. La
+   position relevée **ne quitte jamais le navigateur**, y compris
    pendant l'enregistrement. **L'écran doit rester allumé** : sur certains
    téléphones, dont Android (mesuré sur un Pixel 7), un écran verrouillé
    suspend la localisation sans erreur ; l'écran de la sortie, « À propos »
-   et `pourquoi.html` le disent. La consommation de batterie n'est pas encore
+   et `pourquoi.html` le disent. Sentiers demande au navigateur de ne pas
+   l'éteindre pendant l'enregistrement, et l'écran de la sortie dit s'il l'a
+   obtenu ; rien n'empêche de le verrouiller soi-même, et un iPhone d'avant
+   iOS 18.4 peut l'accorder sans le tenir. La consommation de batterie n'est pas encore
    mesurée, donc pas encore annoncée : `docs/PROTOCOLE_BATTERIE.md` dit ce
    qu'il faut relever.
 3. **Importer des traces** — GPX, FIT, TCX, ou une archive ZIP qui en
-   contient (multi-fichiers, drag & drop). Dans un export Strava, les
+   contient (multi-fichiers, drag & drop), compressés en `.gz` ou non.
+   « Je viens de Strava » déplie, au même endroit, le chemin pour récupérer
+   son archive. Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
-   d'activités est reconnu. Les traces sont listées
+   d'activités est reconnu, et les activités d'un autre sport — vélo,
+   natation, ski alpin… — ne sont pas importées : l'import dit combien.
+   Un type que Sentiers ne reconnaît pas est gardé. Les traces sont listées
    avec nom, date, distance et D+, persistées localement ; un double import
    du même fichier est détecté et mis de côté : il vous est proposé, et
    c'est vous qui l'ajoutez ou l'écartez. Sur un lot de fichiers, l'import
@@ -230,7 +271,8 @@ par le CLI Playwright.
    embarqués avec l'application : aucune position ne part pour ça.
 6. **Lire sa progression** : carte colorée (gris = non parcouru, couleur du
    balisage = parcouru — une légende compacte rappelle le code couleur par
-   réseau), tableau de bord (% global, km faits/restants, répartition
+   réseau), tableau de bord (distance de toutes vos sorties
+   en premier, puis % global de la zone, km faits/restants, répartition
    par réseau, top 5), liste triable/filtrable.
 
    **Les grands itinéraires sont repliés par défaut** — les GR et les
@@ -322,7 +364,14 @@ par le CLI Playwright.
     est dessinée sur l'appareil et ne contient aucune coordonnée : des totaux
     et des noms d'itinéraires publics, rien d'autre.
 
+    D'abord, une randonnée s'**emporte** : c'est le premier bouton de sa
+    fiche. Il garde sur l'appareil le fond de carte et le relief le long du
+    tracé, pour le jour où il n'y aura pas de réseau.
+
     Une fiche permet aussi de **suivre l'itinéraire comme objectif**.
+    Pour chacun, choisissez une distance à marcher, en aller-retour ou en
+    traversée : Sentiers désigne la portion balisée où il vous reste le plus
+    à gagner, et le pourcentage qu'elle rapportera. Il ne trace rien.
     Un objectif dit ce qu'il reste, et le donne à **emporter** : un GPX des
     portions non parcourues, une trace par portion, à charger dans une
     montre. Elles suivent le tracé du chemin, et deux portions qui se
@@ -334,6 +383,11 @@ par le CLI Playwright.
     bilan et la sauvegarde, c'est un chemin hors de l'appareil qui passe par
     vous et non par un serveur : sans compte ni serveur, il n'y a pas de
     « partager par mail ».
+
+    Balisage effacé ou danger sur le terrain ? La fiche d'un itinéraire
+    balisé **signale** le problème à **Suricate**, l'outil national français qui le
+    transmet au gestionnaire : un lien ouvre leur formulaire, rien n'est
+    envoyé depuis Sentiers (#800).
 
 ### Déclarer un parcours, sans trace GPX
 
@@ -351,7 +405,9 @@ l'ignorent — ils n'y ont pas accès.
 
 Sur la carte, un itinéraire coché est **discontinu** là où un itinéraire
 mesuré est plein, dans la couleur de son réseau : c'est le figuré qui
-distingue, pas une couleur de plus. Dans « Mes sorties », les déclarations ont
+distingue, pas une couleur de plus. Dans la liste, sa ligne le dit, et un GR
+en tronçons annonce ses kilomètres déclarés à côté des mesurés ; ce qui lui
+reste ne les compte plus (#994). Dans « Mes sorties », les déclarations ont
 leur propre section, sous la liste des traces — pas des lignes mêlées à
 celles-ci. Les déclarations partent dans la
 sauvegarde exportable, et se relisent depuis une sauvegarde antérieure sans
@@ -478,7 +534,10 @@ rien.
 L'application s'installe et se relance **sans réseau** une fois visitée
 (service worker, `public/sw.js`). Fonctionnent hors connexion :
 
-- l'application elle-même et son interface ;
+- l'application elle-même et son interface — une mise à jour qui n'arrive pas
+  entière est refusée, et la version d'avant reste ; un réseau présent mais
+  muet n'est attendu que quatre secondes, y compris pour le profil d'une
+  randonnée emportée ;
 - les **tracés et traces GPX** déjà chargés (IndexedDB, indépendamment du
   service worker) ;
 - les **fonds de carte déjà consultés** — les autres tuiles resteront grises ;
@@ -533,9 +592,10 @@ panneau. Elle reste basse au retour, quand la zone vient du cache
 (`positionInitiale`, `core/maquetteOnglets.ts`).
 
 Le panneau se range en **quatre onglets** — Carte, Sorties, Progression,
-Réglages —, dans une barre toujours visible. Sur téléphone, chaque onglet
+Réglages. Sur téléphone, la barre reste en bas de l'écran et chaque onglet
 montre ses seules sections ; sur grand écran, où le panneau a la place de
-tout montrer, l'onglet amène à sa première section. Chaque section reste un
+tout montrer, elle est en tête du panneau, se replie avec lui, et l'onglet
+amène à sa première section. Chaque section reste un
 accordéon repliable. Sur téléphone, Progression sans zone le dit, et son
 bouton « Choisir une zone » mène à l'onglet Carte (#764).
 
@@ -558,7 +618,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Pas-de-Calais en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault, Indre-et-Loire, Maine-et-Loire, Pas-de-Calais en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
@@ -643,6 +703,11 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
 - **Coloration « parcouru »** à la résolution de l'échantillonnage (100 m),
   au-dessus du tracé précis en gris : lisible et sans calcul de projection
   coûteux.
+- **Extraits de zone** (`src/core/extraitDeZone.ts`,
+  `scripts/extraits-de-zone.mjs`) : écrits par le flux hebdomadaire
+  « Extraits de zone » sur la branche `donnees-zones`, joints au site par le
+  déploiement. Sans perte : arrondir les coordonnées aurait divisé le poids
+  par deux, et changé la complétion.
 - **Cache Overpass** : en cas d'échec des deux miroirs, on retombe sur le
   cache même périmé, avec un message honnête.
 - **« Incliner la carte »** : une inclinaison de caméra MapLibre

@@ -50,6 +50,8 @@ test('les filtres de découverte trient sur durée, forme et longueur', async ({
   // Un critère que personne ne satisfait le dit, au lieu d'afficher un vide.
   await page.getByTestId('list-length').selectOption({ label: 'plus de 20 km' })
   await expect(page.getByTestId('list-empty')).toBeVisible()
+  // Et il dit lequel élargir (#744).
+  await expect(page.getByTestId('list-empty')).toContainText('la longueur')
 
   // Réinitialiser rend tout le monde visible.
   await page.getByTestId('list-reset').click()

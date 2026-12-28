@@ -227,19 +227,6 @@
      interceptait le tap sur ce bouton (refermer.spec, 21/10). */
   bottom: calc(var(--espace-7) + var(--bande-attribution));
   z-index: var(--z-overlay-guide);
-  padding: var(--espace-4) var(--espace-6);
-  min-height: 44px;
-  border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
-  background: var(--blanc-carte);
-  color: var(--encre);
-  font-size: var(--texte-appui);
-  cursor: pointer;
-  box-shadow: var(--ombre-panneau);
-}
-
-.rappelGuide:hover {
-  border-color: var(--encre);
 }
 
 .mapLoading {
@@ -466,24 +453,33 @@
 }
 
 /*
-   Sur grand écran, la barre ne recouvre rien : la page entière lui laisse
-   sa bande.
+   Sur grand écran, la barre coiffe le panneau qu'elle commande (#736), et la
+   carte prend toute la hauteur à côté d'eux.
 
-   La première version faisait l'inverse — la barre par-dessus, et une
-   réserve dans la colonne. La suite e2e a montré ce que ça coûtait : le
-   rappel du guide de démarrage devenait inatteignable, `nav` interceptant
-   le clic. Et il n'était pas seul — `RouteDrawer`, la fiche `ItineraryDetail`
-   et le bouton de localisation s'ancrent tous à 12 px du bas de la carte.
-   Quatre rustines, une par surface, dont la cinquième aurait manqué :
-   exactement le mode d'échec de CLAUDE.md §4.
+   Elle était en bas de l'écran, étirée sur toute la largeur : « Réglages »
+   tombait à 730 px du panneau. Une grille plutôt qu'une position fixe : la
+   barre a sa case, donc elle ne recouvre rien, quel que soit ce qui s'ancre
+   demain au bas de la carte.
 
    Sur téléphone, la barre recouvre la carte **par décision** (audit mobile,
-   constat M1) : la hauteur y est rare, et la carte doit rester dominante.
-   Sur un écran de 800 px de haut, cinquante-six pixels ne se disputent pas.
-   La règle est donc là, et elle est unique. */
+   constat M1) : la hauteur y est rare, et la carte doit rester dominante. */
 @media (min-width: 801px) {
-  :root[data-maquette='onglets'] .app {
-    padding-bottom: var(--hauteur-onglets);
+  .layout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .sidebar {
+    grid-area: 2 / 1;
+  }
+
+  .rendrePanneau {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .main {
+    grid-area: 1 / 2 / span 2;
   }
 }
 

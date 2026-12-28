@@ -49,6 +49,15 @@ export const MESSAGE_SIGNAL_PERDU =
   'tracé reprendra dès que la position revient ; le chemin fait sans signal ' +
   'peut ne pas être compté.'
 
+/**
+ * L'alerte de l'enregistreur, une fois le signal revenu ou la sortie en
+ * pause : seule celle du signal perdu s'en va. Toute autre — une sortie que
+ * le disque a refusée — reste jusqu'à ce qu'on y réponde (#954).
+ */
+export function sansSignalPerdu(alerte: string | null): string | null {
+  return alerte === MESSAGE_SIGNAL_PERDU ? null : alerte
+}
+
 /** Ce que l'enregistreur affiche après une erreur, selon qu'elle passe ou non. */
 export function messagePendantLaSortie(code: number): string {
   return erreurSansRetour(code)

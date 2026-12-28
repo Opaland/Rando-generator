@@ -4,8 +4,8 @@
  *
  * Le PDIPR du Rhône est livré en shapefile, et le format reste courant chez
  * les départements. Seul le `.shp` est lu : le réseau de fond ne garde que la
- * géométrie (`scripts/preparer-pdipr.mjs`), les attributs du `.dbf` ne
- * serviraient à rien.
+ * géométrie (`scripts/preparer-pdipr.mjs`). Un attribut du `.dbf`, quand il
+ * décide quoi embarquer, est lu à part (`dbf.ts`).
  *
  * Ne sert qu'à la préparation, jamais dans le navigateur.
  */
@@ -17,7 +17,12 @@ function corrompu(octet: number): Error {
   return new Error(`shapefile corrompu : enregistrement illisible à l’octet ${String(octet)}`)
 }
 
-export function lignesDuShapefile(octets: ArrayBuffer): [number, number][][] {
+export function lignesDuShapefile(
+  octets: ArrayBuffer,
+  // Par enregistrement (et non par ligne : un enregistrement peut en porter
+  // plusieurs), formes nulles comprises, pour s'aligner sur le `.dbf`.
+  garder: (enregistrement: number) => boolean = () => true,
+): [number, number][][] {
   const v = new DataView(octets)
   if (v.byteLength < 100 || v.getInt32(0, false) !== CODE_FICHIER) {
     throw new Error('ce fichier n’est pas un shapefile')
@@ -28,6 +33,7 @@ export function lignesDuShapefile(octets: ArrayBuffer): [number, number][][] {
   }
   const lignes: [number, number][][] = []
   let o = 100
+  let rang = -1
   while (o + 8 <= v.byteLength) {
     // La longueur est en mots de 16 bits, en-tête de 8 octets non compris.
     const longueur = v.getInt32(o + 4, false) * 2
@@ -36,7 +42,8 @@ export function lignesDuShapefile(octets: ArrayBuffer): [number, number][][] {
     // préparation ne rendrait jamais la main (relecture adverse du 10/11).
     if (longueur < 4 || c + longueur > v.byteLength) throw corrompu(o)
     o = c + longueur
-    if (v.getInt32(c, true) === NULLE) continue
+    rang++
+    if (v.getInt32(c, true) === NULLE || !garder(rang)) continue
     if (longueur < 44) throw corrompu(c - 8)
     const nbParties = v.getInt32(c + 36, true)
     const nbPoints = v.getInt32(c + 40, true)

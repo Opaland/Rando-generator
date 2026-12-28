@@ -5,6 +5,9 @@ import styles from './MapLegend.module.css'
 /**
  * Le réseau du Département dans la légende de la carte (PDIPR, #87).
  *
+ * Le libellé ne dit pas « balisé » : plusieurs producteurs ne publient que des
+ * chemins ou des itinéraires inscrits (#857).
+ *
  * Le libellé dit d'où il vient, **pas** qu'il reste hors du pourcentage de
  * la zone : « À propos › Données et licences » le dit
  * (`ReseauxDepartementaux.tsx`), et le tableau de bord aussi depuis qu'il
@@ -22,7 +25,7 @@ export function LegendeDuFond() {
     <>
       <div className={styles.item} data-testid="legende-reseau-de-fond">
         <span className={styles.swatch} style={{ background: GRIS_VERT }} />
-        réseau balisé du Département
+        réseau du Département
       </div>
       {parcouru && (
         <div className={styles.item} data-testid="legende-fond-parcouru">
