@@ -153,7 +153,7 @@ export function Dashboard({
 
       {celebration && itineraireFete && (
         <p
-          className={styles.celebration}
+          className={`avis avis-neutre ${styles.celebration}`}
           role="status"
           data-testid="celebration"
         >

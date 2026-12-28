@@ -494,7 +494,7 @@ function ItemTrace({
         onConfirm={() => void removeTrack(track.id)}
       />
       {ouvert && (
-        <div className={styles.outing} data-testid="track-outing">
+        <div className={`avis avis-neutre ${styles.outing}`} data-testid="track-outing">
           <p className={styles.outingTitle}>{outingLabel(track)}</p>
           {outingDetail.loading ? (
             <p className={styles.outingHint} role="status">
