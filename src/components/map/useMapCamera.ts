@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react'
+import { useEffect, type RefObject, useRef } from 'react'
 import { LngLatBounds, type Map as MaplibreMap } from 'maplibre-gl'
 import { itineraryCoords } from '../../core/mapdata.ts'
 import { bearingDegrees } from '../../core/geo.ts'
@@ -128,9 +128,15 @@ export function useMapCamera(
   // La zone choisie, avant que son réseau n'arrive : Overpass peut mettre des
   // minutes, et le réseau du Département était déjà là, hors de l'écran (#774).
   const zoneDemandee = useAppStore((s) => s.zoneDemandee)
+  const demandee = useRef<string | null>(null)
   useEffect(() => {
     const map = mapRef.current
-    const emprise = empriseACadrer(zoneDemandee)
+    const avant = demandee.current
+    demandee.current = zoneDemandee
+    // Demande abandonnée ou en échec : retour à la zone affichée.
+    const { zoneKey } = useAppStore.getState()
+    const retour = avant !== null && avant !== zoneKey ? zoneKey : null
+    const emprise = empriseACadrer(zoneDemandee ?? retour)
     if (!map || !ready || !emprise) return
     const [ouest, sud, est, nord] = emprise
     return cadrerJusquaCeQuePose(map, new LngLatBounds([ouest, sud], [est, nord]), {
