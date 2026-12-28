@@ -1,3 +1,4 @@
+import { appariementDe } from '../core/appariementDe.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { longueursDeLItineraire } from '../core/longueurAffichee.ts'
 import { phraseDeJalon } from '../core/milestones.ts'
@@ -27,7 +28,7 @@ export function ItineraryCard() {
     customItineraries.find((i) => i.osmRelationId === selectedItineraryId)
   if (!itin) return null
 
-  const relevantMatching = itin.network === 'PERSO' ? customMatching : matching
+  const relevantMatching = appariementDe(itin, { matching, customMatching })
   const result = relevantMatching?.results.find(
     (r) => r.itineraryId === selectedItineraryId,
   )
