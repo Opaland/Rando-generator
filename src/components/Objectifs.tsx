@@ -3,6 +3,7 @@ import { displayName, formatKm, formatPct } from '../lib/format.ts'
 import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
 import { EmporterLeReste } from './EmporterLeReste.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
+import { SortieQuiAvance } from './SortieQuiAvance.tsx'
 import styles from './Objectifs.module.css'
 
 /** Tronçons montrés par objectif : au-delà, ce n'est plus un plan, c'est une liste. */
@@ -132,6 +133,7 @@ export function Objectifs() {
                         tronçons, plus courts.
                       </p>
                     )}
+                    <SortieQuiAvance itineraire={itineraire} samples={matching.samples} />
                     {resume.troncons.length > 0 && (
                       <EmporterLeReste
                         itineraire={itineraire}

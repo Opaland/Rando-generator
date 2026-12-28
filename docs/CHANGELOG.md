@@ -59,6 +59,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Nouveautés — features
 
+- Objectifs : pour une distance choisie, en aller-retour ou en traversée, la
+  portion balisée qui fait le plus avancer, et ce qu’elle rapporte (#802).
 - Une zone de la liste s'ouvre depuis un extrait servi par le site, refait
   chaque semaine, au lieu d'attendre un serveur OpenStreetMap ; « Actualiser
   les tracés » va toujours à la source (#915).
