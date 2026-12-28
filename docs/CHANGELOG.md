@@ -28,6 +28,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Applicatif
 
+#### Bugs corrigés
+
+- Exemple : au téléphone, le bandeau « Démonstration » ne cache plus le chiffre principal (#1025).
+
 #### Nouveautés — technical enablers
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
