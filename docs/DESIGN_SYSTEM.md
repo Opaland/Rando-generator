@@ -71,6 +71,7 @@ distingue donc plus par sa teinte : il est **souligné**
 
 | Jeton | Valeur | Rôle |
 |---|---|---|
+| `--enregistrement` | `var(--rouge-balisage)` | Le témoin d’une sortie qui s’enregistre ; éclairci en sombre (#732) |
 | `--action` | `var(--encre)` | Fond et bord de l’action principale |
 | `--sur-action` | `var(--papier)` | Texte posé dessus |
 | `--action-lisible` | `var(--encre)` | Lien, bouton-lien, coche |

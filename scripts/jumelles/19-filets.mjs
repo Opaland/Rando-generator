@@ -26,8 +26,6 @@ const DOSSIER = "src/components";
 const PAS_DES_AVIS = {
   "CustomItineraries.module.css | .rowSelected":
     "ligne de liste choisie : le filet dit « celle-ci », pas un ton",
-  "Dashboard.module.css | .celebration":
-    "bouclé : un filet de 3 px, à la couleur du balisage",
   "Dashboard.module.css | .declare":
     "citation en retrait, sans fond",
   "ItineraryCard.module.css | .card":
@@ -38,8 +36,6 @@ const PAS_DES_AVIS = {
     "liste en retrait, sans fond",
   "RouteDrawer.module.css | .panel":
     "bord du panneau flottant, 5 px",
-  "TrackManager.module.css | .outing":
-    "sortie rattachée à une trace : un filet de 3 px",
   "TrackManager.module.css | .declarations":
     "liste en retrait, sans fond",
 };

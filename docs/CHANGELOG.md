@@ -42,6 +42,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Exemple : au téléphone, le bandeau « Démonstration » ne cache plus le chiffre principal (#1025).
 - Mes sorties : à un seul mois, plus de barre pleine largeur qui ne compare rien (#1022).
 - Carte : « Ma position » et « Guide de démarrage » ont le même dessin (#729).
+- Couleurs : le rouge ne désigne plus que le balisage et les dangers ; le témoin d’enregistrement se lit en thème sombre (#732).
 
 #### Nouveautés — technical enablers
 
