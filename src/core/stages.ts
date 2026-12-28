@@ -2,6 +2,7 @@ import { formatKm } from '../lib/format.ts'
 import { emprise } from './emprise.ts'
 import { distanceMeters } from './geo.ts'
 import { chainWays } from './chainage.ts'
+import { metresDe, partFaite } from './sampling.ts'
 import { estUnCouchage } from './couchage.ts'
 import type { GpxWaypoint } from './gpxExport.ts'
 import type {
@@ -21,9 +22,10 @@ import { STEP_METERS } from './types.ts'
  * découpage — les étapes officielles sont éditoriales et protégées. Celles-ci
  * sont donc calculées, régulières, et présentées comme telles.
  *
- * L'unité est l'échantillon de matching (un point tous les STEP_METERS) :
- * une étape mesure exactement ce que le pourcentage mesure, donc les deux
- * chiffres ne peuvent pas se contredire.
+ * Le découpage se fait en échantillons de matching (un point tous les
+ * STEP_METERS) ; la part faite se pèse en mètres de chemin (`metresDe`),
+ * comme le pourcentage de l'itinéraire, donc les deux chiffres ne peuvent
+ * pas se contredire.
  */
 
 /** Longueur visée d'une étape : une journée de marche soutenue. */
@@ -100,12 +102,18 @@ function mesuresDeLaTranche(
   const premier = tranche[0]
   const dernier = tranche[tranche.length - 1]
   if (!premier || !dernier) return null
-  const faits = tranche.filter((s) => s.done).length
+  let total = 0
+  let faits = 0
+  for (const s of tranche) {
+    const metres = metresDe(s, stepMeters)
+    total += metres
+    if (s.done) faits += metres
+  }
   return {
-    pct: (faits / tranche.length) * 100,
+    pct: partFaite(faits, total),
     // Compté, pas déduit du pourcentage : la somme des étapes retombe sur
     // ce que les échantillons ont mesuré (relecture de #834).
-    doneMeters: faits * stepMeters,
+    doneMeters: faits,
     start: [premier.lon, premier.lat],
     end: [dernier.lon, dernier.lat],
     bounds: boundsOf(tranche),

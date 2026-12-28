@@ -3,7 +3,7 @@ import { useAppStore } from '../store/appStore.ts'
 import { LEGENDE_DES_ETOILES, etoilesDeSortie } from '../core/affichage.ts'
 import { bilanDeLImport } from '../core/apresImport.ts'
 import { formatDenivele, formatKm, importProgressLabel } from '../lib/format.ts'
-import { outingLabel } from '../core/outing.ts'
+import { MIN_OUTING_METERS, outingLabel } from '../core/outing.ts'
 import { listerDeclarations } from '../core/declaratif.ts'
 import { VenirDeStrava } from './VenirDeStrava.tsx'
 import { RetoursDImport } from './RetoursDImport.tsx'
@@ -173,13 +173,14 @@ export function TrackManager({
         <p className={styles.dropHint}>
           Lecture 100 % locale : vos traces ne sont envoyées nulle part. Vous
           pouvez aussi déposer l’archive d’export de Strava ou Garmin, telle
-          quelle : elle est ouverte ici, sur votre appareil.
+          quelle, ou une sauvegarde de Sentiers : elle est ouverte ici, sur votre
+          appareil.
         </p>
         <VenirDeStrava />
         <input
           ref={inputRef}
           type="file"
-          accept=".gpx,.fit,.tcx,.gz,.zip,application/gpx+xml,application/vnd.ant.fit,application/gzip,application/zip"
+          accept=".gpx,.fit,.tcx,.gz,.zip,.json,application/gpx+xml,application/vnd.ant.fit,application/gzip,application/zip,application/json"
           multiple
           hidden
           data-testid="gpx-input"
@@ -501,8 +502,8 @@ function ItemTrace({
             </p>
           ) : outingDetail.highlights.length === 0 ? (
             <p className={styles.outingHint}>
-              Cette sortie n’a fait avancer aucun itinéraire balisé de la zone
-              chargée.
+              Cette sortie n’a suivi aucun itinéraire balisé de la zone chargée
+              sur {MIN_OUTING_METERS} m ou plus.
             </p>
           ) : (
             <>

@@ -237,6 +237,7 @@ texte, et un mot y perd sa silhouette.
 | `.btn-primary` | L'action principale d'un panneau |
 | `.btn-secondary` | Les autres |
 | `.btn-sur-sombre` | Une action posée sur un panneau sombre |
+| `.btn-carte` | Une commande posée sur la carte, en pilule (#729) |
 | `.btn-link` | Une action dans le fil du texte ; `.btn-danger` lui donne le ton de ce qui détruit |
 | `.btn-icon-close` | Fermer |
 

@@ -155,6 +155,12 @@ export interface Sample {
   done: boolean
   /** Distance à la trace GPS la plus proche, renseignée par le matching. */
   distanceMeters?: number
+  /**
+   * Sa part de la longueur de son chemin, en mètres (#971) : la longueur du
+   * chemin divisée par le nombre de ses échantillons. Absente d'un
+   * échantillon posé sans elle (données de test) — `metresDe` rend alors le pas.
+   */
+  metres?: number
 }
 
 /** Trace GPX utilisateur. */

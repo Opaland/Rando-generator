@@ -1,7 +1,7 @@
 import { chainWays } from './chainage.ts'
 import { distanceMeters } from './geo.ts'
 import { resumeObjectif } from './objectifs.ts'
-import { polylineLengthMeters } from './sampling.ts'
+import { metresDe } from './sampling.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 import { STEP_METERS } from './types.ts'
 
@@ -28,10 +28,7 @@ interface Choix {
 
 interface Point {
   sample: Sample
-  /**
-   * Mètres de chemin que cet échantillon représente. Pas le pas : un chemin
-   * de 30 m a un échantillon, comme un de 100.
-   */
+  /** Mètres de chemin que cet échantillon représente (`metresDe`). */
   metres: number
 }
 
@@ -56,10 +53,9 @@ function morceaux(itinerary: Itinerary, samples: Sample[]): Morceau[] {
     const coords = chemins.get(maillon.wayId) ?? []
     const tracee = maillon.reversed ? [...coords].reverse() : coords
     const liste = parChemin.get(maillon.wayId) ?? []
-    const metres = liste.length === 0 ? 0 : polylineLengthMeters(coords) / liste.length
     const points = (maillon.reversed ? [...liste].reverse() : liste).map((sample) => ({
       sample,
-      metres,
+      metres: metresDe(sample, STEP_METERS),
     }))
     const debut = tracee[0]
     const fin = tracee[tracee.length - 1]

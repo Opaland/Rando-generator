@@ -26,10 +26,22 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.0.0
 
+### Moteur
+
+#### Bugs corrigés
+
+- Les pourcentages et les kilomètres parcourus pèsent chaque chemin à sa longueur : ils bougent tous une fois, surtout sur les boucles de moins de 5 km, et un itinéraire peut gagner ou perdre son « bouclé » (#971).
+
 ### Applicatif
 
 #### Bugs corrigés
 
+- Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
+- Sauvegarde : déposée parmi ses sorties, elle est restaurée au lieu d’être refusée (#1004).
+- Hors ligne : un « Emporter » incomplet se relance et ne redemande que ce qui manque ; un appareil plein est annoncé (#1008).
+- Exemple : au téléphone, le bandeau « Démonstration » ne cache plus le chiffre principal (#1025).
+- Mes sorties : à un seul mois, plus de barre pleine largeur qui ne compare rien (#1022).
+- Carte : « Ma position » et « Guide de démarrage » ont le même dessin (#729).
 - Couleurs : le rouge ne désigne plus que le balisage et les dangers ; le témoin d’enregistrement se lit en thème sombre (#732).
 
 #### Nouveautés — technical enablers
