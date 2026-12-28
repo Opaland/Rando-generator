@@ -335,4 +335,8 @@ ne s'efface pas (CLAUDE.md §4bis).
   **sélecteurs** de zone, pas les identifiants : une fusion « ancien fichier
   + nouveau contour » écrite sur l'identifiant échoue, et le script suivant
   commite tous les contours régénérés.
+- 2026-12-28 — Indre-et-Loire — une page « de marge » vide, ajoutée aux
+  `urls` d'un jeu paginé, rend le contrôle des sources rouge (« aucune ligne
+  retenue ») → pas de page vide : `pageTronquee` arrête la préparation si la
+  dernière revient pleine.
 
