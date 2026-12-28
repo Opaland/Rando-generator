@@ -332,7 +332,7 @@ export function gpxFilename(name: string): string {
   const slug = pourChercher(name)
     // Les lettres de tout alphabet : un nom japonais ou cyrillique rendait
     // toutes ces sorties sous le même nom (#948).
-    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '')
   return `sentiers-${slug || 'itineraire'}.gpx`
 }

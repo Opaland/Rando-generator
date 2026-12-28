@@ -216,14 +216,31 @@ export function nommerLesEntrees(
       : undefined
     return { feuille: feuilleSansGz(chemin), nom }
   })
-  // Les noms de fichiers gardés sont pris d'avance : une activité appelée
-  // `5.gpx` ne doit pas en faire un second (#948).
-  const pris = new Set(lues.filter((l) => l.nom === undefined).map((l) => l.feuille))
-  return lues.map(({ feuille, nom }) => {
-    if (nom === undefined) return feuille
-    // « Rando (2) » peut être un vrai nom : on avance jusqu'à un libre.
-    let libre = nom
-    for (let n = 2; pris.has(libre); n++) libre = `${nom} (${n})`
+  // Chaque nom est d'abord réservé à un seul porteur : les fichiers gardés,
+  // puis les activités. « Rando (2) » peut être un vrai nom, et `5.gpx` un
+  // fichier présent dans deux dossiers (#948).
+  const pris = new Set<string>()
+  const rendus: (string | undefined)[] = []
+  const reserver = (deFichier: boolean) => {
+    lues.forEach(({ feuille, nom }, i) => {
+      const voulu = nom ?? feuille
+      if ((nom === undefined) !== deFichier || pris.has(voulu)) return
+      pris.add(voulu)
+      rendus[i] = voulu
+    })
+  }
+  reserver(true)
+  reserver(false)
+  // Le dernier numéro essayé par nom : un export en répète des milliers.
+  const suivant = new Map<string, number>()
+  return lues.map(({ feuille, nom }, i) => {
+    const rendu = rendus[i]
+    if (rendu !== undefined) return rendu
+    const voulu = nom ?? feuille
+    let n = suivant.get(voulu) ?? 2
+    while (pris.has(`${voulu} (${n})`)) n++
+    const libre = `${voulu} (${n})`
+    suivant.set(voulu, n + 1)
     pris.add(libre)
     return libre
   })
