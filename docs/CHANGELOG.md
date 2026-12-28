@@ -28,6 +28,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Applicatif
 
+#### Bugs corrigés
+
+- Mes sorties : à un seul mois, plus de barre pleine largeur qui ne compare rien (#1022).
+
 #### Nouveautés — technical enablers
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
