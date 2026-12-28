@@ -1120,7 +1120,7 @@ export async function fetchOverpass(
         }
         continue
       }
-      const data: unknown = await lireCorps(response, options.onProgress)
+      const data = await lireCorps(response, options.onProgress)
       if (!isOverpassResponse(data)) continue
       if (estUnEchecDeserveur(data)) {
         dernierMotif = data.remark

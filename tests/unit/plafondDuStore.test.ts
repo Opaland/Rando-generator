@@ -34,7 +34,7 @@ import { describe, it, expect } from 'vitest'
  * test rend impossible.
  */
 
-const fichiers: Record<string, string> = import.meta.glob<string>(
+const fichiers = import.meta.glob<string>(
   '../../src/store/*.ts',
   { query: '?raw', import: 'default', eager: true },
 )

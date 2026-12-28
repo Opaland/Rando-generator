@@ -61,7 +61,7 @@ import {
  * texte. C'est ce que fait la seconde assertion ci-dessous.
  */
 
-const feuilles: Record<string, string> = import.meta.glob<string>(
+const feuilles = import.meta.glob<string>(
   '../../src/components/*.module.css',
   { query: '?raw', import: 'default', eager: true },
 )

@@ -319,7 +319,8 @@ export async function lireArchiveBackup(
     parcoursDeclares: Array.isArray(declares)
       ? declares.filter(estParcoursDeclare).map((d) => ({
           itineraryId: d.itineraryId,
-          date: d.date ?? null,
+          // La garde laisse passer une date absente : le type, lui, ne le dit pas.
+          date: typeof d.date === 'string' ? d.date : null,
           declareLe: d.declareLe,
         }))
       : [],

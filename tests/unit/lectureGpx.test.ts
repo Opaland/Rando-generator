@@ -58,7 +58,7 @@ describe('parseGpx', () => {
         throw new Error('analyseur indisponible')
       },
     }
-    expect(() => parseGpx('<gpx/>', casse as unknown as DOMParser)).toThrow(
+    expect(() => parseGpx('<gpx/>', casse)).toThrow(
       'Ce fichier n’est pas un XML valide. Vérifiez qu’il s’agit bien d’un export GPX.',
     )
   })
@@ -114,7 +114,7 @@ describe('parseTcx', () => {
         throw new Error('analyseur indisponible')
       },
     }
-    expect(() => parseTcx('<x/>', casse as unknown as DOMParser)).toThrow(message)
+    expect(() => parseTcx('<x/>', casse)).toThrow(message)
   })
 
   it('nomme son erreur', () => {

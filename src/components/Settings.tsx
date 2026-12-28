@@ -3,7 +3,6 @@ import { COMPLETION_CHOICES } from '../core/milestones.ts'
 import {
   NIVEAUX_TOLERANCE,
   niveauDesMetres,
-  type NiveauTolerance,
 } from '../core/tolerance.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { TOLERANCE_MAX, TOLERANCE_MIN } from '../core/tolerance.ts'
@@ -50,7 +49,7 @@ export function Settings() {
   }, [setTolerance])
 
   const shown = draft ?? toleranceMeters
-  const niveauActuel: NiveauTolerance | null = niveauDesMetres(shown)
+  const niveauActuel = niveauDesMetres(shown)
 
   const onChange = (next: number) => {
     reglage.current?.changer(next)
