@@ -1,49 +1,45 @@
 import { useEffect, type RefObject, useRef } from 'react'
-import { LngLatBounds, type Map as MaplibreMap } from 'maplibre-gl'
+import { LngLatBounds, type LngLatBoundsLike, type Map as MaplibreMap } from 'maplibre-gl'
 import { itineraryCoords } from '../../core/mapdata.ts'
 import { bearingDegrees } from '../../core/geo.ts'
 import { boucleAMontrer } from '../../core/demonstration.ts'
 import { empriseACadrer } from '../../core/emprisesDeZone.ts'
-import {
-  margeBasseCadrable,
-  margeBassePanneau,
-} from '../../lib/mapPadding.ts'
+import { margeBasseCadrable, margeBassePanneau } from '../../lib/mapPadding.ts'
 import { REQUETE_COMPACTE } from '../../lib/ecran.ts'
-import { recouvrementDuBas, versLeMilieuVisible } from './ceQuiRecouvre.ts'
+import {
+  BORD_DE_CADRAGE,
+  margeDuHaut,
+  recouvrementDuBas,
+  versLeMilieuVisible,
+} from './ceQuiRecouvre.ts'
 import { useAppStore } from '../../store/appStore.ts'
 import type { LonLat } from '../../core/types.ts'
 
-/**
- * Le bord laissé autour d'une zone ou d'un itinéraire cadré. Nommé parce que
- * `margeBasseCadrable` doit connaître celui que reçoit `fitBounds` : deux
- * nombres écrits à part finiraient par diverger (CLAUDE.md §4).
- */
-const BORD_DE_CADRAGE = 48
-
-/**
- * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
- * que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et le
- * crédit recouvrent de la carte. Nommé parce que deux cadrages s'en servent — la zone, et les
- * étapes et traces de `focusBounds` (#743, §4) ; le second, écrit à part
- * avec un bord plat, cachait le bas d'une trace sous la feuille.
- */
-function bordsHorsDuPanneau(map: MaplibreMap): {
+interface Bords {
   top: number
   left: number
   right: number
   bottom: number
-} {
+}
+
+/**
+ * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
+ * que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et le
+ * crédit recouvrent de la carte, le haut ce que la légende recouvre (#1033).
+ * Nommé parce que tous les `fitBounds` s'en servent (#743, §4) : écrit à part
+ * avec un bord plat, l'un d'eux cachait le bas d'une trace sous la feuille.
+ */
+function bordsHorsDuPanneau(map: MaplibreMap, bas = recouvrementDuBas(map)): Bords {
   const cadre = map.getContainer().getBoundingClientRect()
+  const b = BORD_DE_CADRAGE
   // Feuille pleine, la marge dépassait la carte et MapLibre refusait de
   // cadrer : la zone choisie n'était nulle part à l'écran (#704).
-  const recouvre = margeBasseCadrable(
-    cadre,
-    BORD_DE_CADRAGE,
-    recouvrementDuBas(map),
-  )
-  const b = BORD_DE_CADRAGE
-  return { top: b, left: b, right: b, bottom: b + recouvre }
+  const recouvre = margeBasseCadrable(cadre, b, bas)
+  return { top: margeDuHaut(map, recouvre), left: b, right: b, bottom: b + recouvre }
 }
+
+/** Une seule reprise par carte : deux se disputeraient la caméra. */
+const repriseEnCours = new WeakMap<MaplibreMap, () => void>()
 
 /**
  * Cadre, puis reprend tant que la mise en page mesurée n'est pas celle qui
@@ -56,9 +52,11 @@ function bordsHorsDuPanneau(map: MaplibreMap): {
  * d'un itinéraire a le même défaut dans l'autre sens : la feuille se replie
  * pendant qu'on la mesure (27/12, `cadrage-selection.spec.ts`).
  *
- * Deux signaux, donc, et eux seuls : la classe du crédit, et la fin de la
- * transition de la feuille. Le premier ne recadre pas pendant que la feuille
- * bouge, son rectangle n'étant alors celui d'aucun état.
+ * Trois signaux, donc, et eux seuls : la classe du crédit, la fin de la
+ * transition de la feuille, et la taille de la légende — le réseau du
+ * Département lui ajoute une ligne quand il arrive, après le cadrage
+ * (#1033). Aucun ne recadre pendant que la feuille bouge, son rectangle
+ * n'étant alors celui d'aucun état.
  *
  * Ce que la reprise ne fait **pas** : suivre la personne. Elle s'arrête à son
  * premier geste, où qu'il tombe — la carte, la feuille, le clavier. Recadrer
@@ -67,14 +65,16 @@ function bordsHorsDuPanneau(map: MaplibreMap): {
  */
 function cadrerJusquaCeQuePose(
   map: MaplibreMap,
-  bounds: LngLatBounds,
+  bounds: LngLatBoundsLike,
   options: { duration: number; maxZoom?: number },
 ): () => void {
-  let margeBasse = -1
+  repriseEnCours.get(map)?.()
+  let marges = ''
   const cadrer = () => {
     const padding = bordsHorsDuPanneau(map)
-    if (padding.bottom === margeBasse) return
-    margeBasse = padding.bottom
+    const mesurees = `${String(padding.top)}/${String(padding.bottom)}`
+    if (mesurees === marges) return
+    marges = mesurees
     map.fitBounds(bounds, { ...options, padding })
   }
   cadrer()
@@ -92,16 +92,29 @@ function cadrerJusquaCeQuePose(
     if (evenement.target === panneau) reprendre()
   }
   const observateur = new MutationObserver(reprendre)
+  const taille = new ResizeObserver(reprendre)
+  // La légende n'est là que si elle a quelque chose à nommer.
+  const suivreLaLegende = () => {
+    taille.disconnect()
+    const legende = map.getContainer().querySelector('[data-testid="map-legend"]')
+    if (legende) taille.observe(legende)
+  }
+  const presence = new MutationObserver(suivreLaLegende)
   const lacher = () => {
     observateur.disconnect()
+    taille.disconnect()
+    presence.disconnect()
     panneau?.removeEventListener('transitionend', feuillePosee)
     for (const geste of GESTES) document.removeEventListener(geste, lacher, true)
   }
   if (credit) {
     observateur.observe(credit, { attributes: true, attributeFilter: ['class'] })
   }
+  suivreLaLegende()
+  presence.observe(map.getContainer(), { childList: true })
   panneau?.addEventListener('transitionend', feuillePosee)
   for (const geste of GESTES) document.addEventListener(geste, lacher, true)
+  repriseEnCours.set(map, lacher)
   return lacher
 }
 
@@ -242,18 +255,8 @@ export function useMapCamera(
     // Ce que la fiche recouvre réellement du bas de la carte : la règle vit
     // dans lib/mapPadding, où elle est vérifiée sur les deux dispositions —
     // et où une piste écartée est écrite, pour qu'on ne la reprenne pas.
-    const recouvre = margeBasseCadrable(
-      cadre,
-      BORD_DE_CADRAGE,
-      margeBassePanneau(cadre, panneau),
-    )
     map.fitBounds(bounds, {
-      padding: {
-        top: BORD_DE_CADRAGE,
-        left: BORD_DE_CADRAGE,
-        right: BORD_DE_CADRAGE,
-        bottom: BORD_DE_CADRAGE + recouvre,
-      },
+      padding: bordsHorsDuPanneau(map, margeBassePanneau(cadre, panneau)),
       duration: 500,
       maxZoom: 15,
     })
@@ -313,12 +316,17 @@ export function useMapCamera(
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || !focusBounds) return
-    map.fitBounds(focusBounds, {
-      padding: bordsHorsDuPanneau(map),
-      duration: 500,
-      maxZoom: 14,
-    })
+    // Pas rendu à React : effacer la cible relance l'effet, et arrêterait la
+    // reprise aussitôt. Le geste suivant, ou le cadrage suivant, l'arrête.
+    cadrerJusquaCeQuePose(map, focusBounds, { duration: 500, maxZoom: 14 })
     useAppStore.getState().clearFocusBounds()
   }, [mapRef, focusBounds, ready])
+
+  useEffect(() => {
+    const map = mapRef.current
+    return () => {
+      if (map) repriseEnCours.get(map)?.()
+    }
+  }, [mapRef, ready])
 
 }
