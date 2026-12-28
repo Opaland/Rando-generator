@@ -158,6 +158,44 @@ async function degzipper(octets: Uint8Array): Promise<string> {
   return texte + decodeur.decode()
 }
 
+/** De quoi lire l'en-tête d'une sauvegarde, sans charger des années de sorties. */
+const OCTETS_DU_DEBUT = 65_536
+
+/** Ce qu'écrit `buildBackup` en premier : reconnu au contenu, pas au nom. */
+const DEBUT_DE_SAUVEGARDE = new RegExp(`^\\s*\\{\\s*"format"\\s*:\\s*"${BACKUP_FORMAT}"`)
+
+/**
+ * Ce fichier est-il une sauvegarde de Sentiers, compressée ou non (#1004) ?
+ *
+ * Seul le début est lu. Un fichier illisible répond non : c'est à la lecture
+ * qui suit de dire pourquoi.
+ */
+export async function estUneSauvegarde(fichier: Blob): Promise<boolean> {
+  try {
+    const octets = new Uint8Array(
+      await fichier.slice(0, OCTETS_DU_DEBUT).arrayBuffer(),
+    )
+    const debut = estGzip(octets) ? await premierMorceau(octets) : octets
+    return DEBUT_DE_SAUVEGARDE.test(new TextDecoder().decode(debut))
+  } catch {
+    return false
+  }
+}
+
+/** Le premier morceau décompressé d'un gzip dont on n'a que le début. */
+async function premierMorceau(octets: Uint8Array): Promise<Uint8Array | undefined> {
+  const flux = new DecompressionStream('gzip')
+  const lecteur = flux.readable.getReader()
+  // Demandé avant d'écrire : la fin manque, et l'erreur qu'elle lève
+  // emporterait un morceau que personne n'attendait encore.
+  const lecture = lecteur.read()
+  const plume = flux.writable.getWriter()
+  void plume.write(new Uint8Array(octets)).then(() => plume.close()).catch(() => undefined)
+  const { value } = await lecture
+  void lecteur.cancel().catch(() => undefined)
+  return value
+}
+
 /**
  * Un fichier de sauvegarde vient du disque : rien n'y est garanti. Tout est
  * relu comme des valeurs inconnues, jamais comme les types du programme —
