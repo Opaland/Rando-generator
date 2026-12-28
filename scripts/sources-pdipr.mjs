@@ -242,6 +242,18 @@ export const SOURCES_PDIPR = {
     source: "Source : Conseil départemental du Finistère - 02/02/2024 — PDIPR, Licence Ouverte 2.0",
     nom: "Finistère",
   },
+  /*
+    La Loire-Atlantique, le 27/12 : l'export GeoJSON du portail du
+    Département (WGS84), Licence Ouverte 2.0 (`license_url` de la fiche,
+    `lov2` sur data.gouv.fr).
+  */
+  "loire-atlantique": {
+    url:
+      "https://data.loire-atlantique.fr/api/explore/v2.1/catalog/datasets/" +
+      "224400028_itineraires-de-promenade-et-de-randonnee-en-loire-atlantique-pdipr/exports/geojson",
+    source: "Département de Loire-Atlantique — PDIPR, Licence Ouverte 2.0",
+    nom: "Loire-Atlantique",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

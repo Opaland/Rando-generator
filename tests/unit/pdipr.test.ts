@@ -729,6 +729,25 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /* La Loire-Atlantique, le 27/12 : PDIPR du Département, Licence Ouverte 2.0. */
+  it('désigne le jeu de Loire-Atlantique pour sa zone, avec son crédit', () => {
+    const jeu = jeuPdiprPour('loire-atlantique')
+    expect(jeu?.fichier).toBe('data/pdipr-loire-atlantique.json')
+    expect(jeu?.credit.qui).toBe('Département de Loire-Atlantique')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de Loire-Atlantique les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('loire-atlantique')
+    expect(jeu).not.toBeNull()
+    const extremes = [[-2.5588, 47.3744], [-0.9301, 47.3996], [-1.7683, 46.9218], [-1.4464, 47.8035]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [-1.6, 47.3]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()
