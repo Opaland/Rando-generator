@@ -113,6 +113,11 @@ test.describe('au téléphone', () => {
     await page.getByTestId('itinerary-card-detail-link').click()
     const etapes = page.getByTestId('detail-stages')
     await etapes.scrollIntoViewIfNeeded()
+    // Une seule ligne ne descend pas jusqu'au bord commun ; une vraie zone en
+    // a deux ou trois.
+    await page.getByTestId('map-legend').evaluate((e: HTMLElement) => {
+      e.append(Object.assign(document.createElement('div'), { textContent: 'Une ligne de plus' }))
+    })
     await etapes.getByRole('button').nth(2).click()
 
     // Étape 3 : de 40 à 60 km vers le nord, à 4,5° E.
@@ -143,8 +148,13 @@ test.describe('au téléphone', () => {
               // Cadrée : entière au-dessus de la fiche, qu'on regarde à ce
               // moment-là, et serrée — au moins la moitié de la place libre,
               // sans quoi la vue d'avant passerait pour un cadrage (§1).
-              const libre = haut - carte.top
-              const entiere = yNord > carte.top && ySud < haut
+              // Libre commence sous la légende, qui cachait le nord (#1033).
+              const legende = document
+                .querySelector('[data-testid="map-legend"]')
+                ?.getBoundingClientRect()
+              if (!legende) return 'pas de légende'
+              const libre = haut - legende.bottom
+              const entiere = yNord > legende.bottom && ySud < haut
               const serree = ySud - yNord > libre / 2
               return entiere && serree
                 ? 'au-dessus de la fiche'
