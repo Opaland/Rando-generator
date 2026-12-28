@@ -322,3 +322,61 @@ test('sous le plafond, la demande part et compte', async ({ page }) => {
   )
   expect(compte).toBe(10)
 })
+
+/*
+  Quatrième usage : le guide de sortie. Claude cherche dans les itinéraires de
+  la zone, puis propose ; l'API simulée joue les deux tours en reprenant ce
+  que la recherche a rendu.
+*/
+test('le guide propose une sortie de la zone, et sa fiche s’ouvre', async ({ page }) => {
+  const corps: string[] = []
+  let raison = 'Elle répond à votre demande.'
+  await page.route('https://api.anthropic.com/**', async (route) => {
+    const cors = {
+      'access-control-allow-origin': '*',
+      'access-control-allow-headers': '*',
+      'access-control-allow-methods': 'POST, OPTIONS',
+    }
+    if (route.request().method() === 'OPTIONS') {
+      await route.fulfill({ status: 204, headers: cors })
+      return
+    }
+    const recu = route.request().postData() ?? ''
+    corps.push(recu)
+    const bloc = (JSON.parse(recu) as { messages: { content: { content?: string }[] | string }[] }).messages
+      .flatMap((m) => (Array.isArray(m.content) ? m.content : []))
+      .find((b) => b.content !== undefined)?.content
+    const trouve = bloc ? (JSON.parse(bloc) as { itineraires: { id: number }[] }).itineraires[0] : null
+    await route.fulfill({
+      status: 200,
+      headers: { ...cors, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        id: 'msg_g',
+        type: 'message',
+        role: 'assistant',
+        model: 'claude-opus-5-5',
+        content: trouve
+          ? [{ type: 'tool_use', id: 'toolu_p', name: 'proposer_sorties', input: { propositions: [{ id: trouve.id, raison }] } }]
+          : [{ type: 'tool_use', id: 'toolu_c', name: 'chercher_itineraires', input: {} }],
+        stop_reason: 'tool_use',
+        stop_sequence: null,
+        usage: { input_tokens: 900, output_tokens: 80 },
+      }),
+    })
+  })
+  await poserLaCle(page, false)
+  await page.getByTestId('zone-pilat').click()
+  await page.getByTestId('guide-champ').fill('Une sortie pas encore faite')
+  await page.getByTestId('guide-demander').click()
+  await expect(page.getByTestId('guide-reponse')).toContainText(raison)
+  expect(corps).toHaveLength(2)
+  expect(corps.join('')).not.toMatch(/45\.4\d|4\.5\d{2}/)
+  await page.getByTestId('guide-ouvrir').click()
+  await expect(page.getByTestId('itinerary-card')).toBeVisible()
+
+  // Un nombre qui ne vient pas de la recherche retient toute la réponse.
+  raison = 'Comptez 987 km.'
+  await page.getByTestId('guide-demander').click()
+  await expect(page.getByTestId('guide-retenu')).toContainText('987')
+  await expect(page.getByTestId('guide-reponse')).toHaveCount(0)
+})

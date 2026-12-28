@@ -147,6 +147,8 @@ const PLAFONDS: Record<string, number> = {
   'MapLegend.tsx': 135,
   'OfflineBanner.tsx': 115,
   'NextOuting.tsx': 115,
+  // 28/12 : le guide de sortie ; ses outils sont dans core/guideDeSortie.ts.
+  'GuideDeSortie.tsx': 205,
   // 130 le 27/12 : neuf, la sortie qui fait le plus avancer un objectif (#802).
   'SortieQuiAvance.tsx': 130,
   // Relevé de 105 à 150 le 23/12 (#751) : le guide est devenu un dialogue —

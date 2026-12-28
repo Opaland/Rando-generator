@@ -25,6 +25,7 @@ import { ItineraryDetail } from './components/ItineraryDetail.tsx'
 import { ItineraryList } from './components/ItineraryList.tsx'
 import { LocateButton } from './components/LocateButton.tsx'
 import { NextOuting } from './components/NextOuting.tsx'
+import { GuideDeSortie } from './components/GuideDeSortie.tsx'
 import { Objectifs } from './components/Objectifs.tsx'
 import { OfflineBanner } from './components/OfflineBanner.tsx'
 import { UpdateBanner } from './components/UpdateBanner.tsx'
@@ -626,6 +627,7 @@ function App() {
             {sections.prochaineSortie && visible('prochaineSortie') && (
               <Ancre section="prochaineSortie">
                 <NextOuting />
+                <GuideDeSortie />
               </Ancre>
             )}
             {sections.historique && visible('historique') && (

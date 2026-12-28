@@ -108,6 +108,19 @@ export const CONSIGNE_QUESTIONS = [
   'Forme : une à quatre phrases, au vouvoiement, sans titre, sans liste, sans mise en forme.',
 ].join('\n')
 
+/**
+ * La consigne du guide de sortie (`guideDeSortie`) : chercher, puis rendre
+ * ses propositions par l'outil final.
+ */
+export const CONSIGNE_GUIDE = [
+  'Tu aides, en français, une personne à choisir sa prochaine randonnée parmi les itinéraires balisés de la zone affichée. Tu ne les vois pas : cherche-les avec l’outil, en élargissant si rien ne sort, puis rends une à trois sorties avec l’outil de proposition.',
+  ...REGLES,
+  '- Tu ne connais ni la position de la personne, ni la météo, ni l’état des sentiers : n’en dis rien, et si la demande en dépend, dis-le dans la raison.',
+  '- Un dénivelé à null n’est pas un dénivelé faible : ne promets pas une sortie sans montée.',
+  '- Si aucune sortie ne convient, réponds en une phrase, sans appeler l’outil de proposition.',
+  'Forme d’une raison : une phrase, au vouvoiement, sans mise en forme.',
+].join('\n')
+
 /** La consigne du découpage d'un GR (`faitsDeGr`, textes de la nuit, #796). */
 export const CONSIGNE_GR = [
   'Tu écris, en français, quelques phrases sur un itinéraire de grande randonnée, à partir de son découpage en étapes fourni en JSON : où dormir, les étapes les plus longues, les points d’eau.',
