@@ -534,7 +534,7 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     credit: DEPARTEMENT_FINISTERE,
   },
   /*
-    La Loire-Atlantique depuis le 27/12 : 394 itinéraires entiers et nommés
+    La Loire-Atlantique depuis le 27/12 : 394 fiches d'itinéraires entiers et nommés
     (383 PR, 5 GR, 5 GR de Pays, 1 non classé), dont 8 « chemins de
     préservation » et 8 accessibles PMR. Aucun champ de diffusion
     (`pdipr_inscription` est vide partout) : tout est montré.

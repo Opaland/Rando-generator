@@ -875,7 +875,7 @@ describe('le jeu embarqué du Finistère', () => {
 })
 
 describe('le jeu embarqué de Loire-Atlantique', () => {
-  /* Export GeoJSON du portail (LO 2.0), le 27/12 : 394 itinéraires, 447 lignes. */
+  /* Export GeoJSON du portail (LO 2.0), le 27/12 : 394 fiches, 447 lignes. */
   const brut = JSON.parse(jeuLoireAtlantique) as {
     source?: string
     features: { geometry: { coordinates: unknown[] } }[]
@@ -886,7 +886,7 @@ describe('le jeu embarqué de Loire-Atlantique', () => {
     return parseReseauPdipr(brut, jeu!.emprise)
   }
 
-  it('se lit en lignes : les 447 des 394 itinéraires', () => {
+  it('se lit en lignes : les 447 des 394 fiches', () => {
     expect(lire().features).toHaveLength(447)
   })
 

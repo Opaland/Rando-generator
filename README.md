@@ -163,8 +163,8 @@ par le CLI Playwright.
    inscrits (pédestres, équestres, VTT, vélo, trail, « accessible à tous »),
    sans leur nom ; dans le **Finistère**, les itinéraires inscrits (GR, PR,
    anciennes voies ferrées, canal de Nantes à Brest), sans leur nom ; en
-   **Loire-Atlantique**, les itinéraires inscrits (PR, GR de Pays, GR, chemins
-   de préservation, circuits accessibles), sans leur nom. Partout
+   **Loire-Atlantique**, les itinéraires inscrits (PR, GR de Pays et GR,
+   pédestres, équestres et VTT), sans leur nom. Partout
    où un tel réseau est dessiné, ce que vos traces en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
