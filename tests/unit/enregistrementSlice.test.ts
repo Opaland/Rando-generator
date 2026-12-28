@@ -1,3 +1,4 @@
+import { rangerApresCoup } from '../../src/store/sortieInterrompue.ts'
 import 'fake-indexeddb/auto'
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
@@ -961,5 +962,18 @@ describe('le disque refuse la sortie en cours (#1003)', () => {
     await tranche.ecrituresTerminees()
     expect(etat.disqueRefuse).toBe(false)
     expect(await vraie.compterPointsEnregistres()).toBe(1)
+  })
+})
+
+describe('sans stockage, une sortie finie trop tôt se dit (#1012)', () => {
+  it('annonce qu’elle n’est pas gardée', async () => {
+    const poses: Partial<EtatSortie>[] = []
+    const ports = {
+      lire: () => etatSortieInitial(),
+      poser: (p: Partial<EtatSortie>) => poses.push(p),
+      base: () => null,
+    } as unknown as PortsSortie
+    expect(await rangerApresCoup({} as Track, ports)).toBe(false)
+    expect(poses[0]?.sortieErreur).toMatch(/exportez-la en GPX/)
   })
 })
