@@ -144,6 +144,8 @@ const PLAFONDS: Record<string, number> = {
   'MapLegend.tsx': 135,
   'OfflineBanner.tsx': 115,
   'NextOuting.tsx': 115,
+  // 130 le 27/12 : neuf, la sortie qui fait le plus avancer un objectif (#802).
+  'SortieQuiAvance.tsx': 130,
   // Relevé de 105 à 150 le 23/12 (#751) : le guide est devenu un dialogue —
   // rôle, nom, focus à la première apparition, Échap. Ce comportement est le
   // sien ; l'extraire pour un seul appelant ne ferait que le disperser.
