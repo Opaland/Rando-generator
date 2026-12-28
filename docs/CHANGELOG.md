@@ -25,7 +25,7 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 - Réseau PDIPR des Côtes-d'Armor en fond, avec sa zone (#888).
 - Réseau PDIPR du Finistère en fond, avec sa zone (#902).
-- Réseau PDIPR de la Loire-Atlantique en fond, avec sa zone (PRNUM).
+- Réseau PDIPR de la Loire-Atlantique en fond, avec sa zone (#1055).
 - Le réseau du Département est compté à part : ce que les traces en ont
   parcouru, en kilomètres, avec la règle d'appariement des itinéraires (#917).
 
