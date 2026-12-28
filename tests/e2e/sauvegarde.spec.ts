@@ -35,7 +35,7 @@ test('une sauvegarde s’enregistre, et se relit sur un appareil vierge', async 
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   await page.getByTestId('backup').locator('summary').click()
   const { fichier, contenu } = await telecharger(page)
@@ -89,7 +89,7 @@ test('une sauvegarde s’enregistre, et se relit sur un appareil vierge', async 
   await expect(page.getByTestId('backup-message')).toContainText(
     '1 trace ajoutée',
   )
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %', {
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %', {
     timeout: 15_000,
   })
   await expect(page.getByTestId('tracks-list')).toContainText('gr7.gpx')

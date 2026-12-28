@@ -29,7 +29,7 @@ test('le seuil « bouclé » se règle, se voit, et survit au rechargement', asy
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   // Le jeu d'essai boucle un itinéraire à 100 % : il compte quel que soit
   // le seuil, et c'est le libellé qui doit suivre le réglage.

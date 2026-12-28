@@ -70,7 +70,9 @@ n'était jamais mise en cache.
 **Décision.** Chaque itinéraire est échantillonné tous les 100 mètres
 (`STEP_METERS`). Un échantillon porte la liste des itinéraires qui passent
 par son *way* : un tronçon partagé compte pour chacun d'eux, sans être
-mesuré plusieurs fois.
+mesuré plusieurs fois. Il porte aussi sa part de la longueur du *way*
+(`metresDe`, #971) : les pourcentages et les kilomètres se comptent en mètres
+de chemin, jamais en nombre d'échantillons.
 
 **Pourquoi.** Cette structure unique sert le pourcentage, la coloration de la
 carte, les tronçons restants, la suggestion de prochaine sortie et la plus

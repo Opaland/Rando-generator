@@ -35,7 +35,7 @@ test('franchir un jalon est annoncé une fois, sobrement', async ({ page }) => {
 
   // On desserre : le GR 7 passe d'un coup à 100 %.
   await cocher(page.getByTestId('tolerance-normal'))
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   const annonce = page.getByTestId('celebration')
   await expect(annonce).toBeVisible()
@@ -49,7 +49,7 @@ test('franchir un jalon est annoncé une fois, sobrement', async ({ page }) => {
   // rideau, qui reste accessible pour qui le veut.
   await page.getByTestId('tolerance-detail').click()
   await page.getByTestId('tolerance-slider').fill('60')
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   await expect(annonce).toBeVisible()
 
   // Elle se referme et ne revient pas d'elle-même.

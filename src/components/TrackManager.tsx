@@ -3,7 +3,7 @@ import { useAppStore } from '../store/appStore.ts'
 import { LEGENDE_DES_ETOILES, etoilesDeSortie } from '../core/affichage.ts'
 import { bilanDeLImport } from '../core/apresImport.ts'
 import { formatDenivele, formatKm, importProgressLabel } from '../lib/format.ts'
-import { outingLabel } from '../core/outing.ts'
+import { MIN_OUTING_METERS, outingLabel } from '../core/outing.ts'
 import { listerDeclarations } from '../core/declaratif.ts'
 import { VenirDeStrava } from './VenirDeStrava.tsx'
 import { RetoursDImport } from './RetoursDImport.tsx'
@@ -501,8 +501,8 @@ function ItemTrace({
             </p>
           ) : outingDetail.highlights.length === 0 ? (
             <p className={styles.outingHint}>
-              Cette sortie n’a fait avancer aucun itinéraire balisé de la zone
-              chargée.
+              Cette sortie n’a suivi aucun itinéraire balisé de la zone chargée
+              sur {MIN_OUTING_METERS} m ou plus.
             </p>
           ) : (
             <>

@@ -26,6 +26,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.0.0
 
+### Moteur
+
+#### Bugs corrigés
+
+- Les pourcentages et les kilomètres parcourus pèsent chaque chemin à sa longueur : ils bougent tous une fois, surtout sur les boucles de moins de 5 km, et un itinéraire peut gagner ou perdre son « bouclé » (#971).
+
 ### Applicatif
 
 #### Nouveautés — technical enablers
