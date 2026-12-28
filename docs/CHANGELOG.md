@@ -48,6 +48,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
 - Outillage de construction mis à jour : Vite 8.4.6 (#1068).
+- Dépendances de développement mises à jour contre des alertes de sécurité, dont ESLint 10.17.
 
 ## 1.0.0 — 28/12
 
