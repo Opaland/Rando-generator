@@ -13,7 +13,7 @@ import type { CompletionResult, Itinerary } from './types.ts'
  * pourcentage — le même chiffre, sur la même longueur.
  *
  * Les totaux qui additionnent plusieurs itinéraires (réseau, bilan) suivent
- * la même règle depuis #966, dans `computeCompletion` : la longueur exacte
+ * la même règle dans `computeCompletion` (#966, #971) : la longueur exacte
  * des ways, chacun compté une fois — ce que la somme des `totalMeters` ne
  * saurait pas faire, un way partagé y comptant deux fois.
  */

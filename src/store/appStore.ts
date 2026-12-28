@@ -82,6 +82,7 @@ import {
   type EtatRecherche,
 } from './rechercheDeLieu.ts'
 import { trancheSauvegarde } from './trancheSauvegarde.ts'
+import { restaurerEtDire } from './sauvegardeDeposee.ts'
 import { DEMONSTRATION_AU_REPOS, trancheDemonstration, type AvisDeDemonstration } from './trancheDemonstration.ts'
 export type { DoublonEnAttente } from './trancheImport.ts'
 import {
@@ -973,6 +974,7 @@ export const useAppStore = create<AppState>()((set, get) => {
         if (get().detailItineraryId === id) get().closeItineraryDetail()
       },
       identifiantsPerso,
+      restaurer: (fichier) => restaurerEtDire(fichier, get),
       oublierLesReferences: (id) => oublierLesReferences(id, get(), baseOuverte),
     }),
 

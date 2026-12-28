@@ -91,6 +91,15 @@ describe('emporter', () => {
     expect(surProgres).toHaveBeenCalledWith({ ...PAS, echecs: 2 })
   })
 
+  it('transmet ce qui manque et l’appareil plein', () => {
+    const canal = fauxCanal()
+    const surProgres = vi.fn()
+    emporter(canal, ['a', 'b'], surProgres)
+    const fin = { ...PAS, echecs: 1, fini: true, manquantes: ['b'], plein: true }
+    canal.emettre({ type: MESSAGE_PROGRES, ...fin })
+    expect(surProgres).toHaveBeenCalledWith(fin)
+  })
+
   it('ignore les messages qui ne le concernent pas', () => {
     const canal = fauxCanal()
     const surProgres = vi.fn()

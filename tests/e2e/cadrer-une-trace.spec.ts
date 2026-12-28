@@ -152,7 +152,8 @@ test.describe('au téléphone', () => {
 
     // Le point le plus au sud est le plus bas à l'écran : c'est lui que la
     // feuille cache d'abord.
-    await expect
+    const cadree = () =>
+      expect
       .poll(
         () =>
           page.evaluate(() => {
@@ -179,9 +180,16 @@ test.describe('au téléphone', () => {
               condition, la vue de la zone — où la trace fait quelques
               pixels — passait sans qu'aucun cadrage ait eu lieu (§1, vu
               vert sans correctif).
+
+              Libre commence sous la légende, qui cachait le nord (#1033).
             */
-            const libre = haut - carte.top
-            const entiere = nord > carte.top && sud < haut
+            const legende = document
+              .querySelector('[data-testid="map-legend"]')
+              ?.getBoundingClientRect()
+            if (!legende) return 'pas de légende'
+            const debut = legende.bottom
+            const libre = haut - debut
+            const entiere = nord > debut && sud < haut
             const serree = sud - nord > libre / 2
             return entiere && serree
               ? 'au-dessus de la feuille'
@@ -190,5 +198,13 @@ test.describe('au téléphone', () => {
         { timeout: 10_000 },
       )
       .toBe('au-dessus de la feuille')
+    await cadree()
+
+    // Le compte du réseau du Département finit après le cadrage et ajoute une
+    // ligne à la légende : le nord repassait dessous (#1033).
+    await page.getByTestId('map-legend').evaluate((e: HTMLElement) => {
+      e.append(Object.assign(document.createElement('div'), { textContent: 'Une ligne de plus' }))
+    })
+    await cadree()
   })
 })

@@ -1,5 +1,6 @@
 import { distanceMeters } from './geo.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
+import { metresDe } from './sampling.ts'
 import { STEP_METERS } from './types.ts'
 
 /**
@@ -45,7 +46,7 @@ interface NextOutingOptions {
 }
 
 interface Accumulateur {
-  remainingSamples: number
+  remainingMeters: number
   best: { wayId: number; samples: number; start: LonLat } | null
   courant: { wayId: number; samples: number; start: LonLat } | null
 }
@@ -76,7 +77,7 @@ export function suggestNextOutings(
       if (!connus.has(id)) continue
       let acc = parItineraire.get(id)
       if (!acc) {
-        acc = { remainingSamples: 0, best: null, courant: null }
+        acc = { remainingMeters: 0, best: null, courant: null }
         parItineraire.set(id, acc)
       }
       // Un tronçon s'interrompt dès qu'un échantillon est parcouru, et au
@@ -84,7 +85,10 @@ export function suggestNextOutings(
       // forcément sur le terrain, les recoller inventerait un tronçon.
       if (sample.done || acc.courant?.wayId !== sample.wayId) cloturer(acc)
       if (sample.done) continue
-      acc.remainingSamples += 1
+      // Le reste se compte en mètres de chemin (#971) ; le tronçon, lui,
+      // reste en pas — c'est une position le long d'un chemin, et il décide
+      // du classement.
+      acc.remainingMeters += metresDe(sample, stepMeters)
       if (acc.courant) acc.courant.samples += 1
       else {
         acc.courant = {
@@ -107,7 +111,7 @@ export function suggestNextOutings(
       awayMeters === null ? 1 : 1 + awayMeters / 1_000 / APPROACH_HALF_LIFE_KM
     suggestions.push({
       itineraryId,
-      remainingMeters: acc.remainingSamples * stepMeters,
+      remainingMeters: acc.remainingMeters,
       bestRun: { wayId: best.wayId, meters, start: best.start },
       awayMeters,
       score: meters / penalite,

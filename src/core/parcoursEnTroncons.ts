@@ -1,7 +1,7 @@
 import { displayName } from '../lib/format.ts'
-import { polylineLengthMeters } from './sampling.ts'
+import { metresDe, partFaite, polylineLengthMeters } from './sampling.ts'
 import { pourChercher } from './texte.ts'
-import type { Itinerary, PartieDe, Sample } from './types.ts'
+import { STEP_METERS, type Itinerary, type PartieDe, type Sample } from './types.ts'
 
 /**
  * Un long parcours vu comme un seul objet (#912).
@@ -118,8 +118,7 @@ export interface AvancementDuParcours {
  * Fait et total d'un ensemble de tronçons, un chemin partagé compté une fois.
  *
  * La même règle que les totaux du tableau de bord (`computeCompletion`,
- * #966) : le pourcentage est celui des échantillons, le total la longueur
- * exacte des chemins, le parcouru la part qu'en dit le pourcentage.
+ * #971) : chaque échantillon pèse sa part de la longueur de son chemin.
  *
  * Le **déclaré** (« je l'ai déjà fait », sans trace) se compte à part, comme
  * dans `chiffresDeCompletion` : la mesure prime, et le pourcentage ne bouge
@@ -127,7 +126,7 @@ export interface AvancementDuParcours {
  */
 export function avancementDuParcours(
   troncons: Itinerary[],
-  samples: readonly Pick<Sample, 'wayId' | 'done' | 'itineraryIds'>[],
+  samples: readonly Pick<Sample, 'wayId' | 'done' | 'itineraryIds' | 'metres'>[],
   coches: ReadonlySet<number> = new Set(),
 ): AvancementDuParcours {
   const chemins = new Set<number>()
@@ -144,11 +143,12 @@ export function avancementDuParcours(
   let vus = 0
   for (const s of samples) {
     if (!chemins.has(s.wayId)) continue
-    vus += 1
-    if (s.done) faits += 1
-    else if (s.itineraryIds.some((id) => coches.has(id))) declares += 1
+    const metres = metresDe(s, STEP_METERS)
+    vus += metres
+    if (s.done) faits += metres
+    else if (s.itineraryIds.some((id) => coches.has(id))) declares += metres
   }
-  const pct = vus === 0 ? 0 : (faits / vus) * 100
+  const pct = partFaite(faits, vus)
   const fait = (pct / 100) * total
   const declare = vus === 0 ? 0 : (declares / vus) * total
   return { total, fait, declare, reste: Math.max(0, total - fait - declare), pct }

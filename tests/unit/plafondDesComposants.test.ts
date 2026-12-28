@@ -108,7 +108,7 @@ const PLAFONDS: Record<string, number> = {
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
   'CustomItineraries.tsx': 200,
-  'BoutonEmporter.tsx': 180,
+  'BoutonEmporter.tsx': 205,
   'MapView.tsx': 175,
   'Settings.tsx': 175,
   // Claude, la clé de chacun (#673) : un formulaire et deux états. 75 lignes

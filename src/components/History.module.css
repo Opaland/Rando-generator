@@ -28,7 +28,7 @@
 }
 
 .bar {
-  fill: var(--rouge-balisage);
+  fill: var(--encre);
   opacity: 0.85;
 }
 

@@ -229,11 +229,11 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--rouge-balisage);
+  background: var(--enregistrement);
   border: 2px solid var(--papier);
 }
 
 .temoinPause {
   background: var(--papier);
-  border-color: var(--rouge-balisage);
+  border-color: var(--enregistrement);
 }
