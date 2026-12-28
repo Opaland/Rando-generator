@@ -48,6 +48,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
 - Deux skills : audit de la PWA et ajout d’un outil Claude ; le contrôle réel éprouve aussi le guide.
+- Outillage de construction mis à jour : Vite 8.4.6 (#1068).
 
 ## 1.0.0 — 28/12
 
