@@ -21,11 +21,11 @@ export function ReglageClaude() {
       <legend className={`titre-3 ${styles.titre}`}>Claude (facultatif)</legend>
       <p className={styles.aide}>
         Avec votre propre clé d’API Anthropic, Claude peut écrire le bilan
-        de votre saison, raconter une sortie ou répondre à une question sur
-        vos sorties. Ne partent que votre question, des totaux et
-        des noms publics — kilomètres, dénivelé, zones prédéfinies traversées,
-        itinéraires balisés —, jamais une trace, une position
-        ni le nom de vos fichiers, et seulement quand vous le demandez. Le
+        de votre saison, raconter une sortie, en proposer une parmi les
+        itinéraires de la zone ou répondre à une question sur vos sorties. Ne
+        partent que votre demande, des totaux et des noms publics (kilomètres,
+        dénivelé, zones traversées, itinéraires balisés et part parcourue),
+        jamais une trace, une position ni un nom de fichier, à votre demande. Le
         coût, estimé à quelques centimes par texte, est à votre charge : pour le
         protéger, au plus {PLAFOND_HEURE} demandes par heure et{' '}
         {PLAFOND_JOUR} par 24 heures.

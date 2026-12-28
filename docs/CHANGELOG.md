@@ -24,7 +24,30 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.0.0
 
-Rien encore.
+### Moteur
+
+#### Nouveautés — enablers
+
+- La boucle d'outils de Claude accepte un outil final, dont l'appel est la
+  réponse.
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Demander une sortie à Claude : il cherche parmi les itinéraires publics de
+  la zone et en propose jusqu'à trois.
+- La bannière de mise à jour dit ce que la nouvelle version apporte.
+- Sur iPhone, la marche à suivre pour installer l'application.
+
+#### Bugs corrigés
+
+- L'application installée ne cherchait pas de nouvelle version à la reprise.
+
+#### Nouveautés — technical enablers
+
+- Deux skills : audit de la PWA, ajout d'un outil Claude ; le contrôle réel
+  éprouve aussi le guide.
 
 ## 1.0.0 — 28/12
 
