@@ -9,6 +9,7 @@ import {
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_DOUBS,
   DEPARTEMENT_CHARENTE,
+  DEPARTEMENT_HERAULT,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -258,6 +259,12 @@ const EMPRISE_LOIRE_ATLANTIQUE: Emprise = { ouest: -2.63, est: -0.86, sud: 46.87
  * lui-même. Garde, pas filtre.
  */
 const EMPRISE_CHARENTE: Emprise = { ouest: -0.49, est: 0.96, sud: 45.17, nord: 46.12 }
+
+/**
+ * L'emprise de la zone Hérault, à environ 5 km près, mesurée le 28/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_HERAULT: Emprise = { ouest: 2.45, est: 4.26, sud: 43.17, nord: 43.98 }
 
 /**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
@@ -558,6 +565,17 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-charente.json',
     emprise: EMPRISE_CHARENTE,
     credit: DEPARTEMENT_CHARENTE,
+  },
+  /*
+    L'Hérault depuis le 28/12 : les itinéraires pédestres, VTT, trail et cyclables. L'escalade et la via ferrata du même jeu ne sont pas des chemins de randonnée : écartées.
+  */
+  herault: {
+    fichier: 'data/pdipr-herault.json',
+    emprise: EMPRISE_HERAULT,
+    credit: DEPARTEMENT_HERAULT,
+    retenir: (proprietes) =>
+      proprietes?.['categorie'] === 'Itinéraire' &&
+      !['Escalade', 'Via-Ferrata'].includes(String(proprietes['discipline'])),
   },
 }
 

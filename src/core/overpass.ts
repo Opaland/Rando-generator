@@ -139,6 +139,7 @@ const OCCITANIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'haute-garonne', label: 'Haute-Garonne', name: 'Haute-Garonne' },
   { id: 'gers', label: 'Gers', name: 'Gers' },
   { id: 'gard', label: 'Gard', name: 'Gard' },
+  { id: 'herault', label: 'Hérault', name: 'Hérault' },
 ]
 
 /**

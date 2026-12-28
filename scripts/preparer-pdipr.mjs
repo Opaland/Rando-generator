@@ -46,6 +46,8 @@
     npm run pdipr -- loire-atlantique
                              (depuis le 27/12 : l'export GeoJSON du portail
                              du Département)
+    npm run pdipr -- herault
+                             (depuis le 28/12)
     npm run pdipr -- charente
                              (depuis le 28/12)
 

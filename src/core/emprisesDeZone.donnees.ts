@@ -53,6 +53,8 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'gers': [-0.2824, 43.3108, 1.2033, 44.08],
   // relation 7461
   'gard': [3.2619, 43.4602, 4.8455, 44.4597],
+  // relation 7429
+  'herault': [2.5396, 43.2102, 4.1946, 43.9728],
   // relation 7440
   'loiret': [1.5122, 47.4831, 3.1286, 48.345],
   // relation 7374

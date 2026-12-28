@@ -2,6 +2,7 @@ import {
   DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_CHARENTE,
+  DEPARTEMENT_HERAULT,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -74,5 +75,10 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'En Charente',
     credit: DEPARTEMENT_CHARENTE,
     reseau: 'réseau des boucles que le Département publie',
+  },
+  {
+    ou: "Dans l’Hérault",
+    credit: DEPARTEMENT_HERAULT,
+    reseau: 'réseau des itinéraires que le Département y publie',
   },
 ]

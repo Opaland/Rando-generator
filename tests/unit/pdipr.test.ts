@@ -767,6 +767,34 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /* Hérault, le 28/12 : circuits publiés par le Département, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone herault avec son crédit', () => {
+    const jeu = jeuPdiprPour('herault')
+    expect(jeu?.fichier).toBe('data/pdipr-herault.json')
+    expect(jeu?.credit.qui).toBe("Département de l’Hérault (Hérault Data) - 02/12/2026")
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de herault les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('herault')
+    expect(jeu).not.toBeNull()
+    const extremes = [[2.526, 43.3275], [4.1818, 43.7212], [3.2337, 43.2201], [3.7499, 43.9248]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [3.4, 43.6]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it('écarte de l’Hérault l’escalade et la via ferrata, pas les chemins', () => {
+    const retenir = jeuPdiprPour('herault')?.retenir
+    expect(retenir?.({ categorie: 'Itinéraire', discipline: 'Randonnée pédestre' })).toBe(true)
+    expect(retenir?.({ categorie: 'Itinéraire', discipline: 'VTT' })).toBe(true)
+    expect(retenir?.({ categorie: 'Itinéraire', discipline: 'Escalade' })).toBe(false)
+    expect(retenir?.({ categorie: 'Itinéraire', discipline: 'Via-Ferrata' })).toBe(false)
+    expect(retenir?.({ categorie: 'Site', discipline: 'Escalade' })).toBe(false)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

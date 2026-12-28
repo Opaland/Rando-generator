@@ -261,6 +261,12 @@ export const SOURCES_PDIPR = {
     source: "Département de la Charente - 22/12/2026 — boucles de randonnée, Licence Ouverte 2.0",
     nom: "Charente",
   },
+  "herault": {
+    url:
+      "https://www.herault-data.fr/api/explore/v2.1/catalog/datasets/pdipr_circuits/exports/geojson",
+    source: "Département de l'Hérault (Hérault Data) - 02/12/2026 — circuits PDIPR, Licence Ouverte 2.0",
+    nom: "Hérault",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

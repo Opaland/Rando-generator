@@ -391,6 +391,14 @@ export const DEPARTEMENT_CHARENTE: Credit = {
   lien: 'https://data16.lacharente.fr/datasets/6973ffa240bb4b1ab6b86a7112820694_0',
 }
 
+/** Le PDIPR de la zone Hérault (#87, 28/12) : les circuits que le Département publie sur herault-data.fr, Licence Ouverte 2.0 ; la date de mise à jour est celle que la licence demande. */
+export const DEPARTEMENT_HERAULT: Credit = {
+  quoi: 'Itinéraires de randonnée',
+  qui: "Département de l’Hérault (Hérault Data) - 02/12/2026",
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.herault-data.fr/explore/dataset/pdipr_circuits/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

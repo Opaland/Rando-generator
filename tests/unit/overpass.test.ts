@@ -256,6 +256,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Hérault, le 28/12. */
+  it('propose Hérault dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'herault')
+    expect(zone?.group).toBe('occitanie')
+    expect(zone?.label).toBe('Hérault')
+    const q = buildZoneQuery('herault')
+    expect(q).toContain('"name"="Hérault"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)
