@@ -338,7 +338,7 @@ function noterSecours(actif) {
  * pas : une barre en forêt laissait l'écran blanc sans fin, là où le mode
  * avion ouvrait l'application (#1006).
  */
-async function reseauPuisCache(request, cacheName, secours) {
+async function reseauPuisCache(request, cacheName, secours, event) {
   const cache = await caches.open(cacheName)
   const demande = fetch(request).then(async (reponse) => {
     if (reponse && reponse.ok && !(await pageDejaTenue(cache, request))) {
@@ -352,11 +352,12 @@ async function reseauPuisCache(request, cacheName, secours) {
     async () =>
       (await cache.match(request, OPTIONS_MATCH)) ??
       (secours && (await cache.match(secours, OPTIONS_MATCH))),
+    event,
   )
 }
 
 /** La réponse du réseau, ou la copie s'il échoue ou se tait trop longtemps. */
-async function reponseOuCopie(demande, trouverCopie) {
+async function reponseOuCopie(demande, trouverCopie, event) {
   let minuteur
   const tropLong = new Promise((resoudre) => {
     minuteur = setTimeout(resoudre, DELAI_RESEAU_MS)
@@ -373,8 +374,10 @@ async function reponseOuCopie(demande, trouverCopie) {
     if (erreur) throw erreur
     return demande
   }
-  // La réponse peut encore venir, ou échouer : plus personne ne l'attend.
-  demande.catch(() => undefined)
+  // La réponse peut encore venir : sans ceci le navigateur peut arrêter le
+  // service worker avant, et « Hors connexion » reste affiché (#1015).
+  const tardive = demande.catch(() => undefined)
+  event?.waitUntil(tardive)
   noterSecours(true)
   return copie
 }
@@ -384,9 +387,9 @@ async function reponseOuCopie(demande, trouverCopie) {
  * l'empreinte de son contenu, la copie gardée est donc la bonne. La
  * redemander faisait attendre chacun d'eux sur un réseau muet (#1006).
  */
-async function fichierDeLApplication(request) {
+async function fichierDeLApplication(request, event) {
   const cache = await caches.open(CACHE_APP)
-  return (await cache.match(request, OPTIONS_MATCH)) ?? reseauPuisCache(request, CACHE_APP)
+  return (await cache.match(request, OPTIONS_MATCH)) ?? reseauPuisCache(request, CACHE_APP, undefined, event)
 }
 
 /**
@@ -426,18 +429,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
 
   if (request.mode === 'navigate') {
-    event.respondWith(reseauPuisCache(request, CACHE_APP, './index.html'))
+    event.respondWith(reseauPuisCache(request, CACHE_APP, './index.html', event))
     return
   }
   // Un extrait de zone vit déjà dans la base de l'appareil (#915) : le garder
   // ici aussi doublerait sa place, prise sur celle des cartes emportées.
   if (url.origin === self.location.origin && url.pathname.includes('/data/zones/')) return
   if (url.href.startsWith(new URL('./assets/', self.location.href).href)) {
-    event.respondWith(fichierDeLApplication(request))
+    event.respondWith(fichierDeLApplication(request, event))
     return
   }
   if (url.origin === self.location.origin) {
-    event.respondWith(reseauPuisCache(request, CACHE_APP))
+    event.respondWith(reseauPuisCache(request, CACHE_APP, undefined, event))
     return
   }
   if (estTuile(url)) {

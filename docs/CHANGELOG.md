@@ -116,6 +116,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Après un réseau muet, le bandeau « Hors connexion » s’efface quand la réponse
+  finit par arriver (#1015).
 - Zone annulée ou injoignable : la carte revient à la zone affichée (#774).
 - Un objectif sur un itinéraire personnel n’est plus dit « bouclé » quand rien
   n’est parcouru (#1051).
