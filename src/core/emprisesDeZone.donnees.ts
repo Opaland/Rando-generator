@@ -53,10 +53,14 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'gers': [-0.2824, 43.3108, 1.2033, 44.08],
   // relation 7461
   'gard': [3.2619, 43.4602, 4.8455, 44.4597],
+  // relation 7429
+  'herault': [2.5396, 43.2102, 4.1946, 43.9728],
   // relation 7440
   'loiret': [1.5122, 47.4831, 3.1286, 48.345],
   // relation 7374
   'eure-et-loir': [0.7557, 47.954, 1.9945, 48.941],
+  // relation 7408
+  'indre-et-loire': [0.0528, 46.7367, 1.3659, 47.7098],
   // relation 7380
   'alpes-de-haute-provence': [5.4964, 43.6682, 6.9691, 44.6599],
   // relation 7462
@@ -65,10 +69,14 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'hauts-de-seine': [2.1457, 48.7293, 2.337, 48.9511],
   // relation 7375
   'dordogne': [-0.0419, 44.571, 1.4481, 45.7148],
+  // relation 7428
+  'charente': [-0.4631, 45.1925, 0.947, 46.1409],
   // relation 7398
   'cotes-d-armor': [-3.6659, 48.0324, -1.9091, 49.1133],
   // relation 102430
   'finistere': [-5.144, 47.7013, -3.3867, 48.7572],
   // relation 7432
   'loire-atlantique': [-2.6282, 46.8603, -0.9467, 47.8359],
+  // relation 7409
+  'maine-et-loire': [-1.3542, 46.9689, 0.2344, 47.8097],
 }

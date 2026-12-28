@@ -1,6 +1,10 @@
 import {
   DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
+  DEPARTEMENT_CHARENTE,
+  DEPARTEMENT_HERAULT,
+  DEPARTEMENT_INDRE_ET_LOIRE,
+  DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -68,5 +72,25 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'En Loire-Atlantique',
     credit: DEPARTEMENT_LOIRE_ATLANTIQUE,
     reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
+  {
+    ou: 'En Charente',
+    credit: DEPARTEMENT_CHARENTE,
+    reseau: 'réseau des boucles que le Département publie',
+  },
+  {
+    ou: "Dans l’Hérault",
+    credit: DEPARTEMENT_HERAULT,
+    reseau: 'réseau des itinéraires que le Département y publie',
+  },
+  {
+    ou: 'En Indre-et-Loire',
+    credit: DEPARTEMENT_INDRE_ET_LOIRE,
+    reseau: 'réseau des chemins que le Département y inscrit',
+  },
+  {
+    ou: 'En Maine-et-Loire',
+    credit: DEPARTEMENT_MAINE_ET_LOIRE,
+    reseau: 'réseau des chemins que le Département y inscrit',
   },
 ]

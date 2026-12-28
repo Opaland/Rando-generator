@@ -130,7 +130,8 @@ const NOUVELLE_CALEDONIE_SELECTORS = [
 /**
  * L'Occitanie, département par département — la Haute-Garonne (07/12), le
  * Gers (08/12) et le Gard (16/12), chacun ajouté pour son PDIPR en Licence Ouverte 2.0,
- * depuis que Cédric a étendu la routine PDIPR à toute la France (04/12). Les
+ * depuis que Cédric a étendu la routine PDIPR à toute la France (04/12) ; l'Hérault
+ * (28/12) de même. Les
  * autres départements de la région arrivent avec le leur, un par un : une
  * zone sans réseau de fond n'apporterait rien que la recherche par lieu ne
  * donne déjà (#504).
@@ -139,16 +140,19 @@ const OCCITANIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'haute-garonne', label: 'Haute-Garonne', name: 'Haute-Garonne' },
   { id: 'gers', label: 'Gers', name: 'Gers' },
   { id: 'gard', label: 'Gard', name: 'Gard' },
+  { id: 'herault', label: 'Hérault', name: 'Hérault' },
 ]
 
 /**
  * Le Centre-Val de Loire, département par département — le Loiret (10/12),
  * venu pour son PDIPR en Licence Ouverte 2.0, comme ceux de l'Occitanie ;
- * l'Eure-et-Loir (14/12), pour le sien, sous la même licence.
+ * l'Eure-et-Loir (14/12) et l'Indre-et-Loire (28/12), pour le leur, sous la même
+ * licence.
  */
 const CENTRE_VAL_DE_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'loiret', label: 'Loiret', name: 'Loiret' },
   { id: 'eure-et-loir', label: 'Eure-et-Loir', name: 'Eure-et-Loir' },
+  { id: 'indre-et-loire', label: 'Indre-et-Loire', name: 'Indre-et-Loire' },
 ]
 
 /**
@@ -181,11 +185,12 @@ const ILE_DE_FRANCE_DEPARTEMENTS: { id: string; label: string; name: string }[] 
 ]
 
 /**
- * La Nouvelle-Aquitaine, département par département — la Dordogne (21/12),
- * venue pour son PDIPR en Licence Ouverte 2.0.
+ * La Nouvelle-Aquitaine, département par département — la Dordogne (21/12) et
+ * la Charente (28/12), venues pour leur PDIPR en Licence Ouverte 2.0.
  */
 const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'dordogne', label: 'Dordogne', name: 'Dordogne' },
+  { id: 'charente', label: 'Charente', name: 'Charente' },
 ]
 
 /**
@@ -199,10 +204,12 @@ const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
 
 /**
  * Les Pays de la Loire, département par département — la Loire-Atlantique
- * (27/12), venue pour son PDIPR en Licence Ouverte 2.0.
+ * (27/12) et le Maine-et-Loire (28/12), venus pour leur PDIPR en Licence
+ * Ouverte 2.0.
  */
 const PAYS_DE_LA_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'loire-atlantique', label: 'Loire-Atlantique', name: 'Loire-Atlantique' },
+  { id: 'maine-et-loire', label: 'Maine-et-Loire', name: 'Maine-et-Loire' },
 ]
 
 /** Zones prédéfinies proposées dans l'UI. */

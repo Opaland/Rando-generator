@@ -383,6 +383,38 @@ export const DEPARTEMENT_LOIRE_ATLANTIQUE: Credit = {
   lien: 'https://data.loire-atlantique.fr/explore/dataset/224400028_itineraires-de-promenade-et-de-randonnee-en-loire-atlantique-pdipr/',
 }
 
+/** Le PDIPR de la zone Charente (#87, 28/12) : les boucles publiées par le Département sur data16.lacharente.fr, Licence Ouverte 2.0 ; la date de mise à jour est celle que la licence demande. */
+export const DEPARTEMENT_CHARENTE: Credit = {
+  quoi: 'Boucles de randonnée',
+  qui: 'Département de la Charente - 22/12/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data16.lacharente.fr/datasets/6973ffa240bb4b1ab6b86a7112820694_0',
+}
+
+/** Le PDIPR de la zone Hérault (#87, 28/12) : les circuits que le Département publie sur herault-data.fr, Licence Ouverte 2.0 ; la date de mise à jour est celle que la licence demande. */
+export const DEPARTEMENT_HERAULT: Credit = {
+  quoi: 'Itinéraires de randonnée',
+  qui: "Département de l’Hérault (Hérault Data) - 02/12/2026",
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.herault-data.fr/explore/dataset/pdipr_circuits/',
+}
+
+/** Le PDIPR de la zone Indre-et-Loire (#87, 28/12) : les chemins ruraux inscrits au plan, publiés par le Conseil départemental, Licence Ouverte 2.0 ; des chemins, pas des circuits balisés. */
+export const DEPARTEMENT_INDRE_ET_LOIRE: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département d’Indre-et-Loire - 04/05/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.arcgis.com/home/item.html?id=08331f2e02a04e2389353928e34f0ac5',
+}
+
+/** Le PDIPR de la zone Maine-et-Loire (#87, 28/12) : les tronçons d'itinérance inscrits au plan, publiés par le Département, Licence Ouverte 2.0. */
+export const DEPARTEMENT_MAINE_ET_LOIRE: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département de Maine-et-Loire - 08/06/2023',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data.maine-et-loire.fr/explore/dataset/224900019_troncons-ditinerance-touristique-en-maine-et-loire/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

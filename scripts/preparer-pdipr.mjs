@@ -46,6 +46,14 @@
     npm run pdipr -- loire-atlantique
                              (depuis le 27/12 : l'export GeoJSON du portail
                              du Département)
+    npm run pdipr -- maine-et-loire
+                             (depuis le 28/12)
+    npm run pdipr -- indre-et-loire
+                             (depuis le 28/12)
+    npm run pdipr -- herault
+                             (depuis le 28/12)
+    npm run pdipr -- charente
+                             (depuis le 28/12)
 
   L'Ain suit les mêmes deux réglages que l'Isère ci-dessous, et la règle de
   diffusion de son jeu (`retenir`, `core/pdipr.ts`) : seules les boucles que

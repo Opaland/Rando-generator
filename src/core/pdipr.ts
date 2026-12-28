@@ -8,6 +8,10 @@ import {
   DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_DOUBS,
+  DEPARTEMENT_CHARENTE,
+  DEPARTEMENT_HERAULT,
+  DEPARTEMENT_INDRE_ET_LOIRE,
+  DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -251,6 +255,30 @@ const EMPRISE_FINISTERE: Emprise = { ouest: -5.04, est: -3.33, sud: 47.72, nord:
  * −2,559 à −0,930° E et de 46,922 à 47,804° N. Garde, pas filtre.
  */
 const EMPRISE_LOIRE_ATLANTIQUE: Emprise = { ouest: -2.63, est: -0.86, sud: 46.87, nord: 47.85 }
+
+/**
+ * L'emprise de la zone Charente, à environ 5 km près, mesurée le 28/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_CHARENTE: Emprise = { ouest: -0.49, est: 0.96, sud: 45.17, nord: 46.12 }
+
+/**
+ * L'emprise de la zone Hérault, à environ 5 km près, mesurée le 28/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_HERAULT: Emprise = { ouest: 2.45, est: 4.26, sud: 43.17, nord: 43.98 }
+
+/**
+ * L'emprise de la zone Indre-et-Loire, à environ 5 km près, mesurée le 28/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_INDRE_ET_LOIRE: Emprise = { ouest: -0.01, est: 1.43, sud: 46.7, nord: 47.74 }
+
+/**
+ * L'emprise de la zone Maine-et-Loire, à environ 5 km près, mesurée le 28/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_MAINE_ET_LOIRE: Emprise = { ouest: -1.41, est: 0.29, sud: 46.95, nord: 47.84 }
 
 /**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
@@ -544,6 +572,55 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     emprise: EMPRISE_LOIRE_ATLANTIQUE,
     credit: DEPARTEMENT_LOIRE_ATLANTIQUE,
   },
+  /*
+    La Charente depuis le 28/12 : 227 circuits validés par le Département (476 lignes : boucles locales, variantes, sentiers de découverte), dont un sentier « temporaire » montré avec le reste. Aucun champ de diffusion : tout est montré.
+  */
+  charente: {
+    fichier: 'data/pdipr-charente.json',
+    emprise: EMPRISE_CHARENTE,
+    credit: DEPARTEMENT_CHARENTE,
+  },
+  /*
+    L'Hérault depuis le 28/12 : les itinéraires pédestres, VTT, trail et cyclables. L'escalade et la via ferrata du même jeu ne sont pas des chemins de randonnée : écartées.
+  */
+  herault: {
+    fichier: 'data/pdipr-herault.json',
+    emprise: EMPRISE_HERAULT,
+    credit: DEPARTEMENT_HERAULT,
+    retenir: (proprietes) =>
+      proprietes?.['categorie'] === 'Itinéraire' &&
+      !['Escalade', 'Via-Ferrata'].includes(String(proprietes['discipline'])),
+  },
+  /*
+    L'Indre-et-Loire depuis le 28/12 : les chemins inscrits, tronçon par tronçon — pas un réseau balisé. Écartés : les 2 désinscrits (`declass`) et les 3 dont le commentaire annonce une aliénation.
+  */
+  'indre-et-loire': {
+    fichier: 'data/pdipr-indre-et-loire.json',
+    emprise: EMPRISE_INDRE_ET_LOIRE,
+    credit: DEPARTEMENT_INDRE_ET_LOIRE,
+    retenir: (proprietes) =>
+      proprietes?.['declass'] !== 'Oui' &&
+      !(typeof proprietes?.['commentair'] === 'string' && proprietes['commentair'].startsWith('Suite courrier')),
+  },
+  /*
+    Le Maine-et-Loire depuis le 28/12 : les tronçons `tpdipr_pdipr` = Oui (14 « Non » écartés). Freigné, passée en Loire-Atlantique, y figure encore.
+  */
+  'maine-et-loire': {
+    fichier: 'data/pdipr-maine-et-loire.json',
+    emprise: EMPRISE_MAINE_ET_LOIRE,
+    credit: DEPARTEMENT_MAINE_ET_LOIRE,
+    retenir: (proprietes) => proprietes?.['tpdipr_pdipr'] === 'Oui',
+  },
+}
+
+/**
+ * La dernière page d'un jeu paginé revient-elle pleine ? Si oui, le service
+ * tient probablement d'autres objets que personne n'a demandés : il faut une
+ * page de plus. Sans `resultRecordCount`, l'adresse n'est pas paginée.
+ */
+export function pageTronquee(adresse: string, nombre: number): boolean {
+  const demande = new URL(adresse).searchParams.get('resultRecordCount')
+  return demande !== null && nombre >= Number(demande)
 }
 
 export function jeuPdiprPour(zoneKey: string | null): JeuPdipr | null {

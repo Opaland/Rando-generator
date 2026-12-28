@@ -246,6 +246,46 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Charente, le 28/12. */
+  it('propose Charente dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'charente')
+    expect(zone?.group).toBe('nouvelle-aquitaine')
+    expect(zone?.label).toBe('Charente')
+    const q = buildZoneQuery('charente')
+    expect(q).toContain('"name"="Charente"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
+  /* Hérault, le 28/12. */
+  it('propose Hérault dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'herault')
+    expect(zone?.group).toBe('occitanie')
+    expect(zone?.label).toBe('Hérault')
+    const q = buildZoneQuery('herault')
+    expect(q).toContain('"name"="Hérault"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
+  /* Indre-et-Loire, le 28/12. */
+  it('propose Indre-et-Loire dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'indre-et-loire')
+    expect(zone?.group).toBe('centre-val-de-loire')
+    expect(zone?.label).toBe('Indre-et-Loire')
+    const q = buildZoneQuery('indre-et-loire')
+    expect(q).toContain('"name"="Indre-et-Loire"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
+  /* Maine-et-Loire, le 28/12. */
+  it('propose Maine-et-Loire dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'maine-et-loire')
+    expect(zone?.group).toBe('pays-de-la-loire')
+    expect(zone?.label).toBe('Maine-et-Loire')
+    const q = buildZoneQuery('maine-et-loire')
+    expect(q).toContain('"name"="Maine-et-Loire"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)
