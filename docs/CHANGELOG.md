@@ -45,6 +45,8 @@ Rien encore.
 
 #### Bugs corrigés
 
+- Une archive compressée (`.zip.gz`) s’ouvre, et un fichier compressé sans son
+  extension dans une archive est lu, jusqu’à 64 Mo décompressés (#985).
 - Un `.gpx.gz`, `.fit.gz` ou `.tcx.gz` déposé seul est lu, comme dans une
   archive (#976).
 - Le total en kilomètres du bilan et des réseaux est la longueur réelle

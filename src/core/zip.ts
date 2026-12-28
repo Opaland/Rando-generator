@@ -227,8 +227,9 @@ export async function readZipEntry(
   }
 
   // Les archives Strava contiennent des `.gpx.gz` : le ZIP les stocke tels
-  // quels, la compression est à l'intérieur.
-  return entry.name.toLowerCase().endsWith('.gz')
+  // quels, la compression est à l'intérieur. Reconnue au contenu, comme pour
+  // un fichier déposé seul (#985).
+  return contenu[0] === 0x1f && contenu[1] === 0x8b
     ? decompresser(contenu, 'gzip', tailleMax, entry.name)
     : contenu
 }
