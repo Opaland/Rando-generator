@@ -31,6 +31,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 #### Nouveautés — technical enablers
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
+- Outillage de construction mis à jour : Vite 8.4.6 (#1068).
 
 ## 1.0.0 — 28/12
 
