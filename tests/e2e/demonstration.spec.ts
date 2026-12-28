@@ -528,3 +528,33 @@ test('déclarer un parcours pendant la démonstration ne recadre pas la carte', 
   await expect.poll(zoom).not.toBeNull()
   expect(await zoom()).toBeCloseTo(16, 1)
 })
+
+/**
+ * #1025 — l'exemple est la vitrine : le bandeau y prenait 153 px sur les 345
+ * que montre la feuille, et la barre d'onglets coupait le chiffre principal.
+ */
+test.describe('au téléphone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  test('le chiffre principal est entier sans défiler, sous le bandeau', async ({
+    page,
+  }) => {
+    await mockExternalNetwork(page)
+    await mockBoucles(page)
+    await page.goto('/')
+    await page.getByTestId('voir-un-exemple').click()
+    await ouvrirOnglet(page, 'progression')
+    const chiffre = page.getByTestId('global-pct')
+    await expect(chiffre).toBeVisible({ timeout: 10_000 })
+    // La feuille met 0,2 s à prendre sa hauteur (§1bis).
+    await expect
+      .poll(async () => {
+        const boite = await chiffre.boundingBox()
+        const barre = await page.getByTestId('onglet-progression').boundingBox()
+        return boite && barre ? barre.y - (boite.y + boite.height) : -1
+      })
+      .toBeGreaterThanOrEqual(0)
+    await expect.poll(() => estAlEcran(page, 'demo-quitter')).toBe(true)
+    await expect(page.getByTestId('demo-banner')).toContainText('fictives')
+  })
+})
