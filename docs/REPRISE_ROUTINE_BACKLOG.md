@@ -40,6 +40,19 @@ remplir.
 Le quota ne lève aucun interdit : une issue `question`, ou qui attend Cédric,
 garde sa taille et ne se prend pas. Les défauts passent avant le reste.
 
+## Passage quotidien, une PR, une release (Cédric, 28/12)
+
+- Le passage est **quotidien** (8 h 47, heure de Paris), dans la session
+  maître.
+- **Une seule PR par passage**, un commit par issue.
+- La PR porte la **release** : numéro (`X.0.0` refonte ou rupture, `x.Y.0`
+  nouveauté visible, `x.y.Z` corrections), `package.json`,
+  `src/core/version.ts` (trois points pour un randonneur), section datée du
+  changelog, documentation. Après la fusion : tag et release GitHub, état des
+  issues, nettoyage des branches.
+- Maintenances mensuelles, chacune sa tâche programmée : CI le 5, code le 15,
+  tests le 25, refacto le 29.
+
 ## Pièges mesurés pendant les passages de décembre
 
 Chacun a coûté au moins une fois une porte, un faux vert ou une relance.

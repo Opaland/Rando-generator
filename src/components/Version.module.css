@@ -1,16 +1,10 @@
-/* Un numéro à côté du nom, sans cadre : en bouton à part, il passait à la
-   ligne à 320 px et l'en-tête montait de 60 à 114 px. Il reste une cible de
-   44 px. */
-.numero {
+/* À côté du nom, et serré : avec l'espacement du socle il passait à la
+   ligne à 320 px et l'en-tête montait de 60 à 114 px. Le dessin reste celui
+   du socle (`.btn-sur-sombre`) ; `button` devant pour passer après lui. */
+button.numero {
+  flex: none;
   min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--encre-inverse);
-  font: inherit;
-  font-size: var(--texte-mention);
-  cursor: pointer;
+  padding-inline: var(--espace-2);
 }
 
 .dialog {

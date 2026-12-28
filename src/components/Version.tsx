@@ -13,7 +13,7 @@ export function Version() {
     <>
       <button
         type="button"
-        className={styles.numero}
+        className={`btn-sur-sombre ${styles.numero}`}
         aria-label={`Version ${VERSION} : voir les nouveautés`}
         data-testid="version-open"
         onClick={() => dialog.current?.showModal()}

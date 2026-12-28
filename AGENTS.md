@@ -23,6 +23,9 @@ commits, commentaires, issues, PR).
   impact attendu.
 - **Un correctif = une PR** : une branche partie de `main` à jour, un seul sujet,
   `Closes #n` dans la description. **Jamais de commit direct sur `main`.**
+- **Sauf en passage de routine : une seule PR pour tout le passage** (Cédric,
+  28/12), un commit par issue, une branche `release/vX.Y.Z`, et la release
+  dedans (version, changelog, documentation).
 - Une PR n'est fusionnée (en squash) que si la CI est verte ; la fusion ferme
   l'issue.
 - Juste avant de fusionner : fusionner `main` à jour dans la branche, relancer
