@@ -66,6 +66,7 @@ Rien encore.
 
 #### Nouveautés — technical enablers
 
+- Le tag et la release GitHub d'une version sont posés par la CI (#1064).
 - Une garde compare la longueur dite par la fiche, la barre de réseau et le
   bilan (#742).
 
