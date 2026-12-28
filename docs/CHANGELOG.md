@@ -116,6 +116,7 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Zone annulée ou injoignable : la carte revient à la zone affichée (#774).
 - Un objectif sur un itinéraire personnel n’est plus dit « bouclé » quand rien
   n’est parcouru (#1051).
 - Sans stockage, une sortie finie avant l’ouverture de la base le dit ; et le
