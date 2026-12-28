@@ -49,6 +49,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
+- « Réseau du Département » : une portion partagée par deux itinéraires se compte une fois (#1056).
 - Les archives compressées s’ouvrent, jusqu’à 64 Mo une fois décompressées (#985).
 - Un fichier `.gpx.gz`, `.fit.gz` ou `.tcx.gz` seul est lu (#976).
 - Export Strava : deux sorties de même nom ne se confondent plus, et les noms en cyrillique ou en japonais sont gardés (#948).

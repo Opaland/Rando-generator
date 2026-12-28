@@ -68,17 +68,48 @@ export function reseauNonParcouru(): ReseauParcouru {
 }
 
 /**
- * Deux tronçons de même géométrie, dans un sens ou dans l'autre, sont le même
- * chemin. Les jeux qui publient des **itinéraires** en ont beaucoup — mesuré
- * le 26/12 sur les sommets identiques : 31,6 % du linéaire des Côtes-d'Armor,
- * 21,7 % du Gard, 16,1 % de la Haute-Garonne, 0 % du Rhône. Comptés tels
- * quels, un kilomètre marché en vaudrait deux. L'identité est exacte : aucun
- * seuil, et deux tracés qui diffèrent d'un sommet restent deux tronçons.
+ * Un segment (deux points qui se suivent) vaut le même dans les deux sens.
  */
-function cleDeGeometrie(coords: LonLat[]): string {
-  const aller = JSON.stringify(coords)
-  const retour = JSON.stringify([...coords].reverse())
+function cleDeSegment(a: LonLat, b: LonLat): string {
+  const aller = `${String(a[0])},${String(a[1])} ${String(b[0])},${String(b[1])}`
+  const retour = `${String(b[0])},${String(b[1])} ${String(a[0])},${String(a[1])}`
   return aller < retour ? aller : retour
+}
+
+/**
+ * Ce qu'un tronçon apporte de neuf : ses suites de segments que personne
+ * n'a déjà donnés, `vus` s'enrichissant au passage.
+ *
+ * Les jeux qui publient des **itinéraires** se partagent des portions, pas
+ * seulement des lignes entières (#1056) : 32 % du linéaire des Côtes-d'Armor,
+ * 31 % du Finistère, 14 % de la Loire-Atlantique, mesurés le 28/12 sur les
+ * segments identiques. Comptées telles quelles, un kilomètre marché en vaut
+ * deux ou plus.
+ *
+ * L'identité est exacte : aucun seuil. Deux tracés voisins mais numérisés à
+ * part restent deux chemins — les réunir demanderait une distance en mètres,
+ * qui changerait ce qui est compté et ne s'invente pas.
+ */
+function portionsNouvelles(coords: LonLat[], vus: Set<string>): LonLat[][] {
+  const portions: LonLat[][] = []
+  let courante: LonLat[] | null = null
+  for (let i = 1; i < coords.length; i += 1) {
+    const a = coords[i - 1] as LonLat
+    const b = coords[i] as LonLat
+    const cle = cleDeSegment(a, b)
+    if (vus.has(cle)) {
+      courante = null
+      continue
+    }
+    vus.add(cle)
+    if (courante === null) {
+      courante = [a, b]
+      portions.push(courante)
+    } else {
+      courante.push(b)
+    }
+  }
+  return portions
 }
 
 /**
@@ -108,17 +139,17 @@ export function itineraireDuReseau(
 ): Itinerary {
   const vus = new Set<string>()
   const ways: Itinerary['ways'] = []
-  reseau.features.forEach((feature, rang) => {
-    const coords = feature.geometry.coordinates as LonLat[]
-    const cle = cleDeGeometrie(coords)
-    if (vus.has(cle)) return
-    vus.add(cle)
-    // Le rang du tronçon lui sert d'identifiant : il n'en a pas d'autre.
-    ways.push({ osmWayId: rang + 1, coords })
-    if (polylineLengthMeters(coords) < stepMeters) {
-      ways.push({ osmWayId: -(rang + 1), coords: [...coords].reverse() })
+  let numero = 0
+  for (const feature of reseau.features) {
+    for (const coords of portionsNouvelles(feature.geometry.coordinates as LonLat[], vus)) {
+      // Son rang lui sert d'identifiant : un tronçon n'en a pas d'autre.
+      numero += 1
+      ways.push({ osmWayId: numero, coords })
+      if (polylineLengthMeters(coords) < stepMeters) {
+        ways.push({ osmWayId: -numero, coords: [...coords].reverse() })
+      }
     }
-  })
+  }
   return {
     osmRelationId: ID_DU_RESEAU,
     ref: null,

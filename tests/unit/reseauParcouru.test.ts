@@ -122,3 +122,52 @@ describe('le réseau du Département, compté (#909)', () => {
     expect(compter(reseau(SUIVIE), []).pct).toBe(0)
   })
 })
+
+/*
+  #1056 : deux itinéraires du Département partagent souvent une **portion**,
+  pas la ligne entière (32 % du linéaire compté dans les Côtes-d'Armor). Elle
+  se compte une fois, sur l'identité exacte des segments : aucun seuil.
+*/
+describe('une portion partagée par deux itinéraires (#1056)', () => {
+  const A: LonLat = [4.5, LAT]
+  const B: LonLat = [4.51, LAT]
+  const C: LonLat = [4.52, LAT]
+  const D: LonLat = [4.53, LAT]
+  const unTiers = (lu: { totalMeters: number }) => lu.totalMeters / 3
+
+  it('entre une seule fois dans le total et dans le parcouru', () => {
+    const lu = compter(reseau([A, B, C], [B, C, D]), marche(4.5, 4.53))
+    const seule = compter(reseau([A, B, C, D]), marche(4.5, 4.53))
+    expect(lu.totalMeters).toBeCloseTo(seule.totalMeters, 3)
+    expect(lu.doneMeters).toBeCloseTo(lu.totalMeters, 3)
+  })
+
+  it('ne vaut pas deux quand on ne marche qu’elle', () => {
+    const lu = compter(reseau([A, B, C], [B, C, D]), marche(4.51, 4.52))
+    expect(lu.doneMeters).toBeGreaterThan(unTiers(lu) * 0.9)
+    expect(lu.doneMeters).toBeLessThan(unTiers(lu) * 1.2)
+  })
+
+  it('est reconnue quand le second la numérise à l’envers', () => {
+    const lu = compter(reseau([A, B, C], [D, C, B]), marche(4.5, 4.53))
+    const seule = compter(reseau([A, B, C, D]), marche(4.5, 4.53))
+    expect(lu.totalMeters).toBeCloseTo(seule.totalMeters, 3)
+  })
+
+  it('se compte une fois aussi dans un aller-retour d’une même ligne', () => {
+    const lu = compter(reseau([A, B, C, B]), marche(4.5, 4.52))
+    const seule = compter(reseau([A, B, C]), marche(4.5, 4.52))
+    expect(lu.totalMeters).toBeCloseTo(seule.totalMeters, 3)
+    expect(lu.doneMeters).toBeCloseTo(lu.totalMeters, 3)
+  })
+
+  it('ne crédite pas la courte branche qui la quitte, quand on passe à son pied', () => {
+    // Le second itinéraire suit le premier puis part 62 m plein nord : ce qui
+    // reste de lui est une antenne, tenue à la règle des deux bouts.
+    const bout: LonLat = [4.51, LAT + 62 * METRE_LAT]
+    const lu = compter(reseau([A, B, C], [A, B, bout]), marche(4.5, 4.52, 0))
+    const seule = compter(reseau([A, B, C]), marche(4.5, 4.52, 0))
+    expect(lu.totalMeters).toBeGreaterThan(seule.totalMeters + 55)
+    expect(lu.doneMeters).toBeCloseTo(seule.doneMeters, 3)
+  })
+})
