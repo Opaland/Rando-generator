@@ -267,10 +267,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.done {
-  color: var(--rouge-balisage-lisible);
-}
-
 .gap {
   color: var(--orange-grp-lisible);
   font-size: var(--texte-appui);

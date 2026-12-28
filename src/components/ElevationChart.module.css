@@ -42,18 +42,18 @@
 }
 
 .chart:focus-visible {
-  outline: 2px solid var(--rouge-balisage);
+  outline: var(--contour-focus);
   outline-offset: 2px;
 }
 
 .cursor line {
-  stroke: var(--rouge-balisage);
+  stroke: var(--selection);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
 .cursor circle {
-  fill: var(--rouge-balisage);
+  fill: var(--selection);
   stroke: var(--blanc-carte);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;

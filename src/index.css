@@ -258,6 +258,9 @@
      balisage GR. `--sur-action` est le papier, qui s'inverse avec l'encre :
      13,79:1 en clair, et le bouton reste lisible en thème sombre, où un
      texte blanc sur une encre claire ne l'aurait pas été. */
+  /* Une sortie s'enregistre : le rouge des témoins d'enregistrement, qui a la
+     valeur du balisage sans dire « GR » (#732). */
+  --enregistrement: var(--rouge-balisage);
   --action: var(--encre);
   --sur-action: var(--papier);
   /* Un texte d'action (lien, bouton-lien, coche) est à l'encre et souligné :
@@ -1397,6 +1400,8 @@ aside :is(button, label, p, li, h2, h3, span, output) {
     /* Le liseré de focus suit : 2,94:1 en balisage, sous le seuil de 3:1
        d'un indicateur non textuel (#748). */
     --couleur-focus: var(--rouge-balisage-lisible);
+    /* 2,94:1 en balisage, sous les 3:1 d'un indicateur (WCAG 1.4.11). */
+    --enregistrement: var(--rouge-balisage-lisible);
     /* Le papier, en composantes, pour les fonds translucides : les panneaux
        qui flottent au-dessus de la carte portent de l'encre, et l'encre
        s'éclaircit ici. Un panneau resté crème les rendrait illisibles —
