@@ -1,6 +1,9 @@
 // Appelé par `.github/workflows/release.yml` : les notes de la version donnée.
 import { readFileSync } from 'node:fs'
-import { notesDeVersion } from './notes.ts'
+import { NOUVEAUTES, VERSION } from '../../src/core/version.ts'
+import { mettreEnForme, notesDeVersion } from './notes.ts'
 
 const changelog = readFileSync('docs/CHANGELOG.md', 'utf8')
-process.stdout.write(`${notesDeVersion(changelog, process.argv[2] ?? '')}\n`)
+const version = process.argv[2] ?? ''
+const points = version === VERSION ? NOUVEAUTES : []
+process.stdout.write(`${mettreEnForme(notesDeVersion(changelog, version), points)}\n`)

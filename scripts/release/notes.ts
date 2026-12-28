@@ -11,3 +11,59 @@ export function notesDeVersion(changelog: string, version: string): string {
   const fin = suite.findIndex((l) => l.startsWith('## '))
   return suite.slice(0, fin < 0 ? undefined : fin).join('\n').trim()
 }
+
+const PARTIES = [
+  ['Applicatif', 'L’application'],
+  ['Moteur', 'Le moteur (calcul et données)'],
+] as const
+
+/** Rubrique du changelog → titre lu dans la release ; `null` : repliée. */
+const RUBRIQUES: Record<string, 'Nouveautés' | 'Corrections' | null> = {
+  'Nouveautés — features': 'Nouveautés',
+  'Nouveautés — enablers': 'Nouveautés',
+  'Bugs corrigés': 'Corrections',
+  'Nouveautés — technical enablers': null,
+}
+
+/**
+ * Le changelog coupe ses lignes et suit l'ordre de qui le tient ; la release
+ * est lue par quelqu'un d'autre : l'application d'abord, le moteur à part,
+ * rangés par type, la technique repliée.
+ */
+export function mettreEnForme(section: string, points: readonly string[]): string {
+  const puces: { partie: string; titre: string | null; texte: string }[] = []
+  let partie = ''
+  let titre: string | null = null
+  for (const ligne of section.split('\n')) {
+    if (ligne.startsWith('### ')) partie = ligne.slice(4)
+    else if (ligne.startsWith('#### ')) {
+      const rubrique = RUBRIQUES[ligne.slice(5)]
+      if (rubrique === undefined) throw new Error(`Rubrique inconnue : ${ligne}`)
+      titre = rubrique
+    } else if (ligne.startsWith('- ')) puces.push({ partie, titre, texte: ligne.slice(2) })
+    else if (ligne.startsWith('  ')) {
+      const puce = puces.at(-1)
+      if (puce) puce.texte += ` ${ligne.trim()}`
+    }
+  }
+  const liste = (p: typeof puces) => p.map((x) => `- ${x.texte}`).join('\n')
+
+  const blocs: string[] = []
+  if (points.length) blocs.push('## En bref', points.map((p) => `- ${p}`).join('\n'))
+  for (const [nom, affiche] of PARTIES) {
+    const siennes = puces.filter((p) => p.partie === nom && p.titre)
+    if (!siennes.length) continue
+    blocs.push(`## ${affiche}`)
+    for (const type of ['Nouveautés', 'Corrections']) {
+      const lot = siennes.filter((p) => p.titre === type)
+      if (lot.length) blocs.push(`### ${type} (${lot.length})`, liste(lot))
+    }
+  }
+  const technique = puces.filter((p) => !p.titre)
+  if (technique.length)
+    blocs.push(
+      '## Technique',
+      `<details>\n<summary>${technique.length} changement(s) sans effet à l’écran</summary>\n\n${liste(technique)}\n\n</details>`,
+    )
+  return blocs.join('\n\n')
+}
