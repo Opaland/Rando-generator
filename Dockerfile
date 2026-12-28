@@ -27,7 +27,7 @@ RUN npm run build
 # ------------------------------------------------------------------------
 # Étape 2 — servir
 # ------------------------------------------------------------------------
-FROM nginx:1.27-alpine AS serve
+FROM nginx:1.31-alpine AS serve
 
 # La configuration par défaut sert le port 80 en root ; la nôtre sert le
 # 8080 sans privilèges. Retirer l'ancienne évite qu'elle reprenne la main.
