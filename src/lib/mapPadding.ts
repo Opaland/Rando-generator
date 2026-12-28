@@ -116,7 +116,8 @@ const JEU_SOUS_LA_LEGENDE = 12
  *
  * Même question que `margeBassePanneau`, autre seuil : au téléphone la
  * légende s'arrête avant les commandes de zoom et barre 83 % d'un écran de
- * 390 px, mais 79 % à 320. Au bureau elle en tient 19 %, dans un coin (#1033).
+ * 390 px, mais 79 % à 320. Au bureau elle tient dans un coin (19 % pour deux
+ * réseaux), sauf quand elle en nomme cinq ou six (#1033).
  */
 export function margeHautePanneau(cadre: Rect, legende: Rect | null | undefined): number {
   if (!legende || cadre.width <= 0) return 0

@@ -1,5 +1,16 @@
 import type { EaseToOptions, LngLat, Map as MaplibreMap } from 'maplibre-gl'
-import { margeBasseRecouverte, margeHautePanneau } from '../../lib/mapPadding.ts'
+import {
+  margeBasseRecouverte,
+  margeHauteCadrable,
+  margeHautePanneau,
+} from '../../lib/mapPadding.ts'
+
+/**
+ * Le bord laissé autour de ce qu'on cadre. Nommé parce que les marges doivent
+ * connaître celui que reçoit `fitBounds`, et le milieu de ce qu'on voit
+ * aussi : écrits à part, ils finiraient par diverger (CLAUDE.md §4).
+ */
+export const BORD_DE_CADRAGE = 48
 
 /**
  * Ce que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et
@@ -17,27 +28,38 @@ export function recouvrementDuBas(map: MaplibreMap): number {
   ])
 }
 
-/** Ce que la légende couvre du haut de la carte, mesuré à l'instant (#1033). */
-export function recouvrementDuHaut(map: MaplibreMap): number {
-  return margeHautePanneau(
-    map.getContainer().getBoundingClientRect(),
-    document.querySelector('[data-testid="map-legend"]')?.getBoundingClientRect(),
-  )
+/**
+ * La marge haute d'un cadrage, sous la légende quand elle barre la carte
+ * (#1033). `bas` est ce qui est déjà couvert en bas.
+ */
+export function margeDuHaut(map: MaplibreMap, bas: number): number {
+  const cadre = map.getContainer().getBoundingClientRect()
+  const legende = map
+    .getContainer()
+    .querySelector('[data-testid="map-legend"]')
+    ?.getBoundingClientRect()
+  return margeHauteCadrable(cadre, BORD_DE_CADRAGE, margeHautePanneau(cadre, legende), bas)
 }
 
 /**
- * Le décalage qui pose un point au milieu de ce qu'on voit, pour les
- * recentrages (`easeTo`) — le même milieu que celui de « + » et « − », sans
- * quoi zoomer éloigne ce qu'on vient de centrer.
+ * De combien le milieu de ce qu'on voit est décalé de celui de la carte, vers
+ * le bas. Le même milieu que celui des cadrages : sinon chaque « + »
+ * éloignerait ce qu'on vient de cadrer.
  */
+function decalageDuMilieu(map: MaplibreMap): number {
+  const bas = recouvrementDuBas(map)
+  return (margeDuHaut(map, bas) - BORD_DE_CADRAGE - bas) / 2
+}
+
+/** Le décalage qui pose un point au milieu de ce qu'on voit (`easeTo`). */
 export function versLeMilieuVisible(map: MaplibreMap): [number, number] {
-  return [0, -recouvrementDuBas(map) / 2]
+  return [0, decalageDuMilieu(map)]
 }
 
 /** Le lieu au milieu de ce qu'on voit de la carte, et non de la carte entière. */
 function centreVisible(map: MaplibreMap): LngLat {
   const { clientWidth, clientHeight } = map.getContainer()
-  return map.unproject([clientWidth / 2, (clientHeight - recouvrementDuBas(map)) / 2])
+  return map.unproject([clientWidth / 2, clientHeight / 2 + decalageDuMilieu(map)])
 }
 
 /**

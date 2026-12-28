@@ -161,6 +161,36 @@ for (const ecran of [
         }, RECTANGLE)
       // Le cadrage est animé et la feuille aussi : convergence, pas photo.
       await expect.poll(mesure, { timeout: 15_000 }).toBe('visible')
+
+      // La légende gagne une ligne après coup, comme quand le réseau du
+      // Département arrive : le cadrage la suit, tant qu'on n'a rien touché.
+      await page.getByTestId('map-legend').evaluate((e: HTMLElement) => {
+        e.append(Object.assign(document.createElement('div'), { textContent: 'Une ligne de plus' }))
+      })
+      await expect.poll(mesure, { timeout: 5_000 }).toBe('visible')
+
+      // « + » garde au milieu ce qui vient d'être cadré.
+      const milieu = () =>
+        page.evaluate((b) => {
+          const map = (
+            window as unknown as {
+              __sentiersMap: {
+                isMoving: () => boolean
+                getZoom: () => number
+                project: (p: [number, number]) => { y: number }
+              }
+            }
+          ).__sentiersMap
+          const y = (map.project([b.ouest, b.nord]).y + map.project([b.ouest, b.sud]).y) / 2
+          return map.isMoving() ? null : { y, zoom: map.getZoom() }
+        }, RECTANGLE)
+      await expect.poll(milieu).not.toBeNull()
+      const avant = await milieu()
+      await page.locator('.maplibregl-ctrl-zoom-in').click()
+      await expect
+        .poll(async () => (await milieu())?.zoom ?? 0)
+        .toBeGreaterThan((avant?.zoom ?? Infinity) + 0.9)
+      expect(Math.abs(((await milieu())?.y ?? Infinity) - (avant?.y ?? 0))).toBeLessThan(5)
     })
   })
 }

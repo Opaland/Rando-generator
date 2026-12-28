@@ -30,7 +30,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
-- Carte : au téléphone, la légende ne cache plus le haut de ce qu'on vient d'ouvrir (#1033).
+- Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
 
 #### Nouveautés — technical enablers
 
