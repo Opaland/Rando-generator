@@ -552,7 +552,7 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     credit: DEPARTEMENT_LOIRE_ATLANTIQUE,
   },
   /*
-    La Charente depuis le 28/12 : 227 boucles validées par le Département (476 lignes), dont une variante « temporaire » montrée avec le reste. Aucun champ de diffusion : tout est montré.
+    La Charente depuis le 28/12 : 227 circuits validés par le Département (476 lignes : boucles locales, variantes, sentiers de découverte), dont un sentier « temporaire » montré avec le reste. Aucun champ de diffusion : tout est montré.
   */
   charente: {
     fichier: 'data/pdipr-charente.json',
