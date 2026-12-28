@@ -1,0 +1,54 @@
+/* Un numéro à côté du nom, sans cadre : en bouton à part, il passait à la
+   ligne à 320 px et l'en-tête montait de 60 à 114 px. Il reste une cible de
+   44 px. */
+.numero {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--encre-inverse);
+  font: inherit;
+  font-size: var(--texte-mention);
+  cursor: pointer;
+}
+
+.dialog {
+  border: none;
+  border-radius: var(--rayon-lg);
+  padding: 0;
+  max-width: 420px;
+  width: calc(100% - 32px);
+  max-height: 85vh;
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.dialog::backdrop {
+  background: rgba(30, 43, 35, 0.55);
+}
+
+.contenu {
+  display: grid;
+  gap: var(--espace-5);
+  padding: var(--espace-7);
+  font-size: var(--texte-courant);
+}
+
+.titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-5);
+}
+
+.titre h2,
+.contenu ul {
+  margin: 0;
+}
+
+.contenu ul {
+  display: grid;
+  gap: var(--espace-4);
+  padding-inline-start: var(--espace-7);
+}

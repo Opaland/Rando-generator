@@ -658,3 +658,21 @@
      contenu large étirerait la cellule et ferait déborder la feuille. */
   min-width: 0;
 }
+
+/* Sous 360 px, le numéro de version et « À propos » tiennent sur la ligne du
+   nom en gros texte à condition de resserrer : sinon l'en-tête passait de 60
+   à 114 px. */
+@media (max-width: 359px) {
+  .header {
+    gap: var(--espace-2);
+    padding-inline: var(--espace-4);
+  }
+
+  .header .brand {
+    gap: var(--espace-2);
+  }
+
+  .header > button {
+    padding-inline: var(--espace-3);
+  }
+}

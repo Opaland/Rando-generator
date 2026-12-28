@@ -9,6 +9,7 @@ import {
 import { parSelecteur, parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
 import { useRetourFermeLaFiche } from './lib/retourFermeLaFiche.ts'
 import { About } from './components/About.tsx'
+import { Version } from './components/Version.tsx'
 import { Backup } from './components/Backup.tsx'
 import { CustomItineraries } from './components/CustomItineraries.tsx'
 import { Dashboard } from './components/Dashboard.tsx'
@@ -451,6 +452,7 @@ function App() {
             <span />
           </span>
           <h1 className={styles.brandName}>Sentiers</h1>
+          <Version />
         </div>
         {/*
           Sur grand écran seulement. Au téléphone, même raccourcie, la phrase
