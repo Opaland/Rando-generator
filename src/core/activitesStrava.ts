@@ -209,17 +209,23 @@ export function nommerLesEntrees(
   noms: Map<string, string>,
   racine = '',
 ): string[] {
-  const dejaVus = new Map<string, number>()
-  return chemins.map((chemin) => {
-    const feuille = feuilleSansGz(chemin)
+  const lues = chemins.map((chemin) => {
     const relatif = chemin.toLowerCase()
     const nom = relatif.startsWith(racine)
       ? noms.get(relatif.slice(racine.length))
       : undefined
+    return { feuille: feuilleSansGz(chemin), nom }
+  })
+  // Les noms de fichiers gardés sont pris d'avance : une activité appelée
+  // `5.gpx` ne doit pas en faire un second (#948).
+  const pris = new Set(lues.filter((l) => l.nom === undefined).map((l) => l.feuille))
+  return lues.map(({ feuille, nom }) => {
     if (nom === undefined) return feuille
-    const fois = (dejaVus.get(nom) ?? 0) + 1
-    dejaVus.set(nom, fois)
-    return fois > 1 ? `${nom} (${fois})` : nom
+    // « Rando (2) » peut être un vrai nom : on avance jusqu'à un libre.
+    let libre = nom
+    for (let n = 2; pris.has(libre); n++) libre = `${nom} (${n})`
+    pris.add(libre)
+    return libre
   })
 }
 

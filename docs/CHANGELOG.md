@@ -35,6 +35,8 @@ Chaque PR ajoute sa ligne, avec son numéro. L'historique commence au
 
 #### Bugs corrigés
 
+- Export Strava : plus d’homonymes entre sorties, et un nom en cyrillique ou en
+  japonais ne s’exporte plus en « itineraire » (#948).
 - Un `.gpx.gz`, `.fit.gz` ou `.tcx.gz` déposé seul est lu, comme dans une
   archive (#976).
 - Le total en kilomètres du bilan et des réseaux est la longueur réelle
