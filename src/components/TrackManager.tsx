@@ -173,13 +173,14 @@ export function TrackManager({
         <p className={styles.dropHint}>
           Lecture 100 % locale : vos traces ne sont envoyées nulle part. Vous
           pouvez aussi déposer l’archive d’export de Strava ou Garmin, telle
-          quelle : elle est ouverte ici, sur votre appareil.
+          quelle, ou une sauvegarde de Sentiers : elle est ouverte ici, sur votre
+          appareil.
         </p>
         <VenirDeStrava />
         <input
           ref={inputRef}
           type="file"
-          accept=".gpx,.fit,.tcx,.gz,.zip,application/gpx+xml,application/vnd.ant.fit,application/gzip,application/zip"
+          accept=".gpx,.fit,.tcx,.gz,.zip,.json,application/gpx+xml,application/vnd.ant.fit,application/gzip,application/zip,application/json"
           multiple
           hidden
           data-testid="gpx-input"
