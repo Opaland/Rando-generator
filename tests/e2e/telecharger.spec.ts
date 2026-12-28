@@ -283,14 +283,60 @@ test.describe('emporter une randonnée depuis la fiche', () => {
               octets: 5 * 1024 * 1024,
               echecs: 2,
               fini: true,
+              manquantes: ['https://exemple.test/a', 'https://exemple.test/b'],
+              plein: true,
             },
           }),
         )
       },
       [MESSAGE_PROGRES, urls.length] as const,
     )
-    await expect(bouton).toHaveText('Emportée · 5 Mo · 2 manquantes')
-    await expect(page.getByTestId('emporter-manquantes')).toBeVisible()
+    const manque = page.getByTestId('emporter-manquantes')
+    await expect(bouton).toHaveText('Télécharger les 2 éléments manquants')
+    await expect(manque).toContainText('5 Mo emportés')
+    await expect(manque).toContainText('plus de place')
+
+    // Relancer sans quitter la fiche, et seulement ce qui manque (#1008).
+    await bouton.click()
+    await expect(bouton).toHaveText('0 / 2 · 5 Mo')
+    const demandes = await page.evaluate(
+      ([messagePrecharger]) =>
+        (
+          (window as unknown as Record<string, unknown>)['__emport'] as {
+            type: string
+            urls: string[]
+          }[]
+        )
+          .filter((m) => m.type === messagePrecharger)
+          .map((m) => m.urls),
+      [MESSAGE_PRECHARGER] as const,
+    )
+    expect(demandes).toHaveLength(2)
+    expect(demandes[1]).toEqual([
+      'https://exemple.test/a',
+      'https://exemple.test/b',
+    ])
+
+    await page.evaluate(
+      ([messageProgres]) => {
+        navigator.serviceWorker.dispatchEvent(
+          new MessageEvent('message', {
+            data: {
+              type: messageProgres,
+              faites: 2,
+              total: 2,
+              octets: 1024 * 1024,
+              echecs: 0,
+              fini: true,
+            },
+          }),
+        )
+      },
+      [MESSAGE_PROGRES] as const,
+    )
+    await expect(bouton).toHaveText('Emportée · 6 Mo')
+    await expect(bouton).toBeDisabled()
+    await expect(manque).toHaveCount(0)
   })
 
   /**

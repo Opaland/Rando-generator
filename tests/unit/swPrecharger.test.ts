@@ -35,6 +35,8 @@ interface Bac {
   ditAuxPages: unknown[]
   message(donnees: unknown, idClient?: string): void
   comptesRendus: ProgresTelechargement[]
+  /** Le dernier compte rendu, tel quel, listes comprises. */
+  dernier(): unknown
   mises: EntreeCache[]
   demandees: string[]
 }
@@ -43,6 +45,7 @@ interface Bac {
 function chargerServiceWorker(
   reponsePour: (url: string) => { ok: boolean; octets: number } | 'refus',
   dejaEnCache: Record<string, string[]> = {},
+  placePour = Infinity,
 ): Bac {
   const mises: EntreeCache[] = []
   const demandees: string[] = []
@@ -50,6 +53,8 @@ function chargerServiceWorker(
 
   const cachePour = (nom: string) => ({
     put(request: unknown, reponse: unknown) {
+      if (mises.length >= placePour)
+        return Promise.reject(new DOMException('plein', 'QuotaExceededError'))
       mises.push({ nom, request, reponse })
       return Promise.resolve()
     },
@@ -141,9 +146,11 @@ function chargerServiceWorker(
     RequeteDouble,
   )
 
+  let dernierMessage: unknown = null
   const source = {
     postMessage(message: { type?: string } & ProgresTelechargement) {
       if (message.type === MESSAGE_PROGRES) {
+        dernierMessage = message
         const { faites, total, octets, echecs, fini } = message
         comptesRendus.push({ faites, total, octets, echecs, fini })
       }
@@ -164,6 +171,7 @@ function chargerServiceWorker(
         })
     },
     comptesRendus,
+    dernier: () => dernierMessage,
     mises,
     demandees,
   }
@@ -196,6 +204,34 @@ describe('le service worker emporte une randonnée', () => {
       octets: 3_000,
       echecs: 1,
       fini: true,
+    })
+  })
+
+  it('dit laquelle a été refusée, pour ne redemander qu’elle (#1008)', async () => {
+    const bac = chargerServiceWorker((url) =>
+      url === AUTRE ? 'refus' : { ok: true, octets: 1 },
+    )
+    await bac.precharger([TUILE, AUTRE, PROFIL])
+    expect(bac.dernier()).toMatchObject({ manquantes: [AUTRE], plein: false })
+  })
+
+  it('compte aussi une réponse en erreur parmi les manquantes', async () => {
+    const bac = chargerServiceWorker((url) => ({ ok: url !== TUILE, octets: 1 }))
+    await bac.precharger([TUILE, AUTRE])
+    expect(bac.dernier()).toMatchObject({ manquantes: [TUILE], plein: false })
+  })
+
+  /** Sans quoi il téléchargerait tout le reste pour n'en ranger rien. */
+  it('s’arrête quand l’appareil est plein, et le dit (#1008)', async () => {
+    const bac = chargerServiceWorker(() => ({ ok: true, octets: 5 }), {}, 1)
+    await bac.precharger([TUILE, AUTRE, PROFIL])
+    expect(bac.demandees).toEqual([TUILE, AUTRE])
+    expect(bac.dernier()).toMatchObject({
+      octets: 5,
+      echecs: 2,
+      fini: true,
+      manquantes: [AUTRE, PROFIL],
+      plein: true,
     })
   })
 

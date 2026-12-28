@@ -23,7 +23,7 @@ test('aucune violation a11y sérieuse ou critique sur la vue principale', async 
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa'])
@@ -75,7 +75,7 @@ test('aucune violation a11y dans les panneaux ajoutés (filtres, fiche, sortie)'
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   // Tout déplier : filtres de découverte, bilan de la sortie, fiche détail.
   await page.getByTestId('discovery-filters').locator('summary').click()

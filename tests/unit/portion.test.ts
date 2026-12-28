@@ -30,6 +30,8 @@ function chemin(id: number, depart: number, motif: string, metres = motif.length
       wayId: id,
       itineraryIds: [1],
       done: c === 'x',
+      // Comme `buildSamples` : sa part de la longueur du chemin (#971).
+      metres: metres / motif.length,
     })),
   }
 }

@@ -17,8 +17,9 @@ import {
  * - Sentier des Crêtes (PR) : way partagé (8) + way de ~1112 m (12) → 20
  * - GRP Tour du Pilat : 8 — le GPX ne le couvre pas
  * - global (ways dédupliqués) : 44 échantillons
- * Le GPX est décalé de 15 m au nord du GR 7 : à TOL = 50 m, 24/44 faits
- * (les 24 du GR 7) → 54,5 % ; à TOL = 25 m → 0 %.
+ * Le GPX est décalé de 15 m au nord du GR 7 : à TOL = 50 m, le GR 7 est
+ * fait en entier, 2 342 m sur 4 234 m de chemins → 55,3 % (chaque chemin
+ * pèse sa longueur, #971) ; à TOL = 25 m → 0 %.
  *
  * L'unique échantillon du way 300 autrefois crédité ne l'est plus : un
  * passage isolé ne prouve pas qu'on a parcouru le tronçon (règle de
@@ -52,7 +53,7 @@ test('charge une zone, importe un GPX, recalcule et persiste', async ({
   )
 
   // 3. Les % correspondent à la fixture.
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   await page
     .getByTestId('itinerary-list')
     .getByRole('button', { name: /GR 7/ })

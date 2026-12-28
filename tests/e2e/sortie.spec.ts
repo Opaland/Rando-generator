@@ -22,7 +22,7 @@ test('déplier une trace montre ce que la sortie a fait avancer', async ({
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15, '2024-06-15T08:30:00Z'), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   // Rien n'est déplié tant qu'on ne le demande pas.
   await expect(page.getByTestId('track-outing')).toHaveCount(0)
