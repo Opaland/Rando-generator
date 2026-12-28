@@ -1,0 +1,89 @@
+# Fusionne en squash les PR Dependabot dont les contrôles sont verts.
+#
+# Aucun code de la PR ne s'exécute ici : ce flux vient de `main` et ne parle
+# qu'à l'API. Une PR en retard sur `main` est d'abord mise à jour et revérifiée
+# (AGENTS.md) ; comme une poussée faite avec le jeton d'un flux n'en déclenche
+# aucun, la CI est relancée à la main, et le déploiement aussi après la fusion.
+name: Fusion Dependabot
+
+on:
+  workflow_run:
+    workflows: [CI, Image de production]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+
+# Chaque passage relit toutes les PR ouvertes : un passage en attente remplacé
+# par un plus récent ne fait rien perdre.
+concurrency:
+  group: fusion-dependabot
+  cancel-in-progress: false
+
+jobs:
+  fusionner:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       startsWith(github.event.workflow_run.head_branch, 'dependabot/') &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fusionner ce qui est vert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          api="repos/$GH_REPO"
+          fusion=non
+          numeros=$(gh api "$api/pulls?state=open&base=main&per_page=100" \
+            --jq ".[] | select(.user.login == \"dependabot[bot]\" and .head.repo.full_name == \"$GH_REPO\") | .number")
+          for n in $numeros; do
+            read -r sha branche < <(gh api "$api/pulls/$n" --jq '"\(.head.sha) \(.head.ref)"')
+            fichiers=$(gh api "$api/pulls/$n/files?per_page=100" --jq '.[].filename')
+            if grep -q '^\.github/workflows/' <<< "$fichiers"; then
+              echo "::notice::#$n touche aux flux : à fusionner à la main."
+              continue
+            fi
+            autres=$(gh api "$api/pulls/$n/commits?per_page=100" \
+              --jq '[.[] | select((.author.login // "") as $a | $a != "dependabot[bot]" and $a != "github-actions[bot]")] | length')
+            if [ "$autres" != 0 ]; then
+              echo "::notice::#$n porte des commits d'une autre main : laissée."
+              continue
+            fi
+            ci=$(gh api "$api/actions/workflows/ci.yml/runs?head_sha=$sha" --jq '.workflow_runs[0].conclusion // ""')
+            rouges=$(gh api "$api/commits/$sha/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.conclusion as $c | ["success", "skipped", "neutral"] | index($c) | not)] | length')
+            if [ "$ci" != success ] || [ "$rouges" != 0 ]; then
+              echo "#$n : contrôles pas (encore) verts."
+              continue
+            fi
+            retard=$(gh api "$api/compare/main...$sha" --jq .behind_by)
+            if [ "$retard" != 0 ]; then
+              gh api -X PUT "$api/pulls/$n/update-branch" -f expected_head_sha="$sha" > /dev/null \
+                || { echo "::warning::#$n : mise à jour depuis main refusée."; continue; }
+              for _ in $(seq 1 30); do
+                [ "$(gh api "$api/pulls/$n" --jq .head.sha)" != "$sha" ] && break
+                sleep 2
+              done
+              gh workflow run ci.yml --ref "$branche"
+              if grep -qx 'Dockerfile' <<< "$fichiers"; then gh workflow run image.yml --ref "$branche"; fi
+              continue
+            fi
+            if gh api -X PUT "$api/pulls/$n/merge" -f merge_method=squash -f sha="$sha" > /dev/null; then
+              echo "#$n fusionnée."
+              fusion=oui
+            else
+              echo "::warning::#$n : fusion refusée."
+            fi
+          done
+          if [ "$fusion" = oui ]; then
+            gh workflow run deploy.yml --ref main
+            gh workflow run image.yml --ref main
+          fi

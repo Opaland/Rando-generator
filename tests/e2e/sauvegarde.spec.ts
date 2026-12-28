@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { gunzipSync } from 'node:zlib'
 import { afficherTousLesReseaux, mockExternalNetwork, buildGpx, estAlEcran, fermerLeGuide, ouvrirOnglet } from './helpers.ts'
 
@@ -315,5 +315,65 @@ test.describe('au téléphone, restaurer répond à l’écran', () => {
       buffer: Buffer.from('ceci n’est pas une sauvegarde'),
     })
     await expect.poll(() => estAlEcran(page, 'sauvegarde-erreur')).toBe(true)
+  })
+})
+
+/**
+ * #1004 — le téléphone neuf, sans passer par « Réglages » : on dépose sa
+ * sauvegarde là où l'on ajoute ses sorties. À 360 × 640, le plus petit écran
+ * servi.
+ */
+test.describe('sur un téléphone neuf', () => {
+  test.use({ viewport: { width: 360, height: 640 }, hasTouch: true })
+
+  const sauvegarde = (version: number) => ({
+    name: 'sauvegarde-sentiers-2026-12-01.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(
+      JSON.stringify({
+        format: 'sentiers-sauvegarde',
+        version,
+        exportedAt: '2026-12-01T10:00:00.000Z',
+        tracks: [
+          {
+            id: 'a',
+            filename: 'ancienne.gpx',
+            points: [
+              [4.5, 45.4],
+              [4.51, 45.41],
+              [4.52, 45.42],
+            ],
+            date: null,
+            importedAt: '2026-12-01T10:00:00.000Z',
+          },
+        ],
+        customItineraries: [],
+        parcoursDeclares: [],
+        settings: {},
+      }),
+    ),
+  })
+
+  const deposer = async (page: Page, version: number) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await page.getByTestId('onboarding-fermer').click()
+    await ouvrirOnglet(page, 'sorties')
+    const choix = page.waitForEvent('filechooser')
+    await page.getByTestId('gpx-browse').click()
+    await (await choix).setFiles(sauvegarde(version))
+  }
+
+  test('sa sauvegarde rend les sorties, et le dit à l’écran', async ({ page }) => {
+    await deposer(page, 1)
+    await expect(page.getByTestId('tracks-list')).toContainText('ancienne.gpx')
+    await expect(page.getByTestId('gpx-avis')).toContainText('1 trace ajoutée')
+    await expect.poll(() => estAlEcran(page, 'gpx-avis')).toBe(true)
+  })
+
+  test('un refus dit sa vraie raison', async ({ page }) => {
+    await deposer(page, 999)
+    await expect(page.getByTestId('gpx-errors')).toContainText('plus récente')
+    await expect.poll(() => estAlEcran(page, 'gpx-errors')).toBe(true)
   })
 })
