@@ -21,7 +21,13 @@ function carteFactice(couches: Couche[]) {
   sources.set('pdipr', { donnees: null })
   let ordre = [...couches]
   const appels: string[] = []
+  const auRepos: (() => void)[] = []
   const carte = {
+    once: (_: string, f: () => void) => {
+      auRepos.push(f)
+    },
+    // Une source recréée qui a perdu ses données (#847).
+    querySourceFeatures: () => [],
     getSource: (id: string) => {
       const s = sources.get(id)
       return s && {
@@ -55,6 +61,9 @@ function carteFactice(couches: Couche[]) {
     ordre: () => ordre.map((c) => c.id),
     attribution: (id: string) => sources.get(id)?.attribution,
     appels,
+    reposer: () => {
+      for (const f of auRepos.splice(0)) f()
+    },
   }
 }
 
@@ -102,5 +111,35 @@ describe('poserUneSourceCreditee', () => {
     poserUneSourceCreditee(f.carte, 'pdipr', VIDE, 'Réseau balisé © Isère')
     expect(f.ordre()).toEqual(COUCHES.map((c) => c.id))
     expect(f.attribution('trails')).toBeUndefined()
+  })
+})
+
+describe('une source recréée qui perd ses données (#847)', () => {
+  const ligne = {
+    type: 'FeatureCollection' as const,
+    features: [
+      {
+        type: 'Feature' as const,
+        geometry: { type: 'LineString' as const, coordinates: [[0, 0], [1, 1]] },
+        properties: {},
+      },
+    ],
+  }
+
+  it('les repose quand la carte est au repos', () => {
+    const c = carteFactice(COUCHES)
+    poserUneSourceCreditee(c.carte, 'pdipr', ligne, 'Département')
+    c.appels.length = 0
+    c.reposer()
+    expect(c.appels).toEqual(['setData pdipr'])
+  })
+
+  it('ne repose que les dernières demandées', () => {
+    const c = carteFactice(COUCHES)
+    poserUneSourceCreditee(c.carte, 'pdipr', ligne, 'Département')
+    poserUneSourceCreditee(c.carte, 'pdipr', VIDE, 'Département')
+    c.appels.length = 0
+    c.reposer()
+    expect(c.appels).toEqual([])
   })
 })

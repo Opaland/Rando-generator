@@ -1,6 +1,22 @@
 import type { FeatureCollection } from 'geojson'
 import type { GeoJSONSource, Map as MaplibreMap } from 'maplibre-gl'
 
+/** Les dernières données demandées pour chaque source, pour les reposer. */
+const derniere = new WeakMap<MaplibreMap, Map<string, FeatureCollection>>()
+
+/**
+ * Une source recréée pendant qu'elle chargeait perd parfois ses données : le
+ * témoin les annonce, la carte n'en a aucune (#847, une fois sur trois au
+ * rechargement d'un petit jeu). Au repos, une source vide à tort se repose.
+ */
+function reposerSiPerdues(map: MaplibreMap, id: string): void {
+  map.once('idle', () => {
+    const donnees = derniere.get(map)?.get(id)
+    if (!donnees?.features.length || map.querySourceFeatures(id).length > 0) return
+    void map.getSource<GeoJSONSource>(id)?.setData(donnees)
+  })
+}
+
 /**
  * Pose des données sur une source GeoJSON de la carte, avec le crédit de
  * leur producteur (#668 pour le PDIPR, #676 pour les boucles de la
@@ -29,6 +45,8 @@ export function poserUneSourceCreditee(
 ): void {
   const source = map.getSource<GeoJSONSource>(id)
   if (!source) return
+  const parSource = derniere.get(map) ?? new Map<string, FeatureCollection>()
+  derniere.set(map, parSource.set(id, donnees))
   // Typée `string`, absente en vrai quand la source n'en a pas reçu.
   const actuelle = (source.attribution as string | undefined) ?? null
   if (actuelle === attribution) {
@@ -53,4 +71,5 @@ export function poserUneSourceCreditee(
   // Dans l'ordre d'origine, chacune devant le même repère : l'ordre relatif
   // des couches de la source se reconstitue.
   for (const { couche, avant } of siennes) map.addLayer(couche, avant)
+  reposerSiPerdues(map, id)
 }
