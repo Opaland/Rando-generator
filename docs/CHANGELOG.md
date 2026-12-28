@@ -28,6 +28,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Applicatif
 
+#### Bugs corrigés
+
+- Carte : « Ma position » et « Guide de démarrage » ont le même dessin (#729).
+
 #### Nouveautés — technical enablers
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
