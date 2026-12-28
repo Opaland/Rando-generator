@@ -267,6 +267,17 @@ export const SOURCES_PDIPR = {
     source: "Département de l'Hérault (Hérault Data) - 02/12/2026 — circuits PDIPR, Licence Ouverte 2.0",
     nom: "Hérault",
   },
+  "indre-et-loire": {
+    urls: Array.from(
+      { length: 12 },
+      (_, page) =>
+        "https://services-eu1.arcgis.com/pN4r55LW9lt5IhRc/arcgis/rest/services/Les_chemins_inscrits_au_PDIPR_/FeatureServer/0/query" +
+        "?where=1%3D1&outFields=declass,commentair&outSR=4326&orderByFields=FID&f=geojson" +
+        `&resultRecordCount=2000&resultOffset=${page * 2000}`,
+    ),
+    source: "Département d'Indre-et-Loire - 04/05/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0",
+    nom: "Indre-et-Loire",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

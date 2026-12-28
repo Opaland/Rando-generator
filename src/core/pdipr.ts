@@ -10,6 +10,7 @@ import {
   DEPARTEMENT_DOUBS,
   DEPARTEMENT_CHARENTE,
   DEPARTEMENT_HERAULT,
+  DEPARTEMENT_INDRE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -265,6 +266,12 @@ const EMPRISE_CHARENTE: Emprise = { ouest: -0.49, est: 0.96, sud: 45.17, nord: 4
  * lui-même. Garde, pas filtre.
  */
 const EMPRISE_HERAULT: Emprise = { ouest: 2.45, est: 4.26, sud: 43.17, nord: 43.98 }
+
+/**
+ * L'emprise de la zone Indre-et-Loire, à environ 5 km près, mesurée le 28/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_INDRE_ET_LOIRE: Emprise = { ouest: -0.01, est: 1.43, sud: 46.7, nord: 47.74 }
 
 /**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
@@ -576,6 +583,17 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     retenir: (proprietes) =>
       proprietes?.['categorie'] === 'Itinéraire' &&
       !['Escalade', 'Via-Ferrata'].includes(String(proprietes['discipline'])),
+  },
+  /*
+    L'Indre-et-Loire depuis le 28/12 : les chemins inscrits, tronçon par tronçon — pas un réseau balisé. Écartés : les 2 désinscrits (`declass`) et les 3 dont le commentaire annonce une aliénation.
+  */
+  'indre-et-loire': {
+    fichier: 'data/pdipr-indre-et-loire.json',
+    emprise: EMPRISE_INDRE_ET_LOIRE,
+    credit: DEPARTEMENT_INDRE_ET_LOIRE,
+    retenir: (proprietes) =>
+      proprietes?.['declass'] !== 'Oui' &&
+      !(typeof proprietes?.['commentair'] === 'string' && proprietes['commentair'].startsWith('Suite courrier')),
   },
 }
 

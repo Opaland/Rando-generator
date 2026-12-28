@@ -266,6 +266,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Indre-et-Loire, le 28/12. */
+  it('propose Indre-et-Loire dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'indre-et-loire')
+    expect(zone?.group).toBe('centre-val-de-loire')
+    expect(zone?.label).toBe('Indre-et-Loire')
+    const q = buildZoneQuery('indre-et-loire')
+    expect(q).toContain('"name"="Indre-et-Loire"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

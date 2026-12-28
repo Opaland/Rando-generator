@@ -795,6 +795,33 @@ describe('jeuPdiprPour', () => {
     expect(retenir?.({ categorie: 'Site', discipline: 'Escalade' })).toBe(false)
   })
 
+  /* Indre-et-Loire, le 28/12 : chemins inscrits au PDIPR, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone indre-et-loire avec son crédit', () => {
+    const jeu = jeuPdiprPour('indre-et-loire')
+    expect(jeu?.fichier).toBe('data/pdipr-indre-et-loire.json')
+    expect(jeu?.credit.qui).toBe('Département d’Indre-et-Loire - 04/05/2026')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de indre-et-loire les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('indre-et-loire')
+    expect(jeu).not.toBeNull()
+    const extremes = [[0.0579, 47.2037], [1.3575, 47.1123], [0.9656, 46.7459], [0.6726, 47.6958]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [0.7, 47.25]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it('écarte d’Indre-et-Loire les chemins désinscrits ou annoncés aliénés', () => {
+    const retenir = jeuPdiprPour('indre-et-loire')?.retenir
+    expect(retenir?.({ declass: ' ', commentair: ' ' })).toBe(true)
+    expect(retenir?.({ declass: 'Non', commentair: 'Commune de La Ferriere' })).toBe(true)
+    expect(retenir?.({ declass: 'Oui', commentair: ' ' })).toBe(false)
+    expect(retenir?.({ declass: ' ', commentair: 'Suite courrier du 4 avril 2024' })).toBe(false)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

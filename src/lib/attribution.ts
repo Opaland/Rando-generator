@@ -399,6 +399,14 @@ export const DEPARTEMENT_HERAULT: Credit = {
   lien: 'https://www.herault-data.fr/explore/dataset/pdipr_circuits/',
 }
 
+/** Le PDIPR de la zone Indre-et-Loire (#87, 28/12) : les chemins ruraux inscrits au plan, publiés par le Conseil départemental, Licence Ouverte 2.0 ; des chemins, pas des circuits balisés. */
+export const DEPARTEMENT_INDRE_ET_LOIRE: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département d’Indre-et-Loire - 04/05/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.arcgis.com/home/item.html?id=08331f2e02a04e2389353928e34f0ac5',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

@@ -59,6 +59,8 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'loiret': [1.5122, 47.4831, 3.1286, 48.345],
   // relation 7374
   'eure-et-loir': [0.7557, 47.954, 1.9945, 48.941],
+  // relation 7408
+  'indre-et-loire': [0.0528, 46.7367, 1.3659, 47.7098],
   // relation 7380
   'alpes-de-haute-provence': [5.4964, 43.6682, 6.9691, 44.6599],
   // relation 7462

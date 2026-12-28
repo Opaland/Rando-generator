@@ -150,6 +150,7 @@ const OCCITANIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
 const CENTRE_VAL_DE_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'loiret', label: 'Loiret', name: 'Loiret' },
   { id: 'eure-et-loir', label: 'Eure-et-Loir', name: 'Eure-et-Loir' },
+  { id: 'indre-et-loire', label: 'Indre-et-Loire', name: 'Indre-et-Loire' },
 ]
 
 /**

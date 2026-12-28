@@ -16,6 +16,7 @@ import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
 import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
 import jeuFinistere from '../../public/data/pdipr-finistere.json?raw'
+import jeuIndreEtLoire from '../../public/data/pdipr-indre-et-loire.json?raw'
 import jeuHerault from '../../public/data/pdipr-herault.json?raw'
 import jeuCharente from '../../public/data/pdipr-charente.json?raw'
 import jeuLoireAtlantique from '../../public/data/pdipr-loire-atlantique.json?raw'
@@ -952,5 +953,30 @@ describe('le jeu embarqué de la zone herault', () => {
 
   it('dit d’où il vient et sa licence', () => {
     expect(brut.source).toBe("Département de l'Hérault (Hérault Data) - 02/12/2026 — circuits PDIPR, Licence Ouverte 2.0")
+  })
+})
+
+describe('le jeu embarqué de la zone indre-et-loire', () => {
+  const brut = JSON.parse(jeuIndreEtLoire) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('indre-et-loire')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 20978 livrées', () => {
+    expect(lire().features).toHaveLength(20978)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe("Département d'Indre-et-Loire - 04/05/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0")
   })
 })

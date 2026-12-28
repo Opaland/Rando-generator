@@ -3,6 +3,7 @@ import {
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_CHARENTE,
   DEPARTEMENT_HERAULT,
+  DEPARTEMENT_INDRE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -80,5 +81,10 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: "Dans l’Hérault",
     credit: DEPARTEMENT_HERAULT,
     reseau: 'réseau des itinéraires que le Département y publie',
+  },
+  {
+    ou: 'En Indre-et-Loire',
+    credit: DEPARTEMENT_INDRE_ET_LOIRE,
+    reseau: 'réseau des chemins que le Département y inscrit',
   },
 ]
