@@ -1,5 +1,5 @@
 import { chainWays } from './chainage.ts'
-import { slicePolyline } from './sampling.ts'
+import { metresDe, partFaite, slicePolyline } from './sampling.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 import { STEP_METERS } from './types.ts'
 
@@ -187,15 +187,22 @@ export function resumeObjectif(
   const miens = samples.filter((s) =>
     s.itineraryIds.includes(itinerary.osmRelationId),
   )
-  const faits = miens.filter((s) => s.done).length
-  const total = miens.length
+  // En mètres de chemin, comme le tableau de bord et la fiche (#971) : un
+  // objectif ne doit pas annoncer un autre « reste » que sa propre fiche.
+  let faits = 0
+  let total = 0
+  for (const s of miens) {
+    const metres = metresDe(s, stepMeters)
+    total += metres
+    if (s.done) faits += metres
+  }
   return {
     itineraryId: itinerary.osmRelationId,
-    doneMeters: faits * stepMeters,
-    remainingMeters: (total - faits) * stepMeters,
+    doneMeters: faits,
+    remainingMeters: total - faits,
     // Sans échantillon, il n'y a pas de progression à annoncer — surtout pas
     // un « NaN % » né d'une division par zéro.
-    pct: total === 0 ? 0 : (faits / total) * 100,
+    pct: partFaite(faits, total),
     troncons: tronconsRestants(itinerary, samples, stepMeters),
   }
 }

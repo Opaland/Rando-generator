@@ -1,5 +1,6 @@
 import { displayName, formatKm } from '../lib/format.ts'
-import { type Itinerary, type Network, type Sample } from './types.ts'
+import { STEP_METERS, type Itinerary, type Network, type Sample } from './types.ts'
+import { metresDe, partFaite } from './sampling.ts'
 
 /**
  * « J'ai fait celui-là » — le parcours déclaré, sans trace GPX (issue #158).
@@ -70,7 +71,8 @@ interface ChiffresCompletion {
  * peut afficher l'un en croyant montrer l'autre.
  *
  * **Comptés dans la même unité** (#564) : les échantillons du matching, où un
- * way partagé ne compte qu'une fois. Le déclaré prenait la longueur exacte
+ * way partagé ne compte qu'une fois — chacun pour sa part de la longueur de
+ * son chemin depuis #971 (`metresDe`). Le déclaré prenait la longueur exacte
  * des itinéraires cochés sur un total en échantillons — deux GR qui partagent
  * un way, cochés, faisaient 121,2 % ; un itinéraire fragmenté coché en entier,
  * 30 %. Un échantillon est déclaré s'il n'est pas déjà mesuré et qu'il
@@ -81,28 +83,25 @@ interface ChiffresCompletion {
 export function chiffresDeCompletion(
   mesure: {
     global: { doneMeters: number; totalMeters: number; pct: number }
-    samples: readonly Pick<Sample, 'done' | 'itineraryIds'>[]
+    samples: readonly Pick<Sample, 'done' | 'itineraryIds' | 'metres'>[]
   },
   declares: ParcoursDeclare[],
 ): ChiffresCompletion {
   const coches = new Set(declares.map((d) => d.itineraryId))
-  let declaresEchantillons = 0
+  let declaresMetres = 0
   for (const echantillon of mesure.samples) {
     if (echantillon.done) continue
     if (echantillon.itineraryIds.some((id) => coches.has(id))) {
-      declaresEchantillons += 1
+      // La même unité que le total d'en face : `metresDe`, et rien d'autre.
+      declaresMetres += metresDe(echantillon, STEP_METERS)
     }
   }
-  // La part se compte en échantillons, le même décompte que la mesure ; les
-  // mètres en sont la part sur la longueur exacte des ways (#966).
   const total = mesure.global.totalMeters
-  const part =
-    mesure.samples.length > 0 ? declaresEchantillons / mesure.samples.length : 0
   return {
     pctMesure: mesure.global.pct,
-    pctDeclare: part * 100,
+    pctDeclare: partFaite(declaresMetres, total),
     metresMesures: mesure.global.doneMeters,
-    metresDeclares: part * total,
+    metresDeclares: declaresMetres,
     metresTotal: total,
   }
 }
