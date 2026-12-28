@@ -455,18 +455,26 @@ self.addEventListener('fetch', (event) => {
      * de téléchargement remplit `CACHE_TERRAIN`. Sans cela, regarder un
      * profil suffirait à le garder, et l'en-tête de ce fichier mentirait.
      */
-    event.respondWith(reseauPuisTerrain(request))
+    event.respondWith(reseauPuisTerrain(request, event))
     return
   }
   // Overpass et les POI : laissés au réseau, jamais mis en cache.
 })
 
 /** Réseau d'abord, puis ce qu'on avait emporté — et rien de plus. */
-async function reseauPuisTerrain(request) {
-  return reponseOuCopie(fetch(request), async () => {
-    const cache = await caches.open(CACHE_TERRAIN)
-    return cache.match(request, OPTIONS_MATCH)
+async function reseauPuisTerrain(request, event) {
+  const demande = fetch(request).then((reponse) => {
+    noterSecours(false)
+    return reponse
   })
+  return reponseOuCopie(
+    demande,
+    async () => {
+      const cache = await caches.open(CACHE_TERRAIN)
+      return cache.match(request, OPTIONS_MATCH)
+    },
+    event,
+  )
 }
 
 /*
