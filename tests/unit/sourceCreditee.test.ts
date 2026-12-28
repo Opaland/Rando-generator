@@ -15,7 +15,7 @@ interface Couche {
   source?: string
 }
 
-function carteFactice(couches: Couche[]) {
+function carteFactice(couches: Couche[], presentes: unknown[] = []) {
   const sources = new Map<string, { attribution?: string | undefined; donnees: unknown }>()
   sources.set('trails', { donnees: null })
   sources.set('pdipr', { donnees: null })
@@ -27,7 +27,7 @@ function carteFactice(couches: Couche[]) {
       auRepos.push(f)
     },
     // Une source recréée qui a perdu ses données (#847).
-    querySourceFeatures: () => [],
+    querySourceFeatures: () => presentes,
     getSource: (id: string) => {
       const s = sources.get(id)
       return s && {
@@ -132,6 +132,14 @@ describe('une source recréée qui perd ses données (#847)', () => {
     c.appels.length = 0
     c.reposer()
     expect(c.appels).toEqual(['setData pdipr'])
+  })
+
+  it('ne repose rien quand la carte les a gardées', () => {
+    const c = carteFactice(COUCHES, [ligne.features[0]])
+    poserUneSourceCreditee(c.carte, 'pdipr', ligne, 'Département')
+    c.appels.length = 0
+    c.reposer()
+    expect(c.appels).toEqual([])
   })
 
   it('ne repose que les dernières demandées', () => {
