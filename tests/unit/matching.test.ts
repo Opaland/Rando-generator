@@ -112,9 +112,10 @@ describe('runMatching — fixtures de matching', () => {
     const r2 = results.find((r) => r.itineraryId === 2)!
     // Chaque itinéraire compte le way partagé dans sa propre complétion.
     expect(r1.pct).toBe(100)
-    expect(r1.doneMeters).toBe(1100) // 11 échantillons × 100 m
-    expect(r2.doneMeters).toBe(1100)
-    expect(r2.totalMeters).toBe(2200)
+    // Un kilomètre de chemin, pas onze échantillons de 100 m (#971).
+    expect(r1.doneMeters).toBeCloseTo(1000, -1)
+    expect(r2.doneMeters).toBeCloseTo(1000, -1)
+    expect(r2.totalMeters).toBeCloseTo(2000, -1)
     expect(r2.pct).toBeCloseTo(50, 5)
     // En global, le way partagé n'est compté qu'une seule fois.
     expect(global.totalMeters).toBeCloseTo(2000, -1) // deux ways de 1 km
@@ -127,7 +128,7 @@ describe('runMatching — fixtures de matching', () => {
     échantillon de plus que sa longueur ÷ pas : cinq kilomètres en ways de
     80 m s'affichaient 6,3 km. La règle tranchée le 20/10 pour un itinéraire
     (#564) vaut maintenant pour les totaux : la longueur exacte des ways,
-    et le parcouru en est la part que dit le pourcentage.
+    et depuis #971 le parcouru et le pourcentage en découlent.
   */
   it.each([1, 5, 15, 63])(
     'un sentier de 5 km en %i ways : 5 km au total, pas un échantillon de plus par way',

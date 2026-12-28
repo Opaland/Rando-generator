@@ -189,8 +189,9 @@ export function About({
           <p>
             Chaque itinéraire est échantillonné tous les 100 mètres ; un point
             est « parcouru » si l’une de vos traces passe à moins de la
-            tolérance choisie (50 m par défaut). La progression est le rapport
-            des points parcourus sur l’ensemble, converti en kilomètres.
+            tolérance choisie (50 m par défaut). Chaque point vaut sa part de la
+            longueur du chemin&nbsp;: la progression est le rapport des
+            kilomètres parcourus sur l’ensemble.
           </p>
           <p>
             Trois règles évitent de compter ce qui n’a pas été marché&nbsp;: un

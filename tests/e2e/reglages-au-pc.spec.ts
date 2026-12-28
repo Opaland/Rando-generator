@@ -26,7 +26,7 @@ async function avecUneZoneEtUneTrace(page: Page): Promise<void> {
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 }
 
 async function arriveSurAffichage(page: Page): Promise<void> {

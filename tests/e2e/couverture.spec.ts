@@ -35,7 +35,7 @@ test('le tableau de bord dit combien de sorties tombent hors de la zone chargée
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   await expect(page.getByTestId('global-hors-zone')).toHaveCount(0)
 
   // Une sortie en Bretagne : « Mes sorties » la compte, le pourcentage non.
@@ -47,7 +47,7 @@ test('le tableau de bord dit combien de sorties tombent hors de la zone chargée
   await expect(page.getByTestId('history-totals')).toContainText('2 sorties')
 
   // Le pourcentage n'a pas bougé — et c'est maintenant dit pourquoi.
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   const note = page.getByTestId('global-hors-zone')
   await expect(note).toContainText('1 de vos 2 sorties')
   await expect(note).toContainText('hors de la zone chargée')

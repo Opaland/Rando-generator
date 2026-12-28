@@ -25,8 +25,8 @@ export function formatPct(pct: number): string {
   // La tolérance n'arrondit rien : elle absorbe l'erreur flottante.
   // `57 / 100 * 100` vaut 56,99999999999999 — tronqué sans elle, « 56,9 % »
   // (trouvé à la revue du 20/10, 512 paires sur les totaux jusqu'à 2 000).
-  // Un millionième de point est très en deçà du plus petit écart réel entre
-  // deux pourcentages d'échantillons, qui est de 100 / total.
+  // Un millionième de point : 3 cm sur un GR de 3 000 km, bien en deçà de ce
+  // que vaut un seul échantillon.
   return `${pctFormat.format(Math.floor(pct * 10 + 1e-6) / 10)} %`
 }
 
