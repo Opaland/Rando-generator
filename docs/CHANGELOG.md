@@ -52,7 +52,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Un fichier `.gpx.gz`, `.fit.gz` ou `.tcx.gz` seul est lu (#976).
 - Export Strava : deux sorties de même nom ne se confondent plus, et les noms en cyrillique ou en japonais sont gardés (#948).
 - Export Strava : les parcours prévus mais jamais faits ne comptent plus (#910).
-- Le total des kilomètres est juste ; il pouvait être gonflé de 26 % (#966).
+- Le total des kilomètres est juste : il était gonflé, jusqu’à 26 % sur certains sentiers ; les pourcentages ne changent pas (#966).
 - Les GR découpés en morceaux, comme le GR 34, le GR 70 ou le GR 5, arrivent entiers (#912).
 - Les petits sentiers sans nom sont regroupés par réseau : l’Isère passe de 5 346 « itinéraires » à 434 (#911).
 - Les lieux où dormir sont cherchés à part des autres points d’intérêt (#906).
@@ -70,7 +70,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Ce qu’il reste à parcourir s’emporte en GPX (#928).
 - Les zones de la liste s’ouvrent sans attendre les serveurs de cartes (#915).
 - Après un import, l’application dit ce qui a avancé (#769).
-- « Je l’ai déjà fait » se voit dans la liste et compte dans le reste à parcourir (#994).
+- « Je l’ai déjà fait » se voit dans la liste, et ces kilomètres ne sont plus à parcourir (#994).
 - Un balisage effacé ou un danger se signale via Suricate (#800).
 - L’accueil dit à quoi sert l’application et mène droit à l’import (#914).
 - « Je viens de Strava » explique pas à pas comment récupérer ses sorties (#914).
@@ -97,20 +97,20 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Sortie : « Abandonner » demande confirmation (#999).
 - Sortie : un signal GPS perdu un instant ne met plus en pause (#913).
 - Sortie : l’alerte « sortie non enregistrée » reste affichée (#954).
-- Sortie : sans stockage disponible, l’application le dit (#1012).
+- Sortie : sans stockage disponible, l’application le dit, et un bouton sans effet disparaît (#1012).
 - Sortie : un téléphone plein est signalé aussitôt (#1003, #1013).
 - Sortie : le conseil d’exporter une sortie non gardée reste à l’écran (#1013).
 - Sortie : « Pause » et « Reprendre » ressemblent aux autres boutons (#978).
 - Sauvegarde : restaurer répond à l’écran, même en cas d’échec (#1039).
 - Sauvegarde : un échec est signalé (#1007).
-- Données : le navigateur est prié de les conserver dès la première (#1005).
+- Données : le navigateur est prié de les conserver dès qu’il y a quelque chose à garder (#1005).
 - Import : un fichier déposé à l’ouverture ne compte plus deux fois (#1014).
 - Hors ligne : sur un réseau muet, l’application s’ouvre au bout de quatre secondes (#1006).
 - Hors ligne : le profil d’une randonnée emportée s’affiche (#1015).
 - Hors ligne : une mise à jour ratée n’empêche plus d’ouvrir l’application (#1001).
 - Hors ligne : le bandeau disparaît quand le réseau finit par répondre (#1015).
 - Carte : les chemins du Département ne disparaissent plus au rechargement (#847).
-- Carte : choisir une zone y mène aussitôt, et l’annulation y revient (#774).
+- Carte : choisir une zone y mène aussitôt ; si on annule, la carte revient (#774).
 - Carte : la légende correspond à ce qui est dessiné (#857, #930).
 - Carte : « + », « − » et le recentrage visent la partie visible au téléphone (#815).
 - Carte : le chargement d’une zone se voit au téléphone (#848).
@@ -118,15 +118,15 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Carte : « Voir un exemple » montre du parcouru et du restant (#914).
 - Carte : le bouton de départ dit « Démarrer » (#738).
 - Carte : les liens du crédit s’ouvrent à part et n’arrêtent plus la sortie (#864).
-- Carte : le crédit déplié ne cache plus le texte, ni le cadrage (#905, #929).
+- Carte : le crédit déplié ne cache plus son texte, et le cadrage se reprend quand il se replie (#905, #929).
 - Carte : les boutons sont nommés en français (#893).
 - Recherche : « GR34 » trouve « GR 34 » (#933).
 - Recherche : sans résultat, la liste dit quel critère élargir (#744).
-- Fiche : un tronçon de GR porte le nom de ses villes (#912).
+- Fiche, objectifs et exports : un tronçon de GR porte le nom de ses villes, et la croix du résumé reste à l’écran (#912).
 - Fiche : un nom long ne déborde plus au téléphone (#931).
 - Fiche : « Emporter » est visible à l’ouverture, même en gros texte (#1040).
 - Fiche : le lien du résumé annonce ce qu’on peut faire (#770).
-- Un objectif vide n’est plus annoncé « bouclé » (#1051).
+- Un objectif sur un itinéraire personnel jamais parcouru n’est plus annoncé « bouclé » (#1051).
 - « Tracer sur la carte » grisé dit pourquoi (#763).
 - Texte agrandi : onglets et boutons restent à l’écran (#894, #897).
 - Thème sombre : bulles et logo se lisent (#896, #934).

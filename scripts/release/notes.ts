@@ -25,6 +25,12 @@ const RUBRIQUES: Record<string, 'Nouveautés' | 'Corrections' | null> = {
   'Nouveautés — technical enablers': null,
 }
 
+/** Recolle une ligne coupée à sa puce ; faux s'il n'y en a pas. */
+function suite(puce: { texte: string } | undefined, ligne: string): boolean {
+  if (puce) puce.texte += ` ${ligne.trim()}`
+  return puce !== undefined
+}
+
 /**
  * Le changelog coupe ses lignes et suit l'ordre de qui le tient ; la release
  * est lue par quelqu'un d'autre : l'application d'abord, le moteur à part,
@@ -33,18 +39,23 @@ const RUBRIQUES: Record<string, 'Nouveautés' | 'Corrections' | null> = {
 export function mettreEnForme(section: string, points: readonly string[]): string {
   const puces: { partie: string; titre: string | null; texte: string }[] = []
   let partie = ''
-  let titre: string | null = null
+  let titre: string | null | undefined
   for (const ligne of section.split('\n')) {
-    if (ligne.startsWith('### ')) partie = ligne.slice(4)
-    else if (ligne.startsWith('#### ')) {
+    if (ligne.startsWith('### ')) {
+      partie = ligne.slice(4)
+      if (!PARTIES.some(([nom]) => nom === partie))
+        throw new Error(`Partie inconnue : ${ligne}`)
+      titre = undefined
+    } else if (ligne.startsWith('#### ')) {
       const rubrique = RUBRIQUES[ligne.slice(5)]
       if (rubrique === undefined) throw new Error(`Rubrique inconnue : ${ligne}`)
       titre = rubrique
-    } else if (ligne.startsWith('- ')) puces.push({ partie, titre, texte: ligne.slice(2) })
-    else if (ligne.startsWith('  ')) {
-      const puce = puces.at(-1)
-      if (puce) puce.texte += ` ${ligne.trim()}`
-    }
+    } else if (ligne.startsWith('- ') && titre !== undefined)
+      puces.push({ partie, titre, texte: ligne.slice(2) })
+    else if (/^ {2}(?!\s*- )/.test(ligne) && suite(puces.at(-1), ligne)) continue
+    // Seules la ligne vide et la mention « _Rien…_ » peuvent disparaître.
+    else if (ligne.trim() && !/^_.*_$/.test(ligne))
+      throw new Error(`Ligne que la release perdrait : ${ligne}`)
   }
   const liste = (p: typeof puces) => p.map((x) => `- ${x.texte}`).join('\n')
 

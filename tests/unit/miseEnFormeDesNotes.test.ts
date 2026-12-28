@@ -70,6 +70,16 @@ describe('notes de release mises en forme', () => {
     expect(() => mettreEnForme('### Moteur\n\n#### Divers\n\n- x', [])).toThrow(/Divers/)
   })
 
+  it.each([
+    ['une partie inconnue', '### Site\n\n#### Bugs corrigés\n\n- x'],
+    ['une puce sans partie', '- x'],
+    ['une puce sans rubrique', '### Moteur\n\n- x'],
+    ['un paragraphe hors puce', '### Moteur\n\n#### Bugs corrigés\n\nAttention.\n\n- x'],
+    ['une sous-puce', '### Moteur\n\n#### Bugs corrigés\n\n- x\n  - y'],
+  ])('refuse %s au lieu de la perdre', (_, section) => {
+    expect(() => mettreEnForme(section, [])).toThrow()
+  })
+
   it('ne perd aucune ligne de la version publiée', () => {
     const section = notesDeVersion(changelog, paquet.version)
     const puces = (texte: string) => texte.split('\n').filter((l) => l.startsWith('- ')).length
