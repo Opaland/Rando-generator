@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseReseauPdipr, jeuPdiprPour } from '../../src/core/pdipr.ts'
+import { parseReseauPdipr, jeuPdiprPour, pageTronquee } from '../../src/core/pdipr.ts'
 
 /*
   Une emprise de test, et non celle de l'Isère : calculée au chargement du
@@ -845,6 +845,13 @@ describe('jeuPdiprPour', () => {
     const retenir = jeuPdiprPour('maine-et-loire')?.retenir
     expect(retenir?.({ tpdipr_pdipr: 'Oui' })).toBe(true)
     expect(retenir?.({ tpdipr_pdipr: 'Non' })).toBe(false)
+  })
+
+  it('dit tronquée une dernière page revenue pleine, pas une page entamée', () => {
+    const page = 'https://exemple.test/query?resultRecordCount=2000&resultOffset=20000'
+    expect(pageTronquee(page, 2000)).toBe(true)
+    expect(pageTronquee(page, 983)).toBe(false)
+    expect(pageTronquee('https://exemple.test/export/geojson', 100000)).toBe(false)
   })
 
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {

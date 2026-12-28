@@ -269,7 +269,7 @@ export const SOURCES_PDIPR = {
   },
   "indre-et-loire": {
     urls: Array.from(
-      { length: 12 },
+      { length: 11 },
       (_, page) =>
         "https://services-eu1.arcgis.com/pN4r55LW9lt5IhRc/arcgis/rest/services/Les_chemins_inscrits_au_PDIPR_/FeatureServer/0/query" +
         "?where=1%3D1&outFields=declass,commentair&outSR=4326&orderByFields=FID&f=geojson" +
@@ -344,11 +344,18 @@ export async function exportBrut(zone, chemin) {
   const { shapefile } = SOURCES_PDIPR[zone];
   const adresses = adressesDe(zone);
   if (adresses.length > 0) {
+    const { pageTronquee } = await import("../src/core/pdipr.ts");
     const features = [];
+    let derniere = 0;
     for (const adresse of adresses) {
       const reponse = await fetch(adresse);
       if (!reponse.ok) throw new Error(`${adresse} → HTTP ${reponse.status}`);
-      features.push(...(await lireReponse(zone, await reponse.text())).features);
+      const page = (await lireReponse(zone, await reponse.text())).features;
+      derniere = page.length;
+      features.push(...page);
+    }
+    if (pageTronquee(adresses[adresses.length - 1], derniere)) {
+      throw new Error(`${zone} : la dernière page est pleine (${String(derniere)}), ajouter une page`);
     }
     return { type: "FeatureCollection", features };
   }

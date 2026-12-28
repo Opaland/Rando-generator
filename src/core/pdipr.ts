@@ -613,6 +613,16 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
   },
 }
 
+/**
+ * La dernière page d'un jeu paginé revient-elle pleine ? Si oui, le service
+ * tient probablement d'autres objets que personne n'a demandés : il faut une
+ * page de plus. Sans `resultRecordCount`, l'adresse n'est pas paginée.
+ */
+export function pageTronquee(adresse: string, nombre: number): boolean {
+  const demande = new URL(adresse).searchParams.get('resultRecordCount')
+  return demande !== null && nombre >= Number(demande)
+}
+
 export function jeuPdiprPour(zoneKey: string | null): JeuPdipr | null {
   if (zoneKey === null || !Object.hasOwn(JEUX_PAR_ZONE, zoneKey)) return null
   return JEUX_PAR_ZONE[zoneKey] ?? null

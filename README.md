@@ -128,16 +128,15 @@ par le CLI Playwright.
 1. **Charger une zone** : Rhône + Métropole de Lyon, Loire, PNR du Pilat, les
    trois, **n'importe quel département d'Auvergne-Rhône-Alpes**, le massif
    vosgien département par département (Meurthe-et-Moselle comprise, pour
-   son plan départemental de randonnée ouvert), la **Haute-Garonne** et le
-   **Gers** et le **Gard** (en Occitanie), le **Loiret** et l'**Eure-et-Loir** (en
-   Centre-Val de Loire), les **Hauts-de-Seine** (en Île-de-France), les
-   **Alpes-de-Haute-Provence** (en Provence-Alpes-Côte d'Azur), le
-   **Doubs** (en Bourgogne-Franche-Comté), la **Dordogne** (en
-   Nouvelle-Aquitaine), les **Côtes-d'Armor** et le **Finistère** (en Bretagne), la
-   **Loire-Atlantique** et le **Maine-et-Loire** (en Pays de la Loire), la
-   **Charente** (en Nouvelle-Aquitaine), l’**Hérault** (en Occitanie),
-   l’**Indre-et-Loire** (en Centre-Val de Loire) — venus
-   pour leur réseau balisé ouvert —, ou la
+   son plan départemental de randonnée ouvert), la **Haute-Garonne**, le
+   **Gers**, le **Gard** et l’**Hérault** (en Occitanie), le **Loiret**,
+   l'**Eure-et-Loir** et l’**Indre-et-Loire** (en Centre-Val de Loire), les
+   **Hauts-de-Seine** (en Île-de-France), les **Alpes-de-Haute-Provence** (en
+   Provence-Alpes-Côte d'Azur), le **Doubs** (en Bourgogne-Franche-Comté), la
+   **Dordogne** et la **Charente** (en Nouvelle-Aquitaine), les
+   **Côtes-d'Armor** et le **Finistère** (en Bretagne), la
+   **Loire-Atlantique** et le **Maine-et-Loire** (en Pays de la Loire) — venus
+   pour leur plan départemental de randonnée ouvert —, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
    Nord** © Province Nord ajoutées automatiquement ; sans profil
@@ -175,8 +174,9 @@ par le CLI Playwright.
    pédestres, équestres et VTT), sans leur nom ; en **Charente**, les boucles
    que le Département publie, sans leur nom ; dans l’**Hérault**, les
    itinéraires pédestres, VTT, trail et cyclables que le Département publie,
-   sans leur nom ; en **Indre-et-Loire** et en **Maine-et-Loire**, les chemins
-   inscrits au plan, tronçon par tronçon (pas un réseau balisé). Partout
+   sans leur nom ; en **Indre-et-Loire**, les chemins inscrits au plan (pas un
+   réseau balisé), et en **Maine-et-Loire**, les tronçons inscrits au plan, GR
+   compris. Partout
    où un tel réseau est dessiné, ce que vos traces en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
