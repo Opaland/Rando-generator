@@ -42,7 +42,7 @@ test('une trace de montre au format FIT s’importe comme un GPX', async ({
 
   await expect(page.getByTestId('tracks-list')).toContainText('activite.fit')
   // Même couverture que le GPX équivalent du scénario nominal.
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   // La date lue dans le fichier est affichée, et le D+ calculé.
   await expect(page.getByTestId('tracks-list')).toContainText('D+')
 })

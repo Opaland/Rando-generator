@@ -8,6 +8,8 @@ on:
     branches:
       - main
   pull_request:
+  # Pour « Fusion Dependabot », quand elle a mis une branche à jour elle-même.
+  workflow_dispatch:
 
 # Une nouvelle poussée sur la même branche annule la précédente.
 #
@@ -62,12 +64,12 @@ jobs:
   # au-delà, l'installation (environ une minute et demie) pèserait autant que
   # les tests. Une part rouge n'arrête pas les autres : on veut tous les échecs.
   #
-  # Sur les PR seulement : on ne fusionne qu'une branche qui contient `main`,
+  # Sur les PR (et à la demande), pas sur `main` : on ne fusionne qu'une branche qui contient `main`,
   # son contenu est donc exactement celui que `main` reçoit. Le rejouer
   # occupait les deux ou trois exécutants du compte pendant que la PR suivante
   # attendait. `checks` reste sur `main`, et `deploy.yml` y sonde la page.
   e2e:
-    if: github.event_name == 'pull_request'
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04 # comme `checks`, et pour la même raison (#825)
     strategy:
       fail-fast: false

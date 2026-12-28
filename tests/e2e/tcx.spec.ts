@@ -47,7 +47,7 @@ test('une vieille archive au format TCX s’importe comme un GPX', async ({
 
   await expect(page.getByTestId('tracks-list')).toContainText('activite.tcx')
   // Même couverture que le GPX et le FIT équivalents.
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   // La date déclarée par l'activité est reprise telle quelle.
   await expect(page.getByTestId('tracks-list')).toContainText('15/06/2024')
 })

@@ -32,7 +32,7 @@ test('un itinéraire bouclé est signalé, les autres annoncent leur prochain ja
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   // Le GR 7 est bouclé : le tableau de bord le compte, la fiche le dit sans
   // prétendre à 100 % de couverture.

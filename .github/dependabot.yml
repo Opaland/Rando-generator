@@ -1,12 +1,47 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# Mises à jour des dépendances (#663). Les PR dont la CI est verte sont
+# fusionnées par `.github/workflows/dependabot-fusion.yml`.
+#
+# Les majeures de npm et de Docker sont écartées : React 19, ou Node 24 face au
+# Node 22 de la CI, se décident et ne se fusionnent pas tout seuls. `ignore`
+# par `update-types` ne retient pas les mises à jour de sécurité.
 
 version: 2
 updates:
-  - package-ecosystem: "" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
+    labels: [dette]
+    commit-message:
+      prefix: Dépendances
+    groups:
+      npm:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
 
+  # Les majeures restent : `@v4` ne bouge que par elles. Ces PR touchent aux
+  # flux, que le jeton d'un flux ne peut pas fusionner : elles se font à la main.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [dette, ci]
+    commit-message:
+      prefix: Dépendances
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [dette]
+    commit-message:
+      prefix: Dépendances
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']

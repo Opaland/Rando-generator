@@ -57,4 +57,20 @@ test('la légende de l’histogramme est peinte, et porte une échelle chiffrée
   await expect
     .poll(() => estAlEcran(page, 'history-chart-legende'), { timeout: 5_000 })
     .toBe(true)
+
+  /*
+    Et pas de barre : seule, elle s'étirait en un pavé de 250 px qui ne
+    comparait rien (#1022). Elle revient au deuxième mois, avec son échelle.
+  */
+  const barres = page.getByTestId('history-chart').locator('svg rect')
+  await expect(barres).toHaveCount(0)
+  await page.getByTestId('gpx-input').setInputFiles({
+    name: 'mois-suivant.gpx',
+    mimeType: 'application/gpx+xml',
+    buffer: Buffer.from(buildGpx(10, '2024-07-02T08:00:00Z'), 'utf-8'),
+  })
+  await expect(page.getByTestId('history-totals')).toContainText('2 sorties')
+  await expect(barres).toHaveCount(2)
+  await expect(barres.last()).toBeVisible()
+  await expect(legende).toContainText('plus haut')
 })
