@@ -348,6 +348,9 @@ par le CLI Playwright.
     tracé, pour le jour où il n'y aura pas de réseau.
 
     Une fiche permet aussi de **suivre l'itinéraire comme objectif**.
+    Pour chacun, choisissez une distance à marcher, en aller-retour ou en
+    traversée : Sentiers désigne la portion balisée où il vous reste le plus
+    à gagner, et le pourcentage qu'elle rapportera. Il ne trace rien.
     Un objectif dit ce qu'il reste, et le donne à **emporter** : un GPX des
     portions non parcourues, une trace par portion, à charger dans une
     montre. Elles suivent le tracé du chemin, et deux portions qui se

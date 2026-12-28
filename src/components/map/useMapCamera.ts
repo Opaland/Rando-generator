@@ -199,6 +199,9 @@ export function useMapCamera(
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready || selectedItineraryId === null) return
+    // « y aller » sélectionne et vise un point du même geste : cadrer tout
+    // l'itinéraire reprendrait la main à la fin de la transition (#802).
+    if (useAppStore.getState().focusTarget) return
     const itin =
       itineraries.find((i) => i.osmRelationId === selectedItineraryId) ??
       customItineraries.find((i) => i.osmRelationId === selectedItineraryId)
