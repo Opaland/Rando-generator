@@ -29,6 +29,9 @@ commits, commentaires, issues, PR).
   changelog, documentation). La routine PDIPR garde sa propre PR.
 - Une PR n'est fusionnée (en squash) que si la CI est verte ; la fusion ferme
   l'issue.
+- **Exception — les PR Dependabot** (Cédric, 28/12) se fusionnent seules,
+  contrôles verts, par `.github/workflows/dependabot-fusion.yml` ; celles qui
+  touchent aux flux restent à fusionner à la main.
 - Juste avant de fusionner : fusionner `main` à jour dans la branche, relancer
   `node scripts/generer-integrations.mjs` si `.claude/` a bougé, et attendre la
   CI verte sur **ce** commit — deux PR vertes séparément peuvent casser `main`.

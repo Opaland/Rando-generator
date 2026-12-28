@@ -30,6 +30,9 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
+- Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
+- Sauvegarde : déposée parmi ses sorties, elle est restaurée au lieu d’être refusée (#1004).
+- Hors ligne : un « Emporter » incomplet se relance et ne redemande que ce qui manque ; un appareil plein est annoncé (#1008).
 - Exemple : au téléphone, le bandeau « Démonstration » ne cache plus le chiffre principal (#1025).
 
 #### Nouveautés — technical enablers
