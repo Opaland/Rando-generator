@@ -126,6 +126,8 @@ _Rien pour l'instant._
 
 #### Bugs corrigés
 
+- Après un rechargement, le réseau du Département d’un petit jeu ne disparaît
+  plus de la carte (#847).
 - Zone annulée ou injoignable : la carte revient à la zone affichée (#774).
 - Un objectif sur un itinéraire personnel n’est plus dit « bouclé » quand rien
   n’est parcouru (#1051).
