@@ -28,6 +28,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Applicatif
 
+#### Bugs corrigés
+
+- Hors ligne : un « Emporter » incomplet se relance et ne redemande que ce qui manque ; un appareil plein est annoncé (#1008).
+
 #### Nouveautés — technical enablers
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).

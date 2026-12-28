@@ -32,6 +32,8 @@ interface MessageProgres {
   octets?: number
   echecs?: number
   fini?: boolean
+  manquantes?: string[]
+  plein?: boolean
 }
 
 /**
@@ -67,6 +69,8 @@ export function emporter(
       octets: donnees.octets ?? 0,
       echecs: donnees.echecs ?? 0,
       fini: donnees.fini === true,
+      ...(donnees.manquantes && { manquantes: donnees.manquantes }),
+      ...(donnees.plein && { plein: true }),
     }
     if (progres.fini) debrancher()
     surProgres(progres)
