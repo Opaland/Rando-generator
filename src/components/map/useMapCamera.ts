@@ -7,9 +7,10 @@ import { empriseACadrer } from '../../core/emprisesDeZone.ts'
 import {
   margeBasseCadrable,
   margeBassePanneau,
+  margeHauteCadrable,
 } from '../../lib/mapPadding.ts'
 import { REQUETE_COMPACTE } from '../../lib/ecran.ts'
-import { recouvrementDuBas, versLeMilieuVisible } from './ceQuiRecouvre.ts'
+import { recouvrementDuBas, recouvrementDuHaut, versLeMilieuVisible } from './ceQuiRecouvre.ts'
 import { useAppStore } from '../../store/appStore.ts'
 import type { LonLat } from '../../core/types.ts'
 
@@ -20,29 +21,28 @@ import type { LonLat } from '../../core/types.ts'
  */
 const BORD_DE_CADRAGE = 48
 
-/**
- * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
- * que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et le
- * crédit recouvrent de la carte. Nommé parce que deux cadrages s'en servent — la zone, et les
- * étapes et traces de `focusBounds` (#743, §4) ; le second, écrit à part
- * avec un bord plat, cachait le bas d'une trace sous la feuille.
- */
-function bordsHorsDuPanneau(map: MaplibreMap): {
+interface Bords {
   top: number
   left: number
   right: number
   bottom: number
-} {
+}
+
+/**
+ * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
+ * que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et le
+ * crédit recouvrent de la carte, le haut ce que la légende recouvre (#1033).
+ * Nommé parce que tous les cadrages s'en servent (#743, §4) : écrit à part
+ * avec un bord plat, l'un d'eux cachait le bas d'une trace sous la feuille.
+ */
+function bordsHorsDuPanneau(map: MaplibreMap, bas = recouvrementDuBas(map)): Bords {
   const cadre = map.getContainer().getBoundingClientRect()
+  const b = BORD_DE_CADRAGE
   // Feuille pleine, la marge dépassait la carte et MapLibre refusait de
   // cadrer : la zone choisie n'était nulle part à l'écran (#704).
-  const recouvre = margeBasseCadrable(
-    cadre,
-    BORD_DE_CADRAGE,
-    recouvrementDuBas(map),
-  )
-  const b = BORD_DE_CADRAGE
-  return { top: b, left: b, right: b, bottom: b + recouvre }
+  const recouvre = margeBasseCadrable(cadre, b, bas)
+  const top = margeHauteCadrable(cadre, b, recouvrementDuHaut(map), recouvre)
+  return { top, left: b, right: b, bottom: b + recouvre }
 }
 
 /**
@@ -70,11 +70,12 @@ function cadrerJusquaCeQuePose(
   bounds: LngLatBounds,
   options: { duration: number; maxZoom?: number },
 ): () => void {
-  let margeBasse = -1
+  let marges = ''
   const cadrer = () => {
     const padding = bordsHorsDuPanneau(map)
-    if (padding.bottom === margeBasse) return
-    margeBasse = padding.bottom
+    const mesurees = `${String(padding.top)}/${String(padding.bottom)}`
+    if (mesurees === marges) return
+    marges = mesurees
     map.fitBounds(bounds, { ...options, padding })
   }
   cadrer()
@@ -242,18 +243,8 @@ export function useMapCamera(
     // Ce que la fiche recouvre réellement du bas de la carte : la règle vit
     // dans lib/mapPadding, où elle est vérifiée sur les deux dispositions —
     // et où une piste écartée est écrite, pour qu'on ne la reprenne pas.
-    const recouvre = margeBasseCadrable(
-      cadre,
-      BORD_DE_CADRAGE,
-      margeBassePanneau(cadre, panneau),
-    )
     map.fitBounds(bounds, {
-      padding: {
-        top: BORD_DE_CADRAGE,
-        left: BORD_DE_CADRAGE,
-        right: BORD_DE_CADRAGE,
-        bottom: BORD_DE_CADRAGE + recouvre,
-      },
+      padding: bordsHorsDuPanneau(map, margeBassePanneau(cadre, panneau)),
       duration: 500,
       maxZoom: 15,
     })

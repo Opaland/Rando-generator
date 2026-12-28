@@ -104,3 +104,42 @@ export function margeBasseCadrable(cadre: Rect, bord: number, recouvre: number):
   const reste = cadre.bottom - cadre.top - 2 * bord - recouvre
   return reste > 0 ? recouvre : 0
 }
+
+/** Au-delà, une légende barre la carte ; en deçà, elle en occupe un coin. */
+const PART_LARGEUR_DU_HAUT = 0.5
+
+/** L'air laissé entre la légende et ce qu'on cadre dessous, en pixels. */
+const JEU_SOUS_LA_LEGENDE = 12
+
+/**
+ * Ce que la légende couvre du haut de la carte, en pixels, ou zéro.
+ *
+ * Même question que `margeBassePanneau`, autre seuil : au téléphone la
+ * légende s'arrête avant les commandes de zoom et barre 83 % d'un écran de
+ * 390 px, mais 79 % à 320. Au bureau elle en tient 19 %, dans un coin (#1033).
+ */
+export function margeHautePanneau(cadre: Rect, legende: Rect | null | undefined): number {
+  if (!legende || cadre.width <= 0) return 0
+  const largeur = Math.min(legende.right, cadre.right) - Math.max(legende.left, cadre.left)
+  if (largeur <= cadre.width * PART_LARGEUR_DU_HAUT) return 0
+  return Math.max(0, legende.bottom - cadre.top)
+}
+
+/**
+ * La marge haute d'un cadrage : sous la légende, ou le bord commun.
+ *
+ * La légende ne prend jamais plus de la moitié de la hauteur qui restait à
+ * cadrer, donc jamais plus d'un cran de zoom : sur une carte presque
+ * couverte, tout voir en miettes serait pire qu'un haut voilé.
+ */
+export function margeHauteCadrable(
+  cadre: Rect,
+  bord: number,
+  haut: number,
+  bas: number,
+): number {
+  const voulue = Math.max(bord, haut === 0 ? 0 : haut + JEU_SOUS_LA_LEGENDE)
+  const sansElle = cadre.bottom - cadre.top - 2 * bord - bas
+  const avecElle = sansElle - (voulue - bord)
+  return avecElle > 0 && avecElle >= sansElle / 2 ? voulue : bord
+}

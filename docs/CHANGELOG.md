@@ -28,6 +28,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Applicatif
 
+#### Bugs corrigés
+
+- Carte : au téléphone, la légende ne cache plus le haut de ce qu'on vient d'ouvrir (#1033).
+
 #### Nouveautés — technical enablers
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).

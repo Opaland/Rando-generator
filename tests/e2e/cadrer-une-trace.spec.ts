@@ -179,9 +179,15 @@ test.describe('au téléphone', () => {
               condition, la vue de la zone — où la trace fait quelques
               pixels — passait sans qu'aucun cadrage ait eu lieu (§1, vu
               vert sans correctif).
+
+              Libre commence sous la légende, qui cachait le nord (#1033).
             */
-            const libre = haut - carte.top
-            const entiere = nord > carte.top && sud < haut
+            const legende = document
+              .querySelector('[data-testid="map-legend"]')
+              ?.getBoundingClientRect()
+            const debut = legende ? legende.bottom : carte.top
+            const libre = haut - debut
+            const entiere = nord > debut && sud < haut
             const serree = sud - nord > libre / 2
             return entiere && serree
               ? 'au-dessus de la feuille'

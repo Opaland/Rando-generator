@@ -1,5 +1,5 @@
 import type { EaseToOptions, LngLat, Map as MaplibreMap } from 'maplibre-gl'
-import { margeBasseRecouverte } from '../../lib/mapPadding.ts'
+import { margeBasseRecouverte, margeHautePanneau } from '../../lib/mapPadding.ts'
 
 /**
  * Ce que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et
@@ -15,6 +15,14 @@ export function recouvrementDuBas(map: MaplibreMap): number {
     document.querySelector('[data-testid="itinerary-detail"]')?.getBoundingClientRect(),
     map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.getBoundingClientRect(),
   ])
+}
+
+/** Ce que la légende couvre du haut de la carte, mesuré à l'instant (#1033). */
+export function recouvrementDuHaut(map: MaplibreMap): number {
+  return margeHautePanneau(
+    map.getContainer().getBoundingClientRect(),
+    document.querySelector('[data-testid="map-legend"]')?.getBoundingClientRect(),
+  )
 }
 
 /**
