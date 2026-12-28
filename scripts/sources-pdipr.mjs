@@ -278,6 +278,13 @@ export const SOURCES_PDIPR = {
     source: "Département d'Indre-et-Loire - 04/05/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0",
     nom: "Indre-et-Loire",
   },
+  "maine-et-loire": {
+    url:
+      "https://data.maine-et-loire.fr/api/explore/v2.1/catalog/datasets/" +
+      "224900019_troncons-ditinerance-touristique-en-maine-et-loire/exports/geojson",
+    source: "Département de Maine-et-Loire - 08/06/2023 — tronçons inscrits au PDIPR, Licence Ouverte 2.0",
+    nom: "Maine-et-Loire",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

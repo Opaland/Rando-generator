@@ -77,4 +77,6 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'finistere': [-5.144, 47.7013, -3.3867, 48.7572],
   // relation 7432
   'loire-atlantique': [-2.6282, 46.8603, -0.9467, 47.8359],
+  // relation 7409
+  'maine-et-loire': [-1.3542, 46.9689, 0.2344, 47.8097],
 }

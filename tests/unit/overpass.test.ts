@@ -276,6 +276,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Maine-et-Loire, le 28/12. */
+  it('propose Maine-et-Loire dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'maine-et-loire')
+    expect(zone?.group).toBe('pays-de-la-loire')
+    expect(zone?.label).toBe('Maine-et-Loire')
+    const q = buildZoneQuery('maine-et-loire')
+    expect(q).toContain('"name"="Maine-et-Loire"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

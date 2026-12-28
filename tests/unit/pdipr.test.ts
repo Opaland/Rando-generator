@@ -822,6 +822,31 @@ describe('jeuPdiprPour', () => {
     expect(retenir?.({ declass: ' ', commentair: 'Suite courrier du 4 avril 2024' })).toBe(false)
   })
 
+  /* Maine-et-Loire, le 28/12 : tronçons inscrits au PDIPR, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone maine-et-loire avec son crédit', () => {
+    const jeu = jeuPdiprPour('maine-et-loire')
+    expect(jeu?.fichier).toBe('data/pdipr-maine-et-loire.json')
+    expect(jeu?.credit.qui).toBe('Département de Maine-et-Loire - 08/06/2023')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de maine-et-loire les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('maine-et-loire')
+    expect(jeu).not.toBeNull()
+    const extremes = [[-1.3396, 47.3038], [0.2166, 47.4596], [-0.7821, 47.0012], [-1.2034, 47.7952]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [-0.5, 47.4]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it('écarte du Maine-et-Loire les tronçons non inscrits au plan', () => {
+    const retenir = jeuPdiprPour('maine-et-loire')?.retenir
+    expect(retenir?.({ tpdipr_pdipr: 'Oui' })).toBe(true)
+    expect(retenir?.({ tpdipr_pdipr: 'Non' })).toBe(false)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

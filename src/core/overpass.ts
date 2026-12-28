@@ -206,6 +206,7 @@ const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
  */
 const PAYS_DE_LA_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'loire-atlantique', label: 'Loire-Atlantique', name: 'Loire-Atlantique' },
+  { id: 'maine-et-loire', label: 'Maine-et-Loire', name: 'Maine-et-Loire' },
 ]
 
 /** Zones prédéfinies proposées dans l'UI. */

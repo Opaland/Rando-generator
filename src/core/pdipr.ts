@@ -11,6 +11,7 @@ import {
   DEPARTEMENT_CHARENTE,
   DEPARTEMENT_HERAULT,
   DEPARTEMENT_INDRE_ET_LOIRE,
+  DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -272,6 +273,12 @@ const EMPRISE_HERAULT: Emprise = { ouest: 2.45, est: 4.26, sud: 43.17, nord: 43.
  * lui-même. Garde, pas filtre.
  */
 const EMPRISE_INDRE_ET_LOIRE: Emprise = { ouest: -0.01, est: 1.43, sud: 46.7, nord: 47.74 }
+
+/**
+ * L'emprise de la zone Maine-et-Loire, à environ 5 km près, mesurée le 28/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_MAINE_ET_LOIRE: Emprise = { ouest: -1.41, est: 0.29, sud: 46.95, nord: 47.84 }
 
 /**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
@@ -594,6 +601,15 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     retenir: (proprietes) =>
       proprietes?.['declass'] !== 'Oui' &&
       !(typeof proprietes?.['commentair'] === 'string' && proprietes['commentair'].startsWith('Suite courrier')),
+  },
+  /*
+    Le Maine-et-Loire depuis le 28/12 : les tronçons `tpdipr_pdipr` = Oui (14 « Non » écartés). Freigné, passée en Loire-Atlantique, y figure encore.
+  */
+  'maine-et-loire': {
+    fichier: 'data/pdipr-maine-et-loire.json',
+    emprise: EMPRISE_MAINE_ET_LOIRE,
+    credit: DEPARTEMENT_MAINE_ET_LOIRE,
+    retenir: (proprietes) => proprietes?.['tpdipr_pdipr'] === 'Oui',
   },
 }
 

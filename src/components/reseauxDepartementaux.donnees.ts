@@ -4,6 +4,7 @@ import {
   DEPARTEMENT_CHARENTE,
   DEPARTEMENT_HERAULT,
   DEPARTEMENT_INDRE_ET_LOIRE,
+  DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -85,6 +86,11 @@ export const TRONCONS_SANS_NOM: readonly {
   {
     ou: 'En Indre-et-Loire',
     credit: DEPARTEMENT_INDRE_ET_LOIRE,
+    reseau: 'réseau des chemins que le Département y inscrit',
+  },
+  {
+    ou: 'En Maine-et-Loire',
+    credit: DEPARTEMENT_MAINE_ET_LOIRE,
     reseau: 'réseau des chemins que le Département y inscrit',
   },
 ]
