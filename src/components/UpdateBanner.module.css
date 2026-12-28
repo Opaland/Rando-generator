@@ -11,6 +11,12 @@
   font-size: var(--texte-secondaire);
 }
 
+.nouveautes {
+  margin: 0;
+  padding-left: var(--espace-7);
+  font-size: var(--texte-secondaire);
+}
+
 .recharger {
   justify-self: start;
   min-height: 44px;

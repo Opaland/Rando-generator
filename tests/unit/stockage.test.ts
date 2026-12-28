@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import {
+import { estAppareilIOS,
   apiDuNavigateur,
   etatDuStockage,
   demanderPersistance,
@@ -203,5 +203,14 @@ describe('apiDuNavigateur', () => {
     await expect(api!.persist()).resolves.toBe(true)
     await expect(api!.estimate()).resolves.toEqual({ usage: 12 })
     vi.unstubAllGlobals()
+  })
+})
+
+describe('estAppareilIOS', () => {
+  it('reconnaît iPhone, et l’iPad qui se dit Mac, pas un Mac ni un Android', () => {
+    expect(estAppareilIOS('Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X)', 5)).toBe(true)
+    expect(estAppareilIOS('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)).toBe(true)
+    expect(estAppareilIOS('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 0)).toBe(false)
+    expect(estAppareilIOS('Mozilla/5.0 (Linux; Android 14)', 5)).toBe(false)
   })
 })

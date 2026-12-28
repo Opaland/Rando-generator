@@ -135,7 +135,8 @@ const PLAFONDS: Record<string, number> = {
   'Backup.tsx': 175,
   'ReponseAmenee.tsx': 40,
   'Objectifs.tsx': 160,
-  'InstallButton.tsx': 150,
+  // 28/12 : le mode d'emploi iPhone/iPad, qui n'émet pas l'invite.
+  'InstallButton.tsx': 175,
   'History.tsx': 150,
   'DeclarerParcouru.tsx': 135,
   'SortiesReseau.tsx': 135,
@@ -156,7 +157,9 @@ const PLAFONDS: Record<string, number> = {
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
   'IconeOnglet.tsx': 70,
-  'UpdateBanner.tsx': 80,
+  // 28/12 : le bandeau annonce les nouveautés de la version servie ; la
+  // surveillance elle-même est dans lib/miseAJour.ts.
+  'UpdateBanner.tsx': 100,
   'BalisePeinte.tsx': 80,
   'ModeSwitch.tsx': 80,
   'ConfirmDeleteButton.tsx': 75,

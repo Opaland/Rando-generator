@@ -103,3 +103,12 @@ export function estSafari(userAgent: string): boolean {
   if (/Chrome|Chromium|Android|Edg\//i.test(userAgent)) return false
   return /Safari/i.test(userAgent)
 }
+
+/**
+ * Un iPhone ou un iPad, tous navigateurs confondus. Un iPad récent se
+ * présente comme un Mac : ses points de contact le trahissent.
+ */
+export function estAppareilIOS(userAgent: string, pointsDeContact: number): boolean {
+  if (/iPhone|iPad|iPod/i.test(userAgent)) return true
+  return /Macintosh/i.test(userAgent) && pointsDeContact > 1
+}
