@@ -161,13 +161,24 @@ describe('une portion partagée par deux itinéraires (#1056)', () => {
     expect(lu.doneMeters).toBeCloseTo(lu.totalMeters, 3)
   })
 
-  it('ne crédite pas la courte branche qui la quitte, quand on passe à son pied', () => {
-    // Le second itinéraire suit le premier puis part 62 m plein nord : ce qui
-    // reste de lui est une antenne, tenue à la règle des deux bouts.
-    const bout: LonLat = [4.51, LAT + 62 * METRE_LAT]
-    const lu = compter(reseau([A, B, C], [A, B, bout]), marche(4.5, 4.52, 0))
-    const seule = compter(reseau([A, B, C]), marche(4.5, 4.52, 0))
-    expect(lu.totalMeters).toBeGreaterThan(seule.totalMeters + 55)
-    expect(lu.doneMeters).toBeCloseTo(seule.doneMeters, 3)
+  it('reste créditée à qui marche le second, quand elle est courte', () => {
+    // Y arrive du sud, suit X sur 80 m entre deux échantillons de X, repart
+    // au nord. Découper les lignes ne laissait à X qu’un échantillon sur ces
+    // 80 m, que la règle de continuité efface (relecture adverse du 28/12).
+    const O: LonLat = [4.5, LAT]
+    const E: LonLat = [4.526, LAT]
+    const P: LonLat = [4.512355, LAT]
+    const Q: LonLat = [4.513385, LAT]
+    const sud: LonLat = [4.512355, LAT - 500 * METRE_LAT]
+    const nord: LonLat = [4.513385, LAT + 500 * METRE_LAT]
+    const X: LonLat[] = [O, P, Q, E]
+    const Y: LonLat[] = [sud, P, Q, nord]
+    const trace: LonLat[] = []
+    for (let m = 500; m >= 0; m -= 8) trace.push([P[0], LAT - m * METRE_LAT])
+    trace.push(...marche(P[0], Q[0], 0))
+    for (let m = 0; m <= 500; m += 8) trace.push([Q[0], LAT + m * METRE_LAT])
+    const lu = compter(reseau(X, Y), trace)
+    // Y mesure 1 080 m : marché en entier, il est crédité en entier.
+    expect(lu.doneMeters).toBeGreaterThan(1_070)
   })
 })
