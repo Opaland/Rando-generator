@@ -8,6 +8,7 @@ import { margeBasseCadrable, margeBassePanneau } from '../../lib/mapPadding.ts'
 import { REQUETE_COMPACTE } from '../../lib/ecran.ts'
 import {
   BORD_DE_CADRAGE,
+  margeDeDroite,
   margeDuHaut,
   recouvrementDuBas,
   versLeMilieuVisible,
@@ -25,7 +26,8 @@ interface Bords {
 /**
  * Les bords d'un cadrage qui laisse voir ce qu'il cadre : le bas réserve ce
  * que le panneau (la feuille, au téléphone), la fiche d'un itinéraire et le
- * crédit recouvrent de la carte, le haut ce que la légende recouvre (#1033).
+ * crédit recouvrent de la carte, le haut ce que la légende recouvre (#1033),
+ * la droite ce que les commandes recouvrent au téléphone (#1077).
  * Nommé parce que tous les `fitBounds` s'en servent (#743, §4) : écrit à part
  * avec un bord plat, l'un d'eux cachait le bas d'une trace sous la feuille.
  */
@@ -35,7 +37,7 @@ function bordsHorsDuPanneau(map: MaplibreMap, bas = recouvrementDuBas(map)): Bor
   // Feuille pleine, la marge dépassait la carte et MapLibre refusait de
   // cadrer : la zone choisie n'était nulle part à l'écran (#704).
   const recouvre = margeBasseCadrable(cadre, b, bas)
-  return { top: margeDuHaut(map, recouvre), left: b, right: b, bottom: b + recouvre }
+  return { top: margeDuHaut(map, recouvre), left: b, right: margeDeDroite(map), bottom: b + recouvre }
 }
 
 /** Une seule reprise par carte : deux se disputeraient la caméra. */
@@ -72,7 +74,7 @@ function cadrerJusquaCeQuePose(
   let marges = ''
   const cadrer = () => {
     const padding = bordsHorsDuPanneau(map)
-    const mesurees = `${String(padding.top)}/${String(padding.bottom)}`
+    const mesurees = `${String(padding.top)}/${String(padding.right)}/${String(padding.bottom)}`
     if (mesurees === marges) return
     marges = mesurees
     map.fitBounds(bounds, { ...options, padding })

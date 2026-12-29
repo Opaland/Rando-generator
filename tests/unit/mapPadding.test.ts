@@ -3,6 +3,7 @@ import {
   margeBasseCadrable,
   margeBassePanneau,
   margeBasseRecouverte,
+  margeDroiteCadrable,
   margeHauteCadrable,
   margeHautePanneau,
   type Rect,
@@ -192,3 +193,27 @@ describe('margeHauteCadrable', () => {
  * Ce qui reste ici est le souvenir de la piste, pour qu'on ne la reprenne
  * pas en croyant l'inventer.
  */
+
+// #1077 : zoom, « Démarrer » et « Ma position », au téléphone.
+describe('margeDroiteCadrable', () => {
+  const carte: Rect = { top: 60, bottom: 844, left: 0, right: 390, width: 390 }
+  const zoom = rect({ left: 336, right: 380, top: 70, bottom: 202 })
+  const demarrer = rect({ left: 326, right: 382, top: 212, bottom: 256 })
+
+  it('s’arrête avant la commande qui avance le plus', () => {
+    expect(margeDroiteCadrable(carte, 48, [zoom, demarrer])).toBe(76)
+  })
+
+  it('ignore une commande passée à gauche, masquée ou absente', () => {
+    const aGauche = rect({ left: 12, right: 56 })
+    const masquee = rect({ left: 0, right: 0, width: 0 })
+    expect(margeDroiteCadrable(carte, 48, [zoom, aGauche, masquee, undefined])).toBe(66)
+    expect(margeDroiteCadrable(carte, 48, [aGauche])).toBe(48)
+  })
+
+  it('renonce quand elles prendraient plus de la moitié de la largeur', () => {
+    // 390 - 96 = 294 px à cadrer, 147 au moins doivent rester.
+    expect(margeDroiteCadrable(carte, 48, [rect({ left: 207, right: 382 })])).toBe(195)
+    expect(margeDroiteCadrable(carte, 48, [rect({ left: 206, right: 382 })])).toBe(48)
+  })
+})

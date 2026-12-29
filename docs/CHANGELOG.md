@@ -37,6 +37,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Zone : autour d’une ville de Nouvelle-Calédonie où rien n’est balisé, Sentiers propose la zone du territoire (#745).
 - Onglets : « Progression » garde son nom en gros texte et sur un petit écran (#746).
 - Import : un gros export compressé deux fois (« .zip.gz ») s’ouvre, au lieu d’être refusé (#1065).
+- Carte : au téléphone, les boutons de droite ne cachent plus le bord de ce qu’on cadre (#1077).
 - Hors ligne : une mise à jour incomplète n’abîme plus la version déjà installée (#1012).
 
 ## 1.1.0 — 29/12

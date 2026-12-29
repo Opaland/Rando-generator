@@ -18,7 +18,7 @@ import { mockBoucles, mockExternalNetwork, waitForMapReady } from './helpers.ts'
  *
  * Ce qui est demandé ici n'est pas un zoom : c'est que la boucle montrée
  * remplisse le cadrage, au milieu de ce que la feuille **une fois posée**
- * laisse libre. Le bord est celui de `useMapCamera.ts`
+ * laisse libre, et des commandes de droite (#1077). Le bord est celui de `useMapCamera.ts`
  * (`BORD_DE_CADRAGE`) ; la tolérance, de quelques pixels, couvre l'arrondi
  * de la projection et n'a pas d'autre sens.
  */
@@ -68,10 +68,15 @@ test.describe('téléphone (390 × 664, au doigt)', () => {
         const droite = map.project([b.est, b.lat])
         const haut = legende.getBoundingClientRect().bottom - carte.top + b.jeu
         const bas = feuille.getBoundingClientRect().top - carte.top - b.bord
+        const commandes = [
+          ...document.querySelectorAll(
+            '.maplibregl-ctrl-top-right, [data-testid="demarrer-rapide"], [data-testid="locate-toggle"]',
+          ),
+        ].map((e) => e.getBoundingClientRect().left)
         return {
           // Écarts aux bords du cadrage et à son milieu, en pixels d'écran.
           aGauche: Math.round(gauche.x),
-          aDroite: Math.round(carte.width - droite.x),
+          avantLesCommandes: Math.round(Math.min(...commandes) - carte.left - droite.x),
           auMilieu: Math.round(gauche.y - (haut + bas) / 2),
         }
       }, { ...BOUCLE, jeu: JEU_SOUS_LA_LEGENDE, bord: BORD })
@@ -83,7 +88,7 @@ test.describe('téléphone (390 × 664, au doigt)', () => {
           const m = await mesure()
           if (typeof m === 'string') return m
           return Math.abs(m.aGauche - BORD) <= TOLERANCE &&
-            Math.abs(m.aDroite - BORD) <= TOLERANCE &&
+            Math.abs(m.avantLesCommandes - JEU_SOUS_LA_LEGENDE) <= TOLERANCE &&
             Math.abs(m.auMilieu) <= TOLERANCE
             ? 'cadré'
             : JSON.stringify(m)
@@ -156,6 +161,9 @@ for (const ecran of [
           const bas = carte.top + map.project([b.ouest, b.sud]).y
           if (haut < legende.getBoundingClientRect().bottom) return 'sous la légende'
           if (bas > feuille.getBoundingClientRect().top) return 'sous la feuille'
+          const zoom = document.querySelector('.maplibregl-ctrl-zoom-in')
+          const est = carte.left + map.project([b.est, b.nord]).x
+          if (zoom && est > zoom.getBoundingClientRect().left) return 'sous le zoom'
           // Une boucle ramenée à une miette passerait sinon entre les deux.
           return bas - haut >= 60 ? 'visible' : `${String(Math.round(bas - haut))} px de haut`
         }, RECTANGLE)
@@ -177,12 +185,13 @@ for (const ecran of [
               __sentiersMap: {
                 isMoving: () => boolean
                 getZoom: () => number
-                project: (p: [number, number]) => { y: number }
+                project: (p: [number, number]) => { x: number; y: number }
               }
             }
           ).__sentiersMap
           const y = (map.project([b.ouest, b.nord]).y + map.project([b.ouest, b.sud]).y) / 2
-          return map.isMoving() ? null : { y, zoom: map.getZoom() }
+          const x = (map.project([b.ouest, b.sud]).x + map.project([b.est, b.sud]).x) / 2
+          return map.isMoving() ? null : { x, y, zoom: map.getZoom() }
         }, RECTANGLE)
       await expect.poll(milieu).not.toBeNull()
       const avant = await milieu()
@@ -190,7 +199,9 @@ for (const ecran of [
       await expect
         .poll(async () => (await milieu())?.zoom ?? 0)
         .toBeGreaterThan((avant?.zoom ?? Infinity) + 0.9)
-      expect(Math.abs(((await milieu())?.y ?? Infinity) - (avant?.y ?? 0))).toBeLessThan(5)
+      const apres = await milieu()
+      expect(Math.abs((apres?.y ?? Infinity) - (avant?.y ?? 0))).toBeLessThan(5)
+      expect(Math.abs((apres?.x ?? Infinity) - (avant?.x ?? 0))).toBeLessThan(5)
     })
   })
 }

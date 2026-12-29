@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Map as MaplibreMap } from 'maplibre-gl'
 import { versLeMilieuVisible } from '../../src/components/map/ceQuiRecouvre.ts'
 
@@ -25,7 +25,13 @@ const carte = (boite: Boite) => {
   return { getContainer: () => cadre } as unknown as MaplibreMap
 }
 
+let compact = false
+beforeEach(() => {
+  vi.stubGlobal('matchMedia', () => ({ matches: compact }))
+})
 afterEach(() => {
+  compact = false
+  vi.unstubAllGlobals()
   document.body.replaceChildren()
 })
 
@@ -40,5 +46,13 @@ describe('le milieu de ce qu’on voit', () => {
     const map = carte([0, 60, 390, 844])
     poser('itinerary-detail', [0, 422, 390, 733])
     expect(versLeMilieuVisible(map)).toEqual([0, -(844 - 422) / 2])
+  })
+
+  it('passe à gauche des commandes au téléphone, et là seulement (#1077)', () => {
+    const map = carte([0, 60, 390, 844])
+    poser('demarrer-rapide', [326, 212, 382, 256])
+    expect(versLeMilieuVisible(map)).toEqual([0, 0])
+    compact = true
+    expect(versLeMilieuVisible(map)).toEqual([-(64 + 12 - 48) / 2, 0])
   })
 })
