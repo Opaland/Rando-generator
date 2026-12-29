@@ -38,6 +38,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Applicatif
 
+#### Nouveautés — features
+
+- Tableau de bord : un message prévient, une fois, que les pourcentages ont changé de calcul (#1089).
+
 #### Bugs corrigés
 
 - Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
