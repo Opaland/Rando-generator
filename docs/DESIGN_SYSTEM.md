@@ -44,7 +44,13 @@ rouge n'est plus celui de l'action ni de la sélection.
 | `--blanc-balisage` | `#fff` | Le blanc d’une balise peinte |
 | `--encre-balisage` | `#1e2b23` | Le trait et le texte posés sur un balisage, qui ne suivent pas le thème |
 | `--encre-sur-carte` | `#1e2b23` | Focus et texte sur les commandes de MapLibre, blanches dans les deux thèmes |
-| `--vert-noir` | `#1e2b23` | Tracé personnel, sur la carte et sur son badge |
+| `--vert-noir` | `#1e2b23` | Tracé personnel, sur la carte et sur sa balise |
+
+**Un réseau se reconnaît à sa balise**, dessinée, avec son nom écrit à
+l'encre à côté : la forme porte l'information, la teinte la confirme (#1095).
+Un seul composant, `src/components/BaliseReseau.tsx` ; les dessins sont dans
+`src/lib/balisesDeReseau.ts`. Une seule balise par itinéraire : quand
+OpenStreetMap décrit celle du terrain, elle prend la place.
 
 ### Surfaces et texte
 
@@ -148,7 +154,7 @@ Deux exceptions légitimes, et elles se commentent sur place :
 | Jeton | Valeur | Usage |
 |---|---|---|
 | `--rayon-xs` | `2px` | Marqueurs, puces |
-| `--rayon-sm` | `4px` | Petites surfaces : badges, champs |
+| `--rayon-sm` | `4px` | Petites surfaces, champs |
 | `--rayon-md` | `6px` | Boutons, lignes, cartes |
 | `--rayon-lg` | `10px` | Grandes surfaces flottantes |
 
@@ -322,7 +328,7 @@ Certaines couleurs existent **forcément deux fois** :
 
 - MapLibre peint les tracés et les points : il ne lit pas les propriétés
   personnalisées CSS ;
-- les badges de la barre latérale et le bouton « où suis-je » sont peints par
+- les balises de la barre latérale et le bouton « où suis-je » sont peints par
   le CSS : ils ne peuvent pas lire une constante JavaScript.
 
 La duplication n'est donc pas une négligence, c'est la conséquence de deux
@@ -332,7 +338,7 @@ casserait la coloration de la carte.
 
 Ce qui protège l'ensemble : **`tests/unit/couleurs.test.ts`**. Il compare
 chaque constante JS à la variable CSS correspondante et échoue si les deux
-divergent. Un décalage entre la couleur d'un badge et celle du tracé ne se
+divergent. Un décalage entre la couleur d'une balise et celle du tracé ne se
 remarquerait qu'en les regardant côte à côte, c'est-à-dire jamais.
 
 Si vous ajoutez une couleur partagée entre les deux mondes, ajoutez-la à ce

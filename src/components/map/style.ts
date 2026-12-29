@@ -64,7 +64,7 @@ export const ATTRIBUTION_OSM = attributionHtml(OSM_FOND_ET_TRACES)
  * La couleur d'un tracé, par réseau — **dérivée**, jamais énumérée (#412).
  *
  * Elle l'était, et il en manquait un : `INCONNU` n'était pas dans la liste et
- * tombait donc dans le repli. La carte peignait `#5a6b5d` là où le badge, la
+ * tombait donc dans le repli. La carte peignait `#5a6b5d` là où la balise, la
  * légende et la barre de progression peignaient `#882a5a` — ΔE 56,2. Pire, ce
  * gris est à ΔE 13,9 du « dur » et 12,2 de l'« autre » des bandes de terrain,
  * soit **plus proche** que le gris neutre que #284 avait mesuré puis refusé

@@ -634,33 +634,33 @@ export async function estAlEcran(page: Page, testId: string): Promise<boolean> {
   })
 }
 
-/** Ce qu'un badge de réseau peint vraiment, à l'écran. */
-export interface BadgePeint {
+/** Ce qu'une balise de réseau peint vraiment, à l'écran (#1095). */
+export interface BalisePeinteALEcran {
   reseau: string
-  /** Le fond du badge lui-même, tel que le navigateur le calcule. */
-  fond: string
+  /** Les couleurs des aplats du dessin, liseré compris. */
+  aplats: string[]
+  /** La largeur du dessin, en pixels. */
+  largeur: number
+  /** La couleur du nom écrit à côté, et le mot. */
+  encre: string
+  nom: string
   /** Le fond effectif de ce qu'il y a derrière, composé jusqu'à l'opaque. */
   derriere: string
 }
 
 /**
- * Les badges de réseau peints dans un panneau, avec ce qu'il y a dessous.
+ * Les balises de réseau peintes dans un panneau, avec ce qu'il y a dessous.
  *
- * Un badge sans classe de réseau n'a pas de fond du tout : `styles[network]`
- * rend `undefined`, la chaîne de classes contient le mot « undefined », et
- * le navigateur ne s'en plaint pas. Le badge occupe sa place, son texte
- * blanc est là, et il n'y a rien à voir — c'est le défaut #422, resté deux
- * mois dans « Prochaine sortie » et « Objectifs ».
- *
- * On ne demande donc pas « le badge est-il visible ? » — `toBeVisible`
- * répondrait oui, il a un rectangle (§1bis) — mais **quelle couleur est
- * peinte ici, et laquelle est peinte dessous**. Deux couleurs égales,
- * c'est un badge qui n'existe pas.
+ * Une étiquette sans classe de réseau n'avait pas de fond du tout, et son
+ * texte blanc ne se voyait pas : c'est le défaut #422, resté deux mois dans
+ * « Prochaine sortie » et « Objectifs ». On ne demande donc pas « est-elle
+ * visible ? » — `toBeVisible` répondrait oui, elle a un rectangle (§1bis) —
+ * mais **quelles couleurs sont peintes ici, et laquelle est dessous**.
  */
-export async function badgesPeints(
+export async function balisesPeintes(
   page: Page,
   testId: string,
-): Promise<BadgePeint[]> {
+): Promise<BalisePeinteALEcran[]> {
   return page.getByTestId(testId).evaluate((panneau) => {
     /* Le fond d'un élément peut être transparent : c'est alors celui de son
        ancêtre qu'on voit. On remonte donc jusqu'au premier opaque, comme le
@@ -678,10 +678,13 @@ export async function badgesPeints(
       return 'rgb(255, 255, 255)'
     }
 
-    return [...panneau.querySelectorAll('[data-reseau]')].map((badge) => ({
-      reseau: badge.getAttribute('data-reseau') ?? '?',
-      fond: getComputedStyle(badge).backgroundColor,
-      derriere: fondEffectif(badge.parentElement),
+    return [...panneau.querySelectorAll('[data-reseau]')].map((balise) => ({
+      reseau: balise.getAttribute('data-reseau') ?? '?',
+      aplats: [...balise.querySelectorAll('svg *')].map((e) => getComputedStyle(e).fill),
+      largeur: balise.querySelector('svg')?.getBoundingClientRect().width ?? 0,
+      encre: getComputedStyle(balise).color,
+      nom: balise.textContent.trim(),
+      derriere: fondEffectif(balise),
     }))
   })
 }

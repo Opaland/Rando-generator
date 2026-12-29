@@ -142,7 +142,7 @@ describe('lisibilité en vision deutéranope (#360)', () => {
   })
 })
 
-/* ---------- contraste, pour le badge et le fond ---------- */
+/* ---------- contraste, pour la balise et le fond ---------- */
 
 function luminance(rgb: [number, number, number]): number {
   const [r, v, b] = rgb.map(canal) as [number, number, number]

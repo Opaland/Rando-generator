@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest'
-import { NETWORK_COLOR_VARS } from '../../src/lib/networkDisplay.ts'
 
 /**
  * Le rouge du balisage ne peint plus ni l'action ni la sélection (#732).
@@ -31,7 +30,6 @@ const ADMIS: Record<string, string> = {
 
 /** Chaque règle qui emploie le rouge du balisage : « feuille | sélecteur ». */
 function emploisDuRouge(): string[] {
-  const reseaux = new Set(Object.keys(NETWORK_COLOR_VARS).map((r) => `.${r}`))
   const emplois = new Set<string>()
   for (const [chemin, source] of Object.entries(FEUILLES)) {
     const feuille = chemin.split('/').pop() ?? chemin
@@ -41,8 +39,6 @@ function emploisDuRouge(): string[] {
       if (!/var\(--rouge-balisage(-lisible)?[,)]/.test(declarations)) continue
       // Le premier sélecteur d'un groupe suffit à nommer la règle.
       const selecteur = (selecteurs.split(',')[0] ?? '').replace(/\s+/g, ' ').trim()
-      // Un badge de réseau peint le balisage : c'est sa place (#422).
-      if (reseaux.has(selecteur)) continue
       emplois.add(`${feuille} | ${selecteur}`)
     }
   }

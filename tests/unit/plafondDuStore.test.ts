@@ -15,7 +15,7 @@ import { describe, it, expect } from 'vitest'
  * pente — elle déplacerait le point de départ, pas la direction.
  *
  * Ce dépôt sait quoi faire d'un chiffre qui dérive, et il l'a déjà fait
- * cinq fois : `terrainCouleurs`, `poiCouleurs`, `badgesDeReseau`,
+ * cinq fois : `terrainCouleurs`, `poiCouleurs`, `balisesDeReseau`,
  * `etatDeclare`, `jetonsDeFocus`. Une dette qu'on mesure une fois par cycle
  * regrossit entre deux mesures ; une dette qu'un test refuse ne regrossit
  * pas.

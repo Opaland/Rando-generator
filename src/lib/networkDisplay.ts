@@ -6,7 +6,7 @@ import type { Network } from '../core/types.ts'
  * Ces valeurs sont forcément dupliquées avec les variables de src/index.css :
  * MapLibre ne lit pas les propriétés personnalisées CSS, et une feuille de
  * style ne lit pas une constante JavaScript. tests/unit/networkColors.test.ts
- * empêche les deux listes de diverger — un badge et un tracé de couleurs
+ * empêche les deux listes de diverger — une balise et un tracé de couleurs
  * différentes ne se remarquent qu'au moment où l'on compare, donc jamais.
  */
 export const NETWORK_COLORS: Record<Network, string> = {
@@ -116,7 +116,7 @@ export const NETWORK_TIRETS: Network[] = ['GRP']
  *
  * Cette table vivait dans `tests/unit/couleurs.test.ts`, pour lui seul. Elle
  * remonte ici parce qu'un deuxième test en a eu besoin — celui qui vérifie
- * que les cinq feuilles de badge peignent la bonne couleur — et que deux
+ * que chaque balise porte la bonne couleur — et que deux
  * copies de la même correspondance auraient eu le même trou (§4ter).
  */
 export const NETWORK_COLOR_VARS: Record<Network, string> = {
@@ -139,7 +139,7 @@ export const NETWORK_LABELS: Record<Network, string> = {
   INCONNU: 'Réseau non déclaré',
 }
 
-/** Texte court des badges (les libellés longs cassent la mise en page). */
+/** Nom court écrit à côté de la balise (les libellés longs cassent la mise en page). */
 export const NETWORK_BADGES: Record<Network, string> = {
   GR: 'GR',
   GRP: 'GRP',

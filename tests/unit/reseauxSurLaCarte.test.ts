@@ -11,14 +11,14 @@ import { ORDRE_DES_RESEAUX } from '../../src/core/reseaux.ts'
  *
  * `NETWORK_COLOR_MATCH` énumérait les réseaux **à la main** et en oubliait un :
  * `INCONNU` n'y figurait pas, et tombait donc dans le repli, `GRIS_VERT`. La
- * carte peignait `#5a6b5d` là où le badge, la légende et la barre de
+ * carte peignait `#5a6b5d` là où la balise, la légende et la barre de
  * progression peignaient `#882a5a` — ΔE 56,2, deux couleurs et non deux
  * nuances.
  *
  * `tests/unit/couleurs.test.ts` avait pourtant été écrit contre exactement ce
  * défaut, et son commentaire le décrit mot pour mot :
  *
- * > un décalage entre la couleur d'un badge et celle du tracé sur la carte ne
+ * > un décalage entre la couleur d'une balise et celle du tracé sur la carte ne
  * > se voit qu'au moment où l'on compare, c'est-à-dire jamais.
  *
  * Il compare `NETWORK_COLORS` aux jetons CSS. Il ne comparait rien à la table
@@ -54,7 +54,7 @@ describe('la couleur d’un tracé sur la carte (#412)', () => {
     expect(
       position,
       `${reseau} n'est pas dans la table de MapLibre : la carte le peindra de` +
-        ` la couleur de repli, quand le badge et la légende le peindront de la` +
+        ` la couleur de repli, quand la balise et la légende le peindront de la` +
         ` sienne. C'est le défaut de #412, à l'identique.`,
     ).toBeGreaterThan(0)
     expect(table[position + 1]).toBe(NETWORK_COLORS[reseau])

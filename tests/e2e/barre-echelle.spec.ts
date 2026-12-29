@@ -57,7 +57,7 @@ function contraste(a: Rgb, b: Rgb): number {
 /** Le contraste le plus fort, à deux pixels près de `part`, contre le fond voisin. */
 function repereA(ligne: Rgb[], part: number): number {
   const x = Math.round(ligne.length * part)
-  const voisin = ligne[x - 8] as Rgb
+  const voisin = ligne[x - 8]
   return Math.max(...ligne.slice(x - 2, x + 3).map((c) => contraste(c, voisin)))
 }
 

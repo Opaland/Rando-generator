@@ -3,7 +3,7 @@ import { useAppStore } from '../store/appStore.ts'
 import { longueursDeLItineraire } from '../core/longueurAffichee.ts'
 import { phraseDeJalon } from '../core/milestones.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
-import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
+import { BaliseReseau } from './BaliseReseau.tsx'
 import { BoutonObjectif } from './BoutonObjectif.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import styles from './ItineraryCard.module.css'
@@ -43,12 +43,7 @@ export function ItineraryCard() {
       data-testid="itinerary-card"
     >
       <header className={styles.header}>
-        <span
-          className={`${styles.badge} ${styles[itin.network]}`}
-          data-reseau={itin.network}
-        >
-          {NETWORK_BADGES[itin.network]}
-        </span>
+        <BaliseReseau network={itin.network} tag={itin.osmcSymbol} />
         <h3 className={`titre-2 ${styles.name}`}>{displayName(itin)}</h3>
         <button
           type="button"

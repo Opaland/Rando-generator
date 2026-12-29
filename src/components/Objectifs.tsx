@@ -1,7 +1,7 @@
 import { appariementDe } from '../core/appariementDe.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
-import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
+import { BaliseReseau } from './BaliseReseau.tsx'
 import { EmporterLeReste } from './EmporterLeReste.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import { SortieQuiAvance } from './SortieQuiAvance.tsx'
@@ -64,12 +64,7 @@ export function Objectifs() {
             return (
               <li key={itineraire.osmRelationId} className={styles.item}>
                 <div className={styles.entete}>
-                  <span
-                    className={`${styles.badge} ${styles[itineraire.network]}`}
-                    data-reseau={itineraire.network}
-                  >
-                    {NETWORK_BADGES[itineraire.network]}
-                  </span>
+                  <BaliseReseau network={itineraire.network} tag={itineraire.osmcSymbol} />
                   <button
                     type="button"
                     className={styles.nom}

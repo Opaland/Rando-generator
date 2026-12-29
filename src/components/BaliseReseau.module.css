@@ -1,0 +1,45 @@
+/*
+  La balise d'un réseau et son nom (#1095). Une feuille pour les cinq écrans
+  qui la montrent : chacun écrivait ses sept classes de couleur à la main, et
+  deux en avaient oublié deux (#422).
+*/
+.reseau,
+.empilee {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-3);
+  flex: none;
+  font-size: var(--texte-etiquette);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--encre);
+}
+
+/* La colonne d'une liste : une largeur commune aligne les titres, que le nom
+   soit « ? » ou « Boucle ». */
+.empilee {
+  flex-direction: column;
+  align-self: start;
+  gap: var(--espace-1);
+  min-width: 3em;
+}
+
+/* En `em` : la balise grandit avec le nom qu'elle accompagne. Le liseré est
+   l'encre du balisage, sans laquelle le blanc se perdrait sur le papier. */
+.balise {
+  display: block;
+  flex: none;
+  width: 1.9em;
+  height: 1.21em;
+  box-sizing: content-box;
+  border: 1px solid var(--encre-balisage);
+  border-radius: var(--rayon-xs);
+}
+
+/* Celle du terrain est carrée : même hauteur, et l'écart vient d'ici. */
+.reseau :global(.balise-peinte),
+.empilee :global(.balise-peinte) {
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0;
+}

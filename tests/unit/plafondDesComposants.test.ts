@@ -160,6 +160,7 @@ const PLAFONDS: Record<string, number> = {
   'IconeOnglet.tsx': 70,
   'UpdateBanner.tsx': 80,
   'BalisePeinte.tsx': 80,
+  'BaliseReseau.tsx': 75,
   'ModeSwitch.tsx': 80,
   'ConfirmDeleteButton.tsx': 75,
   'LocateButton.tsx': 65,

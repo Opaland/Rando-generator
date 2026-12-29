@@ -17,7 +17,7 @@ import {
  * - `NETWORK_COLORS`, `NETWORK_COLOR_VARS`, `POSITION_COLOR` : **18 mutants,
  *   18 tués**. Trois gardes les tiennent — l'accord avec les jetons CSS
  *   (`couleurs.test.ts`), le contraste et le ΔE (`couleursDeReseau.test.ts`),
- *   les cinq feuilles de badge (`badgesDeReseau.test.ts`) ;
+ *   les balises (`balisesDeReseau.test.ts`) ;
  * - `NETWORK_LABELS`, `NETWORK_BADGES`, `NETWORK_EXPLANATIONS` : **23 mutants,
  *   23 survivants**. Les vingt et un mots que l'application montre peuvent
  *   tous devenir la chaîne vide sans qu'un seul des 2 292 tests s'en aperçoive.
@@ -29,7 +29,7 @@ import {
  *
  * ## Ce que l'absence coûte, et pourquoi ce n'est pas hypothétique
  *
- * `NextOuting.module.css` porte déjà le récit d'un badge perdu — la classe de
+ * #422 est déjà le récit d'une étiquette perdue — la classe de
  * couleur passait `undefined`, et « le badge existait, occupait sa place, et
  * ne montrait rien ». C'est exactement ce que produit un libellé vide, par
  * l'autre moitié de la même phrase. La couleur a reçu sa garde ce jour-là ;
@@ -67,7 +67,7 @@ function porteDesSignes(mot: string): boolean {
 
 const TABLES: [string, Record<Network, string>][] = [
   ['libellés', NETWORK_LABELS],
-  ['badges', NETWORK_BADGES],
+  ['noms courts', NETWORK_BADGES],
   ['explications', NETWORK_EXPLANATIONS],
 ]
 

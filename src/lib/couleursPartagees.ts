@@ -40,7 +40,7 @@ export const ENCRE = '#1e2b23'
  *
  * Cette phrase disait aussi « et les tracés sans réseau connu ». C'était vrai
  * quand elle a été écrite, et faux depuis #412 : un tracé sans réseau déclaré
- * se peint désormais de sa propre couleur, `--prune-inconnu`, comme son badge
+ * se peint désormais de sa propre couleur, `--prune-inconnu`, comme sa balise
  * et son entrée de légende. Le gris ne reste ici que comme repli d'un `match`
  * MapLibre, pour une valeur qui ne serait pas un réseau — c'est-à-dire pour
  * rien de ce que l'application produit.
