@@ -82,22 +82,23 @@ export async function rangerLInterrompue(
  * Une sortie terminée avant même que la base soit ouverte (#1000) : ses
  * points attendaient, et seraient allés au tampon après coup — la même
  * sortie aurait été rangée *et* reproposée. On écrit la trace d'abord ; si
- * elle ne passe pas, le tampon reste, comme pour toute autre (#560).
+ * elle ne passe pas, le tampon reste, comme pour toute autre (#560). `videe` :
+ * écrite, et son tampon effacé — pas si une autre sortie l'a déjà repris.
  */
-export async function rangerApresCoup(trace: Track, ports: PortsSortie): Promise<boolean> {
+export async function rangerApresCoup(trace: Track, ports: PortsSortie): Promise<'refusee' | 'ecrite' | 'videe'> {
   const base = ports.base()
   if (!base) {
     // Aucun stockage : la trace n'est qu'en mémoire, et il faut le dire (#1012).
     direNonRangee(false, ports)
-    return false
+    return 'refusee'
   }
   try {
     await base.saveTrack(trace)
   } catch {
     direNonRangee(false, ports)
-    return false
+    return 'refusee'
   }
-  if (ports.lire().enregistrement.etat !== 'repos') return false
+  if (ports.lire().enregistrement.etat !== 'repos') return 'ecrite'
   await base.effacerEnregistrement()
-  return true
+  return 'videe'
 }

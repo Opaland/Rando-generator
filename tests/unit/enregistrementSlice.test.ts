@@ -867,6 +867,28 @@ describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () =
     expect(etat.sortieInterrompue).toBe('illisible')
   })
 
+  it('le dit aussi quand c’est l’en-tête qui ne se lit pas, s’il reste des points', async () => {
+    const illisible = { ...base, lireEntete: () => Promise.reject(new Error('illisible (test)')) }
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(illisible)
+    expect(etat.sortieInterrompue).toBe('illisible')
+  })
+
+  it('retire l’avis de l’une quand l’autre s’est écrite d’elle-même', async () => {
+    const apres = await rouvrir()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 100; i < 103; i++) apres.surPosition(position(i))
+    const fini = apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await fini
+    await apres.ecrituresTerminees()
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+    apres.traceRattrapee(`sortie-${String(T0)}`)
+    expect(etat.sortieInterrompue).toBeNull()
+  })
+
   /** A interrompue, B démarrée avant la lecture ; le disque refuse les deux. */
   async function deuxRefusees(finie: 'avant' | 'après') {
     const saine = base
@@ -1065,7 +1087,7 @@ describe('sans stockage, une sortie finie trop tôt se dit (#1012)', () => {
       poser: (p: Partial<EtatSortie>) => poses.push(p),
       base: () => null,
     } as unknown as PortsSortie
-    expect(await rangerApresCoup({} as Track, ports)).toBe(false)
+    expect(await rangerApresCoup({} as Track, ports)).toBe('refusee')
     expect(poses[0]?.sortieErreur).toMatch(/exportez-la en GPX/)
   })
 })

@@ -229,7 +229,9 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         refusees.set(trace.id, fini.demarreA)
         if (avantLecture) {
           void enfiler(async () => {
-            if (await rangerApresCoup(trace, ports)) tampon.contient(0, null)
+            const issue = await rangerApresCoup(trace, ports)
+            if (issue !== 'refusee') refusees.delete(trace.id)
+            if (issue === 'videe') tampon.contient(0, null)
           })
         } else if (ports.base()) {
           // Une promesse de reprise se vérifie avant de s'écrire (#1003).
@@ -329,7 +331,9 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         await tampon.ecrireEntete(repris)
       } catch {
         // Un tampon illisible ne doit pas empêcher l'application d'ouvrir.
-        // Celle qui démarre l'efface, et le dit (#1012).
+        // Celle qui démarre l'efface, et le dit (#1012). Sans en-tête lisible,
+        // des points restés là disent qu'il y en avait une.
+        attendue ||= (await base?.compterPointsEnregistres().catch(() => 0) ?? 0) > 0
         if (attendue && demarreeAvantLecture) {
           ports.poser({ sortieInterrompue: 'illisible' })
         } else illisible = attendue
