@@ -6,7 +6,7 @@
 export const VERSION = '1.6.0'
 
 export const NOUVEAUTES = [
-  'Un tronçon marqué fermé dans OpenStreetMap est barré sur la carte et annoncé sur la fiche, avec sa date.',
-  '« Prochaine sortie » et vos objectifs préviennent quand ils passent par un tronçon marqué fermé.',
+  'Un tronçon marqué fermé dans OpenStreetMap est barré sur la carte et annoncé sur la fiche. Pour les voir, touchez « Actualiser les tracés ».',
+  '« Prochaine sortie » prévient quand le tronçon qu’elle propose est marqué fermé.',
   'Beaucoup de fermetures manquent dans OpenStreetMap : la fiche le rappelle, avertissement ou non.',
 ] as const

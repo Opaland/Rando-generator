@@ -96,7 +96,11 @@ test('une relation continue n’affiche aucun avertissement', async ({ page }) =
   await page.getByTestId('itinerary-card-detail-link').click()
 
   await expect(page.getByTestId('itinerary-detail')).toBeVisible()
-  await expect(page.getByTestId('detail-quality')).toHaveCount(0)
+  // Seule y reste la phrase sur les fermetures qu'OpenStreetMap ignore, dite
+  // sur toute fiche qui en vient (#1102).
+  const lignes = page.getByTestId('detail-quality').getByRole('listitem')
+  await expect(lignes).toHaveCount(1)
+  await expect(lignes).toHaveAttribute('data-testid', 'detail-fermetures-manquantes')
   // Et rien ne vient encombrer la liste non plus.
   await expect(
     page

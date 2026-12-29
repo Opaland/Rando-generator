@@ -16,6 +16,11 @@ const MOTIFS: Record<Fermeture['motif'], string> = {
   acces: 'Accès interdit',
 }
 
+/** Une passerelle fermée de 3 m (GR 37) s'écrivait « 0 m » : `formatDistance` arrondit à la dizaine. */
+function longueur(metres: number): string {
+  return metres < 10 ? 'moins de 10 m' : formatDistance(metres)
+}
+
 /** Ce que vaut la date : jamais « fermé depuis le », OSM ne le dit pas (#1102). */
 function phraseDeDate({ date, source }: Fermeture): string {
   if (!date) return 'sans date'
@@ -29,11 +34,12 @@ function LigneDeFermeture({ chemin }: { chemin: CheminFerme }) {
   return (
     <li>
       {MOTIFS[chemin.fermeture.motif]} sur{' '}
-      {formatDistance(polylineLengthMeters(chemin.coords))}, {phraseDeDate(chemin.fermeture)}.{' '}
+      {longueur(polylineLengthMeters(chemin.coords))}, {phraseDeDate(chemin.fermeture)}.{' '}
       <a
         href={`https://www.openstreetmap.org/way/${String(chemin.osmWayId)}`}
         target="_blank"
         rel="noreferrer"
+        data-testid="fermeture-lien"
       >
         Voir dans OpenStreetMap
       </a>
@@ -68,7 +74,7 @@ export function AvisDeFermeture({ itin }: { itin: Itinerary }) {
       }
     >
       {' '}
-      dans OpenStreetMap, soit {formatDistance(metres)}. Renseignez-vous avant de partir&nbsp;: la
+      dans OpenStreetMap, soit {longueur(metres)}. Renseignez-vous avant de partir&nbsp;: la
       situation a pu changer.
     </Avis>
   )

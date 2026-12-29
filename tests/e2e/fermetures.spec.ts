@@ -78,6 +78,14 @@ test('un tronçon fermé se dit sur la fiche, la carte et la proposition de sort
   await expect(avis).not.toContainText('fermé depuis')
   await expect(avis.getByRole('link')).toHaveAttribute('href', 'https://www.openstreetmap.org/way/300')
 
+  // Sur la feuille imprimée, l'avis reste ; ce qui se touche, non (#552).
+  await expect(page.getByTestId('aide-prudence')).toBeVisible()
+  await page.emulateMedia({ media: 'print' })
+  await expect(avis).toBeVisible()
+  await expect(avis.getByTestId('fermeture-lien')).toBeHidden()
+  await expect(page.getByTestId('aide-prudence')).toBeHidden()
+  await page.emulateMedia({ media: 'screen' })
+
   // Le voisin partage un chemin avec lui, pas le chemin fermé.
   await page.getByTestId('itinerary-detail-close').click()
   await ouvrirLaFiche(page, /GR 7/)
