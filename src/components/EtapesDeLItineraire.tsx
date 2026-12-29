@@ -12,7 +12,8 @@ import type { SourcePois } from '../core/poisEmportes.ts'
 import type { Itinerary, PointOfInterest, Sample } from '../core/types.ts'
 import { downloadTextFile } from '../lib/download.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
-import { useTextesDeGr } from '../lib/useTextesDeGr.ts'
+import { useTextesDeNuit } from '../lib/useTextesDeNuit.ts'
+import { TexteDeLaNuit } from './TexteDeLaNuit.tsx'
 import { useAppStore } from '../store/appStore.ts'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import styles from './ItineraryDetail.module.css'
@@ -54,7 +55,7 @@ export function EtapesDeLItineraire({
   const couchages = couchagesLeLongDuTrace(poisBruts, itineraryCoords(itin))
   const etapes = etapesCalees(itin, samples, couchages, DEFAULT_STAGE_METERS)
   const nombreDeCoupuresCalees = etapes.filter((e) => e.couchage !== null).length
-  const textes = useTextesDeGr(etapes.length > 0)
+  const textes = useTextesDeNuit('gr-etapes', etapes.length > 0)
   // Ni pendant la recherche des points (les étapes bougeraient), ni quand elle
   // a échoué : sans couchages, le texte contredirait la fiche.
   const pret = !poisLoading && poisSource !== 'aucune'
@@ -144,15 +145,7 @@ export function EtapesDeLItineraire({
                   </li>
                 ))}
               </ol>
-          {texte && (
-                <div data-testid="texte-de-gr">
-                  <p className={styles.hint}>{texte.texte}</p>
-                  <p className={styles.hint}>
-                    Texte écrit par Claude, une IA, à partir de données publiques :{' '}
-                    {texte.sources.join(' ; ')}
-                  </p>
-                </div>
-              )}
+          <TexteDeLaNuit texte={texte} className={styles.hint} testid="texte-de-gr" />
                 </section>
   )
 }

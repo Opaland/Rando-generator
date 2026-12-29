@@ -264,6 +264,12 @@
   font-size: var(--texte-courant);
 }
 
+.presentation {
+  margin: 0;
+  font-size: var(--texte-mention);
+  color: var(--encre-douce);
+}
+
 .meta {
   margin: 0;
   display: flex;

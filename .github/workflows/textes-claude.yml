@@ -112,6 +112,15 @@ jobs:
             exit 1
           fi
 
+      - name: Lire les extraits de zone (branche donnees-zones)
+        # Les faits des zones (#797). Sans extraits, aucun texte de zone n'est
+        # écrit et ceux d'avant restent : une panne ici n'arrête pas les GR.
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/zones"
+          git fetch --depth=1 origin donnees-zones
+          git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/zones"
+
       - name: Revérifier le plafond (sans clé)
         # Une relance des jobs échoués ne repasse pas par le job `plafond`
         # (revue de passage du 03/12).
@@ -122,6 +131,7 @@ jobs:
       - name: Écrire les textes (seule étape qui reçoit la clé)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EXTRAITS_DE_ZONE: ${{ runner.temp }}/zones
         run: node scripts/claude-nuit.mjs --dossier donnees/textes-claude --journal donnees/journal.json
 
       - name: Rendre le dossier

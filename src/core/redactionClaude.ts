@@ -119,6 +119,19 @@ export const CONSIGNE_GR = [
   'Forme : trois à cinq phrases, au vouvoiement, sans titre, sans liste, sans mise en forme. Ton sobre.',
 ].join('\n')
 
+/** La consigne de la présentation d'une zone (`faitsDeZone`, textes de la nuit, #797). */
+export const CONSIGNE_ZONE = [
+  'Tu écris, en français, une courte présentation d’une zone de randonnée, à partir des faits fournis en JSON : combien d’itinéraires balisés y sont décrits, de quelle sorte, et quels GR y passent.',
+  ...REGLES,
+  '- Le compte est celui des itinéraires décrits par OpenStreetMap : dis-le, et ne laisse pas croire qu’il n’en existe pas d’autres.',
+  '- parReseau compte des tracés : un même GR peut y être en plusieurs morceaux. Ne dis donc jamais « 13 GR », mais « 13 tracés de GR ».',
+  '- numerosDeGR ne porte que les GR dont le numéro est connu : ne dis jamais que la liste est complète. S’il y en a plus de cinq, cites-en cinq au plus, sans compter les autres.',
+  '- Une valeur à zéro ou une liste vide ne se mentionne pas. sansReseauDeclare ne se mentionne pas non plus.',
+  '- Si reseauDuDepartementMontre est vrai, dis que Sentiers montre aussi le réseau publié par le Département, à part du décompte. S’il est faux, n’en dis rien.',
+  '- Rien sur le relief, les paysages, la difficulté, la saison, la sécurité ou l’équipement : les faits n’en disent rien.',
+  'Forme : deux ou trois phrases, au vouvoiement s’il en faut un, sans titre, sans liste, sans mise en forme. Ton sobre.',
+].join('\n')
+
 /** Le message envoyé : les faits, et rien d'autre. */
 export function messageDesFaits(faits: unknown): string {
   return `Faits (JSON) :\n${JSON.stringify(faits, null, 1)}`
