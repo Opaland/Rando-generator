@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState, type FormEvent } from 'react'
 import { FEATURED_ROUTES, ZONES } from '../core/overpass.ts'
+import { tonDuMessageDeZone } from '../core/messageDeZone.ts'
 import { formatOctets } from '../lib/format.ts'
 import { garderLeFocusDuChoixDeZone } from '../lib/focusSuivant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
@@ -186,7 +187,7 @@ export function ZonePicker() {
       {zoneError && (
         <AvisDuMessage
           boite={alerteZone}
-          ton="erreur"
+          ton={tonDuMessageDeZone(zoneError)}
           message={zoneError}
           defaut="Zone à vérifier."
           role="alert"
@@ -369,6 +370,12 @@ export function ZonePicker() {
               Annuler
             </button>
           }
+          suite={
+            <span className={styles.dontReload}>
+              Ne rechargez pas la page : tout repartirait de zéro. La zone sera
+              ensuite gardée sur votre appareil.
+            </span>
+          }
         >
           {elapsedS > 0 && (
             <span className={styles.elapsed} data-testid="zone-loading-elapsed">
@@ -381,10 +388,6 @@ export function ZonePicker() {
               {formatOctets(zoneLoadBytes)} reçus
             </span>
           )}
-          <span className={styles.dontReload}>
-            Ne rechargez pas la page : tout repartirait de zéro. La zone sera
-            ensuite gardée sur votre appareil.
-          </span>
         </Avis>
       )}
 

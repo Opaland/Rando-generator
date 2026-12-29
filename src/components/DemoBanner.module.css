@@ -7,6 +7,10 @@
   font-size: var(--texte-mention);
 }
 
+.phrase {
+  margin: 0;
+}
+
 .quitter {
   flex: none;
 }

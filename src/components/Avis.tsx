@@ -31,6 +31,7 @@ export function Avis({
   live,
   testId,
   geste,
+  suite,
   children,
 }: {
   ton: TonDAvis
@@ -44,6 +45,8 @@ export function Avis({
   testId?: string
   /** Au bout de la ligne : une croix, « Quitter ». */
   geste?: ReactNode
+  /** Sous la ligne, sur toute la largeur : ce qui se lit après. */
+  suite?: ReactNode
   children?: ReactNode
 }) {
   return (
@@ -64,6 +67,7 @@ export function Avis({
         {children}
       </div>
       {geste}
+      {suite && <div className="avis-suite">{suite}</div>}
     </div>
   )
 }

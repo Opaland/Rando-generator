@@ -32,7 +32,7 @@ export function EtatVide({
         <path d="M274 68C278 12 366-6 402 30s12 92-50 90-82-22-78-52z" />
         <path d="M248 70C250-4 380-34 424 14s22 122-66 122-112-28-110-66z" />
       </svg>
-      <p className={styles.texte}>
+      <p>
         <strong>{mot}</strong>
       </p>
       {children}

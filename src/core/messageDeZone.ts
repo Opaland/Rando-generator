@@ -126,3 +126,11 @@ export function messageDeRestauration(
   }[faits.perimee]
   return raison + (diagnostic === null ? '' : ` ${diagnostic}`)
 }
+
+/**
+ * Une copie datée est à savoir, pas une panne : elle s'affichait dans le
+ * rouge des erreurs, et y aurait pris leur signe (#1098).
+ */
+export function tonDuMessageDeZone(message: string): 'attention' | 'erreur' {
+  return /^Tracés (téléchargés|enregistrés) /.test(message) ? 'attention' : 'erreur'
+}

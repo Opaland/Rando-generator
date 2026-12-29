@@ -146,6 +146,11 @@
   padding: var(--pas-1) var(--pas-3);
 }
 
+.empty {
+  margin: 0;
+  color: var(--encre-douce);
+}
+
 .list {
   list-style: none;
   margin: 0;

@@ -5,6 +5,8 @@
   max-width: 560px;
   width: calc(100% - 32px);
   max-height: 85vh;
+  /* Tab ne range pas un lien sous l'en-tête collant (WCAG 2.4.11). */
+  scroll-padding-top: calc(44px + 2 * var(--pas-2));
   background: var(--papier);
   color: var(--encre);
 }

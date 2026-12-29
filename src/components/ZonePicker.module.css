@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  gap: var(--pas-3);
+  gap: var(--pas-2);
 }
 
 /*
@@ -36,13 +36,12 @@
 */
 .listeDesZones {
   display: grid;
-  gap: var(--pas-3);
+  gap: var(--pas-2);
   max-height: 280px;
   overflow-y: auto;
   /* La barre de défilement ne doit pas recouvrir les boutons : elle prend
      sa propre place plutôt que de flotter par-dessus le texte. */
   scrollbar-gutter: stable;
-  padding-right: var(--pas-1);
   /* Le clavier n'amène pas un bouton sous le fondu ci-dessous : mesuré par
      Inès le 22/10, « Ain » arrivait à 32 px sur 40 sous la bande. */
   scroll-padding-bottom: 2rem;
@@ -80,7 +79,7 @@
   position: sticky;
   bottom: 0;
   height: 2rem;
-  margin-top: calc(-2rem - var(--pas-3));
+  margin-top: calc(-2rem - var(--pas-2));
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -96,7 +95,7 @@
 }
 
 .listeDesZones > :last-child {
-  margin-bottom: calc(-1 * var(--pas-3));
+  margin-bottom: calc(-1 * var(--pas-2));
 }
 
 /*

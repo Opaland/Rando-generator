@@ -823,6 +823,10 @@ a:focus-visible,
   overflow-wrap: anywhere;
 }
 
+.avis-suite {
+  grid-column: 1 / -1;
+}
+
 .avis-tourne {
   border: 2px solid currentColor;
   border-top-color: transparent;

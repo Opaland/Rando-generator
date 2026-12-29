@@ -21,12 +21,14 @@ export function FinDeDemonstration() {
     <Avis
       boite={avis}
       ton="neutre"
-      mot="Démonstration terminée"
+      mot="Démonstration terminée."
       className={styles.texte}
       role="status"
       testId="demo-terminee"
     >
-      <span data-testid="demo-terminee-texte"> : les sorties fictives sont retirées.</span>
+      <p className={styles.phrase} data-testid="demo-terminee-texte">
+        Les sorties fictives sont retirées.
+      </p>
       <button
         type="button"
         className={`btn-secondary ${styles.compris}`}

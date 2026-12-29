@@ -113,15 +113,16 @@ export function OfflineBanner() {
           Détail
         </button>
       }
-    >
-      {detail && (
-        <p className={styles.detail}>
-          Vos sorties, vos itinéraires, les fonds de carte déjà consultés et les
-          randonnées emportées restent disponibles, points d’intérêt compris.
-          Charger une nouvelle zone demandera du réseau, comme le relief et les
-          points d’intérêt d’une randonnée que vous n’avez pas emportée.
-        </p>
-      )}
-    </Avis>
+      suite={
+        detail && (
+          <p className={styles.detail}>
+            Vos sorties, vos itinéraires, les fonds de carte déjà consultés et les
+            randonnées emportées restent disponibles, points d’intérêt compris.
+            Charger une nouvelle zone demandera du réseau, comme le relief et les
+            points d’intérêt d’une randonnée que vous n’avez pas emportée.
+          </p>
+        )
+      }
+    />
   )
 }

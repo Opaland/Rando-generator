@@ -50,7 +50,16 @@ for (const [nom, largeur] of [
       await sommaire.getByRole('button', { name: 'Prudence sur les sentiers' }).click()
       await titreAmene(page, 'Prudence sur les sentiers')
 
-      // Loin du haut, sans remonter : l'en-tête est collant.
+      // Loin du haut, sans remonter : l'en-tête est collant. Peinte **avant**
+      // le clic, qui ferait défiler jusqu'à elle.
+      await expect
+        .poll(() =>
+          dialogue.getByRole('button', { name: 'Fermer' }).evaluate((croix) => {
+            const r = croix.getBoundingClientRect()
+            return croix.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+          }),
+        )
+        .toBe(true)
       await dialogue.getByRole('button', { name: 'Fermer' }).click()
       await expect(dialogue).toBeHidden()
 

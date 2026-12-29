@@ -4,6 +4,7 @@ import { estSafari } from '../core/stockage.ts'
 import { formatOctets } from '../lib/format.ts'
 import { Avis } from './Avis.tsx'
 import { LienAide } from './LienAide.tsx'
+import { estInterrompue } from '../store/ecrireLaRestauration.ts'
 import { ReponseAmenee } from './ReponseAmenee.tsx'
 import styles from './Backup.module.css'
 
@@ -158,7 +159,7 @@ export function Backup() {
 
       {backupMessage && (
         <ReponseAmenee
-          ton="neutre"
+          ton={estInterrompue(backupMessage) ? 'echec' : 'neutre'}
           message={backupMessage}
           defaut="C’est fait."
           role="status"

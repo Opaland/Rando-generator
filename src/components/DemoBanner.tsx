@@ -52,7 +52,7 @@ export function DemoBanner() {
       }
     >
       {' '}
-      : trois sorties fictives sur des boucles réelles.
+      : sorties fictives, boucles réelles.
     </Avis>
   )
 }

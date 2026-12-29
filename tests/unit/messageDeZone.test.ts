@@ -3,6 +3,7 @@ import {
   messageDeZone,
   messageDeRepliSurCache,
   messageDeRestauration,
+  tonDuMessageDeZone,
 } from '../../src/core/messageDeZone.ts'
 
 /**
@@ -29,6 +30,15 @@ describe('la zone restaurée au démarrage', () => {
         telechargeeLe: LE_12_JUILLET,
       }),
     ).toBeNull()
+  })
+
+  it('se dit comme une chose à savoir, et une panne reste une erreur (#1098)', () => {
+    for (const perimee of ['age', 'ancienne', 'future'] as const) {
+      const message = messageDeRestauration({ itineraires: 12, perimee, telechargeeLe: LE_12_JUILLET })
+      expect(tonDuMessageDeZone(message ?? ''), perimee).toBe('attention')
+    }
+    expect(tonDuMessageDeZone(messageDeZone({ itineraires: 0 }) ?? '')).toBe('erreur')
+    expect(tonDuMessageDeZone(messageDeRepliSurCache({ itineraires: 12 }))).toBe('erreur')
   })
 
   it('dit ce que la zone a de travers, comme au chargement', () => {
