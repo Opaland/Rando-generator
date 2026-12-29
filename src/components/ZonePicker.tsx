@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState, type FormEvent } from 'react'
 import { FEATURED_ROUTES, ZONES } from '../core/overpass.ts'
 import { tonDuMessageDeZone } from '../core/messageDeZone.ts'
+import { prolongeUnDoubleClic } from '../lib/doubleClic.ts'
 import { formatOctets } from '../lib/format.ts'
 import { garderLeFocusDuChoixDeZone } from '../lib/focusSuivant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
@@ -366,7 +367,11 @@ export function ZonePicker() {
               type="button"
               className="btn-link"
               data-testid="zone-cancel"
-              onClick={cancelZoneLoad}
+              onClick={(e) => {
+                // Il apparaît là où l'on vient de toucher une zone : le
+                // second temps d'un double toucher annulait tout (#989).
+                if (!prolongeUnDoubleClic(e)) cancelZoneLoad()
+              }}
             >
               Annuler
             </button>

@@ -7,7 +7,7 @@ type Evenement = { waitUntil: (p: Promise<unknown>) => void }
 function charger(
   fetch: () => Promise<unknown>,
   dits: boolean[] = [],
-  match: () => Promise<unknown> = () => Promise.resolve('la copie'),
+  match: (cle?: unknown) => Promise<unknown> = () => Promise.resolve('la copie'),
 ) {
   const cache = { match, put: () => Promise.resolve() }
   const self = {
@@ -27,10 +27,11 @@ function charger(
     'self',
     'caches',
     'fetch',
-    `${swSource}\nreturn { reseauPuisCache, reseauPuisTerrain }`,
+    `${swSource}\nreturn { reseauPuisCache, reseauPuisTerrain, ouvrirLaPage }`,
   ) as (...a: unknown[]) => {
     reseauPuisCache: (r: unknown, c: string, s?: string, e?: Evenement) => Promise<unknown>
     reseauPuisTerrain: (r: unknown, e?: Evenement) => Promise<unknown>
+    ouvrirLaPage: (r: unknown, e?: Evenement) => Promise<unknown>
   }
   return fabrique(self, { open: () => Promise.resolve(cache) }, fetch)
 }
@@ -95,5 +96,37 @@ describe('réseau muet (#1015)', () => {
     await vi.advanceTimersByTimeAsync(6000)
     expect(await rendu).toBe('la copie')
     expect(dits).toEqual([])
+  })
+
+  describe('ouvrir une page absente du cache', () => {
+    const pourquoi = { url: 'https://exemple.test/pourquoi.html?x=1', method: 'GET' }
+    const seuleLApplication = (cle?: unknown) =>
+      Promise.resolve(cle === './index.html' ? 'l’application' : undefined)
+
+    it('attend la page demandée sur un réseau lent, au lieu d’ouvrir l’application', async () => {
+      const lente = () =>
+        new Promise((resoudre) => {
+          setTimeout(() => {
+            resoudre('la page')
+          }, 6000)
+        })
+      const rendu = charger(lente, [], seuleLApplication).ouvrirLaPage(pourquoi)
+      await vi.advanceTimersByTimeAsync(7000)
+      expect(await rendu).toBe('la page')
+    })
+
+    it('ouvre l’application quand il n’y a pas de réseau du tout', async () => {
+      const coupe = () => Promise.reject(new TypeError('coupé'))
+      expect(await charger(coupe, [], seuleLApplication).ouvrirLaPage(pourquoi)).toBe(
+        'l’application',
+      )
+    })
+
+    it('ouvre toujours l’application sur un réseau muet quand c’est elle qu’on demande', async () => {
+      const racine = { url: 'https://exemple.test/?maquette=accordeons', method: 'GET' }
+      const rendu = charger(muet, [], seuleLApplication).ouvrirLaPage(racine)
+      await vi.advanceTimersByTimeAsync(4000)
+      expect(await rendu).toBe('l’application')
+    })
   })
 })

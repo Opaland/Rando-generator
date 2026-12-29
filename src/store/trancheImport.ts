@@ -208,6 +208,9 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
       const errors = [...developpement.erreurs]
       deps.set((e) => ({ importAvis: [...new Set([...e.importAvis, ...developpement.avis])] }))
       const liste = developpement.fichiers
+      // La base doit être lue : déposé pendant le démarrage, un fichier déjà
+      // rangé entrait une seconde fois au lieu d'être proposé en doublon.
+      await deps.identifiantsPerso()
       const knownFingerprints = new Map(
         // Et ce qui attend déjà un avis : déposé deux fois, il s'ajouterait deux fois.
         [...deps.etat().tracks, ...deps.etat().importDoublons.map((d) => d.track)].map((t) => [
@@ -372,6 +375,7 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
             leur propre compteur, sans plafond (#440).
           */
           const identifiants = await deps.identifiantsPerso()
+          let sansPlace = 0
           for (const [rang, trail] of exploitables.entries()) {
             const ways = trail.lines
               .filter((ligne) => ligne.length >= 2)
@@ -410,8 +414,20 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
               attribution: lecture.source,
               importe: true,
             }
-            if (db) await db.saveCustomItinerary(itinerary)
             imported.push(itinerary)
+            try {
+              await db?.saveCustomItinerary(itinerary)
+            } catch {
+              // Comme une sortie : la lecture a réussi, c'est la place qui
+              // manque. Il ressortait en « lecture impossible », et les
+              // suivants du fichier étaient perdus avec lui (29/12).
+              sansPlace += 1
+            }
+          }
+          if (sansPlace > 0) {
+            errors.push(
+              `${file.name} : plus de place pour enregistrer ${sansPlace === 1 ? 'un itinéraire' : `${String(sansPlace)} itinéraires`}. Vous les voyez maintenant, mais ils auront disparu au prochain démarrage — exportez une sauvegarde ou supprimez des sorties.`,
+            )
           }
         } catch (error) {
           errors.push(messageDeLecture(file.name, error))

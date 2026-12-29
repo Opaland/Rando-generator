@@ -122,8 +122,9 @@ export function sportsDesActivites(csv: string): Map<string, string> {
   - le ski de randonnée et les raquettes sont gardés : on y monte à pied,
     souvent par les mêmes chemins. Le ski de fond aussi, faute de savoir —
     y compris le pas de patineur, que « skate » écarterait ;
-  - le fauteuil roulant est gardé depuis le 29/12 : Nadia sort avec sa fille
-    en fauteuil tout-terrain, et ces sorties-là suivent des chemins balisés.
+  - le fauteuil est gardé : c'est ainsi qu'on fait le sentier quand on ne le
+    fait pas à pied. « Wheelchair » était écarté, « Fauteuil roulant » gardé
+    (#963) : la même sortie, selon la langue du compte.
 */
 const MOTS_D_UN_AUTRE_SPORT = [
   'ride', 'bike', 'biking', 'cycling', 'cyclisme', 'vélo', 'velo', 'vtt', 'gravel',

@@ -66,7 +66,7 @@ function geojson(): File {
 
 describe('quand la lecture de la base lève', () => {
   it('un import lancé pendant le démarrage aboutit quand même', async () => {
-    const demarrage = useAppStore.getState().init().catch(() => 'init a levé')
+    const demarrage = useAppStore.getState().init()
     const depot = useAppStore.getState().importCustomGpx([geojson()])
     // Une course bornée : un import suspendu à vie ferait expirer le test
     // en silence au bout de cinq secondes, pas échouer en disant pourquoi.
@@ -81,7 +81,9 @@ describe('quand la lecture de la base lève', () => {
     expect(verdict, 'l’import attendait une lecture qui ne viendrait jamais').toBe(
       'abouti',
     )
-    expect(await demarrage).toBe('init a levé')
+    // Le démarrage ne lève plus : il montre ce qui se lit et le dit (29/12).
+    await demarrage
+    expect(useAppStore.getState().dbWarning).not.toBeNull()
     expect(useAppStore.getState().customItineraries.map((i) => i.name)).toEqual([
       'Malgré tout',
     ])

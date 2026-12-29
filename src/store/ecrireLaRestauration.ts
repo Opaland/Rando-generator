@@ -90,13 +90,22 @@ export function resumeDeRestauration(
   ecrit: RestaurationEcrite,
   traces: Parameters<typeof resumeFusion>[0],
   persos: Parameters<typeof resumeFusion>[1],
+  /** Ce qui n'était qu'en mémoire, faute de place, et que la base a reçu. */
+  rattrapes = 0,
 ): string {
-  const resume = resumeFusion(
+  const fusion = resumeFusion(
     { ...traces, ajoutees: ecrit.traces.length },
     { ...persos, ajoutes: ecrit.persos.length },
     ecrit.declarations.length,
   )
+  const resume = rattrapes > 0 ? `${fusion} ${phraseDuRattrapage(rattrapes)}` : fusion
   return ecrit.interrompue
     ? `${TETE_INTERROMPUE} : le navigateur a refusé d’enregistrer la suite. ${resume}`
     : resume
+}
+
+function phraseDuRattrapage(n: number): string {
+  return n === 1
+    ? 'Un élément qui n’était pas encore enregistré dans ce navigateur l’est maintenant.'
+    : `${String(n)} éléments qui n’étaient pas encore enregistrés dans ce navigateur le sont maintenant.`
 }

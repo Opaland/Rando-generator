@@ -77,7 +77,9 @@ const PLAFONDS: Record<string, number> = {
   'PresentationDeZone.tsx': 25,
   'TexteDeLaNuit.tsx': 25,
   // 430 → 432 : la présentation de la zone (#797), un import et une ligne.
-  'ZonePicker.tsx': 432,
+  // 432 → 436 le 29/12 (#989) : « Annuler » ignore le second temps d'un double
+  // toucher. La règle vit dans `lib/doubleClic.ts` ; ici, son appel.
+  'ZonePicker.tsx': 436,
   // « Données et licences » sortie dans DonneesEtLicences.tsx le 18/10 : le
   // PDIPR de l'Isère (#87) portait About.tsx à 342 lignes. Redescendu de 325
   // à 270 (253 après) : un plafond qu'on ne redescend pas après un découpage
@@ -195,7 +197,9 @@ const PLAFONDS: Record<string, number> = {
   // Relevé de 105 à 150 le 23/12 (#751) : le guide est devenu un dialogue —
   // rôle, nom, focus à la première apparition, Échap. Ce comportement est le
   // sien ; l'extraire pour un seul appelant ne ferait que le disperser.
-  'EmptyState.tsx': 165,
+  // 165 → 170 le 29/12 (#887) : le focus rendu quand le guide s'efface devant
+  // l'exemple, sans le reprendre à la sortie.
+  'EmptyState.tsx': 170,
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
