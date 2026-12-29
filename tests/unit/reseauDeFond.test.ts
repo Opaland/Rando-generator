@@ -400,7 +400,7 @@ describe('le jeu embarqué de la Savoie', () => {
     const { chargerReseauDeFond, demanderReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } =
       await moduleFrais()
     await chargerReseauDeFond('loire')
-    const demande = demanderReseauDeFond('isere')
+    const demande = demanderReseauDeFond('isere', Promise.resolve())
     await vi.waitFor(() => {
       expect(useReseauDeFond.getState().attribution).toContain("Département de l’Isère")
     })
@@ -409,10 +409,29 @@ describe('le jeu embarqué de la Savoie', () => {
     expect(useReseauDeFond.getState().attribution).toBeNull()
   })
 
+  /*
+    #1111 : ensemble, l'extrait et ce fond se partageaient le débit d'un réseau
+    lent. L'ancien réseau s'efface pourtant tout de suite, lui.
+  */
+  it('ne télécharge rien avant la fin de l’extrait, ni pour une zone quittée', async () => {
+    const appels = fetchQuiRend(UN_TRONCON)
+    const { chargerReseauDeFond, demanderReseauDeFond, useReseauDeFond } = await moduleFrais()
+    await chargerReseauDeFond('isere')
+    let finir = () => {}
+    demanderReseauDeFond('ain', new Promise<void>((lu) => (finir = lu)))
+    await Promise.resolve()
+    expect(useReseauDeFond.getState().reseau.features).toEqual([])
+    expect(appels).toHaveBeenCalledTimes(1)
+    await chargerReseauDeFond('loire')
+    finir()
+    await new Promise((r) => setTimeout(r, 0))
+    expect(appels).toHaveBeenCalledTimes(1)
+  })
+
   it('ne touche à rien quand la zone choisie est celle qui s’affiche', async () => {
     fetchQuiRend(UN_TRONCON)
     const { demanderReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
-    const demande = demanderReseauDeFond('isere')
+    const demande = demanderReseauDeFond('isere', Promise.resolve())
     await vi.waitFor(() => {
       expect(useReseauDeFond.getState().reseau.features).toHaveLength(1)
     })
@@ -429,9 +448,9 @@ describe('le jeu embarqué de la Savoie', () => {
     fetchQuiRend(UN_TRONCON)
     const { chargerReseauDeFond, demanderReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } =
       await moduleFrais()
-    const premiere = demanderReseauDeFond('isere')
+    const premiere = demanderReseauDeFond('isere', Promise.resolve())
     await chargerReseauDeFond('loire')
-    demanderReseauDeFond('isere')
+    demanderReseauDeFond('isere', Promise.resolve())
     await vi.waitFor(() => {
       expect(useReseauDeFond.getState().reseau.features).toHaveLength(1)
     })
@@ -473,8 +492,8 @@ describe('le jeu embarqué de la Savoie', () => {
       ),
     )
     const { demanderReseauDeFond, abandonnerLeReseauDe, useReseauDeFond } = await moduleFrais()
-    const isere = demanderReseauDeFond('isere')
-    demanderReseauDeFond('ain')
+    const isere = demanderReseauDeFond('isere', Promise.resolve())
+    demanderReseauDeFond('ain', Promise.resolve())
     await vi.waitFor(() => {
       expect(useReseauDeFond.getState().attribution).toContain("Département de l’Ain")
     })

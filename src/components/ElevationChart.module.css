@@ -239,6 +239,20 @@
   border: 1px solid var(--gris-vert-clair);
 }
 
+/* Contraste élevé (#1108) : le plein, le pâle et le hachuré disent d'où
+   vient le revêtement ; sans fond, les trois se ressemblaient. */
+@media (forced-colors: active) {
+  .pastille {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+  }
+
+  .pastille[data-origine='renseigne'],
+  .pastille[data-origine='deduit'] {
+    background: CanvasText;
+  }
+}
+
 /* Mise en garde sur la résolution du profil : le même registre que la note
    du revêtement, parce que les deux disent la même chose — jusqu'où on peut
    se fier à ce qui est dessiné. */

@@ -153,3 +153,12 @@
   font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
+
+/* Écran bas (#1109) : entre l'en-tête et le crédit, il restait 23 px de guide à
+   320 × 256. Il prend la fenêtre entière, par-dessus les onglets, et se
+   referme par son « × ». L'attribut est posé par `App.tsx`. */
+:global([data-ecran='bas']) .overlay {
+  position: fixed;
+  z-index: calc(var(--z-onglets) + 1);
+  padding: var(--espace-4);
+}
