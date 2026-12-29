@@ -7,7 +7,7 @@
 .empilee {
   display: inline-flex;
   align-items: center;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   flex: none;
   font-size: var(--texte-mention);
   font-weight: 700;
@@ -20,7 +20,7 @@
 .empilee {
   flex-direction: column;
   align-self: start;
-  gap: var(--espace-1);
+  gap: var(--pas-1);
   /* « Boucle », le plus long, mesure 3,35em. */
   min-width: 3.4em;
 }
@@ -34,7 +34,7 @@
   height: 1.21em;
   box-sizing: content-box;
   border: 1px solid var(--encre-balisage);
-  border-radius: var(--rayon-xs);
+  border-radius: var(--rayon-balise);
 }
 
 /* Celle du terrain est carrée, et 2 px plus haute que celle du réseau : son

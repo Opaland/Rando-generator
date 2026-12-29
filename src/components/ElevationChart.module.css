@@ -38,7 +38,7 @@
 
 .wrapper {
   display: grid;
-  gap: var(--espace-1);
+  gap: var(--pas-1);
 }
 
 .chart:focus-visible {
@@ -82,10 +82,10 @@
 
 .reperes {
   list-style: none;
-  margin: var(--espace-3) 0 0;
+  margin: var(--pas-2) 0 0;
   padding: 0;
   display: grid;
-  gap: var(--espace-1);
+  gap: var(--pas-1);
   font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
@@ -93,7 +93,7 @@
 .reperes li {
   display: flex;
   justify-content: space-between;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
 }
 
 .repereNom {
@@ -143,8 +143,8 @@
 .zoom {
   display: flex;
   align-items: center;
-  gap: var(--espace-2);
-  margin-top: var(--espace-2);
+  gap: var(--pas-1);
+  margin-top: var(--pas-1);
   flex-wrap: wrap;
 }
 
@@ -161,9 +161,9 @@
   */
   min-width: var(--cible-mini);
   min-height: var(--cible-mini);
-  padding: 0 var(--espace-3);
+  padding: 0 var(--pas-2);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-sm);
+  border-radius: var(--rayon);
   background: var(--papier);
   color: inherit;
   font-size: var(--texte-mention);
@@ -186,7 +186,7 @@
 }
 
 .couverture {
-  margin: var(--espace-3) 0 0;
+  margin: var(--pas-2) 0 0;
   font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
@@ -203,19 +203,19 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 2px;
+  gap: var(--pas-1);
 }
 
 .legende li {
   display: flex;
   align-items: center;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
 }
 
 .pastille {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: var(--rayon-balise);
   flex: none;
 }
 
@@ -243,12 +243,12 @@
    du revêtement, parce que les deux disent la même chose — jusqu'où on peut
    se fier à ce qui est dessiné. */
 .resolution {
-  margin: var(--espace-3) 0 0;
+  margin: var(--pas-2) 0 0;
   color: var(--encre-douce);
   font-size: var(--texte-mention);
   line-height: 1.4;
 }
 
 .note {
-  margin: var(--espace-3) 0 0;
+  margin: var(--pas-2) 0 0;
 }

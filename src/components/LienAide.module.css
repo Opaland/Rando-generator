@@ -1,6 +1,6 @@
 .lien {
   justify-self: start;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   text-align: left;
 }
 

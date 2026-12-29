@@ -2,7 +2,7 @@
    le bouton restent à hauteur du premier mot. */
 .banner {
   align-items: baseline;
-  padding-block: var(--espace-1);
+  padding-block: var(--pas-1);
 }
 
 .banner :global(.avis-signe) {
@@ -12,5 +12,5 @@
 
 .detail {
   margin: 0;
-  padding-bottom: var(--espace-4);
+  padding-bottom: var(--pas-2);
 }

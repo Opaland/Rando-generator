@@ -1,7 +1,7 @@
 .bouton {
   display: inline-flex;
   align-items: center;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   box-shadow: var(--ombre-flottante);
   white-space: nowrap;
 }
@@ -28,13 +28,13 @@
   }
 
   .bouton {
-    padding: var(--espace-4);
+    padding: var(--pas-2);
     min-width: 44px;
     justify-content: center;
   }
 
   .bouton.nomme {
-    padding-inline: var(--espace-6);
+    padding-inline: var(--pas-3);
   }
 }
 

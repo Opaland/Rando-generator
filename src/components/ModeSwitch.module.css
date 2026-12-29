@@ -1,6 +1,6 @@
 .section {
   border-top: 1px solid var(--gris-vert-clair);
-  padding: var(--espace-4) 0;
+  padding: var(--pas-2) 0;
 }
 
 .title {
@@ -20,30 +20,30 @@
 
 .modes {
   display: grid;
-  gap: var(--espace-3);
-  margin-top: var(--espace-3);
+  gap: var(--pas-2);
+  margin-top: var(--pas-2);
 }
 
 .mode,
 .bascule {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   align-items: start;
   min-height: 44px;
-  padding: var(--espace-3);
+  padding: var(--pas-2);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   cursor: pointer;
 }
 
 .bascule {
-  margin-top: var(--espace-4);
+  margin-top: var(--pas-2);
 }
 
 /* La bascule passe désormais avant les modes (#576) : l'écart les sépare. */
 .bascule + .fieldset {
-  margin-top: var(--espace-4);
+  margin-top: var(--pas-2);
 }
 
 .mode:has(input:checked),

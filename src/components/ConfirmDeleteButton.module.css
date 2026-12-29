@@ -8,8 +8,8 @@
   border: 1px solid var(--erreur-bord);
   background: var(--erreur-fond);
   color: var(--danger-texte);
-  border-radius: var(--rayon-md);
-  padding: 0 var(--espace-6);
+  border-radius: var(--rayon);
+  padding: 0 var(--pas-3);
   min-height: 44px;
   font-size: var(--texte-mention);
   font-weight: 700;

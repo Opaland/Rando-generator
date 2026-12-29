@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .hint {
@@ -13,7 +13,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 /* La place du bouton seulement : son dessin est celui de `.btn-secondary`

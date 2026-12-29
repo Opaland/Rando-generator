@@ -1,6 +1,6 @@
 .dialog {
   border: none;
-  border-radius: var(--rayon-lg);
+  border-radius: var(--rayon);
   padding: 0;
   max-width: 560px;
   width: calc(100% - 32px);
@@ -14,13 +14,13 @@
 }
 
 .content {
-  padding: var(--espace-7) var(--espace-8) var(--espace-8);
+  padding: var(--pas-4) var(--pas-5) var(--pas-5);
   display: grid;
-  gap: var(--espace-7);
+  gap: var(--pas-4);
 }
 
 .content h3 {
-  margin: 0 0 var(--espace-2);
+  margin: 0 0 var(--pas-1);
 }
 
 .content p,
@@ -30,9 +30,9 @@
 }
 
 .content ul {
-  padding-left: var(--espace-7);
+  padding-left: var(--pas-4);
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
 }
 
 .content .sommaire {
@@ -58,11 +58,11 @@
   z-index: 1;
   background: var(--papier);
   /* Jusqu'aux bords : le texte défile dessous sans dépasser sur les côtés. */
-  margin: 0 calc(-1 * var(--espace-8));
-  padding: var(--espace-4) var(--espace-8);
+  margin: 0 calc(-1 * var(--pas-5));
+  padding: var(--pas-2) var(--pas-5);
   display: flex;
   align-items: center;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
 }
 
 .header h2 {

@@ -39,7 +39,7 @@
   width: 100%;
   height: 12px;
   border: 1px solid var(--encre-balisage);
-  border-radius: var(--rayon-xs);
+  border-radius: var(--rayon-balise);
   background-color: var(--blanc-balisage);
   overflow: hidden;
 }

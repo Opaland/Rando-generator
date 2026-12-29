@@ -7,8 +7,8 @@
 .header {
   display: flex;
   align-items: baseline;
-  gap: var(--espace-7);
-  padding: var(--espace-5) var(--espace-7);
+  gap: var(--pas-4);
+  padding: var(--pas-3) var(--pas-4);
   background: var(--panneau-inverse);
   color: var(--encre-inverse);
   flex-wrap: wrap;
@@ -17,7 +17,7 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
 }
 
 .brandName {
@@ -66,7 +66,7 @@
   font-size: var(--texte-mention);
   color: var(--encre-douce);
   border-top: 1px solid var(--gris-vert-clair);
-  padding-top: var(--espace-5);
+  padding-top: var(--pas-3);
 }
 
 /*
@@ -101,9 +101,9 @@
   width: 390px;
   max-width: 45vw;
   overflow-y: auto;
-  padding: var(--espace-7);
+  padding: var(--pas-4);
   display: grid;
-  gap: var(--espace-8);
+  gap: var(--pas-5);
   align-content: start;
   border-right: 1px solid var(--gris-vert-clair);
   background: var(--papier);
@@ -158,7 +158,7 @@
   /* Opaque : collant, il passe par-dessus ce qui défile, et sans fond on
      voyait à travers lui des boutons dont il volait le tap (#570, 2). */
   background: var(--papier);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   font-size: var(--texte-titre-1);
   line-height: 1;
   color: var(--encre-douce);
@@ -183,16 +183,16 @@
 */
 .rendrePanneau {
   align-self: start;
-  margin-top: var(--espace-7);
+  margin-top: var(--pas-4);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   min-width: 30px;
-  padding: var(--espace-5) var(--espace-2);
+  padding: var(--pas-3) var(--pas-1);
   border: 1px solid var(--gris-vert-clair);
   border-left: none;
-  border-radius: 0 var(--rayon-md) var(--rayon-md) 0;
+  border-radius: 0 var(--rayon) var(--rayon) 0;
   background: var(--blanc-carte);
   color: var(--encre-douce);
   font-size: var(--texte-courant);
@@ -221,11 +221,11 @@
 */
 .rappelGuide {
   position: absolute;
-  left: var(--espace-7);
+  left: var(--pas-4);
   /* Au-dessus du crédit de la carte, comme « Ma position » et l'état vide :
      depuis que le crédit passe au-dessus des surimpressions (#553), il
      interceptait le tap sur ce bouton (refermer.spec, 21/10). */
-  bottom: calc(var(--espace-7) + var(--bande-attribution));
+  bottom: calc(var(--pas-4) + var(--bande-attribution));
   z-index: var(--z-overlay-guide);
   /* Laisse leur colonne aux commandes de droite : avec une police large, à
      320 px en gros texte, il passait sur le bouton de départ. */
@@ -233,7 +233,7 @@
 }
 
 .mapLoading {
-  margin: var(--espace-8);
+  margin: var(--pas-5);
 }
 
 /* Entre 800 et 1100 px — fenêtre réduite, tablette en paysage, écran
@@ -244,8 +244,8 @@
   .sidebar {
     width: 320px;
     max-width: 38vw;
-    padding: var(--espace-7);
-    gap: var(--espace-7);
+    padding: var(--pas-4);
+    gap: var(--pas-4);
   }
 }
 
@@ -256,8 +256,8 @@
      colonne étroite, soit 20 % de la hauteur avant le premier contenu utile. */
   .header {
     align-items: center;
-    gap: var(--espace-5);
-    padding: var(--espace-4) var(--espace-6);
+    gap: var(--pas-3);
+    padding: var(--pas-2) var(--pas-3);
   }
 
   /* `.header` devant : le dessin du lien vient du socle (`.btn-sur-sombre`,
@@ -269,7 +269,7 @@
 
   .pourquoiPied {
     display: block;
-    margin-bottom: var(--espace-4);
+    margin-bottom: var(--pas-2);
     font-size: var(--texte-mention);
     color: var(--action-lisible);
   }
@@ -317,7 +317,7 @@
     max-width: none;
     border-right: none;
     border-top: 1px solid var(--gris-vert-clair);
-    border-radius: 14px 14px 0 0;
+    border-radius: var(--rayon-feuille) var(--rayon-feuille) 0 0;
     box-shadow: var(--ombre-feuille);
     /* Au-dessus des surimpressions de carte : la feuille est un plan à part,
        pas un calque de la carte (paliers listés dans index.css). */
@@ -368,25 +368,25 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--espace-5);
+    gap: var(--pas-3);
     position: sticky;
     top: 0;
     z-index: 1;
     /* Marges négatives : la poignée occupe toute la largeur de la feuille,
        par-dessus le padding latéral du panneau.
 
-       `-var(--espace-7)` n'est pas du CSS : un signe moins ne peut pas
+       `-var(--pas-4)` n'est pas du CSS : un signe moins ne peut pas
        précéder une fonction. La déclaration passait esbuild sans un mot et
        était jetée par le parseur du navigateur — mesuré dans Chromium,
        `element.style.margin` restait vide. La poignée n'a donc jamais occupé
        cette largeur, contrairement à ce que ce commentaire affirmait depuis
        le sprint 5 (revue du sprint 6). */
-    margin: 0 calc(-1 * var(--espace-7));
-    padding: var(--espace-3) var(--espace-7) var(--espace-5);
+    margin: 0 calc(-1 * var(--pas-4));
+    padding: var(--pas-2) var(--pas-4) var(--pas-3);
     min-height: 52px;
     border: none;
     background: var(--papier);
-    border-radius: 14px 14px 0 0;
+    border-radius: var(--rayon-feuille) var(--rayon-feuille) 0 0;
     color: var(--encre);
     font-weight: 600;
     font-size: var(--texte-mention);
@@ -400,17 +400,17 @@
 
   .poigneeBarre {
     position: absolute;
-    top: 6px;
+    top: var(--pas-2);
     left: 50%;
     transform: translateX(-50%);
     width: 40px;
     height: 4px;
-    border-radius: var(--rayon-xs);
+    border-radius: var(--rayon-balise);
     background: var(--gris-vert-clair);
   }
 
   .poigneeTexte {
-    margin-top: var(--espace-3);
+    margin-top: var(--pas-2);
   }
 }
 
@@ -569,7 +569,7 @@
   :root[data-fiche='ouverte']
     .main:not(:has(:global(.maplibregl-compact-show)))
     :global(.maplibregl-ctrl-bottom-right) {
-    bottom: calc(var(--haut-de-la-fiche) + 10px);
+    bottom: calc(var(--haut-de-la-fiche) + var(--pas-3));
   }
 
   /*
@@ -606,11 +606,11 @@
 */
 @media (min-width: 801px) {
   :root[data-fiche='ouverte'] .main :global(.maplibregl-ctrl-top-right) {
-    right: calc(var(--largeur-fiche) + 12px);
+    right: calc(var(--largeur-fiche) + var(--pas-3));
   }
   /* Le panneau de tracé prend lui aussi la hauteur qu'il y a (#570, 3). */
   :root[data-trace='ouvert'] .main :global(.maplibregl-ctrl-top-right) {
-    right: calc(var(--largeur-trace) + 12px);
+    right: calc(var(--largeur-trace) + var(--pas-3));
   }
 }
 
@@ -641,7 +641,7 @@
 */
 .contenuFeuille {
   display: grid;
-  gap: var(--espace-8);
+  gap: var(--pas-5);
   align-content: start;
   /* Le panneau a une grille à une colonne ; sans cette borne, une section au
      contenu large étirerait la cellule et ferait déborder la feuille. */

@@ -1,6 +1,6 @@
 .clavier {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   justify-items: start;
 }
 

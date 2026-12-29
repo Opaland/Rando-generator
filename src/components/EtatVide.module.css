@@ -2,12 +2,12 @@
   position: relative;
   overflow: hidden;
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   justify-items: start;
-  padding: var(--espace-7);
+  padding: var(--pas-4);
   background: var(--blanc-carte);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
 }
 
 .vide p {

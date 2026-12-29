@@ -1,12 +1,12 @@
 .section {
   display: grid;
-  gap: var(--espace-6);
+  gap: var(--pas-3);
 }
 
 .title {
   display: flex;
   align-items: center;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
 }
 
 .busy {
@@ -20,10 +20,10 @@
   /* Le grand chiffre se plafonne sur la largeur du cartouche. */
   container-type: inline-size;
   display: grid;
-  gap: var(--espace-3);
-  padding: var(--espace-6);
+  gap: var(--pas-2);
+  padding: var(--pas-3);
   background: var(--panneau-inverse);
-  border-radius: var(--rayon-lg);
+  border-radius: var(--rayon);
   color: var(--encre-inverse);
 }
 
@@ -65,14 +65,14 @@
 .networks {
   margin: 0;
   display: grid;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
 }
 
 .network {
   display: grid;
   /* En rem : « international » doit y tenir, en gros texte aussi. */
   grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: var(--espace-5);
+  gap: var(--pas-3);
   align-items: center;
 }
 
@@ -84,7 +84,7 @@
 .network dd {
   margin: 0;
   display: grid;
-  gap: var(--espace-2);
+  gap: var(--pas-1);
 }
 
 .networkDetail {
@@ -93,7 +93,7 @@
 }
 
 .subtitle {
-  margin: 0 0 var(--espace-3);
+  margin: 0 0 var(--pas-2);
 }
 
 .top {
@@ -105,7 +105,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   counter-reset: top;
 }
 
@@ -113,11 +113,11 @@
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
   align-items: center;
-  padding: var(--espace-4) var(--espace-5);
+  padding: var(--pas-2) var(--pas-3);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   background: var(--blanc-carte);
   text-align: left;
 }
@@ -141,12 +141,12 @@
 
 /* La place du bouton seulement : son dessin est `.btn-sur-sombre`. */
 .share {
-  margin-top: var(--espace-5);
+  margin-top: var(--pas-3);
 }
 
 /* Sobre volontairement : une ligne qui constate, pas une fête. */
 .celebration {
-  margin-bottom: var(--espace-4);
+  margin-bottom: var(--pas-2);
   font-size: var(--texte-mention);
 }
 
@@ -174,7 +174,7 @@
   font-size: var(--texte-mention);
   color: var(--encre-douce);
   border-left: 3px solid var(--gris-vert-clair);
-  padding-left: var(--espace-4);
+  padding-left: var(--pas-2);
 }
 
 /*
@@ -183,11 +183,11 @@
 */
 .fond {
   display: grid;
-  gap: var(--espace-2);
+  gap: var(--pas-1);
   /* Un filet et de l'air : sans eux le titre collait à la dernière ligne
      des réseaux de la zone, et se lisait comme l'un d'eux. */
-  margin: var(--espace-4) 0;
-  padding-top: var(--espace-4);
+  margin: var(--pas-2) 0;
+  padding-top: var(--pas-2);
   border-top: 1px solid var(--gris-vert-clair);
 }
 

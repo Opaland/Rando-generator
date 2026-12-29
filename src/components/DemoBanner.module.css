@@ -14,5 +14,5 @@
 /* L'avis de fin est lu une fois, puis fermé : il garde sa place entière. */
 .compris {
   display: flex;
-  margin-top: var(--espace-4);
+  margin-top: var(--pas-2);
 }

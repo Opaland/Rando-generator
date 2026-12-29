@@ -4,11 +4,11 @@
 
 .recharger {
   display: block;
-  margin-top: var(--espace-4);
+  margin-top: var(--pas-2);
   min-height: 44px;
-  padding: var(--espace-2) var(--espace-7);
+  padding: var(--pas-1) var(--pas-4);
   border: 1px solid var(--encre);
-  border-radius: var(--rayon-sm);
+  border-radius: var(--rayon);
   background: var(--blanc-carte);
   font: inherit;
   cursor: pointer;

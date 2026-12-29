@@ -1,9 +1,9 @@
 .installer {
   justify-self: start;
   min-height: 44px;
-  padding: var(--espace-2) var(--espace-7);
+  padding: var(--pas-1) var(--pas-4);
   border: 1px solid var(--encre);
-  border-radius: var(--rayon-sm);
+  border-radius: var(--rayon);
   background: var(--papier);
   font: inherit;
   font-size: var(--texte-mention);

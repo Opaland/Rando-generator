@@ -1,8 +1,8 @@
 /* Bilan de saison par Claude (#673) : le cadre ; le reste vit dans RedactionClaude.module.css. */
 .bilan {
   display: grid;
-  gap: var(--espace-4);
-  margin-top: var(--espace-7);
+  gap: var(--pas-2);
+  margin-top: var(--pas-4);
 }
 
 .titre {

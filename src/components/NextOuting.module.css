@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .hint {
@@ -14,7 +14,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   counter-reset: sortie;
 }
 
@@ -22,11 +22,11 @@
   width: 100%;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--espace-5);
+  gap: var(--pas-3);
   align-items: center;
-  padding: var(--espace-4) var(--espace-5);
+  padding: var(--pas-2) var(--pas-3);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   background: var(--blanc-carte);
   text-align: left;
   cursor: pointer;
@@ -38,7 +38,7 @@
 
 .main {
   display: grid;
-  gap: var(--espace-1);
+  gap: var(--pas-1);
   min-width: 0;
 }
 

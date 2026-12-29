@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .hint {
@@ -11,7 +11,7 @@
 
 .addRow {
   display: flex;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   flex-wrap: wrap;
 }
 
@@ -24,13 +24,13 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
 }
 
 .item {
   display: flex;
   align-items: center;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .row,
@@ -39,12 +39,12 @@
   min-width: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
   align-items: center;
-  padding: var(--espace-4) var(--espace-5);
+  padding: var(--pas-2) var(--pas-3);
   border: 1px solid var(--gris-vert-clair);
   border-left: 4px solid var(--encre);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   background: var(--blanc-carte);
   text-align: left;
 }
@@ -60,7 +60,7 @@
 
 .nameCol {
   display: grid;
-  gap: var(--espace-1);
+  gap: var(--pas-1);
   min-width: 0;
 }
 
@@ -84,7 +84,7 @@
 
 .stats {
   display: grid;
-  gap: var(--espace-1);
+  gap: var(--pas-1);
   text-align: right;
 }
 

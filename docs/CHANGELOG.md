@@ -34,6 +34,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - À propos : un sommaire en tête, et des liens « ? » qui mènent à la bonne section depuis les cases de réseau, Sauvegarde et Claude (#768).
 - Avis : un signe et un premier mot en gras disent s’il s’agit d’une erreur, d’une attente ou d’une réussite, sans compter sur la couleur (#1098).
 - Hors connexion : une ligne au lieu de sept au téléphone, le détail au toucher (#1098).
+- Écrans un peu plus aérés : sept espacements et trois arrondis au lieu de huit et quatre (#1099).
 
 ## 1.3.0 — 29/12
 

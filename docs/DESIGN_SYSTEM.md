@@ -124,22 +124,22 @@ personne de trancher. Les peindre en rouge serait leur mentir.
 
 ## Espacement
 
-Huit paliers. Le pas de 2 px jusqu'à 12 px n'est pas un choix de goût : c'est
-ce que les seize valeurs préexistantes dessinaient déjà.
+Sept pas (#1099). Il y en avait huit, de 2 px en 2 px jusqu'à 12, qu'on ne
+distinguait pas à l'œil, et rien au-delà de 24.
 
-| Jeton | Valeur |
-|---|---|
-| `--espace-1` | `2px` |
-| `--espace-2` | `4px` |
-| `--espace-3` | `6px` |
-| `--espace-4` | `8px` |
-| `--espace-5` | `10px` |
-| `--espace-6` | `12px` |
-| `--espace-7` | `16px` |
-| `--espace-8` | `24px` |
+| Jeton | Valeur | Avant |
+|---|---|---|
+| `--pas-1` | `4px` | 2 et 4 |
+| `--pas-2` | `8px` | 6 et 8 |
+| `--pas-3` | `12px` | 10 et 12 |
+| `--pas-4` | `16px` | 16 |
+| `--pas-5` | `24px` | 24 |
+| `--pas-6` | `32px` | rien |
+| `--pas-7` | `48px` | rien |
 
 **Rien en dur.** Une valeur d'espacement écrite à la main est un palier de
-plus, et c'est ainsi qu'on repasse de huit à seize.
+plus, et c'est ainsi qu'on repasse de sept à seize :
+`tests/unit/jetons.test.ts` la refuse.
 
 Deux exceptions légitimes, et elles se commentent sur place :
 
@@ -154,10 +154,10 @@ Deux exceptions légitimes, et elles se commentent sur place :
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--rayon-xs` | `2px` | Marqueurs, puces |
-| `--rayon-sm` | `4px` | Petites surfaces, champs |
-| `--rayon-md` | `6px` | Boutons, lignes, cartes |
-| `--rayon-lg` | `10px` | Grandes surfaces flottantes |
+| `--rayon-balise` | `2px` | Balises, barres, traits de légende |
+| `--rayon` | `8px` | Boutons, champs, blocs, panneaux |
+| `--rayon-feuille` | `16px` | La feuille du téléphone |
+| `--rayon-pilule` | `999px` | Ce qui flotte sur la carte |
 
 Les ombres se distinguent par **ce qu'elles portent** et non par leur taille.
 
