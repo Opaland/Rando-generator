@@ -150,8 +150,10 @@ export function margeHauteCadrable(
  * « Ma position », ou le bord commun (#1077).
  *
  * Seule compte une commande peinte dans la moitié droite : « Ma position »
- * passe à gauche quand une fiche s'ouvre. Même limite que pour la légende :
- * jamais plus de la moitié de la largeur qui restait à cadrer.
+ * passe à gauche quand une fiche s'ouvre. Et seulement si elle est étroite :
+ * à l'accueil, « Démarrer » porte son mot, et lui réserver toute la hauteur
+ * coûterait un tiers de la carte pour une bande de 44 px. Au-delà du quart de
+ * ce qui restait à cadrer, elle déborde — tranché au jugement (§2).
  */
 export function margeDroiteCadrable(
   cadre: Rect,
@@ -159,10 +161,9 @@ export function margeDroiteCadrable(
   commandes: readonly (Rect | null | undefined)[],
 ): number {
   const milieu = cadre.left + cadre.width / 2
-  const couverts = commandes.map((c) =>
+  const auPlus = bord + (cadre.width - 2 * bord) / 4
+  const voulues = commandes.map((c) =>
     c && c.right > c.left && c.left > milieu ? cadre.right - c.left + JEU : 0,
   )
-  const voulue = Math.max(bord, ...couverts)
-  const sansElles = cadre.width - 2 * bord
-  return sansElles - (voulue - bord) >= sansElles / 2 ? voulue : bord
+  return Math.max(bord, ...voulues.filter((v) => v <= auPlus))
 }

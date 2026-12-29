@@ -211,9 +211,12 @@ describe('margeDroiteCadrable', () => {
     expect(margeDroiteCadrable(carte, 48, [aGauche])).toBe(48)
   })
 
-  it('renonce quand elles prendraient plus de la moitié de la largeur', () => {
-    // 390 - 96 = 294 px à cadrer, 147 au moins doivent rester.
-    expect(margeDroiteCadrable(carte, 48, [rect({ left: 207, right: 382 })])).toBe(195)
-    expect(margeDroiteCadrable(carte, 48, [rect({ left: 206, right: 382 })])).toBe(48)
+  it('laisse déborder une commande large, et tient les autres (relecture)', () => {
+    // « Démarrer » avec son mot, à l'accueil : une bande de 44 px de haut.
+    const enToutesLettres = rect({ left: 252, right: 382, top: 212, bottom: 256 })
+    expect(margeDroiteCadrable(carte, 48, [zoom, enToutesLettres])).toBe(66)
+    // Le quart juste des 294 px à cadrer, puis un pixel de plus.
+    expect(margeDroiteCadrable(carte, 48, [rect({ left: 281, right: 382 })])).toBe(121)
+    expect(margeDroiteCadrable(carte, 48, [rect({ left: 280, right: 382 })])).toBe(48)
   })
 })

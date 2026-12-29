@@ -33,7 +33,7 @@ export function retirerLAvis(ports: PortsSortie): void {
     sortieErreur === MESSAGE_SORTIE_NON_RANGEE || sortieErreur === MESSAGE_SORTIE_SANS_COPIE
   ports.poser({
     ...(perimee && { sortieErreur: null }),
-    ...(sortieInterrompue === 'non-ecrite' && { sortieInterrompue: 'rangee' }),
+    ...(sortieInterrompue === 'non-ecrite' && { sortieInterrompue: null }),
   })
 }
 

@@ -197,9 +197,9 @@ const PLAFONDS: Record<string, number> = {
   'sauvegardeDeposee.ts': 75,
   'trancheImport.ts': 480,
   'baseProtegee.ts': 45,
-  // Relevé de 340 à 350 le 29/12 (#1012) : la trace que le disque a refusée se
-  // retient ici, entre deux tâches de la file ; ce qu'on en dit vit à côté.
-  'enregistrementSlice.ts': 350,
+  // Relevé de 340 à 360 le 29/12 (#1012) : les traces que le disque a refusées se
+  // retiennent ici, entre deux tâches de la file ; ce qu'on en dit vit à côté.
+  'enregistrementSlice.ts': 360,
   // Sorties de la tranche ci-dessus le 27/12 (#1000), qui touchait son plafond.
   'fileDEcriture.ts': 65,
   'sortieInterrompue.ts': 110,

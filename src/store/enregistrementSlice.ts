@@ -117,8 +117,10 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
   const { enfiler } = file
   /** Une sortie a démarré pendant que les écritures étaient retenues. */
   let demarreeAvantLecture = false
-  /** La trace que le disque a refusée pendant le démarrage (#1012). */
-  let nonEcrite: string | null = null
+  /** Les traces que le disque a refusées, et le départ de leur sortie (#1012). */
+  const refusees = new Map<string, number | null>()
+  /** Une sortie attend sur le disque, que personne n'a pu relire (#1012). */
+  let illisible = false
 
   const tampon = creerTampon({
     base: ports.base,
@@ -160,8 +162,9 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         sortieReprise: false,
         sortieErreur: null,
         disqueRefuse: false,
-        sortieInterrompue: resteAExporter(ports.lire()),
+        sortieInterrompue: resteAExporter(ports.lire()) ?? (illisible ? 'illisible' : null),
       })
+      illisible = false
       void tampon.vider()
       void tampon.ecrireEntete(debut)
     },
@@ -223,10 +226,10 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       const avantLecture = file.retenue()
       const ecrite = await ports.rangerTrace(trace)
       if (!ecrite) {
+        refusees.set(trace.id, fini.demarreA)
         if (avantLecture) {
           void enfiler(async () => {
             if (await rangerApresCoup(trace, ports)) tampon.contient(0, null)
-            else nonEcrite = trace.id
           })
         } else if (ports.base()) {
           // Une promesse de reprise se vérifie avant de s'écrire (#1003).
@@ -314,7 +317,8 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         )
         if (!repris) return
         if (demarreeAvantLecture) {
-          nonEcrite = await rangerLInterrompue(repris, ports, maintenant())
+          const refusee = await rangerLInterrompue(repris, ports, maintenant())
+          if (refusee !== null) refusees.set(refusee, repris.demarreA)
           return
         }
         if (ports.lire().enregistrement.etat !== 'repos') return
@@ -325,10 +329,10 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         await tampon.ecrireEntete(repris)
       } catch {
         // Un tampon illisible ne doit pas empêcher l'application d'ouvrir.
-        // La sortie démarrée entre-temps va l'effacer : cela se dit (#1012).
+        // Celle qui démarre l'efface, et le dit (#1012).
         if (attendue && demarreeAvantLecture) {
           ports.poser({ sortieInterrompue: 'illisible' })
-        }
+        } else illisible = attendue
       } finally {
         file.relacher()
         demarreeAvantLecture = false
@@ -336,11 +340,12 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
     },
 
     traceRattrapee(idTrace) {
-      if (idTrace !== nonEcrite) return
-      nonEcrite = null
-      retirerLAvis(ports)
-      // Elle est rangée : la reproposer au prochain lancement la doublerait.
-      void tampon.vider(auRepos)
+      const depart = refusees.get(idTrace) ?? null
+      if (!refusees.delete(idTrace)) return
+      // Une autre n'est encore qu'en mémoire : le conseil de l'exporter vaut.
+      if (refusees.size === 0) retirerLAvis(ports)
+      // Rangée, elle ne doit pas être reproposée — mais elle seule.
+      void tampon.vider(() => auRepos() && depart !== null && tampon.tient(depart))
     },
 
     ecrituresTerminees: file.terminees,

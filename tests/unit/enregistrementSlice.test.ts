@@ -832,7 +832,7 @@ describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () =
     apres.traceRattrapee('une-autre')
     expect(etat.sortieInterrompue).toBe('non-ecrite')
     apres.traceRattrapee(rangees[0]?.id ?? '')
-    expect(etat.sortieInterrompue).toBe('rangee')
+    expect(etat.sortieInterrompue).toBeNull()
   })
 
   it('retire aussi l’alerte d’une sortie finie avant l’ouverture, et son tampon (#1012)', async () => {
@@ -854,6 +854,54 @@ describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () =
     expect(etat.sortieErreur).toBeNull()
     // Sinon la même sortie serait rangée, puis reproposée au lancement suivant.
     expect(await saine.lireEntete()).toBeUndefined()
+  })
+
+  it('le dit aussi quand on démarre après une relecture ratée (relecture)', async () => {
+    const apres = await rouvrir()
+    await apres.reprendreAuDemarrage({
+      ...base,
+      lirePointsEnregistres: () => Promise.reject(new Error('illisible (test)')),
+    })
+    expect(etat.sortieInterrompue).toBeNull()
+    apres.actions.demarrerSortie()
+    expect(etat.sortieInterrompue).toBe('illisible')
+  })
+
+  /** A interrompue, B démarrée avant la lecture ; le disque refuse les deux. */
+  async function deuxRefusees(finie: 'avant' | 'après') {
+    const saine = base
+    const apres = await rouvrir()
+    base = { ...saine, saveTrack: () => Promise.reject(new Error('quota dépassé (test)')) }
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 100; i < 103; i++) apres.surPosition(position(i))
+    const fini = finie === 'avant' ? apres.actions.terminerSortie() : null
+    await apres.reprendreAuDemarrage(base)
+    await (fini ?? apres.actions.terminerSortie())
+    await apres.ecrituresTerminees()
+    const [a, b] = [`sortie-${String(T0)}`, `sortie-${String(T0 + 60_000)}`]
+    expect(rangees.map((t) => t.id).sort()).toEqual([a, b].sort())
+    return { apres, saine, a, b }
+  }
+
+  it('rattraper l’une n’efface pas le tampon de l’autre (relecture)', async () => {
+    const { apres, saine, a } = await deuxRefusees('après')
+    expect(await saine.compterPointsEnregistres()).toBe(3)
+    apres.traceRattrapee(a)
+    await apres.ecrituresTerminees()
+    expect(await saine.compterPointsEnregistres()).toBe(3)
+    expect(etat.sortieErreur).not.toBeNull()
+  })
+
+  it('rattraper l’autre ne dit pas la première rangée (relecture)', async () => {
+    const { apres, saine, a, b } = await deuxRefusees('avant')
+    apres.traceRattrapee(b)
+    await apres.ecrituresTerminees()
+    expect(await saine.compterPointsEnregistres()).toBe(0)
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+    apres.traceRattrapee(a)
+    expect(etat.sortieInterrompue).toBeNull()
+    expect(etat.sortieErreur).toBeNull()
   })
 
   it('n’attend pas pour toujours quand il n’y a pas de base', async () => {
