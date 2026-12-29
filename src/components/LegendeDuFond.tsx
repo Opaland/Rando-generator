@@ -8,11 +8,9 @@ import styles from './MapLegend.module.css'
  * Le libellé ne dit pas « balisé » : plusieurs producteurs ne publient que des
  * chemins ou des itinéraires inscrits (#857).
  *
- * Le libellé dit d'où il vient, **pas** qu'il reste hors du pourcentage de
- * la zone : « À propos › Données et licences » le dit
- * (`ReseauxDepartementaux.tsx`), et le tableau de bord aussi depuis qu'il
- * compte à part ce qui en est parcouru (#909). Faut-il que la légende le
- * dise aussi (#701) ? C'est une question de libellé, à Cédric.
+ * « Compté à part » (#701) : ce réseau n'entre dans aucun pourcentage de la
+ * zone, et le tableau de bord en compte le parcouru de son côté (#909) —
+ * « non compté » serait donc faux.
  *
  * La seconde entrée n'existe que si le trait foncé est peint : la légende
  * ne nomme que ce qui est dessiné (`core/legende.ts`, constat U6). Sans
@@ -25,7 +23,7 @@ export function LegendeDuFond() {
     <>
       <div className={styles.item} data-testid="legende-reseau-de-fond">
         <span className={styles.swatch} style={{ background: GRIS_VERT }} />
-        réseau du Département
+        réseau du Département, compté à part
       </div>
       {parcouru && (
         <div className={styles.item} data-testid="legende-fond-parcouru">

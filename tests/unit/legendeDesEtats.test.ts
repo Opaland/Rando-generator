@@ -48,6 +48,17 @@ describe('les témoins « parcouru » et « restant » de la légende', () => {
     expect(Number(temoin.opacity)).toBe(peint.opacite)
   })
 
+  it('un itinéraire restant à marcher pèse au moins autant que le fond non compté (#675)', () => {
+    // Le fond gris dominait ce qui se compte : 3 px contre 2 px à demi
+    // effacés. Le restant reste sous le parcouru.
+    const largeur = (couche: string) => Number(peinture(couche).largeur)
+    for (const couche of ['trails-base', 'trails-base-grp']) {
+      expect(largeur(couche)).toBeGreaterThanOrEqual(3)
+      expect(largeur(couche)).toBeLessThan(largeur('trails-done'))
+      expect(peinture(couche).opacite).toBeGreaterThanOrEqual(0.65)
+    }
+  })
+
   it('les deux ont la même teinte : sur la carte, ce n’est pas la couleur qui les sépare', () => {
     expect(regle('lineDone').background).toBe(regle('lineTodo').background)
     expect(regle('lineDone').background).not.toContain('rouge')
