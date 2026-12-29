@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Request } from '@playwright/test'
-import { buildGpx, fermerLeGuide, mockExternalNetwork } from './helpers.ts'
+import { buildGpx, estAlEcran, fermerLeGuide, mockExternalNetwork } from './helpers.ts'
 
 /**
  * Issue #673 — le bilan de saison écrit par Claude, avec la clé de chacun.
@@ -61,7 +61,7 @@ async function importerTroisSorties(page: Page): Promise<void> {
 }
 
 async function poserLaCle(page: Page, garder: boolean): Promise<void> {
-  const reglages = page.getByTestId('settings')
+  const reglages = page.getByTestId('reglage-claude')
   if ((await reglages.getAttribute('open')) === null) {
     await reglages.locator('summary').first().click()
   }
@@ -322,3 +322,28 @@ test('sous le plafond, la demande part et compte', async ({ page }) => {
   )
   expect(compte).toBe(10)
 })
+
+/*
+  #762 : « votre clé… dans Réglages » ne menait nulle part — la section était
+  repliée sous un autre titre, et absente en mode simple. Le téléphone et le
+  mode simple sont les deux cas où le renvoi échouait.
+*/
+for (const mode of ['complet', 'simple'] as const) {
+  for (const largeur of [390, 1280]) {
+    test(`sans clé, le renvoi mène à la section Claude (${mode}, ${String(largeur)} px)`, async ({ page }) => {
+      await importerTroisSorties(page)
+      await page.setViewportSize({ width: largeur, height: 844 })
+      if (largeur === 390) await page.getByTestId('onglet-reglages').click()
+      await page.getByTestId(`mode-${mode}`).check()
+      await expect(page.getByTestId('settings')).toHaveCount(mode === 'simple' ? 0 : 1)
+      if (largeur === 390) await page.getByTestId('onglet-sorties').click()
+      await page.getByTestId('track-toggle-chez-mamie-1.gpx').click()
+      await page.getByTestId('recit-sans-cle').getByTestId('aller-reglage-claude').click()
+      // Le titre et non le champ : à mi-hauteur, au téléphone, l'explication
+      // qui précède la clé remplit la feuille.
+      await expect.poll(() => estAlEcran(page, 'claude-title')).toBe(true)
+      await expect(page.getByTestId('claude-cle')).toBeVisible()
+      await expect(page.getByTestId('reglage-claude').locator('summary')).toBeFocused()
+    })
+  }
+}

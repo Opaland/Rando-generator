@@ -11,6 +11,7 @@ import { useMapInstance } from './map/useMapInstance.ts'
 import { useMapInteractions } from './map/useMapInteractions.ts'
 import { useMapSources } from './map/useMapSources.ts'
 import { MapLegend } from './MapLegend.tsx'
+import { ViseurDuTrace } from './ViseurDuTrace.tsx'
 import styles from './MapView.module.css'
 
 export function MapView() {
@@ -111,6 +112,7 @@ export function MapView() {
         quelque chose dès qu'une trace est là.
       */}
       {!mapError && <MapLegend />}
+      <ViseurDuTrace mapRef={mapRef} ready={ready} />
     </div>
   )
 }

@@ -322,6 +322,9 @@ async function atteindre(
     if (etat === 'reglages ouvert') {
       if (compact) await ouvrirOnglet(page, 'reglages')
       await expect(page.getByTestId('settings')).toBeVisible()
+      // Repliée par défaut (#762) : à ouvrir, ou elle n'est pas mesurée.
+      await page.getByTestId('reglage-claude').locator('summary').click()
+      await expect(page.getByTestId('claude-cle')).toBeVisible()
     }
     return
   }

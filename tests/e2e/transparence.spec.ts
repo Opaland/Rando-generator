@@ -52,8 +52,7 @@ test('« À propos » distingue ce qui sort de ce qui ne sort jamais', async ({
   await page.getByTestId('about-open').click()
 
   const local = page.getByTestId('about-local')
-  await expect(local).toContainText('traces')
-  await expect(local).toContainText('ne quitte')
+  await expect(local).toContainText('Aucune de vos sorties ne quitte votre appareil')
   // Depuis #152, l'application relève une position toutes les quelques
   // secondes pendant une sortie et l'écrit en base. C'est la donnée la plus
   // sensible qu'elle manipule : la promesse doit la nommer, sans quoi elle

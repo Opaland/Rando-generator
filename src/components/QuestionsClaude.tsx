@@ -4,6 +4,7 @@ import { CONSIGNE_QUESTIONS, verdictDuTexte } from '../core/redactionClaude.ts'
 import { useContoursDeZone } from '../lib/useContoursDeZone.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { useCleClaude } from '../store/cleClaude.ts'
+import { LienReglageClaude } from './LienReglageClaude.tsx'
 import styles from './RedactionClaude.module.css'
 
 type Etat =
@@ -11,7 +12,7 @@ type Etat =
   | { etape: 'envoi' }
   | { etape: 'reponse'; texte: string; modele: string; coutDollars: number | null; envoye: object; base: Base }
   | { etape: 'retenu'; inconnus: number[]; envoye: object; base: Base }
-  | { etape: 'erreur'; message: string }
+  | { etape: 'erreur'; message: string; cleRefusee?: boolean }
 
 const DOLLARS = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD', maximumFractionDigits: 3 })
 
@@ -89,6 +90,7 @@ export function QuestionsClaude() {
       setEtat({
         etape: 'erreur',
         message: erreur instanceof module.ErreurClaude ? erreur.message : 'La demande n’a pas abouti.',
+        cleRefusee: erreur instanceof module.ErreurClaude && erreur.cleRefusee,
       })
     }
   }
@@ -121,7 +123,7 @@ export function QuestionsClaude() {
       </form>
       <p className={styles.aide}>
         Claude reçoit votre question, puis seulement les totaux qu’il demande
-        — jamais une trace, un nom de fichier ni un jour. Tout ce qui est
+        — jamais le parcours GPS d’une sortie, un nom de fichier ni un jour. Tout ce qui est
         parti est montré avec la réponse.
       </p>
       {caduque && (
@@ -154,7 +156,7 @@ export function QuestionsClaude() {
       )}
       {etat.etape === 'erreur' && (
         <p className={styles.alerte} role="alert" data-testid="questions-erreur">
-          {etat.message}
+          {etat.message} {etat.cleRefusee && <LienReglageClaude />}
         </p>
       )}
     </section>

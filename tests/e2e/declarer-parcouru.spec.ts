@@ -203,7 +203,7 @@ test('les déclarations ont leur section dans « Mes sorties »', async ({
   const section = page.getByTestId('declarations')
   await expect(section).toBeVisible()
   await expect(section).toContainText('GR 7')
-  await expect(section).toContainText('Déclarés sans trace (1)')
+  await expect(section).toContainText('Déclarés sans enregistrement GPS (1)')
   await expect(section).toContainText('ne comptent pas dans votre pourcentage')
 
   // On peut revenir dessus depuis cette liste, en deux temps comme partout.

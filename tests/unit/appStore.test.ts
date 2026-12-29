@@ -1448,7 +1448,7 @@ describe('archives d’export', () => {
       .importGpxFiles([new File([archive], 'export.zip')])
 
     expect(useAppStore.getState().importErrors.join(' ')).toMatch(
-      /aucune trace/i,
+      /aucun fichier GPX/i,
     )
     expect(useAppStore.getState().tracks).toEqual([])
   })
@@ -1507,7 +1507,7 @@ describe('sauvegarde complète', () => {
       'sortie.gpx',
     ])
     expect(useAppStore.getState().toleranceMeters).not.toBe(35)
-    expect(useAppStore.getState().backupMessage).toMatch(/1 trace ajoutée/)
+    expect(useAppStore.getState().backupMessage).toMatch(/1 sortie ajoutée/)
   })
 
   it('remet les traces restaurées en base, pas seulement en mémoire', async () => {
@@ -2075,7 +2075,7 @@ describe('une sauvegarde déposée parmi les traces', () => {
     expect(etat.tracks.map((t) => t.filename)).toEqual(['ancienne.gpx', 'neuve.gpx'])
     expect(etat.importErrors).toEqual([])
     expect(etat.importAvis).toEqual([
-      'sauvegarde-sentiers-2026-12-01.json : sauvegarde de Sentiers. 1 trace ajoutée.',
+      'sauvegarde-sentiers-2026-12-01.json : sauvegarde de Sentiers. 1 sortie ajoutée.',
     ])
     // Dit une fois, à l'endroit où l'on regarde.
     expect(etat.backupMessage).toBeNull()

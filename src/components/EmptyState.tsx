@@ -119,8 +119,8 @@ export function EmptyState({
             fictives. Rien n’est enregistré.
           </p>
           <p className={styles.privacy}>
-            Vos traces restent dans votre navigateur : elles ne partent nulle
-            part. Le fond de carte, lui, vient de l’IGN —
+            Vos sorties restent dans votre navigateur : leurs points GPS ne
+            partent nulle part. Le fond de carte, lui, vient de l’IGN —
             «&nbsp;À&nbsp;propos&nbsp;» dit exactement qui reçoit quoi.
           </p>
         </div>

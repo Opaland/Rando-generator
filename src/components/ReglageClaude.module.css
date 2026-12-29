@@ -2,13 +2,6 @@
 .bloc {
   display: grid;
   gap: var(--espace-4);
-  border: none;
-  padding: 0;
-  margin: 0;
-}
-
-.titre {
-  padding: 0;
 }
 
 .aide {

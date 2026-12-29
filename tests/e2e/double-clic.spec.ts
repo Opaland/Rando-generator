@@ -46,12 +46,12 @@ test('un double-clic sur « Supprimer » ne supprime pas la trace', async ({
   await expect(liste).toContainText('a.gpx')
 
   await page
-    .getByRole('button', { name: 'Supprimer la trace a.gpx' })
+    .getByRole('button', { name: 'Supprimer la sortie a.gpx' })
     .dblclick()
 
   // Le double-clic a armé la confirmation, sans la donner.
   await expect(
-    page.getByRole('button', { name: 'Confirmer : Supprimer la trace a.gpx' }),
+    page.getByRole('button', { name: 'Confirmer : Supprimer la sortie a.gpx' }),
   ).toBeVisible()
   await expect(liste).toContainText('a.gpx')
 

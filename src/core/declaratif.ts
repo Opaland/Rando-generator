@@ -198,7 +198,7 @@ export function libelleSousLeChiffre(
   }
   if (etat === 'declare') {
     return (
-      'Ce pourcentage ne compte que les traces GPX, et vous n’en avez pas ' +
+      'Ce pourcentage ne compte que les sorties mesurées au GPS, et vous n’en avez pas ' +
       'encore importé. Vos itinéraires cochés à la main sont plus bas.'
     )
   }

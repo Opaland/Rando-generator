@@ -1,0 +1,22 @@
+.viseur {
+  position: absolute;
+  /* Au-dessus du canevas, sous la légende et le panneau de tracé. */
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  fill: none;
+}
+
+/* Les jetons du balisage, qui ne changent pas avec le thème : le fond de carte ne suit pas le thème.
+   Sombre bordé de clair, le viseur se détache d'une forêt comme d'un glacier. */
+.halo {
+  stroke: var(--blanc-balisage);
+  stroke-width: 7;
+}
+
+.trait {
+  stroke: var(--encre-balisage);
+  stroke-width: 3;
+}
