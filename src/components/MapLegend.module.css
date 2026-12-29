@@ -156,3 +156,24 @@
 .afficher {
   text-decoration: underline;
 }
+
+/*
+  Contraste élevé (#1108) : le navigateur y remplace tout fond par celui du
+  thème, et les signes disparaissaient. Leur couleur est l'information : ils
+  la gardent, cernés parce que le thème peut être de la même teinte. Les deux
+  états, eux, ne se distinguent que par l'épaisseur : ils suivent le texte.
+*/
+@media (forced-colors: active) {
+  .swatch,
+  .bande,
+  .lineFond {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+  }
+
+  .lineDone,
+  .lineTodo {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

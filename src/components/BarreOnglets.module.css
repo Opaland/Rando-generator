@@ -186,3 +186,20 @@
   background: var(--papier);
   border-color: var(--enregistrement);
 }
+
+/*
+  Contraste élevé (#1108) : l'ombre et les teintes y sont retirées, donc plus
+  rien ne montrait l'onglet actif. Il prend la couleur de sélection du thème ;
+  le témoin de sortie garde les siennes, plein ou creux.
+*/
+@media (forced-colors: active) {
+  .onglet[aria-current='page'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .temoin {
+    forced-color-adjust: none;
+  }
+}

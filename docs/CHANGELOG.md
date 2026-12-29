@@ -31,6 +31,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 #### Bugs corrigés
 
 - Zone : sur un réseau lent, une grosse zone finit de s’ouvrir au lieu d’être abandonnée à 45 secondes, et l’attente dit combien est déjà reçu (#1111).
+- Contraste élevé : la légende garde ses couleurs, l’onglet où l’on est se reconnaît et une barre pleine diffère d’une barre vide (#1108).
 
 ## 1.3.0 — 29/12
 
