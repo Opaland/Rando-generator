@@ -1,21 +1,58 @@
+/*
+  Une échelle graphique, comme au bas d'une carte (#1094) : un liseré d'encre
+  et trois graduations, à 25, 50 et 75 %.
+
+  Le fond est le blanc du balisage et le trait l'encre du balisage, dans les
+  deux thèmes : les couleurs de réseau ne suivent pas le thème, et le tracé
+  personnel (#1e2b23) disparaîtrait sur une surface sombre.
+
+  Chaque graduation est peinte deux fois, au même endroit : à l'encre sur la
+  piste, et dans la teinte qui se lit sur l'aplat (`--trait`) là où il l'a
+  recouverte. À l'encre partout, elle ne tiendrait que 1,8:1 sur le bleu
+  international, et rien du tout sur un tracé personnel.
+*/
+.track,
+.fill {
+  /* Trois images d'un pixel, et non un dégradé à arrêts : selon la largeur,
+     un trait d'un pixel dans un dégradé tombait entre deux centres de pixel
+     et disparaissait (vu en capture sur une barre de 249 px). */
+  background-image:
+    linear-gradient(var(--trait) 0 0), linear-gradient(var(--trait) 0 0),
+    linear-gradient(var(--trait) 0 0);
+  background-position:
+    var(--quart) 0,
+    calc(var(--quart) * 2) 0,
+    calc(var(--quart) * 3) 0;
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  /* Sans elle, le papier ne garderait que le liseré : une barre vide, qui
+     dirait « rien » d'un itinéraire à demi parcouru. */
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
 .track {
+  --quart: 25%;
+  --trait: var(--encre-balisage);
+  /* Le remplissage compte ses quarts sur la piste, pas sur lui-même. */
+  container-type: inline-size;
   width: 100%;
   height: 12px;
-  border-radius: var(--rayon-sm);
-  background: var(--gris-vert-clair);
+  border: 1px solid var(--encre-balisage);
+  border-radius: var(--rayon-xs);
+  background-color: var(--blanc-balisage);
   overflow: hidden;
 }
 
 .fill {
+  /* Le même point que `25%` ci-dessus, qui retranche la largeur du trait. */
+  --quart: calc((100cqw - 1px) / 4);
+  --trait: var(--trait-sur-reseau);
   height: 100%;
   min-width: 0;
-  background: linear-gradient(
-    180deg,
-    var(--blanc-balisage) 0%,
-    var(--blanc-balisage) 50%,
-    var(--stripe-color, var(--rouge-balisage)) 50%,
-    var(--stripe-color, var(--rouge-balisage)) 100%
-  );
-  border-right: 1px solid rgba(0, 0, 0, 0.15);
+  background-color: var(--couleur-reseau);
+  /* Le jaune du PR ne tient que 2,3:1 contre le blanc : c'est ce trait qui
+     dit où il s'arrête. */
+  border-right: 1px solid var(--encre-balisage);
   transition: width 0.3s ease;
 }

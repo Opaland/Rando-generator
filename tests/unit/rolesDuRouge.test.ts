@@ -23,7 +23,6 @@ const FEUILLES: Record<string, string> = import.meta.glob(
 const ADMIS: Record<string, string> = {
   // Le balisage lui-même.
   'index.css | .balise > span:last-child': 'la balise du logo',
-  'ProgressBalise.module.css | .fill': 'la barre peinte en balise',
   'ItineraryCard.module.css | .card': 'la bande de la fiche, à la couleur du réseau',
   'ItineraryDetail.module.css | .panel': 'la bande de la fiche, à la couleur du réseau',
   'EmptyState.module.css | .card': 'la bande de l’accueil, reprise de la balise',

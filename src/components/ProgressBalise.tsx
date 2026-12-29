@@ -12,8 +12,8 @@ const NETWORK_COLORS: Record<Network, string> = {
 }
 
 /**
- * Barre de progression stylisée « balise » : le remplissage reprend les deux
- * bandes du balisage (blanc + couleur du réseau).
+ * Barre de progression en échelle graphique (#1094) : un aplat à la couleur
+ * du réseau, sur une piste graduée à 25, 50 et 75 %.
  */
 export function ProgressBalise({
   pct,
@@ -34,13 +34,20 @@ export function ProgressBalise({
       aria-valuemax={100}
       aria-label={label}
     >
-      <div
-        className={styles.fill}
-        style={{
-          width: `${clamped}%`,
-          ['--stripe-color' as string]: NETWORK_COLORS[network],
-        }}
-      />
+      {/* À zéro, pas d'aplat : son trait de fin épaissirait le bord. */}
+      {clamped > 0 && (
+        <div
+          className={styles.fill}
+          style={{
+            width: `${clamped}%`,
+            ['--couleur-reseau' as string]: NETWORK_COLORS[network],
+            // Le jaune ne porte qu'un trait sombre, les autres un trait blanc :
+            // le même partage que le texte des étiquettes de réseau.
+            ['--trait-sur-reseau' as string]:
+              network === 'PR' ? 'var(--encre-balisage)' : 'var(--blanc-balisage)',
+          }}
+        />
+      )}
     </div>
   )
 }

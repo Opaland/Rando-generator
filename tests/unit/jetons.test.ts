@@ -21,7 +21,7 @@ const feuillesBrutes = import.meta.glob('../../src/components/*.module.css', {
 })
 
 /** Les variables posées en ligne par un composant, avec une valeur de repli. */
-const POSEES_EN_LIGNE = new Set(['--stripe-color'])
+const POSEES_EN_LIGNE = new Set(['--couleur-reseau', '--trait-sur-reseau'])
 
 /**
  * Les commentaires sont retirés avant tout examen. Sans cela, « issue #169 »
@@ -59,6 +59,8 @@ describe('les jetons du design system', () => {
       for (const m of css.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) {
         const jeton = m[1] as string
         if (definis.has(jeton) || POSEES_EN_LIGNE.has(jeton)) continue
+        // Une feuille peut nommer une valeur pour elle seule (`--quart`).
+        if (new RegExp(`^\\s*${jeton}\\s*:`, 'm').test(css)) continue
         manquants.push(`${nom} → ${jeton}`)
       }
     }
