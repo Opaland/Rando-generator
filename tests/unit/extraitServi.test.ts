@@ -86,6 +86,64 @@ describe('copieOuExtrait (#915)', () => {
     vi.useRealTimers()
   })
 
+  /** Un site qui rend l'extrait en cinq morceaux, puis se tait ou finit. */
+  function siteLent(texte: string, pause: number, morceauxServis: number) {
+    const octets = new TextEncoder().encode(texte)
+    const taille = Math.ceil(octets.length / 5)
+    vi.stubGlobal('fetch', (_: string, { signal }: { signal: AbortSignal }) => {
+      let rang = 0
+      const corps = new ReadableStream<Uint8Array>({
+        start(flux) {
+          signal.addEventListener('abort', () => {
+            flux.error(new DOMException('abandon', 'AbortError'))
+          })
+        },
+        async pull(flux) {
+          if (rang === morceauxServis && rang < 5) return new Promise(() => undefined)
+          await new Promise((r) => setTimeout(r, pause))
+          if (signal.aborted) return
+          flux.enqueue(octets.slice(rang * taille, (rang + 1) * taille))
+          rang += 1
+          if (rang === 5) flux.close()
+        },
+      })
+      return Promise.resolve(new Response(corps))
+    })
+  }
+
+  it('attend un extrait lent tant que des octets arrivent (#1111)', async () => {
+    vi.useFakeTimers()
+    // Un accent coupé entre deux morceaux doit rester un accent.
+    const extrait = zone('2026-12-21T04:00:00.000Z', 'é'.repeat(200))
+    siteLent(ecrireLExtrait(extrait), 15_000, 5)
+    const recus: number[] = []
+    const attente = copieOuExtrait('gers', undefined, MAINTENANT, base(vi.fn()), (n) => {
+      recus.push(n)
+    })
+    // 75 s en tout : plus que l'ancien délai de 45 s sur la durée totale.
+    await vi.advanceTimersByTimeAsync(80_000)
+    expect(await attente).toEqual(extrait)
+    expect(recus).toHaveLength(5)
+    expect(recus).toEqual([...recus].sort((a, b) => a - b))
+    vi.useRealTimers()
+  })
+
+  it('laisse la place à Overpass quand l’extrait s’arrête en route (#1111)', async () => {
+    vi.useFakeTimers()
+    siteLent(ecrireLExtrait(zone('2026-12-21T04:00:00.000Z')), 1_000, 2)
+    const fini = vi.fn()
+    const attente = copieOuExtrait('gers', undefined, MAINTENANT, base(vi.fn())).then((z) => {
+      fini()
+      return z
+    })
+    await vi.advanceTimersByTimeAsync(20_000)
+    expect(fini).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(fini).toHaveBeenCalled()
+    expect(await attente).toBeUndefined()
+    vi.useRealTimers()
+  })
+
   it.each([
     ['absent', () => new Response('', { status: 404 })],
     ['remplacé par une page', () => new Response('<!doctype html>')],

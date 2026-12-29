@@ -26,6 +26,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.3.0
 
+### Applicatif
+
+#### Bugs corrigés
+
+- Zone : sur un réseau lent, une grosse zone finit de s’ouvrir au lieu d’être abandonnée à 45 secondes, et l’attente dit combien est déjà reçu (#1111).
+
 ## 1.3.0 — 29/12
 
 ### Applicatif

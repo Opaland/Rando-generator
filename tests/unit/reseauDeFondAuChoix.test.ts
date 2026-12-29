@@ -11,6 +11,8 @@ import { trancheZone, type DependancesZone } from '../../src/store/trancheZone.t
   ne partirait jamais, et le test le verrait.
 */
 const demandes: (string | null)[] = []
+/** Les zones dont le réseau a pu partir : leur extrait est lu, ou écarté. */
+const extraitsFinis: string[] = []
 const abandons: [number, string | null][] = []
 vi.mock('../../src/store/reseauDeFond.ts', () => ({
   chargerReseauDeFond: (zoneKey: string | null) => {
@@ -18,7 +20,10 @@ vi.mock('../../src/store/reseauDeFond.ts', () => ({
     return Promise.resolve()
   },
   // Le numéro rendu est la position de la demande : 1 pour la première.
-  demanderReseauDeFond: (zoneKey: string) => demandes.push(zoneKey),
+  demanderReseauDeFond: (zoneKey: string, apres: Promise<void>) => {
+    void apres.then(() => extraitsFinis.push(zoneKey))
+    return demandes.push(zoneKey)
+  },
   abandonnerLeReseauDe: (demande: number, affichee: string | null) => {
     abandons.push([demande, affichee])
     return Promise.resolve()
@@ -68,6 +73,7 @@ describe('le réseau de fond au choix d’une zone (#700)', () => {
   beforeEach(() => {
     demandes.length = 0
     abandons.length = 0
+    extraitsFinis.length = 0
     overpass.echoue = false
     overpass.differe = false
     overpass.enAttente.length = 0
@@ -78,6 +84,24 @@ describe('le réseau de fond au choix d’une zone (#700)', () => {
     void actions.loadZone('isere')
     await unTour()
     expect(demandes).toEqual(['isere'])
+    await vi.waitFor(() => {
+      expect(extraitsFinis).toEqual(['isere'])
+    })
+  })
+
+  it('passe derrière l’extrait de la zone, qui a tout le débit (#1111)', async () => {
+    let rendre: (r: Response) => void = () => {}
+    vi.stubGlobal('fetch', () => new Promise<Response>((r) => (rendre = r)))
+    const actions = tranche(null)
+    void actions.loadZone('isere')
+    await unTour()
+    expect(demandes).toEqual(['isere'])
+    expect(extraitsFinis).toEqual([])
+    rendre(new Response('', { status: 404 }))
+    await vi.waitFor(() => {
+      expect(extraitsFinis).toEqual(['isere'])
+    })
+    vi.unstubAllGlobals()
   })
 
   it('revient à la zone affichée quand on annule le chargement', async () => {

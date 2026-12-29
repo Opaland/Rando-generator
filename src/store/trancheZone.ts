@@ -169,6 +169,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
     query: string,
     force: boolean,
     differerSiVide = false,
+    extraitLu: () => void = () => undefined,
   ): Promise<number | null> {
     // Rend le nombre trouvé, `null` si annulé ou en panne sans copie (#591).
     // `differerSiVide` : vide, la zone qu'on va remplacer n'est ni affichée
@@ -201,6 +202,9 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       zoneLoadStage: !force && aUnExtrait(zoneKey) ? 'extrait' : 'requesting',
       zoneLoadBytes: 0,
     })
+    const montrerLesOctets = (octets: number) => {
+      if (isCurrent()) deps.set({ zoneLoadBytes: octets })
+    }
     const attente = { relance: false }
     const differer = (n: number) => (attente.relance = differerSiVide && n === 0)
     try {
@@ -220,9 +224,10 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       const now = new Date().toISOString()
       // « Actualiser » va toujours à la source (#915).
       if (!force) {
-        cached = await copieOuExtrait(zoneKey, cached, now, deps.baseOuverte)
+        cached = await copieOuExtrait(zoneKey, cached, now, deps.baseOuverte, montrerLesOctets)
         if (!isCurrent()) return null
       }
+      extraitLu()
       if (cached && !force && zoneUtilisable(cached, now)) {
         if (differer(cached.itineraries.length)) return 0
         deps.setItineraries(
@@ -260,9 +265,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
               })
             }
           },
-          onProgress: (octets) => {
-            if (isCurrent()) deps.set({ zoneLoadBytes: octets })
-          },
+          onProgress: montrerLesOctets,
         })
         if (!isCurrent()) return null
         deps.set({ zoneLoadStage: 'processing' })
@@ -349,6 +352,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
         deps.set({ zoneError: message })
       }
     } finally {
+      extraitLu() // aussi quand on est parti avant : sans effet la seconde fois
       // Quoi qu'il arrive, l'interface ne reste jamais bloquée en chargement —
       // sauf si un chargement plus récent (ou une annulation) a pris le relais.
       if (isCurrent() && !attente.relance && deps.etat().zoneLoading) {
@@ -397,11 +401,15 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
     async loadZone(zoneId, options = {}) {
       const zone = ZONES.find((z) => z.id === zoneId)
       if (!zone) return
-      const demande = demanderReseauDeFond(zoneId) // sans attendre Overpass (#700, #717)
+      // Après l'extrait (#1111), mais sans attendre Overpass (#700, #717).
+      let extraitLu = () => {}
+      const extrait = new Promise<void>((lu) => (extraitLu = lu))
+      const demande = demanderReseauDeFond(zoneId, extrait)
       // La carte s'y rend sans attendre Overpass (#774). Pas pour un simple
       // rafraîchissement de la zone affichée.
       if (zoneId !== deps.etat().zoneKey) deps.set({ zoneDemandee: zoneId })
-      await loadFromOverpass(zoneId, zone.label, buildZoneQuery(zoneId), options.force ?? false)
+      const force = options.force ?? false
+      await loadFromOverpass(zoneId, zone.label, buildZoneQuery(zoneId), force, false, extraitLu)
       // Pas si un chargement plus récent est en route : sa demande est la sienne.
       if (!deps.etat().zoneLoading) deps.set({ zoneDemandee: null })
       void abandonnerLeReseauDe(demande, deps.etat().zoneKey)
