@@ -1,8 +1,12 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { relireLExtrait } from '../../src/core/extraitDeZone.ts'
 import { candidatDeGr } from '../../src/core/faitsDeGr.ts'
+import { candidatDeZone } from '../../src/core/faitsDeZone.ts'
 import { itineraryCoords } from '../../src/core/mapdata.ts'
-import { buildRelationQuery, fetchOverpass, parseOverpassResponse } from '../../src/core/overpass.ts'
+import { buildRelationQuery, fetchOverpass, parseOverpassResponse, ZONES } from '../../src/core/overpass.ts'
 import { buildPoiQuery } from '../../src/core/poi.ts'
-import { CONSIGNE_GR } from '../../src/core/redactionClaude.ts'
+import { CONSIGNE_GR, CONSIGNE_ZONE } from '../../src/core/redactionClaude.ts'
 import type { Candidat } from '../../src/core/textesDeNuit.ts'
 
 /**
@@ -85,6 +89,26 @@ async function candidatsDesGr(): Promise<Candidat[]> {
   return candidats
 }
 
+/**
+ * Les zones présentées (#797, décision de Cédric du 29/12) : toutes celles qui
+ * ont un extrait publié avec le site, sans nouvelle requête Overpass. Le flux
+ * pose les extraits dans `EXTRAITS_DE_ZONE` ; une zone sans extrait garde le
+ * texte qu'elle a (`cles`).
+ */
+export function candidatsDesZones(dossier = process.env.EXTRAITS_DE_ZONE): Promise<Candidat[]> {
+  if (!dossier) {
+    console.warn('::warning::EXTRAITS_DE_ZONE absent : aucune zone à présenter.')
+    return Promise.resolve([])
+  }
+  const candidats: Candidat[] = []
+  for (const { id } of ZONES) {
+    const chemin = join(dossier, `${id}.json`)
+    const zone = existsSync(chemin) ? relireLExtrait(readFileSync(chemin, 'utf8'), id) : null
+    if (zone) candidats.push(candidatDeZone(id, zone.itineraries))
+  }
+  return Promise.resolve(candidats)
+}
+
 export const REGISTRE: readonly FonctionDeTexte[] = [
   {
     nom: 'gr-etapes',
@@ -92,5 +116,12 @@ export const REGISTRE: readonly FonctionDeTexte[] = [
     consigne: CONSIGNE_GR,
     candidats: candidatsDesGr,
     cles: GR_RACONTES.map(String),
+  },
+  {
+    nom: 'zones',
+    version: 1,
+    consigne: CONSIGNE_ZONE,
+    candidats: () => candidatsDesZones(),
+    cles: ZONES.map((z) => z.id),
   },
 ]

@@ -2,17 +2,12 @@ import { contenuLegende } from '../core/legende.ts'
 import { comptesMasques } from '../core/lisibilite.ts'
 import { useAppStore } from '../store/appStore.ts'
 import {
-  NETWORK_COLORS,
-  NETWORK_EXPLANATIONS,
-  NETWORK_LABELS,
-  NETWORK_TIRETS,
-} from '../lib/networkDisplay.ts'
-import {
   TERRAIN_COLORS,
   TERRAIN_LABELS,
   TERRAIN_TIRETS,
 } from '../lib/revetementDisplay.ts'
 import { LegendeDuFond } from './LegendeDuFond.tsx'
+import { ReseauxDeLaLegende } from './ReseauxDeLaLegende.tsx'
 import { ReseauxMasques } from './ReseauxMasques.tsx'
 import { useReseauDeFond } from '../store/reseauDeFond.ts'
 import { useReseauxVisibles } from '../store/reseauxVisibles.ts'
@@ -58,31 +53,7 @@ export function MapLegend() {
 
   return (
     <div className={styles.legend} data-testid="map-legend">
-      {contenu.reseaux.length > 0 && (
-        <ul className={styles.networks}>
-          {contenu.reseaux.map((network) => (
-            <li
-              key={network}
-              className={styles.item}
-              // Une explication au survol : elle ne prend pas de place sur une
-              // carte déjà chargée, et se trouve là où la question se pose
-              // (issue #145). La version longue est dans « À propos ».
-              title={NETWORK_EXPLANATIONS[network]}
-              data-reseau={network}
-            >
-              <span
-                className={styles.swatch}
-                style={{
-                  background: NETWORK_TIRETS.includes(network)
-                    ? `repeating-linear-gradient(90deg, ${NETWORK_COLORS[network]} 0 4px, transparent 4px 8px)`
-                    : NETWORK_COLORS[network],
-                }}
-              />
-              {NETWORK_LABELS[network]}
-            </li>
-          ))}
-        </ul>
-      )}
+      {contenu.reseaux.length > 0 && <ReseauxDeLaLegende reseaux={contenu.reseaux} />}
       {contenu.terrains.length > 0 && (
         /*
           Le terrain, nommé seulement quand la bande est là.

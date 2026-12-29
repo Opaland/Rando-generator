@@ -24,16 +24,20 @@ describe('empriseACadrer', () => {
     expect(empriseACadrer('isere')).toEqual(EMPRISES_DE_ZONE.isere)
   })
 
-  it('a une emprise pour chaque zone prédéfinie sauf la Nouvelle-Calédonie, et aucune en trop', () => {
+  it('a une emprise pour chaque zone prédéfinie sauf la Nouvelle-Calédonie et la Guyane, et aucune en trop', () => {
     expect(Object.keys(EMPRISES_DE_ZONE).sort()).toEqual(
       ZONES.map((z) => z.id)
-        .filter((id) => id !== 'nouvelle-caledonie')
+        .filter((id) => id !== 'nouvelle-caledonie' && id !== 'guyane')
         .sort(),
     )
   })
 
   it('cadre la Nouvelle-Calédonie sur ses itinéraires : sa limite va des Chesterfield à Matthew–Hunter', () => {
     expect(empriseACadrer('nouvelle-caledonie')).toBeNull()
+  })
+
+  it('cadre la Guyane sur ses itinéraires : presque toute sa surface est une forêt sans sentier (#1116)', () => {
+    expect(empriseACadrer('guyane')).toBeNull()
   })
 
   it('chaque emprise est une boîte non vide, plus petite qu’un département de 300 km', () => {

@@ -314,9 +314,9 @@ describe('jeuPdiprPour', () => {
   */
   it.each([
     ['isere', "Département de l’Isère"],
-    ['ain', "Département de l’Ain"],
+    ['ain', "Département de l’Ain - 05/02/2026"],
     ['rhone', 'Département du Rhône'],
-    ['puy-de-dome', 'Département du Puy-de-Dôme (CD63-2026)'],
+    ['puy-de-dome', 'Département du Puy-de-Dôme (CD63-2026) - 22/06/2026'],
   ])('crédite le Département avec le jeu de « %s »', (zone, qui) => {
     expect(jeuPdiprPour(zone)?.credit.qui).toBe(qui)
   })
@@ -329,7 +329,7 @@ describe('jeuPdiprPour', () => {
   */
   it('désigne le jeu de la Haute-Savoie pour la zone Haute-Savoie', () => {
     expect(jeuPdiprPour('haute-savoie')?.fichier).toBe('data/pdipr-haute-savoie.json')
-    expect(jeuPdiprPour('haute-savoie')?.credit.qui).toBe('Département de la Haute-Savoie')
+    expect(jeuPdiprPour('haute-savoie')?.credit.qui).toBe('Département de la Haute-Savoie - 18/03/2024')
   })
 
   it('garde dans l’emprise de la Haute-Savoie les quatre points extrêmes du jeu', () => {
@@ -359,7 +359,7 @@ describe('jeuPdiprPour', () => {
   */
   it('désigne le jeu de la Savoie pour la zone Savoie', () => {
     expect(jeuPdiprPour('savoie')?.fichier).toBe('data/pdipr-savoie.json')
-    expect(jeuPdiprPour('savoie')?.credit.qui).toBe('Département de la Savoie')
+    expect(jeuPdiprPour('savoie')?.credit.qui).toBe('Département de la Savoie - 26/01/2022')
   })
 
   it('garde dans l’emprise de la Savoie les quatre points extrêmes du jeu', () => {
@@ -388,7 +388,7 @@ describe('jeuPdiprPour', () => {
   */
   it('désigne le jeu de l’Allier pour la zone Allier', () => {
     expect(jeuPdiprPour('allier')?.fichier).toBe('data/pdipr-allier.json')
-    expect(jeuPdiprPour('allier')?.credit.qui).toBe('Département de l’Allier (2020)')
+    expect(jeuPdiprPour('allier')?.credit.qui).toBe('Département de l’Allier (2020) - 26/03/2020')
   })
 
   it('garde dans l’emprise de l’Allier les quatre points extrêmes du jeu', () => {
@@ -444,7 +444,7 @@ describe('jeuPdiprPour', () => {
   */
   it('désigne le jeu du Gers pour la zone Gers', () => {
     expect(jeuPdiprPour('gers')?.fichier).toBe('data/pdipr-gers.json')
-    expect(jeuPdiprPour('gers')?.credit.qui).toBe('Département du Gers')
+    expect(jeuPdiprPour('gers')?.credit.qui).toBe('Département du Gers - 20/05/2026')
   })
 
   it('garde dans l’emprise du Gers les quatre points extrêmes du jeu', () => {
@@ -472,7 +472,7 @@ describe('jeuPdiprPour', () => {
   */
   it('désigne le jeu du Loiret pour la zone Loiret', () => {
     expect(jeuPdiprPour('loiret')?.fichier).toBe('data/pdipr-loiret.json')
-    expect(jeuPdiprPour('loiret')?.credit.qui).toBe('Département du Loiret')
+    expect(jeuPdiprPour('loiret')?.credit.qui).toBe('Département du Loiret - 13/11/2024')
   })
 
   it('garde dans l’emprise du Loiret les quatre points extrêmes du jeu', () => {
@@ -503,7 +503,7 @@ describe('jeuPdiprPour', () => {
       'data/pdipr-alpes-de-haute-provence.json',
     )
     expect(jeuPdiprPour('alpes-de-haute-provence')?.credit.qui).toBe(
-      'Département des Alpes-de-Haute-Provence',
+      'Département des Alpes-de-Haute-Provence - 15/02/2021',
     )
   })
 
@@ -533,7 +533,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu du Doubs pour sa zone, en ODbL', () => {
     const jeu = jeuPdiprPour('doubs')
     expect(jeu?.fichier).toBe('data/pdipr-doubs.json')
-    expect(jeu?.credit.qui).toBe('Département du Doubs')
+    expect(jeu?.credit.qui).toBe('Département du Doubs - 14/06/2022')
     expect(jeu?.credit.licence).toBe('ODbL')
   })
 
@@ -562,7 +562,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu de l’Eure-et-Loir pour sa zone', () => {
     const jeu = jeuPdiprPour('eure-et-loir')
     expect(jeu?.fichier).toBe('data/pdipr-eure-et-loir.json')
-    expect(jeu?.credit.qui).toBe('Département d’Eure-et-Loir')
+    expect(jeu?.credit.qui).toBe('Département d’Eure-et-Loir - 01/12/2026')
     expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
   })
 
@@ -591,7 +591,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu des Hauts-de-Seine pour leur zone', () => {
     const jeu = jeuPdiprPour('hauts-de-seine')
     expect(jeu?.fichier).toBe('data/pdipr-hauts-de-seine.json')
-    expect(jeu?.credit.qui).toBe('Département des Hauts-de-Seine')
+    expect(jeu?.credit.qui).toBe('Département des Hauts-de-Seine - 09/12/2019')
     expect(jeu?.credit.licence).toBe('Licence Ouverte 1.0')
   })
 
@@ -620,7 +620,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu du Gard pour sa zone', () => {
     const jeu = jeuPdiprPour('gard')
     expect(jeu?.fichier).toBe('data/pdipr-gard.json')
-    expect(jeu?.credit.qui).toBe('Département du Gard')
+    expect(jeu?.credit.qui).toBe('Département du Gard - 31/12/2025')
     expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
   })
 
@@ -649,7 +649,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu de la Dordogne pour sa zone', () => {
     const jeu = jeuPdiprPour('dordogne')
     expect(jeu?.fichier).toBe('data/pdipr-dordogne.json')
-    expect(jeu?.credit.qui).toBe('Département de la Dordogne')
+    expect(jeu?.credit.qui).toBe('Département de la Dordogne - 17/06/2022')
     expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
   })
 
@@ -679,7 +679,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu des Côtes-d’Armor pour leur zone', () => {
     const jeu = jeuPdiprPour('cotes-d-armor')
     expect(jeu?.fichier).toBe('data/pdipr-cotes-d-armor.json')
-    expect(jeu?.credit.qui).toBe('Département des Côtes-d’Armor')
+    expect(jeu?.credit.qui).toBe('Département des Côtes-d’Armor - 01/12/2026')
     expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
   })
 
@@ -861,7 +861,7 @@ describe('jeuPdiprPour', () => {
   it('désigne le jeu du Pas-de-Calais pour sa zone', () => {
     const jeu = jeuPdiprPour('pas-de-calais')
     expect(jeu?.fichier).toBe('data/pdipr-pas-de-calais.json')
-    expect(jeu?.credit.qui).toBe('Département du Pas-de-Calais (copie 2021)')
+    expect(jeu?.credit.qui).toBe('Département du Pas-de-Calais (copie 2021) - 18/10/2021')
     expect(jeu?.credit.licence).toBe('Licence Ouverte 1.0')
   })
 

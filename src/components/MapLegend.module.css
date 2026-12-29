@@ -41,10 +41,51 @@
   display: flex;
 }
 
+/*
+  Les réseaux, et leur définition au toucher (#763). Le résumé fait 44 px au
+  doigt (`src/index.css`) : il prend la marge du cadre au lieu de s'y ajouter,
+  et déborde au-dessus dans les 8 px libres jusqu'au bord de la carte. La
+  légende garde ainsi sa hauteur d'avant : 9 px de plus suffisaient, à
+  320 × 568, à recouvrir la boucle de la démonstration.
+*/
+.legend .reseaux > summary {
+  margin: calc(-1 * var(--pas-2)) 0 calc(-1 * var(--pas-1));
+  padding: var(--pas-2) 0 var(--pas-1);
+}
+
+@media (pointer: coarse) {
+  .legend .reseaux > summary {
+    margin: calc(-2 * var(--pas-2)) 0 calc(-1 * var(--pas-2));
+    padding: calc(2 * var(--pas-2)) 0 var(--pas-2);
+  }
+
+  /* Deux cibles qui se suivent ne se recouvrent pas. */
+  .reseaux + .masques {
+    margin-top: var(--pas-1);
+  }
+}
+
+.reseaux .networks {
+  min-width: 0;
+}
+
+/*
+  Dépliées, les définitions défilent plutôt que de couvrir la carte, et ne
+  l'élargissent pas au bureau. Le quart de l'écran est tranché au jugement
+  (§2) : la moitié aurait caché tout ce que la feuille laisse voir au
+  téléphone.
+*/
+.definitions {
+  max-width: 44ch;
+  max-height: 25vh;
+  margin-top: var(--pas-2);
+  overflow-y: auto;
+}
+
 /* Le filet ne sépare que s'il y a quelque chose au-dessus. Une légende
    réduite aux seuls états — des traces importées, aucune zone chargée —
    commençait par un trait suspendu. */
-.networks + .states {
+.reseaux + .states {
   border-top: 1px solid var(--gris-vert-clair);
   padding-top: var(--pas-1);
 }

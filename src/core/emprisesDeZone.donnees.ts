@@ -77,9 +77,20 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'cotes-d-armor': [-3.6659, 48.0324, -1.9091, 49.1133],
   // relation 102430
   'finistere': [-5.144, 47.7013, -3.3867, 48.7572],
+  // relation 7394
+  'pas-de-calais': [1.5556, 50.0199, 3.1882, 51.0088],
   // relation 7432
   'loire-atlantique': [-2.6282, 46.8603, -0.9467, 47.8359],
   // relation 7409
   'maine-et-loire': [-1.3542, 46.9689, 0.2344, 47.8097],
-  'pas-de-calais': [1.5556, 50.0199, 3.1882, 51.0088],
+  // relation 76910
+  'corse': [8.5347, 41.3332, 9.56, 43.0277],
+  // relation 2562137
+  'guadeloupe': [-61.8098, 15.832, -61.0013, 16.5145],
+  // relation 2473088
+  'martinique': [-61.229, 14.3887, -60.8097, 14.8787],
+  // relation 2470060
+  'la-reunion': [55.2164, -21.3897, 55.8367, -20.8717],
+  // relation 1363069
+  'mayotte': [45.0182, -13.021, 45.3, -12.6365],
 }

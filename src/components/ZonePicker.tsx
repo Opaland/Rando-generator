@@ -6,6 +6,7 @@ import { garderLeFocusDuChoixDeZone } from '../lib/focusSuivant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useResteADefiler } from '../lib/useResteADefiler.ts'
 import { useAppStore } from '../store/appStore.ts'
+import { PresentationDeZone } from './PresentationDeZone.tsx'
 import { GROUPES } from './zoneGroupes.ts'
 import { Avis } from './Avis.tsx'
 import { AvisDuMessage } from './AvisDuMessage.tsx'
@@ -422,6 +423,7 @@ export function ZonePicker() {
           </button>
         </p>
       )}
+      {!zoneLoading && <PresentationDeZone />}
     </section>
 
   )

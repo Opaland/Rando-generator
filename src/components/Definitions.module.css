@@ -1,0 +1,19 @@
+.definitions {
+  display: grid;
+  gap: var(--pas-2);
+  margin: 0;
+  font-size: var(--texte-mention);
+  color: var(--encre);
+}
+
+/* Le mot et son sens sur la même ligne : en colonne, chaque entrée en
+   prendrait une de plus. */
+.definitions dt,
+.definitions dd {
+  display: inline;
+  margin: 0;
+}
+
+.definitions dt {
+  font-weight: 600;
+}

@@ -128,6 +128,14 @@ export const PROVINCE_NORD: Credit = {
   lien: 'https://data.gouv.nc/explore/dataset/gr-province-nord/',
 }
 
+/*
+  La date dans le `qui` des Départements (#1057) : la Licence Ouverte demande
+  celle « de dernière mise à jour » de l'information réutilisée. C'est la date
+  de la donnée publiée par le producteur, relevée le 29/12, jamais postérieure
+  à notre extraction. Les Départements sans date, et pourquoi :
+  `tests/unit/datesDesCredits.test.ts`.
+*/
+
 /**
  * Le réseau balisé de l'Isère (PDIPR, #87), versé par le Département.
  *
@@ -155,7 +163,7 @@ export const DEPARTEMENT_ISERE: Credit = {
  */
 export const DEPARTEMENT_AIN: Credit = {
   quoi: 'Réseau balisé',
-  qui: "Département de l’Ain",
+  qui: "Département de l’Ain - 05/02/2026",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/pdipr-itineraire',
 }
@@ -180,13 +188,11 @@ export const DEPARTEMENT_RHONE: Credit = {
  * l'Ain. La fiche de métadonnées impose la mention « CD63-2026 » : elle est
  * dans le nom, pour paraître partout où le crédit paraît. « Licence Ouverte »
  * sans numéro sur la fiche, qui renvoie au texte Etalab de 2011 : la 1.0.
- * Cette version demande aussi la date de dernière mise à jour ; la licence
- * admet d'y satisfaire par un lien vers l'information, et c'est ce que fait
- * le lien data.gouv.fr ci-dessous (Cédric, 19/11).
+ * La date est celle de la dernière révision, sur la fiche du CRAIG (#1057).
  */
 export const DEPARTEMENT_PUY_DE_DOME: Credit = {
   quoi: 'Réseau balisé',
-  qui: 'Département du Puy-de-Dôme (CD63-2026)',
+  qui: 'Département du Puy-de-Dôme (CD63-2026) - 22/06/2026',
   licence: 'Licence Ouverte 1.0',
   lien: 'https://www.data.gouv.fr/datasets/plan-departemental-des-itineraires-de-promenades-et-de-randonnees-pdipr-departement-du-puy-de-dome-2026',
 }
@@ -200,7 +206,7 @@ export const DEPARTEMENT_PUY_DE_DOME: Credit = {
  */
 export const DEPARTEMENT_HAUTE_SAVOIE: Credit = {
   quoi: 'Réseau balisé',
-  qui: 'Département de la Haute-Savoie',
+  qui: 'Département de la Haute-Savoie - 18/03/2024',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/itineraires-pdipr-sentiers-de-randonnee-de-la-haute-savoie-2023-2',
 }
@@ -214,7 +220,7 @@ export const DEPARTEMENT_HAUTE_SAVOIE: Credit = {
  */
 export const DEPARTEMENT_SAVOIE: Credit = {
   quoi: 'Réseau balisé',
-  qui: 'Département de la Savoie',
+  qui: 'Département de la Savoie - 26/01/2022',
   licence: 'Licence Ouverte 1.0',
   lien: 'https://www.data.gouv.fr/datasets/pdipr73-plan-departemental-des-itineraires-de-promenade-et-de-randonnee',
 }
@@ -229,7 +235,7 @@ export const DEPARTEMENT_SAVOIE: Credit = {
  */
 export const DEPARTEMENT_ALLIER: Credit = {
   quoi: 'Réseau balisé',
-  qui: 'Département de l’Allier (2020)',
+  qui: 'Département de l’Allier (2020) - 26/03/2020',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/plan-departemental-des-itineraires-de-promenades-et-de-randonnees-du-departement-de-lallier',
 }
@@ -253,7 +259,7 @@ export const DEPARTEMENT_HAUTE_GARONNE: Credit = {
  */
 export const DEPARTEMENT_GERS: Credit = {
   quoi: 'Réseau balisé',
-  qui: 'Département du Gers',
+  qui: 'Département du Gers - 20/05/2026',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://data.gers.fr/explore/dataset/itineraires-de-randonnee-inscrits-au-plan-departemental-des-itineraires-de-prome/',
 }
@@ -264,7 +270,7 @@ export const DEPARTEMENT_GERS: Credit = {
  */
 export const DEPARTEMENT_LOIRET: Credit = {
   quoi: 'Réseau balisé',
-  qui: 'Département du Loiret',
+  qui: 'Département du Loiret - 13/11/2024',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/itineraires-de-petites-randonnees-du-pdipr-departement-du-loiret-1',
 }
@@ -276,7 +282,7 @@ export const DEPARTEMENT_LOIRET: Credit = {
  */
 export const DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE: Credit = {
   quoi: 'Parcours balisés',
-  qui: 'Département des Alpes-de-Haute-Provence',
+  qui: 'Département des Alpes-de-Haute-Provence - 15/02/2021',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/selection-parcours-randonnee-plan-departemental-des-itineraires-promenade-et-randonnee',
 }
@@ -289,7 +295,7 @@ export const DEPARTEMENT_ALPES_DE_HAUTE_PROVENCE: Credit = {
  */
 export const DEPARTEMENT_DOUBS: Credit = {
   quoi: 'Sentiers inscrits',
-  qui: 'Département du Doubs',
+  qui: 'Département du Doubs - 14/06/2022',
   licence: 'ODbL',
   lien: 'https://opendata.doubs.fr/explore/dataset/sentiers-pdipr/',
 }
@@ -301,7 +307,7 @@ export const DEPARTEMENT_DOUBS: Credit = {
  */
 export const DEPARTEMENT_EURE_ET_LOIR: Credit = {
   quoi: 'Chemins inscrits',
-  qui: 'Département d’Eure-et-Loir',
+  qui: 'Département d’Eure-et-Loir - 01/12/2026',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://data.eurelien.fr/explore/dataset/pdipr/',
 }
@@ -314,7 +320,7 @@ export const DEPARTEMENT_EURE_ET_LOIR: Credit = {
 export const DEPARTEMENT_HAUTS_DE_SEINE: Credit = {
   // Pas « Réseau balisé » : la fiche ne parle jamais de balisage.
   quoi: 'Itinéraires inscrits',
-  qui: 'Département des Hauts-de-Seine',
+  qui: 'Département des Hauts-de-Seine - 09/12/2019',
   licence: 'Licence Ouverte 1.0',
   lien: 'https://opendata.hauts-de-seine.fr/explore/dataset/plan-departemental-des-itineraires-de-promenade-et-de-randonnee-pdipr/',
 }
@@ -326,7 +332,7 @@ export const DEPARTEMENT_HAUTS_DE_SEINE: Credit = {
  */
 export const DEPARTEMENT_GARD: Credit = {
   quoi: 'Réseau balisé',
-  qui: 'Département du Gard',
+  qui: 'Département du Gard - 31/12/2025',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/pdipr-chemin-de-petite-randonnee-pr',
 }
@@ -339,7 +345,7 @@ export const DEPARTEMENT_GARD: Credit = {
 export const DEPARTEMENT_DORDOGNE: Credit = {
   // Boucles et liaisons : les deux jeux de la fiche sont dessinés (#883).
   quoi: 'Boucles et liaisons inscrites',
-  qui: 'Département de la Dordogne',
+  qui: 'Département de la Dordogne - 17/06/2022',
   licence: 'Licence Ouverte 2.0',
   lien: 'https://www.data.gouv.fr/datasets/boucles-de-randonnee-inscrites-au-plan-departemental-des-itineraires-de-petite-randonnee-du-departement-de-la-dordogne',
 }
@@ -353,7 +359,7 @@ export const DEPARTEMENT_DORDOGNE: Credit = {
 export const DEPARTEMENT_COTES_D_ARMOR: Credit = {
   // Le titre du jeu dit « inscrits », sa description ne parle pas de balisage.
   quoi: 'Itinéraires inscrits',
-  qui: "Département des Côtes-d’Armor",
+  qui: "Département des Côtes-d’Armor - 01/12/2026",
   licence: 'Licence Ouverte 2.0',
   lien: 'https://datarmor.cotesdarmor.fr/datasets/itineraires-de-randonnee-inscrits-au-pdipr-du-departement-des-cotes-darmor',
 }
@@ -586,7 +592,7 @@ export function creditDesTracesPeints(peints: readonly Itinerary[]): string | nu
  */
 export const DEPARTEMENT_PAS_DE_CALAIS: Credit = {
   quoi: 'Itinéraires inscrits',
-  qui: 'Département du Pas-de-Calais (copie 2021)',
+  qui: 'Département du Pas-de-Calais (copie 2021) - 18/10/2021',
   licence: 'Licence Ouverte 1.0',
   lien: 'https://www.data.gouv.fr/datasets/616d8beeb2c0d299aa11e606',
 }

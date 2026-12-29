@@ -8,6 +8,7 @@ import {
 } from '../core/parcoursEnTroncons.ts'
 import type { Itinerary, LonLat, Network } from '../core/types.ts'
 import { displayName, nomComplet } from '../lib/format.ts'
+import { ExplicationDesSignes } from './ExplicationDesSignes.tsx'
 import { LigneDItineraire } from './LigneDItineraire.tsx'
 import { LienAide } from './LienAide.tsx'
 import { EtatVide } from './EtatVide.tsx'
@@ -352,6 +353,17 @@ export function ItineraryList() {
           <p>{conseilDeListeVide(criteresAElargir(itineraries, criteres))}</p>
         </EtatVide>
       )}
+
+      <ExplicationDesSignes
+        seuilBoucle={seuilBoucle}
+        lignes={rows.map((itin) => ({
+          itin,
+          facts: factsById.get(itin.osmRelationId),
+          eau: detoursById.get(itin.osmRelationId)?.water,
+          troue: trouesById.get(itin.osmRelationId) === true,
+          pct: resultById.get(itin.osmRelationId)?.pct ?? 0,
+        }))}
+      />
 
       <ul className={styles.list} data-testid="itinerary-list">
         {lignes.map((l) =>

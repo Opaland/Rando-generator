@@ -115,8 +115,8 @@ async function tabJusqua(
   page: import('@playwright/test').Page,
   repere: { testId?: string; texte?: string; dans?: string },
   // 100 depuis #760 : « Trouver une sortie » est déplié avant la liste, et ses
-  // commandes se traversent. Un garde-fou contre la boucle, pas un seuil.
-  maximum = 100,
+  // commandes se traversent ; 120 depuis les six zones de #1116. Un garde-fou contre la boucle, pas un seuil.
+  maximum = 120,
 ): Promise<number> {
   for (let coups = 1; coups <= maximum; coups += 1) {
     await page.keyboard.press('Tab')

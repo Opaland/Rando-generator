@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.4.0'
+export const VERSION = '1.5.0'
 
 export const NOUVEAUTES = [
-  '« Trouver une sortie » est ouvert dans Progression, avec ses propositions et ses filtres au-dessus de la liste.',
-  'Un « ? » à côté des réseaux, de Sauvegarde et de Claude mène à l’explication, et « À propos » a un sommaire.',
-  'Une erreur, une attente ou une réussite se reconnaît à son signe et à son premier mot en gras.',
+  'La Corse, la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte se choisissent comme zones.',
+  'Les sigles de la légende et les signes de la liste s’expliquent quand on les touche.',
+  'Un balisage effacé ? La fiche donne votre position à copier dans le signalement.',
 ] as const

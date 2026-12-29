@@ -28,7 +28,11 @@ import { ZONES } from '../src/core/overpass.ts'
 // grande traversée qui déborde la collectivité : les cadrer ne reproduit pas
 // le défaut de #578. Piste écartée : une boîte de la Grande Terre écrite à la
 // main — elle ne viendrait d'aucune limite OSM et vieillirait sans le dire.
-const SANS_EMPRISE = new Set(['nouvelle-caledonie'])
+//
+// La Guyane (#1116), même raison : 520 km de diagonale, presque toute en forêt
+// sans sentier ; ses dix-sept itinéraires tiennent dans le nord-est (mesuré le
+// 29/12), et aucun ne sort du territoire.
+const SANS_EMPRISE = new Set(['nouvelle-caledonie', 'guyane'])
 
 const SORTIE = new URL('../src/core/emprisesDeZone.donnees.ts', import.meta.url)
 const AGENT = 'Sentiers/1.0 (generation des emprises de zone)'

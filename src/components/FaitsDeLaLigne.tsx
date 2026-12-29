@@ -1,12 +1,12 @@
 import {
   effortEstime,
   libelleEffort,
-  LIBELLE_REGLE_ESTIMATION,
   type ItineraryFacts,
 } from '../core/discovery.ts'
 import { estUnReseauDeSentiers, LIBELLE_RESEAU_DE_SENTIERS } from '../core/network.ts'
 import type { Itinerary } from '../core/types.ts'
 import { formatDenivele, formatDuration } from '../lib/format.ts'
+import { DETOUR_EAU, DUREE_ANNONCEE, DUREE_ESTIMEE } from '../lib/signesDeLaListe.ts'
 import styles from './ItineraryList.module.css'
 
 /** « 320 m » ou « 1,2 km » — la précision au mètre n'aide personne ici. */
@@ -42,13 +42,7 @@ export function FaitsDeLaLigne({
   if (!facts) return null
   return (
     <span className={styles.rowFacts}>
-      <span
-        title={
-          facts.minutesSource === 'estimated'
-            ? `Durée estimée : ${LIBELLE_REGLE_ESTIMATION}`
-            : 'Durée annoncée par la source'
-        }
-      >
+      <span title={facts.minutesSource === 'estimated' ? DUREE_ESTIMEE : DUREE_ANNONCEE}>
         {facts.minutesSource === 'estimated' ? '≈ ' : ''}
         {formatDuration(facts.minutes)}
       </span>
@@ -65,7 +59,7 @@ export function FaitsDeLaLigne({
         fiche.
       */}
       {eau !== null && eau !== undefined && (
-        <span title="Détour aller-retour depuis le tracé, à vol d’oiseau">
+        <span title={DETOUR_EAU}>
           {' · '}eau à {formatDetourCourt(eau)}
         </span>
       )}
