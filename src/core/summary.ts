@@ -1,6 +1,7 @@
 import { displayName } from '../lib/format.ts'
 import type { AggregateStats } from './matching.ts'
 import { DEFAULT_COMPLETION_PCT, isCompleted } from './milestones.ts'
+import { palmares } from './palmares.ts'
 import type { CompletionResult, Itinerary, Track } from './types.ts'
 import { attributionDe, type GpxAttribution } from './gpxExport.ts'
 import { sourcesDe } from './attributionDuTrace.ts'
@@ -14,9 +15,6 @@ import { instantDe, jourLocal } from './valeurLue.ts'
  * ne contienne rien d'autre que ce que l'utilisateur voit à l'écran — et
  * surtout : pas une seule coordonnée de ses traces.
  */
-
-/** Au-delà, l'image devient un tableau qu'on ne lit plus. */
-const TOP_MAX = 5
 
 interface SummaryLine {
   name: string
@@ -103,16 +101,11 @@ export function buildSummary(input: SummaryInput): Summary {
     itineraries.map((i) => [i.osmRelationId, displayName(i)]),
   )
 
-  const top = results
-    // Un itinéraire jamais foulé n'a rien à faire dans un bilan de sortie.
-    .filter((r) => r.pct > 0 && nameById.has(r.itineraryId))
-    .sort((a, b) => b.pct - a.pct || b.doneMeters - a.doneMeters)
-    .slice(0, TOP_MAX)
-    .map((r) => ({
-      name: nameById.get(r.itineraryId) ?? '',
-      pct: r.pct,
-      completed: isCompleted(r.pct, completionPct),
-    }))
+  const top = palmares(results, itineraries).map((r) => ({
+    name: nameById.get(r.itineraryId) ?? '',
+    pct: r.pct,
+    completed: isCompleted(r.pct, completionPct),
+  }))
 
   const jours = tracks.map((t) => isoDay(t.date)).filter((j) => j !== null)
   jours.sort()

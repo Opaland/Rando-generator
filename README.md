@@ -314,7 +314,8 @@ par le CLI Playwright.
    Sélectionner un itinéraire dans la liste **zoome dessus** sur la carte.
    Un itinéraire parcouru à
    **95 % ou plus est « bouclé »** — par défaut : le seuil se règle à 90, 95
-   ou 100 %. Exiger 100 % punirait le randonneur pour
+   ou 100 %. Le compte des bouclés et le palmarès ne retiennent que les
+   itinéraires qui ont un nom ou un numéro (#911). Exiger 100 % punirait le randonneur pour
    des tronçons impraticables ou une géométrie OSM imparfaite ; le seuil est
    toujours annoncé, jamais présenté comme du 100 %. Les autres affichent ce
    qu'il reste avant le prochain jalon (25, 50, 75, 90, 100 %).
@@ -630,6 +631,7 @@ src/
 │  ├─ stages.ts    # découpage d'un long itinéraire en étapes régulières
 │  ├─ nextOuting.ts # « prochaine sortie » : plus long tronçon restant, pondéré
 │  ├─ milestones.ts # jalons 25/50/75/90/100 % et seuil « bouclé » (95 %)
+│  ├─ palmares.ts   # les plus avancés et le compte des bouclés, nommés seulement
 │  ├─ outing.ts    # ce qu'une sortie a fait avancer, ce jour-là
 │  ├─ summary.ts   # bilan partageable (totaux, itinéraires les plus avancés)
 │  ├─ connectivity.ts # état de connexion : navigateur + constat du worker

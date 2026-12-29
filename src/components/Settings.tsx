@@ -156,7 +156,8 @@ export function Settings() {
         </div>
         <p className={styles.hint}>
           À partir de quelle part parcourue un itinéraire est annoncé comme
-          bouclé. 95 % par défaut : exiger 100 % vous punirait pour un tronçon
+          bouclé. Seuls ceux qui ont un nom ou un numéro entrent dans le
+          compte et dans vos plus avancés. 95 % par défaut : exiger 100 % vous punirait pour un tronçon
           impraticable, une déviation de balisage ou une géométrie
           OpenStreetMap imparfaite — rien de tout cela ne dépend de vous. 100 %
           si vous voulez le compte exact. Le seuil retenu est affiché partout
