@@ -92,6 +92,20 @@ test('un tronçon fermé se dit sur la fiche, la carte et la proposition de sort
   await expect(page.getByTestId('detail-fermeture')).toHaveCount(0)
 })
 
+test('un objectif dit ce qui, dans le reste à marcher, est marqué fermé', async ({ page }) => {
+  await charger(page, pilatFerme())
+  const epingler = async (nom: RegExp) => {
+    await page.getByTestId('itinerary-list').getByRole('button', { name: nom }).first().click()
+    await page.getByTestId('itinerary-card-objectif').click()
+  }
+  await epingler(/Sentier des Crêtes/)
+  await epingler(/GR 7/)
+  const objectifs = page.getByTestId('objectifs-list')
+  const phrase = 'passe par un tronçon marqué fermé dans OpenStreetMap'
+  await expect(objectifs.getByRole('button').filter({ hasText: phrase })).toHaveCount(1)
+  await expect(objectifs.getByRole('button').filter({ hasText: 'd’un trait' }).filter({ hasNotText: phrase })).not.toHaveCount(0)
+})
+
 test('sans tronçon fermé, rien ne dit que la voie est libre', async ({ page }) => {
   await charger(page)
   await expect(page.getByTestId('next-outing')).toBeVisible()

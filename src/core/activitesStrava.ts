@@ -120,7 +120,10 @@ export function sportsDesActivites(csv: string): Map<string, string> {
     type inconnu, vide, langue non prévue — est gardé : une sortie de trop
     se supprime, une randonnée écartée à tort ne se voit pas ;
   - le ski de randonnée et les raquettes sont gardés : on y monte à pied,
-    souvent par les mêmes chemins. Le ski de fond aussi, faute de savoir.
+    souvent par les mêmes chemins. Le ski de fond aussi, faute de savoir ;
+  - le fauteuil est gardé : c'est ainsi qu'on fait le sentier quand on ne le
+    fait pas à pied. « Wheelchair » était écarté, « Fauteuil roulant » gardé
+    (#963) : la même sortie, selon la langue du compte.
 */
 const MOTS_D_UN_AUTRE_SPORT = [
   'ride', 'bike', 'cycling', 'cyclisme', 'vélo', 'velo', 'vtt', 'gravel',
@@ -129,7 +132,7 @@ const MOTS_D_UN_AUTRE_SPORT = [
   'aviron', 'rameur', 'sail', 'voile', 'surf', 'surfing', 'kitesurf',
   'kitesurfing', 'windsurf', 'windsurfing', 'paddling', 'paddle',
   'snowboard', 'skate', 'skateboard', 'skateboarding', 'roller',
-  'rollerski', 'golf', 'wheelchair',
+  'rollerski', 'golf',
 ]
 const SPORTS_ENTIERS = [
   'alpine ski', 'ski alpin', 'downhill skiing', 'ski de descente',

@@ -76,11 +76,14 @@ function banc(options: {
     demonstration: options.demonstration ?? false,
     tracks: options.tracks ?? [],
     zoneKey: options.zoneKey ?? null,
+    customItineraries: [] as Itinerary[],
+    parcoursDeclares: [] as ParcoursDeclare[],
   }
   const deps: DependancesDemonstration = {
     set: (partiel) => {
       ecrits.push(partiel)
       etat = {
+        ...etat,
         demonstration: partiel.demonstration ?? etat.demonstration,
         tracks: partiel.tracks ?? etat.tracks,
         zoneKey:

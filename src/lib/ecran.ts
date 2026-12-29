@@ -35,7 +35,7 @@ export const REQUETE_COMPACTE = `(max-width: ${String(LARGEUR_COMPACTE_MAX)}px)`
  */
 export const HAUTEUR_BASSE_MAX = 480
 
-const REQUETE_BASSE = `(max-height: ${String(HAUTEUR_BASSE_MAX)}px)`
+export const REQUETE_BASSE = `(max-height: ${String(HAUTEUR_BASSE_MAX)}px)`
 
 /**
  * L'état initial lit `matchMedia` plutôt que de supposer : un rendu qui

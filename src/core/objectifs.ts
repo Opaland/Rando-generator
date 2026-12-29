@@ -1,4 +1,5 @@
 import { chainWays } from './chainage.ts'
+import { groupesQuiSeTouchent } from './connected.ts'
 import { metresDe, partFaite, slicePolyline } from './sampling.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 import { STEP_METERS } from './types.ts'
@@ -26,6 +27,8 @@ export const MAX_TRONCONS = 8
 
 interface TronconRestant {
   wayId: number
+  /** Tous les chemins qu'il emprunte : recollé, il en a plusieurs. */
+  wayIds: number[]
   meters: number
   /** Premier point non parcouru : c'est là qu'on se gare. */
   start: LonLat
@@ -50,6 +53,8 @@ export interface ResumeObjectif {
 interface TronconSitue extends TronconRestant {
   rangDebut: number
   rangFin: number
+  /** Le dernier échantillon du chemin en est : le tronçon va jusqu'au bout. */
+  jusquAuBout: boolean
 }
 
 /**
@@ -83,47 +88,88 @@ function tronconsSitues(
     }
     const point: LonLat = [sample.lon, sample.lat]
     if (courant && courant.wayId === sample.wayId) {
-      courant.meters += stepMeters
+      courant.meters += metresDe(sample, stepMeters)
       courant.end = point
       courant.rangFin = rang
     } else {
       cloturer()
       courant = {
         wayId: sample.wayId,
-        meters: stepMeters,
+        wayIds: [sample.wayId],
+        // En mètres de chemin (#971) : chaque chemin commence par un
+        // échantillon, et les compter pour cent mètres gonflait les courts.
+        meters: metresDe(sample, stepMeters),
         start: point,
         end: point,
         rangDebut: rang,
         rangFin: rang,
+        jusquAuBout: false,
       }
     }
   }
   cloturer()
+  for (const t of troncons) t.jusquAuBout = t.rangFin + 1 === rangs.get(t.wayId)
   return troncons
 }
 
 /**
  * Tronçons restant à parcourir sur un itinéraire, du plus long au plus court.
  *
- * Deux tronçons de *ways* différents ne sont jamais recollés, même s'ils se
- * suivent dans la liste : les recoller promettrait une continuité que la
- * géométrie ne garantit pas.
+ * Deux tronçons de *ways* différents ne sont recollés que s'ils **se
+ * touchent**, à un mètre : la continuité est constatée, pas supposée. Ils ne
+ * l'étaient jamais, et OpenStreetMap découpe un sentier à chaque
+ * intersection : dix kilomètres jamais marchés s'annonçaient « 100 m d'un
+ * trait » (relecture du 29/12).
+ *
+ * Un demi-pas de part et d'autre, comme `seulTenant.ts` : un seul échantillon
+ * parcouru entre deux tronçons les sépare. Et groupés avant d'être chaînés :
+ * le chaînage repart d'un bout libre pour le premier morceau seulement, et
+ * couperait les suivants là où la liste les prend.
  */
 export function tronconsRestants(
   itinerary: Itinerary,
   samples: Sample[],
   stepMeters: number = STEP_METERS,
 ): TronconRestant[] {
-  return tronconsSitues(itinerary, samples, stepMeters)
+  const situes = tronconsSitues(itinerary, samples, stepMeters)
+  const chemins = new Map(itinerary.ways.map((way) => [way.osmWayId, way.coords]))
+  const portions = situes.map((t) =>
+    slicePolyline(
+      chemins.get(t.wayId) ?? [],
+      (t.rangDebut - 0.5) * stepMeters,
+      t.jusquAuBout ? Infinity : (t.rangFin + 0.5) * stepMeters,
+    ),
+  )
+  // Sans géométrie, rien ne dit ce qui se touche : le tronçon reste seul.
+  const restants: TronconRestant[] = situes.filter((_, i) => (portions[i]?.length ?? 0) < 2)
+  for (const groupe of groupesQuiSeTouchent(portions.map((p) => (p.length < 2 ? [] : p)))) {
+    let courant: TronconRestant | null = null
+    // L'identifiant est un rang : un chemin peut porter deux tronçons.
+    const maillons = chainWays(groupe.map((i) => ({ osmWayId: i, coords: portions[i] ?? [] })))
+    for (const { wayId: rang, reversed, newPiece } of maillons) {
+      const t = situes[rang]
+      if (!t) continue
+      const [start, end] = reversed ? [t.end, t.start] : [t.start, t.end]
+      if (courant && !newPiece) {
+        courant.meters += t.meters
+        courant.wayIds.push(t.wayId)
+        courant.end = end
+      } else {
+        courant = { wayId: t.wayId, wayIds: [t.wayId], meters: t.meters, start, end }
+        restants.push(courant)
+      }
+    }
+  }
+  return restants
     .sort((a, b) => b.meters - a.meters)
     .slice(0, MAX_TRONCONS)
-    .map(({ wayId, meters, start, end }) => ({ wayId, meters, start, end }))
+    .map(({ wayId, wayIds, meters, start, end }) => ({ wayId, wayIds, meters, start, end }))
 }
 
 /**
  * Ce qu'il reste à marcher, en polylignes à emporter (#801).
  *
- * Trois choses distinguent ce fichier de la liste des objectifs, et aucune
+ * Deux choses distinguent ce fichier de la liste des objectifs, et aucune
  * ne change ce qui est compté :
  *
  * - **tout** y est, pas les `MAX_TRONCONS` plus longs : la liste est un plan
@@ -133,12 +179,13 @@ export function tronconsRestants(
  *   exactement ce que la carte ne peint pas en « parcouru ». Elle est donc
  *   plus longue d'un pas que les mètres annoncés, qui comptent des
  *   échantillons : le fichier rejoint ce qui est déjà marché au lieu de
- *   commencer cent mètres plus loin ;
- * - deux portions qui **se touchent** sont recollées, dans le sens de la
- *   marche, par le chaînage qui fait déjà la géométrie d'un itinéraire
- *   (`chainWays`). Ici la continuité n'est pas promise, elle est constatée :
- *   mêmes extrémités, au mètre. Sans cela, un GR jamais commencé partirait
- *   en autant de traces qu'OpenStreetMap y compte de chemins.
+ *   commencer cent mètres plus loin.
+ *
+ * Comme dans la liste, deux portions qui **se touchent** sont recollées, dans
+ * le sens de la marche, par le chaînage qui fait déjà la géométrie d'un itinéraire
+ * (`chainWays`). La continuité n'est pas promise, elle est constatée :
+ * mêmes extrémités, au mètre. Sans cela, un GR jamais commencé partirait
+ * en autant de traces qu'OpenStreetMap y compte de chemins.
  */
 export function portionsRestantes(
   itinerary: Itinerary,

@@ -69,6 +69,16 @@
   gap: var(--pas-4);
 }
 
+/* Derrière la feuille ouverte, elle dépassait : 17 px de son bord rouge
+   au-dessus de « Sorties » à 390 × 844, 11 à 320 × 568 (#1038). Cachée et non
+   fermée : feuille repliée, on la retrouve où on l'a laissée. `visibility`
+   la retire aussi du parcours au clavier, qui passait derrière. */
+@media (max-width: 800px) {
+  :global(#root:has([data-testid='sidebar']:not([data-position='repliee']))) .panel {
+    visibility: hidden;
+  }
+}
+
 /* Deux rangées : ce que je regarde, puis ce que je peux en faire. */
 .header {
   display: grid;

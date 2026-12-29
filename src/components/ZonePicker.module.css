@@ -208,6 +208,16 @@
   bottom: 0;
 }
 
+/* Sur un petit téléphone, le bandeau est plus haut que ce que la feuille à
+   mi-hauteur en montre : collé par le bas seulement, il cachait son début, et
+   « Annuler » avec (0 point peint sur 3 à 320 × 568, #989). Quand les deux
+   bords ne tiennent pas, c'est le haut qui l'emporte. */
+@media (max-width: 800px) {
+  .waiting {
+    top: var(--hauteur-poignee);
+  }
+}
+
 /* Octets reçus : sur sa propre ligne, c'est le seul élément qui bouge
    vraiment pendant les deux minutes d'attente. */
 .received {

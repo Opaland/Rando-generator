@@ -66,12 +66,17 @@ export function focusableSuivant(element: HTMLElement): HTMLElement | null {
  * Et seulement si le focus est encore perdu : « Quitter » attend la
  * relecture de la base, et qui a bougé entre-temps garde sa place.
  *
+ * `priorite` passe avant : au téléphone, quitter l'exemple ramène le guide
+ * et replie la feuille, dont tout ce qui suivait l'avis devient `inert` —
+ * le focus donné là repartait aussitôt sur `BODY` (#887).
+ *
  * Les deux boutons de la démonstration passent par ici plutôt que de
  * recopier cet ordre (§4).
  */
 export function fermerEnRendantLeFocus(
   element: HTMLElement | null,
   fermer: () => unknown,
+  priorite?: () => HTMLElement | null,
 ): void {
   const candidats = element ? focusablesSuivants(element) : []
   const conteneur = element?.parentElement ?? null
@@ -80,6 +85,7 @@ export function fermerEnRendantLeFocus(
     if (actif && actif !== document.body) return
     const dansLeConteneur = (c: HTMLElement) => conteneur?.contains(c) === true
     const cible =
+      priorite?.() ??
       candidats.find((c) => dansLeConteneur(c) && atteignable(c)) ??
       [...(conteneur?.querySelectorAll<HTMLElement>(FOCALISABLES) ?? [])].find(atteignable) ??
       candidats.find(atteignable)

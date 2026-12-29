@@ -121,7 +121,8 @@ export function Objectifs() {
                                 }}
                               >
                                 {formatKm(troncon.meters)} d’un trait
-                                {fermes.has(troncon.wayId) && ', marqué fermé dans OpenStreetMap'}
+                                {troncon.wayIds.some((id) => fermes.has(id)) &&
+                                  ', passe par un tronçon marqué fermé dans OpenStreetMap'}
                                 <span className={styles.aller}> · y aller</span>
                               </button>
                             </li>

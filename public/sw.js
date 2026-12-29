@@ -368,6 +368,28 @@ async function reseauPuisCache(request, cacheName, secours, event) {
   )
 }
 
+/**
+ * Ouvrir une page. L'application ne sert de secours qu'à elle-même :
+ * `pourquoi.html` absente du cache, sur un réseau lent, ouvrait
+ * l'application à sa place au bout de quatre secondes (#1015). Hors ligne
+ * pour de bon, elle vaut encore mieux que la page d'erreur du navigateur.
+ */
+async function ouvrirLaPage(request, event) {
+  const adresse = request.url.split(/[?#]/)[0]
+  const racine = new URL('./', self.location.href).href
+  const application = adresse === racine || adresse === `${racine}index.html`
+  if (application) return reseauPuisCache(request, CACHE_APP, './index.html', event)
+  try {
+    return await reseauPuisCache(request, CACHE_APP, undefined, event)
+  } catch (erreur) {
+    const cache = await caches.open(CACHE_APP)
+    const secours = await cache.match('./index.html', OPTIONS_MATCH)
+    if (!secours) throw erreur
+    noterSecours(true)
+    return secours
+  }
+}
+
 /** La réponse du réseau, ou la copie s'il échoue ou se tait trop longtemps. */
 async function reponseOuCopie(demande, trouverCopie, event) {
   let minuteur
@@ -447,7 +469,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
 
   if (request.mode === 'navigate') {
-    event.respondWith(reseauPuisCache(request, CACHE_APP, './index.html', event))
+    event.respondWith(ouvrirLaPage(request, event))
     return
   }
   // Un extrait de zone vit déjà dans la base de l'appareil (#915) : le garder

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { fermerEnRendantLeFocus } from '../lib/focusSuivant.ts'
+import { useEcranCompact } from '../lib/ecran.ts'
+import { fermerEnRendantLeFocus, parTestId } from '../lib/focusSuivant.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { FinDeDemonstration } from './FinDeDemonstration.tsx'
 import { Avis } from './Avis.tsx'
@@ -18,6 +19,7 @@ export function DemoBanner() {
   const quitterDemonstration = useAppStore((s) => s.quitterDemonstration)
   const finDeDemonstration = useAppStore((s) => s.finDeDemonstration)
   const [sortie, setSortie] = useState(false)
+  const compact = useEcranCompact()
   const bandeau = useRef<HTMLDivElement>(null)
 
   // Un geste réel l'a éteinte : le dire, plutôt que vider le tableau (#615).
@@ -42,8 +44,10 @@ export function DemoBanner() {
           disabled={sortie}
           onClick={() => {
             setSortie(true)
-            fermerEnRendantLeFocus(bandeau.current, () =>
-              quitterDemonstration().finally(() => { setSortie(false) }),
+            fermerEnRendantLeFocus(
+              bandeau.current,
+              () => quitterDemonstration().finally(() => { setSortie(false) }),
+              compact ? parTestId('guide-dialogue') : undefined,
             )
           }}
         >

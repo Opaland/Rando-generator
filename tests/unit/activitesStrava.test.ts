@@ -241,6 +241,9 @@ describe('sportAutreQuAPied', () => {
     'StairStepper',
     'Marche nordique',
     'Ski de randonnée',
+    // Le même sport dans les deux langues (#963) : on y fait le sentier.
+    'Wheelchair',
+    'Fauteuil roulant',
     '',
     'Quelque chose de neuf',
     // « ride » dans un mot n'est pas « Ride » : un mot se cherche entier.
