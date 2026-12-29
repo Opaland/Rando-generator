@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { bilanDeLImport } from '../../src/core/apresImport.ts'
 
-/** #769 — « 3 traces importées. » s'effaçait, le pourcentage était ailleurs. */
+/** #769 — « 3 sorties importées. » s'effaçait, le pourcentage était ailleurs. */
 const ITINERAIRES = [{}]
 type Etat = Parameters<typeof bilanDeLImport>[0]
 
@@ -22,17 +22,17 @@ const dit = (avant: Etat, apres: Etat) => bilanDeLImport(avant, apres)?.phrase
 describe('bilanDeLImport', () => {
   it('dit ce qui a avancé sur la zone, et où elle en est', () => {
     expect(dit(etat(['a'], 8_000), etat(['a', 'b', 'c', 'd'], 12_200))).toBe(
-      '3 traces importées : 4,2 km de plus sur les itinéraires de la zone, parcourue à 12,2 %.',
+      '3 sorties importées : 4,2 km de plus sur les itinéraires de la zone, parcourue à 12,2 %.',
     )
     expect(dit(etat([], 0), etat(['b'], 900))).toBe(
-      '1 trace importée : 900 m de plus sur les itinéraires de la zone, parcourue à 0,9 %.',
+      '1 sortie importée : 900 m de plus sur les itinéraires de la zone, parcourue à 0,9 %.',
     )
   })
 
   it('dit quand la zone n’a pas avancé, sans dire que la sortie ne compte pas', () => {
     for (const metres of [8_000, 8_004, 7_999]) {
       expect(dit(etat([], 8_000), etat(['b'], metres))).toBe(
-        '1 trace importée. Rien de nouveau sur les itinéraires de la zone chargée.',
+        '1 sortie importée. Rien de nouveau sur les itinéraires de la zone chargée.',
       )
     }
   })
@@ -43,7 +43,7 @@ describe('bilanDeLImport', () => {
       zoneKey: 'demonstration',
     })
     expect(dit(demo, etat(['vraie'], 2_000, { zoneKey: 'boucles-lyon' }))).toBe(
-      '1 trace importée. La zone est parcourue à 2 %.',
+      '1 sortie importée. La zone est parcourue à 2 %.',
     )
   })
 
@@ -54,7 +54,7 @@ describe('bilanDeLImport', () => {
     ['rien n’était encore calculé', { matching: null }],
   ])('ne met pas au compte de l’import ce qui était acquis : %s', (_, autres) => {
     expect(dit(etat(['a'], 1_000, autres), etat(['a', 'b'], 30_000))).toBe(
-      '1 trace importée. La zone est parcourue à 30 %.',
+      '1 sortie importée. La zone est parcourue à 30 %.',
     )
   })
 
@@ -62,7 +62,7 @@ describe('bilanDeLImport', () => {
     const vide = { global: { doneMeters: 0, totalMeters: 0, pct: 0 } }
     for (const autres of [{ matchingBusy: true }, { matching: null }, { matching: vide }]) {
       expect(bilanDeLImport(etat([], 0), etat(['b'], 900, autres))).toEqual({
-        phrase: '1 trace importée.',
+        phrase: '1 sortie importée.',
         chiffre: false,
       })
     }
@@ -72,7 +72,7 @@ describe('bilanDeLImport', () => {
     const sans = { zoneKey: null, matching: null }
     expect(bilanDeLImport(etat([], null, sans), etat(['b'], null, sans))).toEqual({
       phrase:
-        '1 trace importée. Choisissez une zone, sous « Carte », pour lire votre progression.',
+        '1 sortie importée. Choisissez une zone, sous « Carte », pour lire votre progression.',
       chiffre: false,
     })
   })

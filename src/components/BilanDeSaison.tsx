@@ -7,7 +7,7 @@ import { RedactionClaude } from './RedactionClaude.tsx'
 import styles from './BilanDeSaison.module.css'
 
 /**
- * Le bilan de saison écrit par Claude (issue #673), dans « Mes sorties ».
+ * Le bilan de saison écrit par Claude (issue #673), dans « Historique ».
  * Les faits sont calculés par `faitsDeSaison` ; la demande, la vérification
  * et l'affichage vivent dans `RedactionClaude`, commun aux usages.
  */

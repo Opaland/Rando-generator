@@ -68,7 +68,7 @@ export function Dashboard({
     [matching, itineraries, seuilBoucle],
   )
 
-  // Deux chiffres, deux périmètres. « Mes sorties » additionne toutes les
+  // Deux chiffres, deux périmètres. « Historique » additionne toutes les
   // traces ; ce pourcentage ne porte que sur les itinéraires téléchargés.
   // Les deux sont justes, et leur écart n'était expliqué nulle part : on
   // rentre de Bretagne avec le Pilat chargé, les kilomètres montent d'un

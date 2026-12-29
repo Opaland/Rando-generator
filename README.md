@@ -2,7 +2,8 @@
 
 **Mesurez votre progression sur les itinéraires de randonnée balisés français.**
 
-Sentiers **enregistre votre sortie** — ou lit vos traces GPX, FIT ou TCX, une par une ou en archive ZIP — puis les
+Sentiers **enregistre votre sortie** — ou lit celles que vous avez déjà, en
+fichiers GPX, FIT ou TCX, une par une ou en archive ZIP — puis les
 compare aux tracés d'itinéraires (itinéraires internationaux, GR, GR de Pays,
 PR) issus d'OpenStreetMap
 et affiche votre complétion sur une carte et en statistiques : « j'ai
@@ -13,7 +14,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   sert à chercher ses points d'intérêt et son dénivelé. Le calcul de
   complétion se fait dans le navigateur, de bout en bout. Aucun
   compte, aucun backend, aucune télémétrie. La persistance se fait en
-  IndexedDB pour les traces et les zones, en `localStorage` pour les huit
+  IndexedDB pour les sorties et les zones, en `localStorage` pour les huit
   réglages — dont l'écriture, elle, est synchrone (issue #203).
 - **Ce qui sort quand même** : afficher une carte, c'est demander des images à
   quelqu'un. Overpass reçoit la zone cherchée quand le site n'en a pas
@@ -31,7 +32,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   points ce qu'elle apporte.
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
   propre clé d'API Anthropic dans Réglages, section « Claude », et Claude écrit le bilan de votre
-  saison dans « Mes sorties », raconte une sortie depuis sa fiche, ou répond
+  saison dans « Historique », raconte une sortie depuis sa fiche, ou répond
   à une question sur vos sorties (« mon plus gros mois en 2026 ? »). Pour
   une question, partent la question elle-même et les seuls totaux que Claude
   demande à des fonctions calculées sur l'appareil, montrés avec la réponse. Pour
@@ -40,7 +41,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   fait avancer ; pour un bilan, que les totaux de l'année
   (sorties, kilomètres, dénivelé, mois, noms des zones prédéfinies
   traversées : départements, Parc du Pilat…), montrés
-  avant l'envoi ; jamais une trace, une position ni le nom d'un fichier. Le
+  avant l'envoi ; jamais le parcours GPS d'une sortie, une position ni le nom d'un fichier. Le
   code calcule chaque nombre, Claude n'écrit que le texte, et un texte qui
   porterait un nombre absent de vos sorties n'est pas affiché. La clé reste
   en mémoire pour l'onglet, ou sur l'appareil si vous le demandez ; elle
@@ -187,7 +188,7 @@ par le CLI Playwright.
    réseau balisé), et en **Maine-et-Loire**, les tronçons inscrits au plan, GR
    compris ; dans le **Pas-de-Calais**, en tronçons sans nom ; dans les
    **Pyrénées-Atlantiques**, les chemins inscrits au plan. Partout
-   où un tel réseau est dessiné, ce que vos traces en ont parcouru se
+   où un tel réseau est dessiné, ce que vos sorties en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
    — même règle d'appariement que les itinéraires, une portion partagée par
@@ -222,7 +223,7 @@ par le CLI Playwright.
    la Nouvelle-Calédonie : les **cinq étapes du GR Nord** (jeu « GR Province
    Nord », data.gouv.nc) s'ajoutent au GR® NC1 déjà présent dans OSM.
 2. **Enregistrer une sortie** : « Démarrer », marcher, « Terminer ». La
-   sortie devient une trace comme les autres — appariée, comptée,
+   sortie rejoint les autres — appariée, comptée,
    exportable. Elle se met en pause, s'abandonne sans rien laisser —
    après confirmation —, et
    **survit à un onglet tué** : rouverte, elle est retrouvée en pause, parce
@@ -241,21 +242,21 @@ par le CLI Playwright.
    iOS 18.4 peut l'accorder sans le tenir. La consommation de batterie n'est pas encore
    mesurée, donc pas encore annoncée : `docs/PROTOCOLE_BATTERIE.md` dit ce
    qu'il faut relever.
-3. **Importer des traces** — GPX, FIT, TCX, ou une archive ZIP qui en
+3. **Importer des sorties** — fichiers GPX, FIT, TCX, ou une archive ZIP qui en
    contient (multi-fichiers, drag & drop), compressés en `.gz` ou non.
    « Je viens de Strava » déplie, au même endroit, le chemin pour récupérer
    son archive. Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
    d'activités est reconnu, et les activités d'un autre sport — vélo,
    natation, ski alpin… — ne sont pas importées : l'import dit combien.
-   Un type que Sentiers ne reconnaît pas est gardé. Les traces sont listées
+   Un type que Sentiers ne reconnaît pas est gardé. Les sorties sont listées
    avec nom, date, distance et D+, persistées localement ; un double import
    du même fichier est détecté et mis de côté : il vous est proposé, et
    c'est vous qui l'ajoutez ou l'écartez. Sur un lot de fichiers, l'import
-   annonce celui qu'il est en train de lire. **Déplier une trace** montre ce
-   que cette sortie-là a fait avancer : quels itinéraires balisés, et de
+   annonce celui qu'il est en train de lire. **Déplier une sortie** montre ce
+   qu'elle a fait avancer : quels itinéraires balisés, et de
    combien (un simple croisement de sentier, sous 300 m, n'est pas compté).
-   Chaque trace — enregistrée ou importée — se **réexporte en GPX** à son
+   Chaque sortie — enregistrée ou importée — se **réexporte en GPX** à son
    tour (horodatage par point conservé quand il existe), pour la reprendre
    dans une montre ou une autre application sans jamais l'avoir laissée
    captive de Sentiers.
@@ -265,15 +266,17 @@ par le CLI Playwright.
    **tracez-le à la souris ou au doigt** (« Tracer sur la carte ») : chaque
    clic pose une étape accrochée au sentier le plus proche, et le tracé
    **suit les chemins affichés** entre les étapes (plus court chemin, calculé dans le
-   navigateur).
-5. **Voir ses sorties** : la section « Mes sorties » totalise le nombre de
+   navigateur). Au clavier aussi : « Tracer au clavier » mène à la carte, les
+   flèches la déplacent, `+` et `−` zooment, et Entrée pose une étape sous le
+   viseur.
+5. **Voir ses sorties** : la section « Historique » totalise le nombre de
    sorties, les kilomètres et le D+, et trace un histogramme des distances
    par mois (12 derniers mois). Les mois sans sortie sont conservés à zéro —
-   une interruption est une information. Les traces sans date sont comptées
+   une interruption est une information. Les sorties sans date sont comptées
    dans les totaux et signalées comme absentes du graphique. À partir de
-   trente sorties, la liste se range par année et se **cherche** : par nom
+   trente sorties, la liste de « Mes sorties » se range par année et se **cherche** : par nom
    de fichier, par date, par la zone chargée à l'import, et par les zones
-   prédéfinies où passe la trace — « Pilat » retrouve
+   prédéfinies où passe la sortie — « Pilat » retrouve
    `activity_18274639.gpx`. Ces contours, simplifiés à ~100 m, sont
    embarqués avec l'application : aucune position ne part pour ça.
 6. **Lire sa progression** : carte colorée (gris = non parcouru, couleur du
@@ -312,6 +315,10 @@ par le CLI Playwright.
    son **réseau** : un seul régime de couleurs pour les tracés, puisque la
    donnée ne permet pas un rendu uniforme (#290). La balise réelle se lit, **dessinée**, dans chaque ligne de la
    liste quand on sait la dessiner, et dans la fiche avec ses mots.
+
+   Quand un réseau est masqué, la carte le dit — « 3 GR masqués — afficher » —
+   et le rend d'un toucher. La fiche d'un itinéraire dit le plus long morceau
+   parcouru d'un seul tenant et le nombre de trous qui restent.
 
    Sélectionner un itinéraire dans la liste **zoome dessus** sur la carte.
    Un itinéraire parcouru à
@@ -381,7 +388,7 @@ par le CLI Playwright.
     traversée : Sentiers désigne la portion balisée où il vous reste le plus
     à gagner, et le pourcentage qu'elle rapportera. Il ne trace rien.
     Un objectif dit ce qu'il reste, et le donne à **emporter** : un GPX des
-    portions non parcourues, une trace par portion, à charger dans une
+    portions non parcourues, un tracé par portion, à charger dans une
     montre. Elles suivent le tracé du chemin, et deux portions qui se
     touchent n'en font qu'une.
 
@@ -397,7 +404,7 @@ par le CLI Playwright.
     transmet au gestionnaire : un lien ouvre leur formulaire, rien n'est
     envoyé depuis Sentiers (#800).
 
-### Déclarer un parcours, sans trace GPX
+### Déclarer un parcours, sans enregistrement GPS
 
 La majorité des randonneurs n'enregistrent rien. Depuis la fiche d'un
 itinéraire, « Je l'ai déjà fait » le coche à la main, avec une date
@@ -405,7 +412,7 @@ approximative si on s'en souvient — « je ne sais plus quand » est une répon
 complète, pas une donnée manquante (issue #158).
 
 **Ce qui est coché ne se confond jamais avec ce qui est mesuré.** Le grand
-pourcentage reste celui des traces ; le déclaratif s'affiche à part, en
+pourcentage reste celui des sorties mesurées ; le déclaratif s'affiche à part, en
 toutes lettres. Ce n'est pas une discipline mais une propriété de structure :
 le déclaratif n'entre pas dans le calcul de correspondance, donc les tronçons
 restants, les suggestions de prochaine sortie et les séries continues
@@ -416,7 +423,7 @@ mesuré est plein, dans la couleur de son réseau : c'est le figuré qui
 distingue, pas une couleur de plus. Dans la liste, sa ligne le dit, et un GR
 en tronçons annonce ses kilomètres déclarés à côté des mesurés ; ce qui lui
 reste ne les compte plus (#994). Dans « Mes sorties », les déclarations ont
-leur propre section, sous la liste des traces — pas des lignes mêlées à
+leur propre section, sous la liste des sorties — pas des lignes mêlées à
 celles-ci. Les déclarations partent dans la
 sauvegarde exportable, et se relisent depuis une sauvegarde antérieure sans
 erreur. Restaurer ajoute sans remplacer, et ne reprend **jamais** les
@@ -546,7 +553,7 @@ L'application s'installe et se relance **sans réseau** une fois visitée
   entière est refusée, et la version d'avant reste ; un réseau présent mais
   muet n'est attendu que quatre secondes, y compris pour le profil d'une
   randonnée emportée ;
-- les **tracés et traces GPX** déjà chargés (IndexedDB, indépendamment du
+- les **tracés des itinéraires et vos sorties** déjà chargés (IndexedDB, indépendamment du
   service worker) ;
 - les **fonds de carte déjà consultés** — les autres tuiles resteront grises ;
 - ce qu'on a **emporté exprès** : la fiche d'un itinéraire porte un bouton
@@ -607,7 +614,7 @@ amène à sa première section. Chaque section reste un
 accordéon repliable. Sur téléphone, Progression sans zone le dit, et son
 bouton « Choisir une zone » mène à l'onglet Carte (#764).
 
-Toute suppression (trace, itinéraire perso) demande une confirmation en deux
+Toute suppression (sortie, itinéraire perso) demande une confirmation en deux
 temps — pas de boîte de dialogue native, un simple second clic sur
 « Confirmer ? ».
 
@@ -634,6 +641,7 @@ src/
 │  ├─ nextOuting.ts # « prochaine sortie » : plus long tronçon restant, pondéré
 │  ├─ milestones.ts # jalons 25/50/75/90/100 % et seuil « bouclé » (95 %)
 │  ├─ palmares.ts   # les plus avancés et le compte des bouclés, nommés seulement
+│  ├─ seulTenant.ts # plus long morceau d'un seul tenant, et les trous
 │  ├─ outing.ts    # ce qu'une sortie a fait avancer, ce jour-là
 │  ├─ summary.ts   # bilan partageable (totaux, itinéraires les plus avancés)
 │  ├─ connectivity.ts # état de connexion : navigateur + constat du worker

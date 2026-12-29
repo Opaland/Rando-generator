@@ -54,7 +54,7 @@ export const NIVEAUX_TOLERANCE: readonly Niveau[] = [
     id: 'souple',
     libelle: 'Souple',
     explication:
-      'Compte un sentier même si votre trace s’en écarte beaucoup. Utile sous les arbres, en forêt dense ou en fond de vallée.',
+      'Compte un sentier même si votre sortie s’en écarte beaucoup. Utile sous les arbres, en forêt dense ou en fond de vallée.',
     metres: 100,
   },
 ]

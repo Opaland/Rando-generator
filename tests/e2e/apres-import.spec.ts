@@ -9,7 +9,7 @@ import {
 } from './helpers.ts'
 
 /**
- * #769 — « 1 trace importée. » s'effaçait au bout de quatre secondes, et le
+ * #769 — « 1 sortie importée. » s'effaçait au bout de quatre secondes, et le
  * chiffre était dans un autre onglet.
  */
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
@@ -27,7 +27,7 @@ test('après un import, on lit ce qui a avancé et on y va d’un geste', async 
   await ouvrirOnglet(page, 'sorties')
   await page.getByTestId('gpx-input').setInputFiles(trace)
   const dit = page.getByTestId('gpx-import-success')
-  await expect(dit).toContainText(/1 trace importée : .+ de plus sur les itinéraires de la zone/)
+  await expect(dit).toContainText(/1 sortie importée : .+ de plus sur les itinéraires de la zone/)
   await expect.poll(() => estAlEcran(page, 'import-voir-progression')).toBe(true)
 
   // Le chiffre annoncé est celui qu'on trouve en arrivant.
@@ -56,5 +56,5 @@ test('la première vraie trace après l’exemple est annoncée', async ({ page 
   await expect(page.getByTestId('demo-banner')).toBeVisible({ timeout: 10_000 })
   await ouvrirOnglet(page, 'sorties')
   await page.getByTestId('gpx-input').setInputFiles(trace)
-  await expect(page.getByTestId('gpx-import-success')).toContainText('1 trace importée')
+  await expect(page.getByTestId('gpx-import-success')).toContainText('1 sortie importée')
 })

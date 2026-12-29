@@ -113,8 +113,8 @@ export function Settings() {
             : `La distance exacte : ${String(shown)} m`}
         </summary>
         <p className={styles.hint}>
-          Un tronçon est compté « parcouru » si votre trace passe à moins de
-          cette distance. Un passage isolé, ou une trace qui reste toujours à
+          Un tronçon est compté « parcouru » si l’une de vos sorties passe à
+          moins de cette distance. Un passage isolé, ou une sortie qui reste toujours à
           distance sans jamais serrer le sentier (une route qui le longe, par
           exemple), n’est jamais compté.
         </p>

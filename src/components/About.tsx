@@ -53,9 +53,9 @@ export function About({
         <section data-testid="about-local">
           <h3 className="titre-2">Vos sorties restent chez vous</h3>
           <p>
-            Vos traces — GPX, FIT, TCX — sont lues et analysées{' '}
+            Vos sorties — fichiers GPX, FIT, TCX — sont lues et analysées{' '}
             <strong>uniquement dans votre navigateur</strong>, et stockées
-            localement — les traces et les points d’intérêt emportés dans
+            localement — les sorties et les points d’intérêt emportés dans
             IndexedDB, les cartes emportées dans le cache du navigateur, vos
             réglages dans le stockage local. Le calcul de complétion se fait chez vous,
             de bout en bout. Aucune de vos sorties ne quitte votre appareil, ni
@@ -78,7 +78,7 @@ export function About({
             code qui le ferait.
           </p>
           <p>
-            C’est vrai de vos traces, de vos réglages, de vos objectifs et de
+            C’est vrai de vos sorties, de vos réglages, de vos objectifs et de
             votre historique. Ce n’est pas vrai de tout&nbsp;: afficher une
             carte, c’est demander des images à quelqu’un. Le détail est juste
             en&nbsp;dessous, et il vaut mieux le lire que le deviner.
@@ -188,7 +188,7 @@ export function About({
           <h3 className="titre-2">Comment est calculée la progression ?</h3>
           <p>
             Chaque itinéraire est échantillonné tous les 100 mètres ; un point
-            est « parcouru » si l’une de vos traces passe à moins de la
+            est « parcouru » si l’une de vos sorties passe à moins de la
             tolérance choisie (50 m par défaut). Chaque point vaut sa part de la
             longueur du chemin&nbsp;: la progression est le rapport des
             kilomètres parcourus sur l’ensemble.

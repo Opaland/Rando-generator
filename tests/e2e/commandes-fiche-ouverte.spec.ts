@@ -156,7 +156,7 @@ test.describe('au téléphone, 360 × 640', () => {
     await mockElevation(page)
     await page.goto('/')
     await fermerLeGuide(page)
-    await expect(page.getByTestId('en-tete').getByText(/Vos traces/)).toBeHidden()
+    await expect(page.getByTestId('en-tete').getByText(/Aucune de vos sorties/)).toBeHidden()
     await expect(page.getByTestId('about-open')).toBeVisible()
 
     await ouvrirOnglet(page, 'carte')

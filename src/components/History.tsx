@@ -18,7 +18,7 @@ const MAX_MOIS = 12
 const CHART_HEIGHT = 70
 
 /**
- * « Mes sorties » : ce que le tableau de bord ne montre pas — le rythme.
+ * « Historique » : ce que le tableau de bord ne montre pas — le rythme.
  * Les traces portaient déjà une date, elle n'était affichée nulle part.
  */
 export function History() {
@@ -63,7 +63,7 @@ export function History() {
   return (
     <details className={styles.section} data-testid="history" open>
       <summary className="acc-summary">
-        <h2 className="titre-2">Mes sorties</h2>
+        <h2 className="titre-2">Historique</h2>
       </summary>
 
       <p className={styles.totals} data-testid="history-totals">
@@ -129,7 +129,7 @@ export function History() {
 
       {stats.undatedCount > 0 && (
         <p className={styles.hint}>
-          {stats.undatedCount} trace{stats.undatedCount > 1 ? 's' : ''} sans
+          {stats.undatedCount} sortie{stats.undatedCount > 1 ? 's' : ''} sans
           date : comptée{stats.undatedCount > 1 ? 's' : ''} dans les totaux,
           absente{stats.undatedCount > 1 ? 's' : ''} du graphique.
         </p>

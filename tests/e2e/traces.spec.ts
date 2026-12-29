@@ -33,9 +33,9 @@ test('import multi-fichiers puis suppression : le % est recalculé', async ({
   await expect(list).toContainText('ailleurs.gpx')
   await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
-  // Supprimer la trace qui matche (confirmation à deux temps) → 0 %.
+  // Supprimer la sortie qui matche (confirmation à deux temps) → 0 %.
   await page
-    .getByRole('button', { name: 'Supprimer la trace pilat-15m.gpx' })
+    .getByRole('button', { name: 'Supprimer la sortie pilat-15m.gpx' })
     .click()
   await page
     .getByRole('button', { name: /Confirmer.*pilat-15m\.gpx/ })

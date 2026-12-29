@@ -7,7 +7,7 @@ import { afficherTousLesReseaux, mockExternalNetwork, fermerLeGuide } from './he
  *
  * Ce n'est pas seulement un mauvais premier chiffre : c'est un chiffre
  * **faux**. Il n'y a pas 0 % de parcouru quand il n'y a rien à parcourir. Le
- * libellé « Zones, traces et réglages » existait pour ce cas et cédait dès
+ * libellé « Zones, sorties et réglages » existait pour ce cas et cédait dès
  * que le calcul rendait 0 au lieu de rien — parce qu'une division par zéro
  * doit bien rendre quelque chose.
  *
@@ -26,11 +26,11 @@ test('sans rien de chargé, la poignée ne donne pas de pourcentage', async ({
   await fermerLeGuide(page)
 
   const poignee = page.getByTestId('sheet-handle')
-  await expect(poignee).toContainText('Zones, traces et réglages')
+  await expect(poignee).toContainText('Zones, sorties et réglages')
   // Et elle ne le donne toujours pas après que le calcul a eu le temps de
   // tourner à vide : c'est là que le zéro apparaissait.
   await page.waitForTimeout(1500)
-  await expect(poignee).toContainText('Zones, traces et réglages')
+  await expect(poignee).toContainText('Zones, sorties et réglages')
   await expect(poignee).not.toContainText('%')
 })
 

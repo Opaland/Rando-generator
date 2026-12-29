@@ -79,7 +79,7 @@ test('une archive sans trace le dit, au lieu de ne rien faire', async ({
     buffer: Buffer.from(archive),
   })
 
-  await expect(page.getByTestId('gpx-errors')).toContainText(/aucune trace/i)
+  await expect(page.getByTestId('gpx-errors')).toContainText(/aucun fichier GPX/i)
 })
 
 /*

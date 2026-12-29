@@ -39,7 +39,7 @@ export function ReglageClaude() {
         de votre saison, raconter une sortie ou répondre à une question sur
         vos sorties. Ne partent que votre question, des totaux et
         des noms publics — kilomètres, dénivelé, zones prédéfinies traversées,
-        itinéraires balisés —, jamais une trace, une position
+        itinéraires balisés —, jamais le parcours GPS d’une sortie, une position
         ni le nom de vos fichiers, et seulement quand vous le demandez. Le
         coût, estimé à quelques centimes par texte, est à votre charge : pour le
         protéger, au plus {PLAFOND_HEURE} demandes par heure et{' '}

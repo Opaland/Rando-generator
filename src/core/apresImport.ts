@@ -21,7 +21,7 @@ interface BilanDImport {
  * Ce qu'un import a changé, en une phrase (#769), ou `null` s'il n'a rien
  * ajouté.
  *
- * « 3 traces importées. » répondait à « est-ce passé ? ». La question
+ * « 3 sorties importées. » répondait à « est-ce passé ? ». La question
  * d'après — « et alors ? » — se lisait dans un autre onglet.
  *
  * Les kilomètres gagnés d'abord : sur un département, une belle sortie
@@ -40,7 +40,7 @@ export function bilanDeLImport(
   const ajoutees = apres.tracks.filter((t) => !connues.has(t.id)).length
   if (ajoutees === 0) return null
 
-  const debut = ajoutees === 1 ? '1 trace importée' : `${String(ajoutees)} traces importées`
+  const debut = ajoutees === 1 ? '1 sortie importée' : `${String(ajoutees)} sorties importées`
   if (apres.zoneKey === null) {
     return {
       phrase: `${debut}. Choisissez une zone, sous « Carte », pour lire votre progression.`,

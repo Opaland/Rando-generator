@@ -127,7 +127,7 @@ export function TrackManager({
     <details className={styles.section} open>
       <summary className="acc-summary">
         <h2 id="tracks-title" className="titre-2">
-          Mes traces
+          Mes sorties
         </h2>
       </summary>
 
@@ -171,7 +171,7 @@ export function TrackManager({
           </span>
         </p>
         <p className={styles.dropHint}>
-          Lecture 100 % locale : vos traces ne sont envoyées nulle part. Vous
+          Lecture 100 % locale : vos fichiers ne sont envoyés nulle part. Vous
           pouvez aussi déposer l’archive d’export de Strava ou Garmin, telle
           quelle, ou une sauvegarde de Sentiers : elle est ouverte ici, sur votre
           appareil.
@@ -219,8 +219,8 @@ export function TrackManager({
         <div className={`avis avis-attention ${styles.doublons}`} data-testid="gpx-doublons">
           <p>
             {importDoublons.length === 1
-              ? 'Une trace ressemble à une sortie déjà importée.'
-              : `${importDoublons.length} traces ressemblent à des sorties déjà importées.`}{' '}
+              ? 'Un fichier ressemble à une sortie déjà importée.'
+              : `${importDoublons.length} fichiers ressemblent à des sorties déjà importées.`}{' '}
             À vous de voir.
           </p>
           <ul>
@@ -259,7 +259,7 @@ export function TrackManager({
 
       {tracks.length === 0 ? (
         <p className={styles.empty} data-testid="tracks-empty">
-          Aucune trace pour l’instant.
+          Aucune sortie pour l’instant.
         </p>
       ) : (
         <>
@@ -387,7 +387,7 @@ export function TrackManager({
       {declarations.length > 0 && (
         <section className={styles.declarations} data-testid="declarations">
           <h3 className={`titre-3 ${styles.declarationsTitre}`}>
-            Déclarés sans trace ({declarations.length})
+            Déclarés sans enregistrement GPS ({declarations.length})
           </h3>
           <p className={styles.declarationsAide}>
             Cochés à la main depuis leur fiche. Ils ne comptent pas dans votre
@@ -490,7 +490,7 @@ function ItemTrace({
         Exporter en GPX
       </button>
       <ConfirmDeleteButton
-        label={`Supprimer la trace ${track.filename}`}
+        label={`Supprimer la sortie ${track.filename}`}
         onConfirm={() => void removeTrack(track.id)}
       />
       {ouvert && (

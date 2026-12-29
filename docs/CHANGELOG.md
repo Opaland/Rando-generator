@@ -28,8 +28,15 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Applicatif
 
+#### Nouveautés — features
+
+- Carte : les réseaux masqués sont annoncés, « 3 GR masqués — afficher », et rendus d'un toucher (#759).
+- Fiche : le plus long morceau parcouru d'un seul tenant, et combien de trous il reste (#807).
+- Tracer un itinéraire : aussi au clavier, les flèches déplacent la carte et Entrée pose une étape (#758).
+
 #### Bugs corrigés
 
+- Textes : un seul mot, « sortie ». « Mes traces » devient « Mes sorties », le graphique par mois s'appelle « Historique », et l'aide de la proximité cite le bon bouton, « Ma position » (#765).
 - Réglages : deux sections nommées, « Comptage » et « Claude » ; les renvois vers la clé y mènent, en mode simple aussi (#762).
 - Confidentialité : la promesse de tête nomme son exception, la forme d’un itinéraire importé ou tracé (#840).
 - Tableau de bord : le palmarès et le nombre de « bouclés » ne retiennent que les itinéraires qui ont un nom ou un numéro (#911).

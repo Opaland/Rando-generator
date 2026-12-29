@@ -83,7 +83,7 @@ test('sur grand écran, la barre reste — mais elle cesse de filtrer', async ({
   await page.goto('/')
   await expect(page.getByTestId('barre-onglets')).toBeVisible()
 
-  // « Mes traces » appartient à « Sorties », pas à « Carte » qui est actif.
+  // « Mes sorties » appartient à « Sorties », pas à « Carte » qui est actif.
   // Sa présence dit que rien n'est filtré.
   await expect(page.getByTestId('gpx-dropzone')).toHaveCount(1)
   await expect(page.getByTestId('settings')).toHaveCount(1)

@@ -385,7 +385,7 @@ test.describe("la poignée pendant une sortie", () => {
   test("la poignée annonce la sortie, puis ses chiffres", async ({ page }) => {
     await ouvrir(page);
     const poignee = page.getByTestId("sheet-handle-texte");
-    await expect(poignee).toHaveText("Zones, traces et réglages");
+    await expect(poignee).toHaveText("Zones, sorties et réglages");
 
     await page.getByTestId("onglet-sorties").click();
     await page.getByTestId("sortie-demarrer").click();
@@ -396,14 +396,14 @@ test.describe("la poignée pendant une sortie", () => {
     await marcher(page, 5);
     await expect(poignee).toContainText(/\d/);
     await expect(poignee).not.toHaveText("Sortie en cours");
-    await expect(poignee).not.toHaveText("Zones, traces et réglages");
+    await expect(poignee).not.toHaveText("Zones, sorties et réglages");
 
     // Et elle rend la place une fois la sortie rangée.
     await page.getByTestId("sortie-terminer").click();
     await expect(poignee).not.toHaveText("Sortie en cours");
     await expect
       .poll(() => poignee.textContent(), { timeout: 15_000 })
-      .toMatch(/de la zone|Zones, traces et réglages/);
+      .toMatch(/de la zone|Zones, sorties et réglages/);
   });
 });
 
@@ -428,7 +428,7 @@ test.describe('sur grand écran, panneau replié', () => {
     await page.getByTestId('panneau-replier').click()
     const bouton = page.getByTestId('panneau-rendre-texte')
     await expect(bouton).toBeVisible()
-    await expect(bouton).not.toHaveText('Zones, traces et réglages')
+    await expect(bouton).not.toHaveText('Zones, sorties et réglages')
     await expect(bouton).toContainText(/\d/)
   })
 })

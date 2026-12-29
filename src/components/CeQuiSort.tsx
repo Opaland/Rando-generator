@@ -62,7 +62,7 @@ export function CeQuiSort() {
         <li>
           L’<strong>API Adresse</strong> (Base Adresse Nationale) reçoit le{' '}
           <strong>nom de commune que vous tapez</strong>, et rien d’autre —
-          ni vos traces, ni votre position.
+          ni vos sorties, ni votre position.
         </li>
         <li>
           <strong>Claude</strong> (api.anthropic.com), seulement si vous avez
@@ -79,8 +79,8 @@ export function CeQuiSort() {
           <strong>totaux de l’année</strong> —
           sorties, kilomètres, dénivelé, mois, noms des zones prédéfinies
           que vos sorties traversent (départements, Parc du Pilat…) —,
-          montrés avant l’envoi. Jamais une trace, une position, une date
-          précise ni le nom de vos fichiers.
+          montrés avant l’envoi. Jamais le parcours GPS d’une sortie, une
+          position, une date précise ni le nom de vos fichiers.
         </li>
         <li>
           <strong>Suricate</strong> (sentinelles.sportsdenature.fr), seulement

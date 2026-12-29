@@ -123,7 +123,7 @@ export function QuestionsClaude() {
       </form>
       <p className={styles.aide}>
         Claude reçoit votre question, puis seulement les totaux qu’il demande
-        — jamais une trace, un nom de fichier ni un jour. Tout ce qui est
+        — jamais le parcours GPS d’une sortie, un nom de fichier ni un jour. Tout ce qui est
         parti est montré avec la réponse.
       </p>
       {caduque && (
