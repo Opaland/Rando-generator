@@ -33,6 +33,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 #### Nouveautés — features
 
 - Chemins du Département sur la carte : Pas-de-Calais, sans ceux qu’il signale anciens, refusés, supprimés ou à créer (#960).
+- Réseau PDIPR des Pyrénées-Atlantiques en fond, avec sa zone (#1091).
 
 #### Bugs corrigés
 

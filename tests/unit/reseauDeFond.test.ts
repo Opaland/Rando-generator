@@ -17,6 +17,7 @@ import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
 import jeuFinistere from '../../public/data/pdipr-finistere.json?raw'
 import jeuPasDeCalais from '../../public/data/pdipr-pas-de-calais.json?raw'
+import jeuPyreneesAtlantiques from '../../public/data/pdipr-pyrenees-atlantiques.json?raw'
 import jeuMaineEtLoire from '../../public/data/pdipr-maine-et-loire.json?raw'
 import jeuIndreEtLoire from '../../public/data/pdipr-indre-et-loire.json?raw'
 import jeuHerault from '../../public/data/pdipr-herault.json?raw'
@@ -1028,5 +1029,30 @@ describe('le jeu embarqué du Pas-de-Calais', () => {
 
   it('dit d’où il vient', () => {
     expect(brut.source).toMatch(/Département du Pas-de-Calais.*Licence Ouverte 1\.0/)
+  })
+})
+
+describe('le jeu embarqué de la zone pyrenees-atlantiques', () => {
+  const brut = JSON.parse(jeuPyreneesAtlantiques) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('pyrenees-atlantiques')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 1544 livrées', () => {
+    expect(lire().features).toHaveLength(1544)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe("Département des Pyrénées-Atlantiques - 21/08/2020 — chemins inscrits au PDIPR, Licence Ouverte 2.0")
   })
 })
