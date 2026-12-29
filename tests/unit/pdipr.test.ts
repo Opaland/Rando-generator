@@ -854,6 +854,33 @@ describe('jeuPdiprPour', () => {
     expect(pageTronquee('https://exemple.test/export/geojson', 100000)).toBe(false)
   })
 
+  /*
+    Le Pas-de-Calais, le 26/12 : copie 2021 du jeu du Département publiée par
+    Madada (data.gouv.fr, Licence Ouverte 1.0), acceptée par Cédric le 08/12.
+  */
+  it('désigne le jeu du Pas-de-Calais pour sa zone', () => {
+    const jeu = jeuPdiprPour('pas-de-calais')
+    expect(jeu?.fichier).toBe('data/pdipr-pas-de-calais.json')
+    expect(jeu?.credit.qui).toBe('Département du Pas-de-Calais (copie 2021)')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 1.0')
+  })
+
+  it('garde dans l’emprise du Pas-de-Calais les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('pas-de-calais')
+    expect(jeu).not.toBeNull()
+    const extremes = [
+      [2.9253, 50.04419],
+      [1.85073, 50.95423],
+      [1.56268, 50.69823],
+      [3.14052, 50.26074],
+    ]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p, [2.3, 50.5]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   /* Pyrénées-Atlantiques, le 29/12 : tronçons inscrits au PDIPR, Licence Ouverte 2.0. */
   it('désigne le jeu de la zone pyrenees-atlantiques avec son crédit', () => {
     const jeu = jeuPdiprPour('pyrenees-atlantiques')
@@ -871,6 +898,21 @@ describe('jeuPdiprPour', () => {
       jeu!.emprise,
     )
     expect(reseau.features).toHaveLength(4)
+  })
+
+  it.each([
+    ['Ancien tracé du GR 127', false],
+    ['GR L. Anvien tracé du PR', false],
+    ['Délibération défavorable', false],
+    ["Actualisation de l'itinéraire. Tronçon à créer", false],
+    ['Autorisation de passage annulée', false],
+    ['Autorisation de passage refusée', false],
+    ['Chemin supprimé (CM 22/10/2008)', false],
+    ["Actualisation de l'itinéraire", true],
+    ['Ex GR 120', true],
+    ['', true],
+  ])('au Pas-de-Calais, « %s » est embarqué : %s (#960)', (observation, garde) => {
+    expect(jeuPdiprPour('pas-de-calais')?.retenir?.({ OBSERVATIO: observation })).toBe(garde)
   })
 
   it('écarte des Pyrénées-Atlantiques les tronçons fermés, en projet ou à ouvrir', () => {

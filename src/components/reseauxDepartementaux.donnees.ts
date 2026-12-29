@@ -1,4 +1,5 @@
 import {
+  DEPARTEMENT_PAS_DE_CALAIS,
   DEPARTEMENT_COTES_D_ARMOR,
   DEPARTEMENT_DORDOGNE,
   DEPARTEMENT_CHARENTE,
@@ -93,6 +94,11 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'En Maine-et-Loire',
     credit: DEPARTEMENT_MAINE_ET_LOIRE,
     reseau: 'réseau des chemins que le Département y inscrit',
+  },
+  {
+    ou: 'Dans le Pas-de-Calais',
+    credit: DEPARTEMENT_PAS_DE_CALAIS,
+    reseau: 'réseau des itinéraires que le Département y inscrit',
   },
   {
     ou: 'Dans les Pyrénées-Atlantiques',

@@ -285,6 +285,20 @@ export const SOURCES_PDIPR = {
     source: "Département de Maine-et-Loire - 08/06/2023 — tronçons inscrits au PDIPR, Licence Ouverte 2.0",
     nom: "Maine-et-Loire",
   },
+  /*
+    Le Pas-de-Calais, le 26/12 : la copie publiée par Madada sur data.gouv.fr
+    (`pdiprpasdecalais.zip`, shapefile Lambert-93, `fr-lo`), acceptée par
+    Cédric le 08/12. Comme l'Allier : on ouvre le zip, le `.shp` se donne sur
+    la ligne de commande.
+  */
+  "pas-de-calais": {
+    shapefile: "Lambert-93",
+    // Les tronçons que le Département signale dans ce champ ne sont pas
+    // embarqués (#960, décision de Cédric).
+    champ: "OBSERVATIO",
+    source: "Département du Pas-de-Calais — PDIPR (copie Madada 2021, data.gouv.fr), Licence Ouverte 1.0",
+    nom: "Pas-de-Calais",
+  },
   "pyrenees-atlantiques": {
     url:
       "https://data64.opendatasoft.com/api/explore/v2.1/catalog/datasets/" +
@@ -375,10 +389,25 @@ export async function exportBrut(zone, chemin) {
   const { lignesDuShapefile } = await import("../src/core/shapefile.ts");
   const { lambert93VersWgs84 } = await import("../src/core/lambert93.ts");
   const octets = readFileSync(chemin);
-  const lignes = lignesDuShapefile(
-    octets.buffer.slice(octets.byteOffset, octets.byteOffset + octets.byteLength),
+  const tampon = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+  // Quand un champ décide quoi embarquer (#960), la règle du jeu
+  // (`retenir`, `core/pdipr.ts`) se joue ici : après, les attributs sont perdus.
+  let garder;
+  const { champ } = SOURCES_PDIPR[zone];
+  if (champ) {
+    const { colonneDuDbf } = await import("../src/core/dbf.ts");
+    const { jeuPdiprPour } = await import("../src/core/pdipr.ts");
+    const { retenir } = jeuPdiprPour(zone);
+    const valeurs = colonneDuDbf(tampon(readFileSync(chemin.replace(/\.shp$/i, ".dbf"))), champ);
+    garder = (i) => retenir({ [champ]: valeurs[i] });
+  }
+  const lignes = lignesDuShapefile(tampon(octets), garder);
+  const collection = collectionDeLignes(
+    lignes.map((ligne) => ligne.map(([x, y]) => lambert93VersWgs84(x, y))),
   );
-  return collectionDeLignes(lignes.map((ligne) => ligne.map(([x, y]) => lambert93VersWgs84(x, y))));
+  // La préparation rejoue `retenir` sur ces objets : ils portent ce qu'il lit.
+  if (champ) collection.features.forEach((f) => (f.properties = { [champ]: "" }));
+  return collection;
 }
 
 /** La zone demandée sur la ligne de commande, ou une erreur qui dit les connues. */

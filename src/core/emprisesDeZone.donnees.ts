@@ -81,4 +81,5 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'loire-atlantique': [-2.6282, 46.8603, -0.9467, 47.8359],
   // relation 7409
   'maine-et-loire': [-1.3542, 46.9689, 0.2344, 47.8097],
+  'pas-de-calais': [1.5556, 50.0199, 3.1882, 51.0088],
 }

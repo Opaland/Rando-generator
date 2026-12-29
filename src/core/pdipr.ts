@@ -23,6 +23,7 @@ import {
   DEPARTEMENT_LOIRET,
   DEPARTEMENT_HAUTE_SAVOIE,
   DEPARTEMENT_ISERE,
+  DEPARTEMENT_PAS_DE_CALAIS,
   DEPARTEMENT_PUY_DE_DOME,
   DEPARTEMENT_RHONE,
   DEPARTEMENT_SAVOIE,
@@ -248,6 +249,23 @@ const EMPRISE_COTES_D_ARMOR: Emprise = { ouest: -3.74, est: -1.85, sud: 48.03, n
  * 48,750° N, toutes valides. Garde, pas filtre.
  */
 const EMPRISE_FINISTERE: Emprise = { ouest: -5.04, est: -3.33, sud: 47.72, nord: 48.8 }
+
+/**
+ * Ce que le Département dit d'un tronçon qui n'est plus, ou pas encore, un
+ * chemin à suivre : ancien tracé, délibération défavorable, à créer, passage
+ * refusé ou annulé, supprimé (#960, décision de Cédric le 28/12). « Anvien »
+ * est une faute du fichier.
+ */
+const SIGNALE_PAS_DE_CALAIS = /an[cv]ien (trac|tron)|défavorable|à créer|refus|annulé|supprimé/i
+
+/**
+ * L'emprise du Pas-de-Calais, à environ 5 km près.
+ *
+ * Mesurée le 26/12 par un calcul IGN ALG0004 sur le shapefile Lambert-93 :
+ * les 7 144 lignes s'étendent de 1,563 à 3,141° E et de 50,044 à 50,954° N.
+ * Garde, pas filtre.
+ */
+const EMPRISE_PAS_DE_CALAIS: Emprise = { ouest: 1.49, est: 3.21, sud: 50.0, nord: 51.0 }
 
 /**
  * L'emprise de la Loire-Atlantique, à environ 5 km près.
@@ -618,6 +636,20 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     emprise: EMPRISE_MAINE_ET_LOIRE,
     credit: DEPARTEMENT_MAINE_ET_LOIRE,
     retenir: (proprietes) => proprietes?.['tpdipr_pdipr'] === 'Oui',
+  },
+  /*
+    Le Pas-de-Calais depuis le 28/12, en tronçons. Les codes `AVANCEMENT` n'ont
+    pas de légende et « Hors itinéraire » est montré ; les tronçons que
+    `OBSERVATIO` signale ne sont pas embarqués (#960).
+  */
+  'pas-de-calais': {
+    fichier: 'data/pdipr-pas-de-calais.json',
+    emprise: EMPRISE_PAS_DE_CALAIS,
+    credit: DEPARTEMENT_PAS_DE_CALAIS,
+    retenir: (proprietes) => {
+      const observation = proprietes?.['OBSERVATIO']
+      return typeof observation !== 'string' || !SIGNALE_PAS_DE_CALAIS.test(observation)
+    },
   },
   /*
     Les Pyrénées-Atlantiques depuis le 29/12 : chemins inscrits, tronçon par tronçon. Écartés les 28 que le Département dit fermés, en projet ou à ouvrir (`id_etat`) ; 815 n’ont pas d’état ; 10 « en réserve » sont
