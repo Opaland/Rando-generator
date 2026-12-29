@@ -24,9 +24,9 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.2.0
+## Depuis la 1.3.0
 
-## 1.2.0 — 29/12
+## 1.3.0 — 29/12
 
 ### Applicatif
 
@@ -40,6 +40,23 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Clavier : le trait qui montre où l’on est ne se confond plus avec le tracé d’un GR (#1096).
 - Textes secondaires et avis d’erreur : plus contrastés, et l’erreur n’a plus le rouge du GR (#1096).
+
+## 1.2.0 — 29/12
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Carte : les réseaux masqués sont annoncés, « 3 GR masqués — afficher », et rendus d'un toucher (#759).
+- Fiche : le plus long morceau parcouru d'un seul tenant, et combien de trous il reste (#807).
+- Tracer un itinéraire : aussi au clavier, les flèches déplacent la carte et Entrée pose une étape (#758).
+
+#### Bugs corrigés
+
+- Textes : un seul mot, « sortie ». « Mes traces » devient « Mes sorties », le graphique par mois s'appelle « Historique », et l'aide de la proximité cite le bon bouton, « Ma position » (#765).
+- Réglages : deux sections nommées, « Comptage » et « Claude » ; les renvois vers la clé y mènent, en mode simple aussi (#762).
+- Confidentialité : la promesse de tête nomme son exception, la forme d’un itinéraire importé ou tracé (#840).
+- Tableau de bord : le palmarès et le nombre de « bouclés » ne retiennent que les itinéraires qui ont un nom ou un numéro (#911).
 
 ## 1.1.0 — 29/12
 

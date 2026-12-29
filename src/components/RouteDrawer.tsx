@@ -3,12 +3,14 @@ import { useAppStore } from '../store/appStore.ts'
 import { parTestId, rendreLeFocusAuDepart } from '../lib/focusSuivant.ts'
 import { polylineLengthMeters } from '../core/sampling.ts'
 import { formatDenivele, formatKm } from '../lib/format.ts'
+import { AideClavierDuTrace } from './AideClavierDuTrace.tsx'
 import styles from './RouteDrawer.module.css'
 
 /**
- * Panneau du mode « tracer un itinéraire » : chaque clic sur la carte pose
- * une étape accrochée au sentier le plus proche, et le tracé suit les chemins
- * affichés entre les étapes (plus court chemin, cf. core/routing.ts).
+ * Panneau du mode « tracer un itinéraire » : chaque clic sur la carte, ou
+ * Entrée au clavier, pose une étape accrochée au sentier le plus proche, et
+ * le tracé suit les chemins affichés entre les étapes (plus court chemin,
+ * cf. core/routing.ts).
  */
 export function RouteDrawer() {
   const drawMode = useAppStore((s) => s.drawMode)
@@ -60,7 +62,8 @@ export function RouteDrawer() {
         entre elles.
       </p>
 
-      <p className={styles.stats} data-testid="route-drawer-stats">
+      {/* Annoncé : au clavier, le focus est sur la carte quand il change (#758). */}
+      <p className={styles.stats} role="status" data-testid="route-drawer-stats">
         {drawWaypoints.length} étape{drawWaypoints.length > 1 ? 's' : ''}
         {canSave && ` · ${formatKm(meters)}`}
         {drawGainMeters !== null && ` · ${formatDenivele(drawGainMeters)}`}
@@ -156,6 +159,9 @@ export function RouteDrawer() {
         L’itinéraire est ajouté à « Mes itinéraires » et sa progression est
         calculée comme pour un GR.
       </p>
+      {/* En dernier : plus haut, elle poussait « Enregistrer » hors du panneau
+          en gros texte (#570, 3). */}
+      <AideClavierDuTrace />
     </aside>
   )
 }

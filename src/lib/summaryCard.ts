@@ -72,7 +72,7 @@ export function drawSummaryCard(
       ? `${summary.outings} sortie${summary.outings > 1 ? 's' : ''}${
           summary.period ? ` · ${anneesTexte(summary.period)}` : ''
         }`
-      : 'aucune trace importée'
+      : 'aucune sortie importée'
   ctx.fillText(sorties, 64, 390)
 
   // Colonne de droite : les itinéraires les plus avancés.
@@ -91,7 +91,7 @@ export function drawSummaryCard(
   ctx.fillStyle = GRIS
   ctx.font = `400 24px ${SANS}`
   ctx.fillText(
-    'Calculé sur cet appareil — aucune trace n’a quitté le navigateur.',
+    'Calculé sur cet appareil — aucune sortie n’a quitté le navigateur.',
     64,
     CARD_HEIGHT - 60,
   )

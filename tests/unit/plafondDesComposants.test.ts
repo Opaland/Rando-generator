@@ -116,7 +116,15 @@ const PLAFONDS: Record<string, number> = {
   // Claude, la clé de chacun (#673) : un formulaire et deux états. 75 lignes
   // le 11/11 ; 90 laisse la place d'une phrase d'aide, pas d'un second
   // usage — le récit de sortie et les questions auront leur composant.
-  'ReglageClaude.tsx': 90,
+  // 105 le 29/12 (#762) : devenu une section, qu'un renvoi déplie.
+  'ReglageClaude.tsx': 105,
+  'LienReglageClaude.tsx': 25,
+  // Neufs le 29/12, chacun sorti d'un composant qui touchait son plafond :
+  // le tracé au clavier (#758), les réseaux masqués (#759), la continuité (#807).
+  'AideClavierDuTrace.tsx': 40,
+  'ViseurDuTrace.tsx': 50,
+  'ReseauxMasques.tsx': 50,
+  'SeulTenant.tsx': 30,
   // Le bilan de saison (#673) : 148 lignes le 11/11, puis 61 le 12/11 quand
   // la demande et ses gardes sont parties dans RedactionClaude.tsx.
   'BilanDeSaison.tsx': 75,

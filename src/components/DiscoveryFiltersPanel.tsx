@@ -371,7 +371,7 @@ export function DiscoveryFiltersPanel({
 
       {proximiteFiltreActif && !userPosition && (
         <p className={styles.hint} data-testid="nearby-hint">
-          Position inconnue : activez « Où suis-je ? » sur la carte pour
+          Position inconnue : activez « Ma position » sur la carte pour
           filtrer par proximité. En attendant, ce filtre ne retire rien.
         </p>
       )}

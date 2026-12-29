@@ -6,7 +6,7 @@ import { ActionDuBilan } from './ActionDuBilan.tsx'
 import type { Network } from '../core/types.ts'
 import { displayName, formatKm, formatPct, nomComplet } from '../lib/format.ts'
 import { useCountUp } from '../lib/useCountUp.ts'
-import { isCompleted } from '../core/milestones.ts'
+import { nombreDeBoucles, palmares } from '../core/palmares.ts'
 import { tracesHorsZone } from '../core/couverture.ts'
 import {
   chiffresDeCompletion,
@@ -64,13 +64,11 @@ export function Dashboard({
   // de balisage ou une géométrie OSM imparfaite ne sont pas de la faute du
   // randonneur (cf. src/core/milestones.ts).
   const boucles = useMemo(
-    () =>
-      (matching?.results ?? []).filter((r) => isCompleted(r.pct, seuilBoucle))
-        .length,
-    [matching, seuilBoucle],
+    () => nombreDeBoucles(matching?.results ?? [], itineraries, seuilBoucle),
+    [matching, itineraries, seuilBoucle],
   )
 
-  // Deux chiffres, deux périmètres. « Mes sorties » additionne toutes les
+  // Deux chiffres, deux périmètres. « Historique » additionne toutes les
   // traces ; ce pourcentage ne porte que sur les itinéraires téléchargés.
   // Les deux sont justes, et leur écart n'était expliqué nulle part : on
   // rentre de Bretagne avec le Pilat chargé, les kilomètres montent d'un
@@ -101,13 +99,10 @@ export function Dashboard({
     if (image) downloadBlob(summaryFilename(new Date().toISOString()), image)
   }
 
-  const top5 = useMemo(() => {
-    if (!matching) return []
-    return matching.results
-      .filter((r) => r.pct > 0)
-      .sort((a, b) => b.pct - a.pct || b.doneMeters - a.doneMeters)
-      .slice(0, 5)
-  }, [matching])
+  const top5 = useMemo(
+    () => palmares(matching?.results ?? [], itineraries),
+    [matching, itineraries],
+  )
 
   if (itineraries.length === 0) return null
 

@@ -326,7 +326,7 @@ export async function openSentiersDb(
   if (!factory) {
     throw new DbError(
       'Votre navigateur bloque le stockage local (IndexedDB). ' +
-        'Vos traces ne pourront pas être conservées entre deux visites : ' +
+        'Vos sorties ne pourront pas être conservées entre deux visites : ' +
         'désactivez la navigation privée ou autorisez le stockage pour ce site.',
     )
   }

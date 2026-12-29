@@ -31,7 +31,7 @@ export function RecitDeSortie({
       consigne={CONSIGNE_SORTIE}
       message={messageDesFaits(faits)}
       libelle="Raconter cette sortie"
-      sansCle="Facultatif : avec votre clé d’API Anthropic (Réglages), Claude peut raconter cette sortie."
+      sansCle="Facultatif : avec votre clé d’API Anthropic, Claude peut raconter cette sortie."
       prefixe="recit"
     />
   )

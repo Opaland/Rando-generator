@@ -15,7 +15,7 @@ test('la page dit ce qu’elle fait même sans JavaScript', async ({ page }) => 
   await expect(secours).toContainText('itinéraires de randonnée balisés')
   // La promesse de confidentialité est ce qui distingue le projet : elle doit
   // figurer là aussi, pas seulement dans l'application.
-  await expect(secours).toContainText('ne sont envoyées nulle part')
+  await expect(secours).toContainText('ne quitte votre appareil')
   await expect(secours).toContainText('Activez JavaScript')
 
   // Et l'application elle-même n'a rien affiché : c'est bien le repli qu'on lit.

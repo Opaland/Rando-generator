@@ -26,7 +26,15 @@ interface Redaction {
 }
 
 /** Une erreur dont le message est écrit pour la personne, pas pour la console. */
-export class ErreurClaude extends Error {}
+export class ErreurClaude extends Error {
+  /** `cleRefusee` : le remède est dans Réglages, l'écran y mène (#762). */
+  constructor(
+    message: string,
+    readonly cleRefusee = false,
+  ) {
+    super(message)
+  }
+}
 
 export async function rediger(
   cle: string,
@@ -44,7 +52,7 @@ export async function rediger(
       messages: [{ role: 'user', content: message }],
     })
   } catch (erreur) {
-    throw new ErreurClaude(messageDErreur(erreur, Anthropic))
+    throw erreurClaude(erreur, Anthropic)
   }
   if (reponse.stop_reason === 'refusal') {
     throw new ErreurClaude('Claude a décliné cette demande. Rien n’a été affiché.')
@@ -122,7 +130,7 @@ export async function repondre(
         messages,
       })
     } catch (erreur) {
-      throw new ErreurClaude(messageDErreur(erreur, Anthropic))
+      throw erreurClaude(erreur, Anthropic)
     }
     if (reponse.stop_reason === 'refusal') {
       throw new ErreurClaude('Claude a décliné cette demande. Rien n’a été affiché.')
@@ -162,12 +170,19 @@ export async function repondre(
   throw new ErreurClaude('Claude n’a pas conclu après plusieurs allers-retours. Reformulez la question.')
 }
 
+const CLE_REFUSEE = 'Anthropic refuse cette clé. Vérifiez-la dans Réglages, section Claude.'
+
+function erreurClaude(...args: Parameters<typeof messageDErreur>): ErreurClaude {
+  const message = messageDErreur(...args)
+  return new ErreurClaude(message, message === CLE_REFUSEE)
+}
+
 function messageDErreur(
   erreur: unknown,
   Anthropic: typeof import('@anthropic-ai/sdk').default,
 ): string {
   if (erreur instanceof Anthropic.AuthenticationError) {
-    return 'Anthropic refuse cette clé. Vérifiez-la dans Réglages.'
+    return CLE_REFUSEE
   }
   if (erreur instanceof Anthropic.PermissionDeniedError) {
     return 'Cette clé n’a pas accès à Claude Opus 5.5.'

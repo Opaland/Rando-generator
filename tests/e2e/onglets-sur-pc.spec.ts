@@ -26,7 +26,7 @@ test('la barre est là, et elle ne cache rien', async ({ page }) => {
   await expect(page.getByTestId('barre-onglets')).toBeVisible()
 
   // L'onglet actif au départ est « Carte ». Si la barre filtrait, « Réglages »
-  // et « Mes traces » seraient absents du document — ils sont là.
+  // et « Mes sorties » seraient absents du document — ils sont là.
   await expect(page.getByTestId('settings')).toHaveCount(1)
   await expect(page.getByTestId('gpx-dropzone')).toHaveCount(1)
   await expect(page.getByTestId('zone-section')).toHaveCount(1)

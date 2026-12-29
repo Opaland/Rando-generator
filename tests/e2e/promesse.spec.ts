@@ -6,12 +6,12 @@ import { estAlEcran, mockExternalNetwork } from './helpers.ts'
  * obtient, et un seul bouton : l'exemple. Venir avec ses sorties demandait de
  * fermer le guide, puis de deviner l'onglet.
  */
-test('au bureau, « Mes traces » repliée : le focus va à son titre', async ({ page }) => {
+test('au bureau, « Mes sorties » repliée : le focus va à son titre', async ({ page }) => {
   await mockExternalNetwork(page)
   await page.goto('/')
-  await page.getByRole('heading', { name: 'Mes traces' }).click()
+  await page.getByRole('heading', { name: 'Mes sorties' }).click()
   await page.getByTestId('guide-ajouter-sorties').click()
-  await expect(page.locator('summary', { hasText: 'Mes traces' })).toBeFocused()
+  await expect(page.locator('summary', { hasText: 'Mes sorties' })).toBeFocused()
 })
 
 for (const viewport of [

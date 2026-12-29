@@ -251,7 +251,7 @@ test('gpx-errors : une archive sans trace se voit', async ({ page }) => {
   })
 
   const alerte = page.getByTestId('gpx-errors')
-  await expect(alerte).toContainText(/aucune trace/i)
+  await expect(alerte).toContainText(/aucun fichier GPX/i)
   expect(await estAlEcran(page, 'gpx-errors')).toBe(true)
 })
 

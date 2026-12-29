@@ -85,7 +85,7 @@ export function LigneDItineraire({
             mesuré. Rien quand les traces le bouclent déjà. */}
         {declare && !isCompleted(pct, seuilBoucle) && (
           <span className={styles.rowFacts} data-testid="ligne-declaree">
-            déclaré fait, sans trace
+            déclaré fait, sans enregistrement GPS
           </span>
         )}
         <ProgressBalise

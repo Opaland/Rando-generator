@@ -3,7 +3,7 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.2.0'
+export const VERSION = '1.3.0'
 
 export const NOUVEAUTES = [
   'Chaque réseau se reconnaît à sa balise dessinée, avec son nom à côté.',

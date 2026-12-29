@@ -41,6 +41,11 @@ interface EtatCleClaude {
   poser: (cle: string, garder: boolean) => void
   /** Oublie la clé, en mémoire et sur l'appareil. */
   oublier: () => void
+  /** On vient de demander la section « Claude » de Réglages (#762). */
+  reglageVise: boolean
+  viserLeReglage: () => void
+  /** La section est ouverte et tient le focus : la demande est servie. */
+  reglageAtteint: () => void
 }
 
 export const useCleClaude = create<EtatCleClaude>((set) => {
@@ -48,6 +53,13 @@ export const useCleClaude = create<EtatCleClaude>((set) => {
   return {
     cle: gardee,
     gardee: gardee !== null,
+    reglageVise: false,
+    viserLeReglage: () => {
+      set({ reglageVise: true })
+    },
+    reglageAtteint: () => {
+      set({ reglageVise: false })
+    },
     poser: (cle, garder) => {
       const propre = cle.trim()
       if (!propre) return

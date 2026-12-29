@@ -77,6 +77,7 @@ describe('sectionsDeLOnglet', () => {
     'historique',
     'listeItineraires',
     'reglages',
+    'claude',
     'sauvegarde',
   ] as const
 

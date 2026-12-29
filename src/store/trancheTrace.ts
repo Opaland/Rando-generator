@@ -247,7 +247,7 @@ export function trancheTrace(deps: DependancesTrace): ActionsTrace {
       if (!key) {
         deps.set({
           drawError:
-            'Aucun sentier à proximité de ce point : cliquez plus près d’un tracé affiché.',
+            'Aucun sentier à proximité de ce point : approchez-vous d’un tracé affiché.',
         })
         return
       }

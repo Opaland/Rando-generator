@@ -431,7 +431,7 @@ describe('resumeFusion', () => {
         { tracks: [], ajoutees: 12, ignorees: 3 },
         { itineraries: [], ajoutes: 1, ignores: 0 },
       ),
-    ).toBe('12 traces ajoutées, 1 itinéraire ajouté, 3 déjà présents.')
+    ).toBe('12 sorties ajoutées, 1 itinéraire ajouté, 3 déjà présents.')
   })
 
   it('accorde au singulier', () => {
@@ -440,7 +440,7 @@ describe('resumeFusion', () => {
         { tracks: [], ajoutees: 1, ignorees: 1 },
         { itineraries: [], ajoutes: 0, ignores: 0 },
       ),
-    ).toBe('1 trace ajoutée, 1 déjà présent.')
+    ).toBe('1 sortie ajoutée, 1 déjà présent.')
   })
 
   it('ne laisse pas croire à un import réussi quand rien n’est entré', () => {
@@ -505,7 +505,7 @@ describe('domaine de validité à la restauration (issue #170)', () => {
 
   /*
     Issue #559, point 4 (QA, vu trois fois) : une sauvegarde portant
-    `points: [[4.5,95],[4.6,120]]` donnait « 1 trace ajoutée », de
+    `points: [[4.5,95],[4.6,120]]` donnait « 1 sortie ajoutée », de
     2 779,9 km, toujours là après rechargement. `estPoint` vérifiait des
     nombres, pas un lieu : GPX, TCX, FIT et l'enregistreur appellent
     `estDansLeMonde`, la restauration non.

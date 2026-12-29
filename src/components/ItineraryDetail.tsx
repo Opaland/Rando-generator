@@ -42,6 +42,7 @@ import { EtapesDeLItineraire } from './EtapesDeLItineraire.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import { PoiSection } from './PoiSection.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
+import { SeulTenant } from './SeulTenant.tsx'
 import styles from './ItineraryDetail.module.css'
 import { penteMaximaleSurTroncons, libellePente } from '../core/pente.ts'
 import { bandesDeRevetement } from '../core/revetement.ts'
@@ -323,6 +324,7 @@ export function ItineraryDetail() {
         <p className={styles.km} data-testid="itinerary-detail-milestone">
           {phraseDeJalon(pct, total, seuilBoucle)}
         </p>
+        <SeulTenant itin={itin} samples={relevantMatching?.samples} />
         {/*
           L'effort qualifié (issue #156), avec ce sur quoi il repose — et non
           le seul mot, qui pourrait passer pour une cotation.

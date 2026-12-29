@@ -87,7 +87,7 @@ test('une sauvegarde s’enregistre, et se relit sur un appareil vierge', async 
 
   // La sortie est revenue — et le pourcentage avec elle.
   await expect(page.getByTestId('backup-message')).toContainText(
-    '1 trace ajoutée',
+    '1 sortie ajoutée',
   )
   await expect(page.getByTestId('global-pct')).toHaveText('55,3 %', {
     timeout: 15_000,
@@ -204,7 +204,7 @@ test('une date illisible dans une sauvegarde s’affiche « date inconnue »', a
     buffer: Buffer.from(JSON.stringify(json), 'utf-8'),
   })
   await expect(page.getByTestId('backup-message')).toContainText(
-    '1 trace ajoutée',
+    '1 sortie ajoutée',
   )
 
   const liste = page.getByTestId('tracks-list')
@@ -367,7 +367,7 @@ test.describe('sur un téléphone neuf', () => {
   test('sa sauvegarde rend les sorties, et le dit à l’écran', async ({ page }) => {
     await deposer(page, 1)
     await expect(page.getByTestId('tracks-list')).toContainText('ancienne.gpx')
-    await expect(page.getByTestId('gpx-avis')).toContainText('1 trace ajoutée')
+    await expect(page.getByTestId('gpx-avis')).toContainText('1 sortie ajoutée')
     await expect.poll(() => estAlEcran(page, 'gpx-avis')).toBe(true)
   })
 

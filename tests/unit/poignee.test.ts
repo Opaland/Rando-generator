@@ -18,7 +18,7 @@ import { libellePoignee } from '../../src/core/poignee.ts'
 describe('le libellé de la poignée', () => {
   it('dit ce que la feuille contient quand il n’y a rien à compter', () => {
     expect(libellePoignee({ sortie: null, pourcentage: null, zoneEnRoute: false })).toBe(
-      'Zones, traces et réglages',
+      'Zones, sorties et réglages',
     )
   })
 

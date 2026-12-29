@@ -1,4 +1,5 @@
 import { contenuLegende } from '../core/legende.ts'
+import { comptesMasques } from '../core/lisibilite.ts'
 import { useAppStore } from '../store/appStore.ts'
 import {
   NETWORK_COLORS,
@@ -12,6 +13,7 @@ import {
   TERRAIN_TIRETS,
 } from '../lib/revetementDisplay.ts'
 import { LegendeDuFond } from './LegendeDuFond.tsx'
+import { ReseauxMasques } from './ReseauxMasques.tsx'
 import { useReseauDeFond } from '../store/reseauDeFond.ts'
 import { useReseauxVisibles } from '../store/reseauxVisibles.ts'
 import styles from './MapLegend.module.css'
@@ -33,18 +35,26 @@ export function MapLegend() {
   const aDesTraces = useAppStore((s) => s.tracks.length > 0)
   const itineraireRegarde = useAppStore((s) => s.detailItineraryId)
   const reseauDeFond = useReseauDeFond((s) => s.reseau.features.length > 0)
-  const reseauxVisibles = useReseauxVisibles((s) => s.reseauxVisibles)
+  const reseauxVisibles = new Set(useReseauxVisibles((s) => s.reseauxVisibles))
+  const traceEnCours = useAppStore((s) => s.drawMode)
   const contenu = contenuLegende({
     itineraires,
     itinerairesPerso,
     aDesTraces,
-    reseauxVisibles: new Set(reseauxVisibles),
+    reseauxVisibles,
     itineraireRegarde,
     reseauDeFond,
   })
 
+  // Fiche ouverte ou tracé en cours : on regarde autre chose, et la ligne
+  // prendrait 44 px à ce qui reste de carte au téléphone (#759).
+  const masques =
+    itineraireRegarde === null && !traceEnCours
+      ? comptesMasques(itineraires, reseauxVisibles)
+      : []
+
   // Rien à nommer : pas de cadre vide posé sur la carte.
-  if (contenu.vide) return null
+  if (contenu.vide && masques.length === 0) return null
 
   return (
     <div className={styles.legend} data-testid="map-legend">
@@ -115,6 +125,7 @@ export function MapLegend() {
           </span>
         </div>
       )}
+      <ReseauxMasques masques={masques} />
     </div>
   )
 }

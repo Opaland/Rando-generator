@@ -138,3 +138,21 @@
   height: 3px;
   border-radius: 1px;
 }
+
+/*
+  « 3 GR masqués — afficher » (#759) : le lien d'action du socle, avec la
+  hauteur du jeton commun — 44 px au doigt, et la légende ne grossit pas au
+  curseur. Toute la ligne se touche, le souligné ne porte que l'action.
+*/
+.legend .masques {
+  min-height: var(--cible-mini);
+  padding: 0;
+  justify-content: flex-start;
+  text-align: left;
+  text-decoration: none;
+  white-space: pre-wrap;
+}
+
+.afficher {
+  text-decoration: underline;
+}

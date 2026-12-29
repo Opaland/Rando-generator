@@ -121,6 +121,12 @@ interface Sections {
   prochaineSortie: boolean
   historique: boolean
   reglages: boolean
+  /**
+   * Visible dans les deux modes (#762) : « Raconter cette sortie » l'est, et
+   * son renvoi menait en mode simple à une section qui n'existait pas. Qui a
+   * posé une clé doit aussi pouvoir l'oublier.
+   */
+  claude: boolean
   sauvegarde: boolean
 }
 
@@ -144,6 +150,7 @@ export function sectionsVisibles(mode: ModeAffichage): Sections {
     prochaineSortie: complet,
     historique: complet,
     reglages: complet,
+    claude: true,
     sauvegarde: complet,
   }
 }
