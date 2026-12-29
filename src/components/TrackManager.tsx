@@ -26,6 +26,8 @@ import {
 import { downloadTextFile } from '../lib/download.ts'
 import { useContoursDeZone } from '../lib/useContoursDeZone.ts'
 import { RecitDeSortie } from './RecitDeSortie.tsx'
+import { Avis } from './Avis.tsx'
+import { EtatVide } from './EtatVide.tsx'
 import styles from './TrackManager.module.css'
 import { dateAffichee } from '../core/valeurLue.ts'
 import { emprise, empriseDesNouvelles } from '../core/emprise.ts'
@@ -195,15 +197,12 @@ export function TrackManager({
       </div>
 
       {importing && (
-        <p
-          className={`avis avis-attention ${styles.importing}`}
+        <Avis
+          ton="attente"
+          mot={importProgress ? importProgressLabel(importProgress) : 'Import en cours…'}
           role="status"
-          data-testid="gpx-importing"
-        >
-          {importProgress
-            ? importProgressLabel(importProgress)
-            : 'Import en cours…'}
-        </p>
+          testId="gpx-importing"
+        />
       )}
 
       {bilanAJour && (
@@ -216,13 +215,16 @@ export function TrackManager({
       <RetoursDImport />
 
       {importDoublons.length > 0 && (
-        <div className={`avis avis-attention ${styles.doublons}`} data-testid="gpx-doublons">
-          <p>
-            {importDoublons.length === 1
-              ? 'Un fichier ressemble à une sortie déjà importée.'
-              : `${importDoublons.length} fichiers ressemblent à des sorties déjà importées.`}{' '}
-            À vous de voir.
-          </p>
+        <Avis
+          ton="attention"
+          mot="À vous de voir."
+          className={styles.doublons}
+          testId="gpx-doublons"
+        >
+          {' '}
+          {importDoublons.length === 1
+            ? 'Un fichier ressemble à une sortie déjà importée.'
+            : `${String(importDoublons.length)} fichiers ressemblent à des sorties déjà importées.`}
           <ul>
             {importDoublons.map((doublon) => (
               <li key={doublon.id}>
@@ -254,13 +256,13 @@ export function TrackManager({
               </button>
             </span>
           )}
-        </div>
+        </Avis>
       )}
 
       {tracks.length === 0 ? (
-        <p className={styles.empty} data-testid="tracks-empty">
-          Aucune sortie pour l’instant.
-        </p>
+        <EtatVide mot="Aucune sortie pour l’instant." testId="tracks-empty">
+          <p>Importez vos fichiers ci-dessus, ou enregistrez-en une.</p>
+        </EtatVide>
       ) : (
         <>
           {tracks.length >= SEUIL_GROUPEMENT && (
@@ -494,8 +496,13 @@ function ItemTrace({
         onConfirm={() => void removeTrack(track.id)}
       />
       {ouvert && (
-        <div className={`avis avis-neutre ${styles.outing}`} data-testid="track-outing">
-          <p className={styles.outingTitle}>{outingLabel(track)}</p>
+        <Avis
+          ton="neutre"
+          signe="info"
+          mot={outingLabel(track)}
+          className={styles.outing}
+          testId="track-outing"
+        >
           {outingDetail.loading ? (
             <p className={styles.outingHint} role="status">
               Calcul de la sortie…
@@ -546,7 +553,7 @@ function ItemTrace({
           {!outingDetail.loading && (
             <RecitDeSortie track={track} highlights={outingDetail.highlights} />
           )}
-        </div>
+        </Avis>
       )}
     </li>
   )

@@ -1,6 +1,18 @@
 import { create } from 'zustand'
-import type { DiscoveryFilters } from '../core/discovery.ts'
-import type { Fragment } from '../core/intention.ts'
+import {
+  ALL_FILTERS,
+  CHAMPS_DU_PILOTE,
+  CHAMPS_LIBRES,
+  CHAMPS_PILOTES,
+  DENIVELES,
+  DUREES,
+  LONGUEURS,
+  PROXIMITES,
+  TOUTES_LONGUEURS,
+  type ChampPilote,
+  type DiscoveryFilters,
+} from '../core/discovery.ts'
+import { lireIntention, type Fragment } from '../core/intention.ts'
 
 /** Le tri de la liste des itinéraires. */
 export type SortKey = 'pct' | 'name' | 'length' | 'duration'
@@ -109,4 +121,124 @@ export function poserFiltre<K extends keyof FiltresDeSortie>(cle: K) {
       return suite
     })
   }
+}
+
+const setDepuisQuestion = poserFiltre('depuisQuestion')
+
+/**
+ * Ce que les paliers et la phrase demandent, réunis.
+ *
+ * Lu à deux endroits : la liste, qui filtre, et « Trouver une sortie », qui
+ * dit si un filtre est actif (#760). Une seule fonction, donc un seul avis.
+ */
+export function filtresPoses(
+  etat: Pick<
+    FiltresDeSortie,
+    | 'longueurIndex'
+    | 'dureeIndex'
+    | 'deniveleIndex'
+    | 'proximiteIndex'
+    | 'shape'
+    | 'sol'
+    | 'depuisQuestion'
+  >,
+): DiscoveryFilters {
+  const plage = LONGUEURS[etat.longueurIndex] ?? TOUTES_LONGUEURS
+  return {
+    ...ALL_FILTERS,
+    minKm: plage.minKm,
+    maxKm: plage.maxKm,
+    maxMinutes: DUREES[etat.dureeIndex]?.minutes ?? null,
+    maxGain: DENIVELES[etat.deniveleIndex]?.gain ?? null,
+    maxAwayKm: PROXIMITES[etat.proximiteIndex]?.km ?? null,
+    shape: etat.shape,
+    sol: etat.sol,
+    // Ce que la question a posé l'emporte sur le palier, et seulement sur
+    // les champs qu'elle a posés : elle n'efface rien d'autre.
+    ...etat.depuisQuestion,
+  }
+}
+
+/**
+ * Le palier d'eau ne vaut que sur les points chargés pour cette zone. Gardé
+ * d'une zone à l'autre (#761), il vidait la liste de la suivante, où rien
+ * n'est encore cherché — et son `<select>` n'y existe pas encore pour le
+ * montrer (relecture adverse du 17/12).
+ */
+export function palierDEau(detourEau: number | null, hasPois: boolean): number | null {
+  return hasPois ? detourEau : null
+}
+
+/** Un critère au moins écarte-t-il des itinéraires ? */
+export function unFiltreEstActif(filtres: DiscoveryFilters, palierEau: number | null): boolean {
+  return (
+    palierEau !== null ||
+    CHAMPS_LIBRES.some((champ) => filtres[champ] !== null) ||
+    filtres.shape !== 'all' ||
+    filtres.sol !== 'all'
+  )
+}
+
+/** Remet tous les critères à zéro, et rien d'autre : ni le tri, ni le filtre par nom. */
+export function reinitialiserLesFiltres(): void {
+  const { query, sortKey } = useFiltresDeSortie.getState()
+  useFiltresDeSortie.setState({ ...FILTRES_DE_DEPART, query, sortKey })
+}
+
+/** Lit la phrase, et pose dans les listes ce qu'elle a compris. */
+export function lancerLaQuestion(texte: string): void {
+  const lue = lireIntention(texte)
+  if (lue.compris.length === 0) {
+    setDepuisQuestion(null)
+    poserFiltre('incompris')(lue.incompris)
+    poserFiltre('compris')([])
+    return
+  }
+  /*
+    `shape` et `sol` ont des options exactes dans leurs listes : la
+    question les y pose directement. Les cinq autres sont des nombres
+    libres, qu'aucun palier ne représente forcément.
+
+    Une boucle sur la table plutôt que cinq `else if` recopiés : ils
+    disaient la même chose cinq fois, et le cinquième était de toute façon
+    inatteignable pour le vérificateur de types. `lue.filtres` part de
+    `ALL_FILTERS`, tout à `null` — seul ce qu'une règle a posé en sort.
+  */
+  poserFiltre('shape')(lue.filtres.shape)
+  poserFiltre('sol')(lue.filtres.sol)
+  const pose: Partial<DiscoveryFilters> = {}
+  for (const clef of CHAMPS_LIBRES) {
+    const valeur = lue.filtres[clef]
+    if (valeur !== null) pose[clef] = valeur
+  }
+  setDepuisQuestion(Object.keys(pose).length > 0 ? pose : null)
+  poserFiltre('incompris')(lue.incompris)
+  poserFiltre('compris')(lue.compris)
+}
+
+/**
+ * Rendre la main sur un champ que la question tenait.
+ *
+ * Les deux bornes de longueur partent ensemble : une question qui a posé
+ * « entre 8 et 12 km » ne laisse pas un minimum orphelin quand on choisit
+ * un palier à la main.
+ *
+ * On reconstruit l'objet à partir des clés qu'on garde, plutôt que de
+ * poser `undefined` : `exactOptionalPropertyTypes` refuse la seconde
+ * façon, et il a raison — « absent » et « présent et indéfini » ne sont
+ * pas la même chose quand on étale l'objet sur les filtres.
+ */
+export function reprendreLaMain(champ: ChampPilote): void {
+  setDepuisQuestion((avant) => {
+    if (!avant) return avant
+    const gardees = CHAMPS_PILOTES.filter((c) => c !== champ).flatMap(
+      (c) => CHAMPS_DU_PILOTE[c],
+    )
+    const apres: Partial<DiscoveryFilters> = {}
+    for (const clef of gardees) {
+      const valeur = avant[clef]
+      if (valeur !== undefined) apres[clef] = valeur
+    }
+    return Object.keys(apres).length > 0 ? apres : null
+  })
 }

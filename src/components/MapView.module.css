@@ -4,10 +4,8 @@
 }
 
 .mapError {
-  margin: var(--espace-8) auto;
+  margin: var(--pas-5) auto;
   max-width: 420px;
-  padding: var(--espace-6) var(--espace-7);
-  border-radius: var(--rayon-sm);
 }
 
 .map :global(.maplibregl-ctrl-attrib) {

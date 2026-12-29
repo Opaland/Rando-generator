@@ -1,5 +1,6 @@
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useAppStore } from '../store/appStore.ts'
+import { Avis } from './Avis.tsx'
 import styles from './Enregistreur.module.css'
 
 /**
@@ -9,12 +10,20 @@ import styles from './Enregistreur.module.css'
  */
 export function AvisDisquePlein() {
   const refuse = useAppStore((s) => s.disqueRefuse)
-  const ref = useDefilerVersAlerte<HTMLParagraphElement>(refuse, 'disque')
+  const ref = useDefilerVersAlerte<HTMLDivElement>(refuse, 'disque')
   if (!refuse) return null
   return (
-    <p ref={ref} className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-disque-plein">
-      Stockage plein ou indisponible : la suite n’est plus enregistrée sur
-      l’appareil. Gardez Sentiers ouvert et libérez de la place.
-    </p>
+    <Avis
+      boite={ref}
+      ton="echec"
+      mot="Stockage plein ou indisponible"
+      className={styles.erreur}
+      role="alert"
+      testId="sortie-disque-plein"
+    >
+      {' '}
+      : la suite n’est plus enregistrée sur l’appareil. Gardez Sentiers ouvert
+      et libérez de la place.
+    </Avis>
   )
 }

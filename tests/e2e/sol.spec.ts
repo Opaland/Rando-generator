@@ -53,9 +53,6 @@ test('le filtre du sol écarte ce dont on ne sait rien', async ({ page }) => {
   await expect(liste).toContainText('GR 7')
   await expect(liste).toContainText('Sentier des Crêtes')
 
-  // Le panneau de filtres est replié par défaut : il faut l'ouvrir, comme
-  // le fait `decouverte.spec.ts`.
-  await page.getByTestId('discovery-filters').locator('summary').click()
   await page.getByTestId('list-sol').selectOption('roulant')
 
   await expect(liste).toContainText('GR 7')

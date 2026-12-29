@@ -27,7 +27,6 @@ test.describe('une question en toutes lettres', () => {
     })
     await afficherTousLesReseaux(page)
     await ouvrirOnglet(page, 'progression')
-    await page.getByTestId('discovery-filters').locator('summary').click()
   })
 
   test('pose les paliers, et montre le nombre qu’on a écrit', async ({

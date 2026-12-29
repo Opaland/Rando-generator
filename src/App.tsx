@@ -10,6 +10,8 @@ import { parSelecteur, parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
 import { useRetourFermeLaFiche } from './lib/retourFermeLaFiche.ts'
 import { About } from './components/About.tsx'
 import { Version } from './components/Version.tsx'
+import { Avis } from './components/Avis.tsx'
+import { AvisDuMessage } from './components/AvisDuMessage.tsx'
 import { Backup } from './components/Backup.tsx'
 import { CustomItineraries } from './components/CustomItineraries.tsx'
 import { Dashboard } from './components/Dashboard.tsx'
@@ -24,7 +26,7 @@ import { ItineraryCard } from './components/ItineraryCard.tsx'
 import { ItineraryDetail } from './components/ItineraryDetail.tsx'
 import { ItineraryList } from './components/ItineraryList.tsx'
 import { LocateButton } from './components/LocateButton.tsx'
-import { NextOuting } from './components/NextOuting.tsx'
+import { DiscoveryFiltersPanel } from './components/DiscoveryFiltersPanel.tsx'
 import { Objectifs } from './components/Objectifs.tsx'
 import { OfflineBanner } from './components/OfflineBanner.tsx'
 import { UpdateBanner } from './components/UpdateBanner.tsx'
@@ -59,6 +61,7 @@ import { ZonePicker } from './components/ZonePicker.tsx'
 import { useEcranBas, useEcranCompact } from './lib/ecran.ts'
 import { pourcentageMesurable } from './core/milestones.ts'
 import { useAppStore } from './store/appStore.ts'
+import { useAPropos } from './store/aPropos.ts'
 import { useCleClaude } from './store/cleClaude.ts'
 import { useReseauxVisibles } from './store/reseauxVisibles.ts'
 import styles from './App.module.css'
@@ -266,7 +269,7 @@ function App() {
     if (traceOuvert) racine.dataset['trace'] = 'ouvert'
     else delete racine.dataset['trace']
   }, [traceOuvert])
-  const [aboutOpen, setAboutOpen] = useState(false)
+  const ouvrirAPropos = useAPropos((s) => s.ouvrir)
   /**
    * null = personne n'a touché la poignée, la position se déduit de l'état
    * (voir `positionInitiale`, qui porte les raisons). Dès qu'on la touche,
@@ -520,7 +523,7 @@ function App() {
           className="btn-sur-sombre"
           data-testid="about-open"
           onClick={() => {
-            setAboutOpen(true)
+            ouvrirAPropos()
           }}
         >
           À propos
@@ -531,9 +534,13 @@ function App() {
       <UpdateBanner />
 
       {dbWarning && (
-        <p className={styles.dbWarning} role="alert" data-testid="db-warning">
-          {dbWarning}
-        </p>
+        <AvisDuMessage
+          ton="attention"
+          message={dbWarning}
+          defaut="Stockage à vérifier."
+          role="alert"
+          testId="db-warning"
+        />
       )}
 
       <div ref={layoutRef} className={styles.layout} data-testid="layout">
@@ -662,14 +669,15 @@ function App() {
                 <Objectifs />
               </Ancre>
             )}
-            {sections.prochaineSortie && visible('prochaineSortie') && (
-              <Ancre section="prochaineSortie">
-                <NextOuting />
-              </Ancre>
-            )}
             {sections.historique && visible('historique') && (
               <Ancre section="historique">
                 <History />
+              </Ancre>
+            )}
+            {/* Collée à la liste : ses filtres la commandent (#760). */}
+            {sections.trouverUneSortie && visible('trouverUneSortie') && (
+              <Ancre section="trouverUneSortie">
+                <DiscoveryFiltersPanel />
               </Ancre>
             )}
             {sections.itineraires && visible('listeItineraires') && (
@@ -766,7 +774,7 @@ function App() {
         <main className={styles.main}>
           <Suspense
             fallback={
-              <p className={styles.mapLoading}>Chargement de la carte…</p>
+              <Avis ton="attente" mot="Chargement de la carte…" className={styles.mapLoading} />
             }
           >
             <MapView />
@@ -848,12 +856,7 @@ function App() {
 
       {compact && barreOnglets}
 
-      <About
-        open={aboutOpen}
-        onClose={() => {
-          setAboutOpen(false)
-        }}
-      />
+      <About />
     </div>
   )
 }

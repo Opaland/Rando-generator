@@ -1,10 +1,13 @@
 .dialog {
   border: none;
-  border-radius: var(--rayon-lg);
+  border-radius: var(--rayon);
   padding: 0;
   max-width: 560px;
   width: calc(100% - 32px);
   max-height: 85vh;
+  /* Tab ne range pas un lien sous l'en-tête collant (WCAG 2.4.11). En `rem` :
+     deux lignes de titre et leurs marges, quelle que soit la taille du texte. */
+  scroll-padding-top: calc(4rem + 2 * var(--pas-2));
   background: var(--papier);
   color: var(--encre);
 }
@@ -14,13 +17,13 @@
 }
 
 .content {
-  padding: var(--espace-7) var(--espace-8) var(--espace-8);
+  padding: var(--pas-4) var(--pas-5) var(--pas-5);
   display: grid;
-  gap: var(--espace-7);
+  gap: var(--pas-4);
 }
 
 .content h3 {
-  margin: 0 0 var(--espace-2);
+  margin: 0 0 var(--pas-1);
 }
 
 .content p,
@@ -30,19 +33,39 @@
 }
 
 .content ul {
-  padding-left: var(--espace-7);
+  padding-left: var(--pas-4);
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
+}
+
+.content .sommaire {
+  list-style: none;
+  padding: 0;
+  gap: 0;
+}
+
+.entree {
+  padding: 0;
+  justify-content: flex-start;
+  text-align: left;
 }
 
 .content a {
   color: var(--action-lisible);
 }
 
+/* Collant : la croix reste à portée quand un « ? » ouvre loin du haut (#768). */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--papier);
+  /* Jusqu'aux bords : le texte défile dessous sans dépasser sur les côtés. */
+  margin: 0 calc(-1 * var(--pas-5));
+  padding: var(--pas-2) var(--pas-5);
   display: flex;
   align-items: center;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
 }
 
 .header h2 {

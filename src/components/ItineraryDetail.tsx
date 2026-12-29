@@ -43,6 +43,8 @@ import { ElevationChart } from './ElevationChart.tsx'
 import { PoiSection } from './PoiSection.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import { SeulTenant } from './SeulTenant.tsx'
+import { Avis } from './Avis.tsx'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './ItineraryDetail.module.css'
 import { penteMaximaleSurTroncons, libellePente } from '../core/pente.ts'
 import { bandesDeRevetement } from '../core/revetement.ts'
@@ -542,14 +544,15 @@ export function ItineraryDetail() {
             Profil altimétrique
           </h4>
           {elevationLoading && (
-            <p className={styles.hint} role="status">
-              Calcul du relief…
-            </p>
+            <Avis ton="attente" mot="Calcul du relief…" role="status" />
           )}
           {elevationError && (
-            <p className={styles.hint} role="status">
-              {elevationError}
-            </p>
+            <AvisDuMessage
+              ton="echec"
+              message={elevationError}
+              defaut="Relief indisponible."
+              role="status"
+            />
           )}
           {/*
             Le service a répondu — ce n'est pas `elevationError` — mais aucun
@@ -561,14 +564,16 @@ export function ItineraryDetail() {
             l'IGN.
           */}
           {elevationProfile && !stats && (
-            <p
-              className={styles.hint}
+            <Avis
+              ton="discret"
+              mot="Relief indisponible ici"
               role="status"
-              data-testid="elevation-indisponible"
+              testId="elevation-indisponible"
             >
-              Relief indisponible ici : le modèle numérique de terrain de
-              l’IGN ne couvre pas cette zone.
-            </p>
+              {' '}
+              : le modèle numérique de terrain de l’IGN ne couvre pas cette
+              zone.
+            </Avis>
           )}
           {elevationProfile && stats && (
             <>

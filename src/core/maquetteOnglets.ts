@@ -26,7 +26,7 @@ export type SectionApp =
   | 'itinerairesPerso'
   | 'tableauDeBord'
   | 'objectifs'
-  | 'prochaineSortie'
+  | 'trouverUneSortie'
   | 'historique'
   | 'listeItineraires'
   | 'reglages'
@@ -105,7 +105,7 @@ const RANGEMENT: Record<Onglet, SectionApp[]> = {
   progression: [
     'tableauDeBord',
     'objectifs',
-    'prochaineSortie',
+    'trouverUneSortie',
     'listeItineraires',
   ],
   reglages: ['reglages', 'claude', 'sauvegarde'],
@@ -140,7 +140,7 @@ const ANCRES: Record<SectionApp, string> = {
   itinerairesPerso: 'itineraires-perso',
   tableauDeBord: 'tableau-de-bord',
   objectifs: 'objectifs',
-  prochaineSortie: 'prochaine-sortie',
+  trouverUneSortie: 'trouver-une-sortie',
   listeItineraires: 'liste-itineraires',
   historique: 'historique',
   reglages: 'reglages',

@@ -84,7 +84,7 @@ for (const vue of [
       await expect.poll(() => mesures(page), { timeout: 10_000 }).toEqual({
         boutonSurFiche: 12,
         boutonAGauche: 'oui',
-        creditSurFiche: 10,
+        creditSurFiche: 12,
         boutonPeint: 'ok',
         moinsPeint: 'ok',
       })

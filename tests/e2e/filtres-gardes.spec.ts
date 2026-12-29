@@ -22,7 +22,6 @@ test('un filtre posé survit à un aller-retour d’onglet', async ({ page }) =>
   await afficherTousLesReseaux(page)
 
   await page.getByTestId('onglet-progression').click()
-  await page.getByTestId('discovery-filters').locator('summary').click()
   await page.getByTestId('list-length').selectOption({ index: 2 })
   await page.getByTestId('list-sort').selectOption('name')
   const longueur = await page.getByTestId('list-length').inputValue()
@@ -60,7 +59,6 @@ test('un palier de détour ne vide pas la liste d’une autre zone', async ({ pa
   })
   await afficherTousLesReseaux(page)
 
-  await page.getByTestId('discovery-filters').locator('summary').click()
   await page.getByTestId('list-charger-pois').click()
   await expect(page.getByTestId('list-eau')).toBeVisible({ timeout: 15_000 })
   await page.getByTestId('list-eau').selectOption({ index: 1 })
@@ -88,7 +86,6 @@ test('« Réinitialiser » remet aussi le sol', async ({ page }) => {
   })
   await afficherTousLesReseaux(page)
   await page.getByTestId('onglet-progression').click()
-  await page.getByTestId('discovery-filters').locator('summary').click()
 
   await page.getByTestId('list-sol').selectOption('roulant')
   await page.getByTestId('list-reset').click()

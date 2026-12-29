@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .demarrer {
@@ -16,10 +16,7 @@
 
 .reprise,
 .erreur {
-  margin: 0;
   font-size: var(--texte-mention);
-  padding: var(--espace-3) var(--espace-4);
-  border-radius: var(--rayon-md);
 }
 
 /*
@@ -32,7 +29,7 @@
   margin: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .chiffre dt {
@@ -50,7 +47,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
 }
 
 .action {

@@ -329,7 +329,9 @@ par le CLI Playwright.
    toujours annoncé, jamais présenté comme du 100 %. Les autres affichent ce
    qu'il reste avant le prochain jalon (25, 50, 75, 90, 100 %).
 
-7. **Trouver une sortie** : le panneau « Trouver une sortie » filtre par
+7. **Trouver une sortie** : une section dépliée de « Progression », juste
+   au-dessus de la liste. Elle propose d'abord la prochaine sortie (point 8),
+   puis filtre par
    longueur, durée, dénivelé, forme (boucle ou aller simple, déduite de la
    géométrie du tracé), **sol**, **eau sur le chemin** et proximité de votre
    position. Longueur, durée, dénivelé, forme et proximité ne s'appliquent
@@ -347,14 +349,15 @@ par le CLI Playwright.
    l'on n'a pas trouvé d'eau dans ce rayon, pas un itinéraire sans eau — un
    point absent d'OpenStreetMap veut dire que personne ne l'a saisi.
 
-   **Ou dites-le en une phrase.** « Une boucle facile de moins de 12 km, pas
+   **Dites-le en une phrase.** « Une boucle facile de moins de 12 km, pas
    plus de 400 m de dénivelé, à 30 km de chez moi » remplit les listes
    ci-dessus. Aucun modèle, aucun téléchargement, aucun appel réseau — des
    règles de lecture, dans `src/core/intention.ts`. Et **ce qui n'a pas été
    compris est écrit à l'écran** plutôt qu'avalé : « je n'ai pas su quoi
    faire de : chèvres ».
 
-8. **Prochaine sortie** : l'application propose le plus long tronçon non
+8. **Prochaine sortie**, en tête de « Trouver une sortie » : l'application
+   propose le plus long tronçon non
    parcouru d'un seul tenant, pondéré par la distance pour s'y rendre — un
    tronçon de 12 km à 200 km de chez soi n'est pas une proposition.
 9. **Fiche détail** : cliquer un tracé sur la carte ouvre un panneau avec son

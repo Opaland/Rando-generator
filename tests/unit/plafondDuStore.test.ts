@@ -170,7 +170,9 @@ const PLAFONDS: Record<string, number> = {
   // 112 lignes, dont la moitié en commentaire de champ : les filtres de
   // « Trouver une sortie », sortis des `useState` de la liste pour survivre
   // à un changement d'onglet (#761). La place d'un filtre, pas d'une tranche.
-  'filtresDeSortie.ts': 130,
+  // 245 le 29/12 (#760) : la lecture de la phrase et des paliers y est venue
+  // d'ItineraryList.tsx, quand le panneau est devenu une section à part.
+  'filtresDeSortie.ts': 260,
   /*
     Le journal des sorties réseau (issue #178), sorti d'`appStore.ts` le
     07/09 (#445) : 113 lignes, la seule action qui était encore écrite en
@@ -219,6 +221,8 @@ const PLAFONDS: Record<string, number> = {
   // La clé d'API Anthropic de chacun (#673) : 74 lignes le 11/11, dont la
   // moitié dit où elle est gardée et pourquoi. Une clé, deux gestes.
   'cleClaude.ts': 90,
+  // Ouvert ou non, et à quelle section (#768).
+  'aPropos.ts': 40,
   // 41 lignes dont 28 de commentaire : c'est une règle de quatre lignes et
   // le récit de ses trois copies fausses (#437). Le plafond laisse la place
   // d'une deuxième garde du même genre, pas d'une tranche.

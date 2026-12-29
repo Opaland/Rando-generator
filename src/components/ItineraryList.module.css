@@ -1,17 +1,17 @@
 .section {
   display: grid;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
 }
 
 .filters {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .search {
-  padding: var(--espace-4) var(--espace-5);
+  padding: var(--pas-2) var(--pas-3);
   border: 1px solid var(--encre-douce);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   background: var(--blanc-carte);
 }
 
@@ -32,14 +32,14 @@
 .networkFilters {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-6);
+  gap: var(--pas-3);
 }
 
 .networkToggle {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   font-size: var(--texte-courant);
 }
 
@@ -52,9 +52,23 @@
   color: var(--encre-douce);
 }
 
+.filtrer {
+  margin-top: var(--pas-2);
+}
+
+.question input {
+  width: 100%;
+  margin-top: var(--pas-1);
+  padding: var(--pas-2) var(--pas-3);
+  border: 1px solid var(--encre-douce);
+  border-radius: var(--rayon);
+  background: var(--blanc-carte);
+  color: var(--encre);
+}
+
 .sort select {
-  padding: var(--espace-2) var(--espace-3);
-  border-radius: var(--rayon-sm);
+  padding: var(--pas-1) var(--pas-2);
+  border-radius: var(--rayon);
   border: 1px solid var(--encre-douce);
   background: var(--blanc-carte);
   color: var(--encre);
@@ -65,19 +79,19 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
 }
 
 /* Un long parcours et ses tronçons (#912) : un cadre, pour qu'on voie où il
    finit. Le résumé porte `.acc-summary` — chevron et plancher de cible. */
 .parcours {
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
-  padding: var(--espace-3);
+  border-radius: var(--rayon);
+  padding: var(--pas-2);
 }
 
 .parcours > summary {
-  padding: var(--espace-2) var(--espace-3);
+  padding: var(--pas-1) var(--pas-2);
 }
 
 .parcours > summary > .rowMain {
@@ -85,7 +99,7 @@
 }
 
 .parcours > .list {
-  margin-top: var(--espace-3);
+  margin-top: var(--pas-2);
 }
 
 .row,
@@ -93,11 +107,11 @@
   width: 100%;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
   align-items: center;
-  padding: var(--espace-4) var(--espace-5);
+  padding: var(--pas-2) var(--pas-3);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   background: var(--blanc-carte);
   text-align: left;
 }
@@ -113,7 +127,7 @@
 
 .rowMain {
   display: grid;
-  gap: var(--espace-2);
+  gap: var(--pas-1);
   min-width: 0;
 }
 
@@ -132,7 +146,7 @@
 
 .rowStats {
   display: grid;
-  gap: var(--espace-1);
+  gap: var(--pas-1);
   text-align: right;
 }
 
@@ -147,35 +161,17 @@
   color: var(--encre-douce);
 }
 
-.discovery {
-  border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
-  padding: var(--espace-3) var(--espace-5);
-  background: var(--blanc-carte);
-}
-
-.discoverySummary {
-  cursor: pointer;
-  /* Vingt pixels avant le 24/08 : ce `summary` ne portait pas la classe
-     commune `.acc-summary` et avait échappé au plancher. Nommer la règle
-     plutôt que la recopier aurait été mieux — mais la classe commune porte
-     aussi une mise en page (flex, chevron) que ce bloc-ci ne veut pas. */
-  min-height: var(--cible-mini);
-  display: flex;
-  align-items: center;
-}
-
 .discoveryGrid {
   display: grid;
-  gap: var(--espace-3);
-  margin-top: var(--espace-4);
+  gap: var(--pas-2);
+  margin-top: var(--pas-2);
 }
 
 .discoveryGrid label {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .discoveryGrid select {
@@ -186,13 +182,13 @@
 .hint {
   font-size: var(--texte-mention);
   color: var(--encre-douce);
-  margin: var(--espace-4) 0 0;
+  margin: var(--pas-2) 0 0;
 }
 
 /* La place du bouton seulement : son dessin est celui de `.btn-secondary`
    (`tests/e2e/familles-de-boutons.spec.ts`). */
 .reset {
-  margin-top: var(--espace-4);
+  margin-top: var(--pas-2);
 }
 
 .rowFacts {
@@ -222,8 +218,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--espace-3);
-  margin-bottom: var(--espace-4);
+  gap: var(--pas-2);
+  margin-bottom: var(--pas-2);
 }
 
 .question label {

@@ -132,7 +132,8 @@ const LARGEURS = [
  * **« Trouver une sortie »** est un `<details>` replié — aucun des cinq
  * états ne l'ouvre, donc aucune de ses seize commandes n'avait jamais été
  * mesurée, dont les trois ajoutées la nuit précédente. Ce qui est replié par
- * défaut est ce qu'une sonde oublie par défaut.
+ * défaut est ce qu'une sonde oublie par défaut. Il est déplié depuis #760 ;
+ * au téléphone, cet état reste le seul à l'amener à l'écran.
  */
 const ETATS = [
   'accueil',
@@ -375,10 +376,9 @@ async function atteindre(
     */
     if (compact) await ouvrirOnglet(page, 'progression')
     const panneau = page.getByTestId('discovery-filters')
-    await panneau.locator('summary').click()
     /*
-      On **prouve** que le panneau s'est ouvert, comme le mode simple prouve
-      qu'il a pris : sans cela, un `<details>` resté replié ferait remesurer
+      Déplié par défaut depuis #760. On le **prouve**, comme le mode simple
+      prouve qu'il a pris : sans cela, un `<details>` replié ferait remesurer
       l'état « zone chargée » sous un autre nom — trois tests verts de plus,
       pas une mesure de plus.
     */

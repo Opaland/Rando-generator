@@ -22,7 +22,6 @@ test('la liste dit où est l’eau, une fois qu’on la lui demande', async ({
     timeout: 15_000,
   })
   await afficherTousLesReseaux(page)
-  await page.getByTestId('discovery-filters').locator('summary').click()
 
   const liste = page.getByTestId('itinerary-list')
   // Rien n'est cherché tant que personne ne le demande : c'est une requête
@@ -50,7 +49,6 @@ test('elle ne dit jamais qu’il n’y a pas d’eau', async ({ page }) => {
     timeout: 15_000,
   })
   await afficherTousLesReseaux(page)
-  await page.getByTestId('discovery-filters').locator('summary').click()
   await page.getByTestId('list-charger-pois').click()
   await expect(page.getByTestId('itinerary-list')).toContainText('eau à', {
     timeout: 15_000,
@@ -81,7 +79,6 @@ test('le palier de détour filtre la liste', async ({ page }) => {
     timeout: 15_000,
   })
   await afficherTousLesReseaux(page)
-  await page.getByTestId('discovery-filters').locator('summary').click()
   await page.getByTestId('list-charger-pois').click()
 
   const liste = page.getByTestId('itinerary-list')

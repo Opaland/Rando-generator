@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .totals {
@@ -10,7 +10,7 @@
 
 .chart {
   display: grid;
-  gap: var(--espace-1);
+  gap: var(--pas-1);
 }
 
 .legende {

@@ -22,7 +22,9 @@ export function criteresAElargir<T>(
     .map((c) => c.nom)
 }
 
-export function phraseDeListeVide(noms: readonly string[]): string {
+export const LISTE_VIDE = 'Aucun itinéraire ne correspond.'
+
+export function conseilDeListeVide(noms: readonly string[]): string {
   const quoi = noms.length === 0 ? 'les critères' : noms.join(' ou ')
-  return `Aucun itinéraire ne correspond. Élargissez ${quoi} — ou chargez une zone voisine.`
+  return `Élargissez ${quoi} — ou chargez une zone voisine.`
 }

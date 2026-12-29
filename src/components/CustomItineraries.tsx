@@ -4,6 +4,8 @@ import { formatKm, formatPct } from '../lib/format.ts'
 import { attributionDe } from '../core/gpxExport.ts'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import { ConfirmDeleteButton } from './ConfirmDeleteButton.tsx'
+import { Avis } from './Avis.tsx'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './CustomItineraries.module.css'
 
 const SUCCESS_TIMEOUT_MS = 4000
@@ -127,20 +129,19 @@ export function CustomItineraries() {
       />
 
       {importing && (
-        <p className={`avis avis-attention ${styles.importing}`} role="status" data-testid="custom-importing">
-          Import en cours…
-        </p>
+        <Avis ton="attente" mot="Import en cours…" role="status" testId="custom-importing" />
       )}
 
       {successMsg && (
-        <p
-          className={`avis avis-neutre ${styles.success}`}
+        <AvisDuMessage
+          ton="neutre"
+          message={successMsg}
+          defaut="Import terminé."
+          className={styles.success}
           role="status"
-          aria-live="polite"
-          data-testid="custom-import-success"
-        >
-          {successMsg}
-        </p>
+          live="polite"
+          testId="custom-import-success"
+        />
       )}
 
       {customItineraries.length > 0 && (

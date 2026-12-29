@@ -2,6 +2,8 @@ import { useMemo } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { resumerJournal, libelleDestination } from '../core/journalSortant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
+import { SectionDAPropos } from './SectionDAPropos.tsx'
+import { Avis } from './Avis.tsx'
 import styles from './SortiesReseau.module.css'
 
 /**
@@ -32,19 +34,17 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
     ramené, faute d'être affiché (issue #499, même famille que #497 ;
     `ouvert` est donc passé en second argument, voir useDefilerVersAlerte).
   */
-  const alerteInconnues = useDefilerVersAlerte<HTMLParagraphElement>(
+  const alerteInconnues = useDefilerVersAlerte<HTMLDivElement>(
     resume.inconnues.length > 0,
     ouvert,
   )
-  const alerteFuite = useDefilerVersAlerte<HTMLParagraphElement>(
+  const alerteFuite = useDefilerVersAlerte<HTMLDivElement>(
     avecTrace > 0,
     ouvert,
   )
 
   return (
-    <section className={styles.bloc} data-testid="sorties-reseau">
-      <h3 className="titre-2">Ce qui est sorti d’ici depuis l’ouverture</h3>
-
+    <SectionDAPropos cle="compteur" className={styles.bloc} testId="sorties-reseau">
       <p className={styles.chiffre}>
         <strong data-testid="sorties-total">{resume.total}</strong>{' '}
         {resume.total === 1 ? 'requête envoyée' : 'requêtes envoyées'}
@@ -80,33 +80,39 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
       )}
 
       {resume.inconnues.length > 0 && (
-        <p
-          ref={alerteInconnues}
+        <Avis
+          boite={alerteInconnues}
+          ton="attention"
+          mot="Inventaire incomplet."
           className={styles.inconnue}
           role="alert"
-          data-testid="sorties-inconnues"
+          testId="sorties-inconnues"
         >
+          {' '}
           {resume.inconnues.length === 1
             ? 'Une destination n’est pas répertoriée dans cette page : '
             : 'Des destinations ne sont pas répertoriées dans cette page : '}
-          <strong>{resume.inconnues.join(', ')}</strong>. Si vous voyez ceci,
-          l’inventaire ci-dessus est incomplet — c’est un défaut, et il mérite
-          d’être signalé.
-        </p>
+          <strong>{resume.inconnues.join(', ')}</strong>. C’est un défaut, et il
+          mérite d’être signalé.
+        </Avis>
       )}
 
       {avecTrace > 0 && (
-        <p
-          ref={alerteFuite}
+        <Avis
+          boite={alerteFuite}
+          ton="erreur"
+          mot={
+            avecTrace === 1
+              ? 'Une requête emportait un point de vos sorties.'
+              : `${String(avecTrace)} requêtes emportaient un point de vos sorties.`
+          }
           className={styles.inconnue}
           role="alert"
-          data-testid="fuite-trace"
+          testId="fuite-trace"
         >
-          {avecTrace === 1
-            ? 'Une requête emportait un point de vos sorties'
-            : `${String(avecTrace)} requêtes emportaient un point de vos sorties`}
-          . C’est un défaut grave, et il mérite d’être signalé.
-        </p>
+          {' '}
+          C’est un défaut grave, et il mérite d’être signalé.
+        </Avis>
       )}
 
       <p className={styles.note}>
@@ -118,6 +124,6 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
         binaire, un parcours transformé avant de partir, et ce que demande le
         service worker — les tuiles d’un itinéraire qu’on emporte.
       </p>
-    </section>
+    </SectionDAPropos>
   )
 }
