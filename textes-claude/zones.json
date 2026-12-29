@@ -1,0 +1,929 @@
+{
+ "rhone": {
+  "cle": "rhone",
+  "faits": {
+   "zone": "Rhône + Métropole de Lyon",
+   "itinerairesOpenStreetMap": 180,
+   "parReseau": {
+    "internationaux": 8,
+    "GR": 14,
+    "GRdePays": 17,
+    "PR": 126,
+    "sansReseauDeclare": 15
+   },
+   "numerosDeGR": [
+    "GR 7",
+    "GR 76",
+    "GR 76A",
+    "GR 76D",
+    "GR 422"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du Rhône et de la Métropole de Lyon, OpenStreetMap décrit 180 itinéraires balisés, sans que ce décompte prétende recenser tous ceux qui existent : 8 tracés internationaux, 14 tracés de GR, 17 tracés de GR de Pays et 126 PR. Parmi les GR dont le numéro est connu figurent notamment le GR 7, le GR 76, le GR 76A, le GR 76D et le GR 422. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01612,
+  "date": "2026-12-29T17:51:39.965Z",
+  "version": 1
+ },
+ "loire": {
+  "cle": "loire",
+  "faits": {
+   "zone": "Loire",
+   "itinerairesOpenStreetMap": 111,
+   "parReseau": {
+    "internationaux": 15,
+    "GR": 11,
+    "GRdePays": 2,
+    "PR": 78,
+    "sansReseauDeclare": 5
+   },
+   "numerosDeGR": [
+    "GR 3",
+    "GR 3A",
+    "GR 7",
+    "GR 42"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Loire, OpenStreetMap décrit 111 itinéraires de randonnée balisés, sans que ce décompte prétende recenser tous ceux qui existent. On y trouve 15 tracés internationaux, 11 tracés de GR, 2 tracés de GR de Pays et 78 itinéraires de petite randonnée (PR). Parmi les GR dont le numéro est connu figurent notamment le GR 3, le GR 3A, le GR 7 et le GR 42.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01234,
+  "date": "2026-12-29T17:51:44.305Z",
+  "version": 1
+ },
+ "pilat": {
+  "cle": "pilat",
+  "faits": {
+   "zone": "PNR du Pilat",
+   "itinerairesOpenStreetMap": 49,
+   "parReseau": {
+    "internationaux": 1,
+    "GR": 3,
+    "GRdePays": 0,
+    "PR": 42,
+    "sansReseauDeclare": 3
+   },
+   "numerosDeGR": [
+    "GR 7",
+    "GR 42"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du PNR du Pilat, OpenStreetMap décrit 49 itinéraires balisés, un décompte qui ne prétend pas recenser tous les sentiers existants. Parmi eux figurent 1 itinéraire international, 3 tracés de GR et 42 PR. Les GR dont le numéro est connu comprennent notamment le GR 7 et le GR 42.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012012,
+  "date": "2026-12-29T17:51:48.936Z",
+  "version": 1
+ },
+ "ain": {
+  "cle": "ain",
+  "faits": {
+   "zone": "Ain",
+   "itinerairesOpenStreetMap": 168,
+   "parReseau": {
+    "internationaux": 5,
+    "GR": 13,
+    "GRdePays": 8,
+    "PR": 135,
+    "sansReseauDeclare": 7
+   },
+   "numerosDeGR": [
+    "GR 9",
+    "GR 59",
+    "GR 509"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "OpenStreetMap décrit 168 itinéraires balisés du côté de l’Ain, sans que ce relevé prétende être exhaustif : on y compte 5 tracés de sentiers internationaux, 13 tracés de GR, 8 tracés de GR de Pays et 135 tracés de PR. Parmi les GR qui passent autour de l’Ain figurent notamment le GR 9, le GR 59 et le GR 509. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011724,
+  "date": "2026-12-29T17:51:53.515Z",
+  "version": 1
+ },
+ "allier": {
+  "cle": "allier",
+  "faits": {
+   "zone": "Allier",
+   "itinerairesOpenStreetMap": 46,
+   "parReseau": {
+    "internationaux": 5,
+    "GR": 23,
+    "GRdePays": 2,
+    "PR": 15,
+    "sansReseauDeclare": 1
+   },
+   "numerosDeGR": [
+    "GR 3",
+    "GR 3A"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de l’Allier, OpenStreetMap décrit 46 itinéraires balisés, ce qui n’exclut pas qu’il en existe d’autres : 5 itinéraires internationaux, 23 tracés de GR, 2 tracés de GR de Pays et 15 PR. Parmi les GR dont le numéro est connu figurent notamment le GR 3 et le GR 3A. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010816,
+  "date": "2026-12-29T17:51:57.451Z",
+  "version": 1
+ },
+ "ardeche": {
+  "cle": "ardeche",
+  "faits": {
+   "zone": "Ardèche",
+   "itinerairesOpenStreetMap": 1830,
+   "parReseau": {
+    "internationaux": 13,
+    "GR": 16,
+    "GRdePays": 3,
+    "PR": 1796,
+    "sansReseauDeclare": 2
+   },
+   "numerosDeGR": [
+    "GR 3",
+    "GR 4",
+    "GR 4B",
+    "GR 7",
+    "GR 42",
+    "GR 44B",
+    "GR 70",
+    "GR 420",
+    "GR 427",
+    "GR 429"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "OpenStreetMap décrit 1830 itinéraires balisés autour de l'Ardèche, sans que ce relevé prétende les recenser tous. On y trouve 1796 PR, 16 tracés de GR, 3 tracés de GR de Pays et 13 tracés d'itinéraires internationaux. Parmi les GR qui passent du côté de l'Ardèche figurent notamment le GR 3, le GR 4, le GR 7, le GR 42 et le GR 70.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.013352,
+  "date": "2026-12-29T17:52:02.414Z",
+  "version": 1
+ },
+ "cantal": {
+  "cle": "cantal",
+  "faits": {
+   "zone": "Cantal",
+   "itinerairesOpenStreetMap": 104,
+   "parReseau": {
+    "internationaux": 11,
+    "GR": 21,
+    "GRdePays": 13,
+    "PR": 51,
+    "sansReseauDeclare": 8
+   },
+   "numerosDeGR": [
+    "GR 4"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du Cantal, OpenStreetMap décrit 104 itinéraires balisés, ce qui n'exclut pas qu'il en existe d'autres. On y relève 11 tracés d'itinéraires internationaux, 21 tracés de GR, 13 tracés de GR de Pays et 51 tracés de PR. Parmi les GR dont le numéro est connu figure notamment le GR 4.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012364,
+  "date": "2026-12-29T17:52:06.823Z",
+  "version": 1
+ },
+ "drome": {
+  "cle": "drome",
+  "faits": {
+   "zone": "Drôme",
+   "itinerairesOpenStreetMap": 94,
+   "parReseau": {
+    "internationaux": 5,
+    "GR": 15,
+    "GRdePays": 15,
+    "PR": 54,
+    "sansReseauDeclare": 5
+   },
+   "numerosDeGR": [
+    "GR 4",
+    "GR 9",
+    "GR 91",
+    "GR 93",
+    "GR 94",
+    "GR 95",
+    "GR 422",
+    "GR 429",
+    "GR 965"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "OpenStreetMap décrit 94 itinéraires balisés du côté de la Drôme, sans que ce relevé prétende tous les recenser. On y trouve 5 itinéraires internationaux, 15 tracés de GR, 15 tracés de GR de Pays et 54 PR. Parmi les GR qui passent autour de la Drôme figurent notamment le GR 4, le GR 9, le GR 91, le GR 93 et le GR 94.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01046,
+  "date": "2026-12-29T17:52:10.792Z",
+  "version": 1
+ },
+ "isere": {
+  "cle": "isere",
+  "faits": {
+   "zone": "Isère",
+   "itinerairesOpenStreetMap": 433,
+   "parReseau": {
+    "internationaux": 5,
+    "GR": 24,
+    "GRdePays": 20,
+    "PR": 374,
+    "sansReseauDeclare": 10
+   },
+   "numerosDeGR": [
+    "GR 9",
+    "GR 50",
+    "GR 54",
+    "GR 54B",
+    "GR 54C",
+    "GR 91",
+    "GR 93",
+    "GR 422",
+    "GR 738",
+    "GR 965"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de l’Isère, OpenStreetMap décrit 433 itinéraires balisés, sans que ce décompte prétende être exhaustif : on y trouve 5 tracés internationaux, 24 tracés de GR, 20 tracés de GR de Pays et 374 tracés de PR. Parmi les GR qui passent autour de cette zone figurent notamment le GR 9, le GR 50, le GR 54, le GR 91 et le GR 738. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012976,
+  "date": "2026-12-29T17:52:15.536Z",
+  "version": 1
+ },
+ "haute-loire": {
+  "cle": "haute-loire",
+  "faits": {
+   "zone": "Haute-Loire",
+   "itinerairesOpenStreetMap": 64,
+   "parReseau": {
+    "internationaux": 11,
+    "GR": 27,
+    "GRdePays": 3,
+    "PR": 19,
+    "sansReseauDeclare": 4
+   },
+   "numerosDeGR": [
+    "GR 3",
+    "GR 7",
+    "GR 70",
+    "GR 420"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Haute-Loire, OpenStreetMap décrit 64 itinéraires balisés, ce qui n’exclut pas qu’il en existe d’autres. On y compte 11 itinéraires internationaux, 27 tracés de GR, 3 tracés de GR de Pays et 19 PR. Parmi les GR dont le numéro est connu passent notamment le GR 3, le GR 7, le GR 70 et le GR 420.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010912,
+  "date": "2026-12-29T17:52:19.611Z",
+  "version": 1
+ },
+ "puy-de-dome": {
+  "cle": "puy-de-dome",
+  "faits": {
+   "zone": "Puy-de-Dôme",
+   "itinerairesOpenStreetMap": 493,
+   "parReseau": {
+    "internationaux": 9,
+    "GR": 30,
+    "GRdePays": 9,
+    "PR": 439,
+    "sansReseauDeclare": 6
+   },
+   "numerosDeGR": [
+    "GR 3",
+    "GR 3A",
+    "GR 4",
+    "GR 4E",
+    "GR 441A",
+    "GR 441B"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du Puy-de-Dôme, OpenStreetMap décrit 493 itinéraires balisés, sans que ce décompte prétende recenser tous ceux qui existent : on y trouve 9 tracés internationaux, 30 tracés de GR, 9 tracés de GR de Pays et 439 tracés de PR. Parmi les GR dont le numéro est connu passent notamment le GR 3, le GR 3A, le GR 4, le GR 4E et le GR 441A. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012364,
+  "date": "2026-12-29T17:52:24.287Z",
+  "version": 1
+ },
+ "savoie": {
+  "cle": "savoie",
+  "faits": {
+   "zone": "Savoie",
+   "itinerairesOpenStreetMap": 571,
+   "parReseau": {
+    "internationaux": 19,
+    "GR": 17,
+    "GRdePays": 62,
+    "PR": 449,
+    "sansReseauDeclare": 24
+   },
+   "numerosDeGR": [
+    "GR 5",
+    "GR 9",
+    "GR 55",
+    "GR 57",
+    "GR 96",
+    "GR 738",
+    "GR 965"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Savoie, OpenStreetMap décrit 571 itinéraires balisés, sans que ce décompte exclue l’existence d’autres sentiers : 19 itinéraires internationaux, 17 tracés de GR, 62 tracés de GR de Pays et 449 PR. Parmi les GR dont le numéro est connu passent notamment le GR 5, le GR 9, le GR 55, le GR 57 et le GR 96. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014596,
+  "date": "2026-12-29T17:52:29.553Z",
+  "version": 1
+ },
+ "haute-savoie": {
+  "cle": "haute-savoie",
+  "faits": {
+   "zone": "Haute-Savoie",
+   "itinerairesOpenStreetMap": 1514,
+   "parReseau": {
+    "internationaux": 8,
+    "GR": 11,
+    "GRdePays": 34,
+    "PR": 1435,
+    "sansReseauDeclare": 26
+   },
+   "numerosDeGR": [
+    "GR 96",
+    "GR 965"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "OpenStreetMap décrit 1514 itinéraires balisés du côté de la Haute-Savoie, ce qui n’exclut pas qu’il en existe d’autres : on y compte 8 tracés d’itinéraires internationaux, 11 tracés de GR, 34 de GR de Pays et 1435 de PR. Parmi les GR qui passent autour de cette zone figurent notamment le GR 96 et le GR 965. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01074,
+  "date": "2026-12-29T17:52:33.556Z",
+  "version": 1
+ },
+ "vosges": {
+  "cle": "vosges",
+  "faits": {
+   "zone": "Vosges",
+   "itinerairesOpenStreetMap": 1035,
+   "parReseau": {
+    "internationaux": 1,
+    "GR": 13,
+    "GRdePays": 10,
+    "PR": 991,
+    "sansReseauDeclare": 20
+   },
+   "numerosDeGR": [
+    "GR 5",
+    "GR 7",
+    "GR 59",
+    "GR 501",
+    "GR 507",
+    "GR 531",
+    "GR 532",
+    "GR 533",
+    "GR 714"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté des Vosges, OpenStreetMap décrit 1035 itinéraires balisés, un relevé qui n’exclut pas l’existence d’autres sentiers. On y compte 991 itinéraires de petite randonnée, 13 tracés de GR, 10 tracés de GR de Pays et 1 itinéraire international. Parmi les GR dont le numéro est connu passent notamment le GR 5, le GR 7, le GR 59, le GR 501 et le GR 507.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014444,
+  "date": "2026-12-29T17:52:39.165Z",
+  "version": 1
+ },
+ "haut-rhin": {
+  "cle": "haut-rhin",
+  "faits": {
+   "zone": "Haut-Rhin",
+   "itinerairesOpenStreetMap": 1411,
+   "parReseau": {
+    "internationaux": 8,
+    "GR": 8,
+    "GRdePays": 14,
+    "PR": 1359,
+    "sansReseauDeclare": 22
+   },
+   "numerosDeGR": [
+    "GR 5",
+    "GR 7",
+    "GR 59",
+    "GR 501",
+    "GR 531",
+    "GR 532"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du Haut-Rhin, OpenStreetMap décrit 1411 itinéraires balisés, un relevé qui n’exclut pas l’existence d’autres sentiers. On y compte 1359 itinéraires de petite randonnée, 14 tracés de GR de Pays, 8 tracés de GR et 8 tracés d’itinéraires internationaux. Parmi les GR dont le numéro est connu figurent notamment le GR 5, le GR 7, le GR 59, le GR 501 et le GR 531.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014848,
+  "date": "2026-12-29T17:52:44.827Z",
+  "version": 1
+ },
+ "bas-rhin": {
+  "cle": "bas-rhin",
+  "faits": {
+   "zone": "Bas-Rhin",
+   "itinerairesOpenStreetMap": 819,
+   "parReseau": {
+    "internationaux": 6,
+    "GR": 14,
+    "GRdePays": 22,
+    "PR": 731,
+    "sansReseauDeclare": 46
+   },
+   "numerosDeGR": [
+    "GR 5",
+    "GR 531",
+    "GR 532",
+    "GR 534"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du Bas-Rhin, OpenStreetMap décrit 819 itinéraires balisés, sans que ce relevé prétende les recenser tous. On y compte notamment 731 tracés de PR, 22 tracés de GR de Pays, 14 tracés de GR et 6 tracés internationaux. Parmi les GR dont le numéro est connu figurent le GR 5, le GR 531, le GR 532 et le GR 534.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012256,
+  "date": "2026-12-29T17:52:49.478Z",
+  "version": 1
+ },
+ "moselle": {
+  "cle": "moselle",
+  "faits": {
+   "zone": "Moselle",
+   "itinerairesOpenStreetMap": 500,
+   "parReseau": {
+    "internationaux": 6,
+    "GR": 14,
+    "GRdePays": 27,
+    "PR": 372,
+    "sansReseauDeclare": 81
+   },
+   "numerosDeGR": [
+    "GR 5",
+    "GR 501",
+    "GR 531",
+    "GR 532",
+    "GR 533",
+    "GR 534"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Moselle, OpenStreetMap décrit 500 itinéraires balisés, ce qui n'exclut pas qu'il en existe d'autres. On y compte 6 tracés d'itinéraires internationaux, 14 tracés de GR, 27 tracés de GR de Pays et 372 PR. Parmi les GR dont le numéro est connu figurent notamment le GR 5, le GR 501, le GR 531, le GR 532 et le GR 533.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012784,
+  "date": "2026-12-29T17:52:54.112Z",
+  "version": 1
+ },
+ "haute-saone": {
+  "cle": "haute-saone",
+  "faits": {
+   "zone": "Haute-Saône",
+   "itinerairesOpenStreetMap": 100,
+   "parReseau": {
+    "internationaux": 5,
+    "GR": 6,
+    "GRdePays": 6,
+    "PR": 80,
+    "sansReseauDeclare": 3
+   },
+   "numerosDeGR": [
+    "GR 7",
+    "GR 59",
+    "GR 145",
+    "GR 501",
+    "GR 533"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Haute-Saône, OpenStreetMap décrit 100 itinéraires balisés, sans que ce relevé prétende couvrir tous ceux qui existent. On y compte 5 tracés internationaux, 6 tracés de GR, 6 tracés de GR de Pays et 80 tracés de PR. Parmi les GR qui passent autour de cette zone figurent notamment le GR 7, le GR 59, le GR 145, le GR 501 et le GR 533.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011784,
+  "date": "2026-12-29T17:52:58.960Z",
+  "version": 1
+ },
+ "meurthe-et-moselle": {
+  "cle": "meurthe-et-moselle",
+  "faits": {
+   "zone": "Meurthe-et-Moselle",
+   "itinerairesOpenStreetMap": 319,
+   "parReseau": {
+    "internationaux": 3,
+    "GR": 7,
+    "GRdePays": 11,
+    "PR": 290,
+    "sansReseauDeclare": 8
+   },
+   "numerosDeGR": [
+    "GR 5",
+    "GR 501",
+    "GR 533",
+    "GR 534",
+    "GR 570"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Meurthe-et-Moselle, OpenStreetMap décrit 319 itinéraires balisés, sans que ce compte épuise ceux qui existent. On y trouve 290 itinéraires de promenade et randonnée (PR), 11 tracés de GR de Pays, 7 tracés de GR et 3 itinéraires internationaux. Parmi les GR qui y passent figurent notamment le GR 5, le GR 501, le GR 533, le GR 534 et le GR 570.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010024,
+  "date": "2026-12-29T17:53:02.406Z",
+  "version": 1
+ },
+ "haute-garonne": {
+  "cle": "haute-garonne",
+  "faits": {
+   "zone": "Haute-Garonne",
+   "itinerairesOpenStreetMap": 196,
+   "parReseau": {
+    "internationaux": 3,
+    "GR": 20,
+    "GRdePays": 3,
+    "PR": 130,
+    "sansReseauDeclare": 40
+   },
+   "numerosDeGR": [
+    "GR 7",
+    "GR 10",
+    "GR 861"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Haute-Garonne, OpenStreetMap décrit 196 itinéraires balisés, sans que ce décompte prétende les recenser tous : on y trouve notamment 3 itinéraires internationaux, 20 tracés de GR, 3 tracés de GR de Pays et 130 PR. Parmi les GR dont le numéro est connu passent le GR 7, le GR 10 et le GR 861. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010904,
+  "date": "2026-12-29T17:53:06.613Z",
+  "version": 1
+ },
+ "gers": {
+  "cle": "gers",
+  "faits": {
+   "zone": "Gers",
+   "itinerairesOpenStreetMap": 64,
+   "parReseau": {
+    "internationaux": 4,
+    "GR": 4,
+    "GRdePays": 2,
+    "PR": 52,
+    "sansReseauDeclare": 2
+   },
+   "numerosDeGR": [],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du Gers, OpenStreetMap décrit 64 itinéraires balisés, ce qui n’exclut pas qu’il en existe d’autres : 4 tracés d’itinéraires internationaux, 4 tracés de GR, 2 tracés de GR de Pays et 52 PR. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.009196,
+  "date": "2026-12-29T17:53:09.863Z",
+  "version": 1
+ },
+ "gard": {
+  "cle": "gard",
+  "faits": {
+   "zone": "Gard",
+   "itinerairesOpenStreetMap": 299,
+   "parReseau": {
+    "internationaux": 4,
+    "GR": 37,
+    "GRdePays": 6,
+    "PR": 219,
+    "sansReseauDeclare": 33
+   },
+   "numerosDeGR": [
+    "GR 4",
+    "GR 6",
+    "GR 7",
+    "GR 42",
+    "GR 44B",
+    "GR 60",
+    "GR 60A",
+    "GR 61",
+    "GR 62C",
+    "GR 63",
+    "GR 66",
+    "GR 67",
+    "GR 68",
+    "GR 70",
+    "GR 71",
+    "GR 72"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du Gard, OpenStreetMap décrit 299 itinéraires balisés, un relevé qui n’exclut pas l’existence d’autres sentiers, dont 4 tracés de réseau international, 37 tracés de GR, 6 tracés de GR de Pays et 219 tracés de PR. Parmi les GR dont le numéro est connu figurent notamment le GR 4, le GR 6, le GR 7, le GR 42 et le GR 60. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012032,
+  "date": "2026-12-29T17:53:14.265Z",
+  "version": 1
+ },
+ "loiret": {
+  "cle": "loiret",
+  "faits": {
+   "zone": "Loiret",
+   "itinerairesOpenStreetMap": 96,
+   "parReseau": {
+    "internationaux": 2,
+    "GR": 13,
+    "GRdePays": 8,
+    "PR": 70,
+    "sansReseauDeclare": 3
+   },
+   "numerosDeGR": [
+    "GR 3",
+    "GR 3B",
+    "GR 3C",
+    "GR 132",
+    "GR 655"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté du Loiret, OpenStreetMap décrit 96 itinéraires balisés, ce qui n’exclut pas qu’il en existe d’autres : on y compte 70 tracés de PR, 13 tracés de GR, 8 tracés de GR de Pays et 2 tracés d’itinéraires internationaux. Parmi les GR dont le numéro est connu figurent notamment le GR 3, le GR 3B, le GR 3C, le GR 132 et le GR 655. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01462,
+  "date": "2026-12-29T17:53:19.679Z",
+  "version": 1
+ },
+ "eure-et-loir": {
+  "cle": "eure-et-loir",
+  "faits": {
+   "zone": "Eure-et-Loir",
+   "itinerairesOpenStreetMap": 45,
+   "parReseau": {
+    "internationaux": 8,
+    "GR": 11,
+    "GRdePays": 7,
+    "PR": 17,
+    "sansReseauDeclare": 2
+   },
+   "numerosDeGR": [
+    "GR 351",
+    "GR 655"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de l’Eure-et-Loir, OpenStreetMap décrit 45 itinéraires balisés, sans que cela exclue l’existence d’autres : 8 relèvent de réseaux internationaux, 11 sont des tracés de GR, 7 des tracés de GR de Pays et 17 des PR. Parmi les GR dont le numéro est connu figurent le GR 351 et le GR 655. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.015696,
+  "date": "2026-12-29T17:53:25.620Z",
+  "version": 1
+ },
+ "alpes-de-haute-provence": {
+  "cle": "alpes-de-haute-provence",
+  "faits": {
+   "zone": "Alpes-de-Haute-Provence",
+   "itinerairesOpenStreetMap": 733,
+   "parReseau": {
+    "internationaux": 8,
+    "GR": 33,
+    "GRdePays": 30,
+    "PR": 645,
+    "sansReseauDeclare": 17
+   },
+   "numerosDeGR": [
+    "GR 4",
+    "GR 6",
+    "GR 49",
+    "GR 52A",
+    "GR 56",
+    "GR 56B",
+    "GR 99",
+    "GR 406",
+    "GR 510",
+    "GR 6530"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté des Alpes-de-Haute-Provence, OpenStreetMap décrit 733 itinéraires balisés, un relevé qui n'exclut pas l'existence d'autres sentiers : 645 relèvent des PR, 33 sont des tracés de GR, 30 des tracés de GR de Pays et 8 appartiennent à des réseaux internationaux. Parmi les GR qui passent par là figurent notamment le GR 4, le GR 6, le GR 49, le GR 52A et le GR 56. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.015884,
+  "date": "2026-12-29T17:53:31.553Z",
+  "version": 1
+ },
+ "doubs": {
+  "cle": "doubs",
+  "faits": {
+   "zone": "Doubs",
+   "itinerairesOpenStreetMap": 229,
+   "parReseau": {
+    "internationaux": 18,
+    "GR": 7,
+    "GRdePays": 15,
+    "PR": 170,
+    "sansReseauDeclare": 19
+   },
+   "numerosDeGR": [
+    "GR 5",
+    "GR 59",
+    "GR 59A",
+    "GR 145",
+    "GR 509"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Autour du Doubs, OpenStreetMap décrit 229 itinéraires balisés, ce qui n’exclut pas qu’il en existe d’autres : 170 PR, 18 itinéraires internationaux, 15 tracés de GR de Pays et 7 tracés de GR. Parmi les GR dont le numéro est connu passent notamment le GR 5, le GR 59, le GR 59A, le GR 145 et le GR 509. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.013756,
+  "date": "2026-12-29T17:53:36.785Z",
+  "version": 1
+ },
+ "hauts-de-seine": {
+  "cle": "hauts-de-seine",
+  "faits": {
+   "zone": "Hauts-de-Seine",
+   "itinerairesOpenStreetMap": 38,
+   "parReseau": {
+    "internationaux": 6,
+    "GR": 5,
+    "GRdePays": 4,
+    "PR": 21,
+    "sansReseauDeclare": 2
+   },
+   "numerosDeGR": [
+    "GR 2",
+    "GR 11",
+    "GR 75"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "OpenStreetMap décrit 38 itinéraires balisés du côté des Hauts-de-Seine, sans que ce compte exclue d’autres itinéraires : on y trouve 6 tracés internationaux, 5 tracés de GR, 4 tracés de GR de Pays et 21 tracés de PR. Parmi les GR qui passent autour de la zone figurent notamment le GR 2, le GR 11 et le GR 75. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011432,
+  "date": "2026-12-29T17:53:40.831Z",
+  "version": 1
+ },
+ "dordogne": {
+  "cle": "dordogne",
+  "faits": {
+   "zone": "Dordogne",
+   "itinerairesOpenStreetMap": 489,
+   "parReseau": {
+    "internationaux": 2,
+    "GR": 25,
+    "GRdePays": 0,
+    "PR": 457,
+    "sansReseauDeclare": 5
+   },
+   "numerosDeGR": [
+    "GR 4",
+    "GR 6",
+    "GR 64"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Dordogne, OpenStreetMap décrit 489 itinéraires balisés, sans que ce compte recense forcément tous ceux qui existent, dont 2 itinéraires internationaux, 25 tracés de GR et 457 PR. Parmi les GR qui passent par là figurent notamment le GR 4, le GR 6 et le GR 64. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014752,
+  "date": "2026-12-29T17:53:46.263Z",
+  "version": 1
+ },
+ "cotes-d-armor": {
+  "cle": "cotes-d-armor",
+  "faits": {
+   "zone": "Côtes-d’Armor",
+   "itinerairesOpenStreetMap": 117,
+   "parReseau": {
+    "internationaux": 5,
+    "GR": 14,
+    "GRdePays": 10,
+    "PR": 77,
+    "sansReseauDeclare": 11
+   },
+   "numerosDeGR": [
+    "GR 34B",
+    "GR 37"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté des Côtes-d’Armor, OpenStreetMap décrit 117 itinéraires balisés, dont 5 internationaux, 14 tracés de GR, 10 de GR de Pays et 77 de PR, sans que ce relevé prétende tout recenser. Parmi les GR dont le numéro est connu passent notamment le GR 34B et le GR 37. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.007044,
+  "date": "2026-12-29T17:53:48.690Z",
+  "version": 1
+ },
+ "finistere": {
+  "cle": "finistere",
+  "faits": {
+   "zone": "Finistère",
+   "itinerairesOpenStreetMap": 245,
+   "parReseau": {
+    "internationaux": 16,
+    "GR": 25,
+    "GRdePays": 8,
+    "PR": 150,
+    "sansReseauDeclare": 46
+   },
+   "numerosDeGR": [
+    "GR 34I",
+    "GR 37",
+    "GR 38"
+   ],
+   "reseauDuDepartementMontre": true
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "OpenStreetMap décrit 245 itinéraires balisés du côté du Finistère, sans que ce décompte prétende épuiser tous ceux qui existent : on y trouve 16 tracés internationaux, 25 tracés de GR, 8 tracés de GR de Pays et 150 PR. Parmi les GR dont le numéro est connu figurent notamment le GR 34I, le GR 37 et le GR 38. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010592,
+  "date": "2026-12-29T17:53:52.613Z",
+  "version": 1
+ },
+ "nouvelle-caledonie": {
+  "cle": "nouvelle-caledonie",
+  "faits": {
+   "zone": "Nouvelle-Calédonie",
+   "itinerairesOpenStreetMap": 7,
+   "parReseau": {
+    "internationaux": 0,
+    "GR": 1,
+    "GRdePays": 0,
+    "PR": 0,
+    "sansReseauDeclare": 6
+   },
+   "numerosDeGR": [
+    "GR NC1"
+   ],
+   "reseauDuDepartementMontre": false
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Du côté de la Nouvelle-Calédonie, OpenStreetMap décrit 7 itinéraires balisés, un décompte qui ne prétend pas recenser tous ceux qui existent. Parmi eux figure 1 tracé de GR, où l’on reconnaît notamment le GR NC1.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01094,
+  "date": "2026-12-29T17:53:56.429Z",
+  "version": 1
+ }
+}
