@@ -1,17 +1,36 @@
 import { useEffect, useRef } from 'react'
+import type { SectionAPropos } from '../core/sommaireAPropos.ts'
+import { useAPropos } from '../store/aPropos.ts'
+import { SectionDAPropos } from './SectionDAPropos.tsx'
 import styles from './About.module.css'
 import { SortiesReseau } from './SortiesReseau.tsx'
 import { CeQuiSort } from './CeQuiSort.tsx'
+import { SommaireAPropos } from './SommaireAPropos.tsx'
 import { DonneesEtLicences } from './DonneesEtLicences.tsx'
 
+/**
+ * Amène une section sous l'en-tête collant, et y pose le focus.
+ *
+ * Le dialogue seul défile : `scrollIntoView` ferait défiler aussi la page
+ * derrière lui (#741).
+ */
+function amener(dialog: HTMLDialogElement, section: SectionAPropos) {
+  const titre = dialog.querySelector<HTMLElement>(`[data-a-propos="${section}"]`)
+  const entete = dialog.querySelector('header')
+  if (!titre || !entete) return
+  dialog.scrollTop +=
+    titre.getBoundingClientRect().top - entete.getBoundingClientRect().bottom - MARGE_DU_TITRE
+  titre.focus({ preventScroll: true })
+}
+
+/** Entre l'en-tête et le titre amené, en pixels : le liseré de focus y tient. */
+const MARGE_DU_TITRE = 8
+
 /** Page À propos : licences, marques, engagement privacy. */
-export function About({
-  open,
-  onClose,
-}: {
-  open: boolean
-  onClose: () => void
-}) {
+export function About() {
+  const open = useAPropos((s) => s.ouvert)
+  const section = useAPropos((s) => s.section)
+  const onClose = useAPropos((s) => s.fermer)
   const dialogRef = useRef<HTMLDialogElement | null>(null)
 
   useEffect(() => {
@@ -19,7 +38,10 @@ export function About({
     if (!dialog) return
     if (open && !dialog.open) dialog.showModal()
     if (!open && dialog.open) dialog.close()
-  }, [open])
+    if (!open) return
+    if (section) amener(dialog, section)
+    else dialog.scrollTop = 0
+  }, [open, section])
 
   return (
     <dialog
@@ -50,8 +72,13 @@ export function About({
           </button>
         </header>
 
-        <section data-testid="about-local">
-          <h3 className="titre-2">Vos sorties restent chez vous</h3>
+        <SommaireAPropos
+          onAller={(cle) => {
+            if (dialogRef.current) amener(dialogRef.current, cle)
+          }}
+        />
+
+        <SectionDAPropos cle="local" testId="about-local">
           <p>
             Vos sorties — fichiers GPX, FIT, TCX — sont lues et analysées{' '}
             <strong>uniquement dans votre navigateur</strong>, et stockées
@@ -90,7 +117,7 @@ export function About({
             «&nbsp;Sauvegarde&nbsp;» écrit un fichier que vous gardez où vous
             voulez, et qui se relit ici ou sur un autre appareil.
           </p>
-        </section>
+        </SectionDAPropos>
 
         <SortiesReseau ouvert={open} />
 
@@ -98,8 +125,7 @@ export function About({
 
         <DonneesEtLicences />
 
-        <section>
-          <h3 className="titre-2">GR, GR de Pays, PR : qu’est-ce que c’est&nbsp;?</h3>
+        <SectionDAPropos cle="reseaux">
           <p>
             Ce sont les trois familles d’itinéraires balisés par la FFRandonnée
             et ses comités, reconnaissables à leurs marques peintes sur les
@@ -126,8 +152,8 @@ export function About({
           <p>
             S’y ajoutent les <strong>itinéraires internationaux</strong> —
             Compostelle, Via Alpina, sentiers européens — qu’OpenStreetMap
-            déclare à part&nbsp;: ils traversent plusieurs pays, et leur
-            balisage change avec eux, donc Sentiers n’en promet aucun. Puis les{' '}
+            déclare à part, sous le sigle «&nbsp;INTER&nbsp;»&nbsp;: ils
+            traversent plusieurs pays, et leur balisage change avec eux, donc Sentiers n’en promet aucun. Puis les{' '}
             <strong>boucles locales</strong> publiées en données ouvertes par
             des collectivités, et vos <strong>itinéraires personnels</strong> —
             importés ou tracés ici.
@@ -156,36 +182,33 @@ export function About({
           <p>
             Enfin, une partie des itinéraires d’OpenStreetMap{' '}
             <strong>ne déclare aucun réseau</strong>. Sentiers les affiche à
-            part, sous le nom «&nbsp;réseau non déclaré&nbsp;», plutôt que de
-            les ranger d’office parmi les PR&nbsp;: ce peut être un circuit
-            balisé que personne n’a qualifié, comme un tracé qui n’a jamais
+            part, sous le nom «&nbsp;réseau non déclaré&nbsp;» et le sigle
+            «&nbsp;?&nbsp;», plutôt que de les ranger d’office parmi
+            les PR&nbsp;: ce peut être un circuit balisé que personne n’a qualifié, comme un tracé qui n’a jamais
             porté la moindre marque sur un arbre. La différence se voit sur le
             terrain, et l’application n’est pas en mesure de la trancher à votre
             place.
           </p>
-        </section>
+        </SectionDAPropos>
 
-        <section>
-          <h3 className="titre-2">Marques</h3>
+        <SectionDAPropos cle="marques">
           <p>
             GR®, GR de Pays® et PR® sont des marques de la FFRandonnée. Cette
             application est indépendante et fondée sur les données
             OpenStreetMap.
           </p>
-        </section>
+        </SectionDAPropos>
 
-        <section>
-          <h3 className="titre-2">Prudence sur les sentiers</h3>
+        <SectionDAPropos cle="prudence">
           <p>
             Les tracés affichés sont issus de contributions bénévoles et peuvent
             être incomplets ou datés. Sentiers est un outil de suivi, pas un
             outil de navigation : sur le terrain, emportez une carte à jour ou
             un topoguide, et adaptez vos sorties à la météo et à votre niveau.
           </p>
-        </section>
+        </SectionDAPropos>
 
-        <section>
-          <h3 className="titre-2">Comment est calculée la progression ?</h3>
+        <SectionDAPropos cle="calcul">
           <p>
             Chaque itinéraire est échantillonné tous les 100 mètres ; un point
             est « parcouru » si l’une de vos sorties passe à moins de la
@@ -202,7 +225,7 @@ export function About({
             qui est parcouru à plus de 28,5&nbsp;km/h, en voiture par exemple,
             ne compte pas.
           </p>
-        </section>
+        </SectionDAPropos>
       </div>
     </dialog>
   )

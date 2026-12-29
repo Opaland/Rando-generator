@@ -35,11 +35,31 @@
   gap: var(--espace-3);
 }
 
+.content .sommaire {
+  list-style: none;
+  padding: 0;
+  gap: 0;
+}
+
+.entree {
+  padding: 0;
+  justify-content: flex-start;
+  text-align: left;
+}
+
 .content a {
   color: var(--action-lisible);
 }
 
+/* Collant : la croix reste à portée quand un « ? » ouvre loin du haut (#768). */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--papier);
+  /* Jusqu'aux bords : le texte défile dessous sans dépasser sur les côtés. */
+  margin: 0 calc(-1 * var(--espace-8));
+  padding: var(--espace-4) var(--espace-8);
   display: flex;
   align-items: center;
   gap: var(--espace-5);

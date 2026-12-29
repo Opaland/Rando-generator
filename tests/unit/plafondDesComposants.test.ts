@@ -70,7 +70,12 @@ const PLAFONDS: Record<string, number> = {
   // ce qui sort doit nommer la sonde IGN et le rayon élargi (#642). 210 le
   // 11/11 (206 après) : « Ce qui sort » part dans CeQuiSort.tsx quand Claude
   // (#673) s'y ajoute.
-  'About.tsx': 210,
+  // 235 le 29/12 (#768) : amener une section sous l'en-tête, seize lignes qui
+  // tiennent au dialogue. Le sommaire et la section ont leur composant.
+  'About.tsx': 235,
+  'SectionDAPropos.tsx': 40,
+  'SommaireAPropos.tsx': 35,
+  'LienAide.tsx': 50,
   // Le numéro de version et ses trois points (release 1.0.0).
   'Version.tsx': 70,
   // La liste nominative des tiers, sortie d'About.tsx le 11/11 : 88 lignes.
@@ -118,7 +123,8 @@ const PLAFONDS: Record<string, number> = {
   // le 11/11 ; 90 laisse la place d'une phrase d'aide, pas d'un second
   // usage — le récit de sortie et les questions auront leur composant.
   // 105 le 29/12 (#762) : devenu une section, qu'un renvoi déplie.
-  'ReglageClaude.tsx': 105,
+  // 115 le même jour (#768) : le lien « ? ».
+  'ReglageClaude.tsx': 115,
   'LienReglageClaude.tsx': 25,
   // Neufs le 29/12, chacun sorti d'un composant qui touchait son plafond :
   // le tracé au clavier (#758), les réseaux masqués (#759), la continuité (#807).
@@ -143,7 +149,8 @@ const PLAFONDS: Record<string, number> = {
   // bouton qui l'a lancée, en six lignes qui n'ont de sens qu'ici.
   // Relevé de 172 le 27/12 (#1039) : les deux réponses passent par
   // ReponseAmenee, dont l'appel tient sur plus de lignes qu'un `<p>`.
-  'Backup.tsx': 175,
+  // 180 le 29/12 (#768) : le lien « ? ».
+  'Backup.tsx': 180,
   'ReponseAmenee.tsx': 40,
   'Objectifs.tsx': 160,
   'InstallButton.tsx': 150,

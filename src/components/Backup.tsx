@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { estSafari } from '../core/stockage.ts'
 import { formatOctets } from '../lib/format.ts'
+import { LienAide } from './LienAide.tsx'
 import { ReponseAmenee } from './ReponseAmenee.tsx'
 import styles from './Backup.module.css'
 
@@ -58,6 +59,7 @@ export function Backup() {
         les efface. Un fichier de sauvegarde est la seule copie qui vous
         appartienne — gardez-le où vous voulez.
       </p>
+      <LienAide section="sortant">Ce qui sort de votre appareil</LienAide>
 
       {stockage && (
         <p className={styles.stockage} data-testid="stockage-etat">

@@ -9,6 +9,7 @@ import {
 import type { Itinerary, LonLat, Network } from '../core/types.ts'
 import { displayName, nomComplet } from '../lib/format.ts'
 import { LigneDItineraire } from './LigneDItineraire.tsx'
+import { LienAide } from './LienAide.tsx'
 import { ParcoursDansLaListe } from './ParcoursDansLaListe.tsx'
 import { NETWORK_BADGES, NETWORK_LABELS } from '../lib/networkDisplay.ts'
 import { direLesMasques } from '../lib/reseauxMasques.ts'
@@ -310,6 +311,7 @@ export function ItineraryList() {
             </label>
           ))}
         </div>
+        <LienAide section="reseaux">Ce que veulent dire ces cases</LienAide>
         <label className={styles.sort}>
           Trier par{' '}
           <select

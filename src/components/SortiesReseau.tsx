@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { resumerJournal, libelleDestination } from '../core/journalSortant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
+import { SectionDAPropos } from './SectionDAPropos.tsx'
 import styles from './SortiesReseau.module.css'
 
 /**
@@ -42,9 +43,7 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
   )
 
   return (
-    <section className={styles.bloc} data-testid="sorties-reseau">
-      <h3 className="titre-2">Ce qui est sorti d’ici depuis l’ouverture</h3>
-
+    <SectionDAPropos cle="compteur" className={styles.bloc} testId="sorties-reseau">
       <p className={styles.chiffre}>
         <strong data-testid="sorties-total">{resume.total}</strong>{' '}
         {resume.total === 1 ? 'requête envoyée' : 'requêtes envoyées'}
@@ -118,6 +117,6 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
         binaire, un parcours transformé avant de partir, et ce que demande le
         service worker — les tuiles d’un itinéraire qu’on emporte.
       </p>
-    </section>
+    </SectionDAPropos>
   )
 }

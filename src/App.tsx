@@ -58,6 +58,7 @@ import { ZonePicker } from './components/ZonePicker.tsx'
 import { useEcranCompact } from './lib/ecran.ts'
 import { pourcentageMesurable } from './core/milestones.ts'
 import { useAppStore } from './store/appStore.ts'
+import { useAPropos } from './store/aPropos.ts'
 import { useCleClaude } from './store/cleClaude.ts'
 import { useReseauxVisibles } from './store/reseauxVisibles.ts'
 import styles from './App.module.css'
@@ -265,7 +266,7 @@ function App() {
     if (traceOuvert) racine.dataset['trace'] = 'ouvert'
     else delete racine.dataset['trace']
   }, [traceOuvert])
-  const [aboutOpen, setAboutOpen] = useState(false)
+  const ouvrirAPropos = useAPropos((s) => s.ouvrir)
   /**
    * null = personne n'a touché la poignée, la position se déduit de l'état
    * (voir `positionInitiale`, qui porte les raisons). Dès qu'on la touche,
@@ -503,7 +504,7 @@ function App() {
           className="btn-sur-sombre"
           data-testid="about-open"
           onClick={() => {
-            setAboutOpen(true)
+            ouvrirAPropos()
           }}
         >
           À propos
@@ -829,12 +830,7 @@ function App() {
 
       {compact && barreOnglets}
 
-      <About
-        open={aboutOpen}
-        onClose={() => {
-          setAboutOpen(false)
-        }}
-      />
+      <About />
     </div>
   )
 }

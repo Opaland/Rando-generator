@@ -31,6 +31,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 #### Nouveautés — features
 
 - Trouver une sortie : une section dépliée dans « Progression », qui réunit les propositions de « Prochaine sortie » et les filtres, juste au-dessus de la liste (#760).
+- À propos : un sommaire en tête, et des liens « ? » qui mènent à la bonne section depuis les cases de réseau, Sauvegarde et Claude (#768).
 
 ## 1.3.0 — 29/12
 
