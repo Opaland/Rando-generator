@@ -47,7 +47,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
-- Carte : ce qui reste à marcher ressort mieux que les chemins en fond, et la légende dit que le Département est compté à part (#675, #701).
+- Carte : ce qui reste à marcher ressort mieux, et la légende dit que le réseau du Département est compté à part (#675, #701).
 - Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
 - Sauvegarde : déposée parmi ses sorties, elle est restaurée au lieu d’être refusée (#1004).
 - Hors ligne : un « Emporter » incomplet se relance et ne redemande que ce qui manque ; un appareil plein est annoncé (#1008).
@@ -60,6 +60,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
 - Outillage de construction mis à jour : Vite 8.4.6 (#1068).
+- Les mises à jour de dépendances aux contrôles verts se fusionnent seules (#663).
 - Dépendances de développement mises à jour contre des alertes de sécurité, dont ESLint 10.17.
 
 ## 1.0.0 — 28/12

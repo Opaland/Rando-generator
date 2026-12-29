@@ -212,11 +212,12 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
           Fin de loin, plus franc de près : à 1,5 px partout, le réseau
           disparaissait à l'échelle de la marche — quatre lignes rendues
           autour de Culoz au zoom 14, aucune visible sur la capture
-          (démonstration du sprint 2, réseau réel, 21/10). 3 px de près,
-          3 px près : visible, en retrait d'un tracé parcouru (4 px). Ce qui
-          reste à marcher est aussi à 3 px, dans la couleur de son réseau : à
-          2 px et 0,45, ce fond le dominait (1,26:1 contre 4,1:1, #675). Les
-          deux valeurs sont choisies au jugement (§2).
+          (démonstration du sprint 2, réseau réel, 21/10). 3 px de près :
+          visible, en retrait d'un tracé parcouru (4 px).
+
+          Ce qui reste à marcher est à 0,65 d'opacité : à 0,45, ce fond le
+          dominait trop (#675). Il reste à 2 px : à 3, il comblait les tirets
+          du déclaré. Valeurs choisies au jugement (§2).
         */
         id: 'pdipr-reseau',
         type: 'line',
@@ -282,7 +283,7 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
           // dès le chargement de la zone : sans ça, rien ne distingue un GR
           // d'un PR tant qu'on n'a pas de trace GPS pour le prouver.
           'line-color': NETWORK_COLOR_MATCH,
-          'line-width': 3,
+          'line-width': 2,
           'line-opacity': 0.65,
         },
         layout: { 'line-cap': 'round', 'line-join': 'round' },
@@ -308,7 +309,7 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
         filter: ['==', ['get', 'network'], 'GRP'],
         paint: {
           'line-color': NETWORK_COLOR_MATCH,
-          'line-width': 3,
+          'line-width': 2,
           'line-opacity': 0.65,
           'line-dasharray': [4, 2],
         },

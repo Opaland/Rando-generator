@@ -97,7 +97,7 @@
 }
 
 .lineTodo {
-  height: 3px;
+  height: 2px;
   background: var(--encre);
   opacity: 0.65;
 }
