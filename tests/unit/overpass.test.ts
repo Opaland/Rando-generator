@@ -323,7 +323,24 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="3"')
     expect(q).toContain('"name"="Nouvelle-Calédonie"')
     const zone = ZONES.find((z) => z.id === 'nouvelle-caledonie')
-    expect(zone?.group).toBe('nc')
+    expect(zone?.group).toBe('outre-mer')
+  })
+
+  // #1116 : au niveau 6, la Martinique et la Guyane ne rendent rien ; au
+  // niveau 3, la limite est celle de la mer territoriale.
+  it.each([
+    ['guadeloupe', 'Guadeloupe', 'outre-mer'],
+    ['martinique', 'Martinique', 'outre-mer'],
+    ['guyane', 'Guyane', 'outre-mer'],
+    ['la-reunion', 'La Réunion', 'outre-mer'],
+    ['mayotte', 'Mayotte', 'outre-mer'],
+    ['corse', 'Corse', 'corse'],
+  ])('propose %s, par sa limite de niveau 4', (id, nom, groupe) => {
+    const zone = ZONES.find((z) => z.id === id)
+    expect(zone?.label).toBe(nom)
+    expect(zone?.group).toBe(groupe)
+    const q = buildZoneQuery(id)
+    expect(q).toContain(`"admin_level"="4"]["name"="${nom}"]`)
   })
 })
 

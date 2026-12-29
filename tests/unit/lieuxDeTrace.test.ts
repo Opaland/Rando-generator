@@ -161,6 +161,9 @@ describe('les contours embarqués (public/data/contours-de-zone.json)', () => {
     expect(lieuxDeLaTrace([[166.4572, -22.2758]], fichier)).toEqual([
       'Nouvelle-Calédonie',
     ])
+    // Cilaos et Corte (#1116).
+    expect(lieuxDeLaTrace([[55.4717, -21.1341]], fichier)).toEqual(['La Réunion'])
+    expect(lieuxDeLaTrace([[9.1494, 42.3069]], fichier)).toEqual(['Corse'])
     // Lyon : dans la Métropole, donc dans la zone « Rhône + Métropole ».
     expect(lieuxDeLaTrace([[4.8357, 45.764]], fichier)).toEqual([
       'Rhône + Métropole de Lyon',

@@ -27,7 +27,7 @@ export const PIRE_ATTENTE_OVERPASS_MS =
 const DELAI_SERVEUR_S = OVERPASS_TIMEOUT_MS / 1000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'pays-de-la-loire' | 'hauts-de-france' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'pays-de-la-loire' | 'hauts-de-france' | 'corse' | 'outre-mer'
 
 interface OverpassZone {
   id: string
@@ -222,6 +222,31 @@ const PAYS_DE_LA_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }
   { id: 'maine-et-loire', label: 'Maine-et-Loire', name: 'Maine-et-Loire' },
 ]
 
+/** Sélecteur d'une région, ou d'un département d'outre-mer, par nom OSM. */
+function regionSelector(name: string): string {
+  return `area["boundary"="administrative"]["admin_level"="4"]["name"="${name}"]`
+}
+
+/**
+ * Les cinq départements d'outre-mer (#1116, 29/12) : la revue des personas a
+ * montré qu'une personne de La Réunion n'y trouvait pas son île.
+ *
+ * Par la limite de niveau 4 : les cinq en ont une, quand la Martinique et la
+ * Guyane, collectivités uniques, n'ont pas de niveau 6. Le niveau 3 porte le
+ * même nom mais prend toute la mer territoriale.
+ *
+ * Mesuré par Overpass le 29/12, à pied (`hiking`, `foot`, `walking`) :
+ * La Réunion 44 relations dont les GR R1, R2 et R3 ; Guadeloupe 45, dont le
+ * GR G1 ; Guyane 17 ; Martinique 8.
+ */
+const OUTRE_MER: { id: string; label: string; name: string }[] = [
+  { id: 'guadeloupe', label: 'Guadeloupe', name: 'Guadeloupe' },
+  { id: 'martinique', label: 'Martinique', name: 'Martinique' },
+  { id: 'guyane', label: 'Guyane', name: 'Guyane' },
+  { id: 'la-reunion', label: 'La Réunion', name: 'La Réunion' },
+  { id: 'mayotte', label: 'Mayotte', name: 'Mayotte' },
+]
+
 /** Zones prédéfinies proposées dans l'UI. */
 export const ZONES: OverpassZone[] = [
   {
@@ -315,11 +340,19 @@ export const ZONES: OverpassZone[] = [
     areaSelectors: [departementSelector(dept.name)],
     group: 'pays-de-la-loire' as const,
   })),
+  // La Corse entière, et non ses deux départements : le GR 20 les traverse.
+  { id: 'corse', label: 'Corse', areaSelectors: [regionSelector('Corse')], group: 'corse' },
+  ...OUTRE_MER.map((territoire) => ({
+    id: territoire.id,
+    label: territoire.label,
+    areaSelectors: [regionSelector(territoire.name)],
+    group: 'outre-mer' as const,
+  })),
   {
     id: 'nouvelle-caledonie',
     label: 'Nouvelle-Calédonie',
     areaSelectors: NOUVELLE_CALEDONIE_SELECTORS,
-    group: 'nc',
+    group: 'outre-mer',
   },
 ]
 

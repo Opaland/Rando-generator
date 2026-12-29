@@ -54,28 +54,28 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   de randonnée ») ; GR Nord (Nouvelle-Calédonie) © Province Nord (Licence
   Ouverte 2.0, jeu « GR Province Nord ») ; réseau balisé de l'Isère ©
   Département de l'Isère (Licence Ouverte 2.0, PDIPR) et boucles de l'Ain ©
-  Département de l'Ain (Licence Ouverte 2.0, PDIPR itinéraire) et réseau
+  Département de l'Ain - 05/02/2026 (Licence Ouverte 2.0, PDIPR itinéraire) et réseau
   balisé du Rhône © Département du Rhône (Licence Ouverte 2.0, PDIPR) et
-  itinéraires du Puy-de-Dôme © Département du Puy-de-Dôme, CD63-2026
+  itinéraires du Puy-de-Dôme © Département du Puy-de-Dôme, CD63-2026 - 22/06/2026
   (Licence Ouverte 1.0, PDIPR, publié par le CRAIG) et réseau balisé de la
-  Haute-Savoie © Département de la Haute-Savoie (Licence Ouverte 2.0, PDIPR
-  2023) et réseau balisé de la Savoie © Département de la Savoie (Licence
+  Haute-Savoie © Département de la Haute-Savoie - 18/03/2024 (Licence Ouverte 2.0, PDIPR
+  2023) et réseau balisé de la Savoie © Département de la Savoie - 26/01/2022 (Licence
   Ouverte 1.0, PDIPR73) et réseau balisé de l'Allier © Département de
-  l'Allier (Licence Ouverte 2.0, PDIPR 2020, copie publiée par Madada) et
+  l'Allier - 26/03/2020 (Licence Ouverte 2.0, PDIPR 2020, copie publiée par Madada) et
   réseau balisé de la Haute-Garonne © Département de la Haute-Garonne
   (Licence Ouverte 2.0, PDIPR) et réseau balisé du Gers © Département du
-  Gers (Licence Ouverte 2.0, PDIPR) et itinéraires du Loiret © Département
-  du Loiret (Licence Ouverte 2.0, PDIPR) et parcours des
-  Alpes-de-Haute-Provence © Département des Alpes-de-Haute-Provence (Licence
+  Gers - 20/05/2026 (Licence Ouverte 2.0, PDIPR) et itinéraires du Loiret © Département
+  du Loiret - 13/11/2024 (Licence Ouverte 2.0, PDIPR) et parcours des
+  Alpes-de-Haute-Provence © Département des Alpes-de-Haute-Provence - 15/02/2021 (Licence
   Ouverte 2.0, PDIPR, sélection 2018) et sentiers inscrits du Doubs ©
-  Département du Doubs (ODbL, PDIPR) et chemins inscrits d'Eure-et-Loir ©
-  Département d'Eure-et-Loir (Licence Ouverte 2.0, PDIPR) et itinéraires
-  inscrits des Hauts-de-Seine © Département des Hauts-de-Seine (Licence
-  Ouverte 1.0, PDIPR 2019) et réseau balisé du Gard © Département du Gard
-  (Licence Ouverte 2.0, PDIPR : PR, GR de Pays, GR) et boucles inscrites de
-  la Dordogne © Département de la Dordogne (Licence Ouverte 2.0, PDIPR :
+  Département du Doubs - 14/06/2022 (ODbL, PDIPR) et chemins inscrits d'Eure-et-Loir ©
+  Département d'Eure-et-Loir - 01/12/2026 (Licence Ouverte 2.0, PDIPR) et itinéraires
+  inscrits des Hauts-de-Seine © Département des Hauts-de-Seine - 09/12/2019 (Licence
+  Ouverte 1.0, PDIPR 2019) et réseau balisé du Gard © Département du Gard -
+  31/12/2025 (Licence Ouverte 2.0, PDIPR : PR, GR de Pays, GR) et boucles inscrites de
+  la Dordogne © Département de la Dordogne - 17/06/2022 (Licence Ouverte 2.0, PDIPR :
   boucles et liaisons) et itinéraires inscrits des Côtes-d'Armor ©
-  Département des Côtes-d'Armor (Licence Ouverte 2.0, PDIPR) et itinéraires
+  Département des Côtes-d'Armor - 01/12/2026 (Licence Ouverte 2.0, PDIPR) et itinéraires
   inscrits du Finistère (Source : Conseil départemental du Finistère -
   02/02/2024, Licence Ouverte 2.0, PDIPR) et itinéraires inscrits de
   Loire-Atlantique © Département de Loire-Atlantique (Licence Ouverte 2.0,
@@ -86,7 +86,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   04/05/2026 (Licence Ouverte 2.0) et chemins inscrits du Maine-et-Loire ©
   Département de Maine-et-Loire - 08/06/2023 (Licence Ouverte 2.0) et
   itinéraires inscrits du Pas-de-Calais © Département du Pas-de-Calais (copie
-  2021, Licence Ouverte 1.0) et chemins inscrits des Pyrénées-Atlantiques ©
+  2021) - 18/10/2021 (Licence Ouverte 1.0) et chemins inscrits des Pyrénées-Atlantiques ©
   Département des Pyrénées-Atlantiques - 21/08/2020 (Licence Ouverte 2.0),
   dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
@@ -146,7 +146,9 @@ par le CLI Playwright.
    **Côtes-d'Armor** et le **Finistère** (en Bretagne), la
    **Loire-Atlantique** et le **Maine-et-Loire** (en Pays de la Loire), le
    **Pas-de-Calais** (en Hauts-de-France) — venus
-   pour leur plan départemental de randonnée ouvert —, ou la
+   pour leur plan départemental de randonnée ouvert —, la **Corse**, la
+   **Guadeloupe**, la **Martinique**, la **Guyane**, **La Réunion**,
+   **Mayotte**, ou la
    **Nouvelle-Calédonie**
    (GR® NC1 et itinéraires locaux depuis OSM, plus les cinq étapes du **GR
    Nord** © Province Nord ajoutées automatiquement ; sans profil
@@ -402,7 +404,8 @@ par le CLI Playwright.
     Balisage effacé ou danger sur le terrain ? La fiche d'un itinéraire
     balisé **signale** le problème à **Suricate**, l'outil national français qui le
     transmet au gestionnaire : un lien ouvre leur formulaire, rien n'est
-    envoyé depuis Sentiers (#800).
+    envoyé depuis Sentiers (#800). Avec « Ma position », la fiche donne vos
+    coordonnées à copier dans leur formulaire.
 
 ### Déclarer un parcours, sans enregistrement GPS
 
@@ -829,7 +832,9 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   affiché et avec ses sources (`texteAMontrer`). Première fonction (#796) :
   le découpage d'un GR en étapes — le GR 20 principal et trois parties du
   GR 70,
-  affiché sous les étapes de sa fiche, marqué comme écrit par une IA. Des couchages coupés par la
+  affiché sous les étapes de sa fiche, marqué comme écrit par une IA. Deuxième
+  fonction (#797) : la présentation de chaque zone qui a un extrait publié avec
+  le site, affichée sous son nom tant que ses comptes n'ont pas changé. Des couchages coupés par la
   requête bloquent l'écriture ; les autres points coupés taisent seulement le
   nombre de points d'eau. Un texte refusé est mémorisé, pour ne pas être repayé chaque
   nuit. Les textes et le journal des dépenses vivent sur la branche

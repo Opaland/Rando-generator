@@ -127,10 +127,21 @@ describe('ce qu’une zone a de travers', () => {
       expect(vide(cle)).toContain('« Nouvelle-Calédonie »')
       expect(vide(cle)).not.toContain('Actualiser')
     }
-    // Lyon, Saint-Denis de La Réunion, et la zone du territoire elle-même.
-    for (const cle of ['autour:4.8350,45.7500', 'autour:55.4500,-20.8800,25000', 'nouvelle-caledonie']) {
+    // Lyon, et la zone du territoire elle-même.
+    for (const cle of ['autour:4.8350,45.7500', 'nouvelle-caledonie']) {
       expect(vide(cle)).toContain('Actualiser')
     }
+  })
+
+  // #1116 : Pointe-à-Pitre, Fort-de-France, Maripasoula, Cilaos, Mamoudzou.
+  it.each([
+    ['Guadeloupe', '-61.5331,16.2411'],
+    ['Martinique', '-61.0733,14.6037'],
+    ['Guyane', '-54.0288,3.6426'],
+    ['La Réunion', '55.4717,-21.1341'],
+    ['Mayotte', '45.2279,-12.7806'],
+  ])('propose « %s » à une de ses communes', (nom, centre) => {
+    expect(messageDeZone({ itineraires: 0, zoneKey: `autour:${centre},25000` })).toContain(`« ${nom} »`)
   })
 
   /*

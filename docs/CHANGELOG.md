@@ -26,6 +26,28 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.3.0
 
+### Moteur
+
+#### Nouveautés — features
+
+- Zones : la Corse, la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte se choisissent dans la liste (#1116).
+
+#### Nouveautés — enablers
+
+- Fermetures de GR : ce qu'OpenStreetMap en sait est mesuré, et les étiquettes à lire sont choisies (#1100).
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Zone : quelques phrases la présentent, écrites la nuit par Claude à partir de données publiques (#797).
+- Fiche : avec « Ma position », vos coordonnées se copient pour signaler un problème de balisage (#800).
+- Carte et liste : les sigles et les signes s'expliquent d'un toucher, plus seulement au survol (#763).
+
+#### Bugs corrigés
+
+- Crédits : les réseaux des Départements disent de quand date leur jeu, quand le Département le dit (#1057).
+
 ## 1.3.0 — 29/12
 
 ### Applicatif

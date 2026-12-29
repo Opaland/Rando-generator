@@ -61,7 +61,11 @@ const PLAFONDS: Record<string, number> = {
   // 418 le 23/12 : la région live qui dit la fin d'un chargement (#753) doit
   // exister avant que la ligne de la zone arrive, donc à côté d'elle.
   // 419 le 27/12 (#915) : ce qu'on lit pendant qu'un extrait du site s'ouvre.
-  'ZonePicker.tsx': 419,
+  'PositionACopier.tsx': 60,
+  'PresentationDeZone.tsx': 25,
+  'TexteDeLaNuit.tsx': 25,
+  // 419 → 421 : la présentation de la zone (#797), un import et une ligne.
+  'ZonePicker.tsx': 421,
   // « Données et licences » sortie dans DonneesEtLicences.tsx le 18/10 : le
   // PDIPR de l'Isère (#87) portait About.tsx à 342 lignes. Redescendu de 325
   // à 270 (253 après) : un plafond qu'on ne redescend pas après un découpage
@@ -153,7 +157,12 @@ const PLAFONDS: Record<string, number> = {
   // Relevé de 120 à 135 le 18/10 : le réseau de fond PDIPR (#87) est une
   // couche de plus sur la carte, et nommer ce qui est peint est exactement
   // le travail de ce composant — l'entrée a sa place ici, pas ailleurs.
-  'MapLegend.tsx': 135,
+  // Redescendu de 135 le 29/12 (102 après) : les réseaux sortis avec leurs
+  // définitions au toucher (#763).
+  'MapLegend.tsx': 120,
+  'ReseauxDeLaLegende.tsx': 75,
+  'ExplicationDesSignes.tsx': 45,
+  'Definitions.tsx': 35,
   'OfflineBanner.tsx': 115,
   'NextOuting.tsx': 115,
   // 130 le 27/12 : neuf, la sortie qui fait le plus avancer un objectif (#802).
