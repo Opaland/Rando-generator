@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.3.1'
+export const VERSION = '1.4.0'
 
 export const NOUVEAUTES = [
-  'Sur un réseau lent, une grosse zone finit de s’ouvrir, et l’attente dit combien est déjà reçu.',
-  'Écran très zoomé : toucher un onglet montre enfin son contenu.',
-  'En contraste élevé, la légende garde ses couleurs et l’onglet où l’on est se reconnaît.',
+  '« Trouver une sortie » est ouvert dans Progression, avec ses propositions et ses filtres au-dessus de la liste.',
+  'Un « ? » à côté des réseaux, de Sauvegarde et de Claude mène à l’explication, et « À propos » a un sommaire.',
+  'Une erreur, une attente ou une réussite se reconnaît à son signe et à son premier mot en gras.',
 ] as const

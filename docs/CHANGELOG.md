@@ -24,7 +24,19 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.3.1
+## Depuis la 1.4.0
+
+## 1.4.0 — 29/12
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Trouver une sortie : une section dépliée dans « Progression », qui réunit les propositions de « Prochaine sortie » et les filtres, juste au-dessus de la liste (#760).
+- À propos : un sommaire en tête, et des liens « ? » qui mènent à la bonne section depuis les cases de réseau, Sauvegarde et Claude (#768).
+- Avis : un signe et un premier mot en gras disent s’il s’agit d’une erreur, d’une attente ou d’une réussite, sans compter sur la couleur (#1098).
+- Hors connexion : une ligne au lieu de sept au téléphone, le détail au toucher (#1098).
+- Écrans un peu plus aérés : sept espacements et trois arrondis au lieu de huit et quatre (#1099).
 
 ## 1.3.1 — 29/12
 
@@ -36,16 +48,6 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Contraste élevé : la légende garde ses couleurs, l’onglet où l’on est se reconnaît et une barre pleine diffère d’une barre vide (#1108).
 - Zoom à 300 ou 400 % : toucher un onglet montre son contenu, l’en-tête défile pour lui laisser la place (#1109).
 - Commande vocale : « GRP » et le texte de la poignée du panneau répondent quand on les dit (#1110).
-
-### Applicatif
-
-#### Nouveautés — features
-
-- Trouver une sortie : une section dépliée dans « Progression », qui réunit les propositions de « Prochaine sortie » et les filtres, juste au-dessus de la liste (#760).
-- À propos : un sommaire en tête, et des liens « ? » qui mènent à la bonne section depuis les cases de réseau, Sauvegarde et Claude (#768).
-- Avis : un signe et un premier mot en gras disent s’il s’agit d’une erreur, d’une attente ou d’une réussite, sans compter sur la couleur (#1098).
-- Hors connexion : une ligne au lieu de sept au téléphone, le détail au toucher (#1098).
-- Écrans un peu plus aérés : sept espacements et trois arrondis au lieu de huit et quatre (#1099).
 
 ## 1.3.0 — 29/12
 

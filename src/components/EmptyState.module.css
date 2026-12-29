@@ -160,5 +160,5 @@
 :global([data-ecran='bas']) .overlay {
   position: fixed;
   z-index: calc(var(--z-onglets) + 1);
-  padding: var(--espace-4);
+  padding: var(--pas-2);
 }

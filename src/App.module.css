@@ -668,7 +668,7 @@
 /* Le rappel du guide s'ancre en haut : au-dessus du crédit, il n'y a plus la
    place, et il se posait sur le titre « Sentiers ». */
 .app[data-ecran='bas'] .rappelGuide {
-  top: var(--espace-4);
+  top: var(--pas-2);
   bottom: auto;
 }
 
