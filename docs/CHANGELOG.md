@@ -34,7 +34,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Tableau de bord : il se lit sur une période — cette année, l'année passée ou deux dates (#803).
 - Fiche : la largeur du chemin au plus étroit, quand OpenStreetMap la connaît (#1115).
-- Import : un fichier déposé seul qui déclare un autre sport attend votre avis (#910).
+- Import : un GPX, FIT ou TCX qui déclare un autre sport attend votre avis (#910).
 
 #### Bugs corrigés
 

@@ -85,5 +85,25 @@ test('une période sans sortie le dit, et deux dates inversées aussi', async ({
   await expect(page.getByTestId('global-pct')).toHaveCount(0)
   await note.scrollIntoViewIfNeeded()
   await expect.poll(() => estAlEcran(page, 'bilan-periode-note')).toBe(true)
-  if (process.env.CAPTURE_803) await page.screenshot({ path: process.env.CAPTURE_803 })
+})
+
+test.describe('en grand écran', () => {
+  test.use({ viewport: { width: 1280, height: 900 }, hasTouch: false, isMobile: false })
+
+  // Le tableau de bord reste monté quand la dernière sortie s'en va : une
+  // période restée choisie, sans son sélecteur, ne se quittait plus.
+  test('supprimer la dernière sortie rend le tableau de bord de toujours', async ({ page }) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await fermerLeGuide(page)
+    await page.getByTestId('zone-pilat').click()
+    await page.getByTestId('zone-meta').waitFor({ state: 'attached' })
+    await page.getByTestId('gpx-input').setInputFiles([gpx('gr7.gpx', 15, '2024-06-15T08:30:00Z')])
+    await page.getByTestId('bilan-periode').selectOption('annee')
+    await expect(page.getByTestId('global-vide')).toContainText('Aucune sortie enregistrée en')
+    await page.getByRole('button', { name: 'Supprimer la sortie gr7.gpx' }).click()
+    await page.getByRole('button', { name: /Confirmer.*gr7\.gpx/ }).click()
+    await expect(page.getByTestId('bilan-periode')).toHaveCount(0)
+    await expect(page.getByTestId('global-portee')).toHaveText('de la zone')
+  })
 })

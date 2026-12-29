@@ -74,6 +74,10 @@ export function drawSummaryCard(
         }`
       : 'aucune sortie importée'
   ctx.fillText(sorties, 64, 390)
+  // Sans elle, le pourcentage d'une seule année passerait pour le total (#803).
+  if (summary.choisie !== undefined) {
+    ctx.fillText(`Compté ${summary.choisie} seulement`, 64, 435)
+  }
 
   // Colonne de droite : les itinéraires les plus avancés.
   let y = 150

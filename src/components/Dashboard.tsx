@@ -46,11 +46,14 @@ export function Dashboard({
   /** Mène là où l'on ajoute une sortie : sans sortie, c'est ce qui manque. */
   onAjouterDesSorties: () => void
 }) {
-  // Jamais retenue d'une visite à l'autre : un tableau de bord rouvert sur
+  // Jamais retenue, ni d'une visite ni d'un onglet à l'autre : un tableau de bord rouvert sur
   // « l'an dernier » se lirait comme une progression perdue (#803).
   const [choix, setChoix] = useState(TOUJOURS)
-  const { matching, tracks, declares, periode, enCalcul } = useBilanDePeriode(choix)
   const aDesSorties = useAppStore((s) => s.tracks.length > 0)
+  // Sans aucune sortie le choix n'est plus à l'écran : il ne compte plus.
+  const { matching, tracks, declares, periode, enCalcul } = useBilanDePeriode(
+    aDesSorties ? choix : TOUJOURS,
+  )
   const itineraries = useAppStore((s) => s.itineraries)
   const celebration = useAppStore((s) => s.celebration)
   const dismissCelebration = useAppStore((s) => s.dismissCelebration)
@@ -99,6 +102,7 @@ export function Dashboard({
       tracks,
       zoneLabel: etat.zoneLabel,
       completionPct: etat.completionPct,
+      ...(periode && { choisie: periode.libelle }),
     })
     const image = await summaryCardBlob(bilan)
     if (image) downloadBlob(summaryFilename(new Date().toISOString()), image)

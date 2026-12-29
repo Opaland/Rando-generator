@@ -8,6 +8,7 @@ import { autreSportDe, nomDuSportFit } from '../../src/core/sportDuFichier.ts'
 import { parseTcx } from '../../src/core/tcx.ts'
 import { trancheImport } from '../../src/store/trancheImport.ts'
 import { buildFit } from '../fixtures/fit.ts'
+import { buildZip } from '../fixtures/zip.ts'
 import { espionner } from './harnaisImport.ts'
 
 const trk = (type: string | null, lat = 45.4) =>
@@ -57,6 +58,12 @@ describe('autreSportDe', () => {
     // Un raid vélo et marche garde sa marche.
     [['cycling', 'hiking'], null],
     [['cycling', ''], null],
+    [['downhill_skiing'], 'downhill skiing'],
+    [['resort_skiing'], 'resort skiing'],
+    [['stand_up_paddleboarding_v2'], 'stand up paddleboarding v2'],
+    // Le ski de fond et le fauteuil restent : ils suivent les mêmes chemins.
+    [['skate_skiing_ws'], null],
+    [['wheelchair_push_walk'], null],
   ])('%j donne %j', (sports, attendu) => {
     expect(autreSportDe(sports)).toBe(attendu)
   })
@@ -65,7 +72,7 @@ describe('autreSportDe', () => {
     // Une faute dans la table rendrait un numéro muet sans rien casser.
     const nommes = Array.from({ length: 80 }, (_, n) => nomDuSportFit(n))
     const ecartes = nommes.flatMap((nom, n) => (sportAutreQuAPied(nom) ? [n] : []))
-    expect(ecartes).toEqual([2, 5, 13, 14, 15, 19, 21, 30, 32, 37, 38, 41, 43, 44])
+    expect(ecartes).toEqual([2, 5, 13, 14, 15, 19, 21, 25, 30, 32, 37, 38, 41, 43, 44])
     expect(ecartes).toHaveLength(nommes.filter((nom) => !nom.startsWith('sport ')).length)
   })
 })
@@ -86,6 +93,50 @@ describe('à l’import, un fichier d’un autre sport attend un avis', () => {
     ])
     await actions.importerDoublon(etat().importDoublons[0]!.id)
     expect(etat().tracks.map((t) => t.filename)).toEqual(['rando.gpx', 'velo.gpx'])
+  })
+
+  it('déposé deux fois, il ne peut pas s’ajouter deux fois sans le dire', async () => {
+    const { deps, etat } = espionner()
+    const actions = trancheImport(deps)
+    const velo = () => new File([gpx(trk('cycling'))], 'velo.gpx')
+    await actions.importGpxFiles([velo(), velo()])
+    await actions.importGpxFiles([velo()])
+    expect(etat().importDoublons.map((d) => d.ressembleA)).toEqual([null, 'velo.gpx', 'velo.gpx'])
+  })
+
+  it('plusieurs s’importent d’un geste, avec un seul recalcul', async () => {
+    const { deps, etat } = espionner()
+    let recalculs = 0
+    const actions = trancheImport({
+      ...deps,
+      recompute: async () => {
+        recalculs += 1
+        await Promise.resolve()
+      },
+    })
+    await actions.importGpxFiles([
+      new File([gpx(trk('cycling'))], 'a.gpx'),
+      new File([gpx(trk('cycling', 46))], 'b.gpx'),
+      new File([gpx(trk('cycling', 47))], 'c.gpx'),
+    ])
+    recalculs = 0
+    const [a, b] = etat().importDoublons
+    await actions.importerDoublon(a!.id, b!.id)
+    expect(etat().tracks.map((t) => t.filename)).toEqual(['a.gpx', 'b.gpx'])
+    expect(etat().importDoublons.map((d) => d.filename)).toEqual(['c.gpx'])
+    expect(recalculs).toBe(1)
+  })
+
+  it('le tableau de Strava l’emporte sur le fichier', async () => {
+    const { deps, etat } = espionner()
+    const zip = await buildZip([
+      { nom: 'activities.csv', contenu: 'Activity Type,Filename\nHike,activities/1.gpx\n' },
+      { nom: 'activities/1.gpx', contenu: gpx(trk('cycling')) },
+      { nom: 'activities/2.gpx', contenu: gpx(trk('cycling', 46)) },
+    ])
+    await trancheImport(deps).importGpxFiles([new File([zip], 'export.zip')])
+    expect(etat().tracks).toHaveLength(1)
+    expect(etat().importDoublons).toHaveLength(1)
   })
 
   it('dans un export Strava, le tableau dit le sport, et le fichier ne se relit pas', () => {

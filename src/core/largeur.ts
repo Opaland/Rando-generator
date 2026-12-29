@@ -19,11 +19,18 @@ import type { Itinerary } from './types.ts'
  *
  * OSM compte en mètres par défaut. « 1.5 m » se lit ; « 3'6" », « 2-3 » ou
  * « <1 » non : une valeur mal lue ferait renoncer, ou s'engager, pour rien.
+ *
+ * Hors de 10 cm à 30 m, rien non plus : « 80 » est presque sûrement en
+ * centimètres, et aucun chemin ne fait 80 m de large. Les deux bornes sont
+ * tranchées au jugement (§2) ; elles écartent une faute de saisie, elles ne
+ * classent aucun chemin.
  */
+const PLAUSIBLE = { min: 0.1, max: 30 } as const
+
 export function largeurLue(valeur: string | undefined): number | null {
   const lu = /^(\d+(?:[.,]\d+)?)\s*m?$/.exec(valeur?.trim() ?? '')
   const metres = Number((lu?.[1] ?? '').replace(',', '.'))
-  return lu && metres > 0 ? metres : null
+  return lu && metres >= PLAUSIBLE.min && metres <= PLAUSIBLE.max ? metres : null
 }
 
 interface Largeur {

@@ -251,8 +251,8 @@ par le CLI Playwright.
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
    d'activités est reconnu, et les activités d'un autre sport — vélo,
    natation, ski alpin… — ne sont pas importées : l'import dit combien.
-   Un type que Sentiers ne reconnaît pas est gardé. Un fichier déposé seul
-   qui déclare un autre sport est mis de côté : c'est vous qui l'importez
+   Un type que Sentiers ne reconnaît pas est gardé. Un fichier déposé
+   hors de cet export et qui déclare un autre sport est mis de côté : c'est vous qui l'importez
    quand même ou l'écartez (#910). Les sorties sont listées
    avec nom, date, distance et D+, persistées localement ; un double import
    du même fichier est détecté et mis de côté : il vous est proposé, et

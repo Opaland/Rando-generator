@@ -49,6 +49,7 @@ export function PeriodeDuBilan({
               <input
                 type="date"
                 value={periode[borne]}
+                aria-invalid={bilan?.inversee === true}
                 data-testid={`bilan-periode-${borne}`}
                 onChange={(e) => {
                   onChange({ ...periode, [borne]: e.target.value })
@@ -59,7 +60,7 @@ export function PeriodeDuBilan({
         </div>
       )}
       {bilan && (
-        <p className={styles.periodeNote} data-testid="bilan-periode-note">
+        <p className={styles.periodeNote} role="status" data-testid="bilan-periode-note">
           {bilan.inversee
             ? 'La date de fin est avant la date de début.'
             : [

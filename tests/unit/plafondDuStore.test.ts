@@ -202,9 +202,10 @@ const PLAFONDS: Record<string, number> = {
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
   'sauvegardeDeposee.ts': 75,
-  // Relevé de 480 à 490 le 29/12 (#910) : un fichier d'un autre sport rejoint
-  // les doublons mis de côté, dans la même boucle.
-  'trancheImport.ts': 490,
+  // Relevé de 480 à 500 le 29/12 (#910) : un fichier d'un autre sport rejoint
+  // les doublons mis de côté, dans la même boucle, et plusieurs s'ajoutent
+  // d'un geste avec un seul recalcul.
+  'trancheImport.ts': 500,
   // Neuf le 29/12 (#803) : le bilan d'une période, à côté de la progression.
   'bilanDePeriode.ts': 125,
   'baseProtegee.ts': 45,

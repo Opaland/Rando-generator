@@ -22,6 +22,10 @@ describe('largeurLue (#1115)', () => {
     ["3'6\"", null],
     ['80 cm', null],
     ['narrow', null],
+    // Des centimètres sans unité, et ce qui s'afficherait « 0 m ».
+    ['80', null],
+    ['150', null],
+    ['0.001', null],
     ['', null],
     [undefined, null],
   ])('%j se lit %j', (valeur, attendu) => {

@@ -13,6 +13,7 @@ export function FichiersDeCote() {
   const ignorer = useAppStore((s) => s.ignorerDoublon)
   const toutIgnorer = useAppStore((s) => s.ignorerTousDoublons)
   if (fichiers.length === 0) return null
+  const autresSports = fichiers.filter((f) => f.autreSport !== undefined).map((f) => f.id)
   return (
     <Avis
       ton="attention"
@@ -45,6 +46,11 @@ export function FichiersDeCote() {
       </ul>
       {fichiers.length > 1 && (
         <span className={styles.doublonActions}>
+          {autresSports.length > 1 && (
+            <button type="button" onClick={() => void importer(...autresSports)}>
+              Importer les {autresSports.length} d’un autre sport
+            </button>
+          )}
           <button type="button" onClick={toutIgnorer}>
             Tout ignorer
           </button>

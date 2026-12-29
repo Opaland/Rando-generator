@@ -120,7 +120,10 @@ export function sportsDesActivites(csv: string): Map<string, string> {
     type inconnu, vide, langue non prévue — est gardé : une sortie de trop
     se supprime, une randonnée écartée à tort ne se voit pas ;
   - le ski de randonnée et les raquettes sont gardés : on y monte à pied,
-    souvent par les mêmes chemins. Le ski de fond aussi, faute de savoir.
+    souvent par les mêmes chemins. Le ski de fond aussi, faute de savoir —
+    y compris le pas de patineur, que « skate » écarterait ;
+  - le fauteuil roulant est gardé depuis le 29/12 : Nadia sort avec sa fille
+    en fauteuil tout-terrain, et ces sorties-là suivent des chemins balisés.
 */
 const MOTS_D_UN_AUTRE_SPORT = [
   'ride', 'bike', 'biking', 'cycling', 'cyclisme', 'vélo', 'velo', 'vtt', 'gravel',
@@ -128,11 +131,12 @@ const MOTS_D_UN_AUTRE_SPORT = [
   'kayak', 'kayaking', 'canoe', 'canoeing', 'canoë', 'rowing', 'row',
   'aviron', 'rameur', 'sail', 'voile', 'surf', 'surfing', 'kitesurf',
   'kitesurfing', 'windsurf', 'windsurfing', 'paddling', 'paddle',
+  'kiteboarding', 'paddleboarding', 'wakeboarding', 'cyclocross', 'bmx',
   'snowboard', 'snowboarding', 'skate', 'skateboard', 'skateboarding', 'roller',
-  'rollerski', 'golf', 'wheelchair',
+  'rollerski', 'golf',
 ]
 const SPORTS_ENTIERS = [
-  'alpine ski', 'ski alpin', 'downhill skiing', 'ski de descente',
+  'alpine ski', 'alpine skiing', 'ski alpin', 'downhill skiing', 'resort skiing', 'ski de descente',
   'inline skate', 'ice skate', 'patin à glace',
 ]
 
@@ -147,9 +151,12 @@ export function sportAutreQuAPied(type: string): boolean {
   const propre = type
     .normalize('NFC')
     .replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')
+    // « downhill_skiing » : Garmin écrit ses types avec des traits bas.
+    .replaceAll('_', ' ')
     .trim()
     .toLowerCase()
   if (SPORTS_ENTIERS.includes(propre)) return true
+  if (propre.startsWith('skate ski')) return false
   return propre
     .split(/[^\p{L}]+/u)
     .some((mot) => MOTS_D_UN_AUTRE_SPORT.includes(mot))

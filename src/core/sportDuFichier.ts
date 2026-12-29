@@ -19,6 +19,7 @@ const SPORTS_FIT: Record<number, string> = {
   15: 'Aviron',
   19: 'Paddle',
   21: 'Vélo électrique',
+  25: 'Golf',
   30: 'Roller',
   32: 'Voile',
   37: 'Paddle',

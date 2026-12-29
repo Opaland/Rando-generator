@@ -12,10 +12,11 @@ import { echouer, lire } from "./_socle.mjs";
 
   Les deux textes n'ont pas la même longueur, et c'est voulu : on ne compare
   pas des phrases, mais les tiers nommés et, pour chacun, les faits que les
-  deux doivent dire. Un tiers neuf, dans l'une ou l'autre page, fait échouer
-  tant qu'il n'a pas sa ligne ici.
+  deux doivent dire. Un tiers neuf, mis en gras dans l'une ou l'autre page, fait
+  échouer tant qu'il n'a pas sa ligne ici.
 
-  Ce que ça ne garde pas : que la phrase autour du mot soit juste.
+  Ce que ça ne garde pas : que la phrase autour du mot soit juste, ni un
+  tiers nommé sans gras au milieu d'un autre.
 */
 const A_PROPOS = "src/components/CeQuiSort.tsx";
 const POURQUOI = "public/pourquoi.html";
@@ -32,6 +33,16 @@ const TIERS = {
   "GitHub Pages": ["hébergeur"],
 };
 
+/** Ce qu'une page met en gras sans que ce soit un tiers. Tout autre gras l'est. */
+const EMPHASES = [
+  "zone demandée", "référence tapée", "rayon autour d’un point",
+  "forme de l’itinéraire dont vous ouvrez la fiche", "importé",
+  "coordonnées des tuiles que vous regardez", "emportez", "fiche ouverte", "repli",
+  "jusqu’à cent points de l’itinéraire dont vous ouvrez le profil", "sorties",
+  "nom de commune que vous tapez", "question", "longueur, son dénivelé, son mois",
+  "totaux de l’année",
+];
+
 /** Le texte lu, sans balises ni commentaires, sur une ligne. */
 const nu = (html) =>
   html
@@ -44,10 +55,12 @@ const nu = (html) =>
 function tiersDe(chemin, source) {
   const lus = {};
   for (const [, element] of source.matchAll(/<li>([\s\S]*?)<\/li>/g)) {
-    // Un tiers est un nom propre en gras suivi, dans la même phrase, de ce
-    // qu'il reçoit ; « OpenStreetMap » partage un élément avec l'IGN.
-    const gras = [...element.matchAll(/<strong>([\s\S]*?)<\/strong>/g)];
-    const debuts = gras.filter((m, i) => i === 0 || nu(m[1]).trim() === "OpenStreetMap");
+    const debuts = [...element.matchAll(/<strong>([\s\S]*?)<\/strong>/g)].filter(
+      (m) => !EMPHASES.includes(nu(m[1]).trim()),
+    );
+    if (debuts.length === 0) {
+      echouer(`${chemin} : un élément de « ce qui sort » ne met aucun tiers en gras (#766).`);
+    }
     debuts.forEach((m, i) => {
       const nom = nu(m[1]).trim().replace(/ de l’IGN$/, "");
       if (!(nom in TIERS)) {
