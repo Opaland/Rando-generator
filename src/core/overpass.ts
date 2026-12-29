@@ -652,6 +652,10 @@ const TAGS_RETENUS = [
   // ne l'est que dans 7 à 24 %. Vingt octets par chemin qui font tomber
   // l'inconnu de 67 % à 1,2 %.
   'highway',
+  // La largeur (#1115) : 4 à 15 % de la longueur, mesuré le 29/12. Sans
+  // incrément de `SCHEMA_ZONE` : une copie d'avant est muette, et la fiche dit
+  // alors « largeur inconnue », ce qui reste vrai.
+  'width',
 ] as const
 
 function tagsUtiles(
