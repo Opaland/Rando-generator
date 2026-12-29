@@ -1,4 +1,5 @@
 import type { Feature, FeatureCollection, LineString } from 'geojson'
+import { distanceMeters } from './geo.ts'
 import { partFaite, polylineLengthMeters, slicePolyline } from './sampling.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 
@@ -31,9 +32,23 @@ import type { Itinerary, LonLat, Sample } from './types.ts'
  * Mesuré : le total passerait de 5 164 km à environ 5 800.
  *
  * La **décision** reste celle des échantillons (quelle part de chaque
- * tronçon est parcourue) ; seule la **mesure** change : chaque tronçon pèse
- * sa longueur réelle. Ce n'est pas un seuil, et rien n'est compté qui ne
- * l'aurait pas été.
+ * tronçon est parcourue) ; seule la **mesure** change : chaque segment pèse
+ * sa longueur réelle, **une fois**, quel que soit le nombre de tronçons qui
+ * le portent. Ce n'est pas un seuil.
+ *
+ * ## Les portions partagées (#1056)
+ *
+ * Les jeux qui publient des **itinéraires** se partagent des portions, pas
+ * seulement des lignes entières : 32 % du linéaire des Côtes-d'Armor, 31 % du
+ * Finistère, 14 % de la Loire-Atlantique, mesurés le 28/12 sur les segments
+ * identiques. Un segment est parcouru dès qu'un des tronçons qui le portent
+ * le dit. L'appariement, lui, voit les tronçons entiers : les découper
+ * faisait perdre leur crédit aux portions partagées courtes (relecture
+ * adverse du 28/12).
+ *
+ * L'identité est exacte : deux tracés voisins mais numérisés à part restent
+ * deux chemins. Les réunir demanderait une distance en mètres, qui changerait
+ * ce qui est compté et ne s'invente pas.
  *
  * ## Ce qui reste à part
  *
@@ -69,11 +84,9 @@ export function reseauNonParcouru(): ReseauParcouru {
 
 /**
  * Deux tronçons de même géométrie, dans un sens ou dans l'autre, sont le même
- * chemin. Les jeux qui publient des **itinéraires** en ont beaucoup — mesuré
- * le 26/12 sur les sommets identiques : 31,6 % du linéaire des Côtes-d'Armor,
- * 21,7 % du Gard, 16,1 % de la Haute-Garonne, 0 % du Rhône. Comptés tels
- * quels, un kilomètre marché en vaudrait deux. L'identité est exacte : aucun
- * seuil, et deux tracés qui diffèrent d'un sommet restent deux tronçons.
+ * chemin : il n'est apparié et peint qu'une fois. L'identité est exacte, et
+ * deux tracés qui diffèrent d'un sommet restent deux tronçons — leurs
+ * segments communs ne se comptent pourtant qu'une fois, à la mesure.
  */
 function cleDeGeometrie(coords: LonLat[]): string {
   const aller = JSON.stringify(coords)
@@ -138,6 +151,62 @@ function trait(coordinates: LonLat[]): Feature<LineString> {
   }
 }
 
+/** Un segment (deux points qui se suivent) vaut le même dans les deux sens. */
+function cleDeSegment(a: LonLat, b: LonLat): { cle: string; inverse: boolean } {
+  const aller = `${String(a[0])},${String(a[1])}`
+  const retour = `${String(b[0])},${String(b[1])}`
+  const inverse = retour < aller
+  return { cle: inverse ? `${retour} ${aller}` : `${aller} ${retour}`, inverse }
+}
+
+/** Un segment du réseau et ce qui en est parcouru, en parts de sa longueur. */
+interface Segment {
+  longueur: number
+  faits: [number, number][]
+}
+
+/**
+ * Inscrit un tronçon dans les segments du réseau, avec ses intervalles
+ * parcourus (en mètres depuis son départ).
+ */
+function inscrire(
+  segments: Map<string, Segment>,
+  coords: LonLat[],
+  faits: readonly [number, number][],
+): void {
+  let debut = 0
+  for (let i = 1; i < coords.length; i += 1) {
+    const a = coords[i - 1] as LonLat
+    const b = coords[i] as LonLat
+    const longueur = distanceMeters(a, b)
+    if (longueur === 0) continue
+    const { cle, inverse } = cleDeSegment(a, b)
+    let segment = segments.get(cle)
+    if (!segment) {
+      segment = { longueur, faits: [] }
+      segments.set(cle, segment)
+    }
+    for (const [de, jusqua] of faits) {
+      const u = Math.max(0, (de - debut) / longueur)
+      const v = Math.min(1, (jusqua - debut) / longueur)
+      if (v > u) segment.faits.push(inverse ? [1 - v, 1 - u] : [u, v])
+    }
+    debut += longueur
+  }
+}
+
+/** La part couverte par des intervalles de [0, 1], sans compter deux fois. */
+function partCouverte(intervalles: [number, number][]): number {
+  let total = 0
+  let fin = 0
+  for (const [u, v] of [...intervalles].sort((x, y) => x[0] - y[0])) {
+    if (v <= fin) continue
+    total += v - Math.max(u, fin)
+    fin = v
+  }
+  return total
+}
+
 /**
  * Lit, dans les échantillons appariés, ce qui est parcouru du réseau.
  *
@@ -166,16 +235,22 @@ export function lireLeReseauParcouru(
   }
 
   const lu = reseauNonParcouru()
+  const segments = new Map<string, Segment>()
   for (const way of itineraire.ways) {
     if (way.osmWayId < 0) continue // un jumeau : lu avec son tronçon
-    const longueur = polylineLengthMeters(way.coords)
-    lu.totalMeters += longueur
     const echantillons = parTroncon.get(way.osmWayId) ?? []
     const jumeau = parTroncon.get(-way.osmWayId)
-    if (jumeau?.some((sample) => !sample.done)) continue // l'autre bout manque
-    const faits = echantillons.filter((sample) => sample.done).length
+    // L'autre bout d'un tronçon court manque : rien de lui n'est parcouru.
+    const complet = !jumeau?.some((sample) => !sample.done)
+    // Chaque échantillon vaut une part égale du tronçon, et il y est.
+    const part = polylineLengthMeters(way.coords) / echantillons.length
+    const parcourus: [number, number][] = []
+    echantillons.forEach((sample, k) => {
+      if (complet && sample.done) parcourus.push([k * part, (k + 1) * part])
+    })
+    inscrire(segments, way.coords, parcourus)
+    const faits = parcourus.length
     if (faits === 0) continue
-    lu.doneMeters += (longueur * faits) / echantillons.length
 
     if (faits === echantillons.length) {
       lu.parcouru.features.push(trait(way.coords))
@@ -192,6 +267,10 @@ export function lireLeReseauParcouru(
         debut = null
       }
     })
+  }
+  for (const { longueur, faits } of segments.values()) {
+    lu.totalMeters += longueur
+    lu.doneMeters += longueur * partCouverte(faits)
   }
   lu.pct = partFaite(lu.doneMeters, lu.totalMeters)
   return lu
