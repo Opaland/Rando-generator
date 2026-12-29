@@ -4,6 +4,7 @@ import {
   MAX_SECTIONS_PAR_ONGLET,
   ONGLETS,
   positionInitiale,
+  positionPeinte,
   positionPourOnglet,
   sectionsDeLOnglet,
 } from '../../src/core/maquetteOnglets.ts'
@@ -266,5 +267,19 @@ describe('positionInitiale', () => {
     expect(positionInitiale({ guideAffiche: true, zoneRestauree: true })).toBe(
       'repliee',
     )
+  })
+})
+
+describe('la position peinte sur un écran bas (#1109)', () => {
+  it('n’a pas de mi-hauteur : la feuille s’ouvre en grand', () => {
+    expect(positionPeinte('moitie', true)).toBe('pleine')
+  })
+
+  it('laisse une feuille repliée où elle est', () => {
+    expect(positionPeinte('repliee', true)).toBe('repliee')
+  })
+
+  it('ne change rien quand la hauteur suffit', () => {
+    expect(positionPeinte('moitie', false)).toBe('moitie')
   })
 })

@@ -48,6 +48,7 @@ import {
   contenuHorsDAtteinte,
   dispositionDemandee,
   positionInitiale,
+  positionPeinte,
   positionPourOnglet,
   sectionsDeLOnglet,
   type Onglet,
@@ -55,7 +56,7 @@ import {
   type SectionApp,
 } from './core/maquetteOnglets.ts'
 import { ZonePicker } from './components/ZonePicker.tsx'
-import { useEcranCompact } from './lib/ecran.ts'
+import { useEcranBas, useEcranCompact } from './lib/ecran.ts'
 import { pourcentageMesurable } from './core/milestones.ts'
 import { useAppStore } from './store/appStore.ts'
 import { useCleClaude } from './store/cleClaude.ts'
@@ -272,12 +273,29 @@ function App() {
    * c'est ce choix-là qui vaut.
    */
   const [feuille, setFeuille] = useState<PositionFeuille | null>(null)
-  const position: PositionFeuille =
+  const ecranBas = useEcranBas() && compact
+  const position = positionPeinte(
     feuille ??
-    positionInitiale({
-      guideAffiche: guideDemarrageVisible(donnees, guideFerme),
-      zoneRestauree: zoneRestoredAtStartup,
-    })
+      positionInitiale({
+        guideAffiche: guideDemarrageVisible(donnees, guideFerme),
+        zoneRestauree: zoneRestoredAtStartup,
+      }),
+    ecranBas,
+  )
+
+  /*
+    Écran bas, feuille ouverte : la page devient plus haute que la fenêtre, de
+    l'en-tête exactement (App.module.css), et défile jusqu'à la feuille. On
+    remonte pour retrouver « À propos ». Seulement après un geste : au
+    démarrage, l'en-tête dit où l'on est (#1109).
+  */
+  const layoutRef = useRef<HTMLDivElement>(null)
+  const feuilleTouchee = feuille !== null
+  useEffect(() => {
+    if (ecranBas && feuilleTouchee && position === 'pleine') {
+      layoutRef.current?.scrollIntoView({ block: 'start' })
+    }
+  }, [ecranBas, feuilleTouchee, position, ongletActif])
 
   /**
    * Ce qui est replié n'est pas atteignable au clavier.
@@ -450,7 +468,7 @@ function App() {
       vient de coûter une journée à un sélecteur structurel qui ne
       désignait rien.
     */
-    <div className={styles.app} data-testid="app">
+    <div className={styles.app} data-testid="app" data-ecran={ecranBas ? 'bas' : undefined}>
       {/*
         `data-testid` plutôt qu'un sélecteur de structure (issue #385).
 
@@ -519,7 +537,7 @@ function App() {
         </p>
       )}
 
-      <div className={styles.layout} data-testid="layout">
+      <div ref={layoutRef} className={styles.layout} data-testid="layout">
         {/* Au bureau, en tête du panneau qu'elle commande, et repliée avec lui
             (#736) ; avant lui dans le document, pour que Tab suive l'œil. Au
             téléphone, elle est fixée en bas et vient après le contenu. */}
