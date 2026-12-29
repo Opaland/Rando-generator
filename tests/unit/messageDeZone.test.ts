@@ -36,6 +36,8 @@ describe('la zone restaurée au démarrage', () => {
     for (const perimee of ['age', 'ancienne', 'future'] as const) {
       const message = messageDeRestauration({ itineraires: 12, perimee, telechargeeLe: LE_12_JUILLET })
       expect(tonDuMessageDeZone(message ?? ''), perimee).toBe('attention')
+      const vide = messageDeRestauration({ itineraires: 0, perimee, telechargeeLe: LE_12_JUILLET })
+      expect(tonDuMessageDeZone(vide ?? ''), `${perimee}, zone vide`).toBe('erreur')
     }
     expect(tonDuMessageDeZone(messageDeZone({ itineraires: 0 }) ?? '')).toBe('erreur')
     expect(tonDuMessageDeZone(messageDeRepliSurCache({ itineraires: 12 }))).toBe('erreur')

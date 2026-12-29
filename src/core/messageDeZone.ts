@@ -130,7 +130,10 @@ export function messageDeRestauration(
 /**
  * Une copie datée est à savoir, pas une panne : elle s'affichait dans le
  * rouge des erreurs, et y aurait pris leur signe (#1098).
+ *
+ * La fin compte autant que le début : `messageDeRestauration` peut coller
+ * derrière la date ce que la zone a de travers, et c'est alors une erreur.
  */
 export function tonDuMessageDeZone(message: string): 'attention' | 'erreur' {
-  return /^Tracés (téléchargés|enregistrés) /.test(message) ? 'attention' : 'erreur'
+  return /^Tracés (téléchargés|enregistrés) .*(apportées depuis|les ajoute|avec celle-ci)\.$/.test(message) ? 'attention' : 'erreur'
 }

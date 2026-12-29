@@ -43,6 +43,7 @@ test('hors connexion, le bandeau tient sur une ligne et dit le reste au toucher'
   await expect(bandeau).toBeVisible()
   await expect.poll(() => teteDeLAvis(bandeau)).toEqual(TETE)
 
+  await expect(bandeau).not.toContainText('déjà consultés')
   // Sept lignes auparavant, 170 px. 60 px laisse passer la cible de 44 px du
   // bouton et ses marges, pas une deuxième ligne de texte.
   const hauteur = () => bandeau.evaluate((e) => e.getBoundingClientRect().height)

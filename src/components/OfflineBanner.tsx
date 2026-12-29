@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useState } from 'react'
+import { REQUETE_COMPACTE } from '../lib/ecran.ts'
 import {
   CONNECTIVITY_MESSAGE,
   initialConnectivity,
@@ -57,8 +58,9 @@ export function OfflineBanner() {
   )
 
   // Une ligne, et le reste au toucher (#1098) : le bandeau en prenait sept
-  // au téléphone, au moment où l'écran sert le plus.
-  const [detail, setDetail] = useState(false)
+  // au téléphone, au moment où l'écran sert le plus. Au bureau, où la place
+  // ne manque pas, le détail est ouvert d'emblée.
+  const [detail, setDetail] = useState(() => !window.matchMedia(REQUETE_COMPACTE).matches)
 
   useEffect(() => {
     const enLigne = () => {
