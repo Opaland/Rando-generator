@@ -1,4 +1,5 @@
 import { chainWays } from './chainage.ts'
+import { idsDesCheminsFermes } from './fermeture.ts'
 import { distanceMeters } from './geo.ts'
 import { resumeObjectif } from './objectifs.ts'
 import { metresDe } from './sampling.ts'
@@ -16,6 +17,8 @@ export interface PortionProposee {
   gagnePct: number
   depart: LonLat
   arrivee: LonLat
+  /** Elle passe par un tronçon marqué fermé dans OpenStreetMap (#1104). */
+  ferme: boolean
 }
 
 interface Choix {
@@ -125,6 +128,7 @@ export function portionQuiAvanceLePlus(
   const dernier = fenetre[fenetre.length - 1]?.sample
   if (!premier || !dernier) return null
 
+  const fermes = idsDesCheminsFermes(itinerary)
   const marches = new Set(fenetre.map((p) => p.sample))
   const apres = samples.map((s) => (marches.has(s) ? { ...s, done: true } : s))
   let longueur = 0
@@ -142,5 +146,6 @@ export function portionQuiAvanceLePlus(
       resumeObjectif(itinerary, samples, stepMeters).pct,
     depart: [premier.lon, premier.lat],
     arrivee: [dernier.lon, dernier.lat],
+    ferme: fenetre.some(({ sample }) => fermes.has(sample.wayId)),
   }
 }

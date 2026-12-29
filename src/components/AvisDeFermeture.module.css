@@ -1,0 +1,12 @@
+.liste {
+  display: grid;
+  gap: var(--pas-1);
+  margin: var(--pas-2) 0 0;
+  padding-left: var(--pas-4);
+  font-size: var(--texte-mention);
+}
+
+.reste {
+  margin: var(--pas-1) 0 0;
+  font-size: var(--texte-mention);
+}

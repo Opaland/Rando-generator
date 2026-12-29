@@ -84,6 +84,11 @@ export function NextOuting() {
                     {suggestion.awayMeters !== null &&
                       ` · à ${formatKm(suggestion.awayMeters)} de vous`}
                   </span>
+                  {suggestion.ferme && (
+                    <span className={styles.ferme} data-testid="next-outing-ferme">
+                      Tronçon marqué fermé dans OpenStreetMap
+                    </span>
+                  )}
                 </span>
               </button>
             </li>

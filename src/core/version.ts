@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.5.0'
+export const VERSION = '1.6.0'
 
 export const NOUVEAUTES = [
-  'La Corse, la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte se choisissent comme zones.',
-  'Les sigles de la légende et les signes de la liste s’expliquent quand on les touche.',
-  'Un balisage effacé ? La fiche donne votre position à copier dans le signalement.',
+  'Un tronçon marqué fermé dans OpenStreetMap est barré sur la carte et annoncé sur la fiche, avec sa date.',
+  '« Prochaine sortie » et vos objectifs préviennent quand ils passent par un tronçon marqué fermé.',
+  'Beaucoup de fermetures manquent dans OpenStreetMap : la fiche le rappelle, avertissement ou non.',
 ] as const

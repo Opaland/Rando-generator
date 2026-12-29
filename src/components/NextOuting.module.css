@@ -52,3 +52,8 @@
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
 }
+
+.ferme {
+  font-size: var(--texte-mention);
+  font-weight: 600;
+}

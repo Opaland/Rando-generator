@@ -76,6 +76,11 @@ export function SortieQuiAvance({
         nouveaux, soit +{formatPct(portion.gagnePct)}, en{' '}
         {formatKm(portion.marcheMetres)} de marche.
       </p>
+      {portion.ferme && (
+        <p data-testid={`objectif-sortie-ferme-${id}`}>
+          <strong>Elle passe par un tronçon marqué fermé dans OpenStreetMap.</strong>
+        </p>
+      )}
       <p className={styles.reglages}>
         <button
           type="button"

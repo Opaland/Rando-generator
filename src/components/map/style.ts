@@ -440,6 +440,28 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
         layout: { 'line-cap': 'round', 'line-join': 'round' },
       },
       {
+        /*
+          Les tronçons qu'OpenStreetMap marque fermés (#1103) : des barres en
+          travers du tracé, comme une barrière. La **forme** porte le sens
+          (#360), et l'encre n'ajoute aucune couleur (#335).
+
+          Ce sont les tirets d'une ligne bien plus large que le tracé : le
+          motif se compte en largeurs, donc 0,2 fait une barre de 2,4 px tous
+          les 9,6 px. Au-dessus du parcouru et de la sélection : y être déjà
+          passé ne rouvre pas le chemin. Largeurs tranchées au jugement (§2).
+        */
+        id: 'trails-fermes',
+        type: 'line',
+        source: 'trails',
+        filter: ['==', ['get', 'ferme'], true],
+        paint: {
+          'line-color': ENCRE,
+          'line-width': largeurParZoom(8, 12),
+          'line-dasharray': [0.2, 0.6],
+        },
+        layout: { 'line-cap': 'butt', 'line-join': 'round' },
+      },
+      {
         // Traces importées, montrées pour mémoire : la sortie en cours
         // (issue #501) a sa propre couche ci-dessous, plus appuyée — ce
         // n'est pas une trace de contexte, c'est la seule ligne qu'on suit
