@@ -189,6 +189,8 @@ export type SettingKey =
   | 'guideFerme'
   /** 0 ou 1 : le panneau latéral a-t-il été replié sur grand écran ? */
   | 'panneauReplie'
+  /** 0 ou 1 : l'annonce du nouveau calcul a-t-elle été fermée (#1089) ? */
+  | 'annonceCalculLue'
 
 /**
  * Clef unique de l'en-tête de la sortie en cours.
@@ -574,6 +576,7 @@ async function migrerLesReglages(
     'grosTexte',
     'guideFerme',
     'panneauReplie',
+    'annonceCalculLue',
   ]
   for (const clef of clefs) {
     if (lireReglage(clef) !== undefined) continue
