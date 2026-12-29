@@ -1,4 +1,5 @@
 import { baseProtegee } from './baseProtegee.ts'
+import { ecrireCeQuiManque, lireLaBase, rattraperLaBase } from './baseEtMemoire.ts'
 import { create } from 'zustand'
 import type { Lieu } from '../core/geocode.ts'
 import type { ParcoursDeclare } from '../core/declaratif.ts'
@@ -371,6 +372,10 @@ async function sortirDeLaDemonstration(
   if (get().demonstration) await get().arreterDemonstration()
 }
 
+const DECLARATION_NON_ECRITE =
+  'Plus de place : cet itinéraire est coché pour l’instant, mais la coche aura ' +
+  'disparu au prochain démarrage. Supprimez des sorties, puis cochez-le de nouveau.'
+
 export const useAppStore = create<AppState>()((set, get) => {
   /**
    * Un seul suivi de position pour deux usages : la carte, qui montre où
@@ -648,39 +653,9 @@ export const useAppStore = create<AppState>()((set, get) => {
         return
       }
 
-      const [
-        tracks,
-        customItineraries,
-        tolerance,
-        completion,
-        lastZoneKey,
-        objectifsBruts,
-        declaresEnBase,
-        modeBrut,
-        grosTexteBrut,
-        guideFermeBrut,
-        panneauReplieBrut,
-        annonceCalculBrut,
-        poisEmportes,
-      ] = await Promise.all([
-        db.listTracks(),
-        db.listCustomItineraries(),
-        db.getSetting('toleranceMeters'),
-        db.getSetting('completionPct'),
-        db.getSetting('lastZoneKey'),
-        db.getSetting('objectifs'),
-        db.listerParcoursDeclares(),
-        db.getSetting('modeAffichage'),
-        db.getSetting('grosTexte'),
-        db.getSetting('guideFerme'),
-        db.getSetting('panneauReplie'),
-        db.getSetting('annonceCalculLue'),
-        db.listerPoisEmportes(),
-      ]).catch((error: unknown) => {
-        // Une base illisible ne doit pas laisser un import attendre à vie.
-        lectureFaite()
-        throw error
-      })
+      const lu = await lireLaBase(db)
+      const { tracks, customItineraries, lastZoneKey } = lu
+      if (lu.avertissement) set({ dbWarning: lu.avertissement })
       // Fusion, jamais remplacement : lire IndexedDB prend quelques centaines
       // de millisecondes, et l'utilisateur peut avoir déposé un fichier
       // entre-temps. Écraser la liste faisait disparaître sa trace sans un
@@ -702,17 +677,17 @@ export const useAppStore = create<AppState>()((set, get) => {
         // seconde était annulé sans un mot (revue du sprint 6).
         toleranceMeters: repriseAuDemarrage(
           'toleranceMeters',
-          lireTolerance(tolerance), // bornée comme à l'écriture (#670)
+          lireTolerance(lu.tolerance), // bornée comme à l'écriture (#670)
           etat.toleranceMeters,
         ),
         completionPct: repriseAuDemarrage(
           'completionPct',
-          normalizeCompletionPct(completion),
+          normalizeCompletionPct(lu.completion),
           etat.completionPct,
         ),
         objectifs: repriseAuDemarrage(
           'objectifs',
-          lireObjectifs(objectifsBruts),
+          lireObjectifs(lu.objectifs),
           etat.objectifs,
         ),
         /*
@@ -724,7 +699,7 @@ export const useAppStore = create<AppState>()((set, get) => {
           ? etat.parcoursDeclares
           : [
               ...etat.parcoursDeclares,
-              ...declaresEnBase.filter(
+              ...lu.declares.filter(
                 (d) =>
                   !etat.parcoursDeclares.some(
                     (deja) => deja.itineraryId === d.itineraryId,
@@ -735,62 +710,41 @@ export const useAppStore = create<AppState>()((set, get) => {
         // imposer un affichage que personne n'a demandé (issue #173).
         modeAffichage: repriseAuDemarrage(
           'modeAffichage',
-          estModeAffichage(modeBrut) ? modeBrut : 'complet',
+          estModeAffichage(lu.mode) ? lu.mode : 'complet',
           etat.modeAffichage,
         ),
         grosTexte: repriseAuDemarrage(
           'grosTexte',
-          lireDrapeau(grosTexteBrut),
+          lireDrapeau(lu.grosTexte),
           etat.grosTexte,
         ),
         guideFerme: repriseAuDemarrage(
           'guideFerme',
-          lireDrapeau(guideFermeBrut),
+          lireDrapeau(lu.guideFerme),
           etat.guideFerme,
         ),
         panneauReplie: repriseAuDemarrage(
           'panneauReplie',
-          lireDrapeau(panneauReplieBrut),
+          lireDrapeau(lu.panneauReplie),
           etat.panneauReplie,
         ),
         annonceCalculLue: repriseAuDemarrage(
           'annonceCalculLue',
-          lireDrapeau(annonceCalculBrut),
+          lireDrapeau(lu.annonceCalcul),
           etat.annonceCalculLue,
         ),
       }))
-      lectureFaite(poisEmportes)
+      lectureFaite(lu.poisEmportes)
 
       // Rattrapage : ce qui a été importé pendant l'ouverture de la base n'y a
       // pas été écrit, faute de base à ce moment-là. Sans cela la trace
       // survivrait à l'affichage mais pas au rechargement suivant.
-      const idsEnBase = new Set(tracks.map((trace) => trace.id))
-      // Une démonstration lancée pendant l'ouverture de la base n'a rien à
-      // faire en base : ce rattrapage écrit ce qui a été importé, pas ce qui
-      // a été montré (issue #172).
-      const aEcrire = get().demonstration
-        ? []
-        : get().tracks.filter((candidate) => !idsEnBase.has(candidate.id))
-      for (const trace of aEcrire) {
-        try {
-          await db.saveTrack(trace)
-          sortie.traceRattrapee(trace.id)
-        } catch {
-          // Quota dépassé : la trace reste en mémoire pour cette session.
-        }
-      }
-      const idsCustoms = new Set(
-        customItineraries.map((itin) => itin.osmRelationId),
+      await ecrireCeQuiManque(
+        db,
+        get,
+        { tracks, customItineraries, parcoursDeclares: lu.declares },
+        sortie.traceRattrapee,
       )
-      for (const itineraire of get().customItineraries.filter(
-        (candidate) => !idsCustoms.has(candidate.osmRelationId),
-      )) {
-        try {
-          await db.saveCustomItinerary(itineraire)
-        } catch {
-          // Idem : mémoire seulement.
-        }
-      }
 
       // La dernière zone, depuis le cache seul (`restaurationDeZone.ts`) —
       // jamais par-dessus une démonstration, qui mêlerait de vrais
@@ -837,7 +791,11 @@ export const useAppStore = create<AppState>()((set, get) => {
         ],
       }))
       const db = await baseOuverte()
-      if (db) await db.declarerParcours(parcours)
+      try {
+        await db?.declarerParcours(parcours)
+      } catch {
+        set({ dbWarning: DECLARATION_NON_ECRITE })
+      }
     },
 
     async retirerParcoursDeclare(itineraryId) {
@@ -988,14 +946,7 @@ export const useAppStore = create<AppState>()((set, get) => {
 
     ...trancheDemonstration({
       set,
-      lire: () => {
-        const etat = get()
-        return {
-          demonstration: etat.demonstration,
-          tracks: etat.tracks,
-          zoneKey: etat.zoneKey,
-        }
-      },
+      lire: get,
       bouclesLocales: fetchLocalBoucles,
       baseOuverte,
       recalculer: recompute,
@@ -1019,6 +970,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       },
       quitterLaDemonstration: () => sortirDeLaDemonstration(get),
       baseOuverte,
+      rattraper: (db) => rattraperLaBase(db, get, sortie.traceRattrapee),
       identifiantsPerso,
       recalculer: recompute,
       telecharger: downloadBlob,

@@ -1,3 +1,4 @@
+import { ajouterLesNeufs } from '../core/backup.ts'
 import { construireDemonstration } from '../core/demonstration.ts'
 import type { ParcoursDeclare } from '../core/declaratif.ts'
 import type { Itinerary, Track } from '../core/types.ts'
@@ -19,7 +20,8 @@ import { poisDeZoneVides, type EtatPoisDeZone } from './poisDeZone.ts'
  *
  * - `arreterDemonstration` retire les sorties fictives **et garde les
  *   boucles**, qui sont réelles et sous licence ouverte. La zone est
- *   renommée pour ce qu'elle est vraiment, pas vidée ;
+ *   renommée pour ce qu'elle est vraiment, pas vidée ; ce que la base porte
+ *   s'ajoute à ce qui est en mémoire ;
  * - `quitterDemonstration` remet tout à zéro **et relit la base**, parce
  *   qu'on revient à ce qui existait avant ;
  * - `sortirDeLaDemonstration` est la garde que les autres tranches appellent
@@ -98,7 +100,10 @@ export interface EcritureDemonstration extends EtatPoisDeZone {
 export interface DependancesDemonstration {
   set: (partiel: Partial<EcritureDemonstration>) => void
   /** L'état courant, lu au moment où on en a besoin. */
-  lire: () => { demonstration: boolean; tracks: Track[]; zoneKey: string | null }
+  lire: () => Pick<
+    EcritureDemonstration,
+    'demonstration' | 'tracks' | 'zoneKey' | 'customItineraries' | 'parcoursDeclares'
+  >
   /**
    * Les boucles communales embarquées avec le site.
    *
@@ -130,9 +135,29 @@ const PREFIXE_FICTIF = 'demo-'
 export function trancheDemonstration(
   deps: DependancesDemonstration,
 ): ActionsDemonstration {
+  /** Ce que la base contient vraiment ; `null` sans base, ou illisible. */
+  async function relire() {
+    try {
+      const db = await deps.baseOuverte()
+      if (!db) return null
+      const [tracks, customItineraries, parcoursDeclares] = await Promise.all([
+        db.listTracks(),
+        db.listCustomItineraries(),
+        db.listerParcoursDeclares(),
+      ])
+      return { tracks, customItineraries, parcoursDeclares }
+    } catch {
+      return null
+    }
+  }
+
   return {
     async demarrerDemonstration() {
+      const avant = deps.lire().tracks
       const boucles = await deps.bouclesLocales()
+      // Une vraie sortie est arrivée pendant « Préparation… » : l'exemple
+      // prenait sa place à l'écran, et la sauvegarde partait sans elle.
+      if (deps.lire().tracks !== avant) return
       const sorties = construireDemonstration(boucles)
       if (sorties.length === 0) {
         deps.set({
@@ -177,6 +202,25 @@ export function trancheDemonstration(
         ...(enDemonstration ? { zoneLabel: ZONE_REELLE.libelle } : {}),
         celebration: null,
       })
+      /*
+        La base se relit ici aussi : lancé pendant qu'elle s'ouvrait, l'exemple
+        n'a pas laissé entrer les vraies données, et la sauvegarde exportée
+        ensuite était vide (#989). Ajoutées à ce qui est déjà en mémoire, qui
+        peut n'avoir jamais trouvé de place sur le disque.
+      */
+      const vraies = await relire()
+      if (vraies) {
+        const { tracks, customItineraries, parcoursDeclares } = deps.lire()
+        deps.set({
+          tracks: ajouterLesNeufs(tracks, vraies.tracks, 0, (t) => t.id),
+          customItineraries: ajouterLesNeufs(
+            customItineraries, vraies.customItineraries, 0, (i) => i.osmRelationId,
+          ),
+          parcoursDeclares: ajouterLesNeufs(
+            parcoursDeclares, vraies.parcoursDeclares, 0, (d) => d.itineraryId,
+          ),
+        })
+      }
       await deps.recalculer()
     },
 
@@ -208,17 +252,8 @@ export function trancheDemonstration(
         arriverait un jour se verrait ici, ce qui n'était pas le cas quand la
         relecture était éparpillée.
       */
-      const db = await deps.baseOuverte()
-      if (db) {
-        const [tracks, customItineraries, parcoursDeclares] = await Promise.all(
-          [
-            db.listTracks(),
-            db.listCustomItineraries(),
-            db.listerParcoursDeclares(),
-          ],
-        )
-        deps.set({ tracks, customItineraries, parcoursDeclares })
-      }
+      const vraies = await relire()
+      if (vraies) deps.set(vraies)
       await deps.recalculer()
     },
   }
