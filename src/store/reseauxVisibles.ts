@@ -49,7 +49,7 @@ interface EtatReseauxVisibles {
   /** La zone et les itinéraires dont le défaut a été posé. */
   zoneAdaptee: string | null
   signatureAdaptee: string | null
-  /** Un réseau a été coché ou décoché depuis la dernière adaptation. */
+  /** Un réseau a été coché, décoché ou rendu depuis la dernière adaptation. */
   choixDansLaZone: boolean
   /** Repart du défaut de la zone (#594) : voir `adapterLesReseaux`. */
   adapterALaZone: (
@@ -75,7 +75,9 @@ export const useReseauxVisibles = create<EtatReseauxVisibles>((set) => ({
     }))
   },
   afficherTousLesReseaux: () => {
-    set({ reseauxVisibles: [...RESEAUX_FILTRABLES] })
+    // Un choix comme les autres : la zone qui s'enrichit après coup ne doit
+    // pas remasquer ce qu'on vient de demander (#759).
+    set({ choixDansLaZone: true, reseauxVisibles: [...RESEAUX_FILTRABLES] })
   },
   zoneAdaptee: null,
   signatureAdaptee: null,
