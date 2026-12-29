@@ -56,3 +56,20 @@
   border-right: 1px solid var(--encre-balisage);
   transition: width 0.3s ease;
 }
+
+/* Contraste élevé (#1108) : piste et aplat y prenaient tous deux le fond du
+   thème, et 0 % ressemblait à 100 %. L'aplat prend la couleur de sélection. */
+@media (forced-colors: active) {
+  .track {
+    --trait: CanvasText;
+    border-color: CanvasText;
+    background-color: Canvas;
+  }
+
+  .fill {
+    --trait: HighlightText;
+    forced-color-adjust: none;
+    background-color: Highlight;
+    border-right-color: CanvasText;
+  }
+}

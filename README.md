@@ -604,7 +604,9 @@ toute première visite, le guide de premier lancement est affiché et la
 feuille reste repliée sous lui ; une fois le guide fermé, elle s'ouvre à
 mi-hauteur, quand il n'y a rien à voir sur la carte et tout à faire dans le
 panneau. Elle reste basse au retour, quand la zone vient du cache
-(`positionInitiale`, `core/maquetteOnglets.ts`).
+(`positionInitiale`, `core/maquetteOnglets.ts`). Dans une fenêtre basse, comme
+celle d'un navigateur zoomé à 300 %, il n'y a pas de mi-hauteur : la feuille
+s'ouvre en grand et l'en-tête défile (`positionPeinte`).
 
 Le panneau se range en **quatre onglets** — Carte, Sorties, Progression,
 Réglages. Sur téléphone, la barre reste en bas de l'écran et chaque onglet

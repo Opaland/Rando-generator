@@ -25,29 +25,48 @@ export const LARGEUR_COMPACTE_MAX = 800
 export const REQUETE_COMPACTE = `(max-width: ${String(LARGEUR_COMPACTE_MAX)}px)`
 
 /**
- * Vrai sur les écrans étroits — téléphones, et fenêtres réduites.
+ * En dessous, la feuille n'a plus de mi-hauteur (#1109, `positionPeinte`).
  *
+ * Jugement de présentation (§2). À mi-hauteur, il reste 48 % de la fenêtre
+ * moins 111 px de poignée et d'onglets : 119 px à 480, soit cinq lignes. Un
+ * téléphone debout est bien au-dessus ; dessous, il y a les fenêtres zoomées et
+ * les petits téléphones couchés. Écartés : 400, qui laissait 85 px à
+ * 512 × 410 (zoom à 250 %), et 600, qui retirait la carte aux petites tablettes.
+ */
+export const HAUTEUR_BASSE_MAX = 480
+
+const REQUETE_BASSE = `(max-height: ${String(HAUTEUR_BASSE_MAX)}px)`
+
+/**
  * L'état initial lit `matchMedia` plutôt que de supposer : un rendu qui
  * commencerait par « large » puis corrigerait ferait clignoter la
  * disposition à chaque ouverture.
  */
-export function useEcranCompact(): boolean {
-  const [compact, setCompact] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia(REQUETE_COMPACTE).matches,
+function useRequete(texte: string): boolean {
+  const [vraie, setVraie] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(texte).matches,
   )
 
   useEffect(() => {
-    const requete = window.matchMedia(REQUETE_COMPACTE)
+    const requete = window.matchMedia(texte)
     const suivre = (evenement: MediaQueryListEvent) => {
-      setCompact(evenement.matches)
+      setVraie(evenement.matches)
     }
     requete.addEventListener('change', suivre)
     return () => {
       requete.removeEventListener('change', suivre)
     }
-  }, [])
+  }, [texte])
 
-  return compact
+  return vraie
+}
+
+/** Vrai sur les écrans étroits — téléphones, et fenêtres réduites. */
+export function useEcranCompact(): boolean {
+  return useRequete(REQUETE_COMPACTE)
+}
+
+/** Vrai quand la fenêtre est trop basse pour une feuille à mi-hauteur. */
+export function useEcranBas(): boolean {
+  return useRequete(REQUETE_BASSE)
 }

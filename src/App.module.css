@@ -656,3 +656,34 @@
      contenu large étirerait la cellule et ferait déborder la feuille. */
   min-width: 0;
 }
+
+/*
+  Écran bas, feuille pleine : l'en-tête défile (#1109).
+
+  À 320 × 256, il prenait 60 px sur les 145 qui restent sous la poignée et
+  au-dessus des onglets. La mise en page prend alors toute la fenêtre, la page
+  dépasse de l'en-tête, et remonter le rend. Le seuil vit dans
+  `src/lib/ecran.ts`, et lui seul : React pose l'attribut.
+*/
+.app[data-ecran='bas']:has(.pleine) {
+  height: auto;
+}
+
+.app[data-ecran='bas']:has(.pleine) .layout {
+  flex: none;
+  height: 100dvh;
+}
+
+/* Le rappel du guide s'ancre en haut : au-dessus du crédit, il n'y a plus la
+   place, et il se posait sur le titre « Sentiers ». */
+.app[data-ecran='bas'] .rappelGuide {
+  top: var(--espace-4);
+  bottom: auto;
+}
+
+/* « Ma position », posé sous le zoom, dépassait de 5 px à 320 × 256 et faisait
+   défiler la page sous une feuille repliée. Coupé au bord de la fenêtre et non
+   de la carte : le panneau de tracé monte par-dessus l'en-tête, avec son « × ». */
+.app[data-ecran='bas']:not(:has(.pleine)) {
+  overflow: clip;
+}

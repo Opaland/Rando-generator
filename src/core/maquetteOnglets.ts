@@ -283,6 +283,25 @@ export function positionInitiale({
 }
 
 /**
+ * La position réellement peinte, une fois la hauteur de l'écran connue (#1109).
+ *
+ * Mesuré à 320 × 256 — un écran de 1 280 × 1 024 zoomé à 400 %, la taille que
+ * vise WCAG 1.4.10 : à mi-hauteur, la poignée et les onglets prenaient tout et
+ * laissaient **11 px** de contenu. Sur un écran bas, il n'y a donc pas de
+ * mi-hauteur : la feuille est repliée ou pleine.
+ *
+ * Tous les chemins passent ici — onglet, poignée, démarrage, sortie reprise —
+ * plutôt que chacun posant sa position (CLAUDE.md §4). Et le choix d'origine
+ * reste en mémoire : dézoomer rend la mi-hauteur.
+ */
+export function positionPeinte(
+  position: PositionFeuille,
+  ecranBas: boolean,
+): PositionFeuille {
+  return ecranBas && position === 'moitie' ? 'pleine' : position
+}
+
+/**
  * Ce qui est replié n'est pas atteignable au clavier.
  *
  * Mesuré le 24/08 sur 390 × 844, feuille repliée à 52 px : la tabulation
