@@ -1,6 +1,6 @@
 import { formatKm, formatPct } from './format.ts'
 import { NETWORK_COLORS } from './networkDisplay.ts'
-import { ENCRE, GRIS_VERT, PAPIER } from './couleursPartagees.ts'
+import { ENCRE, ENCRE_DOUCE, PAPIER } from './couleursPartagees.ts'
 import { attributionTexte, creditsDesSources } from './attribution.ts'
 import type { Summary } from '../core/summary.ts'
 
@@ -9,7 +9,7 @@ const CARD_WIDTH = 1_200
 const CARD_HEIGHT = 630
 
 const FOND = PAPIER
-const GRIS = GRIS_VERT
+const GRIS = ENCRE_DOUCE
 
 // La pile de `--font-sans`, recopiée : le canevas ne lit pas les jetons.
 const SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"

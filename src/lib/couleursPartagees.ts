@@ -50,6 +50,9 @@ export const ENCRE = '#1e2b23'
  */
 export const GRIS_VERT = '#5a6b5d'
 
+/** `--encre-douce` : le texte secondaire, plus sombre que le trait `GRIS_VERT` (#1096). */
+export const ENCRE_DOUCE = '#4a5a4e'
+
 /**
  * `--blanc-balisage` : le blanc pur du balisage GR, qui n'est pas le blanc
  * cassé du papier. Les deux se ressemblent à l'écran et disent des choses

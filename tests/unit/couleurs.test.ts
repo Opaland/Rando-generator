@@ -8,6 +8,7 @@ import {
 import {
   BLANC_BALISAGE,
   ENCRE,
+  ENCRE_DOUCE,
   GRIS_VERT,
   PAPIER,
 } from '../../src/lib/couleursPartagees.ts'
@@ -63,6 +64,7 @@ const BASES: Record<string, string> = {
   '--blanc-papier': PAPIER,
   '--vert-noir': ENCRE,
   '--gris-vert': GRIS_VERT,
+  '--encre-douce': ENCRE_DOUCE,
   '--blanc-balisage': BLANC_BALISAGE,
 }
 

@@ -37,7 +37,8 @@
   border-radius: var(--rayon-xs);
 }
 
-/* Celle du terrain est carrée : même hauteur, et l'écart vient d'ici. */
+/* Celle du terrain est carrée, et 2 px plus haute que celle du réseau : son
+   dessin est plus chargé. L'écart avec le nom vient du conteneur. */
 :global(.balise-peinte) {
   flex: none;
   width: 1.5em;
