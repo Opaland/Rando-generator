@@ -33,8 +33,9 @@ const PLAFONDS: Record<string, number> = {
   // FaitsDeLaLigne.tsx avec la ligne du réseau de sentiers (#911) : 572
   // après. Redescendu de 625, comme About.tsx après son découpage.
   // 545 le même jour : la ligne et le parcours groupé (#912) dans leurs
-  // composants. Redescendu de 590.
-  'ItineraryList.tsx': 565,
+  // composants. Redescendu de 590, puis de 565 le 29/12 : le panneau est une
+  // section à part, avec ses gestes (#760).
+  'ItineraryList.tsx': 392,
   'LigneDItineraire.tsx': 125,
   'ParcoursDansLaListe.tsx': 80,
   'FaitsDeLaLigne.tsx': 95,

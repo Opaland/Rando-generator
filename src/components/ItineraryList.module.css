@@ -52,6 +52,20 @@
   color: var(--encre-douce);
 }
 
+.filtrer {
+  margin-top: var(--espace-4);
+}
+
+.question input {
+  width: 100%;
+  margin-top: var(--espace-2);
+  padding: var(--espace-3) var(--espace-5);
+  border: 1px solid var(--encre-douce);
+  border-radius: var(--rayon-md);
+  background: var(--blanc-carte);
+  color: var(--encre);
+}
+
 .sort select {
   padding: var(--espace-2) var(--espace-3);
   border-radius: var(--rayon-sm);
@@ -145,24 +159,6 @@
 .rowKm {
   font-size: var(--texte-mention);
   color: var(--encre-douce);
-}
-
-.discovery {
-  border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
-  padding: var(--espace-3) var(--espace-5);
-  background: var(--blanc-carte);
-}
-
-.discoverySummary {
-  cursor: pointer;
-  /* Vingt pixels avant le 24/08 : ce `summary` ne portait pas la classe
-     commune `.acc-summary` et avait échappé au plancher. Nommer la règle
-     plutôt que la recopier aurait été mieux — mais la classe commune porte
-     aussi une mise en page (flex, chevron) que ce bloc-ci ne veut pas. */
-  min-height: var(--cible-mini);
-  display: flex;
-  align-items: center;
 }
 
 .discoveryGrid {

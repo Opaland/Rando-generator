@@ -24,7 +24,7 @@ import { ItineraryCard } from './components/ItineraryCard.tsx'
 import { ItineraryDetail } from './components/ItineraryDetail.tsx'
 import { ItineraryList } from './components/ItineraryList.tsx'
 import { LocateButton } from './components/LocateButton.tsx'
-import { NextOuting } from './components/NextOuting.tsx'
+import { DiscoveryFiltersPanel } from './components/DiscoveryFiltersPanel.tsx'
 import { Objectifs } from './components/Objectifs.tsx'
 import { OfflineBanner } from './components/OfflineBanner.tsx'
 import { UpdateBanner } from './components/UpdateBanner.tsx'
@@ -642,14 +642,15 @@ function App() {
                 <Objectifs />
               </Ancre>
             )}
-            {sections.prochaineSortie && visible('prochaineSortie') && (
-              <Ancre section="prochaineSortie">
-                <NextOuting />
-              </Ancre>
-            )}
             {sections.historique && visible('historique') && (
               <Ancre section="historique">
                 <History />
+              </Ancre>
+            )}
+            {/* Collée à la liste : ses filtres la commandent (#760). */}
+            {sections.trouverUneSortie && visible('trouverUneSortie') && (
+              <Ancre section="trouverUneSortie">
+                <DiscoveryFiltersPanel />
               </Ancre>
             )}
             {sections.itineraires && visible('listeItineraires') && (

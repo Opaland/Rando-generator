@@ -52,8 +52,7 @@ test('aucune cible tactile sous 24 px sur un écran de téléphone', async ({
   })
   await ouvrirOnglet(page, 'progression')
   await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
-  // Tout déplier : les filtres et le bilan de sortie comptent aussi.
-  await page.getByTestId('discovery-filters').locator('summary').click()
+  // Tout déplier : le bilan de sortie compte aussi.
   await ouvrirOnglet(page, 'sorties')
   await page.getByTestId('track-toggle-sortie.gpx').click()
 

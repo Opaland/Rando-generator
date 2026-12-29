@@ -13,6 +13,8 @@ const MAX_SUGGESTIONS = 3
  * continuer. Un tableau de bord qui affiche 43 % laisse l'utilisateur devant
  * une carte et cinquante itinéraires entamés ; on lui montre le plus long
  * tronçon qu'il lui reste, pondéré par la distance pour s'y rendre.
+ *
+ * En tête de « Trouver une sortie » depuis le 29/12 (#760).
  */
 export function NextOuting() {
   const itineraries = useAppStore((s) => s.itineraries)
@@ -51,10 +53,8 @@ export function NextOuting() {
   if (suggestions.length === 0) return null
 
   return (
-    <details className={styles.section} data-testid="next-outing" open>
-      <summary className="acc-summary">
-        <h2 className="titre-2">Prochaine sortie</h2>
-      </summary>
+    <div className={styles.section} data-testid="next-outing">
+      <h3 className="titre-3">Prochaine sortie</h3>
       <p className={styles.hint}>
         Le plus long tronçon qu’il vous reste d’un seul tenant, pondéré par la
         distance pour s’y rendre.
@@ -90,6 +90,6 @@ export function NextOuting() {
           )
         })}
       </ol>
-    </details>
+    </div>
   )
 }

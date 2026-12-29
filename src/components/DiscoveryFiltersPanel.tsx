@@ -5,94 +5,80 @@ import {
   PROXIMITES,
   libelleQuestion,
   toIndex,
-  type ChampPilote,
   type DiscoveryFilters,
 } from '../core/discovery.ts'
 import { DETOURS_PROPOSES } from '../core/poisDeZone.ts'
-import type { Fragment } from '../core/intention.ts'
-import type { UserPosition } from '../core/types.ts'
+import { useAppStore } from '../store/appStore.ts'
+import {
+  filtresPoses,
+  lancerLaQuestion,
+  palierDEau,
+  poserFiltre,
+  reinitialiserLesFiltres,
+  reprendreLaMain,
+  unFiltreEstActif,
+  useFiltresDeSortie,
+} from '../store/filtresDeSortie.ts'
+import { NextOuting } from './NextOuting.tsx'
 import styles from './ItineraryList.module.css'
 
-/**
- * Le panneau « Trouver une sortie », sorti d'`ItineraryList.tsx` (dette du
- * 17/10, le fichier approchait son plafond de lignes).
- *
- * Purement présentationnel : tout l'état (paliers, question en langage
- * naturel) reste dans `ItineraryList`, qui en a besoin pour filtrer la liste
- * principale rendue à côté de ce panneau — le déplacer ici aurait demandé de
- * le faire remonter par un événement, pour rien.
- */
-interface DiscoveryFiltersPanelProps {
-  filtresActifs: boolean
-  question: string
-  setQuestion: (valeur: string) => void
-  lancerLaQuestion: (texte: string) => void
-  compris: Fragment[]
-  incompris: string[]
-  depuisQuestion: Partial<DiscoveryFilters> | null
-  longueurIndex: number
-  setLongueurIndex: (index: number) => void
-  dureeIndex: number
-  setDureeIndex: (index: number) => void
-  deniveleIndex: number
-  setDeniveleIndex: (index: number) => void
-  shape: DiscoveryFilters['shape']
-  setShape: (valeur: DiscoveryFilters['shape']) => void
-  sol: DiscoveryFilters['sol']
-  setSol: (valeur: DiscoveryFilters['sol']) => void
-  proximiteIndex: number
-  setProximiteIndex: (index: number) => void
-  reprendreLaMain: (champ: ChampPilote) => void
-  hasPois: boolean
-  poisZoneLoading: boolean
-  hasItineraries: boolean
-  chargerPoisDeLaZone: () => void
-  detourEau: number | null
-  setDetourEau: (metres: number | null) => void
-  poisZoneTronque: boolean
-  proximiteFiltreActif: boolean
-  userPosition: UserPosition | null
-  reinitialiser: () => void
-}
+const setQuestion = poserFiltre('question')
+const setLongueurIndex = poserFiltre('longueurIndex')
+const setDureeIndex = poserFiltre('dureeIndex')
+const setDeniveleIndex = poserFiltre('deniveleIndex')
+const setProximiteIndex = poserFiltre('proximiteIndex')
+const setShape = poserFiltre('shape')
+const setSol = poserFiltre('sol')
+const setDetourEau = poserFiltre('detourEau')
 
-export function DiscoveryFiltersPanel({
-  filtresActifs,
-  question,
-  setQuestion,
-  lancerLaQuestion,
-  compris,
-  incompris,
-  depuisQuestion,
-  longueurIndex,
-  setLongueurIndex,
-  dureeIndex,
-  setDureeIndex,
-  deniveleIndex,
-  setDeniveleIndex,
-  shape,
-  setShape,
-  sol,
-  setSol,
-  proximiteIndex,
-  setProximiteIndex,
-  reprendreLaMain,
-  hasPois,
-  poisZoneLoading,
-  hasItineraries,
-  chargerPoisDeLaZone,
-  detourEau,
-  setDetourEau,
-  poisZoneTronque,
-  proximiteFiltreActif,
-  userPosition,
-  reinitialiser,
-}: DiscoveryFiltersPanelProps) {
+/**
+ * « Trouver une sortie » : où aller ensuite, en un seul endroit (#760,
+ * décision de Cédric du 29/12).
+ *
+ * Deux réponses à la même question vivaient séparées : « Prochaine sortie »,
+ * et ces filtres repliés au fond de la liste des itinéraires, sous le pli
+ * dans tous les onglets. Elles sont réunies ici, dépliées, juste au-dessus
+ * de la liste que les filtres commandent.
+ *
+ * Les critères vivent dans `store/filtresDeSortie.ts` : la liste les lit de
+ * son côté pour filtrer.
+ */
+export function DiscoveryFiltersPanel() {
+  const etat = useFiltresDeSortie()
+  const {
+    question,
+    compris,
+    incompris,
+    depuisQuestion,
+    longueurIndex,
+    dureeIndex,
+    deniveleIndex,
+    proximiteIndex,
+    shape,
+    sol,
+    detourEau,
+  } = etat
+  const hasItineraries = useAppStore((s) => s.itineraries.length > 0)
+  const hasPois = useAppStore((s) => s.poisZone.length > 0)
+  const poisZoneLoading = useAppStore((s) => s.poisZoneLoading)
+  const poisZoneTronque = useAppStore((s) => s.poisZoneTronque)
+  const chargerPoisDeLaZone = useAppStore((s) => s.chargerPoisDeLaZone)
+  const positionConnue = useAppStore((s) => s.userPosition !== null)
+  const filtres = filtresPoses(etat)
+  const filtresActifs = unFiltreEstActif(filtres, palierDEau(detourEau, hasPois))
+
+  if (!hasItineraries) return null
+
   const pose = depuisQuestion ?? {}
   return (
-    <details className={styles.discovery} data-testid="discovery-filters">
-      <summary className={`titre-3 ${styles.discoverySummary}`}>
-        Trouver une sortie{filtresActifs ? ' — filtres actifs' : ''}
+    <details className={styles.section} data-testid="discovery-filters" open>
+      <summary className="acc-summary">
+        <h2 className="titre-2">
+          Trouver une sortie{filtresActifs ? ' — filtres actifs' : ''}
+        </h2>
       </summary>
+      <NextOuting />
+      <h3 className={`titre-3 ${styles.filtrer}`}>Filtrer les itinéraires</h3>
       {/*
         La question en toutes lettres (pierre 0 de `docs/IA_LOCALE.md`).
 
@@ -115,7 +101,7 @@ export function DiscoveryFiltersPanel({
         }}
       >
         <label className={styles.sort}>
-          Ou dites-le en une phrase{' '}
+          Dites-le en une phrase{' '}
           <input
             type="search"
             data-testid="list-question"
@@ -316,8 +302,8 @@ export function DiscoveryFiltersPanel({
             type="button"
             className={`btn-secondary ${styles.reset}`}
             data-testid="list-charger-pois"
-            disabled={poisZoneLoading || !hasItineraries}
-            onClick={chargerPoisDeLaZone}
+            disabled={poisZoneLoading}
+            onClick={() => void chargerPoisDeLaZone()}
           >
             {poisZoneLoading
               ? 'Recherche des points d’eau…'
@@ -369,7 +355,7 @@ export function DiscoveryFiltersPanel({
         </p>
       )}
 
-      {proximiteFiltreActif && !userPosition && (
+      {filtres.maxAwayKm !== null && !positionConnue && (
         <p className={styles.hint} data-testid="nearby-hint">
           Position inconnue : activez « Ma position » sur la carte pour
           filtrer par proximité. En attendant, ce filtre ne retire rien.
@@ -381,7 +367,7 @@ export function DiscoveryFiltersPanel({
           type="button"
           className={`btn-secondary ${styles.reset}`}
           data-testid="list-reset"
-          onClick={reinitialiser}
+          onClick={reinitialiserLesFiltres}
         >
           Réinitialiser les filtres
         </button>

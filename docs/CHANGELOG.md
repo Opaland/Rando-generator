@@ -26,6 +26,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.3.0
 
+### Applicatif
+
+#### Nouveautés — features
+
+- Trouver une sortie : une section dépliée dans « Progression », qui réunit les propositions de « Prochaine sortie » et les filtres, juste au-dessus de la liste (#760).
+
 ## 1.3.0 — 29/12
 
 ### Applicatif

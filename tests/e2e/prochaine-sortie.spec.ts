@@ -45,3 +45,36 @@ test('la prochaine sortie propose le plus long tronçon restant', async ({
   await expect(proposition).not.toContainText('GR 7')
   await expect(proposition).toContainText('Sentier des Crêtes')
 })
+
+/**
+ * #760, décision du 29/12 : « Trouver une sortie » est une section dépliée,
+ * réunie à « Prochaine sortie », juste au-dessus de la liste qu'elle filtre.
+ */
+test('« Trouver une sortie » est déplié et réunit propositions et filtres', async ({
+  page,
+}) => {
+  await mockExternalNetwork(page)
+  await page.goto('/')
+  await expect(page.getByTestId('discovery-filters')).toHaveCount(0)
+  await page.getByTestId('zone-pilat').click()
+  await expect(page.getByTestId('zone-meta')).toContainText('3 itinéraires', {
+    timeout: 15_000,
+  })
+
+  const panneau = page.getByTestId('discovery-filters')
+  await expect(panneau.getByTestId('next-outing')).toBeVisible()
+  // Sans un geste : le panneau était replié, et vivait au fond de la liste.
+  await expect(panneau.getByTestId('list-length')).toBeVisible()
+  await expect(panneau.getByRole('heading', { level: 2 })).toHaveText('Trouver une sortie')
+
+  // Collé à la liste, y compris au bureau où toutes les sections s'empilent.
+  const ancres = await page
+    .locator('[data-ancre]')
+    .evaluateAll((els) => els.map((e) => e.getAttribute('data-ancre')))
+  const i = ancres.indexOf('trouver-une-sortie')
+  expect(i).toBeGreaterThan(-1)
+  expect(ancres[i + 1]).toBe('liste-itineraires')
+
+  await panneau.getByTestId('list-shape').selectOption('loop')
+  await expect(panneau.getByRole('heading', { level: 2 })).toContainText('filtres actifs')
+})

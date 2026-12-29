@@ -118,7 +118,7 @@ interface Sections {
   tableauDeBord: boolean
   itineraires: boolean
   objectifs: boolean
-  prochaineSortie: boolean
+  trouverUneSortie: boolean
   historique: boolean
   reglages: boolean
   /**
@@ -147,7 +147,7 @@ export function sectionsVisibles(mode: ModeAffichage): Sections {
     tableauDeBord: true,
     itineraires: complet,
     objectifs: complet,
-    prochaineSortie: complet,
+    trouverUneSortie: complet,
     historique: complet,
     reglages: complet,
     claude: true,
