@@ -27,7 +27,7 @@ export const PIRE_ATTENTE_OVERPASS_MS =
 const DELAI_SERVEUR_S = OVERPASS_TIMEOUT_MS / 1000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'pays-de-la-loire' | 'nc'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'pays-de-la-loire' | 'hauts-de-france' | 'nc'
 
 interface OverpassZone {
   id: string
@@ -203,6 +203,14 @@ const BRETAGNE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
 ]
 
 /**
+ * Les Hauts-de-France, département par département — le Pas-de-Calais
+ * (26/12), venu pour son PDIPR en Licence Ouverte 1.0.
+ */
+const HAUTS_DE_FRANCE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'pas-de-calais', label: 'Pas-de-Calais', name: 'Pas-de-Calais' },
+]
+
+/**
  * Les Pays de la Loire, département par département — la Loire-Atlantique
  * (27/12) et le Maine-et-Loire (28/12), venus pour leur PDIPR en Licence
  * Ouverte 2.0.
@@ -292,6 +300,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'bretagne' as const,
+  })),
+  ...HAUTS_DE_FRANCE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'hauts-de-france' as const,
   })),
   ...PAYS_DE_LA_LOIRE_DEPARTEMENTS.map((dept) => ({
     id: dept.id,

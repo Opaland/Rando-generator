@@ -28,6 +28,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Moteur
 
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : Pas-de-Calais, sans ceux qu’il signale anciens, refusés, supprimés ou à créer (#960).
+
 #### Nouveautés — enablers
 
 - Claude peut conclure par un outil, dont l’appel est sa réponse.
