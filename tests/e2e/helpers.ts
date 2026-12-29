@@ -666,7 +666,7 @@ export async function badgesPeints(
        ancêtre qu'on voit. On remonte donc jusqu'au premier opaque, comme le
        navigateur le fait en peignant. */
     function fondEffectif(depart: Element | null): string {
-      let courant: Element | null = depart
+      let courant = depart
       while (courant !== null) {
         const fond = getComputedStyle(courant).backgroundColor
         const alpha = /rgba?\(([^)]+)\)/.exec(fond)?.[1]?.split(',')[3]
@@ -859,8 +859,8 @@ export async function installerGeolocalisationPilotee(
       clearWatch(id: number) {
         abonnes.delete(id)
       },
-      getCurrentPosition(succes: PositionCallback) {
-        void succes
+      getCurrentPosition() {
+        // Ne répond jamais : seul `watchPosition` est piloté ici.
       },
     }
     Object.defineProperty(navigator, 'geolocation', {

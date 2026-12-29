@@ -84,7 +84,7 @@ function banc(options: {
         demonstration: partiel.demonstration ?? etat.demonstration,
         tracks: partiel.tracks ?? etat.tracks,
         zoneKey:
-          'zoneKey' in partiel ? (partiel.zoneKey ?? null) : etat.zoneKey,
+          'zoneKey' in partiel ? partiel.zoneKey : etat.zoneKey,
       }
     },
     lire: () => etat,

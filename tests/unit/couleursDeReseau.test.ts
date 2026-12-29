@@ -55,9 +55,7 @@ const enRvb = (hex: string): [number, number, number] => [
 function deuteranope(rgb: [number, number, number]): [number, number, number] {
   const [r, v, b] = rgb.map(canal) as [number, number, number]
   const L = 0.31399022 * r + 0.63951294 * v + 0.04649755 * b
-  const M = 0.15537241 * r + 0.75789446 * v + 0.08670142 * b
   const S = 0.01775239 * r + 0.10944209 * v + 0.87256922 * b
-  void M
   const M2 = 0.9513092 * L + 0.04866992 * S
   return [
     versOctet(5.47221206 * L - 4.6419601 * M2 + 0.16963708 * S),

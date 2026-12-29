@@ -20,7 +20,7 @@ import { describe, it, expect } from 'vitest'
  * carte, pas des composants React, et ils n'ont pas la même forme.
  */
 
-const fichiers: Record<string, string> = import.meta.glob<string>(
+const fichiers = import.meta.glob<string>(
   '../../src/components/*.tsx',
   { query: '?raw', import: 'default', eager: true },
 )
