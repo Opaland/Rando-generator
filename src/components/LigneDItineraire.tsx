@@ -1,7 +1,8 @@
 import type { ItineraryFacts } from '../core/discovery.ts'
-import { isCompleted } from '../core/milestones.ts'
+import { isCompleted, phraseBoucle } from '../core/milestones.ts'
 import type { Itinerary } from '../core/types.ts'
 import { formatKm, formatPct } from '../lib/format.ts'
+import { TRACE_INCOMPLET, TRACE_INCOMPLET_EXPLIQUE } from '../lib/signesDeLaListe.ts'
 import { BaliseReseau } from './BaliseReseau.tsx'
 import { FaitsDeLaLigne } from './FaitsDeLaLigne.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
@@ -71,8 +72,8 @@ export function LigneDItineraire({
             <span
               className={styles.gap}
               role="img"
-              aria-label="Tracé incomplet dans OpenStreetMap"
-              title="Tracé incomplet dans OpenStreetMap : la progression ne porte que sur les tronçons présents"
+              aria-label={TRACE_INCOMPLET}
+              title={TRACE_INCOMPLET_EXPLIQUE}
             >
               {' '}
               ⚠
@@ -98,9 +99,7 @@ export function LigneDItineraire({
         <span className={styles.rowPct}>
           {formatPct(pct)}
           {isCompleted(pct, seuilBoucle) && (
-            <span
-              title={`Itinéraire bouclé (au moins ${seuilBoucle} % parcourus)`}
-            >
+            <span title={phraseBoucle(seuilBoucle)}>
               {' '}
               ✓
             </span>

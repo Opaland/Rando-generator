@@ -195,6 +195,12 @@
   margin-top: var(--espace-4);
 }
 
+/* L'explication des signes (#763) : une mention, pas une section. */
+.signes {
+  font-size: var(--texte-mention);
+  color: var(--encre-douce);
+}
+
 .rowFacts {
   font-size: var(--texte-mention);
   color: var(--encre-douce);

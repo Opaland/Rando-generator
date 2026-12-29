@@ -4,6 +4,9 @@ import { chainWays, MIN_GAP_METERS } from './chainage.ts'
 import { DUREE_DE_VIE_MS, estFrais } from './fraicheur.ts'
 import type { Itinerary, LonLat } from './types.ts'
 
+/** Ce qu'un tracé troué fait au pourcentage — la fiche et la liste le disent. */
+export const PORTEE_D_UN_TRACE_TROUE = 'la progression ne porte que sur les tronçons présents'
+
 /**
  * Qualité de la donnée affichée.
  *
@@ -120,7 +123,7 @@ export function assessItinerary(
     warnings.push(
       `Géométrie en ${pieces} morceaux dans OpenStreetMap` +
         (gapMeters > 0 ? `, ${formatKm(gapMeters)} d’interruptions` : '') +
-        ' : la progression ne porte que sur les tronçons présents.',
+        ` : ${PORTEE_D_UN_TRACE_TROUE}.`,
     )
   }
   /*

@@ -463,6 +463,9 @@ export function effortEstime(facts: ItineraryFacts): Effort {
   return 'soutenu'
 }
 
+/** Sur quoi repose l'estimation quand la source ne publie pas de dénivelé. */
+export const SUR_LA_DISTANCE_SEULE = 'sur la distance seule'
+
 /**
  * Le libellé complet : la qualification, et ce sur quoi elle repose.
  *
@@ -479,7 +482,7 @@ export function libelleEffort(facts: ItineraryFacts): string {
     facts.minutesSource === 'published'
       ? `${heures} annoncées par la source`
       : facts.gainMeters === null
-        ? `${heures}, sur la distance seule — dénivelé non publié`
+        ? `${heures}, ${SUR_LA_DISTANCE_SEULE} — dénivelé non publié`
         : `${heures} à ${String(FLAT_KMH)} km/h, D+ compris`
   return `Effort estimé : ${effortEstime(facts)} (${appui})`
 }

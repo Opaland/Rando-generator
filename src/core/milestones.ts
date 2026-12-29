@@ -82,9 +82,14 @@ export function isCompleted(
   return pct >= seuil
 }
 
+/** « Bouclé », en toutes lettres : la fiche, la coche de la liste et son explication. */
+export function phraseBoucle(seuil: number): string {
+  return `Itinéraire bouclé (au moins ${seuil} % parcourus)`
+}
+
 /** Le palier à portée, ou « bouclé » : une phrase, la même sur la carte et la fiche. */
 export function phraseDeJalon(pct: number, total: number, seuil: number): string {
-  if (isCompleted(pct, seuil)) return `Itinéraire bouclé (au moins ${seuil} % parcourus)`
+  if (isCompleted(pct, seuil)) return phraseBoucle(seuil)
   const restant = metersToNextMilestone(pct, total)
   return restant === null
     ? ''
