@@ -1,4 +1,4 @@
-import { largestWalkedRun } from './connected.ts'
+import { groupesQuiSeTouchent } from './connected.ts'
 import { formatKm } from '../lib/format.ts'
 import { estUnReseauDeSentiers } from './network.ts'
 import { portionsRestantes } from './objectifs.ts'
@@ -76,36 +76,6 @@ function tronconsFaits(
 }
 
 /**
- * Regroupe les tracés qui se touchent ; rend leurs rangs, groupe par groupe.
- *
- * « Se toucher » a déjà sa règle, dans `largestWalkedRun` : on lui redemande
- * le plus grand ensemble jusqu'à épuisement plutôt que de la réécrire (§4ter).
- * `chainWays` ne suffit pas : après une coupure il repart du premier chemin
- * venu, parfois au milieu d'un morceau, qu'il rend alors en deux.
- */
-function groupesQuiSeTouchent(itinerary: Itinerary, traces: LonLat[][]): number[][] {
-  const groupes: number[][] = []
-  let restants = traces.map((coords, osmWayId) => ({ osmWayId, coords }))
-  while (restants.length > 0) {
-    const { wayIds } = largestWalkedRun(
-      [{ ...itinerary, ways: restants }],
-      restants.map(({ osmWayId }) => ({
-        lon: 0,
-        lat: 0,
-        wayId: osmWayId,
-        itineraryIds: [itinerary.osmRelationId],
-        done: true,
-      })),
-    )
-    if (wayIds.length === 0) break
-    groupes.push(wayIds)
-    const pris = new Set(wayIds)
-    restants = restants.filter((t) => !pris.has(t.osmWayId))
-  }
-  return groupes
-}
-
-/**
  * `null` quand il n'y a rien à en dire : rien de parcouru, ou un réseau de
  * sentiers, dont les morceaux disjoints ne sont pas des trous (#911). Un
  * itinéraire coché à la main ne produit aucun échantillon : il ne compte pas.
@@ -118,17 +88,11 @@ export function seulTenant(
   if (estUnReseauDeSentiers(itinerary)) return null
   const faits = tronconsFaits(itinerary, samples, stepMeters)
   if (faits.length === 0) return null
-  const longueurs = groupesQuiSeTouchent(
-    itinerary,
-    faits.map((t) => t.coords),
-  ).map((rangs) => rangs.reduce((total, rang) => total + (faits[rang]?.metres ?? 0), 0))
+  const longueurs = groupesQuiSeTouchent(faits.map((t) => t.coords)).map((rangs) => rangs.reduce((total, rang) => total + (faits[rang]?.metres ?? 0), 0))
   return {
     plusLongMetres: Math.max(...longueurs),
     morceaux: longueurs.length,
-    trous: groupesQuiSeTouchent(
-      itinerary,
-      portionsRestantes(itinerary, samples, stepMeters),
-    ).length,
+    trous: groupesQuiSeTouchent(portionsRestantes(itinerary, samples, stepMeters)).length,
   }
 }
 

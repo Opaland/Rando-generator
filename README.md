@@ -531,7 +531,7 @@ mesurer.
 Les chemins par lesquels un **fichier** fait entrer des coordonnées portent
 cette garde (`core/domaine.ts`) : les lecteurs GPX, TCX et FIT et le GeoJSON
 déposé dans « Mes itinéraires » appellent `verifierDomaine`, la restauration
-de sauvegarde — traces comme itinéraires persos — `traverseAntimeridien`. Le
+de sauvegarde — sorties comme itinéraires persos — `traverseAntimeridien`. Le
 GeoJSON et les itinéraires d'une sauvegarde l'avaient oubliée jusqu'au 20/10
 (#559). **Deux chemins n'y passent pas**, et cette phrase les disait gardés
 (#604) : l'**enregistrement** d'une sortie, qui ne vérifie que la validité

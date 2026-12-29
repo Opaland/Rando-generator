@@ -31,9 +31,11 @@ describe('la promesse de tête', () => {
     )
   })
 
-  it.each(SURFACES)('%s ne garde pas l’ancienne formule', (fichier) => {
+  // Le manifeste et les métadonnées sont ce qu'on lit avant d'ouvrir le site :
+  // trop courts pour l'exception, ils ne promettent que pour les sorties.
+  it.each([...SURFACES, 'public/manifest.webmanifest'])('%s ne garde pas l’ancienne formule', (fichier) => {
     expect(texte(fichier)).not.toMatch(
-      /vos traces ne quittent jamais|aucune trace ne part|aucune trace, aucun identifiant|vos traces ne sont envoyées nulle part/i,
+      /vos traces ne quittent jamais|aucune trace ne part|aucune trace, aucun identifiant|vos traces ne sont envoyées nulle part|vos données restent|100 % local/i,
     )
   })
 })
