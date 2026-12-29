@@ -79,6 +79,10 @@
     border-top: none;
     border-left: 5px solid var(--rouge-balisage);
     box-shadow: var(--ombre-panneau);
+    /* Téléphone couché en gros texte : elle descendait à 503 px sur un écran
+       de 390, et « Voir la fiche » n'était atteignable par rien (29/12). */
+    max-height: calc(100% - 2 * var(--pas-3));
+    overflow-y: auto;
   }
 }
 

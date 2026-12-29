@@ -15,7 +15,7 @@
    « Démarrer » reste peint tant qu'aucune zone n'est chargée (`.nomme`) :
    réduit à ▶, c'était l'élément le plus voyant du premier écran, et rien ne
    disait ce qu'il fait (#738). */
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-height: 520px) {
   .suite,
   .bouton:not(.nomme) .mot {
     position: absolute;

@@ -166,3 +166,19 @@
     bottom: auto;
   }
 }
+
+/* Téléphone couché : fiche ouverte, il reste 144 px de carte entre elle et le
+   panneau. Écrits en toutes lettres, « Démarrer une sortie » et « Ma
+   position » montaient sur le panneau (92 px à 844 × 390). L'icône suffit ;
+   le nom reste lu (`title`). */
+@media (min-width: 801px) and (max-height: 520px) {
+  .label {
+    display: none;
+  }
+
+  .wrapper .bouton {
+    padding: var(--pas-2);
+    min-width: 44px;
+    justify-content: center;
+  }
+}
