@@ -1,3 +1,4 @@
+import { PositionACopier } from './PositionACopier.tsx'
 import styles from './ItineraryDetail.module.css'
 
 /**
@@ -24,6 +25,7 @@ export function SignalerUnProbleme({ sentier }: { sentier: string }) {
         Balisage effacé ou danger, en France&nbsp;: dans le formulaire, nommez le sentier
         ({sentier}) et placez le point sur sa carte. Sentiers n’y envoie rien.
       </p>
+      <PositionACopier />
     </div>
   )
 }
