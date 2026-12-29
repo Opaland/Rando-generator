@@ -71,6 +71,7 @@ distingue donc plus par sa teinte : il est **souligné**
 
 | Jeton | Valeur | Rôle |
 |---|---|---|
+| `--enregistrement` | `var(--rouge-balisage)` | Le témoin d’une sortie qui s’enregistre ; éclairci en sombre (#732) |
 | `--action` | `var(--encre)` | Fond et bord de l’action principale |
 | `--sur-action` | `var(--papier)` | Texte posé dessus |
 | `--action-lisible` | `var(--encre)` | Lien, bouton-lien, coche |
@@ -236,6 +237,7 @@ texte, et un mot y perd sa silhouette.
 | `.btn-primary` | L'action principale d'un panneau |
 | `.btn-secondary` | Les autres |
 | `.btn-sur-sombre` | Une action posée sur un panneau sombre |
+| `.btn-carte` | Une commande posée sur la carte, en pilule (#729) |
 | `.btn-link` | Une action dans le fil du texte ; `.btn-danger` lui donne le ton de ce qui détruit |
 | `.btn-icon-close` | Fermer |
 

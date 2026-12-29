@@ -2039,3 +2039,60 @@ describe('changer de zone oublie les points d’intérêt de l’ancienne (#837)
     expect(useAppStore.getState().poisZoneTronque).toBe(false)
   })
 })
+
+/** #1004 : sur un téléphone neuf, on la dépose là où l'on ajoute ses sorties. */
+describe('une sauvegarde déposée parmi les traces', () => {
+  const sauvegarde = (version?: number) => {
+    const texte = serialiserBackup(
+      buildBackup({
+        tracks: [
+          {
+            id: 'ancienne',
+            filename: 'ancienne.gpx',
+            points: ligne(10),
+            date: null,
+            importedAt: '2026-12-01T10:00:00.000Z',
+          },
+        ],
+        customItineraries: [],
+        parcoursDeclares: [],
+        settings: { toleranceMeters: 25, completionPct: 95 },
+        exportedAt: '2026-12-01T10:00:00.000Z',
+      }),
+    )
+    return new File(
+      [version ? texte.replace(/"version":\s*\d+/, `"version":${String(version)}`) : texte],
+      'sauvegarde-sentiers-2026-12-01.json',
+    )
+  }
+
+  it('est restaurée, et les autres fichiers sont importés', async () => {
+    await useAppStore.getState().init()
+    await useAppStore
+      .getState()
+      .importGpxFiles([sauvegarde(), fichierGpx('neuve.gpx', ligne(20))])
+    const etat = useAppStore.getState()
+    expect(etat.tracks.map((t) => t.filename)).toEqual(['ancienne.gpx', 'neuve.gpx'])
+    expect(etat.importErrors).toEqual([])
+    expect(etat.importAvis).toEqual([
+      'sauvegarde-sentiers-2026-12-01.json : sauvegarde de Sentiers. 1 trace ajoutée.',
+    ])
+    // Dit une fois, à l'endroit où l'on regarde.
+    expect(etat.backupMessage).toBeNull()
+  })
+
+  it('l’est aussi depuis « Mes itinéraires »', async () => {
+    await useAppStore.getState().init()
+    await useAppStore.getState().importCustomGpx([sauvegarde()])
+    expect(useAppStore.getState().tracks).toHaveLength(1)
+    expect(useAppStore.getState().importErrors).toEqual([])
+  })
+
+  it('dit pourquoi quand elle ne peut pas l’être', async () => {
+    await useAppStore.getState().init()
+    await useAppStore.getState().importGpxFiles([sauvegarde(999)])
+    expect(useAppStore.getState().importAvis).toEqual([])
+    expect(useAppStore.getState().importErrors).toHaveLength(1)
+    expect(useAppStore.getState().importErrors[0]).toContain('plus récente')
+  })
+})

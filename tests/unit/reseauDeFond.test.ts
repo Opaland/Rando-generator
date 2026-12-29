@@ -16,6 +16,7 @@ import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
 import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
 import jeuFinistere from '../../public/data/pdipr-finistere.json?raw'
+import jeuPasDeCalais from '../../public/data/pdipr-pas-de-calais.json?raw'
 import jeuMaineEtLoire from '../../public/data/pdipr-maine-et-loire.json?raw'
 import jeuIndreEtLoire from '../../public/data/pdipr-indre-et-loire.json?raw'
 import jeuHerault from '../../public/data/pdipr-herault.json?raw'
@@ -1004,5 +1005,28 @@ describe('le jeu embarqué de la zone maine-et-loire', () => {
 
   it('dit d’où il vient et sa licence', () => {
     expect(brut.source).toBe("Département de Maine-et-Loire - 08/06/2023 — tronçons inscrits au PDIPR, Licence Ouverte 2.0")
+  })
+})
+
+describe('le jeu embarqué du Pas-de-Calais', () => {
+  /*
+    Le shapefile Lambert-93 de la copie Madada (LO 1.0), le 26/12 : 7 144
+    lignes, dont 984 non embarquées parce que le Département les signale (#960).
+  */
+  const brut = JSON.parse(jeuPasDeCalais) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => parseReseauPdipr(brut, jeuPdiprPour('pas-de-calais')!.emprise)
+
+  it('se lit en lignes : les 6 160 du fichier, sans en écarter', () => {
+    expect(lire().features).toHaveLength(6160)
+    expect(
+      brut.features.reduce((total, f) => total + f.geometry.coordinates.length, 0),
+    ).toBe(6160)
+  })
+
+  it('dit d’où il vient', () => {
+    expect(brut.source).toMatch(/Département du Pas-de-Calais.*Licence Ouverte 1\.0/)
   })
 })

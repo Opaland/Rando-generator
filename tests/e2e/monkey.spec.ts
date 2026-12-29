@@ -141,7 +141,7 @@ async function monkeyAction(page: Page, rng: () => number): Promise<void> {
     }
   } else if (roll < 0.95) {
     // Ouvrir/fermer la page À propos.
-    if (await page.getByTestId('about-dialog').isVisible({ timeout: 500 })) {
+    if (await page.getByTestId('about-dialog').isVisible()) {
       await page.keyboard.press('Escape')
     } else {
       await page.getByTestId('about-open').click({ timeout: 1500 })

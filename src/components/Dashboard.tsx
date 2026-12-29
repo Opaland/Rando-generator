@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { ChiffresDuBilan } from './ChiffresDuBilan.tsx'
+import { AnnonceDuCalcul } from './AnnonceDuCalcul.tsx'
 import { ActionDuBilan } from './ActionDuBilan.tsx'
 import type { Network } from '../core/types.ts'
 import { displayName, formatKm, formatPct, nomComplet } from '../lib/format.ts'
@@ -151,9 +152,11 @@ export function Dashboard({
         </h2>
       </summary>
 
+      <AnnonceDuCalcul />
+
       {celebration && itineraireFete && (
         <p
-          className={styles.celebration}
+          className={`avis avis-neutre ${styles.celebration}`}
           role="status"
           data-testid="celebration"
         >

@@ -31,7 +31,7 @@ test('import multi-fichiers puis suppression : le % est recalculé', async ({
   const list = page.getByTestId('tracks-list')
   await expect(list).toContainText('pilat-15m.gpx')
   await expect(list).toContainText('ailleurs.gpx')
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   // Supprimer la trace qui matche (confirmation à deux temps) → 0 %.
   await page

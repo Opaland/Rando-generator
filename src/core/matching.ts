@@ -5,7 +5,7 @@ import {
   distanceMeters,
   distanceToSegmentMeters,
 } from './geo.ts'
-import { polylineLengthMeters, sampleWay } from './sampling.ts'
+import { metresDe, partFaite, polylineLengthMeters, sampleWay } from './sampling.ts'
 import type {
   CompletionResult,
   Itinerary,
@@ -147,8 +147,11 @@ export function buildSamples(
 
   const samples: Sample[] = []
   for (const [wayId, { coords, itineraryIds }] of byWay) {
-    for (const [lon, lat] of sampleWay(coords, stepMeters)) {
-      samples.push({ lon, lat, wayId, itineraryIds, done: false })
+    const points = sampleWay(coords, stepMeters)
+    // Chacun porte sa part de la longueur du chemin : voir `metresDe`.
+    const metres = points.length > 0 ? polylineLengthMeters(coords) / points.length : 0
+    for (const [lon, lat] of points) {
+      samples.push({ lon, lat, wayId, itineraryIds, done: false, metres })
     }
   }
   return samples
@@ -586,66 +589,17 @@ function emptyStats(): AggregateStats {
   return { doneMeters: 0, totalMeters: 0, pct: 0 }
 }
 
-/**
- * Passe un agrégat compté en échantillons à des mètres vrais (#966).
- *
- * Le pourcentage reste celui des échantillons, à l'identique : c'est lui
- * qui est mesuré. Le total devient la longueur exacte des ways, et le
- * parcouru la part qu'en dit ce pourcentage — la règle tranchée le 20/10
- * pour un itinéraire (#564, `longueursDeLItineraire`), étendue aux totaux.
- *
- * Avant, les deux valaient « échantillons × pas », et chaque way porte un
- * échantillon de plus que sa longueur ÷ pas : 5 km en ways de 80 m
- * s'affichaient 6,3 km.
- *
- * Ce qui reste approché : le parcouru. Le pourcentage pèse chaque way par
- * ses échantillons, donc un way court un peu plus que sa longueur. Sur un
- * way de 5 km et cinquante de 80 m, le long marché en entier s'affiche
- * 4,6 km (relecture du lot). Compter par way serait juste en mètres mais
- * changerait le pourcentage : c'est une décision de calcul (§2), dans #971.
- */
-function finalizePct(stats: AggregateStats, longueurMetres: number): void {
-  stats.pct =
-    stats.totalMeters === 0 ? 0 : (stats.doneMeters / stats.totalMeters) * 100
-  stats.totalMeters = longueurMetres
-  stats.doneMeters = (stats.pct / 100) * longueurMetres
-}
-
-/**
- * La longueur exacte des ways, chacun compté une fois : au total, et par
- * réseau (un way partagé par un GR et un PR compte dans les deux, comme
- * ses échantillons).
- */
-function longueursDesWays(itineraries: Itinerary[]): {
-  total: number
-  parReseau: Map<Network, number>
-} {
-  const reseauxDuWay = new Map<number, { metres: number; reseaux: Set<Network> }>()
-  for (const itin of itineraries) {
-    for (const way of itin.ways) {
-      const connu = reseauxDuWay.get(way.osmWayId)
-      if (connu) connu.reseaux.add(itin.network)
-      else {
-        reseauxDuWay.set(way.osmWayId, {
-          // Un way de moins de deux points ne porte aucun échantillon.
-          metres: way.coords.length < 2 ? 0 : polylineLengthMeters(way.coords),
-          reseaux: new Set([itin.network]),
-        })
-      }
-    }
-  }
-  let total = 0
-  const parReseau = new Map<Network, number>()
-  for (const { metres, reseaux } of reseauxDuWay.values()) {
-    total += metres
-    for (const r of reseaux) parReseau.set(r, (parReseau.get(r) ?? 0) + metres)
-  }
-  return { total, parReseau }
+function finalizePct(stats: AggregateStats): void {
+  stats.pct = partFaite(stats.doneMeters, stats.totalMeters)
 }
 
 /**
  * Agrège les échantillons matés en résultats : par itinéraire, globaux
  * (way partagé compté une fois) et par réseau.
+ *
+ * En mètres de chemin, pas en nombre d'échantillons (#971, `metresDe`) :
+ * chaque chemin pèse sa longueur, et le total est la somme des chemins,
+ * celle que la carte, la liste et la fiche annoncent déjà (#966).
  */
 function computeCompletion(
   samples: Sample[],
@@ -673,29 +627,29 @@ function computeCompletion(
   }
 
   for (const sample of samples) {
-    global.totalMeters += stepMeters
-    if (sample.done) global.doneMeters += stepMeters
+    const metres = metresDe(sample, stepMeters)
+    global.totalMeters += metres
+    if (sample.done) global.doneMeters += metres
 
     const seenNetworks = new Set<Network>()
     for (const itineraryId of sample.itineraryIds) {
       const counts = perItinerary.get(itineraryId)
       if (counts) {
-        counts.total += 1
-        if (sample.done) counts.done += 1
+        counts.total += metres
+        if (sample.done) counts.done += metres
       }
       const network = networkOf.get(itineraryId)
       if (network && !seenNetworks.has(network)) {
         seenNetworks.add(network)
-        byNetwork[network].totalMeters += stepMeters
-        if (sample.done) byNetwork[network].doneMeters += stepMeters
+        byNetwork[network].totalMeters += metres
+        if (sample.done) byNetwork[network].doneMeters += metres
       }
     }
   }
 
-  const longueurs = longueursDesWays(itineraries)
-  finalizePct(global, longueurs.total)
+  finalizePct(global)
   for (const network of Object.keys(byNetwork) as Network[]) {
-    finalizePct(byNetwork[network], longueurs.parReseau.get(network) ?? 0)
+    finalizePct(byNetwork[network])
   }
 
   const results: CompletionResult[] = itineraries.map((itin) => {
@@ -705,9 +659,9 @@ function computeCompletion(
     }
     return {
       itineraryId: itin.osmRelationId,
-      doneMeters: counts.done * stepMeters,
-      totalMeters: counts.total * stepMeters,
-      pct: counts.total === 0 ? 0 : (counts.done / counts.total) * 100,
+      doneMeters: counts.done,
+      totalMeters: counts.total,
+      pct: partFaite(counts.done, counts.total),
       computedAt,
     }
   })

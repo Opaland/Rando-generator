@@ -89,38 +89,41 @@ export function History() {
           <p className={styles.legende} data-testid="history-chart-legende">
             Distance par mois{echelle === null ? '' : ` · ${echelle}`}
           </p>
-          <svg
-            viewBox={`0 0 ${buckets.length * 10} ${CHART_HEIGHT}`}
-            preserveAspectRatio="none"
-            className={styles.svg}
-            role="img"
-            aria-label={`Distance par mois — ${resume || 'aucune sortie datée'}`}
-          >
-            {buckets.map((bucket, index) => {
-              const hauteur =
-                (bucket.distanceMeters / maxDistance) * (CHART_HEIGHT - 4)
-              return (
-                <rect
-                  key={bucket.month}
-                  x={index * 10 + 1.5}
-                  y={CHART_HEIGHT - hauteur}
-                  width={7}
-                  height={Math.max(hauteur, bucket.count > 0 ? 2 : 0)}
-                  className={styles.bar}
-                />
-              )
-            })}
-          </svg>
-          <p className={styles.axis}>
-            <span>{monthLabel((buckets[0] as { month: string }).month)}</span>
-            {buckets.length > 1 && (
-              <span>
-                {monthLabel(
-                  (buckets[buckets.length - 1] as { month: string }).month,
-                )}
-              </span>
-            )}
-          </p>
+          {/* Un seul mois ne se compare à rien : la légende suffit (#1022). */}
+          {buckets.length > 1 && (
+            <>
+              <svg
+                viewBox={`0 0 ${buckets.length * 10} ${CHART_HEIGHT}`}
+                preserveAspectRatio="none"
+                className={styles.svg}
+                role="img"
+                aria-label={`Distance par mois — ${resume || 'aucune sortie datée'}`}
+              >
+                {buckets.map((bucket, index) => {
+                  const hauteur =
+                    (bucket.distanceMeters / maxDistance) * (CHART_HEIGHT - 4)
+                  return (
+                    <rect
+                      key={bucket.month}
+                      x={index * 10 + 1.5}
+                      y={CHART_HEIGHT - hauteur}
+                      width={7}
+                      height={Math.max(hauteur, bucket.count > 0 ? 2 : 0)}
+                      className={styles.bar}
+                    />
+                  )
+                })}
+              </svg>
+              <p className={styles.axis}>
+                <span>{monthLabel((buckets[0] as { month: string }).month)}</span>
+                <span>
+                  {monthLabel(
+                    (buckets[buckets.length - 1] as { month: string }).month,
+                  )}
+                </span>
+              </p>
+            </>
+          )}
         </div>
       )}
 

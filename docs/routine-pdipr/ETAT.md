@@ -124,3 +124,5 @@ Une ligne par passage : `AAAA-MM-JJ — zone — tentative n — résultat — P
 - 2026-12-28 — herault — tentative 1 — circuits du Département (LO 2.0), valeurs de chaque champ lues ; escalade et via ferrata écartées ; zone créée.
 - 2026-12-28 — indre-et-loire — tentative 1 — chemins inscrits (LO 2.0), valeurs de chaque champ lues ; 5 tronçons écartés ; zone créée ; l'export Hub était périmé, les pages du serveur sont lues.
 - 2026-12-28 — maine-et-loire — tentative 1 — tronçons du Département (LO 2.0), valeurs de chaque champ lues ; 14 non inscrits écartés ; zone créée.
+- 2026-12-26/27 — pas-de-calais — tentative 1 — shapefile Lambert-93 de la copie Madada (LO 1.0), 7 144 lignes, recoupées par un calcul IGN à part ; zone créée (Hauts-de-France, relation 7394) ; question #960.
+- 2026-12-26 (nuit) — pas-de-calais — porte verte ; relecture adverse : le champ `OBSERVATIO`, non lu, signale 981 tronçons (425 km, 13 %) anciens, supprimés, refusés, défavorables ou à créer, et le réseau est désormais compté à part (#917) — la PR #961 n'est pas fusionnée, attend Cédric (#960). `parcours` reporté à la version retenue.

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
   detoursParItineraire,
-  type DetoursPoi,
 } from '../../src/core/poisDeZone.ts'
 import type { Itinerary, LonLat, PointOfInterest } from '../../src/core/types.ts'
 
@@ -85,7 +84,7 @@ describe('performance — une zone entière, pas une fiche', () => {
       ),
     )
     const debut = performance.now()
-    const resultats: DetoursPoi[] = detoursParItineraire(itineraires, pois)
+    const resultats = detoursParItineraire(itineraires, pois)
     const duree = performance.now() - debut
     expect(resultats).toHaveLength(200)
     expect(duree, `attribution en ${duree.toFixed(0)} ms`).toBeLessThan(1_000)

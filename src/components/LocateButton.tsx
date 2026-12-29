@@ -40,7 +40,7 @@ export function LocateButton({ avant = null }: { avant?: ReactNode } = {}) {
       )}
       <button
         type="button"
-        className={geoWatching ? styles.buttonActive : styles.button}
+        className={`btn-carte ${styles.bouton}`}
         aria-pressed={geoWatching}
         data-testid="locate-toggle"
         title={

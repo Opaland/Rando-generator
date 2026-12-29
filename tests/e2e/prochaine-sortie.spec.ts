@@ -41,7 +41,7 @@ test('la prochaine sortie propose le plus long tronçon restant', async ({
     mimeType: 'application/gpx+xml',
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   await expect(proposition).not.toContainText('GR 7')
   await expect(proposition).toContainText('Sentier des Crêtes')
 })

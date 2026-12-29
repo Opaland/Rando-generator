@@ -26,12 +26,37 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.0.0
 
+### Moteur
+
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : Pas-de-Calais, sans ceux qu’il signale anciens, refusés, supprimés ou à créer (#960).
+
+#### Bugs corrigés
+
+- Les pourcentages et les kilomètres parcourus pèsent chaque chemin à sa longueur : ils bougent tous une fois, surtout sur les boucles de moins de 5 km, et un itinéraire peut gagner ou perdre son « bouclé » (#971).
+
 ### Applicatif
+
+#### Nouveautés — features
+
+- Tableau de bord : un message prévient, une fois, que les pourcentages ont changé de calcul (#1089).
+
+#### Bugs corrigés
+
+- Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
+- Sauvegarde : déposée parmi ses sorties, elle est restaurée au lieu d’être refusée (#1004).
+- Hors ligne : un « Emporter » incomplet se relance et ne redemande que ce qui manque ; un appareil plein est annoncé (#1008).
+- Exemple : au téléphone, le bandeau « Démonstration » ne cache plus le chiffre principal (#1025).
+- Mes sorties : à un seul mois, plus de barre pleine largeur qui ne compare rien (#1022).
+- Carte : « Ma position » et « Guide de démarrage » ont le même dessin (#729).
+- Couleurs : le rouge ne désigne plus que le balisage et les dangers ; le témoin d’enregistrement se lit en thème sombre (#732).
 
 #### Nouveautés — technical enablers
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
 - Outillage de construction mis à jour : Vite 8.4.6 (#1068).
+- Dépendances de développement mises à jour contre des alertes de sécurité, dont ESLint 10.17.
 
 ## 1.0.0 — 28/12
 
