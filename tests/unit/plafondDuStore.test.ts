@@ -81,7 +81,8 @@ const PLAFONDS: Record<string, number> = {
   // +1 le 27/12 (#774) : `zoneDemandee`, l'état que la carte lit.
   // +2 le 28/12 (#1004) : l'import et le branchement de `restaurerEtDire`.
   // +7 le 29/12 (#1089) : la reprise d'un réglage de plus, `annonceCalculLue`.
-  'appStore.ts': 1_120,
+  // +1 le 29/12 (#1012) : le rattrapage du démarrage prévient la sortie rangée.
+  'appStore.ts': 1_121,
   /*
     Descendu de 540 à 530 le 01/09, quand la recherche de lieu est sortie
     (#454) : 510 lignes après. Un plafond qu'on ne redescend pas après un
@@ -195,7 +196,9 @@ const PLAFONDS: Record<string, number> = {
   'sauvegardeDeposee.ts': 75,
   'trancheImport.ts': 480,
   'baseProtegee.ts': 45,
-  'enregistrementSlice.ts': 340,
+  // Relevé de 340 à 350 le 29/12 (#1012) : la trace que le disque a refusée se
+  // retient ici, entre deux tâches de la file ; ce qu'on en dit vit à côté.
+  'enregistrementSlice.ts': 350,
   // Sorties de la tranche ci-dessus le 27/12 (#1000), qui touchait son plafond.
   'fileDEcriture.ts': 65,
   'sortieInterrompue.ts': 110,

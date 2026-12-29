@@ -26,6 +26,14 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.1.0
 
+### Applicatif
+
+#### Bugs corrigés
+
+- Sortie : si celle d’avant ne peut pas être relue, Sentiers le dit au lieu de l’effacer sans un mot (#1012).
+- Sortie : l’avis « pas enregistrée » disparaît quand elle a fini par l’être (#1012).
+- Hors ligne : une mise à jour incomplète n’abîme plus la version déjà installée (#1012).
+
 ## 1.1.0 — 29/12
 
 ### Moteur

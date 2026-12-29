@@ -14,7 +14,7 @@ import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../co
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import { creerFileDEcriture } from './fileDEcriture.ts'
-import { direNonRangee, rangerApresCoup, rangerLInterrompue, resteAExporter } from './sortieInterrompue.ts'
+import { direNonRangee, idDeSortie, rangerApresCoup, rangerLInterrompue, resteAExporter, retirerLAvis } from './sortieInterrompue.ts'
 import { creerTampon } from './tamponDeSortie.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
 
@@ -45,7 +45,7 @@ export interface EtatSortie {
   sortieReprise: boolean
   sortieErreur: string | null
   /** Ce qu'est devenue la sortie d'avant, retrouvée trop tard (#1000). */
-  sortieInterrompue: 'rangee' | 'non-ecrite' | null
+  sortieInterrompue: 'rangee' | 'non-ecrite' | 'illisible' | null
   /** Le disque refuse la sortie en cours, qui n'est plus qu'en mémoire (#1003). */
   disqueRefuse: boolean
 }
@@ -101,6 +101,8 @@ export interface TrancheSortie {
   attendreLeTampon: () => void
   /** Retrouve une sortie que personne n'a terminée ; `null` sans stockage. */
   reprendreAuDemarrage: (base: SentiersDb | null) => Promise<void>
+  /** Le démarrage a fini par écrire cette trace, refusée plus tôt (#1012). */
+  traceRattrapee: (idTrace: string) => void
   /** Attend que les écritures en attente soient allées au disque. */
   ecrituresTerminees: () => Promise<void>
 }
@@ -115,6 +117,8 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
   const { enfiler } = file
   /** Une sortie a démarré pendant que les écritures étaient retenues. */
   let demarreeAvantLecture = false
+  /** La trace que le disque a refusée pendant le démarrage (#1012). */
+  let nonEcrite: string | null = null
 
   const tampon = creerTampon({
     base: ports.base,
@@ -200,7 +204,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         maintenant(),
       )
       ports.veille.arreter('sortie')
-      const trace = versTrace(fini, `sortie-${String(fini.demarreA ?? 0)}`)
+      const trace = versTrace(fini, idDeSortie(fini))
       ports.poser({
         enregistrement: enregistreurVide(),
         sortieReprise: false,
@@ -222,6 +226,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         if (avantLecture) {
           void enfiler(async () => {
             if (await rangerApresCoup(trace, ports)) tampon.contient(0, null)
+            else nonEcrite = trace.id
           })
         } else if (ports.base()) {
           // Une promesse de reprise se vérifie avant de s'écrire (#1003).
@@ -298,16 +303,18 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
      * compte. L'interrompue n'est pas jetée pour autant : elle est rangée.
      */
     async reprendreAuDemarrage(base) {
+      let attendue = false
       try {
         const tete = await base?.lireEntete()
         if (!base || !tete) return
+        attendue = tete.demarreA !== null
         const repris = reprendreApresInterruption(
           tete,
           await base.lirePointsEnregistres(),
         )
         if (!repris) return
         if (demarreeAvantLecture) {
-          await rangerLInterrompue(repris, ports, maintenant())
+          nonEcrite = await rangerLInterrompue(repris, ports, maintenant())
           return
         }
         if (ports.lire().enregistrement.etat !== 'repos') return
@@ -318,10 +325,22 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         await tampon.ecrireEntete(repris)
       } catch {
         // Un tampon illisible ne doit pas empêcher l'application d'ouvrir.
+        // La sortie démarrée entre-temps va l'effacer : cela se dit (#1012).
+        if (attendue && demarreeAvantLecture) {
+          ports.poser({ sortieInterrompue: 'illisible' })
+        }
       } finally {
         file.relacher()
         demarreeAvantLecture = false
       }
+    },
+
+    traceRattrapee(idTrace) {
+      if (idTrace !== nonEcrite) return
+      nonEcrite = null
+      retirerLAvis(ports)
+      // Elle est rangée : la reproposer au prochain lancement la doublerait.
+      void tampon.vider(auRepos)
     },
 
     ecrituresTerminees: file.terminees,

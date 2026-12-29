@@ -19,6 +19,14 @@ export function AvisDInterruption() {
       </p>
     )
   }
+  if (issue === 'illisible') {
+    return (
+      <p className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-interrompue">
+        Une sortie précédente avait été interrompue et n’a pas pu être relue :
+        elle est perdue. Celle-ci s’enregistre normalement.
+      </p>
+    )
+  }
   return (
     <p className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-interrompue">
       Votre sortie précédente n’a pas pu être enregistrée sur l’appareil.

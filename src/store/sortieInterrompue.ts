@@ -21,6 +21,22 @@ export const MESSAGE_SORTIE_SANS_COPIE =
   'indisponible). Elle disparaîtra, au moins en partie, à la fermeture de ' +
   'Sentiers : exportez-la en GPX, dans « Mes traces », avant de fermer.'
 
+/** L'identifiant de la trace d'une sortie : le même à chaque rangement. */
+export function idDeSortie(e: Enregistrement): string {
+  return `sortie-${String(e.demarreA ?? 0)}`
+}
+
+/** La sortie a fini par s'écrire : le conseil de l'exporter est faux (#1012). */
+export function retirerLAvis(ports: PortsSortie): void {
+  const { sortieErreur, sortieInterrompue } = ports.lire()
+  const perimee =
+    sortieErreur === MESSAGE_SORTIE_NON_RANGEE || sortieErreur === MESSAGE_SORTIE_SANS_COPIE
+  ports.poser({
+    ...(perimee && { sortieErreur: null }),
+    ...(sortieInterrompue === 'non-ecrite' && { sortieInterrompue: 'rangee' }),
+  })
+}
+
 /** À part quand une autre est en cours : ses alertes à elle l'effaceraient. */
 export function direNonRangee(gardee: boolean, ports: PortsSortie): void {
   if (ports.lire().enregistrement.etat !== 'repos') {
@@ -47,20 +63,19 @@ export function resteAExporter(e: EtatSortie): 'non-ecrite' | null {
 /**
  * Range comme une trace la sortie interrompue, quand une autre a démarré
  * avant qu'on l'ait relue (#1000). L'effacement demandé par `demarrerSortie`
- * attend derrière : c'est ici qu'elle se sauve, ou jamais.
+ * attend derrière : c'est ici qu'elle se sauve, ou jamais. Rend l'identifiant
+ * de la trace que le disque a refusée, ou `null`.
  */
 export async function rangerLInterrompue(
   repris: Enregistrement,
   ports: PortsSortie,
   instant: number,
-): Promise<void> {
-  const trace = versTrace(
-    terminer(repris, instant),
-    `sortie-${String(repris.demarreA ?? 0)}`,
-  )
-  if (!trace) return
+): Promise<string | null> {
+  const trace = versTrace(terminer(repris, instant), idDeSortie(repris))
+  if (!trace) return null
   const ecrite = await ports.rangerTrace(trace)
   ports.poser({ sortieInterrompue: ecrite ? 'rangee' : 'non-ecrite' })
+  return ecrite ? null : trace.id
 }
 
 /**

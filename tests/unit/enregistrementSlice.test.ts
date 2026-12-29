@@ -812,6 +812,50 @@ describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () =
     expect(etat.sortieInterrompue).toBe('non-ecrite')
   })
 
+  it('dit que l’ancienne n’a pas pu être relue, au lieu de l’effacer sans un mot (#1012)', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage({
+      ...base,
+      lirePointsEnregistres: () => Promise.reject(new Error('illisible (test)')),
+    })
+    expect(etat.sortieInterrompue).toBe('illisible')
+    expect(etat.enregistrement.etat).toBe('enregistrement')
+  })
+
+  it('retire l’avis quand le rattrapage du démarrage a fini par l’écrire (#1012)', async () => {
+    const apres = await rouvrir()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(base)
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+    apres.traceRattrapee('une-autre')
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+    apres.traceRattrapee(rangees[0]?.id ?? '')
+    expect(etat.sortieInterrompue).toBe('rangee')
+  })
+
+  it('retire aussi l’alerte d’une sortie finie avant l’ouverture, et son tampon (#1012)', async () => {
+    const saine = base
+    base = { ...base, saveTrack: () => Promise.reject(new Error('quota dépassé (test)')) }
+    const apres = creerTrancheSortie(ports())
+    apres.attendreLeTampon()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 1; i < 4; i++) apres.surPosition(position(i))
+    await apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect(etat.sortieErreur).not.toBeNull()
+    expect(await saine.lireEntete()).toBeDefined()
+
+    apres.traceRattrapee(rangees[0]?.id ?? '')
+    await apres.ecrituresTerminees()
+    expect(etat.sortieErreur).toBeNull()
+    // Sinon la même sortie serait rangée, puis reproposée au lancement suivant.
+    expect(await saine.lireEntete()).toBeUndefined()
+  })
+
   it('n’attend pas pour toujours quand il n’y a pas de base', async () => {
     const apres = await rouvrir()
     apres.actions.demarrerSortie()
