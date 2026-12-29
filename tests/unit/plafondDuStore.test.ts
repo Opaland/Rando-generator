@@ -82,7 +82,13 @@ const PLAFONDS: Record<string, number> = {
   // +2 le 28/12 (#1004) : l'import et le branchement de `restaurerEtDire`.
   // +7 le 29/12 (#1089) : la reprise d'un réglage de plus, `annonceCalculLue`.
   // +1 le 29/12 (#1012) : le rattrapage du démarrage prévient la sortie rangée.
-  'appStore.ts': 1_121,
+  // Redescendu de 1 121 à 1 095 le 29/12 (#963) : la lecture de la base au
+  // démarrage est sortie dans `baseEtMemoire.ts`. 1 073 lignes après.
+  'appStore.ts': 1_095,
+  // 170 lignes, un tiers en commentaire : la base et la mémoire remises
+  // d'accord, au démarrage et après un refus d'écriture (#963, #989). La
+  // place d'une garde, pas d'une tranche.
+  'baseEtMemoire.ts': 185,
   /*
     Descendu de 540 à 530 le 01/09, quand la recherche de lieu est sortie
     (#454) : 510 lignes après. Un plafond qu'on ne redescend pas après un
@@ -190,19 +196,28 @@ const PLAFONDS: Record<string, number> = {
   // d'après ses écritures, et non plus sur celui d'avant (242 → 266). La
   // règle elle-même, `ajouterLesNeufs`, est sortie dans `core/backup.ts` ;
   // ce qui reste ici est son appel sur les trois listes, et son pourquoi.
-  'trancheSauvegarde.ts': 270,
+  // Relevé de 270 à 290 le 29/12 (#989) : deux fichiers déposés d'affilée se
+  // restaurent l'un après l'autre. L'ordre se tient là où l'action commence ;
+  // le rattrapage de la base, lui, vit dans `baseEtMemoire.ts`.
+  'trancheSauvegarde.ts': 290,
   // Sorti de trancheSauvegarde le 20/10 (#559, point 5) : ce que la base a
   // reçu d'une restauration interrompue. Le correctif portait la tranche à
   // 301 lignes pour un plafond de 270. Relevé de 90 à 110 le même jour :
   // la revue a montré que les déclarations n'y étaient pas suivies une à
   // une (96 lignes après), et c'est le même mécanisme, pas un autre.
-  'ecrireLaRestauration.ts': 110,
-  'trancheDemonstration.ts': 230,
+  // +5 le 29/12 (#963) : le compte rendu dit ce que la base a rattrapé.
+  'ecrireLaRestauration.ts': 115,
+  // Relevé de 230 à 265 le 29/12 (#887, #963) : l'exemple s'arrête sans
+  // emporter ce que la personne vient d'ajouter, ni ce que la base n'a pas su
+  // écrire. C'est l'entrée et la sortie de l'exemple, pas un autre sujet.
+  'trancheDemonstration.ts': 265,
   'reseauxVisibles.ts': 100,
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
   'sauvegardeDeposee.ts': 75,
-  'trancheImport.ts': 480,
+  // Relevé de 480 à 495 le 29/12 (#963) : un itinéraire importé reste à
+  // l'écran quand la place manque, et l'import attend les identifiants.
+  'trancheImport.ts': 495,
   'baseProtegee.ts': 45,
   // Relevé de 340 à 360 le 29/12 (#1012) : les traces que le disque a refusées se
   // retiennent ici, entre deux tâches de la file ; ce qu'on en dit vit à côté.

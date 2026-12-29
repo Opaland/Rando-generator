@@ -21,12 +21,12 @@ const LECTURE_INCOMPLETE =
  * l'avertissement dit qu'il en manque.
  */
 export async function lireLaBase(db: SentiersDb) {
-  let incomplete = false
+  let ratees = 0
   const sinon = async <T, D>(lecture: Promise<T>, defaut: D): Promise<T | D> => {
     try {
       return await lecture
     } catch {
-      incomplete = true
+      ratees += 1
       return defaut
     }
   }
@@ -74,7 +74,7 @@ export async function lireLaBase(db: SentiersDb) {
     panneauReplie,
     annonceCalcul,
     poisEmportes,
-    avertissement: incomplete ? LECTURE_INCOMPLETE : null,
+    avertissement: ratees > 0 ? LECTURE_INCOMPLETE : null,
   }
 }
 

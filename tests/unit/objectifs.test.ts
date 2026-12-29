@@ -4,7 +4,8 @@ import {
   tronconsRestants,
   resumeObjectif,
 } from '../../src/core/objectifs.ts'
-import type { Itinerary, Sample } from '../../src/core/types.ts'
+import { buildSamples } from '../../src/core/matching.ts'
+import type { Itinerary, LonLat, Sample } from '../../src/core/types.ts'
 
 /**
  * Mode « objectif » (issue #13).
@@ -110,6 +111,34 @@ describe('tronconsRestants', () => {
       ],
     }
     expect(tronconsRestants(itin, samples, 100)).toHaveLength(2)
+  })
+
+  it('compte d’un trait un sentier que la carte découpe en plusieurs chemins', () => {
+    // Trois kilomètres en chemins de 50 m, dans le désordre et parfois à
+    // l'envers, comme OpenStreetMap les donne ; un autre bout, à l'écart.
+    const pas = 50 / 78_100 // ~50 m en longitude, à 45,4° N
+    const suite = Array.from({ length: 60 }, (_, i) => ({
+      osmWayId: 100 + i,
+      coords: [[4.5 + i * pas, 45.4], [4.5 + (i + 1) * pas, 45.4]] as LonLat[],
+    })).map((w, i) => (i % 3 === 0 ? { ...w, coords: [...w.coords].reverse() } : w))
+    const melanges = [...suite.filter((_, i) => i % 2 === 1), ...suite.filter((_, i) => i % 2 === 0)]
+    const ecart = { osmWayId: 900, coords: [[4.9, 45.4], [4.9 + pas, 45.4]] as LonLat[] }
+    const itin: Itinerary = { ...GR7, ways: [ecart, ...melanges] }
+    const samples = buildSamples([itin], 100)
+
+    const troncons = tronconsRestants(itin, samples)
+
+    expect(troncons).toHaveLength(2)
+    expect(troncons[0]?.meters).toBeGreaterThan(2_950)
+    expect(troncons[0]?.meters).toBeLessThan(3_050)
+    // On s'y rend par un bout, pas par le milieu.
+    const bouts = [troncons[0]?.start[0] ?? 0, troncons[0]?.end[0] ?? 0].sort()
+    expect(bouts[0]).toBeCloseTo(4.5, 2)
+    expect(bouts[1]).toBeCloseTo(4.5 + 60 * pas, 2)
+
+    // Un chemin parcouru au milieu coupe la suite en deux.
+    const coupes = samples.map((s) => ({ ...s, done: s.wayId === 130 }))
+    expect(tronconsRestants(itin, coupes)).toHaveLength(3)
   })
 
   it('ignore les échantillons des autres itinéraires', () => {
