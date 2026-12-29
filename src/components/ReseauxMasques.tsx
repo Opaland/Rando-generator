@@ -24,7 +24,7 @@ export function ReseauxMasques({
   return (
     <button
       type="button"
-      className={styles.masques}
+      className={`btn-link ${styles.masques}`}
       data-testid="carte-masques"
       onClick={() => {
         // La ligne part avec le geste : le focus va à la carte, où les

@@ -140,19 +140,17 @@
 }
 
 /*
-  « 3 GR masqués — afficher » (#759). La hauteur est le jeton commun, pas un
-  nombre : 44 px au doigt, et l'interligne seul ferait 17 px au curseur.
-  Toute la ligne se touche, le souligné ne porte que l'action.
+  « 3 GR masqués — afficher » (#759) : le lien d'action du socle, avec la
+  hauteur du jeton commun — 44 px au doigt, et la légende ne grossit pas au
+  curseur. Toute la ligne se touche, le souligné ne porte que l'action.
 */
-.masques {
+.legend .masques {
   min-height: var(--cible-mini);
   padding: 0;
-  border: none;
-  background: none;
-  color: var(--encre);
-  font: inherit;
+  justify-content: flex-start;
   text-align: left;
-  cursor: pointer;
+  text-decoration: none;
+  white-space: pre-wrap;
 }
 
 .afficher {

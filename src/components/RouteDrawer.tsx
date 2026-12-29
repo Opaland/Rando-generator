@@ -61,7 +61,6 @@ export function RouteDrawer() {
         Posez des étapes sur la carte : le tracé suit les chemins affichés
         entre elles.
       </p>
-      <AideClavierDuTrace />
 
       {/* Annoncé : au clavier, le focus est sur la carte quand il change (#758). */}
       <p className={styles.stats} role="status" data-testid="route-drawer-stats">
@@ -160,6 +159,9 @@ export function RouteDrawer() {
         L’itinéraire est ajouté à « Mes itinéraires » et sa progression est
         calculée comme pour un GR.
       </p>
+      {/* En dernier : plus haut, elle poussait « Enregistrer » hors du panneau
+          en gros texte (#570, 3). */}
+      <AideClavierDuTrace />
     </aside>
   )
 }
