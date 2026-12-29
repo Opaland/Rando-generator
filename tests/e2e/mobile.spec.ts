@@ -216,28 +216,14 @@ test('rien ne descend sous 13 px sur un écran de téléphone', async ({
   const textes: {
     px: number
     texte: string
-    badge: boolean
-    attribution: boolean
   }[] = []
   await surChaqueOnglet(page, async () => {
     textes.push(...(await releverTailles(page)))
   })
 
-  // Deux exceptions assumées, et pas une de plus :
-  //  — les badges de réseau (GR, GRP, PR, Boucle) : deux ou trois capitales
-  //    grasses sur fond plein, contraintes en largeur dans les listes ;
-  //  — l'attribution MapLibre, phrase dense qu'on consulte une fois et qui
-  //    occuperait le quart de la carte à 14 px.
-  //
-  // L'attribution se reconnaît à l'endroit où elle est peinte — le contrôle
-  // de MapLibre —, plus à la liste des producteurs qu'elle nomme. Cette
-  // liste était écrite ici à la main, recopie de `src/lib/attribution.ts`
-  // (§4ter) : le 18/10, créditer le Département de l'Isère (#87) l'a fait
-  // échouer, comme le ferait chaque source à venir.
-  expect(textes.filter((t) => t.px < 13 && !t.attribution)).toEqual([])
-  expect(
-    textes.filter((t) => t.px < 14 && !t.badge && !t.attribution),
-  ).toEqual([])
+  // Plus d'exception depuis #1097 : le plus petit palier vaut 14 px, crédit
+  // de la carte et noms de réseau compris.
+  expect(textes.filter((t) => t.px < 14)).toEqual([])
 })
 
 /** Relève la taille de chaque élément qui porte lui-même du texte. */
@@ -246,8 +232,6 @@ async function releverTailles(page: import('@playwright/test').Page) {
     const releve: {
       px: number
       texte: string
-      badge: boolean
-      attribution: boolean
     }[] = []
     for (const el of document.querySelectorAll('body *')) {
       const propre = el.textContent.trim()
@@ -263,8 +247,6 @@ async function releverTailles(page: import('@playwright/test').Page) {
       releve.push({
         px: Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10,
         texte: propre.slice(0, 40),
-        badge: /_badge_/.test(el.className),
-        attribution: el.closest('.maplibregl-ctrl-attrib') !== null,
       })
     }
     return releve

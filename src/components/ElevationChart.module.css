@@ -61,7 +61,7 @@
 
 .readout {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
   min-height: 1.1em;
@@ -86,7 +86,7 @@
   padding: 0;
   display: grid;
   gap: var(--espace-1);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -166,7 +166,7 @@
   border-radius: var(--rayon-sm);
   background: var(--papier);
   color: inherit;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   cursor: pointer;
 }
 
@@ -180,14 +180,14 @@
 }
 
 .etendue {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
 }
 
 .couverture {
   margin: var(--espace-3) 0 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -245,7 +245,7 @@
 .resolution {
   margin: var(--espace-3) 0 0;
   color: var(--encre-douce);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   line-height: 1.4;
 }
 

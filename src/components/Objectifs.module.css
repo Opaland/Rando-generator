@@ -5,7 +5,7 @@
 
 .hint {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   line-height: 1.45;
 }
@@ -57,7 +57,7 @@
   border-radius: var(--rayon-sm);
   background: transparent;
   color: var(--encre-douce);
-  font-size: var(--texte-titre-fort);
+  font-size: var(--texte-titre-2);
   line-height: 1;
   cursor: pointer;
 }
@@ -68,13 +68,13 @@
 
 .chiffres {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   font-variant-numeric: tabular-nums;
 }
 
 .fini {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -95,7 +95,7 @@
   border-radius: var(--rayon-sm);
   background: var(--papier);
   font: inherit;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   font-variant-numeric: tabular-nums;
   color: inherit;
   cursor: pointer;

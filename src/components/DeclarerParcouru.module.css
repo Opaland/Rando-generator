@@ -6,7 +6,7 @@
 
 .aide {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -16,7 +16,7 @@
 }
 
 .champ {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 

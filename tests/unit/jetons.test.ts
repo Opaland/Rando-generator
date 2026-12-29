@@ -74,7 +74,8 @@ describe('les jetons du design system', () => {
     for (const { nom, css } of feuilles) {
       for (const m of css.matchAll(/font-size:\s*([^;]+);/g)) {
         const valeur = (m[1] as string).trim()
-        if (valeur.startsWith('var(--')) continue
+        // `min(var(--…), …)` plafonne un palier, il n'en invente pas un.
+        if (/^(min\()?var\(--texte-/.test(valeur)) continue
         // `inherit` et les tailles relatives suivent l'échelle au lieu de la
         // contourner : elles ne sont pas une dérive.
         //
@@ -97,5 +98,29 @@ describe('les jetons du design system', () => {
       }
     }
     expect(enDur).toEqual([])
+  })
+
+  /*
+    Dix paliers sont nés d'un fichier à l'autre, sans que personne l'ait
+    décidé (#1097). Un sixième palier demande de changer cette ligne, donc
+    de dire pourquoi ; une seconde pile de polices aussi.
+  */
+  it('cinq tailles de texte et une pile de polices, pas une de plus', () => {
+    const tailles = [...definis].filter((j) => j.startsWith('--texte-') && j !== '--texte-sur-couleur')
+    expect(tailles.sort()).toEqual([
+      '--texte-courant',
+      '--texte-heros',
+      '--texte-mention',
+      '--texte-titre-1',
+      '--texte-titre-2',
+    ])
+    expect([...definis].filter((j) => j.startsWith('--font-'))).toEqual(['--font-sans'])
+    const autres = [...feuilles, { nom: 'index.css', css: indexCss }].flatMap(({ nom, css }) =>
+      [...css.matchAll(/font-family:\s*([^;]+);/g)]
+        .map((m) => (m[1] as string).trim())
+        .filter((v) => v !== 'var(--font-sans)' && v !== 'inherit')
+        .map((v) => `${nom} → ${v}`),
+    )
+    expect(autres).toEqual([])
   })
 })

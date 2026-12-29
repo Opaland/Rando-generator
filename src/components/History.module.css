@@ -17,7 +17,7 @@
   margin: 0;
   /* Même famille que les mois sous l'histogramme : c'est la même fonction —
      dire ce qu'on regarde — et deux tailles diraient qu'il y en a deux. */
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -38,12 +38,12 @@
   justify-content: space-between;
   /* Les mois sous l'histogramme sont du texte qu'on lit, pas une étiquette
      contrainte en largeur : ils suivent le plancher commun. */
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .hint {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }

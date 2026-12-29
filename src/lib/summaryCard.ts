@@ -11,8 +11,8 @@ const CARD_HEIGHT = 630
 const FOND = PAPIER
 const GRIS = GRIS_VERT
 
-const DISPLAY = "'Avenir Next', 'Futura', 'Trebuchet MS', system-ui, sans-serif"
-const SANS = "system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+// La pile de `--font-sans`, recopiée : le canevas ne lit pas les jetons.
+const SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
 
 /** « 2024 » plutôt que « 2024–2024 » : répéter l'année ne dit rien de plus. */
 function anneesTexte(period: { from: string; to: string }): string {
@@ -52,7 +52,7 @@ export function drawSummaryCard(
   ctx.fillText('SENTIERS', 64, 92)
 
   ctx.fillStyle = ENCRE
-  ctx.font = `700 150px ${DISPLAY}`
+  ctx.font = `700 150px ${SANS}`
   ctx.fillText(formatPct(summary.pct), 60, 250)
 
   ctx.fillStyle = GRIS

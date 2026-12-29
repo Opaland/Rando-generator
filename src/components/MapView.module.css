@@ -13,7 +13,7 @@
 .map :global(.maplibregl-ctrl-attrib) {
   /* En rem : l'attribution doit grossir avec le reste quand on a du mal à
      lire, sans quoi le seul texte de la carte reste illisible. */
-  font-size: var(--texte-micro);
+  font-size: var(--texte-mention);
   background: rgba(var(--papier-rvb), 0.85);
 }
 

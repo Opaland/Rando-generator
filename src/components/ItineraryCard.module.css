@@ -102,21 +102,20 @@
 
 .sub {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .pct {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--texte-chiffre-s);
+  font-size: var(--texte-titre-1);
   font-weight: 700;
   line-height: 1;
 }
 
 .detail {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -127,14 +126,14 @@
   padding: 0;
   min-height: 44px;
   color: var(--action-lisible);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   font-weight: 600;
   text-decoration: underline;
 }
 
 .milestone {
   margin: var(--espace-2) 0 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
   min-height: 1.1em;

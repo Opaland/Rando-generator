@@ -194,32 +194,24 @@ premier changement de palier.
 
 ## Typographie
 
-Deux familles, aucune distante.
+Une seule pile, aucune police distante ni embarquée (#937, #1097).
 
 | Jeton | Valeur | Rôle |
 |---|---|---|
-| `--font-display` | `"Avenir Next", "Futura", "Trebuchet MS", "Segoe UI", system-ui, sans-serif` | Titres et chiffres |
-| `--font-sans` | `system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif` | Tout le reste |
+| `--font-sans` | `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | Tout le texte, titres et chiffres compris |
 
 L'application se lit dehors, en marchant, en plein soleil. **Un seul endroit**
-décide donc de chaque taille, et la relève au doigt (plancher de 14 px, sauf
-exclusions nommées) puis en gros texte (`docs/AUDIT_MOBILE.md`, constat M8).
+décide donc de chaque taille, et rien ne descend sous 14 px, le crédit de la
+carte compris (`docs/AUDIT_MOBILE.md`, constat M8). Six rangs, cinq tailles :
+le troisième rang de titre a celle de la mention, en gras.
 
 | Jeton | Valeur | Pour |
 |---|---|---|
-| `--texte-micro` | `0.6875rem` | Attribution de la carte, mentions légales |
-| `--texte-etiquette` | `0.72rem` | Badges de réseau |
-| `--texte-appui` | `0.78rem` | Mentions discrètes, légende |
-| `--texte-mention` | `0.82rem` | Précisions sous un chiffre |
-| `--texte-secondaire` | `0.85rem` | Second niveau de lecture, `titre-3` |
-| `--texte-courant` | `0.9rem` | Le plus employé : listes, aides, boutons |
-| `--texte-corps` | `0.9375rem` | Corps de page |
-| `--texte-titre` | `1rem` | Ligne de titre courte |
-| `--texte-titre-fort` | `1.15rem` | `titre-2` |
-| `--texte-vedette` | `1.35rem` | `titre-1` |
-| `--texte-chiffre-s` | `2rem` | Chiffre secondaire du bilan, chiffre de la fiche résumé |
-| `--texte-chiffre-m` | `2.2rem` | Chiffre de la fiche détaillée |
-| `--texte-chiffre-l` | `2.6rem` | Chiffre principal du bilan |
+| `--texte-mention` | `0.875rem` | Précisions, étiquettes, crédit, `titre-3` ; rejoint le corps en gros texte |
+| `--texte-courant` | `1rem` | Corps, listes, aides, boutons |
+| `--texte-titre-2` | `1.125rem` | `titre-2` |
+| `--texte-titre-1` | `1.5rem` | `titre-1`, et le pourcentage d’une fiche |
+| `--texte-heros` | `3.5rem` | Le grand chiffre du bilan, plafonné à la largeur du cartouche |
 
 ### Titres
 

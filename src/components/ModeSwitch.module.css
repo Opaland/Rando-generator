@@ -59,6 +59,6 @@
 
 .modeTexte {
   display: block;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }

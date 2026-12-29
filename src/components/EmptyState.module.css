@@ -110,7 +110,7 @@
 
 .privacy {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   border-top: 1px solid var(--gris-vert-clair);
   padding-top: var(--espace-4);
@@ -150,6 +150,6 @@
 
 .demoAide {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }

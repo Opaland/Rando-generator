@@ -10,14 +10,14 @@
 
 .aide {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .reprise,
 .erreur {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   padding: var(--espace-3) var(--espace-4);
   border-radius: var(--rayon-md);
 }
@@ -36,14 +36,14 @@
 }
 
 .chiffre dt {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 /* Le chiffre se lit à bout de bras, en marchant, au soleil. */
 .chiffre dd {
   margin: 0;
-  font-size: var(--texte-titre-fort);
+  font-size: var(--texte-titre-2);
   font-variant-numeric: tabular-nums;
 }
 

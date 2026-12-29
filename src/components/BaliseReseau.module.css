@@ -9,7 +9,7 @@
   align-items: center;
   gap: var(--espace-3);
   flex: none;
-  font-size: var(--texte-etiquette);
+  font-size: var(--texte-mention);
   font-weight: 700;
   line-height: 1.25;
   color: var(--encre);

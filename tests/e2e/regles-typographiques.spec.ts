@@ -20,11 +20,10 @@ import {
  * comme un défaut, et comme une phrase devenue fausse dans `core/affichage.ts`
  * — « le plancher typographique tient à 14 px en extérieur ».
  *
- * La phrase est vraie. C'est ma mesure qui était fausse : le plancher vit
- * sous `@media (pointer: coarse)`, et une fenêtre étroite pilotée à la souris
- * n'est pas un téléphone. Au doigt, il reste **quatre** textes sous 14 px, à
- * 13 px, et tous les quatre sont des exclusions **nommées et motivées** dans
- * `index.css`. En gros texte, il n'en reste aucun.
+ * La phrase était vraie. C'est ma mesure qui était fausse : le plancher
+ * vivait sous `@media (pointer: coarse)`, et une fenêtre étroite pilotée à
+ * la souris n'est pas un téléphone. Depuis #1097 le plus petit palier vaut
+ * 14 px partout : il n'y a plus d'exclusion.
  *
  * C'est exactement le piège que CLAUDE.md §1bis consigne, et que j'avais cité
  * une heure plus tôt. Il ne s'est pas refermé sur un test, mais sur une
@@ -52,35 +51,13 @@ const LARGEURS = [
 /** Le plancher, en pixels, tel que `index.css` l'écrit sous `pointer: coarse`. */
 const PLANCHER_TACTILE = 14
 
-/**
- * Ce qui a le droit de rester en dessous, et pourquoi.
- *
- * Chaque entrée reprend une exclusion **déjà écrite dans `index.css`** : la
- * sonde ne décide de rien, elle refuse seulement qu'on en ajoute une
- * cinquième sans le dire.
- */
-const SOUS_LE_PLANCHER: { selecteur: string; pourquoi: string }[] = [
-  {
-    selecteur: '[class*="badge"]',
-    pourquoi:
-      'badges de réseau : deux ou trois capitales grasses sur fond plein, ' +
-      'contraintes en largeur dans les listes, lues d’un coup d’œil',
-  },
-  {
-    selecteur: '.maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib *',
-    pourquoi:
-      'attribution de carte : dépliée, elle occupe déjà le quart d’une ' +
-      'carte de téléphone, et c’est une phrase dense qu’on consulte une fois',
-  },
-]
-
 interface TexteMesure {
   quoi: string
   px: number
 }
 
 /**
- * Toutes les tailles de texte réellement rendues, hors exclusions nommées.
+ * Toutes les tailles de texte réellement rendues.
  *
  * On lit la taille sur l'élément qui **porte le texte**, pas sur ses
  * ancêtres : un conteneur en 15 px dont l'enfant est en 11 px doit rendre 11.
@@ -90,7 +67,7 @@ async function tropPetits(
   plancher: number,
 ): Promise<TexteMesure[]> {
   return page.evaluate(
-    ({ plancher: seuil, exclusions }) => {
+    ({ plancher: seuil }) => {
       const trouves: { quoi: string; px: number }[] = []
       for (const el of Array.from(document.querySelectorAll('*'))) {
         if (!(el instanceof HTMLElement)) continue
@@ -102,9 +79,6 @@ async function tropPetits(
         if (texte.length === 0) continue
         const r = el.getBoundingClientRect()
         if (r.width === 0 || r.height === 0) continue
-        if (exclusions.some((s) => el.matches(s) || el.closest(s) !== null)) {
-          continue
-        }
         const px = Number.parseFloat(getComputedStyle(el).fontSize)
         if (px >= seuil) continue
         trouves.push({
@@ -114,7 +88,7 @@ async function tropPetits(
       }
       return trouves
     },
-    { plancher, exclusions: SOUS_LE_PLANCHER.map((e) => e.selecteur) },
+    { plancher },
   )
 }
 
@@ -203,7 +177,7 @@ test.describe('ce qui est sous le plancher a quand même un fond', () => {
             ? rem
             : rem * base
       }
-      const plusPetit = enPx('--texte-etiquette')
+      const plusPetit = enPx('--texte-mention')
       const trop: { quoi: string; px: number }[] = []
       for (const el of Array.from(document.querySelectorAll('*'))) {
         if (!(el instanceof HTMLElement)) continue
@@ -231,3 +205,29 @@ test.describe('ce qui est sous le plancher a quand même un fond', () => {
     ).toEqual([])
   })
 })
+
+/** Vu en capture le 29/12 : « Progressio / n », au passage à 16 px (#1097). */
+for (const { width, height, tactile } of [
+  { width: 390, height: 844, tactile: true },
+  { width: 1280, height: 800, tactile: false },
+]) {
+  test.describe(`onglets à ${String(width)} px`, () => {
+    test.use({ viewport: { width, height }, hasTouch: tactile })
+
+    test('chaque onglet tient sur une ligne', async ({ page }) => {
+      await mockExternalNetwork(page)
+      await page.goto('/')
+      await fermerLeGuide(page)
+      const lignes = await page.getByTestId('barre-onglets').evaluate((barre) =>
+        [...barre.querySelectorAll('button [class*="libelle"]')].map((el) => {
+          const plage = document.createRange()
+          plage.selectNodeContents(el)
+          const hauts = [...plage.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))
+          return { mot: el.textContent, lignes: new Set(hauts).size }
+        }),
+      )
+      expect(lignes.length).toBeGreaterThanOrEqual(4)
+      expect(lignes.filter((l) => l.lignes > 1)).toEqual([])
+    })
+  })
+}

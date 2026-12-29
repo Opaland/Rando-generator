@@ -99,7 +99,7 @@
 
 .sub {
   margin: var(--espace-1) 0 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   /* Le sous-titre est le seul endroit qui nomme l'itinéraire en toutes
      lettres : deux lignes lui sont laissées, au-delà on coupe plutôt que
@@ -118,15 +118,14 @@
 
 .pct {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--texte-chiffre-m);
+  font-size: var(--texte-titre-1);
   font-weight: 700;
   line-height: 1;
 }
 
 .km {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -143,19 +142,19 @@
 
 .hint {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .elevationStats {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .localMeta {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -166,13 +165,13 @@
 
 .localLink {
   justify-self: start;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--action-lisible);
 }
 
 .localSource {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -208,7 +207,7 @@
 
 .poiFacts {
   margin: 0 0 0 var(--espace-5);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -219,7 +218,7 @@
 .poiCaveat {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
 }
 
 /* La pastille de la liste, exactement le marqueur de la carte : 12 px de
@@ -236,7 +235,7 @@
 
 .poiKind {
   flex: none;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -299,7 +298,7 @@
   background: var(--blanc-carte);
   text-align: left;
   cursor: pointer;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .stage:hover {
@@ -327,7 +326,7 @@
   padding: 0;
   display: grid;
   gap: var(--espace-2);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   border-left: 3px solid var(--jaune-pr);
   padding-left: var(--espace-4);
@@ -338,14 +337,14 @@
    chiffre : quelqu'un décide de s'engager sur cette phrase. */
 .pente {
   margin: var(--espace-2) 0 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre);
 }
 
 /* L'effort qualifié (issue #156) : une appréciation, pas un chiffre. */
 .effort {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -357,7 +356,7 @@
   long, celui-ci porte ce qu'on aura devant les yeux sur l'arbre.
 */
 .balisage {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   margin: var(--espace-1) 0 0;
 }

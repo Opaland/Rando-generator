@@ -283,39 +283,23 @@
 
   /* Typographie : pas de police distante (les données ne quittent pas le
      navigateur, les requêtes de polices non plus). */
-  --font-display:
-    "Avenir Next", "Futura", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-  --font-sans: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  /* Une seule pile, titres compris (#1097) : celle des titres commençait par
+     Avenir Next, Futura et Trebuchet MS, donc un dessin par machine. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* L'échelle typographique complète. Elle existe pour qu'un seul endroit
-     décide de ces tailles : l'application se lit dehors, en marchant, en
-     plein soleil, et pas seulement à vingt centimètres dans un salon
-     (docs/AUDIT_MOBILE.md, constat M8).
+  /* L'échelle typographique complète, en un seul endroit : l'application se
+     lit dehors, en marchant, en plein soleil (docs/AUDIT_MOBILE.md, constat
+     M8).
 
-     Elle n'a pas été inventée : elle a été relevée. Quarante-six tailles
-     étaient écrites en dur dans les feuilles de composants, dont quatre
-     valeurs pour une même intention — 0,88, 0,9, 0,92 et 0,95 rem — et six
-     pour une autre — 1,1 à 1,4 rem. Personne n'avait décidé cela ; c'est
-     né d'un fichier à l'autre, comme les deux jaunes de la revue globale.
-     Les proches sont ramenées à la plus employée, ce qui déplace certaines
-     de deux centièmes de rem et n'en change aucune de plus de cinq. */
-  --texte-micro: 0.6875rem; /* attribution de la carte, mentions légales */
-  --texte-etiquette: 0.72rem; /* noms de réseau : GR, GRP, PR, Boucle */
-  --texte-appui: 0.78rem; /* mentions discrètes, légende de carte */
-  --texte-mention: 0.82rem; /* précisions sous un chiffre */
-  --texte-secondaire: 0.85rem; /* second niveau de lecture courant */
-  --texte-courant: 0.9rem; /* le plus employé : listes, aides, boutons */
-  --texte-corps: 0.9375rem; /* corps de page, égal à celui du body */
-  --texte-titre: 1rem; /* ligne de titre courte, hors des trois rangs */
-  --texte-titre-fort: 1.15rem; /* titre-2 : une section */
-  --texte-vedette: 1.35rem; /* titre-1 : le nom de ce qu'on regarde */
-
-  /* Trois tailles d'affichage pour les pourcentages de progression. Trois
-     surfaces différentes, trois hiérarchies : la fiche flottante, le
-     panneau détail, le tableau de bord. */
-  --texte-chiffre-s: 2rem;
-  --texte-chiffre-m: 2.2rem;
-  --texte-chiffre-l: 2.6rem;
+     Six rangs, cinq tailles (#1097). Il y en avait treize, dont six entre 11
+     et 15 px qu'on ne distinguait pas à l'œil. Le troisième rang de titre a
+     la taille de la mention et s'en sépare par la graisse. Rien ne descend
+     sous 14 px, le crédit de la carte compris. */
+  --texte-mention: 0.875rem; /* précisions, étiquettes, crédit, titre-3 */
+  --texte-courant: 1rem; /* corps, listes, boutons */
+  --texte-titre-2: 1.125rem; /* une section */
+  --texte-titre-1: 1.5rem; /* le nom et le pourcentage de ce qu'on regarde */
+  --texte-heros: 3.5rem; /* le grand chiffre du bilan, un par écran */
 
   /* Deux blancs, et c'est voulu : le fond de page est un papier crème
      (--blanc-papier), les surfaces posées dessus sont d'un blanc franc.
@@ -488,8 +472,8 @@ body {
      racine grandissait, le corps restait à quinze pixels, et l'interface avec
      lui (issue #173). 0,9375 rem vaut exactement 15 px sur une racine par
      défaut : l'affichage habituel ne bouge pas d'un pixel. */
-  font-size: var(--texte-corps);
-  line-height: 1.45;
+  font-size: var(--texte-courant);
+  line-height: 1.5;
   background: var(--papier);
   color: var(--encre);
 }
@@ -497,7 +481,6 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
   letter-spacing: -0.01em;
   margin: 0;
 }
@@ -521,7 +504,6 @@ h3 {
 .titre-1,
 .titre-2,
 .titre-3 {
-  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -529,15 +511,15 @@ h3 {
 }
 
 .titre-1 {
-  font-size: var(--texte-vedette);
+  font-size: var(--texte-titre-1);
 }
 
 .titre-2 {
-  font-size: var(--texte-titre-fort);
+  font-size: var(--texte-titre-2);
 }
 
 .titre-3 {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   letter-spacing: 0;
   color: var(--encre-douce);
 }
@@ -887,7 +869,7 @@ a:focus-visible,
   border: none;
   background: none;
   border-radius: var(--rayon-md);
-  font-size: var(--texte-vedette);
+  font-size: var(--texte-titre-1);
   line-height: 1;
   color: var(--encre-douce);
 }
@@ -1119,32 +1101,12 @@ details[open] > .acc-summary::after {
    doit être large ; à la souris, l'élargir ne ferait qu'étirer l'interface
    sans rien apporter. */
 @media (pointer: coarse) {
-  /* Sur un appareil tactile, l'écran est tenu à bout de bras, souvent au
-     soleil, parfois derrière des verres polarisés. Les paliers secondaires
-     remontent donc à 14 px — la taille minimale confortable en extérieur.
-     Les badges de réseau restent un cran en dessous : ce sont deux ou trois
-     capitales grasses sur fond plein, contraintes en largeur dans les
-     listes, et ils se lisent d'un coup d'œil plutôt qu'ils ne se lisent. */
-  :root {
-    --texte-etiquette: 0.8125rem; /* 13 px */
-    --texte-appui: 0.875rem; /* 14 px */
-    /* Les deux paliers se rejoignent au plancher : sur téléphone, mieux vaut
-       une hiérarchie plus plate que du texte qu'on ne lit pas. */
-    --texte-secondaire: 0.875rem; /* 14 px */
-  }
-
   /* L'attribution de MapLibre descend à 11 px dans sa feuille de style.
-     Sélecteur allongé : elle est chargée après la nôtre. On la remonte au
-     palier des badges — 13 px — sans aller jusqu'à 14 : dépliée, elle occupe
-     déjà le quart d'une carte de téléphone, et c'est une phrase dense qu'on
-     consulte une fois, pas une information qu'on relit en marchant.
-
-     Le commentaire disait « 12 px » : le palier a bougé d'un cran depuis, la
-     phrase non (§4bis). Mesuré à 13 px, et gardé par
-     `tests/e2e/regles-typographiques.spec.ts`. */
+     Sélecteur allongé : elle est chargée après la nôtre. Au plancher de
+     14 px, comme tout le reste. */
   .maplibregl-map .maplibregl-ctrl-attrib,
   .maplibregl-map .maplibregl-ctrl-attrib-inner {
-    font-size: var(--texte-etiquette);
+    font-size: var(--texte-mention);
   }
 
   .acc-summary {
@@ -1306,7 +1268,7 @@ aside :is(button, label, p, li, h2, h3, span, output) {
 }
 
 .portee {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 /* Réservé aux lecteurs d'écran : visible pour eux, absent de l'écran.
@@ -1337,11 +1299,9 @@ aside :is(button, label, p, li, h2, h3, span, output) {
 :root[data-gros-texte="oui"] {
   font-size: 125%;
 
-  /* Les trois paliers de texte secondaire montent d'autant : à 200 %, un
-     libellé à 0,72 rem redevient illisible si seul le corps grandit. */
-  --texte-etiquette: 0.85rem;
-  --texte-appui: 0.9rem;
-  --texte-secondaire: 1rem;
+  /* La mention rejoint le corps : c'est elle qui se lit le moins bien, et
+     la graisse et la teinte suffisent à la distinguer. */
+  --texte-mention: 1rem;
 
   /* Contrastes renforcés. Le gris-vert passait tout juste le seuil AA sur du
      papier blanc ; ici il ne suffit plus, puisque c'est précisément une

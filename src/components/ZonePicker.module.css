@@ -86,7 +86,7 @@
   justify-content: center;
   background: linear-gradient(rgba(var(--papier-rvb), 0), var(--papier) 75%);
   color: var(--encre-douce);
-  font-size: var(--texte-titre-fort);
+  font-size: var(--texte-titre-2);
   line-height: 1;
   pointer-events: none;
 }
@@ -166,7 +166,7 @@
 }
 
 .featuredHint {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   opacity: 0.85;
 }
 
@@ -176,7 +176,7 @@
 }
 
 .refLabel {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -223,7 +223,7 @@
    passe sous la ligne d'état, en pleine largeur. */
 .dontReload {
   flex-basis: 100%;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -264,7 +264,7 @@
   align-items: center;
   gap: var(--espace-5);
   flex-wrap: wrap;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -294,20 +294,20 @@
 }
 
 .lieuLabel {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .lieuHint {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   line-height: 1.4;
 }
 
 .lieuError {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .lieux {
@@ -342,6 +342,6 @@
 }
 
 .lieuContexte {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }

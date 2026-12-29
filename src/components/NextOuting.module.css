@@ -5,7 +5,7 @@
 
 .hint {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -48,7 +48,7 @@
 }
 
 .facts {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
 }

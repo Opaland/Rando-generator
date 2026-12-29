@@ -6,7 +6,7 @@
   border-radius: var(--rayon-sm);
   background: var(--papier);
   font: inherit;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   cursor: pointer;
 }
 
@@ -19,7 +19,7 @@
 */
 .issue {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   padding: var(--espace-3) var(--espace-4);
   border-radius: var(--rayon-md);
 }

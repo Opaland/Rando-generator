@@ -11,7 +11,7 @@
   border-radius: var(--rayon-md);
   padding: 0 var(--espace-6);
   min-height: 44px;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   font-weight: 700;
 }
 

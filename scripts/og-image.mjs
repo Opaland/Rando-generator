@@ -25,7 +25,7 @@ const page = `<!doctype html>
   body {
     width: ${LARGEUR}px; height: ${HAUTEUR}px;
     background: #1e2b23; color: #faf7f2;
-    font-family: 'Avenir Next', 'Futura', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     display: grid; grid-template-columns: 1fr 452px; align-items: center;
     gap: 72px; padding: 80px 88px;
   }
@@ -45,9 +45,9 @@ const page = `<!doctype html>
     background: #faf7f2; color: #1e2b23; border-radius: 14px;
     padding: 34px 36px; display: flex; flex-direction: column; gap: 10px;
   }
-  .carte .quoi { font-size: 22px; color: #5a6b5d; letter-spacing: 0.06em; text-transform: uppercase; }
+  .carte .quoi { font-size: 22px; color: #4a5a4e; letter-spacing: 0.06em; text-transform: uppercase; }
   .carte .pct { font-size: 92px; line-height: 1; font-weight: 700; }
-  .carte .km { font-size: 20px; color: #5a6b5d; white-space: nowrap; }
+  .carte .km { font-size: 20px; color: #4a5a4e; white-space: nowrap; }
   .jauge { height: 14px; border-radius: 7px; background: #e7e9e4; overflow: hidden; margin-top: 8px; }
   .jauge span { display: block; height: 100%; width: 61%; background: #c8102e; }
 </style></head><body>
