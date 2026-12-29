@@ -30,6 +30,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
+- Confidentialité : la promesse de tête nomme son exception, la forme d’un itinéraire importé ou tracé (#840).
 - Tableau de bord : le palmarès et le nombre de « bouclés » ne retiennent que les itinéraires qui ont un nom ou un numéro (#911).
 
 ## 1.1.0 — 29/12

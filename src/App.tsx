@@ -460,8 +460,9 @@ function App() {
           le 31/10 : la promesse y vit dans « À propos ».
         */}
         <p className={styles.privacy}>
-          Vos traces ne quittent jamais votre navigateur — aucun compte, aucun
-          serveur, aucune télémétrie.
+          Aucune de vos sorties ne quitte votre appareil&nbsp;; la forme d’un
+          itinéraire que vous importez ou tracez, si. Ni compte, ni serveur, ni
+          télémétrie.
         </p>
         {/*
           Une vraie page, servie telle quelle : un lien partagé doit s'ouvrir

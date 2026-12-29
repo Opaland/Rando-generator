@@ -51,16 +51,18 @@ export function About({
         </header>
 
         <section data-testid="about-local">
-          <h3 className="titre-2">Vos traces restent chez vous</h3>
+          <h3 className="titre-2">Vos sorties restent chez vous</h3>
           <p>
             Vos traces — GPX, FIT, TCX — sont lues et analysées{' '}
             <strong>uniquement dans votre navigateur</strong>, et stockées
             localement — les traces et les points d’intérêt emportés dans
             IndexedDB, les cartes emportées dans le cache du navigateur, vos
             réglages dans le stockage local. Le calcul de complétion se fait chez vous,
-            de bout en bout. Aucune trace, aucun identifiant, aucune mesure
-            d’audience ne quitte votre appareil. Il n’y a ni compte, ni serveur
-            applicatif.
+            de bout en bout. Aucune de vos sorties ne quitte votre appareil, ni
+            aucun identifiant, ni aucune mesure d’audience&nbsp;; la forme d’un
+            itinéraire que vous importez ou tracez, si&nbsp;: elle sert à
+            chercher ses points d’intérêt et son dénivelé. Il n’y a ni compte,
+            ni serveur applicatif.
           </p>
           <p>
             C’est vrai aussi — et surtout — d’une{' '}

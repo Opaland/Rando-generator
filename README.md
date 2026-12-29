@@ -8,8 +8,10 @@ PR) issus d'OpenStreetMap
 et affiche votre complétion sur une carte et en statistiques : « j'ai
 parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
 
-- **Vos traces restent chez vous** : vos traces ne quittent jamais votre
-  navigateur, et le calcul de complétion s'y fait de bout en bout. Aucun
+- **Vos sorties restent chez vous** : aucune de vos sorties ne quitte votre
+  appareil ; la forme d'un itinéraire que vous importez ou tracez, si — elle
+  sert à chercher ses points d'intérêt et son dénivelé. Le calcul de
+  complétion se fait dans le navigateur, de bout en bout. Aucun
   compte, aucun backend, aucune télémétrie. La persistance se fait en
   IndexedDB pour les traces et les zones, en `localStorage` pour les huit
   réglages — dont l'écriture, elle, est synchrone (issue #203).
