@@ -84,7 +84,7 @@ test('aucun bouton ne garde le dessin natif du navigateur', async ({ page }) => 
 
   // « Utiliser cette clé », dans Réglages.
   await ouvrirOnglet(page, 'reglages')
-  const reglages = page.getByTestId('settings')
+  const reglages = page.getByTestId('reglage-claude')
   if ((await reglages.getAttribute('open')) === null) {
     await reglages.locator('summary').first().click()
   }
@@ -98,7 +98,7 @@ test('les cases à cocher ne sont pas au bleu du navigateur', async ({ page }) =
   await page.goto('/')
   await fermerLeGuide(page)
   await ouvrirOnglet(page, 'reglages')
-  const reglages = page.getByTestId('settings')
+  const reglages = page.getByTestId('reglage-claude')
   if ((await reglages.getAttribute('open')) === null) {
     await reglages.locator('summary').first().click()
   }

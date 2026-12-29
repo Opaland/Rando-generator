@@ -164,7 +164,7 @@ interface ReperesHistogramme {
 }
 
 /**
- * Les repères que l'histogramme de « Mes sorties » doit annoncer par écrit.
+ * Les repères que l'histogramme de « Historique » doit annoncer par écrit.
  *
  * Retour de Cédric, 04/09 : « j'ai une barre rouge qui apparaît, je ne sais
  * pas ce que ça veut dire. Est-ce que c'est la distance ? Est-ce que c'est

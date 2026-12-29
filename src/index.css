@@ -902,7 +902,7 @@ a:focus-visible,
 
   Mesuré le 24/08 par `tests/e2e/regles-d-ecran.spec.ts` : tous les en-têtes
   d'accordéon faisaient vingt-trois pixels de haut. Ce sont pourtant les
-  commandes les plus employées de l'application — ouvrir « Mes traces »,
+  commandes les plus employées de l'application — ouvrir « Mes sorties »,
   replier « Itinéraires » — et il fallait les viser au pixel près.
 
   Deux seuils, ceux des normes, et pas un troisième inventé :

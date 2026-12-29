@@ -24,6 +24,7 @@ import { displayName, nomComplet } from '../lib/format.ts'
 import { LigneDItineraire } from './LigneDItineraire.tsx'
 import { ParcoursDansLaListe } from './ParcoursDansLaListe.tsx'
 import { NETWORK_BADGES, NETWORK_LABELS } from '../lib/networkDisplay.ts'
+import { direLesMasques } from '../lib/reseauxMasques.ts'
 import { detoursParItineraire, type DetoursPoi } from '../core/poisDeZone.ts'
 import { lireIntention } from '../core/intention.ts'
 import { RESEAUX_FILTRABLES } from '../core/reseaux.ts'
@@ -224,6 +225,7 @@ export function ItineraryList() {
     () => comptesMasques(itineraries, networks),
     [itineraries, networks],
   )
+  const ditMasques = direLesMasques(masques)
 
   /*
     Le palier d'eau ne vaut que sur les points chargés pour cette zone. Gardé
@@ -466,13 +468,8 @@ export function ItineraryList() {
       */}
       {masques.length > 0 && (
         <p className={styles.masques} data-testid="list-masques">
-          {masques
-            .map((m) => `${String(m.nombre)} ${NETWORK_BADGES[m.network]}`)
-            .join(', ')}{' '}
-          {masques.length === 1 && masques[0]?.nombre === 1
-            ? 'est masqué'
-            : 'sont masqués'}{' '}
-          par le filtre de réseau.{' '}
+          {ditMasques.compte} {ditMasques.pluriel ? 'sont' : 'est'}{' '}
+          {ditMasques.participe} par le filtre de réseau.{' '}
           <button type="button" onClick={afficherTousLesReseaux}>
             Tout afficher
           </button>

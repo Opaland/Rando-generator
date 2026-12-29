@@ -76,7 +76,7 @@ export function DeclarerParcouru({ itineraryId }: { itineraryId: number }) {
           Je l’ai déjà fait
         </button>
         <p className={styles.aide}>
-          Sans trace GPX. Ce sera compté à part de votre pourcentage mesuré.
+          Sans enregistrement GPS. Ce sera compté à part de votre pourcentage mesuré.
         </p>
       </div>
     )

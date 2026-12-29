@@ -145,7 +145,7 @@ export async function developperArchives(
       const traces = entreesDeTrace(entrees)
       if (traces.length === 0) {
         erreurs.push(
-          `${fichier.name} : aucune trace GPX, FIT ou TCX dans cette archive.`,
+          `${fichier.name} : aucun fichier GPX, FIT ou TCX dans cette archive.`,
         )
         continue
       }

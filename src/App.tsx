@@ -29,6 +29,7 @@ import { Objectifs } from './components/Objectifs.tsx'
 import { OfflineBanner } from './components/OfflineBanner.tsx'
 import { UpdateBanner } from './components/UpdateBanner.tsx'
 import { RouteDrawer } from './components/RouteDrawer.tsx'
+import { ReglageClaude } from './components/ReglageClaude.tsx'
 import { Settings } from './components/Settings.tsx'
 import { TrackManager } from './components/TrackManager.tsx'
 import { DemoBanner } from './components/DemoBanner.tsx'
@@ -57,6 +58,7 @@ import { ZonePicker } from './components/ZonePicker.tsx'
 import { useEcranCompact } from './lib/ecran.ts'
 import { pourcentageMesurable } from './core/milestones.ts'
 import { useAppStore } from './store/appStore.ts'
+import { useCleClaude } from './store/cleClaude.ts'
 import { useReseauxVisibles } from './store/reseauxVisibles.ts'
 import styles from './App.module.css'
 import {
@@ -351,6 +353,22 @@ function App() {
     changerDOnglet('sorties', 'traces')
   }
 
+  // « Réglages, section Claude » : un renvoi posé dans une fiche de sortie,
+  // loin d'ici, et qui doit pourtant changer d'onglet (#762).
+  const allerAClaude = useRef(changerDOnglet)
+  useEffect(() => {
+    allerAClaude.current = changerDOnglet
+  })
+  useEffect(
+    () =>
+      useCleClaude.subscribe((etat, precedent) => {
+        if (etat.reglageVise && !precedent.reglageVise) {
+          allerAClaude.current('reglages', 'claude')
+        }
+      }),
+    [],
+  )
+
   /**
    * Amener à la section visée, une fois qu'elle est là.
    *
@@ -460,8 +478,9 @@ function App() {
           le 31/10 : la promesse y vit dans « À propos ».
         */}
         <p className={styles.privacy}>
-          Vos traces ne quittent jamais votre navigateur — aucun compte, aucun
-          serveur, aucune télémétrie.
+          Aucune de vos sorties ne quitte votre appareil&nbsp;; la forme d’un
+          itinéraire que vous importez ou tracez, si. Ni compte, ni serveur, ni
+          télémétrie.
         </p>
         {/*
           Une vraie page, servie telle quelle : un lien partagé doit s'ouvrir
@@ -653,6 +672,11 @@ function App() {
             {sections.reglages && visible('reglages') && (
               <Ancre section="reglages">
                 <Settings />
+              </Ancre>
+            )}
+            {sections.claude && visible('claude') && (
+              <Ancre section="claude">
+                <ReglageClaude />
               </Ancre>
             )}
             {sections.sauvegarde && visible('sauvegarde') && (

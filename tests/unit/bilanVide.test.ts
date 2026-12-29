@@ -59,7 +59,7 @@ describe('libelleSousLeChiffre', () => {
     })
     expect(texte).not.toMatch(/Aucune sortie/)
     expect(texte).toMatch(/cochés à la main/)
-    expect(texte).toMatch(/trace/)
+    expect(texte).toMatch(/mesurées au GPS/)
   })
 
   it('donne les kilomètres dès qu’il y a de la mesure', () => {

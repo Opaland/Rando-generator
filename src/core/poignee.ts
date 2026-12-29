@@ -47,7 +47,7 @@ export function libellePoignee({
   }
   // Avant le pourcentage, qui est encore celui d'avant la demande.
   if (zoneEnRoute) return 'Chargement de la zone…'
-  if (pourcentage === null) return 'Zones, traces et réglages'
+  if (pourcentage === null) return 'Zones, sorties et réglages'
   // Sans « parcourus » : en très grands caractères, la feuille repliée le
   // coupait (relecture adverse). La portée seule dit ce que le chiffre mesure.
   return `${formatPct(pourcentage)} de la zone`

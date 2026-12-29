@@ -68,12 +68,30 @@ class Unions {
   }
 }
 
-/** Un tronçon retenu, avec ses deux extrémités déjà extraites. */
-interface Tronçon {
-  wayId: number
-  meters: number
-  debut: string
-  fin: string
+/**
+ * Regroupe les tronçons qui se touchent, chacun rendu par son rang.
+ *
+ * Une seule passe, et une seule règle pour « se toucher » : la plus longue
+ * suite parcourue et les trous d'un itinéraire (`seulTenant.ts`) s'en servent.
+ */
+export function groupesQuiSeTouchent(traces: readonly LonLat[][]): number[][] {
+  const unions = new Unions()
+  const debuts = traces.map((coords) => {
+    const debut = coords[0]
+    const fin = coords[coords.length - 1]
+    if (!debut || !fin) return null
+    unions.unir(nodeKey(debut), nodeKey(fin))
+    return nodeKey(debut)
+  })
+  const groupes = new Map<string, number[]>()
+  for (const [rang, debut] of debuts.entries()) {
+    if (debut === null) continue
+    const racine = unions.racine(debut)
+    const groupe = groupes.get(racine)
+    if (groupe) groupe.push(rang)
+    else groupes.set(racine, [rang])
+  }
+  return [...groupes.values()]
 }
 
 export function largestWalkedRun(
@@ -90,46 +108,19 @@ export function largestWalkedRun(
   }
 
   // Un way partagé par deux relations ne doit être compté qu'une fois.
-  const parcourus = new Map<number, Tronçon>()
+  const parcourus = new Map<number, LonLat[]>()
   for (const itin of itineraries) {
     for (const way of itin.ways) {
-      if (complet.get(way.osmWayId) !== true) continue
-      const debut = way.coords[0]
-      const fin = way.coords[way.coords.length - 1]
-      if (!debut || !fin) continue
-      parcourus.set(way.osmWayId, {
-        wayId: way.osmWayId,
-        meters: polylineLengthMeters(way.coords),
-        debut: nodeKey(debut),
-        fin: nodeKey(fin),
-      })
+      if (complet.get(way.osmWayId) === true) parcourus.set(way.osmWayId, way.coords)
     }
   }
-  if (parcourus.size === 0) return VIDE
-
-  const unions = new Unions()
-  for (const tronçon of parcourus.values()) {
-    unions.unir(tronçon.debut, tronçon.fin)
-  }
-
-  const composantes = new Map<string, WalkedRun>()
-  for (const tronçon of parcourus.values()) {
-    const racine = unions.racine(tronçon.debut)
-    const composante = composantes.get(racine)
-    if (composante) {
-      composante.meters += tronçon.meters
-      composante.wayIds.push(tronçon.wayId)
-    } else {
-      composantes.set(racine, {
-        meters: tronçon.meters,
-        wayIds: [tronçon.wayId],
-      })
-    }
-  }
+  const troncons = [...parcourus]
 
   let meilleure = VIDE
-  for (const composante of composantes.values()) {
-    if (composante.meters > meilleure.meters) meilleure = composante
+  for (const rangs of groupesQuiSeTouchent(troncons.map(([, coords]) => coords))) {
+    const groupe = rangs.flatMap((rang) => troncons[rang] ? [troncons[rang]] : [])
+    const meters = groupe.reduce((total, [, coords]) => total + polylineLengthMeters(coords), 0)
+    if (meters > meilleure.meters) meilleure = { meters, wayIds: groupe.map(([id]) => id) }
   }
   return { meters: meilleure.meters, wayIds: [...meilleure.wayIds].sort((a, b) => a - b) }
 }

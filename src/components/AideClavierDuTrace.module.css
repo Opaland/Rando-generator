@@ -1,0 +1,20 @@
+.clavier {
+  display: grid;
+  gap: var(--espace-4);
+  justify-items: start;
+}
+
+.aide {
+  margin: 0;
+  font-size: var(--texte-secondaire);
+  color: var(--encre-douce);
+}
+
+/* Au doigt, le panneau est déjà à son plafond et cette aide repousserait
+   « Enregistrer » dessous. Avec un clavier branché, Tab atteint toujours la
+   carte, et le viseur s'y montre. */
+@media (pointer: coarse) {
+  .clavier {
+    display: none;
+  }
+}

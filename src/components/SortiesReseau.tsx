@@ -53,7 +53,9 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
             {' · '}
             <strong data-testid="sorties-traces">{avecTrace}</strong>{' '}
             {avecTrace === 1 ? 'contenait' : 'contenaient'}{' '}
-            {tracks.length === 1 ? 'votre trace' : 'vos traces'}
+            {tracks.length === 1
+              ? 'un point de votre sortie'
+              : 'un point de vos sorties'}
           </>
         )}
       </p>
@@ -101,8 +103,8 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
           data-testid="fuite-trace"
         >
           {avecTrace === 1
-            ? 'Une requête emportait un point de vos traces'
-            : `${String(avecTrace)} requêtes emportaient un point de vos traces`}
+            ? 'Une requête emportait un point de vos sorties'
+            : `${String(avecTrace)} requêtes emportaient un point de vos sorties`}
           . C’est un défaut grave, et il mérite d’être signalé.
         </p>
       )}
@@ -110,10 +112,10 @@ export function SortiesReseau({ ouvert }: { ouvert: boolean }) {
       <p className={styles.note}>
         Ce compteur porte sur les requêtes émises par l’application. Le second
         chiffre est <strong>mesuré</strong>&nbsp;: l’adresse et le contenu de
-        chaque requête sont comparés à des points prélevés dans vos traces, du
+        chaque requête sont comparés à des points prélevés dans vos sorties, du
         départ à l’arrivée, et dans la sortie en cours. Ce qu’il ne voit pas
         est écrit dans <code>src/core/fuiteDeTrace.ts</code>&nbsp;: un envoi
-        binaire, une trace transformée avant de partir, et ce que demande le
+        binaire, un parcours transformé avant de partir, et ce que demande le
         service worker — les tuiles d’un itinéraire qu’on emporte.
       </p>
     </section>

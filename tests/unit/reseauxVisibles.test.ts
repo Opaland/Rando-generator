@@ -161,6 +161,21 @@ describe('adapterALaZone', () => {
     expect(useReseauxVisibles.getState().reseauxVisibles).not.toContain('GR')
   })
 
+  it('« afficher » est un choix : l’enrichissement de la zone ne remasque rien', () => {
+    // Sans lui, le GR Nord arrivé après le toucher repliait les GR que la
+    // personne venait de demander (#759).
+    const quatreGr = [1, 2, 3, 4].map((i) => ({
+      network: 'GR' as const,
+      ref: `GR ${String(i)}`,
+      osmRelationId: i,
+    }))
+    useReseauxVisibles.getState().adapterALaZone('z', quatreGr.slice(0, 3))
+    expect(useReseauxVisibles.getState().reseauxVisibles).not.toContain('GR')
+    useReseauxVisibles.getState().afficherTousLesReseaux()
+    useReseauxVisibles.getState().adapterALaZone('z', quatreGr)
+    expect(useReseauxVisibles.getState().reseauxVisibles).toContain('GR')
+  })
+
   it('arrêter la démonstration ne défait pas un choix : même liste, autre clé', () => {
     // `arreterDemonstration` renomme la zone (« demonstration » →
     // « boucles-lyon ») sans en changer les itinéraires.

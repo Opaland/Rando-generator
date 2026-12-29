@@ -19,7 +19,7 @@ export const MESSAGE_SORTIE_NON_RANGEE =
 export const MESSAGE_SORTIE_SANS_COPIE =
   'La sortie n’a pas pu être enregistrée sur l’appareil (stockage plein ou ' +
   'indisponible). Elle disparaîtra, au moins en partie, à la fermeture de ' +
-  'Sentiers : exportez-la en GPX, dans « Mes traces », avant de fermer.'
+  'Sentiers : exportez-la en GPX, dans « Mes sorties », avant de fermer.'
 
 /** L'identifiant de la trace d'une sortie : le même à chaque rangement. */
 export function idDeSortie(e: Enregistrement): string {

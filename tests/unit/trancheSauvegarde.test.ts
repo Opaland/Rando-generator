@@ -578,7 +578,7 @@ describe('une restauration qui s’arrête en route', () => {
       await archive({ tracks: [TRACE_A, TRACE_B] }),
     )
     expect(etat().backupMessage).toMatch(/interrompue/)
-    expect(etat().backupMessage).toMatch(/1 trace ajoutée/)
+    expect(etat().backupMessage).toMatch(/1 sortie ajoutée/)
   })
 
   it('ne touche pas aux réglages quand elle s’est arrêtée', async () => {

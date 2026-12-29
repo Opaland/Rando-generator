@@ -226,7 +226,7 @@ describe('la carte de partage dans les états qu’on ne lui donnait jamais', ()
   */
   it('dit qu’aucune trace n’est importée plutôt que « 0 sortie »', () => {
     const ecrits = textesEcrits(bilan({ outings: 0, period: null }))
-    expect(ecrits).toContain('aucune trace importée')
+    expect(ecrits).toContain('aucune sortie importée')
     expect(ecrits.join(' ')).not.toContain('0 sortie')
   })
 

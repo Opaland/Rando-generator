@@ -10,10 +10,12 @@ import {
   creerReglageDiffere,
   type ReglageDiffere,
 } from '../lib/reglageDiffere.ts'
-import { ReglageClaude } from './ReglageClaude.tsx'
 import styles from './Settings.module.css'
 
-/** Réglage de la tolérance de matching (25–100 m) avec recalcul. */
+/**
+ * « Comptage » : ce qui décide d'un sentier parcouru (la tolérance, 25–100 m,
+ * avec recalcul) et d'un itinéraire bouclé. Claude a sa propre section (#762).
+ */
 export function Settings() {
   const toleranceMeters = useAppStore((s) => s.toleranceMeters)
   const setTolerance = useAppStore((s) => s.setTolerance)
@@ -70,7 +72,7 @@ export function Settings() {
           data-testid="settings-title"
           className="titre-2"
         >
-          Précision de suivi GPS
+          Comptage
         </h2>
       </summary>
       <fieldset className={styles.fieldset}>
@@ -111,8 +113,8 @@ export function Settings() {
             : `La distance exacte : ${String(shown)} m`}
         </summary>
         <p className={styles.hint}>
-          Un tronçon est compté « parcouru » si votre trace passe à moins de
-          cette distance. Un passage isolé, ou une trace qui reste toujours à
+          Un tronçon est compté « parcouru » si l’une de vos sorties passe à
+          moins de cette distance. Un passage isolé, ou une sortie qui reste toujours à
           distance sans jamais serrer le sentier (une route qui le longe, par
           exemple), n’est jamais compté.
         </p>
@@ -156,14 +158,14 @@ export function Settings() {
         </div>
         <p className={styles.hint}>
           À partir de quelle part parcourue un itinéraire est annoncé comme
-          bouclé. 95 % par défaut : exiger 100 % vous punirait pour un tronçon
+          bouclé. Seuls ceux qui ont un nom ou un numéro entrent dans le
+          compte et dans vos plus avancés. 95 % par défaut : exiger 100 % vous punirait pour un tronçon
           impraticable, une déviation de balisage ou une géométrie
           OpenStreetMap imparfaite — rien de tout cela ne dépend de vous. 100 %
           si vous voulez le compte exact. Le seuil retenu est affiché partout
           où le mot « bouclé » apparaît.
         </p>
       </fieldset>
-      <ReglageClaude />
     </details>
   )
 }

@@ -60,5 +60,5 @@ export function messageTropEspacee(metres: number): string {
   const km = (metres / 1000).toLocaleString('fr-FR', {
     maximumFractionDigits: 1,
   })
-  return `cette trace n’enregistre qu’un point tous les ${km} km — trop espacé pour situer un passage : ces portions ne seront pas comptées comme parcourues.`
+  return `cette sortie n’enregistre qu’un point tous les ${km} km — trop espacé pour situer un passage : ces portions ne seront pas comptées comme parcourues.`
 }

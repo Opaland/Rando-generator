@@ -525,7 +525,7 @@ export function fusionnerItineraires(
 /**
  * Compte rendu d'un import, en français et au singulier près.
  *
- * « 12 traces ajoutées, 3 déjà présentes » : ce qui a été ignoré compte
+ * « 12 sorties ajoutées, 3 déjà présentes » : ce qui a été ignoré compte
  * autant que ce qui est entré, sans quoi l'utilisateur se demande où sont
  * passées ses sorties.
  */
@@ -539,7 +539,7 @@ export function resumeFusion(
   const morceaux: string[] = []
   if (traces.ajoutees > 0) {
     morceaux.push(
-      traces.ajoutees === 1 ? '1 trace ajoutée' : `${traces.ajoutees} traces ajoutées`,
+      traces.ajoutees === 1 ? '1 sortie ajoutée' : `${traces.ajoutees} sorties ajoutées`,
     )
   }
   if (itineraires.ajoutes > 0) {

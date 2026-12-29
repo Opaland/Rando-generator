@@ -53,7 +53,7 @@ export function Backup() {
       </summary>
 
       <p className={styles.hint}>
-        Vos traces sont stockées dans ce navigateur, et nulle part ailleurs :
+        Vos sorties sont stockées dans ce navigateur, et nulle part ailleurs :
         elles ne suivent pas sur votre téléphone, et vider les données du site
         les efface. Un fichier de sauvegarde est la seule copie qui vous
         appartienne — gardez-le où vous voulez.
@@ -134,7 +134,7 @@ export function Backup() {
 
       {!aQuelqueChose && (
         <p className={styles.hint} data-testid="backup-empty">
-          Rien à sauvegarder pour l’instant : importez une trace, ou déclarez
+          Rien à sauvegarder pour l’instant : importez une sortie, ou déclarez
           un itinéraire parcouru.
         </p>
       )}

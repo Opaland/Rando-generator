@@ -31,7 +31,7 @@ export function AvisDInterruption() {
   return (
     <p className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-interrompue">
       Votre sortie précédente n’a pas pu être enregistrée sur l’appareil.
-      Exportez-la en GPX, dans « Mes traces », avant de fermer Sentiers.
+      Exportez-la en GPX, dans « Mes sorties », avant de fermer Sentiers.
     </p>
   )
 }
