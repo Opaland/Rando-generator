@@ -12,6 +12,9 @@ test('un bandeau explique ce qui reste possible sans connexion', async ({
   await context.setOffline(true)
   const banner = page.getByTestId('offline-banner')
   await expect(banner).toBeVisible()
+  // Le détail se demande : le bandeau n'est qu'une ligne (#1098).
+  await expect(banner).not.toContainText(/déjà consultés/i)
+  await banner.getByRole('button', { name: 'Détail' }).click()
   // Le message doit distinguer ce qui marche de ce qui ne marche pas :
   // annoncer un « mode hors-ligne » complet serait mensonger.
   await expect(banner).toContainText(/déjà consultés/i)

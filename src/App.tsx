@@ -10,6 +10,8 @@ import { parSelecteur, parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
 import { useRetourFermeLaFiche } from './lib/retourFermeLaFiche.ts'
 import { About } from './components/About.tsx'
 import { Version } from './components/Version.tsx'
+import { Avis } from './components/Avis.tsx'
+import { AvisDuMessage } from './components/AvisDuMessage.tsx'
 import { Backup } from './components/Backup.tsx'
 import { CustomItineraries } from './components/CustomItineraries.tsx'
 import { Dashboard } from './components/Dashboard.tsx'
@@ -515,9 +517,13 @@ function App() {
       <UpdateBanner />
 
       {dbWarning && (
-        <p className={styles.dbWarning} role="alert" data-testid="db-warning">
-          {dbWarning}
-        </p>
+        <AvisDuMessage
+          ton="attention"
+          message={dbWarning}
+          defaut="Stockage à vérifier."
+          role="alert"
+          testId="db-warning"
+        />
       )}
 
       <div className={styles.layout} data-testid="layout">
@@ -748,7 +754,7 @@ function App() {
         <main className={styles.main}>
           <Suspense
             fallback={
-              <p className={styles.mapLoading}>Chargement de la carte…</p>
+              <Avis ton="attente" mot="Chargement de la carte…" className={styles.mapLoading} />
             }
           >
             <MapView />

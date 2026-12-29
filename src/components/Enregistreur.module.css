@@ -16,10 +16,7 @@
 
 .reprise,
 .erreur {
-  margin: 0;
   font-size: var(--texte-mention);
-  padding: var(--espace-3) var(--espace-4);
-  border-radius: var(--rayon-md);
 }
 
 /*

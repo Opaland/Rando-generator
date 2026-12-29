@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { criteresAElargir, phraseDeListeVide } from '../../src/core/listeVide.ts'
+import { conseilDeListeVide, criteresAElargir } from '../../src/core/listeVide.ts'
 
 const pair = (n: number) => n % 2 === 0
 const grand = (n: number) => n > 10
@@ -28,13 +28,13 @@ describe('quel critère vide la liste (#744)', () => {
       { nom: 'la forme', passe: pair },
     ]
     expect(criteresAElargir([3], criteres)).toEqual([])
-    expect(phraseDeListeVide([])).toContain('Élargissez les critères')
+    expect(conseilDeListeVide([])).toContain('Élargissez les critères')
   })
 
   it('dit lequel', () => {
-    expect(phraseDeListeVide(['la forme'])).toBe(
-      'Aucun itinéraire ne correspond. Élargissez la forme — ou chargez une zone voisine.',
+    expect(conseilDeListeVide(['la forme'])).toBe(
+      'Élargissez la forme — ou chargez une zone voisine.',
     )
-    expect(phraseDeListeVide(['la forme', 'la durée'])).toContain('la forme ou la durée')
+    expect(conseilDeListeVide(['la forme', 'la durée'])).toContain('la forme ou la durée')
   })
 })

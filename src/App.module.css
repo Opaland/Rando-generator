@@ -86,14 +86,6 @@
   display: none;
 }
 
-.dbWarning {
-  margin: 0;
-  padding: var(--espace-4) var(--espace-7);
-  background: var(--attention-fond);
-  border-bottom: 2px solid var(--jaune-pr);
-  font-size: var(--texte-courant);
-}
-
 .layout {
   flex: 1;
   display: flex;
@@ -242,7 +234,6 @@
 
 .mapLoading {
   margin: var(--espace-8);
-  color: var(--encre-douce);
 }
 
 /* Entre 800 et 1100 px — fenêtre réduite, tablette en paysage, écran

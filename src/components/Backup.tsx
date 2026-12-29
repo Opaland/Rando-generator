@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { estSafari } from '../core/stockage.ts'
 import { formatOctets } from '../lib/format.ts'
+import { Avis } from './Avis.tsx'
 import { LienAide } from './LienAide.tsx'
 import { ReponseAmenee } from './ReponseAmenee.tsx'
 import styles from './Backup.module.css'
@@ -75,11 +76,12 @@ export function Backup() {
       )}
 
       {webkit && (
-        <p className={`avis avis-attention ${styles.avertissement}`} data-testid="stockage-webkit">
+        <Avis ton="attention" mot="À savoir." className={styles.avertissement} testId="stockage-webkit">
+          {' '}
           Sur iPhone, iPad et Safari, les données d’un site peuvent être
           effacées après sept jours sans visite. Exportez une sauvegarde&nbsp;:
           c’est la seule copie qui ne dépende pas du navigateur.
-        </p>
+        </Avis>
       )}
 
       <div className={styles.actions}>
@@ -110,8 +112,9 @@ export function Backup() {
 
       {sauvegardeErreur && (
         <ReponseAmenee
-          texte={sauvegardeErreur}
-          className="avis avis-echec"
+          ton="echec"
+          message={sauvegardeErreur}
+          defaut="Sauvegarde refusée."
           role="alert"
           testId="sauvegarde-erreur"
         />
@@ -155,20 +158,22 @@ export function Backup() {
 
       {backupMessage && (
         <ReponseAmenee
-          texte={backupMessage}
-          className={styles.message}
+          ton="neutre"
+          message={backupMessage}
+          defaut="C’est fait."
           role="status"
           testId="backup-message"
-        >
-          <button
-            type="button"
-            className="btn-icon-close"
-            aria-label="Masquer ce message"
-            onClick={clearBackupMessage}
-          >
-            ×
-          </button>
-        </ReponseAmenee>
+          geste={
+            <button
+              type="button"
+              className="btn-icon-close"
+              aria-label="Masquer ce message"
+              onClick={clearBackupMessage}
+            >
+              ×
+            </button>
+          }
+        />
       )}
     </details>
   )

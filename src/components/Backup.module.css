@@ -22,17 +22,6 @@
   flex: 1 1 auto;
 }
 
-.message {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-4);
-  margin: 0;
-  padding: var(--espace-3) var(--espace-4);
-  border-radius: var(--rayon-sm);
-  background: rgba(30, 43, 35, 0.06);
-  font-size: var(--texte-mention);
-}
-
 .stockage {
   margin: 0;
   font-size: var(--texte-mention);
@@ -40,9 +29,5 @@
 }
 
 .avertissement {
-  /* Une information à connaître, pas une erreur : le jeton « à vous de
-     voir » plutôt que le rouge (issue #169). */
-  margin: 0;
-  padding: var(--espace-4) var(--espace-5);
   font-size: var(--texte-mention);
 }

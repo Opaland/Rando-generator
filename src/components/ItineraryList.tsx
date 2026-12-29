@@ -10,6 +10,7 @@ import type { Itinerary, LonLat, Network } from '../core/types.ts'
 import { displayName, nomComplet } from '../lib/format.ts'
 import { LigneDItineraire } from './LigneDItineraire.tsx'
 import { LienAide } from './LienAide.tsx'
+import { EtatVide } from './EtatVide.tsx'
 import { ParcoursDansLaListe } from './ParcoursDansLaListe.tsx'
 import { NETWORK_BADGES, NETWORK_LABELS } from '../lib/networkDisplay.ts'
 import { direLesMasques } from '../lib/reseauxMasques.ts'
@@ -24,7 +25,7 @@ import {
   useFiltresDeSortie,
   type SortKey,
 } from '../store/filtresDeSortie.ts'
-import { criteresAElargir, phraseDeListeVide, } from '../core/listeVide.ts'
+import { criteresAElargir, conseilDeListeVide, LISTE_VIDE } from '../core/listeVide.ts'
 import { criteresDeListe } from './criteresDeListe.ts'
 import styles from './ItineraryList.module.css'
 
@@ -348,9 +349,9 @@ export function ItineraryList() {
       )}
 
       {rows.length === 0 && (
-        <p className={styles.hint} data-testid="list-empty">
-          {phraseDeListeVide(criteresAElargir(itineraries, criteres))}
-        </p>
+        <EtatVide mot={LISTE_VIDE} testId="list-empty">
+          <p>{conseilDeListeVide(criteresAElargir(itineraries, criteres))}</p>
+        </EtatVide>
       )}
 
       <ul className={styles.list} data-testid="itinerary-list">

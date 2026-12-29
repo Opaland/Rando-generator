@@ -1,4 +1,4 @@
-import { useEffect, useReducer } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import {
   CONNECTIVITY_MESSAGE,
   initialConnectivity,
@@ -6,6 +6,7 @@ import {
   reduceConnectivity,
 } from '../core/connectivity.ts'
 import { conteneurServiceWorker } from '../lib/serviceWorker.ts'
+import { Avis } from './Avis.tsx'
 import styles from './OfflineBanner.module.css'
 
 /** Au-delà, on considère que le service worker ne répondra pas. */
@@ -55,6 +56,10 @@ export function OfflineBanner() {
     initialConnectivity,
   )
 
+  // Une ligne, et le reste au toucher (#1098) : le bandeau en prenait sept
+  // au téléphone, au moment où l'écran sert le plus.
+  const [detail, setDetail] = useState(false)
+
   useEffect(() => {
     const enLigne = () => {
       dispatch('online')
@@ -89,12 +94,34 @@ export function OfflineBanner() {
   if (!isOffline(etat)) return null
 
   return (
-    <p className={styles.banner} role="status" data-testid="offline-banner">
-      <strong>Hors connexion.</strong> Vos sorties, vos itinéraires, les fonds
-      de carte déjà consultés et les randonnées que vous avez emportées
-      restent disponibles, points d’intérêt compris. Charger une nouvelle zone
-      demandera du réseau — de même que le relief et les points d’intérêt
-      d’une randonnée que vous n’avez pas emportée.
-    </p>
+    <Avis
+      ton="attention"
+      signe="hors-ligne"
+      mot="Hors connexion."
+      className={styles.banner}
+      role="status"
+      testId="offline-banner"
+      geste={
+        <button
+          type="button"
+          className="btn-link"
+          aria-expanded={detail}
+          onClick={() => {
+            setDetail(!detail)
+          }}
+        >
+          Détail
+        </button>
+      }
+    >
+      {detail && (
+        <p className={styles.detail}>
+          Vos sorties, vos itinéraires, les fonds de carte déjà consultés et les
+          randonnées emportées restent disponibles, points d’intérêt compris.
+          Charger une nouvelle zone demandera du réseau, comme le relief et les
+          points d’intérêt d’une randonnée que vous n’avez pas emportée.
+        </p>
+      )}
+    </Avis>
   )
 }

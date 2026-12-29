@@ -1,5 +1,6 @@
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useAppStore } from '../store/appStore.ts'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './Enregistreur.module.css'
 
 /**
@@ -19,17 +20,24 @@ export function AlerteDeSortie() {
       s.db !== null &&
       !s.disqueRefuse,
   )
-  const ref = useDefilerVersAlerte<HTMLParagraphElement>(message !== null, message ?? '')
+  const ref = useDefilerVersAlerte<HTMLDivElement>(message !== null, message ?? '')
   if (message === null) return null
   return (
-    <p ref={ref} className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-erreur">
-      {message}
+    <AvisDuMessage
+      boite={ref}
+      ton="echec"
+      message={message}
+      defaut="Sortie à vérifier."
+      className={styles.erreur}
+      role="alert"
+      testId="sortie-erreur"
+    >
       {/*
         Au repos, une sortie que le disque a refusée se dit encore après
         « Terminer » (#560) — sans la promesse de cette seconde phrase. De
         même tant que le disque refuse la sortie en cours (#1003).
       */}
       {enregistree ? ' Ce qui a été marché est enregistré.' : ''}
-    </p>
+    </AvisDuMessage>
   )
 }

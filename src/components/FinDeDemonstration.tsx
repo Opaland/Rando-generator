@@ -1,6 +1,7 @@
 import { fermerEnRendantLeFocus } from '../lib/focusSuivant.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useAppStore } from '../store/appStore.ts'
+import { Avis } from './Avis.tsx'
 import styles from './DemoBanner.module.css'
 
 /**
@@ -17,8 +18,15 @@ export function FinDeDemonstration() {
   const oublierFin = useAppStore((s) => s.oublierFinDeDemonstration)
   const avis = useDefilerVersAlerte<HTMLDivElement>(true)
   return (
-    <div ref={avis} className={`avis avis-attention ${styles.fin}`} role="status" data-testid="demo-terminee">
-      <p className={styles.texte} data-testid="demo-terminee-texte">Démonstration terminée : les sorties fictives sont retirées.</p>
+    <Avis
+      boite={avis}
+      ton="neutre"
+      mot="Démonstration terminée"
+      className={styles.texte}
+      role="status"
+      testId="demo-terminee"
+    >
+      <span data-testid="demo-terminee-texte"> : les sorties fictives sont retirées.</span>
       <button
         type="button"
         className={`btn-secondary ${styles.compris}`}
@@ -28,6 +36,6 @@ export function FinDeDemonstration() {
       >
         Compris
       </button>
-    </div>
+    </Avis>
   )
 }

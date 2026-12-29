@@ -146,32 +146,8 @@
 
 /* Sobre volontairement : une ligne qui constate, pas une fête. */
 .celebration {
-  display: flex;
-  align-items: center;
-  gap: var(--espace-4);
-  margin: 0 0 var(--espace-4);
-  padding: var(--espace-3) var(--espace-4);
+  margin-bottom: var(--espace-4);
   font-size: var(--texte-mention);
-  border-radius: 0 4px 4px 0;
-}
-
-.annonce {
-  margin: 0;
-}
-
-.annonceFermer {
-  flex: none;
-  margin-left: auto;
-}
-
-.celebrationClose {
-  margin-left: auto;
-  border: none;
-  background: none;
-  font-size: var(--texte-titre-2);
-  line-height: 1;
-  cursor: pointer;
-  color: var(--encre-douce);
 }
 
 /*

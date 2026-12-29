@@ -6,6 +6,8 @@ import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 import { useResteADefiler } from '../lib/useResteADefiler.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { GROUPES } from './zoneGroupes.ts'
+import { Avis } from './Avis.tsx'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './ZonePicker.module.css'
 
 const STAGE_TEXT: Record<'extrait' | 'requesting' | 'retrying' | 'processing', string> = {
@@ -47,7 +49,7 @@ export function ZonePicker() {
     le cas où, sans lui, la personne ne verrait rien — typiquement un bouton
     de zone pris dans un groupe du bas, où remonter l'alerte ne suffit pas.
   */
-  const alerteZone = useDefilerVersAlerte<HTMLParagraphElement>(
+  const alerteZone = useDefilerVersAlerte<HTMLDivElement>(
     zoneError !== null,
   )
   // Les suggestions de ville aussi : au téléphone, la première s'ouvrait
@@ -182,20 +184,25 @@ export function ZonePicker() {
         `scrollIntoView` ci-dessous.
       */}
       {zoneError && (
-        <p
-          ref={alerteZone}
-          className={`avis avis-erreur ${styles.error}`}
+        <AvisDuMessage
+          boite={alerteZone}
+          ton="erreur"
+          message={zoneError}
+          defaut="Zone à vérifier."
           role="alert"
-          data-testid="zone-error"
-        >
-          {zoneError}
-        </p>
+          testId="zone-error"
+        />
       )}
 
       {lieuError && (
-        <p className={`avis avis-erreur ${styles.lieuError}`} role="alert" data-testid="lieu-error">
-          {lieuError}
-        </p>
+        <AvisDuMessage
+          ton="erreur"
+          message={lieuError}
+          defaut="Recherche impossible."
+          className={styles.lieuError}
+          role="alert"
+          testId="lieu-error"
+        />
       )}
 
       {lieuxVides && (
@@ -346,38 +353,39 @@ export function ZonePicker() {
       </details>
 
       {zoneLoading && (
-        <div className={`avis avis-attention ${styles.waiting}`} role="status" data-testid="zone-loading">
-          <span className={styles.spinner} aria-hidden="true" />
-          <span className={styles.waitingText}>
-            {STAGE_TEXT[zoneLoadStage ?? 'requesting']}
-            {elapsedS > 0 && (
-              <span className={styles.elapsed} data-testid="zone-loading-elapsed">
-                {' '}
-                ({elapsedS} s)
-              </span>
-            )}
-            {zoneLoadBytes > 0 && (
-              <span
-                className={styles.received}
-                data-testid="zone-loading-bytes"
-              >
-                {formatOctets(zoneLoadBytes)} reçus
-              </span>
-            )}
-          </span>
-          <button
-            type="button"
-            className="btn-link"
-            data-testid="zone-cancel"
-            onClick={cancelZoneLoad}
-          >
-            Annuler
-          </button>
+        <Avis
+          ton="attente"
+          mot={STAGE_TEXT[zoneLoadStage ?? 'requesting']}
+          className={styles.waiting}
+          role="status"
+          testId="zone-loading"
+          geste={
+            <button
+              type="button"
+              className="btn-link"
+              data-testid="zone-cancel"
+              onClick={cancelZoneLoad}
+            >
+              Annuler
+            </button>
+          }
+        >
+          {elapsedS > 0 && (
+            <span className={styles.elapsed} data-testid="zone-loading-elapsed">
+              {' '}
+              ({elapsedS} s)
+            </span>
+          )}
+          {zoneLoadBytes > 0 && (
+            <span className={styles.received} data-testid="zone-loading-bytes">
+              {formatOctets(zoneLoadBytes)} reçus
+            </span>
+          )}
           <span className={styles.dontReload}>
             Ne rechargez pas la page : tout repartirait de zéro. La zone sera
             ensuite gardée sur votre appareil.
           </span>
-        </div>
+        </Avis>
       )}
 
       {/* La ligne ci-dessous arrive déjà remplie : un lecteur d'écran ne la

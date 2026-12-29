@@ -13,6 +13,7 @@ import { AvisDisquePlein } from './AvisDisquePlein.tsx'
 import { ConfirmDeleteButton } from './ConfirmDeleteButton.tsx'
 import { EcranTenu } from './EcranTenu.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
+import { Avis } from './Avis.tsx'
 import styles from './Enregistreur.module.css'
 
 /**
@@ -101,10 +102,16 @@ export function Enregistreur() {
       ) : (
         <>
           {sortieReprise && (
-            <p className={`avis avis-discret ${styles.reprise}`} role="status" data-testid="sortie-reprise">
-              Sortie retrouvée, <strong>en pause</strong> : l’appli s’était
-              arrêtée. Reprenez si vous marchez toujours.
-            </p>
+            <Avis
+              ton="discret"
+              mot="Sortie retrouvée, en pause"
+              className={styles.reprise}
+              role="status"
+              testId="sortie-reprise"
+            >
+              {' '}
+              : l’appli s’était arrêtée. Reprenez si vous marchez toujours.
+            </Avis>
           )}
 
           <dl className={styles.chiffres} data-testid="sortie-chiffres">

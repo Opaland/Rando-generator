@@ -16,7 +16,7 @@ function peindre(issue: EtatSortie['sortieInterrompue']) {
   const hote = document.createElement('div')
   racine = createRoot(hote)
   act(() => racine?.render(createElement(AvisDInterruption)))
-  return hote.querySelector('p')
+  return hote.querySelector('[data-testid="sortie-interrompue"]')
 }
 afterEach(() => {
   act(() => racine?.unmount())

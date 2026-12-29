@@ -91,37 +91,14 @@
   color: var(--encre-douce);
 }
 
-.importing {
-  margin: 0;
-  padding: var(--espace-3) var(--espace-5);
-  font-size: var(--texte-mention);
-}
-
 .success {
-  margin: 0;
-  padding: var(--espace-3) var(--espace-5);
   font-size: var(--texte-mention);
-}
-
-.errors {
-  padding: var(--espace-4) var(--espace-5);
-  font-size: var(--texte-courant);
-}
-
-.errors ul {
-  margin: 0;
-  padding-left: var(--espace-7);
 }
 
 /* Le compte rendu de ce qui a été laissé de côté exprès : pas une erreur,
    donc ni son rouge ni son rôle d'alerte. */
-.avis {
-  padding: var(--espace-4) var(--espace-5);
-  font-size: var(--texte-courant);
-}
-
-.avis ul {
-  margin: 0;
+.retours ul {
+  margin: var(--espace-2) 0 0;
   padding-left: var(--espace-7);
 }
 
@@ -138,18 +115,9 @@
   padding: var(--espace-1) var(--espace-5);
 }
 
-.doublons {
-  padding: var(--espace-4) var(--espace-5);
-  font-size: var(--texte-courant);
-}
-
-.doublons p {
-  margin: 0 0 var(--espace-3);
-}
-
 .doublons ul {
   list-style: none;
-  margin: 0;
+  margin: var(--espace-3) 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -176,12 +144,6 @@
   /* 44 px de haut : la cible se touche en marchant, avec des gants. */
   min-height: 44px;
   padding: var(--espace-1) var(--espace-6);
-}
-
-.empty {
-  margin: 0;
-  font-size: var(--texte-courant);
-  color: var(--encre-douce);
 }
 
 .list {
@@ -236,14 +198,7 @@
 .outing {
   grid-column: 1 / -1;
   margin-top: var(--espace-3);
-  padding: var(--espace-3) var(--espace-4);
-  border-radius: 0 4px 4px 0;
-}
-
-.outingTitle {
-  margin: 0 0 var(--espace-2);
   font-size: var(--texte-mention);
-  font-weight: 600;
 }
 
 .outingHint {

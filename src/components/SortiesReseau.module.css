@@ -57,11 +57,7 @@
    est en retard sur ce que fait l'application. C'est un défaut à voir, pas
    une information à ranger discrètement. */
 .inconnue {
-  margin: var(--espace-4) 0 0;
-  padding: var(--espace-4);
-  border: 1px solid var(--attention-bord);
-  border-radius: var(--rayon-sm);
-  background: var(--attention-fond);
+  margin-top: var(--espace-4);
   font-size: var(--texte-mention);
 }
 

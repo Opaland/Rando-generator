@@ -18,8 +18,5 @@
   panne alors que c'est un choix.
 */
 .issue {
-  margin: 0;
   font-size: var(--texte-mention);
-  padding: var(--espace-3) var(--espace-4);
-  border-radius: var(--rayon-md);
 }

@@ -1,4 +1,5 @@
 import { useAppStore } from '../store/appStore.ts'
+import { Avis } from './Avis.tsx'
 import styles from './Enregistreur.module.css'
 
 /**
@@ -14,24 +15,43 @@ export function AvisDInterruption() {
   if (issue === null) return null
   if (issue === 'rangee') {
     return (
-      <p className={`avis avis-discret ${styles.reprise}`} role="status" data-testid="sortie-interrompue">
-        Votre sortie précédente avait été interrompue : elle est rangée avec
-        les autres.
-      </p>
+      <Avis
+        ton="discret"
+        mot="Votre sortie précédente avait été interrompue"
+        className={styles.reprise}
+        role="status"
+        testId="sortie-interrompue"
+      >
+        {' '}
+        : elle est rangée avec les autres.
+      </Avis>
     )
   }
   if (issue === 'illisible') {
     return (
-      <p className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-interrompue">
-        Une sortie précédente avait été interrompue et n’a pas pu être relue :
-        elle est perdue. Celle-ci s’enregistre normalement.
-      </p>
+      <Avis
+        ton="echec"
+        mot="Sortie précédente perdue."
+        className={styles.erreur}
+        role="alert"
+        testId="sortie-interrompue"
+      >
+        {' '}
+        Elle avait été interrompue et n’a pas pu être relue. Celle-ci
+        s’enregistre normalement.
+      </Avis>
     )
   }
   return (
-    <p className={`avis avis-echec ${styles.erreur}`} role="alert" data-testid="sortie-interrompue">
-      Votre sortie précédente n’a pas pu être enregistrée sur l’appareil.
+    <Avis
+      ton="echec"
+      mot="Sortie précédente non enregistrée."
+      className={styles.erreur}
+      role="alert"
+      testId="sortie-interrompue"
+    >
+      {' '}
       Exportez-la en GPX, dans « Mes sorties », avant de fermer Sentiers.
-    </p>
+    </Avis>
   )
 }

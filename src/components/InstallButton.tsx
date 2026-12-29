@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Avis } from './Avis.tsx'
 import styles from './InstallButton.module.css'
 
 /**
@@ -104,31 +105,45 @@ export function InstallButton() {
 
   if (issue === 'installee') {
     return (
-      <p className={`avis avis-discret ${styles.issue}`} role="status" data-testid="installation-confirmee">
-        Sentiers est installée.
-      </p>
+      <Avis
+        ton="neutre"
+        mot="Sentiers est installée."
+        className={styles.issue}
+        role="status"
+        testId="installation-confirmee"
+      />
     )
   }
 
   if (issue === 'refusee') {
     return (
-      <p className={`avis avis-discret ${styles.issue}`} role="status" data-testid="installation-refusee">
-        Installation annulée. Vous pourrez réessayer si votre navigateur
-        propose à nouveau l’installation.
-      </p>
+      <Avis
+        ton="discret"
+        mot="Installation annulée."
+        className={styles.issue}
+        role="status"
+        testId="installation-refusee"
+      >
+        {' '}
+        Vous pourrez réessayer si votre navigateur propose à nouveau
+        l’installation.
+      </Avis>
     )
   }
 
   if (issue === 'echec') {
     return (
-      <p
-        className={`avis avis-echec ${styles.issue}`}
+      <Avis
+        ton="echec"
+        mot="L’installation a échoué."
+        className={styles.issue}
         role="alert"
-        data-testid="installation-echec"
+        testId="installation-echec"
       >
-        L’installation a échoué. Vous pourrez réessayer si votre navigateur
-        propose à nouveau l’installation.
-      </p>
+        {' '}
+        Vous pourrez réessayer si votre navigateur propose à nouveau
+        l’installation.
+      </Avis>
     )
   }
 

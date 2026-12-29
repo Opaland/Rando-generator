@@ -32,6 +32,8 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Trouver une sortie : une section dépliée dans « Progression », qui réunit les propositions de « Prochaine sortie » et les filtres, juste au-dessus de la liste (#760).
 - À propos : un sommaire en tête, et des liens « ? » qui mènent à la bonne section depuis les cases de réseau, Sauvegarde et Claude (#768).
+- Avis : un signe et un premier mot en gras disent s’il s’agit d’une erreur, d’une attente ou d’une réussite, sans compter sur la couleur (#1098).
+- Hors connexion : une ligne au lieu de sept au téléphone, le détail au toucher (#1098).
 
 ## 1.3.0 — 29/12
 

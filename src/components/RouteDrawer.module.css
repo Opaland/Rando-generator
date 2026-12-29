@@ -48,8 +48,6 @@
 }
 
 .error {
-  margin: 0;
-  padding: var(--espace-4) var(--espace-5);
   font-size: var(--texte-mention);
 }
 

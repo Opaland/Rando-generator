@@ -5,6 +5,8 @@ import { useContoursDeZone } from '../lib/useContoursDeZone.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { useCleClaude } from '../store/cleClaude.ts'
 import { LienReglageClaude } from './LienReglageClaude.tsx'
+import { Avis } from './Avis.tsx'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './RedactionClaude.module.css'
 
 type Etat =
@@ -127,10 +129,15 @@ export function QuestionsClaude() {
         parti est montré avec la réponse.
       </p>
       {caduque && (
-        <p className={styles.alerte} role="status" data-testid="questions-caduque">
-          Vos sorties ont changé depuis cette réponse : redemandez pour qu’elle
-          porte sur ce que vous avez maintenant.
-        </p>
+        <Avis
+          ton="discret"
+          mot="Vos sorties ont changé depuis cette réponse"
+          role="status"
+          testId="questions-caduque"
+        >
+          {' '}
+          : redemandez pour qu’elle porte sur ce que vous avez maintenant.
+        </Avis>
       )}
       {!caduque && etat.etape === 'reponse' && (
         <div data-testid="questions-reponse">
@@ -143,10 +150,11 @@ export function QuestionsClaude() {
         </div>
       )}
       {!caduque && etat.etape === 'retenu' && (
-        <p className={styles.alerte} role="status" data-testid="questions-retenu">
-          Réponse non affichée : elle contenait un nombre qui ne vient pas de vos
+        <Avis ton="discret" mot="Réponse non affichée" role="status" testId="questions-retenu">
+          {' '}
+          : elle contenait un nombre qui ne vient pas de vos
           sorties ({etat.inconnus.join(', ') || 'rien de lisible'}). Vous pouvez redemander.
-        </p>
+        </Avis>
       )}
       {(etat.etape === 'reponse' || etat.etape === 'retenu') && (
         <details className={styles.envoye}>
@@ -155,9 +163,16 @@ export function QuestionsClaude() {
         </details>
       )}
       {etat.etape === 'erreur' && (
-        <p className={styles.alerte} role="alert" data-testid="questions-erreur">
-          {etat.message} {etat.cleRefusee && <LienReglageClaude />}
-        </p>
+        <AvisDuMessage
+          ton="echec"
+          message={etat.message}
+          defaut="Demande refusée."
+          role="alert"
+          testId="questions-erreur"
+        >
+          {' '}
+          {etat.cleRefusee && <LienReglageClaude />}
+        </AvisDuMessage>
       )}
     </section>
   )
