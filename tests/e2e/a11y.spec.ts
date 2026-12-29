@@ -77,8 +77,7 @@ test('aucune violation a11y dans les panneaux ajoutés (filtres, fiche, sortie)'
   })
   await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
-  // Tout déplier : filtres de découverte, bilan de la sortie, fiche détail.
-  await page.getByTestId('discovery-filters').locator('summary').click()
+  // Tout déplier : bilan de la sortie, fiche détail.
   await expect(page.getByTestId('list-length')).toBeVisible()
   await page.getByTestId('track-toggle-sortie.gpx').click()
   await expect(page.getByTestId('track-outing')).toBeVisible()
@@ -115,7 +114,8 @@ test('aucune violation a11y dans les panneaux ajoutés (filtres, fiche, sortie)'
 async function tabJusqua(
   page: import('@playwright/test').Page,
   repere: { testId?: string; texte?: string; dans?: string },
-  // Le sélecteur de zone à lui seul en compte plus de quarante.
+  // 100 depuis #760 : « Trouver une sortie » est déplié avant la liste, et ses
+  // commandes se traversent ; 120 depuis les six zones de #1116. Un garde-fou contre la boucle, pas un seuil.
   maximum = 120,
 ): Promise<number> {
   for (let coups = 1; coups <= maximum; coups += 1) {

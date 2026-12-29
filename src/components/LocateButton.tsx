@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { formatAccuracy, isAccuracyPoor } from '../core/geolocation.ts'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './LocateButton.module.css'
 
 /**
@@ -23,9 +24,14 @@ export function LocateButton({ avant = null }: { avant?: ReactNode } = {}) {
     <div className={styles.wrapper}>
       {avant}
       {geoError && (
-        <p className={`avis avis-erreur ${styles.error}`} role="alert" data-testid="geo-error">
-          {geoError}
-        </p>
+        <AvisDuMessage
+          ton="erreur"
+          message={geoError}
+          defaut="Position introuvable."
+          className={styles.error}
+          role="alert"
+          testId="geo-error"
+        />
       )}
       {geoWatching && userPosition && (
         <p

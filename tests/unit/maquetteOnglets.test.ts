@@ -74,7 +74,7 @@ describe('sectionsDeLOnglet', () => {
     'itinerairesPerso',
     'tableauDeBord',
     'objectifs',
-    'prochaineSortie',
+    'trouverUneSortie',
     'historique',
     'listeItineraires',
     'reglages',
@@ -99,11 +99,11 @@ describe('sectionsDeLOnglet', () => {
   })
 
   it('remonte les trois fonctions enterrées dans Progression', () => {
-    // Objectifs, prochaine sortie et découverte étaient coincées entre
+    // Objectifs, « Trouver une sortie » et la liste étaient coincées entre
     // Réglages et Sauvegarde.
     const progression = sectionsDeLOnglet('progression')
     expect(progression).toContain('objectifs')
-    expect(progression).toContain('prochaineSortie')
+    expect(progression).toContain('trouverUneSortie')
     expect(progression).toContain('listeItineraires')
   })
 

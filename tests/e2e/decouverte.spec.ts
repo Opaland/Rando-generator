@@ -33,7 +33,6 @@ test('les filtres de découverte trient sur durée, forme et longueur', async ({
   await expect(list).toContainText('boucle')
   await expect(list).toContainText('≈')
 
-  await page.getByTestId('discovery-filters').locator('summary').click()
 
   // Moins de 2 h : la Grande Traversée (4 h) sort.
   await page.getByTestId('list-duration').selectOption({ label: 'moins de 2 h' })
@@ -75,7 +74,6 @@ test('le filtre de proximité ne retire rien tant que la position est inconnue',
   await expect(list).toContainText('Boucle du Vallon', { timeout: 15_000 })
   await afficherTousLesReseaux(page)
 
-  await page.getByTestId('discovery-filters').locator('summary').click()
   await page.getByTestId('list-nearby').selectOption({ label: 'à moins de 5 km' })
 
   // Filtrer sur une donnée qu'on n'a pas reviendrait à vider la liste sans
@@ -110,7 +108,6 @@ test.describe('avec une position connue', () => {
       timeout: 10_000,
     })
 
-    await page.getByTestId('discovery-filters').locator('summary').click()
     await page.getByTestId('list-nearby').selectOption({ label: 'à moins de 5 km' })
 
     // Le GR 7 passe sous nos pieds ; les boucles de la fixture sont à

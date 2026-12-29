@@ -1,12 +1,12 @@
 .section {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .row {
   display: flex;
   align-items: center;
-  gap: var(--espace-6);
+  gap: var(--pas-3);
 }
 
 .row input[type='range'] {
@@ -39,13 +39,13 @@
 /* Seuil « bouclé » : un réglage à trois valeurs, pas un curseur — entre 90 et
    100 % il n'y a pas de continuum, il y a trois manières de compter. */
 .fieldset {
-  margin: var(--espace-7) 0 0;
+  margin: var(--pas-4) 0 0;
   padding: 0;
   border: none;
   border-top: 1px solid var(--gris-vert-clair);
-  padding-top: var(--espace-6);
+  padding-top: var(--pas-3);
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .legend {
@@ -55,33 +55,33 @@
 .choices {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-3) var(--espace-7);
+  gap: var(--pas-2) var(--pas-4);
 }
 
 .choice {
   display: inline-flex;
   align-items: center;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   cursor: pointer;
 }
 
 .niveaux {
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
 }
 
 .niveau {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   align-items: start;
   /* 44 px : le réglage se touche avec des doigts qui ne visent pas bien —
      c'est l'arthrose de Jeanine qui a motivé l'issue #174 autant que le
      vocabulaire. */
   min-height: 44px;
-  padding: var(--espace-3);
+  padding: var(--pas-2);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   cursor: pointer;
 }
 
@@ -102,7 +102,7 @@
 }
 
 .detail {
-  margin-top: var(--espace-4);
+  margin-top: var(--pas-2);
 }
 
 .detailTitre {

@@ -1,3 +1,5 @@
+import { SectionDAPropos } from './SectionDAPropos.tsx'
+
 /**
  * « Ce qui sort de votre appareil, et pour qui » : la liste nominative des
  * tiers, dans « À propos ».
@@ -10,8 +12,7 @@
  */
 export function CeQuiSort() {
   return (
-    <section data-testid="about-sortant">
-      <h3 className="titre-2">Ce qui sort de votre appareil, et pour qui</h3>
+    <SectionDAPropos cle="sortant" testId="about-sortant">
       <p>
         Sentiers n’a pas de serveur, mais il interroge des services publics
         tiers pour faire son travail. Ces services voient donc passer
@@ -101,6 +102,6 @@ export function CeQuiSort() {
         dans le navigateur&nbsp;: elle sert à vous placer sur la carte et
         n’est envoyée à aucun de ces services.
       </p>
-    </section>
+    </SectionDAPropos>
   )
 }

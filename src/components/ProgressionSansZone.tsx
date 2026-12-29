@@ -1,4 +1,4 @@
-import styles from './ProgressionSansZone.module.css'
+import { EtatVide } from './EtatVide.tsx'
 
 /**
  * L'onglet « Progression » sans zone (audit du 02/12, I4, #764).
@@ -22,10 +22,13 @@ export function ProgressionSansZone({
   onChoisirUneZone: () => void
 }) {
   return (
-    <section className={styles.vide} data-testid="progression-sans-zone">
-      <p className={styles.texte}>
+    <EtatVide
+      mot={zoneChoisie ? 'Aucun itinéraire à mesurer dans la zone choisie.' : 'Pas encore de zone.'}
+      testId="progression-sans-zone"
+    >
+      <p>
         {zoneChoisie
-          ? 'La zone choisie n’a aucun itinéraire à mesurer : l’onglet Carte dit pourquoi.'
+          ? 'L’onglet Carte dit pourquoi.'
           : 'Votre progression se mesure sur les itinéraires balisés d’une zone. Choisissez-en une pour la voir.'}
       </p>
       <button
@@ -36,6 +39,6 @@ export function ProgressionSansZone({
       >
         Choisir une zone
       </button>
-    </section>
+    </EtatVide>
   )
 }

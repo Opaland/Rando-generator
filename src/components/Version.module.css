@@ -1,6 +1,6 @@
 .dialog {
   border: none;
-  border-radius: var(--rayon-lg);
+  border-radius: var(--rayon);
   padding: 0;
   max-width: 420px;
   width: calc(100% - 32px);
@@ -15,8 +15,8 @@
 
 .contenu {
   display: grid;
-  gap: var(--espace-5);
-  padding: var(--espace-7);
+  gap: var(--pas-3);
+  padding: var(--pas-4);
   font-size: var(--texte-courant);
 }
 
@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
 }
 
 .titre h2,
@@ -34,6 +34,6 @@
 
 .contenu ul {
   display: grid;
-  gap: var(--espace-4);
-  padding-inline-start: var(--espace-7);
+  gap: var(--pas-2);
+  padding-inline-start: var(--pas-4);
 }

@@ -52,7 +52,7 @@ describe('sectionsVisibles', () => {
     expect(toutes.objectifs).toBe(true)
     expect(toutes.historique).toBe(true)
     expect(toutes.itineraires).toBe(true)
-    expect(toutes.prochaineSortie).toBe(true)
+    expect(toutes.trouverUneSortie).toBe(true)
   })
 
   it('le mode simple cache, mais laisse de quoi faire la tâche', () => {
@@ -65,7 +65,7 @@ describe('sectionsVisibles', () => {
     // Ce qui suppose du vocabulaire ou un projet disparaît.
     expect(simple.reglages).toBe(false)
     expect(simple.objectifs).toBe(false)
-    expect(simple.prochaineSortie).toBe(false)
+    expect(simple.trouverUneSortie).toBe(false)
     expect(simple.itineraires).toBe(false)
     expect(simple.sauvegarde).toBe(false)
   })

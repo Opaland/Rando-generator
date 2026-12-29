@@ -93,7 +93,8 @@ distingue donc plus par sa teinte : il est **souligné**
 | `--erreur-fond` | `#fdecec` | Quelque chose a échoué |
 | `--erreur-bord` | `var(--danger-texte)` | Son filet, à la brique et non au rouge du GR (#1096) |
 | `--attention-fond` | `#fdf6e3` | **À vous de voir** — ni échec, ni réussite, ou une information à connaître |
-| `--attention-bord` | `#d9a400` | Son filet |
+| `--attention-bord` | `#7a5c00` | Son filet et son signe, à l’ambre et non au jaune du PR (#1098) |
+| `--bistre` | `#a8672a` | Les courbes de niveau d’un écran vide, à 30 % ; jamais du texte |
 | `--danger-fond` | `#fff5f6` | Suppression, premier temps |
 | `--danger-fond-fort` | `#fbd8d8` | Suppression, confirmation |
 | `--danger-texte` | `#8e0c22` | Suppression, texte et lien |
@@ -123,22 +124,22 @@ personne de trancher. Les peindre en rouge serait leur mentir.
 
 ## Espacement
 
-Huit paliers. Le pas de 2 px jusqu'à 12 px n'est pas un choix de goût : c'est
-ce que les seize valeurs préexistantes dessinaient déjà.
+Sept pas (#1099). Il y en avait huit, de 2 px en 2 px jusqu'à 12, qu'on ne
+distinguait pas à l'œil, et rien au-delà de 24.
 
-| Jeton | Valeur |
-|---|---|
-| `--espace-1` | `2px` |
-| `--espace-2` | `4px` |
-| `--espace-3` | `6px` |
-| `--espace-4` | `8px` |
-| `--espace-5` | `10px` |
-| `--espace-6` | `12px` |
-| `--espace-7` | `16px` |
-| `--espace-8` | `24px` |
+| Jeton | Valeur | Avant |
+|---|---|---|
+| `--pas-1` | `4px` | 2 et 4 |
+| `--pas-2` | `8px` | 6 et 8 |
+| `--pas-3` | `12px` | 10 et 12 |
+| `--pas-4` | `16px` | 16 |
+| `--pas-5` | `24px` | 24 |
+| `--pas-6` | `32px` | rien |
+| `--pas-7` | `48px` | rien |
 
 **Rien en dur.** Une valeur d'espacement écrite à la main est un palier de
-plus, et c'est ainsi qu'on repasse de huit à seize.
+plus, et c'est ainsi qu'on repasse de sept à seize :
+`tests/unit/jetons.test.ts` la refuse.
 
 Deux exceptions légitimes, et elles se commentent sur place :
 
@@ -153,10 +154,10 @@ Deux exceptions légitimes, et elles se commentent sur place :
 
 | Jeton | Valeur | Usage |
 |---|---|---|
-| `--rayon-xs` | `2px` | Marqueurs, puces |
-| `--rayon-sm` | `4px` | Petites surfaces, champs |
-| `--rayon-md` | `6px` | Boutons, lignes, cartes |
-| `--rayon-lg` | `10px` | Grandes surfaces flottantes |
+| `--rayon-balise` | `2px` | Balises, barres, traits de légende |
+| `--rayon` | `8px` | Boutons, champs, blocs, panneaux |
+| `--rayon-feuille` | `16px` | La feuille du téléphone |
+| `--rayon-pilule` | `999px` | Ce qui flotte sur la carte |
 
 Les ombres se distinguent par **ce qu'elles portent** et non par leur taille.
 
@@ -250,16 +251,37 @@ compris ceux qui restent à résorber (#729).
 
 ## Avis
 
-Un filet à gauche et un fond, pour ce que l'application a à dire hors du fil
-du texte (#728). `.avis`, et **un** ton :
+Un filet à gauche, un signe, un premier mot en gras, puis la phrase, pour ce
+que l'application a à dire hors du fil du texte (#728, #1098). Un seul
+composant, `src/components/Avis.tsx`, et **un** ton :
 
-| Classe | Ce que ça dit |
-|---|---|
-| `.avis-attention` | À savoir avant de continuer, ou en cours |
-| `.avis-erreur` | Quelque chose a échoué, et bloque |
-| `.avis-neutre` | C'est fait, ou c'est une précision |
-| `.avis-discret` | Inhabituel sans être une panne |
-| `.avis-echec` | Le discret, quand il a vraiment échoué |
+| Ton | Signe | Ce que ça dit |
+|---|---|---|
+| `attention` | triangle | À savoir avant de continuer |
+| `erreur` | octogone | Quelque chose a échoué, et bloque |
+| `neutre` | coche, ou « i » pour une précision | C'est fait, ou c'est une précision |
+| `discret` | « i » | Inhabituel sans être une panne |
+| `echec` | octogone | Le discret, quand il a vraiment échoué |
+| `attente` | cercle qui tourne | En cours |
+
+Le mot en gras est obligatoire. Quand le texte vient du magasin,
+`src/components/AvisDuMessage.tsx` y met le premier membre de la phrase.
+
+## Les quatre états
+
+Relevés écran par écran le 29/12 (#1098).
+
+| État | Forme | Où |
+|---|---|---|
+| Vide | `src/components/EtatVide.tsx` : courbes de niveau, une phrase, au plus un bouton | « Progression » sans zone, « Mes sorties » sans sortie, liste dont les filtres écartent tout |
+| Chargement | avis `attente` ; ce qu'on attend, depuis quand et « Annuler » quand on les sait | zone, imports, relief, points d'intérêt, carte |
+| Erreur | avis `erreur` ou `echec` | zone, lieu, tracé, position, import, sauvegarde, sortie, relief, Claude, carte |
+| Hors ligne | avis `attention`, une ligne ; le détail au toucher | bandeau sous l'en-tête |
+
+Restent des phrases, exprès : ce qui n'est vide que dans une section qui a
+autre chose à dire (« aucun point d'intérêt à proximité », « rien à
+sauvegarder »), et l'attente écrite dans un titre ou sur le bouton même qui
+l'a lancée.
 
 ---
 

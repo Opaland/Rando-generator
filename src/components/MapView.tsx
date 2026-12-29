@@ -12,6 +12,7 @@ import { useMapInteractions } from './map/useMapInteractions.ts'
 import { useMapSources } from './map/useMapSources.ts'
 import { MapLegend } from './MapLegend.tsx'
 import { ViseurDuTrace } from './ViseurDuTrace.tsx'
+import { Avis } from './Avis.tsx'
 import styles from './MapView.module.css'
 
 export function MapView() {
@@ -92,11 +93,17 @@ export function MapView() {
       aria-label="Carte des itinéraires de randonnée"
     >
       {mapError && (
-        <p className={`avis avis-erreur ${styles.mapError}`} role="alert" data-testid="map-error">
-          La carte ne peut pas s’afficher (accélération graphique
-          indisponible). Les statistiques et les listes restent utilisables ;
+        <Avis
+          ton="erreur"
+          mot="La carte ne peut pas s’afficher"
+          className={styles.mapError}
+          role="alert"
+          testId="map-error"
+        >
+          {' '}
+          (accélération graphique indisponible). Les statistiques et les listes restent utilisables ;
           essayez un autre navigateur pour voir la carte.
-        </p>
+        </Avis>
       )}
       {/*
         Ce qui rend une légende utile est décidé par la légende elle-même

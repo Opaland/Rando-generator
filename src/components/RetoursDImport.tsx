@@ -1,5 +1,6 @@
 import { useAppStore } from '../store/appStore.ts'
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
+import { Avis } from './Avis.tsx'
 import styles from './TrackManager.module.css'
 
 /**
@@ -26,22 +27,22 @@ export function RetoursDImport() {
   return (
     <div ref={ref} className={styles.retours}>
       {avis.length > 0 && (
-        <div className={`avis avis-neutre ${styles.avis}`} role="status" data-testid="gpx-avis">
+        <Avis ton="neutre" signe="info" mot="À savoir." role="status" testId="gpx-avis">
           <ul>
             {avis.map((ligne) => (
               <li key={ligne}>{ligne}</li>
             ))}
           </ul>
-        </div>
+        </Avis>
       )}
       {erreurs.length > 0 && (
-        <div className={`avis avis-erreur ${styles.errors}`} role="alert" data-testid="gpx-errors">
+        <Avis ton="erreur" mot="Import incomplet." role="alert" testId="gpx-errors">
           <ul>
             {erreurs.map((err) => (
               <li key={err}>{err}</li>
             ))}
           </ul>
-        </div>
+        </Avis>
       )}
       <button type="button" className={styles.retoursOk} onClick={effacer}>
         OK

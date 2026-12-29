@@ -101,6 +101,57 @@ describe('les jetons du design system', () => {
   })
 
   /*
+    Sept pas et trois rayons, plus la pilule (#1099). Un huitième demande de
+    changer cette ligne.
+  */
+  it('sept pas et trois rayons, plus la pilule', () => {
+    const valeurs = (prefixe: RegExp) =>
+      Object.fromEntries(
+        [...indexCss.matchAll(/^\s*(--[a-z0-9-]+)\s*:\s*([^;]+);/gm)]
+          .filter(([, nom = '']) => prefixe.test(nom))
+          .map(([, nom = '', valeur = '']) => [nom, valeur]),
+      )
+    expect(valeurs(/^--(pas|espace)-/)).toEqual({
+      '--pas-1': '4px',
+      '--pas-2': '8px',
+      '--pas-3': '12px',
+      '--pas-4': '16px',
+      '--pas-5': '24px',
+      '--pas-6': '32px',
+      '--pas-7': '48px',
+    })
+    expect(valeurs(/^--rayon/)).toEqual({
+      '--rayon-balise': '2px',
+      '--rayon': '8px',
+      '--rayon-feuille': '16px',
+      '--rayon-pilule': '999px',
+    })
+  })
+
+  it('aucun espacement ni rayon écrit en dur', () => {
+    // La feuille globale et celle d'`App` comprises : les deux rayons de la
+    // feuille du téléphone et celui de la pilule s'y cachaient.
+    const toutes = import.meta.glob('../../src/*.module.css', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    })
+    const lues = [
+      ...feuilles,
+      { nom: 'index.css', css: indexCss },
+      ...Object.entries(toutes).map(([nom, css]) => ({ nom, css: sansCommentaires(css) })),
+    ]
+    expect(lues.length).toBeGreaterThan(feuilles.length + 1)
+    const enDur = lues.flatMap(({ nom, css }) =>
+      [...css.matchAll(/(?:^|[\s;{])((?:padding|margin|border-radius)[a-z-]*|(?:row-|column-)?gap):\s*([^;}]+)/g)]
+        // `-1px` : le retrait des textes réservés aux lecteurs d'écran.
+        .filter(([, , valeur = '']) => /(?<![\d.-])[1-9][\d.]*px/.test(valeur))
+        .map(([, prop = '', valeur = '']) => `${nom} → ${prop}: ${valeur}`),
+    )
+    expect(enDur).toEqual([])
+  })
+
+  /*
     Dix paliers sont nés d'un fichier à l'autre, sans que personne l'ait
     décidé (#1097). Un sixième palier demande de changer cette ligne, donc
     de dire pourquoi ; une seconde pile de polices aussi.

@@ -1,3 +1,4 @@
+import { SectionDAPropos } from './SectionDAPropos.tsx'
 import { ReseauxDepartementaux } from './ReseauxDepartementaux.tsx'
 
 /**
@@ -12,8 +13,7 @@ import { ReseauxDepartementaux } from './ReseauxDepartementaux.tsx'
  */
 export function DonneesEtLicences() {
   return (
-    <section>
-      <h3 className="titre-2">Données et licences</h3>
+    <SectionDAPropos cle="licences">
       <ul>
         <li>
           Les tracés d’itinéraires proviennent d’
@@ -89,6 +89,6 @@ export function DonneesEtLicences() {
           , avec repli sur les tuiles OpenStreetMap.
         </li>
       </ul>
-    </section>
+    </SectionDAPropos>
   )
 }

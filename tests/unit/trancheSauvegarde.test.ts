@@ -13,6 +13,7 @@ import {
 } from '../../src/core/backup.ts'
 import type { Itinerary, Track } from '../../src/core/types.ts'
 import type { ParcoursDeclare } from '../../src/core/declaratif.ts'
+import { estInterrompue } from '../../src/store/ecrireLaRestauration.ts'
 
 /**
  * La tranche « sauvegarde » du store (issue #155, cinquième tranche).
@@ -578,6 +579,7 @@ describe('une restauration qui s’arrête en route', () => {
       await archive({ tracks: [TRACE_A, TRACE_B] }),
     )
     expect(etat().backupMessage).toMatch(/interrompue/)
+    expect(estInterrompue(etat().backupMessage ?? '')).toBe(true)
     expect(etat().backupMessage).toMatch(/1 sortie ajoutée/)
   })
 

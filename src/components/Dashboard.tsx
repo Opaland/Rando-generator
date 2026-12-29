@@ -18,6 +18,7 @@ import { summaryCardBlob } from '../lib/summaryCard.ts'
 import { downloadBlob } from '../lib/download.ts'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import { ReseauDuDepartement } from './ReseauDuDepartement.tsx'
+import { Avis } from './Avis.tsx'
 import styles from './Dashboard.module.css'
 
 const NETWORK_LABELS: Record<Network, string> = {
@@ -150,22 +151,26 @@ export function Dashboard({
       <AnnonceDuCalcul />
 
       {celebration && itineraireFete && (
-        <p
-          className={`avis avis-neutre ${styles.celebration}`}
+        <Avis
+          ton="neutre"
+          mot={nomComplet(itineraireFete)}
+          className={styles.celebration}
           role="status"
-          data-testid="celebration"
+          testId="celebration"
+          geste={
+            <button
+              type="button"
+              className="btn-icon-close"
+              aria-label="Masquer cette annonce"
+              onClick={dismissCelebration}
+            >
+              ×
+            </button>
+          }
         >
-          <strong>{nomComplet(itineraireFete)}</strong>{' '}
+          {' '}
           passe {celebration.milestone} %.
-          <button
-            type="button"
-            className={styles.celebrationClose}
-            aria-label="Masquer cette annonce"
-            onClick={dismissCelebration}
-          >
-            ×
-          </button>
-        </p>
+        </Avis>
       )}
 
       {global && (

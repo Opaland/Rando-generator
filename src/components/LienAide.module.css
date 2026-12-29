@@ -1,0 +1,16 @@
+.lien {
+  justify-self: start;
+  gap: var(--pas-2);
+  text-align: left;
+}
+
+/* Le rond ne se touche pas à part : toute la ligne est le bouton. */
+.signe {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 1.5em;
+  height: 1.5em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}

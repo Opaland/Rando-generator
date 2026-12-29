@@ -1,19 +1,6 @@
 import { useMemo } from 'react'
 import { useAppStore } from '../store/appStore.ts'
-import {
-  ALL_FILTERS,
-  CHAMPS_DU_PILOTE,
-  CHAMPS_LIBRES,
-  CHAMPS_PILOTES,
-  DENIVELES,
-  DUREES,
-  LONGUEURS,
-  PROXIMITES,
-  TOUTES_LONGUEURS,
-  itineraryFacts,
-  type DiscoveryFilters,
-} from '../core/discovery.ts'
-import { DiscoveryFiltersPanel } from './DiscoveryFiltersPanel.tsx'
+import { itineraryFacts } from '../core/discovery.ts'
 import { assessItinerary, hasGaps } from '../core/dataQuality.ts'
 import {
   avancementDuParcours,
@@ -23,20 +10,23 @@ import type { Itinerary, LonLat, Network } from '../core/types.ts'
 import { displayName, nomComplet } from '../lib/format.ts'
 import { ExplicationDesSignes } from './ExplicationDesSignes.tsx'
 import { LigneDItineraire } from './LigneDItineraire.tsx'
+import { LienAide } from './LienAide.tsx'
+import { EtatVide } from './EtatVide.tsx'
 import { ParcoursDansLaListe } from './ParcoursDansLaListe.tsx'
 import { NETWORK_BADGES, nomParlant } from '../lib/networkDisplay.ts'
 import { direLesMasques } from '../lib/reseauxMasques.ts'
 import { detoursParItineraire, type DetoursPoi } from '../core/poisDeZone.ts'
-import { lireIntention } from '../core/intention.ts'
 import { RESEAUX_FILTRABLES } from '../core/reseaux.ts'
 import { comptesMasques } from '../core/lisibilite.ts'
 import { useReseauxVisibles } from '../store/reseauxVisibles.ts'
 import {
+  filtresPoses,
+  palierDEau,
   poserFiltre,
   useFiltresDeSortie,
   type SortKey,
 } from '../store/filtresDeSortie.ts'
-import { criteresAElargir, phraseDeListeVide, } from '../core/listeVide.ts'
+import { criteresAElargir, conseilDeListeVide, LISTE_VIDE } from '../core/listeVide.ts'
 import { criteresDeListe } from './criteresDeListe.ts'
 import styles from './ItineraryList.module.css'
 
@@ -47,27 +37,10 @@ import styles from './ItineraryList.module.css'
 */
 const setQuery = poserFiltre('query')
 const setSortKey = poserFiltre('sortKey')
-const setLongueurIndex = poserFiltre('longueurIndex')
-const setDureeIndex = poserFiltre('dureeIndex')
-const setDeniveleIndex = poserFiltre('deniveleIndex')
-const setProximiteIndex = poserFiltre('proximiteIndex')
-const setShape = poserFiltre('shape')
-const setSol = poserFiltre('sol')
-const setDetourEau = poserFiltre('detourEau')
-const setDepuisQuestion = poserFiltre('depuisQuestion')
-const setQuestion = poserFiltre('question')
-const setIncompris = poserFiltre('incompris')
-const setCompris = poserFiltre('compris')
-
-
-type ChampPilote = (typeof CHAMPS_PILOTES)[number]
 
 export function ItineraryList() {
   const itineraries = useAppStore((s) => s.itineraries)
   const poisZone = useAppStore((s) => s.poisZone)
-  const poisZoneLoading = useAppStore((s) => s.poisZoneLoading)
-  const poisZoneTronque = useAppStore((s) => s.poisZoneTronque)
-  const chargerPoisDeLaZone = useAppStore((s) => s.chargerPoisDeLaZone)
   const matching = useAppStore((s) => s.matching)
   const parcoursDeclares = useAppStore((s) => s.parcoursDeclares)
   const coches = useMemo(
@@ -90,9 +63,6 @@ export function ItineraryList() {
     sol,
     detourEau,
     depuisQuestion,
-    question,
-    incompris,
-    compris,
   } = useFiltresDeSortie()
   /*
     Les réseaux montrés viennent du store et non d'un `useState` : la carte
@@ -109,63 +79,6 @@ export function ItineraryList() {
     () => new Set<Network>(reseauxVisibles),
     [reseauxVisibles],
   )
-  const lancerLaQuestion = (texte: string) => {
-    const lue = lireIntention(texte)
-    if (lue.compris.length === 0) {
-      setDepuisQuestion(null)
-      setIncompris(lue.incompris)
-      setCompris([])
-      return
-    }
-    /*
-      `shape` et `sol` ont des options exactes dans leurs listes : la
-      question les y pose directement. Les cinq autres sont des nombres
-      libres, qu'aucun palier ne représente forcément.
-
-      Une boucle sur la table plutôt que cinq `else if` recopiés : ils
-      disaient la même chose cinq fois, et le cinquième était de toute façon
-      inatteignable pour le vérificateur de types. `lue.filtres` part de
-      `ALL_FILTERS`, tout à `null` — seul ce qu'une règle a posé en sort.
-    */
-    setShape(lue.filtres.shape)
-    setSol(lue.filtres.sol)
-    const pose: Partial<DiscoveryFilters> = {}
-    for (const clef of CHAMPS_LIBRES) {
-      const valeur = lue.filtres[clef]
-      if (valeur !== null) pose[clef] = valeur
-    }
-    setDepuisQuestion(Object.keys(pose).length > 0 ? pose : null)
-    setIncompris(lue.incompris)
-    setCompris(lue.compris)
-  }
-
-  /**
-   * Rendre la main sur un champ que la question tenait.
-   *
-   * Les deux bornes de longueur partent ensemble : une question qui a posé
-   * « entre 8 et 12 km » ne laisse pas un minimum orphelin quand on choisit
-   * un palier à la main.
-   *
-   * On reconstruit l'objet à partir des clés qu'on garde, plutôt que de
-   * poser `undefined` : `exactOptionalPropertyTypes` refuse la seconde
-   * façon, et il a raison — « absent » et « présent et indéfini » ne sont
-   * pas la même chose quand on étale l'objet sur les filtres.
-   */
-  const reprendreLaMain = (champ: ChampPilote) => {
-    setDepuisQuestion((avant) => {
-      if (!avant) return avant
-      const gardees = CHAMPS_PILOTES.filter((c) => c !== champ).flatMap(
-        (c) => CHAMPS_DU_PILOTE[c],
-      )
-      const apres: Partial<DiscoveryFilters> = {}
-      for (const clef of gardees) {
-        const valeur = avant[clef]
-        if (valeur !== undefined) apres[clef] = valeur
-      }
-      return Object.keys(apres).length > 0 ? apres : null
-    })
-  }
-
   const resultById = useMemo(
     () => new Map((matching?.results ?? []).map((r) => [r.itineraryId, r])),
     [matching],
@@ -188,30 +101,19 @@ export function ItineraryList() {
     )
   }, [itineraries, poisZone])
 
-  const filters = useMemo<DiscoveryFilters>(() => {
-    const plage = LONGUEURS[longueurIndex] ?? TOUTES_LONGUEURS
-    return {
-      ...ALL_FILTERS,
-      minKm: plage.minKm,
-      maxKm: plage.maxKm,
-      maxMinutes: DUREES[dureeIndex]?.minutes ?? null,
-      maxGain: DENIVELES[deniveleIndex]?.gain ?? null,
-      maxAwayKm: PROXIMITES[proximiteIndex]?.km ?? null,
-      shape,
-      sol,
-      // Ce que la question a posé l'emporte sur le palier, et seulement sur
-      // les champs qu'elle a posés : elle n'efface rien d'autre.
-      ...depuisQuestion,
-    }
-  }, [
-    longueurIndex,
-    dureeIndex,
-    deniveleIndex,
-    proximiteIndex,
-    shape,
-    sol,
-    depuisQuestion,
-  ])
+  const filters = useMemo(
+    () =>
+      filtresPoses({
+        longueurIndex,
+        dureeIndex,
+        deniveleIndex,
+        proximiteIndex,
+        shape,
+        sol,
+        depuisQuestion,
+      }),
+    [longueurIndex, dureeIndex, deniveleIndex, proximiteIndex, shape, sol, depuisQuestion],
+  )
 
   /*
     Ce que le filtre de réseau retire, par réseau.
@@ -228,22 +130,7 @@ export function ItineraryList() {
   )
   const ditMasques = direLesMasques(masques)
 
-  /*
-    Le palier d'eau ne vaut que sur les points chargés pour cette zone. Gardé
-    d'une zone à l'autre (#761), il vidait la liste de la suivante, où rien
-    n'est encore cherché — et son `<select>` n'y existe pas encore pour le
-    montrer (relecture adverse du 17/12).
-  */
-  const palierEau = poisZone.length > 0 ? detourEau : null
-  const filtresActifs =
-    palierEau !== null ||
-    filters.minKm !== null ||
-    filters.maxKm !== null ||
-    filters.maxMinutes !== null ||
-    filters.maxGain !== null ||
-    filters.maxAwayKm !== null ||
-    filters.shape !== 'all' ||
-    filters.sol !== 'all'
+  const palierEau = palierDEau(detourEau, poisZone.length > 0)
 
   // Le GPS bouge en permanence — un relevé par seconde en marchant. Arrondir
   // la position ne suffisait pas : le tableau était recréé à chaque relevé,
@@ -377,20 +264,6 @@ export function ItineraryList() {
 
   if (itineraries.length === 0) return null
 
-  const reinitialiser = () => {
-    setLongueurIndex(0)
-    setDureeIndex(0)
-    setDeniveleIndex(0)
-    setProximiteIndex(0)
-    setShape('all')
-    setSol('all')
-    setDetourEau(null)
-    setDepuisQuestion(null)
-    setQuestion('')
-    setIncompris([])
-    setCompris([])
-  }
-
   return (
     <details className={styles.section} open>
       <summary className="acc-summary">
@@ -439,6 +312,7 @@ export function ItineraryList() {
             </label>
           ))}
         </div>
+        <LienAide section="reseaux">Ce que veulent dire ces cases</LienAide>
         <label className={styles.sort}>
           Trier par{' '}
           <select
@@ -461,10 +335,8 @@ export function ItineraryList() {
 
         Un GR absent de la liste sans que rien ne le signale est un mensonge
         par omission : la personne conclut qu'il n'y a pas de GR dans la
-        zone, ce qui est faux. La ligne est **au-dessus** du panneau
-        « Trouver une sortie », replié par défaut — le §6quinquies vaut aussi
-        pour un lecteur : ce qui est replié par défaut est ce qu'on oublie
-        par défaut.
+        zone, ce qui est faux. La ligne est donc dans la liste
+        elle-même, et jamais derrière un repli.
       */}
       {masques.length > 0 && (
         <p className={styles.masques} data-testid="list-masques">
@@ -476,43 +348,10 @@ export function ItineraryList() {
         </p>
       )}
 
-      <DiscoveryFiltersPanel
-        filtresActifs={filtresActifs}
-        question={question}
-        setQuestion={setQuestion}
-        lancerLaQuestion={lancerLaQuestion}
-        compris={compris}
-        incompris={incompris}
-        depuisQuestion={depuisQuestion}
-        longueurIndex={longueurIndex}
-        setLongueurIndex={setLongueurIndex}
-        dureeIndex={dureeIndex}
-        setDureeIndex={setDureeIndex}
-        deniveleIndex={deniveleIndex}
-        setDeniveleIndex={setDeniveleIndex}
-        shape={shape}
-        setShape={setShape}
-        sol={sol}
-        setSol={setSol}
-        proximiteIndex={proximiteIndex}
-        setProximiteIndex={setProximiteIndex}
-        reprendreLaMain={reprendreLaMain}
-        hasPois={poisZone.length > 0}
-        poisZoneLoading={poisZoneLoading}
-        hasItineraries={itineraries.length > 0}
-        chargerPoisDeLaZone={() => void chargerPoisDeLaZone()}
-        detourEau={detourEau}
-        setDetourEau={setDetourEau}
-        poisZoneTronque={poisZoneTronque}
-        proximiteFiltreActif={filters.maxAwayKm !== null}
-        userPosition={userPosition}
-        reinitialiser={reinitialiser}
-      />
-
       {rows.length === 0 && (
-        <p className={styles.hint} data-testid="list-empty">
-          {phraseDeListeVide(criteresAElargir(itineraries, criteres))}
-        </p>
+        <EtatVide mot={LISTE_VIDE} testId="list-empty">
+          <p>{conseilDeListeVide(criteresAElargir(itineraries, criteres))}</p>
+        </EtatVide>
       )}
 
       <ExplicationDesSignes

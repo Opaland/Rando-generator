@@ -5,6 +5,7 @@ import { lienSortant } from '../core/lienSortant.ts'
 import { DETOUR_MAX_METRES, type PoiSitue } from '../core/poiDistance.ts'
 import type { SourcePois } from '../core/poisEmportes.ts'
 import type { LonLat } from '../core/types.ts'
+import { Avis } from './Avis.tsx'
 import styles from './ItineraryDetail.module.css'
 
 /**
@@ -50,9 +51,7 @@ export function PoiSection({
         Points d’intérêt
       </h4>
       {poisLoading && (
-        <p className={styles.hint} role="status">
-          Recherche autour du tracé…
-        </p>
+        <Avis ton="attente" mot="Recherche autour du tracé…" role="status" />
       )}
       {mentionEmport && (
         <p className={styles.hint} data-testid="poi-emportes">
@@ -217,13 +216,14 @@ export function PoiSection({
       )}
 
       {hasSleepingSpot && (
-        <p className={`avis avis-attention ${styles.poiCaveat}`} data-testid="detail-poi-caveat">
+        <Avis ton="attention" mot="À savoir." className={styles.poiCaveat} testId="detail-poi-caveat">
+          {' '}
           « Couchage libre » regroupe refuges non gardés, cabanes et appentis
           : gratuits et sans réservation, mais ni garantis ouverts ni
           entretenus. Ces informations viennent d’OpenStreetMap et peuvent
           être incomplètes ou périmées — vérifiez auprès du gestionnaire avant
           de compter dessus pour une nuit.
-        </p>
+        </Avis>
       )}
     </section>
   )

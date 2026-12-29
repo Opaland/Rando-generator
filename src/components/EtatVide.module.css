@@ -1,0 +1,31 @@
+.vide {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: var(--pas-2);
+  justify-items: start;
+  padding: var(--pas-4);
+  background: var(--blanc-carte);
+  border: 1px solid var(--gris-vert-clair);
+  border-radius: var(--rayon);
+}
+
+.vide p {
+  margin: 0;
+}
+
+.vide > * {
+  position: relative;
+}
+
+.vide > .courbes {
+  position: absolute;
+  inset: 0 0 0 auto;
+  /* Ses proportions, toujours : la carte coupe à gauche ce qui dépasse. */
+  height: 100%;
+  aspect-ratio: 10 / 3;
+  fill: none;
+  stroke: var(--bistre);
+  /* Un décor, sous le texte : 30 % au plus (`docs/PROPOSITION_DA_DS_26_12.md`). */
+  stroke-opacity: 0.3;
+}

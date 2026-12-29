@@ -53,7 +53,7 @@ test('une zone choisie mais vide n’est pas « aucune zone »', async ({ page }
 
   await page.getByTestId('onglet-progression').click()
   const vide = page.getByTestId('progression-sans-zone')
-  await expect(vide).toContainText('aucun itinéraire à mesurer')
+  await expect(vide).toContainText('Aucun itinéraire à mesurer')
   await expect(vide).not.toContainText('Choisissez-en une')
 })
 
@@ -108,7 +108,7 @@ test('une première zone en erreur n’est pas « aucune zone »', async ({ page
 
   await page.getByTestId('onglet-progression').click()
   const vide = page.getByTestId('progression-sans-zone')
-  await expect(vide).toContainText('aucun itinéraire à mesurer')
+  await expect(vide).toContainText('Aucun itinéraire à mesurer')
 })
 
 test.describe('en mode simple, avec un objectif épinglé', () => {

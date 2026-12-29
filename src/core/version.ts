@@ -3,7 +3,7 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.4.0'
+export const VERSION = '1.5.0'
 
 export const NOUVEAUTES = [
   'La Corse, la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte se choisissent comme zones.',

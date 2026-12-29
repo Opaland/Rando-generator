@@ -186,33 +186,32 @@
      (MapLibre ne lit pas les propriétés personnalisées) — voir
      tests/unit/couleurs.test.ts, qui empêche les copies de diverger. */
   --bleu-position: #1d6fa5;
-  --attention-bord: #d9a400;
+  /* L'ambre, et non le jaune du PR, dont il avait la valeur : 2,1:1 sur ce
+     fond, trop peu pour le signe d'un avis (WCAG 1.4.11, #1098). */
+  --attention-bord: #7a5c00;
+  /* Les courbes de niveau d'un écran vide : un décor, jamais du texte. */
+  --bistre: #a8672a;
 
-  /* Échelle d'espacement (issue #176).
+  /* Sept pas d'espacement et trois rayons, plus la pilule (#1099, direction
+     #733). Il y avait huit pas serrés de 2 px en 2 px jusqu'à 12, qu'on ne
+     distinguait pas à l'œil, et rien au-delà de 24. 2 passe à 4, 6 à 8,
+     10 à 12 : aucun écart ne bouge de plus de 2 px.
 
-     Seize valeurs distinctes cohabitaient dans les feuilles de style, dont
-     des voisines qu'aucune intention ne séparait — 2/3/4/5, 6/7/8, 20/22/24.
-     L'échelle ci-dessous en absorbe 84 % sans rien déplacer d'un pixel ; le
-     reste a été ramené au palier le plus proche, jamais de plus de 2 px.
+     Les noms ont changé exprès : `--espace-7` valait 16, et 48 est le septième
+     pas. Un ancien nom est maintenant introuvable, et
+     `tests/unit/jetons.test.ts` le dit. */
+  --pas-1: 4px;
+  --pas-2: 8px;
+  --pas-3: 12px;
+  --pas-4: 16px;
+  --pas-5: 24px;
+  --pas-6: 32px;
+  --pas-7: 48px;
 
-     Le pas de 2 px jusqu'à 12 px n'est pas un choix de goût : c'est ce que
-     les valeurs existantes dessinaient déjà, et une échelle qui contredirait
-     l'interface qu'elle décrit ne servirait à rien. */
-  --espace-1: 2px;
-  --espace-2: 4px;
-  --espace-3: 6px;
-  --espace-4: 8px;
-  --espace-5: 10px;
-  --espace-6: 12px;
-  --espace-7: 16px;
-  --espace-8: 24px;
-
-  /* Rayons : quatre paliers, recomptés sur l'existant (2/4/6/10 couvrent
-     41 des 56 usages ; 3, 5 et 8 y sont ramenés, jamais de plus de 2 px). */
-  --rayon-xs: 2px;
-  --rayon-sm: 4px;
-  --rayon-md: 6px;
-  --rayon-lg: 10px;
+  --rayon-balise: 2px; /* balises, barres, traits de légende */
+  --rayon: 8px; /* boutons, champs, blocs, panneaux */
+  --rayon-feuille: 16px; /* la feuille du téléphone */
+  --rayon-pilule: 999px; /* ce qui flotte sur la carte */
 
   /* Ombres : trois familles, distinguées par ce qu'elles portent et non par
      leur taille. Huit valeurs cohabitaient, dont des voisines à 2 px de flou
@@ -681,8 +680,8 @@ a:focus-visible,
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: var(--espace-4) var(--espace-7);
-  border-radius: var(--rayon-md);
+  padding: var(--pas-2) var(--pas-4);
+  border-radius: var(--rayon);
   font-size: var(--texte-courant);
   font-weight: 600;
   border: 1px solid transparent;
@@ -740,10 +739,10 @@ a:focus-visible,
   détache du fond, la pilule la distingue des boutons de panneau.
 */
 .btn-carte {
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   /* La moitié de la hauteur : une pilule, pas une valeur de l'échelle des
      rayons. La tokeniser la casserait au premier changement de palier. */
-  border-radius: 22px;
+  border-radius: var(--rayon-pilule);
   border-color: var(--gris-vert-clair);
   background: var(--papier);
   color: var(--encre);
@@ -765,7 +764,7 @@ a:focus-visible,
 .btn-link {
   background: none;
   border: none;
-  padding: 0 var(--espace-2);
+  padding: 0 var(--pas-1);
   min-width: 44px;
   color: var(--action-lisible);
   text-decoration: underline;
@@ -779,19 +778,66 @@ a:focus-visible,
   pour le même ton. Il vit ici, et `npm run listes` refuse un filet gauche
   écrit ailleurs sans être nommé (scripts/jumelles/19-filets.mjs).
 
-  Ne sont posés ici que le filet et le fond — ce qui dit le ton. La marge,
-  le retrait et la taille du texte restent à la feuille qui place l'avis.
+  Une seule forme depuis #1098 : le signe, un premier mot en gras, la phrase,
+  et au bout le geste s'il y en a un. `src/components/Avis.tsx` la compose ;
+  la feuille qui place l'avis ne règle que sa marge et sa taille de texte.
 
-  Cinq tons, par ce qu'ils disent :
-  - attention : à savoir avant de continuer, ou en cours ;
+  Six tons, par ce qu'ils disent :
+  - attention : à savoir avant de continuer ;
   - erreur : quelque chose a échoué, et bloque ;
   - neutre : c'est fait, ou c'est une précision ;
   - discret : inhabituel sans être une panne ;
-  - echec : le discret quand il a vraiment échoué.
+  - echec : le discret quand il a vraiment échoué ;
+  - attente : en cours, le signe tourne.
 */
 .avis {
   border-left: 4px solid var(--avis-bord);
   background: var(--avis-fond);
+}
+
+/* Sans poids (`:where`) : la feuille qui place l'avis garde le dernier mot,
+   quel que soit l'ordre où les feuilles se chargent. */
+:where(.avis) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--pas-3);
+  align-items: start;
+  margin: 0;
+  padding: var(--pas-2) var(--pas-3);
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+  font-size: var(--texte-courant);
+}
+
+/* Le signe tient sur la première ligne, et prend la couleur du filet :
+   3:1 au moins sur le fond (WCAG 1.4.11), `tests/unit/avis.test.ts`. */
+.avis-signe {
+  box-sizing: border-box;
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: 0.125em;
+  color: var(--avis-bord);
+}
+
+.avis-corps {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.avis-suite {
+  grid-column: 1 / -1;
+}
+
+.avis-tourne {
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: avis-tourne 0.8s linear infinite;
+}
+
+@keyframes avis-tourne {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .avis-attention {
@@ -817,6 +863,11 @@ a:focus-visible,
 .avis-echec {
   --avis-bord: var(--erreur-bord);
   --avis-fond: var(--papier);
+}
+
+.avis-attente {
+  --avis-bord: var(--encre-douce);
+  --avis-fond: var(--blanc-carte);
 }
 
 /* Un ton, pas une variante : ce qui détruit se dit à la brique de l'erreur.
@@ -869,7 +920,7 @@ a:focus-visible,
   min-height: 44px;
   border: none;
   background: none;
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
   font-size: var(--texte-titre-1);
   line-height: 1;
   color: var(--encre-douce);
@@ -909,7 +960,7 @@ a:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   cursor: pointer;
   list-style: none;
   min-height: var(--cible-mini);
@@ -1028,7 +1079,7 @@ label:has(> input[type="radio"]) {
      28 px à droite du crédit déplié : la fin des lignes passait dessous
      (#828). */
   .maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact-show {
-    padding-right: calc(var(--cible-mini) + 4px);
+    padding-right: calc(var(--cible-mini) + var(--pas-1));
   }
 }
 
@@ -1074,7 +1125,7 @@ details[open] > .acc-summary::after {
   flex-direction: column;
   width: 22px;
   height: 16px;
-  border-radius: var(--rayon-xs);
+  border-radius: var(--rayon-balise);
   overflow: hidden;
   flex: none;
 }
@@ -1265,7 +1316,7 @@ aside :is(button, label, p, li, h2, h3, span, output) {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: var(--espace-4);
+  column-gap: var(--pas-2);
 }
 
 .portee {
@@ -1413,6 +1464,8 @@ aside :is(button, label, p, li, h2, h3, span, output) {
     /* Fonds d'état : les mêmes teintes, ramenées sous l'encre. */
     --erreur-fond: #3a1e20;
     --attention-fond: #332c16;
+    /* Le jaune du thème clair d'avant #1098 : 6:1 sur ce fond-ci. */
+    --attention-bord: #d9a400;
     --danger-fond: #2e1a1d;
     --danger-fond-fort: #4a2228;
     /* Une ombre portée par de l'encre verte ne se voit pas sur du noir. */
@@ -1603,11 +1656,11 @@ aside :is(button, label, p, li, h2, h3, span, output) {
   */
   [data-testid='attribution-impression'] {
     display: block !important;
-    margin-top: var(--espace-6);
-    padding-top: var(--espace-4);
+    margin-top: var(--pas-3);
+    padding-top: var(--pas-2);
     /* La marge de la fiche qu'il suit : sans elle, sa première lettre
        touchait le bord du papier (rendu PDF du 21/10). */
-    padding-inline: var(--espace-7);
+    padding-inline: var(--pas-4);
     border-top: 1px solid #000;
     font-size: 0.75rem;
     break-inside: avoid;

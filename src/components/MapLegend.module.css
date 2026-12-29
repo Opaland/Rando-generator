@@ -13,15 +13,15 @@
 */
 .legend {
   position: absolute;
-  left: 12px;
-  top: 12px;
+  left: var(--pas-3);
+  top: var(--pas-3);
   z-index: var(--z-overlay-legend);
   display: grid;
-  gap: var(--espace-3);
-  padding: var(--espace-4) var(--espace-5);
+  gap: var(--pas-1);
+  padding: var(--pas-2) var(--pas-3);
   background: rgba(var(--papier-rvb), 0.92);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-lg);
+  border-radius: var(--rayon);
   font-size: var(--texte-mention);
   color: var(--encre);
   box-shadow: var(--ombre-flottante);
@@ -34,7 +34,7 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-2) var(--espace-5);
+  gap: var(--pas-1) var(--pas-3);
 }
 
 .states {
@@ -44,21 +44,24 @@
 /*
   Les réseaux, et leur définition au toucher (#763). Le résumé fait 44 px au
   doigt (`src/index.css`) : il prend la marge du cadre au lieu de s'y ajouter,
-  et déborde au-dessus dans les 8 px libres jusqu'au bord de la carte (plus
-  le filet du cadre). La légende garde ainsi sa hauteur d'avant : 9 px de
-  plus suffisaient, à 320 × 568, à recouvrir la boucle de la démonstration.
+  et déborde au-dessus dans les 8 px libres jusqu'au bord de la carte. La
+  légende garde ainsi sa hauteur d'avant : 9 px de plus suffisaient, à
+  320 × 568, à recouvrir la boucle de la démonstration.
 */
 .legend .reseaux > summary {
-  margin: calc(-1 * var(--espace-4)) 0 calc(-1 * var(--espace-3));
-  padding: var(--espace-4) 0 var(--espace-3);
+  margin: calc(-1 * var(--pas-2)) 0 calc(-1 * var(--pas-1));
+  padding: var(--pas-2) 0 var(--pas-1);
 }
 
 @media (pointer: coarse) {
   .legend .reseaux > summary {
-    margin-top: calc(-1 * var(--espace-4) - 9px);
-    margin-bottom: calc(-1 * var(--espace-3) - 1px);
-    padding-top: calc(var(--espace-4) + 9px);
-    padding-bottom: calc(var(--espace-3) + 1px);
+    margin: calc(-2 * var(--pas-2)) 0 calc(-1 * var(--pas-2));
+    padding: calc(2 * var(--pas-2)) 0 var(--pas-2);
+  }
+
+  /* Deux cibles qui se suivent ne se recouvrent pas. */
+  .reseaux + .masques {
+    margin-top: var(--pas-1);
   }
 }
 
@@ -75,7 +78,7 @@
 .definitions {
   max-width: 44ch;
   max-height: 25vh;
-  margin-top: var(--espace-3);
+  margin-top: var(--pas-2);
   overflow-y: auto;
 }
 
@@ -84,19 +87,19 @@
    commençait par un trait suspendu. */
 .reseaux + .states {
   border-top: 1px solid var(--gris-vert-clair);
-  padding-top: var(--espace-3);
+  padding-top: var(--pas-1);
 }
 
 .item {
   display: inline-flex;
   align-items: center;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
 }
 
 .swatch {
   width: 10px;
   height: 10px;
-  border-radius: var(--rayon-xs);
+  border-radius: var(--rayon-balise);
   flex: none;
 }
 
@@ -115,7 +118,7 @@
 .lineDone,
 .lineTodo {
   width: 14px;
-  border-radius: var(--rayon-xs);
+  border-radius: var(--rayon-balise);
   flex: none;
 }
 
@@ -124,7 +127,7 @@
 .lineFond {
   width: 14px;
   height: 4px;
-  border-radius: var(--rayon-xs);
+  border-radius: var(--rayon-balise);
   flex: none;
 }
 
@@ -144,7 +147,7 @@
   /* Sur téléphone la légende s'étale en bandeau : l'écran est trop étroit
      pour qu'elle tienne en bloc à gauche sans se replier en colonne. */
   .legend {
-    left: 8px;
+    left: var(--pas-2);
     /* Les commandes de zoom occupent le coin haut droit sur 54 px : la
        légende s'arrête avant, elle ne s'étale pas jusqu'au bord. */
     right: 60px;
@@ -152,7 +155,7 @@
        en mode compact : c'est un choix de conformité, pas un défaut. Sur une
        carte haute de 338 px, cela occupe 64 px en bas. La légende monte donc
        en haut à gauche. */
-    top: 8px;
+    top: var(--pas-2);
     bottom: auto;
   }
 }
@@ -165,7 +168,7 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-2) var(--espace-5);
+  gap: var(--pas-1) var(--pas-3);
 }
 
 /* Un trait, pas une pastille : ce qui est peint sur la carte est une bande
@@ -174,7 +177,7 @@
   flex: none;
   width: 16px;
   height: 3px;
-  border-radius: 1px;
+  border-radius: var(--rayon-balise);
 }
 
 /*

@@ -1,7 +1,16 @@
+/* Sur la ligne d'écriture, et non au centre : le détail ouvert, le signe et
+   le bouton restent à hauteur du premier mot. */
 .banner {
+  align-items: baseline;
+  padding-block: var(--pas-1);
+}
+
+.banner :global(.avis-signe) {
+  position: relative;
+  top: 0.25em;
+}
+
+.detail {
   margin: 0;
-  padding: var(--espace-4) var(--espace-7);
-  background: var(--attention-fond);
-  border-bottom: 2px solid var(--jaune-pr);
-  font-size: var(--texte-courant);
+  padding-bottom: var(--pas-2);
 }

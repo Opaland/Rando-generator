@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { fermerEnRendantLeFocus } from '../lib/focusSuivant.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { FinDeDemonstration } from './FinDeDemonstration.tsx'
+import { Avis } from './Avis.tsx'
 import styles from './DemoBanner.module.css'
 
 /**
@@ -24,26 +25,34 @@ export function DemoBanner() {
   if (!demonstration) return null
 
   return (
-    <div ref={bandeau} className={`avis avis-attention ${styles.bandeau}`} role="status" data-testid="demo-banner">
-      <p className={styles.texte}>
-        <strong>Démonstration</strong> : trois sorties fictives sur des boucles
-        réelles.
-      </p>
-      <button
-        type="button"
-        className={`btn-link ${styles.quitter}`}
-        data-testid="demo-quitter"
-        aria-label="Quitter la démonstration"
-        disabled={sortie}
-        onClick={() => {
-          setSortie(true)
-          fermerEnRendantLeFocus(bandeau.current, () =>
-            quitterDemonstration().finally(() => { setSortie(false) }),
-          )
-        }}
-      >
-        Quitter
-      </button>
-    </div>
+    <Avis
+      boite={bandeau}
+      ton="attention"
+      signe="demonstration"
+      mot="Démonstration"
+      className={styles.bandeau}
+      role="status"
+      testId="demo-banner"
+      geste={
+        <button
+          type="button"
+          className={`btn-link ${styles.quitter}`}
+          data-testid="demo-quitter"
+          aria-label="Quitter la démonstration"
+          disabled={sortie}
+          onClick={() => {
+            setSortie(true)
+            fermerEnRendantLeFocus(bandeau.current, () =>
+              quitterDemonstration().finally(() => { setSortie(false) }),
+            )
+          }}
+        >
+          Quitter
+        </button>
+      }
+    >
+      {' '}
+      : sorties fictives, boucles réelles.
+    </Avis>
   )
 }

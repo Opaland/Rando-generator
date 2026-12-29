@@ -1,6 +1,6 @@
 .definitions {
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   margin: 0;
   font-size: var(--texte-mention);
   color: var(--encre);

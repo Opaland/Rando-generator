@@ -1,4 +1,5 @@
 import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './TrackManager.module.css'
 
 /**
@@ -15,16 +16,19 @@ export function BilanDImport({
   /** `null` quand il n'y a pas encore de chiffre à voir. */
   onVoirLaProgression: (() => void) | null
 }) {
-  const ref = useDefilerVersAlerte<HTMLParagraphElement>(true, texte)
+  const ref = useDefilerVersAlerte<HTMLDivElement>(true, texte)
   return (
-    <p
-      ref={ref}
-      className={`avis avis-neutre ${styles.success}`}
+    <AvisDuMessage
+      boite={ref}
+      ton="neutre"
+      message={texte}
+      defaut="Import terminé."
+      className={styles.success}
       role="status"
-      aria-live="polite"
-      data-testid="gpx-import-success"
+      live="polite"
+      testId="gpx-import-success"
     >
-      {texte}{' '}
+      {' '}
       {onVoirLaProgression && (
         <button
           type="button"
@@ -35,6 +39,6 @@ export function BilanDImport({
           Voir ma progression
         </button>
       )}
-    </p>
+    </AvisDuMessage>
   )
 }

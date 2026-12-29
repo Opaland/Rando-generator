@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { PLAFOND_HEURE, PLAFOND_JOUR } from '../core/plafondClaude.ts'
 import { useCleClaude } from '../store/cleClaude.ts'
+import { LienAide } from './LienAide.tsx'
 import styles from './ReglageClaude.module.css'
 
 /**
@@ -45,6 +46,7 @@ export function ReglageClaude() {
         protéger, au plus {PLAFOND_HEURE} demandes par heure et{' '}
         {PLAFOND_JOUR} par 24 heures.
       </p>
+      <LienAide section="sortant">Ce qui sort de votre appareil</LienAide>
       {cle ? (
         <div className={styles.ligne}>
           <span data-testid="claude-etat">

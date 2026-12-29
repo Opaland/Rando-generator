@@ -4,7 +4,7 @@
   z-index: var(--z-overlay-guide);
   display: grid;
   place-items: center;
-  padding: var(--espace-7);
+  padding: var(--pas-4);
   /*
     La carte du guide s'arrête au-dessus de l'attribution.
 
@@ -19,7 +19,7 @@
     de mesurer. C'est la revue de sprint qui l'a trouvé, en regardant
     l'application et non le diff.
   */
-  padding-bottom: calc(var(--espace-7) + var(--bande-attribution));
+  padding-bottom: calc(var(--pas-4) + var(--bande-attribution));
   pointer-events: none;
 }
 
@@ -34,11 +34,11 @@
   background: var(--papier);
   border: 1px solid var(--gris-vert-clair);
   border-top: 6px solid var(--rouge-balisage);
-  border-radius: var(--rayon-lg);
+  border-radius: var(--rayon);
   box-shadow: var(--ombre-panneau);
-  padding: var(--espace-7) var(--espace-8);
+  padding: var(--pas-4) var(--pas-5);
   display: grid;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
   /*
     Trois rangées : le titre, le corps, l'action. **Seul le corps défile.**
 
@@ -63,7 +63,7 @@
    désormais les étapes et les deux paragraphes. */
 .corps {
   display: grid;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
   overflow-y: auto;
 }
 
@@ -85,13 +85,13 @@
 
 .fermer {
   position: absolute;
-  top: var(--espace-4);
-  right: var(--espace-4);
+  top: var(--pas-2);
+  right: var(--pas-2);
 }
 
 .title {
   /* Place réservée au bouton : sans quoi un titre long passe dessous. */
-  padding-right: 44px; /* la largeur du bouton, définie par .btn-icon-close */
+  padding-right: var(--pas-7); /* de quoi loger le bouton de 44 px (.btn-icon-close) */
 }
 
 .promesse {
@@ -102,9 +102,9 @@
 
 .steps {
   margin: 0;
-  padding-left: var(--espace-8);
+  padding-left: var(--pas-5);
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   font-size: var(--texte-courant);
 }
 
@@ -113,7 +113,7 @@
   font-size: var(--texte-mention);
   color: var(--encre-douce);
   border-top: 1px solid var(--gris-vert-clair);
-  padding-top: var(--espace-4);
+  padding-top: var(--pas-2);
 }
 
 /*
@@ -130,13 +130,13 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 /* Côte à côte à 390 px. Plus étroit, ou en gros texte, ils s'empilent. */
 .actions button {
   flex: 1 1 auto;
-  padding-inline: var(--espace-4);
+  padding-inline: var(--pas-2);
 }
 
 .demo {
@@ -160,5 +160,5 @@
 :global([data-ecran='bas']) .overlay {
   position: fixed;
   z-index: calc(var(--z-onglets) + 1);
-  padding: var(--espace-4);
+  padding: var(--pas-2);
 }

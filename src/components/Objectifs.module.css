@@ -1,6 +1,6 @@
 .section {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .hint {
@@ -12,7 +12,7 @@
 
 .list {
   display: grid;
-  gap: var(--espace-5);
+  gap: var(--pas-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -20,16 +20,16 @@
 
 .item {
   display: grid;
-  gap: var(--espace-3);
-  padding: var(--espace-5);
+  gap: var(--pas-2);
+  padding: var(--pas-3);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-md);
+  border-radius: var(--rayon);
 }
 
 .entete {
   display: flex;
   align-items: center;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 .nom {
@@ -54,7 +54,7 @@
   height: 32px;
   flex: none;
   border: none;
-  border-radius: var(--rayon-sm);
+  border-radius: var(--rayon);
   background: transparent;
   color: var(--encre-douce);
   font-size: var(--texte-titre-2);
@@ -80,7 +80,7 @@
 
 .troncons {
   display: grid;
-  gap: var(--espace-2);
+  gap: var(--pas-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -89,10 +89,10 @@
 .troncon {
   width: 100%;
   min-height: 36px;
-  padding: var(--espace-3) var(--espace-5);
+  padding: var(--pas-2) var(--pas-3);
   text-align: left;
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-sm);
+  border-radius: var(--rayon);
   background: var(--papier);
   font: inherit;
   font-size: var(--texte-mention);

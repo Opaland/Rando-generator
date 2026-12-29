@@ -8,12 +8,12 @@
   border: 1px solid var(--gris-vert-clair);
   border-top: 5px solid var(--rouge-balisage);
   box-shadow: var(--ombre-feuille);
-  padding: var(--espace-6) var(--espace-7);
+  padding: var(--pas-3) var(--pas-4);
   display: grid;
   /* Sans minimum nul, la colonne prend la largeur du titre et sort la croix
      de l'écran (#912). */
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 /* Le panneau de contrôle replié garde 52 px en bas de carte : la fiche
@@ -70,12 +70,12 @@
 
 @media (min-width: 801px) {
   .card {
-    left: 12px;
+    left: var(--pas-3);
     right: auto;
-    top: 12px;
+    top: var(--pas-3);
     bottom: auto;
     width: min(320px, calc(100% - 24px));
-    border-radius: var(--rayon-lg);
+    border-radius: var(--rayon);
     border-top: none;
     border-left: 5px solid var(--rouge-balisage);
     box-shadow: var(--ombre-panneau);
@@ -85,7 +85,7 @@
 .header {
   display: flex;
   align-items: center;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
 }
 
 /* Trois lignes, au-delà on coupe : un tronçon se nomme par ses deux villes, et
@@ -132,7 +132,7 @@
 }
 
 .milestone {
-  margin: var(--espace-2) 0 0;
+  margin: var(--pas-1) 0 0;
   font-size: var(--texte-mention);
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;

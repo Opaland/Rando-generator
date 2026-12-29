@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { conteneurServiceWorker } from '../lib/serviceWorker.ts'
+import { Avis } from './Avis.tsx'
 import styles from './UpdateBanner.module.css'
 
 /**
@@ -49,11 +50,16 @@ export function UpdateBanner() {
   if (!disponible) return null
 
   return (
-    <div className={`avis avis-attention ${styles.bandeau}`} role="status" data-testid="update-banner">
-      <p className={styles.texte}>
-        <strong>Nouvelle version disponible.</strong> Vos données restent
-        intactes, y compris un enregistrement en cours.
-      </p>
+    <Avis
+      ton="attention"
+      signe="info"
+      mot="Nouvelle version disponible."
+      className={styles.bandeau}
+      role="status"
+      testId="update-banner"
+    >
+      {' '}
+      Vos données restent intactes, y compris un enregistrement en cours.
       <button
         type="button"
         className={styles.recharger}
@@ -64,6 +70,6 @@ export function UpdateBanner() {
       >
         Recharger
       </button>
-    </div>
+    </Avis>
   )
 }

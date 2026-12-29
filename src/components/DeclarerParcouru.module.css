@@ -1,6 +1,6 @@
 .bloc {
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   justify-items: start;
 }
 
@@ -22,14 +22,14 @@
 
 .date {
   font: inherit;
-  padding: var(--espace-3);
+  padding: var(--pas-2);
   border: 1px solid var(--gris-vert-clair);
-  border-radius: var(--rayon-sm);
+  border-radius: var(--rayon);
   background: var(--papier);
 }
 
 .actions {
   display: flex;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   align-items: center;
 }

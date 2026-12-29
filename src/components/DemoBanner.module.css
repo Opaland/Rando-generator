@@ -1,11 +1,5 @@
 .bandeau {
-  /* Le jaune « à vous de voir » plutôt que le rouge : ce n'est pas une
-     erreur, c'est un état dans lequel on est entré volontairement. */
-  padding: var(--espace-3) var(--espace-6);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--espace-5);
+  font-size: var(--texte-mention);
 }
 
 .texte {
@@ -13,17 +7,16 @@
   font-size: var(--texte-mention);
 }
 
+.phrase {
+  margin: 0;
+}
+
 .quitter {
   flex: none;
 }
 
 /* L'avis de fin est lu une fois, puis fermé : il garde sa place entière. */
-.fin {
-  padding: var(--espace-5) var(--espace-6);
-  display: grid;
-  gap: var(--espace-4);
-}
-
 .compris {
-  justify-self: start;
+  display: flex;
+  margin-top: var(--pas-2);
 }

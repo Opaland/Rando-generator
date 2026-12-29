@@ -76,6 +76,13 @@ export async function ecrireLaRestauration(
   return ecrit
 }
 
+const TETE_INTERROMPUE = 'Restauration interrompue'
+
+/** Ce compte rendu dit-il un arrêt ? Une coche « fait » y mentirait (#1098). */
+export function estInterrompue(resume: string): boolean {
+  return resume.startsWith(TETE_INTERROMPUE)
+}
+
 /**
  * Le compte rendu de ce qui est **entré**, et l'arrêt s'il y en a eu un.
  */
@@ -90,6 +97,6 @@ export function resumeDeRestauration(
     ecrit.declarations.length,
   )
   return ecrit.interrompue
-    ? `Restauration interrompue : le navigateur a refusé d’enregistrer la suite. ${resume}`
+    ? `${TETE_INTERROMPUE} : le navigateur a refusé d’enregistrer la suite. ${resume}`
     : resume
 }

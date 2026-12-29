@@ -2,14 +2,14 @@
 .actions {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--espace-6);
+  gap: var(--pas-3);
   justify-items: start;
-  margin-top: var(--espace-4);
+  margin-top: var(--pas-2);
 }
 
 .suivre {
   display: grid;
-  gap: var(--espace-4);
+  gap: var(--pas-2);
   justify-items: start;
 }
 
@@ -17,7 +17,7 @@
 .liens {
   display: flex;
   flex-wrap: wrap;
-  column-gap: var(--espace-7);
+  column-gap: var(--pas-4);
   /* Le lien a un retrait à lui : son texte s'aligne sur le bord des boutons. */
-  margin-left: calc(-1 * var(--espace-2));
+  margin-left: calc(-1 * var(--pas-1));
 }

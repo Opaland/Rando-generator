@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react'
 import { verdictDuTexte } from '../core/redactionClaude.ts'
 import { useCleClaude } from '../store/cleClaude.ts'
 import { LienReglageClaude } from './LienReglageClaude.tsx'
+import { Avis } from './Avis.tsx'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './RedactionClaude.module.css'
 
 type Etat =
@@ -119,18 +121,26 @@ export function RedactionClaude({
         </div>
       )}
       {aJour && etat.etape === 'retenu' && (
-        <p className={styles.alerte} role="status" data-testid={`${prefixe}-retenu`}>
-          Texte non affiché : il contenait{' '}
+        <Avis ton="discret" mot="Texte non affiché" role="status" testId={`${prefixe}-retenu`}>
+          {' '}
+          : il contenait{' '}
           {etat.inconnus.length > 0
             ? `un nombre qui ne vient pas de vos sorties (${etat.inconnus.join(', ')})`
             : 'rien de lisible'}
           . Vous pouvez redemander.
-        </p>
+        </Avis>
       )}
       {etat.etape === 'erreur' && (
-        <p className={styles.alerte} role="alert" data-testid={`${prefixe}-erreur`}>
-          {etat.message} {etat.cleRefusee && <LienReglageClaude />}
-        </p>
+        <AvisDuMessage
+          ton="echec"
+          message={etat.message}
+          defaut="Demande refusée."
+          role="alert"
+          testId={`${prefixe}-erreur`}
+        >
+          {' '}
+          {etat.cleRefusee && <LienReglageClaude />}
+        </AvisDuMessage>
       )}
     </>
   )

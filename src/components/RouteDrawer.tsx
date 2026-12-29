@@ -4,6 +4,7 @@ import { parTestId, rendreLeFocusAuDepart } from '../lib/focusSuivant.ts'
 import { polylineLengthMeters } from '../core/sampling.ts'
 import { formatDenivele, formatKm } from '../lib/format.ts'
 import { AideClavierDuTrace } from './AideClavierDuTrace.tsx'
+import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './RouteDrawer.module.css'
 
 /**
@@ -70,9 +71,14 @@ export function RouteDrawer() {
       </p>
 
       {drawError && (
-        <p className={`avis avis-erreur ${styles.error}`} role="alert" data-testid="route-drawer-error">
-          {drawError}
-        </p>
+        <AvisDuMessage
+          ton="erreur"
+          message={drawError}
+          defaut="Tracé impossible."
+          className={styles.error}
+          role="alert"
+          testId="route-drawer-error"
+        />
       )}
 
       <div className={styles.actions}>

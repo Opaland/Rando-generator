@@ -1,17 +1,17 @@
 .wrapper {
   position: absolute;
-  right: 12px;
+  right: var(--pas-3);
   /* Au-dessus de la ligne d'attribution, dont la hauteur est mesurée à
      l'exécution (`map/useBandeAttribution.ts`) : de 24 à 64 px selon la largeur et
      la taille de police, et un nombre figé serait faux quelque part
      (AUDIT_UX.md, constat U4). Le jeton porte la valeur de repli, employée
      avant la première mesure et si `ResizeObserver` manque. La mesure suit
      aussi le crédit quand il se déplace sans changer de taille (#609). */
-  bottom: calc(12px + var(--bande-attribution));
+  bottom: calc(var(--pas-3) + var(--bande-attribution));
   z-index: var(--z-overlay-locate);
   display: grid;
   justify-items: end;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   /* En `rem` au-delà de 280 px : la colonne suit le texte du navigateur,
      sans quoi « Démarrer une sortie » sortait de la page à 200 % (#756).
      Ses boutons restent sur une ligne — repliés, ils couvraient le zoom. */
@@ -37,7 +37,7 @@
 */
 @media (min-width: 801px) {
   :root[data-fiche='ouverte'] .wrapper {
-    right: calc(12px + var(--largeur-fiche) + 12px);
+    right: calc(var(--pas-3) + var(--largeur-fiche) + var(--pas-3));
   }
 }
 
@@ -51,7 +51,7 @@
 */
 @media (min-width: 801px) {
   :root[data-trace='ouvert'] .wrapper {
-    right: calc(12px + var(--largeur-trace) + 12px);
+    right: calc(var(--pas-3) + var(--largeur-trace) + var(--pas-3));
   }
 }
 
@@ -99,9 +99,9 @@
   :root[data-fiche='ouverte'] .wrapper {
     top: auto;
     right: auto;
-    left: 12px;
+    left: var(--pas-3);
     justify-items: start;
-    bottom: calc(12px + var(--haut-de-la-fiche));
+    bottom: calc(var(--pas-3) + var(--haut-de-la-fiche));
   }
 }
 
@@ -112,8 +112,8 @@
 .accuracy,
 .poor {
   margin: 0;
-  padding: var(--espace-2) var(--espace-4);
-  border-radius: var(--rayon-md);
+  padding: var(--pas-1) var(--pas-2);
+  border-radius: var(--rayon);
   background: rgba(var(--papier-rvb), 0.92);
   font-size: var(--texte-mention);
   font-variant-numeric: tabular-nums;
@@ -126,9 +126,6 @@
 }
 
 .error {
-  margin: 0;
-  padding: var(--espace-4) var(--espace-5);
-  border-radius: var(--rayon-sm);
   font-size: var(--texte-mention);
 }
 
@@ -136,8 +133,8 @@
    bouton pour qu'il reste atteignable au pouce. */
 @media (max-width: 800px) {
   .wrapper {
-    bottom: 8px;
-    right: 8px;
+    bottom: var(--pas-2);
+    right: var(--pas-2);
   }
 
   .label {
@@ -147,7 +144,7 @@
   /* `.wrapper` devant : à poids égal avec `.btn-carte`, c'est l'ordre des feuilles
      qui déciderait. */
   .wrapper .bouton {
-    padding: var(--espace-4);
+    padding: var(--pas-2);
     min-width: 44px;
     justify-content: center;
   }
@@ -164,8 +161,8 @@
    l'ancienne place tant que la mesure n'est pas faite. */
 @media (max-width: 800px) {
   .wrapper {
-    top: calc(var(--bas-des-commandes) + 10px);
-    right: 8px;
+    top: calc(var(--bas-des-commandes) + var(--pas-3));
+    right: var(--pas-2);
     bottom: auto;
   }
 }

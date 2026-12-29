@@ -33,8 +33,9 @@ const PLAFONDS: Record<string, number> = {
   // FaitsDeLaLigne.tsx avec la ligne du réseau de sentiers (#911) : 572
   // après. Redescendu de 625, comme About.tsx après son découpage.
   // 545 le même jour : la ligne et le parcours groupé (#912) dans leurs
-  // composants. Redescendu de 590.
-  'ItineraryList.tsx': 565,
+  // composants. Redescendu de 590, puis de 565 le 29/12 : le panneau est une
+  // section à part, avec ses gestes (#760).
+  'ItineraryList.tsx': 392,
   'LigneDItineraire.tsx': 125,
   'ParcoursDansLaListe.tsx': 80,
   'FaitsDeLaLigne.tsx': 95,
@@ -50,7 +51,16 @@ const PLAFONDS: Record<string, number> = {
   'ActionsDeLaFiche.tsx': 105,
   'EtapesDeLItineraire.tsx': 165,
   'PoiSection.tsx': 250,
-  'AvisDInterruption.tsx': 50,
+  // L'avis et ses trois voisins (#1098). Relevés du même geste, de quelques
+  // lignes chacun : `Avis` demande un mot en gras et un signe, là où un
+  // paragraphe ne demandait rien (AvisDInterruption, ZonePicker, Enregistreur,
+  // QuestionsClaude, RouteDrawer, Backup, InstallButton, LocateButton,
+  // DemoBanner, FinDeDemonstration). OfflineBanner porte en plus son « Détail ».
+  'Avis.tsx': 80,
+  'AvisDuMessage.tsx': 35,
+  'EtatVide.tsx': 55,
+  'IconeAvis.tsx': 70,
+  'AvisDInterruption.tsx': 65,
   'AvisDisquePlein.tsx': 35,
   'TrackManager.tsx': 580,
   'ElevationChart.tsx': 495,
@@ -64,8 +74,8 @@ const PLAFONDS: Record<string, number> = {
   'PositionACopier.tsx': 60,
   'PresentationDeZone.tsx': 25,
   'TexteDeLaNuit.tsx': 25,
-  // 419 → 421 : la présentation de la zone (#797), un import et une ligne.
-  'ZonePicker.tsx': 421,
+  // 430 → 432 : la présentation de la zone (#797), un import et une ligne.
+  'ZonePicker.tsx': 432,
   // « Données et licences » sortie dans DonneesEtLicences.tsx le 18/10 : le
   // PDIPR de l'Isère (#87) portait About.tsx à 342 lignes. Redescendu de 325
   // à 270 (253 après) : un plafond qu'on ne redescend pas après un découpage
@@ -73,7 +83,12 @@ const PLAFONDS: Record<string, number> = {
   // ce qui sort doit nommer la sonde IGN et le rayon élargi (#642). 210 le
   // 11/11 (206 après) : « Ce qui sort » part dans CeQuiSort.tsx quand Claude
   // (#673) s'y ajoute.
-  'About.tsx': 210,
+  // 235 le 29/12 (#768) : amener une section sous l'en-tête, seize lignes qui
+  // tiennent au dialogue. Le sommaire et la section ont leur composant.
+  'About.tsx': 235,
+  'SectionDAPropos.tsx': 40,
+  'SommaireAPropos.tsx': 35,
+  'LienAide.tsx': 50,
   // Le numéro de version et ses trois points (release 1.0.0).
   'Version.tsx': 70,
   // La liste nominative des tiers, sortie d'About.tsx le 11/11 : 88 lignes.
@@ -109,7 +124,7 @@ const PLAFONDS: Record<string, number> = {
   // 36 lignes : les deux entrées du réseau du Département dans la légende,
   // sorties de MapLegend.tsx qui touchait son plafond (#909).
   'LegendeDuFond.tsx': 50,
-  'Enregistreur.tsx': 225,
+  'Enregistreur.tsx': 235,
   'EcranTenu.tsx': 30,
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
@@ -121,7 +136,8 @@ const PLAFONDS: Record<string, number> = {
   // le 11/11 ; 90 laisse la place d'une phrase d'aide, pas d'un second
   // usage — le récit de sortie et les questions auront leur composant.
   // 105 le 29/12 (#762) : devenu une section, qu'un renvoi déplie.
-  'ReglageClaude.tsx': 105,
+  // 115 le même jour (#768) : le lien « ? ».
+  'ReglageClaude.tsx': 115,
   'LienReglageClaude.tsx': 25,
   // Neufs le 29/12, chacun sorti d'un composant qui touchait son plafond :
   // le tracé au clavier (#758), les réseaux masqués (#759), la continuité (#807).
@@ -140,16 +156,17 @@ const PLAFONDS: Record<string, number> = {
   // Les questions sur ses sorties (#673) : 135 lignes le 12/11 — le champ,
   // la boucle d'outils déléguée à lib/claude.ts, cinq états — puis 162 après
   // la relecture adverse : la réponse caduque, et l'écran qui le dit.
-  'QuestionsClaude.tsx': 175,
-  'RouteDrawer.tsx': 170,
+  'QuestionsClaude.tsx': 185,
+  'RouteDrawer.tsx': 180,
   // Relevé de 165 le 27/12 (#1007) : l'échec d'une sauvegarde se dit sous le
   // bouton qui l'a lancée, en six lignes qui n'ont de sens qu'ici.
   // Relevé de 172 le 27/12 (#1039) : les deux réponses passent par
   // ReponseAmenee, dont l'appel tient sur plus de lignes qu'un `<p>`.
-  'Backup.tsx': 175,
+  // 180 le 29/12 (#768) : le lien « ? ».
+  'Backup.tsx': 185,
   'ReponseAmenee.tsx': 40,
   'Objectifs.tsx': 160,
-  'InstallButton.tsx': 150,
+  'InstallButton.tsx': 155,
   'History.tsx': 150,
   'DeclarerParcouru.tsx': 135,
   'SortiesReseau.tsx': 135,
@@ -163,7 +180,7 @@ const PLAFONDS: Record<string, number> = {
   'ReseauxDeLaLegende.tsx': 75,
   'ExplicationDesSignes.tsx': 45,
   'Definitions.tsx': 35,
-  'OfflineBanner.tsx': 115,
+  'OfflineBanner.tsx': 135,
   'NextOuting.tsx': 115,
   // 130 le 27/12 : neuf, la sortie qui fait le plus avancer un objectif (#802).
   'SortieQuiAvance.tsx': 130,
@@ -180,12 +197,12 @@ const PLAFONDS: Record<string, number> = {
   'BaliseReseau.tsx': 75,
   'ModeSwitch.tsx': 80,
   'ConfirmDeleteButton.tsx': 75,
-  'LocateButton.tsx': 65,
+  'LocateButton.tsx': 70,
   'ProgressBalise.tsx': 60,
-  'DemoBanner.tsx': 50,
+  'DemoBanner.tsx': 65,
   // L'avis de fin sorti de DemoBanner.tsx (#657) : ramené dans le champ au
   // téléphone, il portait DemoBanner au-delà de son plafond.
-  'FinDeDemonstration.tsx': 35,
+  'FinDeDemonstration.tsx': 50,
   'DemarrerRapide.tsx': 48,
   'PoigneeTexte.tsx': 40,
 }

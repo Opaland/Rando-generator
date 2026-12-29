@@ -1,6 +1,6 @@
 .bloc {
   display: grid;
-  gap: var(--espace-3);
+  gap: var(--pas-2);
   justify-items: start;
 }
 
