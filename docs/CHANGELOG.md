@@ -24,7 +24,22 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.1.0
+## Depuis la 1.2.0
+
+## 1.2.0 — 29/12
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Réseaux : chacun se reconnaît à sa balise dessinée, avec son nom à côté ; quand OpenStreetMap décrit celle du terrain, c’est elle qu’on voit (#1095).
+- Progression : la barre est une échelle, graduée à 25, 50 et 75 % (#1094).
+- Textes : cinq tailles au lieu de treize, rien sous 14 px, et la même police pour les titres et le texte (#1097).
+
+#### Bugs corrigés
+
+- Clavier : le trait qui montre où l’on est ne se confond plus avec le tracé d’un GR (#1096).
+- Textes secondaires et avis d’erreur : plus contrastés, et l’erreur n’a plus le rouge du GR (#1096).
 
 ## 1.1.0 — 29/12
 
