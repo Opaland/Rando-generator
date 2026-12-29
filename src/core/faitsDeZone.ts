@@ -26,8 +26,11 @@ export interface FaitsDeZone {
   reseauDuDepartementMontre: boolean
 }
 
-/** « GR 5 », « GR7 », « GR 52A », « GR NC1 » — ni « GRP… » ni « GRV », qui n'ont pas de numéro. */
-const NUMERO_DE_GR = /^GR\s?((?:(?!P)[A-Z]{1,2}\s?)?\d+\s?[A-Z]?)$/i
+/**
+ * « GR 5 », « GR7 », « GR 52A », « GR NC1 » — ni « GRP… » ni « GRV », qui n'ont
+ * pas de numéro. « GR 655 Est » est rangé au GR 655.
+ */
+const NUMERO_DE_GR = /^GR\s?((?:(?!P)[A-Z]{1,2}\s?)?\d+\s?[A-Z]?)(?:\s(?:nord|sud|est|ouest))?$/i
 
 export function faitsDeZone(zoneKey: string, itineraires: readonly Itinerary[]): FaitsDeZone {
   const osm = itineraires.filter(vientDOpenStreetMap)

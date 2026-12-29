@@ -53,7 +53,7 @@ test.describe('sur place', () => {
     geolocation: { latitude: 45.4, longitude: 4.505 },
   })
 
-  test('la fiche donne les coordonnées à copier, une fois « Ma position » touché', async ({ page }) => {
+  test('la fiche donne les coordonnées à copier, une fois « Ma position » touché', async ({ page, context }) => {
     await mockExternalNetwork(page)
     await mockElevation(page)
     await page.goto('/')
@@ -71,7 +71,16 @@ test.describe('sur place', () => {
     await position.scrollIntoViewIfNeeded()
     await expect.poll(() => estAlEcran(page, 'copier-position')).toBe(true)
     await page.getByTestId('copier-position').click()
-    await expect(position).toContainText('Copié.')
+    await expect(position).toContainText('Copié : 45.40000, 4.50500.')
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('45.40000, 4.50500')
+
+    // On marche : la position suit, la réponse garde ce qui a été copié.
+    await context.setGeolocation({ latitude: 45.401, longitude: 4.505 })
+    await expect(position).toContainText('Vous êtes ici : 45.40100, 4.50500')
+    await expect(position).toContainText('Copié : 45.40000, 4.50500.')
+
+    // Jamais sur la feuille imprimée.
+    await page.emulateMedia({ media: 'print' })
+    await expect(position).toBeHidden()
   })
 })

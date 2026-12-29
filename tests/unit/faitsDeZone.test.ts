@@ -48,6 +48,11 @@ describe('faitsDeZone', () => {
     expect(faitsDeZone('la-reunion', [itin('GR', 'GR R2'), itin('GR', 'GR NC1')]).numerosDeGR).toEqual(['GR NC1', 'GR R2'])
   })
 
+  // Refs relevées dans le Loiret et en Eure-et-Loir le 29/12.
+  it('range « GR 655 Est » et « GR 655 Ouest » au GR 655', () => {
+    expect(faitsDeZone('loiret', [itin('GR', 'GR 655 Est'), itin('GR', 'GR 655 Ouest')]).numerosDeGR).toEqual(['GR 655'])
+  })
+
   // L'extrait ne les porte pas ; l'application les ajoute après coup.
   it('ignore les boucles qu’une autre source ajoute à la zone affichée', () => {
     const affichee = [...PILAT, itin('LOCAL', null, LOCAL_RELATION_ID_BASE + 1)]

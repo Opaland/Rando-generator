@@ -194,6 +194,8 @@ const ETATS = [
   'parcours groupé',
   // La fenêtre des nouveautés, derrière le numéro de version (§6quinquies).
   'version ouverte',
+  // Les mots de la légende et les signes de la liste, dépliés (#763, §6quinquies).
+  'mots expliqués',
 ] as const
 type Etat = (typeof ETATS)[number]
 
@@ -351,6 +353,15 @@ async function atteindre(
   }
   await afficherTousLesReseaux(page)
   if (etat === 'zone chargée' || etat === 'mode simple') return
+  if (etat === 'mots expliqués') {
+    if (compact) await ouvrirOnglet(page, 'progression')
+    await page.getByTestId('signes-titre').click()
+    await expect(page.getByTestId('signes-explication')).toBeVisible()
+    if (compact) await ouvrirOnglet(page, 'carte')
+    await page.getByTestId('legende-reseaux').click()
+    await expect(page.getByTestId('legende-definitions')).toBeVisible()
+    return
+  }
   if (etat === 'parcours groupé') {
     if (compact) await ouvrirOnglet(page, 'progression')
     await expect(page.getByTestId('parcours-groupe').first()).toBeVisible()
