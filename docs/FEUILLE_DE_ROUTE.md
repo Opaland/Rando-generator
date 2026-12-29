@@ -254,6 +254,8 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
     inscrits au plan), avec sa zone (groupe « Centre-Val de Loire ») ;
   - **Maine-et-Loire** — **livré le 28/12**, en réseau de fond (les tronçons
     inscrits au plan), avec sa zone (groupe « Pays de la Loire ») ;
+  - **Pyrénées-Atlantiques** — **livrées le 29/12**, en réseau de fond (les
+    chemins inscrits au plan), avec leur zone (groupe « Nouvelle-Aquitaine ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

@@ -81,7 +81,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   Département de l’Hérault (Hérault Data) - 02/12/2026 (Licence Ouverte 2.0)
   et chemins inscrits d’Indre-et-Loire © Département d’Indre-et-Loire -
   04/05/2026 (Licence Ouverte 2.0) et chemins inscrits du Maine-et-Loire ©
-  Département de Maine-et-Loire - 08/06/2023 (Licence Ouverte 2.0), dessinés
+  Département de Maine-et-Loire - 08/06/2023 (Licence Ouverte 2.0) et chemins
+  inscrits des Pyrénées-Atlantiques © Département des Pyrénées-Atlantiques -
+  21/08/2020 (Licence Ouverte 2.0), dessinés
   en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
@@ -135,7 +137,8 @@ par le CLI Playwright.
    l'**Eure-et-Loir** et l’**Indre-et-Loire** (en Centre-Val de Loire), les
    **Hauts-de-Seine** (en Île-de-France), les **Alpes-de-Haute-Provence** (en
    Provence-Alpes-Côte d'Azur), le **Doubs** (en Bourgogne-Franche-Comté), la
-   **Dordogne** et la **Charente** (en Nouvelle-Aquitaine), les
+   **Dordogne**, la **Charente** et les **Pyrénées-Atlantiques** (en
+   Nouvelle-Aquitaine), les
    **Côtes-d'Armor** et le **Finistère** (en Bretagne), la
    **Loire-Atlantique** et le **Maine-et-Loire** (en Pays de la Loire) — venus
    pour leur plan départemental de randonnée ouvert —, ou la
@@ -178,7 +181,8 @@ par le CLI Playwright.
    itinéraires pédestres, VTT, trail et cyclables que le Département publie,
    sans leur nom ; en **Indre-et-Loire**, les chemins inscrits au plan (pas un
    réseau balisé), et en **Maine-et-Loire**, les tronçons inscrits au plan, GR
-   compris. Partout
+   compris ; dans les **Pyrénées-Atlantiques**, les chemins inscrits au plan.
+   Partout
    où un tel réseau est dessiné, ce que vos traces en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
@@ -616,7 +620,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault, Indre-et-Loire, Maine-et-Loire en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault, Indre-et-Loire, Maine-et-Loire, Pyrénées-Atlantiques en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
