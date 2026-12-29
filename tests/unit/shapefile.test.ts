@@ -85,6 +85,17 @@ describe('lignesDuShapefile', () => {
     ])
   })
 
+  it('ne lit que les enregistrements gardés, comptés formes nulles comprises (#960)', () => {
+    const trait = (x: number) => [
+      [
+        [x, 0],
+        [x, 1],
+      ],
+    ]
+    const shp = shapefile([null, trait(1), trait(2), trait(3)])
+    expect(lignesDuShapefile(shp, (i) => i !== 2).map((l) => l[0]?.[0])).toEqual([1, 3])
+  })
+
   it('saute une forme nulle sans perdre la suite', () => {
     const shp = shapefile([
       null,

@@ -28,6 +28,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ### Moteur
 
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : Pas-de-Calais, sans ceux qu’il signale anciens, refusés, supprimés ou à créer (#960).
+
 #### Bugs corrigés
 
 - Les pourcentages et les kilomètres parcourus pèsent chaque chemin à sa longueur : ils bougent tous une fois, surtout sur les boucles de moins de 5 km, et un itinéraire peut gagner ou perdre son « bouclé » (#971).

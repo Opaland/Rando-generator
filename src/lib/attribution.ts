@@ -569,3 +569,16 @@ export function creditDesTracesPeints(peints: readonly Itinerary[]): string | nu
   const credits = creditsDesSources(sources.filter((source) => embarques.has(source.author)))
   return credits.length === 0 ? null : attributionHtml(...credits)
 }
+
+/**
+ * Le PDIPR du Pas-de-Calais (#87, 26/12) : la couche du SIG du Département,
+ * publiée par Madada sur data.gouv.fr en 2021, Licence Ouverte 1.0 (`fr-lo`)
+ * — la licence est posée par Madada, pas par le Département ; Cédric l'a
+ * acceptée le 08/12, comme pour l'Allier.
+ */
+export const DEPARTEMENT_PAS_DE_CALAIS: Credit = {
+  quoi: 'Itinéraires inscrits',
+  qui: 'Département du Pas-de-Calais (copie 2021)',
+  licence: 'Licence Ouverte 1.0',
+  lien: 'https://www.data.gouv.fr/datasets/616d8beeb2c0d299aa11e606',
+}

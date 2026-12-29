@@ -339,4 +339,8 @@ ne s'efface pas (CLAUDE.md §4bis).
   `urls` d'un jeu paginé, rend le contrôle des sources rouge (« aucune ligne
   retenue ») → pas de page vide : `pageTronquee` arrête la préparation si la
   dernière revient pleine.
-
+- 2026-12-26 — Pas-de-Calais — j'ai lu les champs codés mais pas le champ de
+  texte libre (`OBSERVATIO`), qui disait le sens : 425 km d'anciens tracés →
+  lire les valeurs de **tous** les champs, texte libre compris, avant
+  d'embarquer ; et depuis #917 un réseau de fond est compté à part : ne plus
+  écrire « rien n'est compté ».
