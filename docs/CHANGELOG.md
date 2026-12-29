@@ -24,7 +24,25 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.5.0
+## Depuis la 1.6.0
+
+## 1.6.0 — 29/12
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Tableau de bord : il se lit sur une période — cette année, l'année passée ou deux dates (#803).
+- Fiche : la largeur du chemin au plus étroit, quand OpenStreetMap la connaît (#1115).
+- Import : un fichier déposé seul qui déclare un autre sport attend votre avis (#910).
+
+#### Bugs corrigés
+
+- Pages d'aide : la définition des réseaux et ce que reçoit chaque service sont dits pareil partout (#766).
+
+#### Nouveautés — technical enablers
+
+- Contrôle « ce qui sort » : « À propos » et la page « Pourquoi » ne peuvent plus diverger (#766).
 
 ## 1.5.0 — 29/12
 

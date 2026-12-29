@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.5.0'
+export const VERSION = '1.6.0'
 
 export const NOUVEAUTES = [
-  'La Corse, la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte se choisissent comme zones.',
-  'Les sigles de la légende et les signes de la liste s’expliquent quand on les touche.',
-  'Un balisage effacé ? La fiche donne votre position à copier dans le signalement.',
+  'Le tableau de bord se lit sur une période : cette année, l’année passée ou deux dates.',
+  'La fiche donne la largeur du chemin au plus étroit, quand OpenStreetMap la connaît.',
+  'Un fichier d’un autre sport déposé seul attend votre avis avant de compter.',
 ] as const

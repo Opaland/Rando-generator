@@ -251,7 +251,9 @@ par le CLI Playwright.
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
    d'activités est reconnu, et les activités d'un autre sport — vélo,
    natation, ski alpin… — ne sont pas importées : l'import dit combien.
-   Un type que Sentiers ne reconnaît pas est gardé. Les sorties sont listées
+   Un type que Sentiers ne reconnaît pas est gardé. Un fichier déposé seul
+   qui déclare un autre sport est mis de côté : c'est vous qui l'importez
+   quand même ou l'écartez (#910). Les sorties sont listées
    avec nom, date, distance et D+, persistées localement ; un double import
    du même fichier est détecté et mis de côté : il vous est proposé, et
    c'est vous qui l'ajoutez ou l'écartez. Sur un lot de fichiers, l'import
@@ -320,7 +322,14 @@ par le CLI Playwright.
 
    Quand un réseau est masqué, la carte le dit — « 3 GR masqués — afficher » —
    et le rend d'un toucher. La fiche d'un itinéraire dit le plus long morceau
-   parcouru d'un seul tenant et le nombre de trous qui restent.
+   parcouru d'un seul tenant et le nombre de trous qui restent. Elle donne
+   aussi la **largeur** du chemin au plus étroit quand OpenStreetMap la
+   connaît, et le dit quand elle est inconnue (#1115).
+
+   Le tableau de bord se lit sur une **période** : cette année, l'année
+   passée ou deux dates. Il recompte alors avec les seules sorties de la
+   période ; la carte et la liste, elles, montrent toujours toutes vos
+   sorties (#803).
 
    Sélectionner un itinéraire dans la liste **zoome dessus** sur la carte.
    Un itinéraire parcouru à
