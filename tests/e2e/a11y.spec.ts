@@ -115,7 +115,8 @@ test('aucune violation a11y dans les panneaux ajoutés (filtres, fiche, sortie)'
 async function tabJusqua(
   page: import('@playwright/test').Page,
   repere: { testId?: string; texte?: string; dans?: string },
-  maximum = 80,
+  // Le sélecteur de zone à lui seul en compte plus de quarante.
+  maximum = 120,
 ): Promise<number> {
   for (let coups = 1; coups <= maximum; coups += 1) {
     await page.keyboard.press('Tab')

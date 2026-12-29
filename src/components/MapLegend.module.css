@@ -44,12 +44,22 @@
 /*
   Les réseaux, et leur définition au toucher (#763). Le résumé fait 44 px au
   doigt (`src/index.css`) : il prend la marge du cadre au lieu de s'y ajouter,
-  sinon la légende repliée, sur une seule rangée, prendrait 23 px de carte
-  de plus au lieu de 9.
+  et déborde au-dessus dans les 8 px libres jusqu'au bord de la carte (plus
+  le filet du cadre). La légende garde ainsi sa hauteur d'avant : 9 px de
+  plus suffisaient, à 320 × 568, à recouvrir la boucle de la démonstration.
 */
 .legend .reseaux > summary {
   margin: calc(-1 * var(--espace-4)) 0 calc(-1 * var(--espace-3));
   padding: var(--espace-4) 0 var(--espace-3);
+}
+
+@media (pointer: coarse) {
+  .legend .reseaux > summary {
+    margin-top: calc(-1 * var(--espace-4) - 9px);
+    margin-bottom: calc(-1 * var(--espace-3) - 1px);
+    padding-top: calc(var(--espace-4) + 9px);
+    padding-bottom: calc(var(--espace-3) + 1px);
+  }
 }
 
 .reseaux .networks {
