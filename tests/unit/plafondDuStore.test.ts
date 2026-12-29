@@ -207,10 +207,10 @@ const PLAFONDS: Record<string, number> = {
   // une (96 lignes après), et c'est le même mécanisme, pas un autre.
   // +5 le 29/12 (#963) : le compte rendu dit ce que la base a rattrapé.
   'ecrireLaRestauration.ts': 115,
-  // Relevé de 230 à 265 le 29/12 (#887, #963) : l'exemple s'arrête sans
+  // Relevé de 230 à 275 le 29/12 (#887, #963) : l'exemple s'arrête sans
   // emporter ce que la personne vient d'ajouter, ni ce que la base n'a pas su
   // écrire. C'est l'entrée et la sortie de l'exemple, pas un autre sujet.
-  'trancheDemonstration.ts': 265,
+  'trancheDemonstration.ts': 275,
   'reseauxVisibles.ts': 100,
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,

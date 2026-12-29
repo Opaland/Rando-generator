@@ -134,13 +134,14 @@ export function EmptyState({
               setPrepare(true)
               void demarrerDemonstration().finally(() => {
                 setPrepare(false)
-                // Le guide part avec le bouton : le focus restait sur BODY
-                // (#887). Exemple raté : il revient au bouton.
-                rendreLeFocusA(
-                  parTestId('demo-quitter'),
-                  parTestId('sheet-handle'),
-                  parTestId('voir-un-exemple'),
-                )
+                // Le guide part avec le bouton, le focus restait sur BODY (#887).
+                // Exemple raté, il revient au bouton. Et plus rien une fois
+                // l'exemple quitté : `DemoBanner` rend alors le focus lui-même.
+                const enCours = useAppStore.getState().demonstration
+                const vers = (id: string) => () =>
+                  useAppStore.getState().demonstration === enCours ? parTestId(id)() : null
+                if (enCours) rendreLeFocusA(vers('demo-quitter'), vers('sheet-handle'))
+                else rendreLeFocusA(vers('voir-un-exemple'))
               })
             }}
           >

@@ -132,6 +132,15 @@ const ZONE_DEMONSTRATION = {
 /** Préfixe des identifiants de sorties fictives, pour pouvoir les retirer. */
 const PREFIXE_FICTIF = 'demo-'
 
+/**
+ * Ce que la base a de plus, ou la **même** liste : une liste neuve, même
+ * identique, recadrait la carte sous les yeux de la personne (#578).
+ */
+function completer<T>(enMemoire: T[], enBase: T[], cle: (x: T) => string | number): T[] {
+  const complete = ajouterLesNeufs(enMemoire, enBase, 0, cle)
+  return complete.length === enMemoire.length ? enMemoire : complete
+}
+
 export function trancheDemonstration(
   deps: DependancesDemonstration,
 ): ActionsDemonstration {
@@ -214,12 +223,12 @@ export function trancheDemonstration(
       if (vraies) {
         const { tracks, customItineraries, parcoursDeclares } = deps.lire()
         deps.set({
-          tracks: ajouterLesNeufs(tracks, vraies.tracks, 0, (t) => t.id),
-          customItineraries: ajouterLesNeufs(
-            customItineraries, vraies.customItineraries, 0, (i) => i.osmRelationId,
+          tracks: completer(tracks, vraies.tracks, (t) => t.id),
+          customItineraries: completer(
+            customItineraries, vraies.customItineraries, (i) => i.osmRelationId,
           ),
-          parcoursDeclares: ajouterLesNeufs(
-            parcoursDeclares, vraies.parcoursDeclares, 0, (d) => d.itineraryId,
+          parcoursDeclares: completer(
+            parcoursDeclares, vraies.parcoursDeclares, (d) => d.itineraryId,
           ),
         })
       }

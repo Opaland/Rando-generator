@@ -189,7 +189,9 @@ const PLAFONDS: Record<string, number> = {
   // Relevé de 105 à 150 le 23/12 (#751) : le guide est devenu un dialogue —
   // rôle, nom, focus à la première apparition, Échap. Ce comportement est le
   // sien ; l'extraire pour un seul appelant ne ferait que le disperser.
-  'EmptyState.tsx': 165,
+  // 165 → 170 le 29/12 (#887) : le focus rendu quand le guide s'efface devant
+  // l'exemple, sans le reprendre à la sortie.
+  'EmptyState.tsx': 170,
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
