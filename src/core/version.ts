@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.1.0'
+export const VERSION = '1.1.1'
 
 export const NOUVEAUTES = [
-  'Les chemins du Pas-de-Calais et des Pyrénées-Atlantiques s’ajoutent en fond de carte, là où le Département les publie.',
-  'Les pourcentages pèsent chaque chemin à sa vraie longueur : ils bougent tous une fois.',
-  'Sur la carte, ce qui reste à marcher ressort mieux.',
+  'Au téléphone, la carte ne cache plus le bord d’un itinéraire sous ses boutons.',
+  'Une sortie interrompue qui ne peut pas être relue ne disparaît plus sans un mot.',
+  'Un gros export Strava compressé deux fois s’ouvre, et « Progression » garde son nom en gros texte.',
 ] as const
