@@ -102,8 +102,10 @@
 @container barre (max-width: 19rem) {
   .onglet {
     grid-column: span 2;
-    /* Deux moitiés égales, quels que soient les mots d'une rangée. */
-    min-width: 50cqi;
+    /* Pas de moitiés égales : à 320 px et 200 %, « Progression » demande plus
+       que la sienne. Le retrait latéral s'efface aussi, pour les polices plus
+       larges que celles du conteneur. */
+    padding-inline: 0;
   }
 
   .icone:not(:has(.temoin)) {
