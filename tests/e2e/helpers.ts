@@ -367,6 +367,24 @@ export async function mockElevationHorsCouverture(page: Page): Promise<void> {
   })
 }
 
+/**
+ * Le Pilat, avec un chemin marqué fermé (#1102) : le 300, propre au Sentier
+ * des Crêtes et son plus long tronçon. Deux fois, comme la requête le rend :
+ * les tags, puis la date.
+ */
+export function pilatFerme(): unknown {
+  const data = pilatFixture as unknown as { elements: { type: string; id: number }[] }
+  const ferme = { type: 'way', id: 300, tags: { highway: 'track', access: 'no' } }
+  return {
+    ...data,
+    elements: [
+      ...data.elements.filter((e) => e.type !== 'way' || e.id !== 300),
+      ferme,
+      { ...ferme, timestamp: '2025-11-12T09:30:00Z' },
+    ],
+  }
+}
+
 /** Fixture réduite : seule la relation GR 7 reste (pour tester l'actualisation). */
 export function pilatGrOnly(): unknown {
   const data = pilatFixture as { elements: { id: number }[] }

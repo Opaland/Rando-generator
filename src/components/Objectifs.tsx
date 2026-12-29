@@ -1,3 +1,4 @@
+import { idsDesCheminsFermes } from '../core/fermeture.ts'
 import { appariementDe } from '../core/appariementDe.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
@@ -60,6 +61,7 @@ export function Objectifs() {
           {lignes.map(({ itineraire, resume }) => {
             if (!itineraire) return null
             const appariement = appariementDe(itineraire, { matching, customMatching })
+            const fermes = idsDesCheminsFermes(itineraire)
             const nom = displayName(itineraire)
             return (
               <li key={itineraire.osmRelationId} className={styles.item}>
@@ -119,6 +121,8 @@ export function Objectifs() {
                                 }}
                               >
                                 {formatKm(troncon.meters)} d’un trait
+                                {troncon.wayIds.some((id) => fermes.has(id)) &&
+                                  ', passe par un tronçon marqué fermé dans OpenStreetMap'}
                                 <span className={styles.aller}> · y aller</span>
                               </button>
                             </li>

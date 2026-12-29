@@ -34,6 +34,21 @@ function itineraire(network: Network, ways?: Itinerary['ways']): Itinerary {
 }
 
 describe('contenuLegende', () => {
+  it('ne nomme les tronçons barrés que s’il y en a de dessinés (#1103)', () => {
+    const coords: [number, number][] = [[4.5, 45.4], [4.51, 45.4]]
+    const ferme = itineraire('GR', [{ osmWayId: 1, coords, fermeture: { motif: 'pied' } }])
+    const base = { itinerairesPerso: [], aDesTraces: false, reseauxVisibles: TOUS }
+    expect(contenuLegende({ ...base, itineraires: [ferme] }).fermetures).toBe(true)
+    expect(contenuLegende({ ...base, itineraires: [itineraire('GR')] }).fermetures).toBe(false)
+    // Replié par le filtre : la carte ne le peint pas, la légende se tait.
+    const sansGr = contenuLegende({
+      ...base,
+      itineraires: [ferme, itineraire('PR')],
+      reseauxVisibles: new Set<Network>(['PR']),
+    })
+    expect(sansGr.fermetures).toBe(false)
+  })
+
   it('ne nomme que les réseaux réellement sur la carte', () => {
     const contenu = contenuLegende({
       itineraires: [itineraire('GR'), itineraire('PR'), itineraire('GR')],

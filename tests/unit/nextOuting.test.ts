@@ -36,6 +36,32 @@ function samples(
 }
 
 describe('suggestNextOutings', () => {
+  it('marque un tronçon fermé sans changer sa place (#1104)', () => {
+    const coords: LonLat[] = [[4.5, 45.4], [4.6, 45.4]]
+    const echantillons = [
+      ...samples(100, [1], Array<boolean>(6).fill(false)),
+      ...samples(200, [2], Array<boolean>(4).fill(false)),
+      // Fermé aussi, mais plus court que le 200 : ce n'est pas lui qu'on propose.
+      ...samples(201, [2], Array<boolean>(2).fill(false)),
+    ]
+    const avec = (...fermes: number[]) =>
+      suggestNextOutings(
+        [[1, 100], [2, 200, 201]].map(([id, ...chemins]) => ({
+          ...itinerary(id as number, 'GR'),
+          ways: chemins.map((osmWayId) => ({
+            osmWayId,
+            coords,
+            ...(fermes.includes(osmWayId) ? { fermeture: { motif: 'acces' as const } } : {}),
+          })),
+        })),
+        echantillons,
+      )
+    expect(avec().map((s) => s.ferme)).toEqual([false, false])
+    const marquees = avec(100, 201)
+    expect(marquees.map((s) => [s.itineraryId, s.ferme])).toEqual([[1, true], [2, false]])
+    expect(marquees.map((s) => s.score)).toEqual(avec().map((s) => s.score))
+  })
+
   it('ne propose pas un itinéraire déjà entièrement parcouru', () => {
     const suggestions = suggestNextOutings(
       [itinerary(1, 'GR 7')],

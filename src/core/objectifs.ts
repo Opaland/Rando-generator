@@ -27,6 +27,8 @@ export const MAX_TRONCONS = 8
 
 interface TronconRestant {
   wayId: number
+  /** Tous les chemins qu'il emprunte : recollé, il en a plusieurs. */
+  wayIds: number[]
   meters: number
   /** Premier point non parcouru : c'est là qu'on se gare. */
   start: LonLat
@@ -93,6 +95,7 @@ function tronconsSitues(
       cloturer()
       courant = {
         wayId: sample.wayId,
+        wayIds: [sample.wayId],
         // En mètres de chemin (#971) : chaque chemin commence par un
         // échantillon, et les compter pour cent mètres gonflait les courts.
         meters: metresDe(sample, stepMeters),
@@ -149,9 +152,10 @@ export function tronconsRestants(
       const [start, end] = reversed ? [t.end, t.start] : [t.start, t.end]
       if (courant && !newPiece) {
         courant.meters += t.meters
+        courant.wayIds.push(t.wayId)
         courant.end = end
       } else {
-        courant = { wayId: t.wayId, meters: t.meters, start, end }
+        courant = { wayId: t.wayId, wayIds: [t.wayId], meters: t.meters, start, end }
         restants.push(courant)
       }
     }
@@ -159,7 +163,7 @@ export function tronconsRestants(
   return restants
     .sort((a, b) => b.meters - a.meters)
     .slice(0, MAX_TRONCONS)
-    .map(({ wayId, meters, start, end }) => ({ wayId, meters, start, end }))
+    .map(({ wayId, wayIds, meters, start, end }) => ({ wayId, wayIds, meters, start, end }))
 }
 
 /**

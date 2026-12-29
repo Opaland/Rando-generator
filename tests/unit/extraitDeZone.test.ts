@@ -45,6 +45,13 @@ const ZONE: CachedZone = {
 }
 
 describe('l’extrait de zone (#915)', () => {
+  it('garde la fermeture d’un chemin et sa date (#1101)', () => {
+    const fermeture = { motif: 'acces', date: '2025-11-12', source: 'modification' } as const
+    const zone = { ...ZONE, itineraries: [itineraire(1, [{ ...PARTAGE, fermeture }])] }
+    const relu = relireLExtrait(ecrireLExtrait(zone), 'finistere')
+    expect(relu?.itineraries[0]?.ways[0]?.fermeture).toEqual(fermeture)
+  })
+
   it('rend exactement ce qu’on lui a confié', () => {
     expect(relireLExtrait(ecrireLExtrait(ZONE), 'finistere')).toEqual(ZONE)
   })

@@ -1,3 +1,4 @@
+import { idsDesCheminsFermes } from './fermeture.ts'
 import { distanceMeters } from './geo.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 import { metresDe } from './sampling.ts'
@@ -36,6 +37,11 @@ interface Suggestion {
   bestRun: UnwalkedRun
   /** Distance jusqu'au départ du tronçon, si la position est connue. */
   awayMeters: number | null
+  /**
+   * Le tronçon est marqué fermé dans OpenStreetMap (#1104). On prévient sans
+   * le déclasser : l'étiquette peut être périmée.
+   */
+  ferme: boolean
   score: number
 }
 
@@ -114,6 +120,7 @@ export function suggestNextOutings(
       remainingMeters: acc.remainingMeters,
       bestRun: { wayId: best.wayId, meters, start: best.start },
       awayMeters,
+      ferme: false,
       score: meters / penalite,
     })
   }
@@ -121,4 +128,11 @@ export function suggestNextOutings(
   return suggestions
     .sort((a, b) => b.score - a.score || a.itineraryId - b.itineraryId)
     .slice(0, Math.max(0, limit))
+    .map((s) => {
+      const itineraire = itineraries.find((i) => i.osmRelationId === s.itineraryId)
+      return {
+        ...s,
+        ferme: itineraire !== undefined && idsDesCheminsFermes(itineraire).has(s.bestRun.wayId),
+      }
+    })
 }

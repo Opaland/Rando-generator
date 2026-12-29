@@ -69,5 +69,5 @@ Ce qui est écarté, après lecture des chemins un à un :
 - Un cas au moins est périmé : un chemin du golfe du Morbihan dit « fermé
   jusqu'au 31/12/2024 ». La date de dernière modification du chemin devra
   accompagner l'avis (#1101).
-- Les extraits de zone ne gardent ni `access` ni `foot` : leur format change
-  avec #1101.
+- Les extraits de zone ne gardent ni `access` ni `foot`. Depuis #1101, ils
+  gardent la fermeture qu'on en a lue, son motif et sa date.

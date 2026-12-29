@@ -27,6 +27,20 @@ describe('buildTrailGeoJSON', () => {
     expect(f.properties.itineraryId).toBe(1)
   })
 
+  it('marque un chemin fermé, une seule fois, même partagé (#1103)', () => {
+    const ferme = { osmWayId: 10, coords: line, fermeture: { motif: 'acces' as const } }
+    const voisin = { osmWayId: 11, coords: straightLine(4.6, LAT, 1000, 100) }
+    // Le second itinéraire ne porte pas l'étiquette : la fusion ne la perd
+    // dans aucun ordre.
+    const a = makeItinerary(1, [ferme, voisin])
+    const b = makeItinerary(2, [{ osmWayId: 10, coords: line }])
+    for (const ordre of [[a, b], [b, a]]) {
+      const { base } = buildTrailGeoJSON(ordre, [])
+      expect(base.features.filter((f) => f.properties.ferme).map((f) => f.properties.wayId)).toEqual([10])
+      expect(base.features.find((f) => f.properties.wayId === 11)?.properties).not.toHaveProperty('ferme')
+    }
+  })
+
   it('regroupe les échantillons faits consécutifs en tronçons « parcourus »', () => {
     const samples = buildSamples([itin], 100)
     // Échantillons 0–3 et 7–8 faits : deux tronçons de ≥ 2 points.

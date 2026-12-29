@@ -57,6 +57,8 @@ const PLAFONDS: Record<string, number> = {
   // QuestionsClaude, RouteDrawer, Backup, InstallButton, LocateButton,
   // DemoBanner, FinDeDemonstration). OfflineBanner porte en plus son « Détail ».
   'Avis.tsx': 80,
+  // Les fermetures d'OpenStreetMap, à part de la fiche (#1102) : 92 lignes.
+  'AvisDeFermeture.tsx': 105,
   'AvisDuMessage.tsx': 35,
   'EtatVide.tsx': 55,
   'IconeAvis.tsx': 70,
@@ -87,7 +89,8 @@ const PLAFONDS: Record<string, number> = {
   // (#673) s'y ajoute.
   // 235 le 29/12 (#768) : amener une section sous l'en-tête, seize lignes qui
   // tiennent au dialogue. Le sommaire et la section ont leur composant.
-  'About.tsx': 235,
+  // 245 le 29/12 : ce que vaut un tronçon marqué fermé (#1102), onze lignes de texte.
+  'About.tsx': 245,
   'SectionDAPropos.tsx': 40,
   'SommaireAPropos.tsx': 35,
   'LienAide.tsx': 50,
