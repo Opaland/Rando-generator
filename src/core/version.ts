@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.3.0'
+export const VERSION = '1.4.0'
 
 export const NOUVEAUTES = [
-  'Chaque réseau se reconnaît à sa balise dessinée, avec son nom à côté.',
-  'La barre de progression est graduée à 25, 50 et 75 %, comme l’échelle d’une carte.',
-  'Les petits textes ont grandi, et le trait qui suit le clavier ne se confond plus avec un GR.',
+  'La Corse, la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte se choisissent comme zones.',
+  'Les sigles de la légende et les signes de la liste s’expliquent quand on les touche.',
+  'Un balisage effacé ? La fiche donne votre position à copier dans le signalement.',
 ] as const
