@@ -42,7 +42,8 @@ rouge n'est plus celui de l'action ni de la sélection.
 | `--bleu-local` | `#1d7a8c` | Boucles locales open data |
 | `--prune-inconnu` | `#882a5a` | Réseau non déclaré (#284) |
 | `--blanc-balisage` | `#fff` | Le blanc d’une balise peinte |
-| `--encre-balisage` | `#1e2b23` | Le texte sombre d’un badge clair, qui ne suit pas le thème |
+| `--encre-balisage` | `#1e2b23` | Le trait et le texte posés sur un balisage, qui ne suivent pas le thème |
+| `--encre-sur-carte` | `#1e2b23` | Focus et texte sur les commandes de MapLibre, blanches dans les deux thèmes |
 | `--vert-noir` | `#1e2b23` | Tracé personnel, sur la carte et sur son badge |
 
 ### Surfaces et texte
@@ -53,7 +54,7 @@ rouge n'est plus celui de l'action ni de la sélection.
 | `--papier-rvb` | `250, 247, 242` | Le même, pour un fond translucide |
 | `--blanc-carte` | `#fff` | Fond d’une ligne ou d’un bouton posé sur le papier |
 | `--encre` | `#1e2b23` | Texte |
-| `--encre-douce` | `#5a6b5d` | Texte de second niveau |
+| `--encre-douce` | `#4a5a4e` | Texte de second niveau, 6,86:1 sur le papier (#1096) |
 | `--gris-vert-clair` | `#e7e9e4` | Filets et petites surfaces |
 | `--panneau-inverse` | `#1e2b23` | Panneau sombre : en-tête, bilan |
 | `--encre-inverse` | `#faf7f2` | Texte sur un panneau sombre |
@@ -84,7 +85,7 @@ distingue donc plus par sa teinte : il est **souligné**
 | Jeton | Valeur | Ce que ça dit |
 |---|---|---|
 | `--erreur-fond` | `#fdecec` | Quelque chose a échoué |
-| `--erreur-bord` | `#c8102e` | Son filet |
+| `--erreur-bord` | `var(--danger-texte)` | Son filet, à la brique et non au rouge du GR (#1096) |
 | `--attention-fond` | `#fdf6e3` | **À vous de voir** — ni échec, ni réussite, ou une information à connaître |
 | `--attention-bord` | `#d9a400` | Son filet |
 | `--danger-fond` | `#fff5f6` | Suppression, premier temps |
@@ -165,7 +166,8 @@ son propre jeton.
 
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `--couleur-focus` | `var(--rouge-balisage)` | La couleur du liseré ; rouge, et volontairement (#748) |
+| `--couleur-focus` | `var(--encre)` | La couleur du liseré, à l’encre (#1096) |
+| `--halo-focus` | `0 0 0 2px var(--papier)` | `box-shadow` : le papier entre la commande et le liseré |
 | `--contour-focus` | `2px solid var(--couleur-focus)` | `outline` : le liseré, partout où il est resserré |
 | `--anneau-selection` | `0 0 0 1px var(--selection)` | `box-shadow` : la ligne choisie dans une liste |
 

@@ -12,8 +12,8 @@ import { NETWORK_COLOR_VARS } from '../../src/lib/networkDisplay.ts'
  * jeton de balisage **en silence**, puisque les valeurs coïncident.
  *
  * Ce qui a encore droit au rouge du balisage est nommé ci-dessous, règle par
- * règle, avec la raison. Il n'y reste que le balisage et le focus : en
- * ajouter une demande une raison.
+ * règle, avec la raison. Il n'y reste que le balisage et le témoin
+ * d'enregistrement : le focus est passé à l'encre (#1096).
  */
 const FEUILLES: Record<string, string> = import.meta.glob(
   '../../src/**/*.css',
@@ -26,11 +26,7 @@ const ADMIS: Record<string, string> = {
   'ItineraryCard.module.css | .card': 'la bande de la fiche, à la couleur du réseau',
   'ItineraryDetail.module.css | .panel': 'la bande de la fiche, à la couleur du réseau',
   'EmptyState.module.css | .card': 'la bande de l’accueil, reprise de la balise',
-  // Le focus a son jeton, qui vaut le rouge en clair ; sur la carte, toujours
-  // claire, le liseré ne suit pas le thème.
-  'index.css | :root': 'les définitions : --couleur-focus et les rôles',
-  'index.css | .maplibregl-map .maplibregl-ctrl-group button:focus:focus-visible':
-    'le focus des commandes de carte',
+  'index.css | :root': 'la définition de --enregistrement (#732)',
 }
 
 /** Chaque règle qui emploie le rouge du balisage : « feuille | sélecteur ». */
@@ -57,7 +53,7 @@ describe('le rouge du balisage ne porte plus de rôle d’interface (#732)', () 
   const emplois = emploisDuRouge()
 
   it('la sonde lit bien les feuilles', () => {
-    expect(emplois.length).toBeGreaterThan(5)
+    expect(emplois.length).toBeGreaterThan(3)
   })
 
   it('aucune règle hors de la liste ne se peint au rouge du balisage', () => {
@@ -66,5 +62,20 @@ describe('le rouge du balisage ne porte plus de rôle d’interface (#732)', () 
 
   it('aucune ligne de la liste n’est morte', () => {
     expect(Object.keys(ADMIS).filter((cle) => !emplois.includes(cle))).toEqual([])
+  })
+
+  /*
+    `:root` est admis pour `--enregistrement` : sans cette garde-ci, le focus
+    et l'erreur y reprendraient le rouge du GR sans que rien ne le dise. Lu
+    dans toutes les déclarations, thème sombre et gros texte compris (#1096).
+  */
+  it.each(['--couleur-focus', '--erreur-bord'])('%s ne vaut jamais le rouge du balisage', (jeton) => {
+    const css = Object.entries(FEUILLES)
+      .filter(([chemin]) => chemin.endsWith('/index.css'))
+      .map(([, source]) => source.replace(/\/\*[\s\S]*?\*\//g, ''))
+      .join('')
+    const valeurs = [...css.matchAll(new RegExp(`${jeton}:\\s*([^;]+);`, 'g'))].map((m) => m[1] ?? '')
+    expect(valeurs.length).toBeGreaterThan(0)
+    expect(valeurs.filter((v) => /rouge-balisage|#c8102e/i.test(v))).toEqual([])
   })
 })

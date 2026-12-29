@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import indexCss from '../../src/index.css?raw'
-import { ENCRE, GRIS_VERT, PAPIER } from '../../src/lib/couleursPartagees.ts'
+import { ENCRE, PAPIER } from '../../src/lib/couleursPartagees.ts'
 import {
   NETWORK_COLOR_VARS,
   NETWORK_COLORS,
@@ -210,11 +210,14 @@ describe('les rôles d’interface ont leur propre nom (#361)', () => {
    * jetons d'une même ligne valent donc la même chose — et le jour où ils
    * divergeront, ce sera dans un bloc `@media (prefers-color-scheme: dark)`,
    * pas ici.
+   *
+   * `--encre-douce` a quitté la liste le 29/12 : « Cartouche » l'assombrit
+   * pour la lecture (#1096), la carte garde son gris-vert. C'est exactement ce
+   * que les deux noms permettaient.
    */
   it.each([
     ['--papier', PAPIER],
     ['--encre', ENCRE],
-    ['--encre-douce', GRIS_VERT],
   ])('en clair, %s vaut la couleur qu’il remplaçait', (jeton, attendu) => {
     const trouve = new RegExp(`${jeton}:\\s*(#[0-9a-f]{3,8})\\s*;`, 'i').exec(
       indexCss,

@@ -7,7 +7,7 @@
   flex: none;
   border: 1px solid var(--erreur-bord);
   background: var(--erreur-fond);
-  color: var(--erreur-bord);
+  color: var(--danger-texte);
   border-radius: var(--rayon-md);
   padding: 0 var(--espace-6);
   min-height: 44px;
