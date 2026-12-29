@@ -189,7 +189,7 @@ test('la légende et l’attribution ne se recouvrent pas sur téléphone', asyn
   expect(chevauchements).toEqual([])
 })
 
-test('rien ne descend sous 13 px sur un écran de téléphone', async ({
+test('rien ne descend sous 14 px sur un écran de téléphone', async ({
   page,
 }) => {
   await mockExternalNetwork(page)

@@ -70,7 +70,8 @@
 
 .network {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
+  /* En rem : « international » doit y tenir, en gros texte aussi. */
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: var(--espace-5);
   align-items: center;
 }

@@ -127,7 +127,7 @@ test('la feuille dit le réseau et le balisage en toutes lettres', async ({
     acquis plutôt qu'il ne le crée : si quelqu'un remplaçait le nom par une
     pastille colorée, la feuille deviendrait muette et personne ne le verrait.
   */
-  await expect(page.getByTestId('itinerary-detail')).toContainText(/GR/)
+  await expect(page.getByTestId('itinerary-detail').locator('[data-reseau]')).toHaveText('GR')
 })
 
 test('rien ne déborde de la largeur du papier', async ({ page }) => {

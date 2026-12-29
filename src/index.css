@@ -45,7 +45,7 @@
      la carte, et il ne doit pas changer avec une préférence de taille de
      texte. */
   --jaune-pr-lisible: #8a6800;
-  /* Orange foncé : garde un ratio de contraste ≥ 4,5:1 avec du texte blanc. */
+  /* Orange foncé : ses graduations blanches s'y lisent, à 5,4:1. */
   --orange-grp: #b34a08;
   /* Le même orange, mais **lisible en tant que texte** — le frère de
      `--jaune-pr-lisible`, et pour la même raison.
@@ -123,9 +123,9 @@
      « Cartouche » (#1096) et reste une couleur de carte. */
   --encre-douce: #4a5a4e;
   /*
-    L'encre **du balisage** : le texte posé sur un aplat de couleur de
-    réseau, comme le « PR » noir sur son jaune.
-    
+    L'encre **du balisage** : le trait d'une balise et de la barre, posé
+    sur un aplat de couleur de réseau.
+
     Elle vaut l'encre d'interface aujourd'hui et ne changera jamais avec le
     thème, parce que son fond ne change pas : un aplat jaune de PR reste jaune
     la nuit. Le volet 1 de #361 l'avait emportée dans le renommage par excès
@@ -291,8 +291,8 @@
      lit dehors, en marchant, en plein soleil (docs/AUDIT_MOBILE.md, constat
      M8).
 
-     Six rangs, cinq tailles (#1097). Il y en avait treize, dont six entre 11
-     et 15 px qu'on ne distinguait pas à l'œil. Le troisième rang de titre a
+     Six rangs, cinq tailles (#1097). Il y en avait treize, dont sept entre
+     11 et 15 px qu'on ne distinguait pas à l'œil. Le troisième rang de titre a
      la taille de la mention et s'en sépare par la graisse. Rien ne descend
      sous 14 px, le crédit de la carte compris. */
   --texte-mention: 0.875rem; /* précisions, étiquettes, crédit, titre-3 */
@@ -470,8 +470,7 @@ body {
   /* En rem, et non en pixels. En dur, cette ligne annulait à elle seule tout
      agrandissement — celui du navigateur comme celui du mode gros texte : la
      racine grandissait, le corps restait à quinze pixels, et l'interface avec
-     lui (issue #173). 0,9375 rem vaut exactement 15 px sur une racine par
-     défaut : l'affichage habituel ne bouge pas d'un pixel. */
+     lui (issue #173). */
   font-size: var(--texte-courant);
   line-height: 1.5;
   background: var(--papier);
@@ -641,7 +640,9 @@ a:focus-visible,
 
 /* La bulle de MapLibre reste blanche en thème sombre : sans couleur à
    elle, son texte héritait de l'encre claire, à 1,2:1 (#895). */
+/* Et ses 12 px d'Helvetica ne suivaient ni l'échelle ni le gros texte. */
 .maplibregl-map .maplibregl-popup-content {
+  font: var(--texte-mention) / 1.4 var(--font-sans);
   color: var(--encre-sur-carte);
 }
 
@@ -1319,8 +1320,8 @@ aside :is(button, label, p, li, h2, h3, span, output) {
   --orange-grp-lisible: #8f3a06;
   /*
     `--jaune-pr` n'est plus assombri ici. Il l'a été, et cela **cassait** le
-    badge « PR » : un aplat de balisage porte un texte sombre, et
-    l'assombrir fait tomber le couple de 6,5:1 à 2,85:1. Le besoin de départ
+    « PR » écrit en sombre sur son aplat, de 6,5:1 à 2,85:1. Il est la
+    couleur du tracé et de la balise, qui ne suivent pas une préférence. Le besoin de départ
     — un jaune lisible en tant que texte — est servi par
     `--jaune-pr-lisible`, qui vaut la même chose dans les deux modes.
   */
@@ -1463,25 +1464,6 @@ aside :is(button, label, p, li, h2, h3, span, output) {
   (`decrireBalisage`). Une imprimante noir et blanc est le daltonisme de #360
   poussé à son terme : ici, le canal texte existait déjà.
 */
-/*
-  La balise peinte (issue #381).
-
-  Dimensionnée en `em` : elle grandit avec le texte qu'elle accompagne, donc
-  avec le mode gros texte, sans qu'aucun pixel ne soit choisi. `1.15em` la
-  rend un peu plus haute que la capitale voisine — assez pour qu'on
-  distingue deux moitiés, pas assez pour qu'elle domine la ligne.
-
-  `vertical-align: -0.2em` cale son bas sur la ligne de base du texte plutôt
-  que sur son sommet : sans ça elle flotte au-dessus des mots.
-*/
-.balise-peinte {
-  width: 1.15em;
-  height: 1.15em;
-  vertical-align: -0.2em;
-  margin-right: 0.4em;
-  flex: none;
-}
-
 @media print {
   /*
     Le fond blanc et l'encre noire sont imposés : `--blanc-papier` est un

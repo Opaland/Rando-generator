@@ -5,7 +5,7 @@ import type { Network } from '../core/types.ts'
  *
  * Ces valeurs sont forcément dupliquées avec les variables de src/index.css :
  * MapLibre ne lit pas les propriétés personnalisées CSS, et une feuille de
- * style ne lit pas une constante JavaScript. tests/unit/networkColors.test.ts
+ * style ne lit pas une constante JavaScript. tests/unit/couleurs.test.ts
  * empêche les deux listes de diverger — une balise et un tracé de couleurs
  * différentes ne se remarquent qu'au moment où l'on compare, donc jamais.
  */

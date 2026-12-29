@@ -170,12 +170,11 @@ test('canevas de carte : le focus se voit', async ({ page }) => {
 })
 
 /**
- * Le liseré du canevas garde son halo : clair contre le bord, puis rouge.
+ * Le liseré du canevas garde son halo : papier contre le bord, puis encre.
  *
- * Posé sur la carte, un trait rouge seul se confond avec les tracés
- * parcourus, du même rouge — c'est pour cela que la règle globale l'entoure
- * de clair et de sombre (`src/index.css`). Sur le canevas, cette ombre est
- * extérieure et le conteneur l'écrêtait : il ne restait que le rouge (revue
+ * Un trait seul peut se perdre sur la carte, dont le fond n'est pas connu :
+ * la règle globale l'entoure donc de papier (`src/index.css`). Sur le
+ * canevas, cette ombre est extérieure et le conteneur l'écrêtait (revue
  * du 11/12). On lit la couleur au bord gauche, au tiers de la hauteur, là
  * où la carte n'est recouverte de rien.
  */

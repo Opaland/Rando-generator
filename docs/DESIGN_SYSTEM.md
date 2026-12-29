@@ -34,7 +34,7 @@ rouge n'est plus celui de l'action ni de la sélection.
 |---|---|---|
 | `--rouge-balisage` | `#c8102e` | GR |
 | `--rouge-balisage-lisible` | `#c8102e` | Le même, écrit en tant que texte |
-| `--orange-grp` | `#b34a08` | GR de Pays — foncé pour tenir 4,5:1 avec du texte blanc |
+| `--orange-grp` | `#b34a08` | GR de Pays, sur la carte et dans la barre |
 | `--orange-grp-lisible` | `#b34a08` | Le même, écrit en tant que texte |
 | `--jaune-pr` | `#d9a400` | PR |
 | `--jaune-pr-lisible` | `#8a6800` | Le même, écrit en tant que texte |
@@ -65,7 +65,7 @@ OpenStreetMap décrit celle du terrain, elle prend la place.
 | `--panneau-inverse` | `#1e2b23` | Panneau sombre : en-tête, bilan |
 | `--encre-inverse` | `#faf7f2` | Texte sur un panneau sombre |
 | `--encre-inverse-rvb` | `250, 247, 242` | Le même, translucide |
-| `--texte-sur-couleur` | `#fff` | Texte sur un aplat de balisage |
+| `--texte-sur-couleur` | `#fff` | Texte du cartouche du bilan et du suivi de position |
 | `--blanc-papier` | `#faf7f2` | Fond de la carte et liseré des pastilles, partagé avec le JavaScript |
 | `--gris-vert` | `#5a6b5d` | Repli de la carte pour une valeur qu’elle ne connaît pas, même partage |
 

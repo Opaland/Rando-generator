@@ -21,7 +21,8 @@
   flex-direction: column;
   align-self: start;
   gap: var(--espace-1);
-  min-width: 3em;
+  /* « Boucle », le plus long, mesure 3,35em. */
+  min-width: 3.4em;
 }
 
 /* En `em` : la balise grandit avec le nom qu'elle accompagne. Le liseré est
@@ -37,9 +38,8 @@
 }
 
 /* Celle du terrain est carrée : même hauteur, et l'écart vient d'ici. */
-.reseau :global(.balise-peinte),
-.empilee :global(.balise-peinte) {
+:global(.balise-peinte) {
+  flex: none;
   width: 1.5em;
   height: 1.5em;
-  margin: 0;
 }

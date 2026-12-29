@@ -41,8 +41,7 @@ export function ProgressBalise({
           style={{
             width: `${clamped}%`,
             ['--couleur-reseau' as string]: NETWORK_COLORS[network],
-            // Le jaune ne porte qu'un trait sombre, les autres un trait blanc :
-            // le même partage que le texte des étiquettes de réseau.
+            // Le jaune ne porte qu'un trait sombre, les autres un trait blanc.
             ['--trait-sur-reseau' as string]:
               network === 'PR' ? 'var(--encre-balisage)' : 'var(--blanc-balisage)',
           }}

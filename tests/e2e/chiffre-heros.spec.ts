@@ -78,7 +78,9 @@ test('sans sortie, pas de « 0 km » : le pourcentage reste le grand chiffre', a
     const racine = getComputedStyle(document.documentElement)
     return parseFloat(racine.getPropertyValue('--texte-heros')) * parseFloat(racine.fontSize)
   })
-  expect((await taille(page, 'global-pct')).police).toBeGreaterThan(attendue * 0.9)
+  const { police } = await taille(page, 'global-pct')
+  expect(police).toBeGreaterThan(attendue * 0.9)
+  expect(police).toBeLessThanOrEqual(attendue + 0.5)
 })
 
 /*

@@ -105,7 +105,7 @@ test('les départements du massif vosgien sont chargeables', async ({
  * ajouter une changerait les comptes de six autres tests pour une assertion
  * que l'unitaire fait mieux.
  */
-test('la balise est dessinée à côté de sa description', async ({ page }) => {
+test('la balise du terrain est dessinée dans la fiche, et décrite', async ({ page }) => {
   await mockExternalNetwork(page)
   await page.goto('/')
   await page.getByTestId('zone-pilat').click()
