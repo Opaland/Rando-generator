@@ -151,6 +151,15 @@
   border-radius: 0 4px 4px 0;
 }
 
+.annonce {
+  margin: 0;
+}
+
+.annonceFermer {
+  flex: none;
+  margin-left: auto;
+}
+
 .celebrationClose {
   margin-left: auto;
   border: none;

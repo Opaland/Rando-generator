@@ -660,6 +660,7 @@ export const useAppStore = create<AppState>()((set, get) => {
         grosTexteBrut,
         guideFermeBrut,
         panneauReplieBrut,
+        annonceCalculBrut,
         poisEmportes,
       ] = await Promise.all([
         db.listTracks(),
@@ -673,6 +674,7 @@ export const useAppStore = create<AppState>()((set, get) => {
         db.getSetting('grosTexte'),
         db.getSetting('guideFerme'),
         db.getSetting('panneauReplie'),
+        db.getSetting('annonceCalculLue'),
         db.listerPoisEmportes(),
       ]).catch((error: unknown) => {
         // Une base illisible ne doit pas laisser un import attendre à vie.
@@ -750,6 +752,11 @@ export const useAppStore = create<AppState>()((set, get) => {
           'panneauReplie',
           lireDrapeau(panneauReplieBrut),
           etat.panneauReplie,
+        ),
+        annonceCalculLue: repriseAuDemarrage(
+          'annonceCalculLue',
+          lireDrapeau(annonceCalculBrut),
+          etat.annonceCalculLue,
         ),
       }))
       lectureFaite(poisEmportes)

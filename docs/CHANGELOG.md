@@ -40,6 +40,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Nouveautés — features
 
+- Tableau de bord : un message prévient, une fois, que les pourcentages ont changé de calcul (#1089).
 - Demandez une sortie à Claude, avec votre clé : il cherche parmi les itinéraires publics de la zone et en propose jusqu’à trois.
 - Le bandeau de mise à jour dit ce que la nouvelle version apporte.
 - Sur iPhone, la marche à suivre pour installer l’application est écrite à l’écran.
