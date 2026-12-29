@@ -85,64 +85,6 @@
   width: 100%;
 }
 
-.badge {
-  font-size: var(--texte-etiquette);
-  font-weight: 700;
-  padding: var(--espace-2) var(--espace-4);
-  border-radius: var(--rayon-sm);
-  color: var(--texte-sur-couleur);
-  flex: none;
-  margin-top: var(--espace-1);
-}
-
-.GR {
-  background: var(--rouge-balisage);
-}
-
-.GRP {
-  background: var(--orange-grp);
-}
-
-.PR {
-  background: var(--jaune-pr);
-  /*
-    L'encre **du balisage**, et non celle de l'interface (#361).
-
-    Ce texte est posé sur un aplat de balisage, qui ne change pas avec le
-    thème : un aplat jaune de PR reste jaune la nuit. Son texte ne peut donc
-    pas suivre l'interface — en sombre, `--encre` devient clair et le couple
-    tombe à 1,92:1. Mesuré par `couleurs.test.ts`, qui éprouve les quatre
-    modes depuis ce lot ; le renommage du volet 1 l'avait emporté ici par
-    excès de zèle.
-  */
-  color: var(--encre-balisage);
-}
-
-.INTERNATIONAL {
-  background: var(--bleu-international);
-}
-
-.LOCAL {
-  background: var(--bleu-local);
-}
-
-/*
-  Le noir vert **de la carte**, et non l'encre de l'interface (#361).
-
-  Les deux valent le même hexadécimal, et `src/index.css` dit pourquoi : le
-  jeton portait deux rôles. Ce badge est du premier — c'est la couleur que
-  MapLibre trace pour un tracé perso —, et il ne suit donc pas le thème de
-  l'interface. Trois feuilles écrivaient `--encre` ici, deux autres
-  `--gris-vert` ; la carte, elle, n'a jamais tracé qu'en `--vert-noir`.
-*/
-.PERSO {
-  background: var(--vert-noir);
-}
-
-.INCONNU {
-  background: var(--prune-inconnu);
-}
-
 .titleBlock {
   flex: 1;
   min-width: 0;
@@ -157,7 +99,7 @@
 
 .sub {
   margin: var(--espace-1) 0 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   /* Le sous-titre est le seul endroit qui nomme l'itinéraire en toutes
      lettres : deux lignes lui sont laissées, au-delà on coupe plutôt que
@@ -176,15 +118,14 @@
 
 .pct {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--texte-chiffre-m);
+  font-size: var(--texte-titre-1);
   font-weight: 700;
   line-height: 1;
 }
 
 .km {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -201,19 +142,19 @@
 
 .hint {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .elevationStats {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .localMeta {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -224,13 +165,13 @@
 
 .localLink {
   justify-self: start;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--action-lisible);
 }
 
 .localSource {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -266,7 +207,7 @@
 
 .poiFacts {
   margin: 0 0 0 var(--espace-5);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -277,7 +218,7 @@
 .poiCaveat {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
 }
 
 /* La pastille de la liste, exactement le marqueur de la carte : 12 px de
@@ -294,7 +235,7 @@
 
 .poiKind {
   flex: none;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -357,7 +298,7 @@
   background: var(--blanc-carte);
   text-align: left;
   cursor: pointer;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .stage:hover {
@@ -385,7 +326,7 @@
   padding: 0;
   display: grid;
   gap: var(--espace-2);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   border-left: 3px solid var(--jaune-pr);
   padding-left: var(--espace-4);
@@ -396,14 +337,14 @@
    chiffre : quelqu'un décide de s'engager sur cette phrase. */
 .pente {
   margin: var(--espace-2) 0 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre);
 }
 
 /* L'effort qualifié (issue #156) : une appréciation, pas un chiffre. */
 .effort {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -415,7 +356,7 @@
   long, celui-ci porte ce qu'on aura devant les yeux sur l'arbre.
 */
 .balisage {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   margin: var(--espace-1) 0 0;
 }

@@ -100,80 +100,22 @@
   overflow-wrap: anywhere;
 }
 
-.badge {
-  font-size: var(--texte-etiquette);
-  font-weight: 700;
-  padding: var(--espace-1) var(--espace-3);
-  border-radius: var(--rayon-sm);
-  color: var(--texte-sur-couleur);
-  flex: none;
-}
-
-.GR {
-  background: var(--rouge-balisage);
-}
-
-.GRP {
-  background: var(--orange-grp);
-}
-
-.PR {
-  background: var(--jaune-pr);
-  /*
-    L'encre **du balisage**, et non celle de l'interface (#361).
-
-    Ce texte est posé sur un aplat de balisage, qui ne change pas avec le
-    thème : un aplat jaune de PR reste jaune la nuit. Son texte ne peut donc
-    pas suivre l'interface — en sombre, `--encre` devient clair et le couple
-    tombe à 1,92:1. Mesuré par `couleurs.test.ts`, qui éprouve les quatre
-    modes depuis ce lot ; le renommage du volet 1 l'avait emporté ici par
-    excès de zèle.
-  */
-  color: var(--encre-balisage);
-}
-
-.INTERNATIONAL {
-  background: var(--bleu-international);
-}
-
-.LOCAL {
-  background: var(--bleu-local);
-}
-
-/*
-  Le noir vert **de la carte**, et non l'encre de l'interface (#361).
-
-  Les deux valent le même hexadécimal, et `src/index.css` dit pourquoi : le
-  jeton portait deux rôles. Ce badge est du premier — c'est la couleur que
-  MapLibre trace pour un tracé perso —, et il ne suit donc pas le thème de
-  l'interface. Trois feuilles écrivaient `--encre` ici, deux autres
-  `--gris-vert` ; la carte, elle, n'a jamais tracé qu'en `--vert-noir`.
-*/
-.PERSO {
-  background: var(--vert-noir);
-}
-
-.INCONNU {
-  background: var(--prune-inconnu);
-}
-
 .sub {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .pct {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--texte-chiffre-s);
+  font-size: var(--texte-titre-1);
   font-weight: 700;
   line-height: 1;
 }
 
 .detail {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -184,14 +126,14 @@
   padding: 0;
   min-height: 44px;
   color: var(--action-lisible);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   font-weight: 600;
   text-decoration: underline;
 }
 
 .milestone {
   margin: var(--espace-2) 0 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   font-variant-numeric: tabular-nums;
   min-height: 1.1em;

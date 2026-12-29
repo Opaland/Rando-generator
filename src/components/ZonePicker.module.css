@@ -23,7 +23,7 @@
 .zones {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-  gap: var(--espace-4);
+  gap: var(--espace-3);
 }
 
 /*
@@ -86,7 +86,7 @@
   justify-content: center;
   background: linear-gradient(rgba(var(--papier-rvb), 0), var(--papier) 75%);
   color: var(--encre-douce);
-  font-size: var(--texte-titre-fort);
+  font-size: var(--texte-titre-2);
   line-height: 1;
   pointer-events: none;
 }
@@ -123,7 +123,11 @@
     l'air d'expliquer, elle affirmait un nombre qui avait changé sous elle.
   */
   min-height: var(--cible-mini);
-  padding: var(--espace-4) var(--espace-5);
+  /* Le retrait et l'interligne sont serrés pour « Rhône + Métropole de
+     Lyon » : à 16 px dans une police large (DejaVu, celle de la CI), il
+     tient sur deux lignes à un pixel près. */
+  padding: var(--espace-4);
+  line-height: 1.3;
   border-radius: var(--rayon-md);
   border: 1px solid var(--encre-douce);
   background: var(--blanc-carte);
@@ -166,7 +170,7 @@
 }
 
 .featuredHint {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   opacity: 0.85;
 }
 
@@ -176,17 +180,19 @@
 }
 
 .refLabel {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .refRow {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--espace-4);
 }
 
 .refRow input {
-  flex: 1;
+  /* Assez pour l'exemple entier ; sinon le bouton passe dessous. */
+  flex: 1 1 10rem;
   min-width: 0;
   padding: var(--espace-4) var(--espace-5);
   border: 1px solid var(--encre-douce);
@@ -223,7 +229,7 @@
    passe sous la ligne d'état, en pleine largeur. */
 .dontReload {
   flex-basis: 100%;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -264,7 +270,7 @@
   align-items: center;
   gap: var(--espace-5);
   flex-wrap: wrap;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -294,20 +300,20 @@
 }
 
 .lieuLabel {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 .lieuHint {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   line-height: 1.4;
 }
 
 .lieuError {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .lieux {
@@ -342,6 +348,6 @@
 }
 
 .lieuContexte {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }

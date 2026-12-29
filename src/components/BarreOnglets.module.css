@@ -67,7 +67,7 @@
 }
 
 .icone {
-  font-size: var(--texte-titre-fort);
+  font-size: var(--texte-titre-2);
   line-height: 1;
 }
 
@@ -82,10 +82,9 @@
 }
 
 .libelle {
-  /* La navigation principale n'est pas une étiquette. L'audit mobile fixe
-     un plancher de 14 px hors badges, et les libellés étaient en dessous :
-     trouvé par le test, pas en relisant. */
-  font-size: var(--texte-courant);
+  /* La mention et non le corps : quatre mots de front sur un téléphone,
+     « Progression » compris (`tests/e2e/texte-agrandi.spec.ts`). */
+  font-size: var(--texte-mention);
   min-width: 0;
   overflow-wrap: anywhere;
 }

@@ -19,17 +19,16 @@ import type { Page } from '@playwright/test'
  * confondus : un même fond blanc à rayon 6 couvrait six dessins. Les noms
  * sont donnés au jugement ; les signatures, elles, sont mesurées.
  *
- * Cette liste ne doit que **décroître**. Les lignes « à résorber » sont
- * presque toutes le même bouton à une autre taille de texte — 15, 14,4, 14,
- * 13,6 et 12,48 px — parce que la taille vient du conteneur et non du socle
- * (#729, #730).
+ * Cette liste ne doit que **décroître**. Le 29/12, l'échelle à cinq tailles
+ * (#1097) a ramené 14,4 et 15 px à 16 : la tuile de zone choisie et l'action
+ * principale sont devenues un seul dessin.
  *
  * Ce que cette liste ne garde pas, et c'est dit : une ligne **morte**. Chaque
  * état n'en voit qu'une partie, et aucun test ne les voit toutes ensemble.
  */
 const AUCUN = 'rgba(0, 0, 0, 0)'
 const ENCRE = 'rgb(30, 43, 35)'
-const DOUCE = 'rgb(90, 107, 93)'
+const DOUCE = 'rgb(74, 90, 78)'
 const PAPIER = 'rgb(250, 247, 242)'
 const BLANC = 'rgb(255, 255, 255)'
 const FILET = 'rgb(231, 233, 228)'
@@ -37,30 +36,29 @@ const FILET = 'rgb(231, 233, 228)'
 export const FAMILLES_DE_BOUTONS: Readonly<Record<string, string>> = {
   // Le socle (`src/index.css`).
   // À l'encre depuis #733 : le rouge est rendu au balisage GR.
-  [`${ENCRE} | ${PAPIER} | 1px solid ${ENCRE} | 6px | 14.4px | 600`]: 'action principale',
-  [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 14.4px | 600`]: 'action secondaire',
-  [`${AUCUN} | ${ENCRE} | 0px none ${ENCRE} | 6px | 14.4px | 600`]: 'lien d’action',
-  [`${AUCUN} | ${PAPIER} | 1px solid rgba(250, 247, 242, 0.6) | 6px | 14.4px | 600`]:
+  [`${ENCRE} | ${PAPIER} | 1px solid ${ENCRE} | 6px | 16px | 600`]: 'action principale, tuile de zone choisie',
+  [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 16px | 600`]: 'action secondaire',
+  [`${AUCUN} | ${ENCRE} | 0px none ${ENCRE} | 6px | 16px | 600`]: 'lien d’action',
+  [`${AUCUN} | ${PAPIER} | 1px solid rgba(250, 247, 242, 0.6) | 6px | 16px | 600`]:
     'action sur panneau sombre',
   // Le seul lien qui détruit garde un ton à lui (#733). Sous le pli.
-  ['rgba(0, 0, 0, 0) | rgb(142, 12, 34) | 0px none rgb(142, 12, 34) | 6px | 14.4px | 600']:
+  ['rgba(0, 0, 0, 0) | rgb(142, 12, 34) | 0px none rgb(142, 12, 34) | 6px | 16px | 600']:
     'lien de suppression',
   // Ce qui n'est pas un bouton du socle, et a sa raison.
-  [`${AUCUN} | ${DOUCE} | 0px none ${DOUCE} | 0px | 15px | 400`]: 'onglet',
-  [`${AUCUN} | ${ENCRE} | 0px none ${ENCRE} | 0px | 15px | 400`]: 'onglet actif',
+  [`${AUCUN} | ${DOUCE} | 0px none ${DOUCE} | 0px | 16px | 400`]: 'onglet',
+  [`${AUCUN} | ${ENCRE} | 0px none ${ENCRE} | 0px | 16px | 400`]: 'onglet actif',
   [`${PAPIER} | ${ENCRE} | 0px none ${ENCRE} | 14px | 14px | 600`]: 'poignée de la feuille',
-  [`${PAPIER} | ${ENCRE} | 1px solid ${FILET} | 22px | 14.4px | 600`]: 'commande posée sur la carte',
-  [`${BLANC} | ${ENCRE} | 1px solid ${DOUCE} | 6px | 15px | 400`]: 'tuile de zone',
-  [`${ENCRE} | ${PAPIER} | 1px solid ${ENCRE} | 6px | 15px | 600`]: 'tuile de zone choisie',
-  [`${BLANC} | ${ENCRE} | 1px solid ${FILET} | 6px | 15px | 400`]: 'ligne de liste',
-  [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 15px | 400`]: 'ligne de liste choisie',
-  [`${AUCUN} | ${DOUCE} | 0px none ${DOUCE} | 6px | 21.6px | 400`]: 'fermer (croix)',
+  [`${PAPIER} | ${ENCRE} | 1px solid ${FILET} | 22px | 16px | 600`]: 'commande posée sur la carte',
+  [`${BLANC} | ${ENCRE} | 1px solid ${DOUCE} | 6px | 16px | 400`]: 'tuile de zone',
+  [`${BLANC} | ${ENCRE} | 1px solid ${FILET} | 6px | 16px | 400`]: 'ligne de liste',
+  [`${BLANC} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 16px | 400`]: 'ligne de liste choisie',
+  [`${AUCUN} | ${DOUCE} | 0px none ${DOUCE} | 6px | 24px | 400`]: 'fermer (croix)',
   // Des états, pas des dessins de plus : le pointeur y est resté après un clic.
-  ['color(srgb 0.272941 0.312627 0.283373) | rgb(250, 247, 242) | 1px solid color(srgb 0.272941 0.312627 0.283373) | 6px | 14.4px | 600']:
+  ['color(srgb 0.272941 0.312627 0.283373) | rgb(250, 247, 242) | 1px solid color(srgb 0.272941 0.312627 0.283373) | 6px | 16px | 600']:
     'action principale survolée',
-  [`${FILET} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 14.4px | 600`]: 'action secondaire survolée',
+  [`${FILET} | ${ENCRE} | 1px solid ${ENCRE} | 6px | 16px | 600`]: 'action secondaire survolée',
   // La croix, avec un fond : collante, elle passe par-dessus ce qui défile (#570).
-  [`${PAPIER} | ${DOUCE} | 0px none ${DOUCE} | 6px | 21.6px | 400`]: 'replier le panneau (croix sur fond)',
+  [`${PAPIER} | ${DOUCE} | 0px none ${DOUCE} | 6px | 24px | 400`]: 'replier le panneau (croix sur fond)',
 }
 
 /**

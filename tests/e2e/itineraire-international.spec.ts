@@ -75,7 +75,7 @@ test('la légende le nomme, et ne parle plus de réseau non déclaré', async ({
   await expect(legende.locator('[data-reseau="INCONNU"]')).toHaveCount(0)
 })
 
-test('la liste le badge « INTER » une fois rendu', async ({ page }) => {
+test('la liste le nomme « INTER » une fois rendu', async ({ page }) => {
   await chargerLeSecteur(page)
   await afficherTousLesReseaux(page)
 

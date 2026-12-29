@@ -14,14 +14,13 @@ import {
   formatPct,
 } from '../lib/format.ts'
 import { POI_OVERNIGHT } from '../lib/poiDisplay.ts'
-import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
 import {
   estUnReseauDeSentiers,
   seSignale,
   PHRASE_RESEAU_DE_SENTIERS,
 } from '../core/network.ts'
 import { decrireBalisage } from '../core/balisage.ts'
-import { BalisePeinte } from './BalisePeinte.tsx'
+import { BaliseReseau } from './BaliseReseau.tsx'
 import { partsDeRevetement } from '../core/revetement.ts'
 import { lienSortant } from '../core/lienSortant.ts'
 import { ecartAuParcours, phraseDEcart } from '../core/ecartAuParcours.ts'
@@ -260,12 +259,7 @@ export function ItineraryDetail() {
       */}
       <header className={styles.header}>
         <div className={styles.identite}>
-          <span
-            className={`${styles.badge} ${styles[itin.network]}`}
-            data-reseau={itin.network}
-          >
-            {NETWORK_BADGES[itin.network]}
-          </span>
+          <BaliseReseau network={itin.network} tag={itin.osmcSymbol} testId="balise-fiche" />
           <div className={styles.titleBlock}>
             <h3 className={`titre-1 ${styles.name}`}>{displayName(itin)}</h3>
             {itin.ref && itin.name && <p className={styles.sub}>{itin.name}</p>}
@@ -282,20 +276,10 @@ export function ItineraryDetail() {
             {balisage && (
               <p className={styles.balisage} data-testid="detail-balisage">
                 {/*
-                  Et dessinée quand on sait la dessiner (issue #381).
-
-                  Mesuré : trois figures — les deux moitiés, le rectangle, la
-                  crête — couvrent 17 des 18 balises rencontrées sur 26
-                  relations réelles. Le reste garde la phrase seule, parce
-                  qu'un dessin approximatif affirme plus fort qu'une
-                  description prudente.
-
-                  Le dessin ne remplace jamais les mots : `BalisePeinte` est
-                  `aria-hidden`, et la phrase qui suit reste ce que lisent un
-                  lecteur d'écran, une imprimante noir et blanc et un
-                  daltonien (#360).
+                  Le dessin est dans l'en-tête, à la place de la balise du
+                  réseau (#1095). La phrase reste ce que lisent un lecteur
+                  d'écran, une imprimante noir et blanc et un daltonien (#360).
                 */}
-                <BalisePeinte tag={itin.osmcSymbol ?? undefined} />
                 Balisé&nbsp;: {balisage}
                 {itin.operator ? ` — ${itin.operator}` : ''}
               </p>

@@ -8,6 +8,7 @@ import {
 import {
   BLANC_BALISAGE,
   ENCRE,
+  ENCRE_DOUCE,
   GRIS_VERT,
   PAPIER,
 } from '../../src/lib/couleursPartagees.ts'
@@ -16,10 +17,9 @@ import type { Network } from '../../src/core/types.ts'
 
 /**
  * Les couleurs de balisage existent forcément en deux endroits : MapLibre ne
- * lit pas les propriétés personnalisées CSS, et les badges de la barre
- * latérale ne peuvent pas lire une constante JavaScript depuis une feuille
- * de style. Ce test empêche les deux listes de diverger en silence — un
- * décalage entre la couleur d'un badge et celle du tracé sur la carte ne se
+ * lit pas les propriétés personnalisées CSS, et les balises de la barre
+ * latérale suivent le jeton. Ce test empêche les deux listes de diverger en silence — un
+ * décalage entre la couleur d'une balise et celle du tracé sur la carte ne se
  * voit qu'au moment où l'on compare, c'est-à-dire jamais.
  */
 const VARIABLES = NETWORK_COLOR_VARS
@@ -64,6 +64,7 @@ const BASES: Record<string, string> = {
   '--blanc-papier': PAPIER,
   '--vert-noir': ENCRE,
   '--gris-vert': GRIS_VERT,
+  '--encre-douce': ENCRE_DOUCE,
   '--blanc-balisage': BLANC_BALISAGE,
 }
 
@@ -121,7 +122,7 @@ describe('couleurs du terrain', () => {
 function luminance(hex: string): number {
   // `#fff` est une écriture aussi légitime que `#ffffff`, et la palette
   // emploie les deux. La première version ne lisait que la seconde : le
-  // couple du badge GR rendait `NaN`, et `NaN >= 4.5` est faux — le test
+  // couple blanc sur rouge rendait `NaN`, et `NaN >= 4.5` est faux — le test
   // rougissait pour la bonne raison, mais en disant la mauvaise.
   const court = hex.replace('#', '')
   const n =
@@ -156,8 +157,8 @@ function contraste(a: string, b: string): number {
  *
  * La distinction n'est pas décorative : le gros texte **redéfinit** quatre
  * couleurs, et un test qui ne lirait que la première déclaration affirmerait
- * couvrir un mode qu'il ne regarde jamais. C'est ainsi que le badge « PR »
- * est resté sous le seuil sans que rien ne le dise.
+ * couvrir un mode qu'il ne regarde jamais. C'est ainsi que l'étiquette « PR »
+ * est restée sous le seuil sans que rien ne le dise.
  */
 type Taille = 'normal' | 'gros'
 type Lumiere = 'clair' | 'sombre'
@@ -175,7 +176,7 @@ const BLOC_SOMBRE =
  * `prefers-color-scheme: dark` avec le gros texte, quatre déclarations de
  * `--encre-douce` existent, et c'est celle du bloc sombre + gros texte qui
  * gagne. Un test qui lirait la première trouvée affirmerait couvrir un mode
- * qu'il ne regarde jamais — c'est ainsi que le badge « PR » est resté sous
+ * qu'il ne regarde jamais — c'est ainsi que l'étiquette « PR » est restée sous
  * le seuil (#343), et le §6quinquies dit que le mode oublié est celui qui
  * mord.
  */
@@ -219,18 +220,6 @@ const COUPLES: { ou: string; texte: string; fond: string }[] = [
     de fond au premier thème sombre. Les employer ici, c'est faire mesurer à
     ce test le mode qu'on aura, pas seulement celui qu'on a.
   */
-  {
-    ou: 'badge PR (liste, fiche)',
-    texte: '--encre-balisage',
-    fond: '--jaune-pr',
-  },
-  { ou: 'badge GR', texte: '--blanc-balisage', fond: '--rouge-balisage' },
-  { ou: 'badge GRP', texte: '--blanc-balisage', fond: '--orange-grp' },
-  {
-    ou: 'badge Boucle locale',
-    texte: '--blanc-balisage',
-    fond: '--bleu-local',
-  },
   {
     ou: 'étoiles de qualité',
     texte: '--jaune-pr-lisible',

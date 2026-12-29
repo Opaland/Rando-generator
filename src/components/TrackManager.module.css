@@ -42,14 +42,14 @@
 
 .dropHint {
   margin: var(--espace-3) 0 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
 /* « Je viens de Strava » (#914) : replié, sous la phrase d'import. */
 .strava {
   margin: var(--espace-3) 0 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   text-align: left;
 }
 
@@ -94,13 +94,13 @@
 .importing {
   margin: 0;
   padding: var(--espace-3) var(--espace-5);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .success {
   margin: 0;
   padding: var(--espace-3) var(--espace-5);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .errors {
@@ -229,7 +229,7 @@
 }
 
 .itemMeta {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -242,13 +242,13 @@
 
 .outingTitle {
   margin: 0 0 var(--espace-2);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   font-weight: 600;
 }
 
 .outingHint {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -258,13 +258,13 @@
   padding: 0;
   display: grid;
   gap: var(--espace-1);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   font-variant-numeric: tabular-nums;
 }
 
 .etoiles {
   margin: 0 0 var(--espace-3);
-  font-size: var(--texte-vedette);
+  font-size: var(--texte-titre-1);
   line-height: 1;
   /* Du jaune **en tant que texte** : c'est l'emploi qui demande la valeur
      sombre. Le jaune de balisage y donnait 2,12:1 sur le papier, très en
@@ -297,7 +297,7 @@
 
 .compte {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   text-align: right;
   justify-self: end;
@@ -328,7 +328,7 @@
 
 .anneeCompte {
   font-weight: 400;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -364,7 +364,7 @@
 
 .declarationsAide {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 

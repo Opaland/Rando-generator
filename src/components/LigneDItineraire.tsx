@@ -2,8 +2,7 @@ import type { ItineraryFacts } from '../core/discovery.ts'
 import { isCompleted } from '../core/milestones.ts'
 import type { Itinerary } from '../core/types.ts'
 import { formatKm, formatPct } from '../lib/format.ts'
-import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
-import { BalisePeinte } from './BalisePeinte.tsx'
+import { BaliseReseau } from './BaliseReseau.tsx'
 import { FaitsDeLaLigne } from './FaitsDeLaLigne.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import styles from './ItineraryList.module.css'
@@ -53,22 +52,20 @@ export function LigneDItineraire({
         onSelect(selected ? null : itin.osmRelationId)
       }}
     >
-      <span
-        className={`${styles.badge} ${styles[itin.network]}`}
-        data-reseau={itin.network}
-      >
-        {NETWORK_BADGES[itin.network]}
-      </span>
+      {/*
+        La balise réelle, dessinée, dans la ligne (#290, volet 2) : la carte
+        peint le réseau, et 58 % des relations comparables y contredisaient
+        l'arbre (mesure du 30/08). Décision de Cédric du 27/10 : la carte
+        garde la taxonomie, la balise se montre ici sans ouvrir la fiche.
+      */}
+      <BaliseReseau
+        network={itin.network}
+        tag={itin.osmcSymbol}
+        testId="balise-ligne"
+        empilee
+      />
       <span className={styles.rowMain}>
         <span className={styles.rowName}>
-          {/*
-            La balise réelle, dessinée, dans la ligne (#290, volet 2) : la
-            carte peint le réseau, et 58 % des relations comparables y
-            contredisaient l'arbre (mesure du 30/08). Décision de Cédric du
-            27/10 : la carte garde la taxonomie, la balise se montre ici sans
-            ouvrir la fiche. Rien quand on ne sait pas la dessiner.
-          */}
-          <BalisePeinte tag={itin.osmcSymbol ?? undefined} testId="balise-ligne" />
           {titre}
           {troue && (
             <span

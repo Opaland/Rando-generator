@@ -21,13 +21,21 @@
 }
 
 .brandName {
-  font-size: 1.35rem;
+  font-size: var(--texte-titre-1);
   color: #fff;
+}
+
+/* En gros texte à 320 px, « À propos » passait à la ligne : 54 px de carte en
+   moins, et la carte d'itinéraire recouvrait le zoom. */
+@media (max-width: 360px) {
+  .brandName {
+    font-size: var(--texte-titre-2);
+  }
 }
 
 .privacy {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   opacity: 0.85;
   flex: 1;
 }
@@ -55,7 +63,7 @@
 }
 
 .footer {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   border-top: 1px solid var(--gris-vert-clair);
   padding-top: var(--espace-5);
@@ -83,7 +91,7 @@
   padding: var(--espace-4) var(--espace-7);
   background: var(--attention-fond);
   border-bottom: 2px solid var(--jaune-pr);
-  font-size: 0.9rem;
+  font-size: var(--texte-courant);
 }
 
 .layout {
@@ -159,7 +167,7 @@
      voyait à travers lui des boutons dont il volait le tap (#570, 2). */
   background: var(--papier);
   border-radius: var(--rayon-md);
-  font-size: var(--texte-vedette);
+  font-size: var(--texte-titre-1);
   line-height: 1;
   color: var(--encre-douce);
   cursor: pointer;
@@ -195,7 +203,7 @@
   border-radius: 0 var(--rayon-md) var(--rayon-md) 0;
   background: var(--blanc-carte);
   color: var(--encre-douce);
-  font-size: var(--texte-titre);
+  font-size: var(--texte-courant);
   line-height: 1;
   cursor: pointer;
   box-shadow: var(--ombre-panneau);
@@ -203,7 +211,7 @@
 
 .rendrePanneauTexte {
   writing-mode: vertical-rl;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -227,6 +235,9 @@
      interceptait le tap sur ce bouton (refermer.spec, 21/10). */
   bottom: calc(var(--espace-7) + var(--bande-attribution));
   z-index: var(--z-overlay-guide);
+  /* Laisse leur colonne aux commandes de droite : avec une police large, à
+     320 px en gros texte, il passait sur le bouton de départ. */
+  max-width: calc(100% - 5.5rem);
 }
 
 .mapLoading {
@@ -268,7 +279,7 @@
   .pourquoiPied {
     display: block;
     margin-bottom: var(--espace-4);
-    font-size: var(--texte-secondaire);
+    font-size: var(--texte-mention);
     color: var(--action-lisible);
   }
 
@@ -387,7 +398,7 @@
     border-radius: 14px 14px 0 0;
     color: var(--encre);
     font-weight: 600;
-    font-size: var(--texte-secondaire);
+    font-size: var(--texte-mention);
   }
   /* Le liseré à l'intérieur : la feuille repliée écrête l'extérieur (#750,
      même règle que le canevas dans index.css). */

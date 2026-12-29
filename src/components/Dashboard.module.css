@@ -10,13 +10,15 @@
 }
 
 .busy {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   text-transform: none;
   letter-spacing: 0;
   color: var(--encre-douce);
 }
 
 .global {
+  /* Le grand chiffre se plafonne sur la largeur du cartouche. */
+  container-type: inline-size;
   display: grid;
   gap: var(--espace-3);
   padding: var(--espace-6);
@@ -27,9 +29,11 @@
 
 .bigPct {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--texte-chiffre-l);
-  font-weight: 700;
+  /* 18 % de la largeur : « 1 886,9 km », le pire total mesuré, tient alors
+     sur sa ligne à 360 px et en gros texte (`chiffre-heros.spec.ts`). */
+  font-size: min(var(--texte-heros), 18cqi);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
   /* 1,1 et non 1 : à 200 %, les hampes de la police d'affichage sortaient de
      la boîte de ligne, qui réservait donc moins de place que le chiffre n'en
      occupait. Rien n'était rogné — il n'y a pas d'overflow caché — mais la
@@ -42,8 +46,7 @@
    police, un cran en dessous. */
 .secondPct {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--texte-chiffre-s);
+  font-size: var(--texte-titre-1);
   font-weight: 700;
   line-height: 1.1;
   color: var(--texte-sur-couleur);
@@ -67,7 +70,8 @@
 
 .network {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
+  /* En rem : « international » doit y tenir, en gros texte aussi. */
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: var(--espace-5);
   align-items: center;
 }
@@ -84,7 +88,7 @@
 }
 
 .networkDetail {
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -132,7 +136,7 @@
 
 .topPct {
   font-variant-numeric: tabular-nums;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 /* La place du bouton seulement : son dessin est `.btn-sur-sombre`. */
@@ -147,7 +151,7 @@
   gap: var(--espace-4);
   margin: 0 0 var(--espace-4);
   padding: var(--espace-3) var(--espace-4);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   border-radius: 0 4px 4px 0;
 }
 
@@ -164,7 +168,7 @@
   margin-left: auto;
   border: none;
   background: none;
-  font-size: var(--texte-titre-fort);
+  font-size: var(--texte-titre-2);
   line-height: 1;
   cursor: pointer;
   color: var(--encre-douce);
@@ -191,7 +195,7 @@
 */
 .declare {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
   border-left: 3px solid var(--gris-vert-clair);
   padding-left: var(--espace-4);

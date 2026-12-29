@@ -72,13 +72,15 @@ test('sans sortie, pas de « 0 km » : le pourcentage reste le grand chiffre', a
   await ouvrirOnglet(page, 'progression')
   await expect(page.getByTestId('global-pct')).toBeVisible()
   await expect(page.getByTestId('global-marche')).toHaveCount(0)
-  // « Grand » se mesure : la taille du jeton du grand chiffre, pas celle du
-  // second rang.
+  // « Grand » se mesure : la taille du jeton du grand chiffre, à un dixième
+  // près parce qu'il se plafonne sur la largeur du cartouche.
   const attendue = await page.evaluate(() => {
     const racine = getComputedStyle(document.documentElement)
-    return parseFloat(racine.getPropertyValue('--texte-chiffre-l')) * parseFloat(racine.fontSize)
+    return parseFloat(racine.getPropertyValue('--texte-heros')) * parseFloat(racine.fontSize)
   })
-  expect((await taille(page, 'global-pct')).police).toBeCloseTo(attendue, 0)
+  const { police } = await taille(page, 'global-pct')
+  expect(police).toBeGreaterThan(attendue * 0.9)
+  expect(police).toBeLessThanOrEqual(attendue + 0.5)
 })
 
 /*

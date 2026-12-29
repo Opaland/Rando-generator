@@ -34,7 +34,7 @@ rouge n'est plus celui de l'action ni de la sélection.
 |---|---|---|
 | `--rouge-balisage` | `#c8102e` | GR |
 | `--rouge-balisage-lisible` | `#c8102e` | Le même, écrit en tant que texte |
-| `--orange-grp` | `#b34a08` | GR de Pays — foncé pour tenir 4,5:1 avec du texte blanc |
+| `--orange-grp` | `#b34a08` | GR de Pays, sur la carte et dans la barre |
 | `--orange-grp-lisible` | `#b34a08` | Le même, écrit en tant que texte |
 | `--jaune-pr` | `#d9a400` | PR |
 | `--jaune-pr-lisible` | `#8a6800` | Le même, écrit en tant que texte |
@@ -42,8 +42,15 @@ rouge n'est plus celui de l'action ni de la sélection.
 | `--bleu-local` | `#1d7a8c` | Boucles locales open data |
 | `--prune-inconnu` | `#882a5a` | Réseau non déclaré (#284) |
 | `--blanc-balisage` | `#fff` | Le blanc d’une balise peinte |
-| `--encre-balisage` | `#1e2b23` | Le texte sombre d’un badge clair, qui ne suit pas le thème |
-| `--vert-noir` | `#1e2b23` | Tracé personnel, sur la carte et sur son badge |
+| `--encre-balisage` | `#1e2b23` | Le trait et le texte posés sur un balisage, qui ne suivent pas le thème |
+| `--encre-sur-carte` | `#1e2b23` | Focus et texte sur les commandes de MapLibre, blanches dans les deux thèmes |
+| `--vert-noir` | `#1e2b23` | Tracé personnel, sur la carte et sur sa balise |
+
+**Un réseau se reconnaît à sa balise**, dessinée, avec son nom écrit à
+l'encre à côté : la forme porte l'information, la teinte la confirme (#1095).
+Un seul composant, `src/components/BaliseReseau.tsx` ; les dessins sont dans
+`src/lib/balisesDeReseau.ts`. Une seule balise par itinéraire : quand
+OpenStreetMap décrit celle du terrain, elle prend la place.
 
 ### Surfaces et texte
 
@@ -53,12 +60,12 @@ rouge n'est plus celui de l'action ni de la sélection.
 | `--papier-rvb` | `250, 247, 242` | Le même, pour un fond translucide |
 | `--blanc-carte` | `#fff` | Fond d’une ligne ou d’un bouton posé sur le papier |
 | `--encre` | `#1e2b23` | Texte |
-| `--encre-douce` | `#5a6b5d` | Texte de second niveau |
+| `--encre-douce` | `#4a5a4e` | Texte de second niveau, 6,86:1 sur le papier (#1096) |
 | `--gris-vert-clair` | `#e7e9e4` | Filets et petites surfaces |
 | `--panneau-inverse` | `#1e2b23` | Panneau sombre : en-tête, bilan |
 | `--encre-inverse` | `#faf7f2` | Texte sur un panneau sombre |
 | `--encre-inverse-rvb` | `250, 247, 242` | Le même, translucide |
-| `--texte-sur-couleur` | `#fff` | Texte sur un aplat de balisage |
+| `--texte-sur-couleur` | `#fff` | Texte du cartouche du bilan et du suivi de position |
 | `--blanc-papier` | `#faf7f2` | Fond de la carte et liseré des pastilles, partagé avec le JavaScript |
 | `--gris-vert` | `#5a6b5d` | Repli de la carte pour une valeur qu’elle ne connaît pas, même partage |
 
@@ -84,7 +91,7 @@ distingue donc plus par sa teinte : il est **souligné**
 | Jeton | Valeur | Ce que ça dit |
 |---|---|---|
 | `--erreur-fond` | `#fdecec` | Quelque chose a échoué |
-| `--erreur-bord` | `#c8102e` | Son filet |
+| `--erreur-bord` | `var(--danger-texte)` | Son filet, à la brique et non au rouge du GR (#1096) |
 | `--attention-fond` | `#fdf6e3` | **À vous de voir** — ni échec, ni réussite, ou une information à connaître |
 | `--attention-bord` | `#d9a400` | Son filet |
 | `--danger-fond` | `#fff5f6` | Suppression, premier temps |
@@ -147,7 +154,7 @@ Deux exceptions légitimes, et elles se commentent sur place :
 | Jeton | Valeur | Usage |
 |---|---|---|
 | `--rayon-xs` | `2px` | Marqueurs, puces |
-| `--rayon-sm` | `4px` | Petites surfaces : badges, champs |
+| `--rayon-sm` | `4px` | Petites surfaces, champs |
 | `--rayon-md` | `6px` | Boutons, lignes, cartes |
 | `--rayon-lg` | `10px` | Grandes surfaces flottantes |
 
@@ -165,7 +172,8 @@ son propre jeton.
 
 | Jeton | Valeur | Emploi |
 |---|---|---|
-| `--couleur-focus` | `var(--rouge-balisage)` | La couleur du liseré ; rouge, et volontairement (#748) |
+| `--couleur-focus` | `var(--encre)` | La couleur du liseré, à l’encre (#1096) |
+| `--halo-focus` | `0 0 0 2px var(--papier)` | `box-shadow` : le papier entre la commande et le liseré |
 | `--contour-focus` | `2px solid var(--couleur-focus)` | `outline` : le liseré, partout où il est resserré |
 | `--anneau-selection` | `0 0 0 1px var(--selection)` | `box-shadow` : la ligne choisie dans une liste |
 
@@ -186,32 +194,24 @@ premier changement de palier.
 
 ## Typographie
 
-Deux familles, aucune distante.
+Une seule pile, aucune police distante ni embarquée (#937, #1097).
 
 | Jeton | Valeur | Rôle |
 |---|---|---|
-| `--font-display` | `"Avenir Next", "Futura", "Trebuchet MS", "Segoe UI", system-ui, sans-serif` | Titres et chiffres |
-| `--font-sans` | `system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif` | Tout le reste |
+| `--font-sans` | `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` | Tout le texte, titres et chiffres compris |
 
 L'application se lit dehors, en marchant, en plein soleil. **Un seul endroit**
-décide donc de chaque taille, et la relève au doigt (plancher de 14 px, sauf
-exclusions nommées) puis en gros texte (`docs/AUDIT_MOBILE.md`, constat M8).
+décide donc de chaque taille, et rien ne descend sous 14 px, le crédit de la
+carte compris (`docs/AUDIT_MOBILE.md`, constat M8). Six rangs, cinq tailles :
+le troisième rang de titre a celle de la mention, en gras.
 
 | Jeton | Valeur | Pour |
 |---|---|---|
-| `--texte-micro` | `0.6875rem` | Attribution de la carte, mentions légales |
-| `--texte-etiquette` | `0.72rem` | Badges de réseau |
-| `--texte-appui` | `0.78rem` | Mentions discrètes, légende |
-| `--texte-mention` | `0.82rem` | Précisions sous un chiffre |
-| `--texte-secondaire` | `0.85rem` | Second niveau de lecture, `titre-3` |
-| `--texte-courant` | `0.9rem` | Le plus employé : listes, aides, boutons |
-| `--texte-corps` | `0.9375rem` | Corps de page |
-| `--texte-titre` | `1rem` | Ligne de titre courte |
-| `--texte-titre-fort` | `1.15rem` | `titre-2` |
-| `--texte-vedette` | `1.35rem` | `titre-1` |
-| `--texte-chiffre-s` | `2rem` | Chiffre secondaire du bilan, chiffre de la fiche résumé |
-| `--texte-chiffre-m` | `2.2rem` | Chiffre de la fiche détaillée |
-| `--texte-chiffre-l` | `2.6rem` | Chiffre principal du bilan |
+| `--texte-mention` | `0.875rem` | Précisions, étiquettes, crédit, `titre-3` ; rejoint le corps en gros texte |
+| `--texte-courant` | `1rem` | Corps, listes, aides, boutons |
+| `--texte-titre-2` | `1.125rem` | `titre-2` |
+| `--texte-titre-1` | `1.5rem` | `titre-1`, et le pourcentage d’une fiche |
+| `--texte-heros` | `3.5rem` | Le grand chiffre du bilan, plafonné à la largeur du cartouche |
 
 ### Titres
 
@@ -320,7 +320,7 @@ Certaines couleurs existent **forcément deux fois** :
 
 - MapLibre peint les tracés et les points : il ne lit pas les propriétés
   personnalisées CSS ;
-- les badges de la barre latérale et le bouton « où suis-je » sont peints par
+- les balises de la barre latérale et le bouton « où suis-je » sont peints par
   le CSS : ils ne peuvent pas lire une constante JavaScript.
 
 La duplication n'est donc pas une négligence, c'est la conséquence de deux
@@ -330,7 +330,7 @@ casserait la coloration de la carte.
 
 Ce qui protège l'ensemble : **`tests/unit/couleurs.test.ts`**. Il compare
 chaque constante JS à la variable CSS correspondante et échoue si les deux
-divergent. Un décalage entre la couleur d'un badge et celle du tracé ne se
+divergent. Un décalage entre la couleur d'une balise et celle du tracé ne se
 remarquerait qu'en les regardant côte à côte, c'est-à-dire jamais.
 
 Si vous ajoutez une couleur partagée entre les deux mondes, ajoutez-la à ce

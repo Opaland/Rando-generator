@@ -37,7 +37,7 @@
 
 .hint {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -50,7 +50,7 @@
 .error {
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .actions {
@@ -60,7 +60,7 @@
 }
 
 .nameLabel {
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -80,7 +80,7 @@
 
 .note {
   margin: 0;
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 

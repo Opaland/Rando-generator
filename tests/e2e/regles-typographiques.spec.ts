@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import {
   afficherTousLesReseaux,
   activerLeGrosTexte,
+  clickOnMap,
   fermerLeGuide,
   mockElevation,
   mockExternalNetwork,
@@ -20,11 +21,10 @@ import {
  * comme un défaut, et comme une phrase devenue fausse dans `core/affichage.ts`
  * — « le plancher typographique tient à 14 px en extérieur ».
  *
- * La phrase est vraie. C'est ma mesure qui était fausse : le plancher vit
- * sous `@media (pointer: coarse)`, et une fenêtre étroite pilotée à la souris
- * n'est pas un téléphone. Au doigt, il reste **quatre** textes sous 14 px, à
- * 13 px, et tous les quatre sont des exclusions **nommées et motivées** dans
- * `index.css`. En gros texte, il n'en reste aucun.
+ * La phrase était vraie. C'est ma mesure qui était fausse : le plancher
+ * vivait sous `@media (pointer: coarse)`, et une fenêtre étroite pilotée à
+ * la souris n'est pas un téléphone. Depuis #1097 le plus petit palier vaut
+ * 14 px partout : il n'y a plus d'exclusion.
  *
  * C'est exactement le piège que CLAUDE.md §1bis consigne, et que j'avais cité
  * une heure plus tôt. Il ne s'est pas refermé sur un test, mais sur une
@@ -34,45 +34,22 @@ import {
  * ## Ce que ce fichier garde
  *
  * Rien de ce qu'il vérifie n'est cassé aujourd'hui. Il existe parce que la
- * règle n'était tenue que par du CSS que personne ne relit : supprimer le
- * bloc `@media (pointer: coarse)` d'`index.css` ne faisait rougir aucun test,
- * alors que c'est lui qui rend l'application lisible dehors.
+ * règle n'était tenue que par du CSS que personne ne relit : un palier
+ * abaissé dans `index.css` ne faisait rougir aucun test.
  *
- * Le plancher n'est pas inventé : **14 px est écrit dans le CSS**, avec sa
- * raison (« l'écran est tenu à bout de bras, souvent au soleil, parfois
- * derrière des verres polarisés »), et les exclusions y sont nommées une par
- * une. La sonde ne fait que rendre exigible ce que le design system déclare.
+ * Le plancher n'est pas inventé : 14 px est celui que l'audit mobile pose
+ * pour lire dehors, à bout de bras, parfois derrière des verres polarisés.
  */
 
 const LARGEURS = [
   { nom: 'téléphone', width: 390, height: 844, tactile: true },
   { nom: 'point de rupture', width: 800, height: 900, tactile: true },
+  { nom: 'bureau', width: 1280, height: 800, tactile: false },
 ] as const
 
-/** Le plancher, en pixels, tel que `index.css` l'écrit sous `pointer: coarse`. */
-const PLANCHER_TACTILE = 14
-
-/**
- * Ce qui a le droit de rester en dessous, et pourquoi.
- *
- * Chaque entrée reprend une exclusion **déjà écrite dans `index.css`** : la
- * sonde ne décide de rien, elle refuse seulement qu'on en ajoute une
- * cinquième sans le dire.
- */
-const SOUS_LE_PLANCHER: { selecteur: string; pourquoi: string }[] = [
-  {
-    selecteur: '[class*="badge"]',
-    pourquoi:
-      'badges de réseau : deux ou trois capitales grasses sur fond plein, ' +
-      'contraintes en largeur dans les listes, lues d’un coup d’œil',
-  },
-  {
-    selecteur: '.maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib *',
-    pourquoi:
-      'attribution de carte : dépliée, elle occupe déjà le quart d’une ' +
-      'carte de téléphone, et c’est une phrase dense qu’on consulte une fois',
-  },
-]
+/** Le plancher, en pixels : la valeur de `--texte-mention`, écrite ici à part
+    pour qu'un jeton abaissé rougisse. */
+const PLANCHER = 14
 
 interface TexteMesure {
   quoi: string
@@ -80,7 +57,7 @@ interface TexteMesure {
 }
 
 /**
- * Toutes les tailles de texte réellement rendues, hors exclusions nommées.
+ * Toutes les tailles de texte réellement rendues.
  *
  * On lit la taille sur l'élément qui **porte le texte**, pas sur ses
  * ancêtres : un conteneur en 15 px dont l'enfant est en 11 px doit rendre 11.
@@ -90,7 +67,7 @@ async function tropPetits(
   plancher: number,
 ): Promise<TexteMesure[]> {
   return page.evaluate(
-    ({ plancher: seuil, exclusions }) => {
+    ({ plancher: seuil }) => {
       const trouves: { quoi: string; px: number }[] = []
       for (const el of Array.from(document.querySelectorAll('*'))) {
         if (!(el instanceof HTMLElement)) continue
@@ -102,9 +79,6 @@ async function tropPetits(
         if (texte.length === 0) continue
         const r = el.getBoundingClientRect()
         if (r.width === 0 || r.height === 0) continue
-        if (exclusions.some((s) => el.matches(s) || el.closest(s) !== null)) {
-          continue
-        }
         const px = Number.parseFloat(getComputedStyle(el).fontSize)
         if (px >= seuil) continue
         trouves.push({
@@ -114,7 +88,7 @@ async function tropPetits(
       }
       return trouves
     },
-    { plancher, exclusions: SOUS_LE_PLANCHER.map((e) => e.selecteur) },
+    { plancher },
   )
 }
 
@@ -155,7 +129,7 @@ for (const vue of LARGEURS) {
        * rend trente-quatre faux positifs au lieu de zéro. C'est la mesure
        * qui a failli me faire rapporter un défaut inexistant.
        */
-      test('aucun texte sous le plancher, hors exclusions nommées', async ({
+      test('aucun texte sous le plancher', async ({
         page,
       }) => {
         await atteindre(page, vue.tactile, grosTexte)
@@ -163,7 +137,7 @@ for (const vue of LARGEURS) {
         // L'onglet filtre sur téléphone : n'en regarder qu'un ne garderait
         // qu'un quart de l'application (§6quinquies).
         await surChaqueOnglet(page, async () => {
-          for (const t of await tropPetits(page, PLANCHER_TACTILE)) {
+          for (const t of await tropPetits(page, PLANCHER)) {
             petits.set(t.quoi, t.px)
           }
         })
@@ -176,58 +150,23 @@ for (const vue of LARGEURS) {
   }
 }
 
-/**
- * Les exclusions ne sont pas un blanc-seing : ce qui est dessous a quand même
- * un plancher, celui du plus petit palier que le design system déclare.
- *
- * Sans cette seconde question, la liste d'exclusions deviendrait l'endroit où
- * l'on range ce qu'on ne veut pas corriger — et une règle qui excuse tout ne
- * garde rien.
- */
-test.describe('ce qui est sous le plancher a quand même un fond', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
-
-  test('rien ne descend sous le plus petit palier déclaré', async ({
-    page,
-  }) => {
-    await atteindre(page, true, false)
-    const mesures = await page.evaluate(() => {
-      const racine = getComputedStyle(document.documentElement)
-      const enPx = (jeton: string) => {
-        const brut = racine.getPropertyValue(jeton).trim()
-        const rem = Number.parseFloat(brut)
-        const base = Number.parseFloat(getComputedStyle(document.body).fontSize)
-        return brut.endsWith('rem')
-          ? rem * 16
-          : brut.endsWith('px')
-            ? rem
-            : rem * base
-      }
-      const plusPetit = enPx('--texte-etiquette')
-      const trop: { quoi: string; px: number }[] = []
-      for (const el of Array.from(document.querySelectorAll('*'))) {
-        if (!(el instanceof HTMLElement)) continue
-        const texte = Array.from(el.childNodes)
-          .filter((n) => n.nodeType === Node.TEXT_NODE)
-          .map((n) => n.textContent ?? '')
-          .join('')
-          .trim()
-        if (texte.length === 0) continue
-        const r = el.getBoundingClientRect()
-        if (r.width === 0 || r.height === 0) continue
-        const px = Number.parseFloat(getComputedStyle(el).fontSize)
-        if (px + 0.01 < plusPetit) {
-          trop.push({
-            quoi: `${el.tagName.toLowerCase()}.${el.className.split(' ')[0]}`,
-            px: Math.round(px * 100) / 100,
-          })
-        }
-      }
-      return { plusPetit, trop }
-    })
-    expect(
-      mesures.trop,
-      `sous le plus petit palier déclaré (${String(mesures.plusPetit)} px) : ${JSON.stringify(mesures.trop)}`,
-    ).toEqual([])
-  })
+/*
+  La bulle d'un point d'intérêt n'est à l'écran qu'après un toucher : aucun
+  des parcours ci-dessus ne l'ouvre. MapLibre lui donne 12 px d'Helvetica,
+  en pixels, que le gros texte n'agrandissait pas.
+*/
+test('la bulle d’un point d’intérêt se lit à la taille et dans la police du reste', async ({ page }) => {
+  await atteindre(page, false, false)
+  const bulle = page.locator('.maplibregl-popup-content')
+  await expect(async () => {
+    await clickOnMap(page, 4.51, 45.4)
+    await expect(bulle).toBeVisible({ timeout: 1_000 })
+  }).toPass()
+  const [taille, police, corps] = await bulle.evaluate((el) => [
+    Number.parseFloat(getComputedStyle(el).fontSize),
+    getComputedStyle(el).fontFamily,
+    getComputedStyle(document.body).fontFamily,
+  ])
+  expect(taille).toBeGreaterThanOrEqual(PLANCHER)
+  expect(police).toBe(corps)
 })

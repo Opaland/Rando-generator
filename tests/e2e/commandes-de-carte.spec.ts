@@ -125,7 +125,7 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(croix).toHaveAttribute('aria-label', 'Fermer la bulle')
       // La bulle de MapLibre est blanche dans les deux thèmes.
       await expect(croix).toHaveCSS('outline-style', 'solid')
-      await expect(croix).toHaveCSS('outline-color', 'rgb(200, 16, 46)')
+      await expect(croix).toHaveCSS('outline-color', 'rgb(30, 43, 35)')
     })
   })
 }

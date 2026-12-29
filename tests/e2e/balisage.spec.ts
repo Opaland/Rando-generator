@@ -105,7 +105,7 @@ test('les départements du massif vosgien sont chargeables', async ({
  * ajouter une changerait les comptes de six autres tests pour une assertion
  * que l'unitaire fait mieux.
  */
-test('la balise est dessinée à côté de sa description', async ({ page }) => {
+test('la balise du terrain est dessinée dans la fiche, et décrite', async ({ page }) => {
   await mockExternalNetwork(page)
   await page.goto('/')
   await page.getByTestId('zone-pilat').click()
@@ -126,9 +126,13 @@ test('la balise est dessinée à côté de sa description', async ({ page }) => 
     élément absent que pour un élément recouvert, et les deux ne se
     corrigent pas de la même façon.
   */
-  await expect(page.getByTestId('balise-peinte')).toHaveCount(1)
+  // Une seule balise dans la fiche : celle du terrain prend la place de
+  // celle du réseau (#1095).
+  const balise = page.getByTestId('itinerary-detail').locator('[data-reseau] svg')
+  await expect(balise).toHaveCount(1)
+  await expect(balise).toHaveAttribute('data-testid', 'balise-fiche')
   expect(
-    await estAlEcran(page, 'balise-peinte'),
+    await estAlEcran(page, 'balise-fiche'),
     'la balise existe dans le DOM mais rien ne la peint',
   ).toBe(true)
 
@@ -145,7 +149,7 @@ test('la balise est dessinée à côté de sa description', async ({ page }) => 
     Le dessin est masqué aux lecteurs d'écran : la phrase dit déjà tout, et
     la répéter ferait entendre la balise deux fois.
   */
-  await expect(page.getByTestId('balise-peinte')).toHaveAttribute(
+  await expect(balise).toHaveAttribute(
     'aria-hidden',
     'true',
   )

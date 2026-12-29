@@ -22,7 +22,7 @@
   background: rgba(var(--papier-rvb), 0.92);
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon-lg);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   color: var(--encre);
   box-shadow: var(--ombre-flottante);
 }

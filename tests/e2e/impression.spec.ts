@@ -120,14 +120,14 @@ test('la feuille dit le réseau et le balisage en toutes lettres', async ({
 
   /*
     Une imprimante noir et blanc est le daltonisme de #360 poussé à son
-    terme : si le réseau n'était dit que par la couleur du badge, la feuille
+    terme : si le réseau n'était dit que par la couleur de la balise, la feuille
     ne le dirait pas du tout.
 
     Il l'est déjà — `NETWORK_BADGES` rend du texte. Ce test garde cet
-    acquis plutôt qu'il ne le crée : si quelqu'un remplaçait le badge par une
+    acquis plutôt qu'il ne le crée : si quelqu'un remplaçait le nom par une
     pastille colorée, la feuille deviendrait muette et personne ne le verrait.
   */
-  await expect(page.getByTestId('itinerary-detail')).toContainText(/GR/)
+  await expect(page.getByTestId('itinerary-detail').locator('[data-reseau]')).toHaveText('GR')
 })
 
 test('rien ne déborde de la largeur du papier', async ({ page }) => {
@@ -421,17 +421,19 @@ test('à la largeur d’une A4, ni le guide ni la carte d’itinéraire ne sorte
 })
 
 /*
-  #552, 21/10 : la pastille du réseau sortait blanche — les navigateurs
-  n'impriment pas les fonds par défaut, et « PR » se lisait sans sa couleur
-  de balisage. Rendu d'un vrai PDF le jour même.
+  #552, 21/10 : la pastille du réseau sortait blanche, les navigateurs
+  n'impriment pas les fonds par défaut. Depuis #1095 c'est un dessin, que
+  l'impression garde ; un retour à un fond peint rouvrirait le défaut.
 */
-test('la pastille du réseau garde sa couleur sur le papier', async ({ page }) => {
+test('la balise du réseau est un dessin, pas un fond que le papier perdrait', async ({ page }) => {
   await ouvrirUneFiche(page)
   await page.emulateMedia({ media: 'print' })
-  const pastille = page.getByTestId('itinerary-detail').locator('[class*="badge"]').first()
-  await expect
-    .poll(() => pastille.evaluate((e) => getComputedStyle(e).printColorAdjust))
-    .toBe('exact')
+  const reseau = page.getByTestId('itinerary-detail').locator('[data-reseau]')
+  await expect(reseau).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  const aplats = await reseau
+    .locator('svg rect')
+    .evaluateAll((rects) => rects.map((r) => getComputedStyle(r).fill))
+  expect(new Set(aplats).size, aplats.join(' ')).toBeGreaterThan(1)
 })
 
 /*

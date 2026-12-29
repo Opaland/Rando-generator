@@ -6,7 +6,7 @@
 
 .aide {
   margin: 0;
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
 
@@ -28,7 +28,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--espace-4);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 /* Dans une ligne flexible, la case rétrécit devant un long texte : 13 px de

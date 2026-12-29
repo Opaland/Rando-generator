@@ -19,7 +19,7 @@ export function BalisePeinte({
   testId = 'balise-peinte',
 }: {
   tag: string | undefined
-  testId?: string
+  testId?: string | undefined
 }) {
   const figure = figureDuBalisage(tag)
   if (!figure) return null

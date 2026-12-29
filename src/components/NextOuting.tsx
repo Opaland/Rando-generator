@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { suggestNextOutings } from '../core/nextOuting.ts'
 import { displayName, formatKm } from '../lib/format.ts'
-import { NETWORK_BADGES } from '../lib/networkDisplay.ts'
+import { BaliseReseau } from './BaliseReseau.tsx'
 import styles from './NextOuting.module.css'
 
 /** Trois propositions : au-delà, ce n'est plus une suggestion, c'est la liste. */
@@ -73,12 +73,7 @@ export function NextOuting() {
                   focusOn(suggestion.bestRun.start)
                 }}
               >
-                <span
-                  className={`${styles.badge} ${styles[itin.network]}`}
-                  data-reseau={itin.network}
-                >
-                  {NETWORK_BADGES[itin.network]}
-                </span>
+                <BaliseReseau network={itin.network} tag={itin.osmcSymbol} empilee />
                 <span className={styles.main}>
                   <span className={styles.name}>{displayName(itin)}</span>
                   <span className={styles.facts}>

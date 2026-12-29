@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.2.1'
+export const VERSION = '1.3.0'
 
 export const NOUVEAUTES = [
-  'La carte dit quand des GR sont masqués, et les affiche d’un toucher.',
-  'La fiche d’un itinéraire donne votre plus long morceau d’un seul tenant, et combien de trous il reste.',
-  'Au téléphone, la carte ne cache plus le bord d’un itinéraire sous ses boutons.',
+  'Chaque réseau se reconnaît à sa balise dessinée, avec son nom à côté.',
+  'La barre de progression est graduée à 25, 50 et 75 %, comme l’échelle d’une carte.',
+  'Les petits textes ont grandi, et le trait qui suit le clavier ne se confond plus avec un GR.',
 ] as const

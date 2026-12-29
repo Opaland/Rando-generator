@@ -4,18 +4,17 @@
 
 .chiffre {
   margin: var(--espace-3) 0;
-  font-size: var(--texte-titre);
+  font-size: var(--texte-courant);
 }
 
 .chiffre strong {
-  font-size: var(--texte-vedette);
-  font-family: var(--font-display);
+  font-size: var(--texte-titre-1);
 }
 
 .rien {
   margin: 0;
   color: var(--encre-douce);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .liste {
@@ -49,7 +48,7 @@
 .hotes {
   grid-column: 1 / -1;
   color: var(--encre-douce);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -63,11 +62,11 @@
   border: 1px solid var(--attention-bord);
   border-radius: var(--rayon-sm);
   background: var(--attention-fond);
-  font-size: var(--texte-secondaire);
+  font-size: var(--texte-mention);
 }
 
 .note {
   margin: var(--espace-4) 0 0;
   color: var(--encre-douce);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
 }

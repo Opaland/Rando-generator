@@ -115,7 +115,7 @@
   padding: var(--espace-2) var(--espace-4);
   border-radius: var(--rayon-md);
   background: rgba(var(--papier-rvb), 0.92);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
   font-variant-numeric: tabular-nums;
   color: var(--encre-douce);
 }
@@ -129,7 +129,7 @@
   margin: 0;
   padding: var(--espace-4) var(--espace-5);
   border-radius: var(--rayon-sm);
-  font-size: var(--texte-appui);
+  font-size: var(--texte-mention);
 }
 
 /* Sur mobile, la fiche détail occupe le bas de l'écran : on remonte le

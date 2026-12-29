@@ -36,12 +36,9 @@
         --rouge-balisage: #c8102e;
         --blanc-papier: #faf7f2;
         --vert-noir: #1e2b23;
-        --gris-vert: #5a6b5d;
+        --encre-douce: #4a5a4e;
         --gris-vert-clair: #e7e9e4;
-        --font-display:
-          "Avenir Next", "Futura", "Trebuchet MS", "Segoe UI", system-ui,
-          sans-serif;
-        --font-sans: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -83,7 +80,6 @@
         background: var(--rouge-balisage);
       }
       .marque {
-        font-family: var(--font-display);
         font-size: 1.25rem;
         font-weight: 700;
         letter-spacing: 0.02em;
@@ -95,7 +91,7 @@
         border-radius: 5px;
         padding: 6px 12px;
         text-decoration: none;
-        font-size: 0.85rem;
+        font-size: 0.875rem;
         min-height: 32px;
         display: inline-flex;
         align-items: center;
@@ -109,18 +105,16 @@
         padding: 32px 24px 64px;
       }
       h1 {
-        font-family: var(--font-display);
         font-size: clamp(1.7rem, 5vw, 2.4rem);
         line-height: 1.15;
         margin: 0 0 8px;
       }
       .chapo {
         font-size: 1.1rem;
-        color: var(--gris-vert);
+        color: var(--encre-douce);
         margin: 0 0 32px;
       }
       h2 {
-        font-family: var(--font-display);
         font-size: 1.3rem;
         margin: 40px 0 10px;
         padding-top: 24px;
@@ -155,10 +149,10 @@
         vertical-align: top;
       }
       th {
-        font-size: 0.8rem;
+        font-size: 0.875rem;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: var(--gris-vert);
+        color: var(--encre-douce);
       }
       .oui {
         color: var(--rouge-balisage);
@@ -179,16 +173,16 @@
         background: #a60d26;
       }
       .aveu {
-        border-left: 3px solid var(--gris-vert);
+        border-left: 3px solid var(--encre-douce);
         padding: 4px 0 4px 14px;
-        color: var(--gris-vert);
+        color: var(--encre-douce);
       }
       footer {
         max-width: 760px;
         margin: 0 auto;
         padding: 24px;
-        font-size: 0.8rem;
-        color: var(--gris-vert);
+        font-size: 0.875rem;
+        color: var(--encre-douce);
         border-top: 1px solid var(--gris-vert-clair);
       }
       a {

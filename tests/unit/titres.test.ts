@@ -91,10 +91,10 @@ describe('les titres du système visuel', () => {
         .map((m) => m[1] ?? '')
         .join(),
     )
-    expect(corps.map((c) => /font-size:\s*var\((--[a-z-]+)\)/.exec(c)?.[1])).toEqual([
-      '--texte-vedette',
-      '--texte-titre-fort',
-      '--texte-secondaire',
+    expect(corps.map((c) => /font-size:\s*var\((--[a-z0-9-]+)\)/.exec(c)?.[1])).toEqual([
+      '--texte-titre-1',
+      '--texte-titre-2',
+      '--texte-mention',
     ])
     expect(corps.join()).not.toContain('uppercase')
   })
