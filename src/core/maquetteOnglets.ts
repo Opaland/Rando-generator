@@ -30,6 +30,7 @@ export type SectionApp =
   | 'historique'
   | 'listeItineraires'
   | 'reglages'
+  | 'claude'
   | 'sauvegarde'
 
 interface DefinitionOnglet {
@@ -113,7 +114,7 @@ const RANGEMENT: Record<Onglet, SectionApp[]> = {
     'prochaineSortie',
     'listeItineraires',
   ],
-  reglages: ['reglages', 'sauvegarde'],
+  reglages: ['reglages', 'claude', 'sauvegarde'],
 }
 
 export function sectionsDeLOnglet(onglet: Onglet): SectionApp[] {
@@ -149,6 +150,7 @@ const ANCRES: Record<SectionApp, string> = {
   listeItineraires: 'liste-itineraires',
   historique: 'historique',
   reglages: 'reglages',
+  claude: 'claude',
   sauvegarde: 'sauvegarde',
 }
 

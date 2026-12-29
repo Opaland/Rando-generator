@@ -66,7 +66,7 @@ export function CeQuiSort() {
         </li>
         <li>
           <strong>Claude</strong> (api.anthropic.com), seulement si vous avez
-          collé votre propre clé d’API dans Réglages et demandé un texte.
+          collé votre propre clé d’API dans Réglages, section Claude, et demandé un texte.
           Pour une <strong>question</strong> sur vos sorties, il reçoit la
           question telle que vous l’écrivez, puis seulement les totaux qu’il
           demande (sorties, kilomètres, dénivelé par année, mois ou zone ;

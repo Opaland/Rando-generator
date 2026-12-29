@@ -10,10 +10,12 @@ import {
   creerReglageDiffere,
   type ReglageDiffere,
 } from '../lib/reglageDiffere.ts'
-import { ReglageClaude } from './ReglageClaude.tsx'
 import styles from './Settings.module.css'
 
-/** Réglage de la tolérance de matching (25–100 m) avec recalcul. */
+/**
+ * « Comptage » : ce qui décide d'un sentier parcouru (la tolérance, 25–100 m,
+ * avec recalcul) et d'un itinéraire bouclé. Claude a sa propre section (#762).
+ */
 export function Settings() {
   const toleranceMeters = useAppStore((s) => s.toleranceMeters)
   const setTolerance = useAppStore((s) => s.setTolerance)
@@ -70,7 +72,7 @@ export function Settings() {
           data-testid="settings-title"
           className="titre-2"
         >
-          Précision de suivi GPS
+          Comptage
         </h2>
       </summary>
       <fieldset className={styles.fieldset}>
@@ -164,7 +166,6 @@ export function Settings() {
           où le mot « bouclé » apparaît.
         </p>
       </fieldset>
-      <ReglageClaude />
     </details>
   )
 }

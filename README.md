@@ -30,7 +30,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
 - **La version**, affichée au bas du panneau : un clic dit en trois
   points ce qu'elle apporte.
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
-  propre clé d'API Anthropic dans Réglages, et Claude écrit le bilan de votre
+  propre clé d'API Anthropic dans Réglages, section « Claude », et Claude écrit le bilan de votre
   saison dans « Mes sorties », raconte une sortie depuis sa fiche, ou répond
   à une question sur vos sorties (« mon plus gros mois en 2026 ? »). Pour
   une question, partent la question elle-même et les seuls totaux que Claude
@@ -364,7 +364,7 @@ par le CLI Playwright.
     navigateur et **reste dans l'onglet** — ni enregistrée, ni transmise. La
     précision annoncée est affichée, et signalée quand elle est trop mauvaise
     pour situer quelqu'un sur un sentier.
-11. **Régler la précision de suivi GPS** (tolérance de matching, 25–100 m)
+11. **Régler le comptage**, dans Réglages : la précision de suivi GPS (tolérance de matching, 25–100 m)
     selon la précision de votre appareil ; tout est recalculé.
 12. **Emporter ou montrer** : chaque itinéraire s'exporte en **GPX** (avec son
     attribution), et le tableau de bord enregistre un **bilan en image** —

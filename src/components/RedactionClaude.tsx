@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { verdictDuTexte } from '../core/redactionClaude.ts'
 import { useCleClaude } from '../store/cleClaude.ts'
+import { LienReglageClaude } from './LienReglageClaude.tsx'
 import styles from './RedactionClaude.module.css'
 
 type Etat =
@@ -8,7 +9,7 @@ type Etat =
   | { etape: 'envoi' }
   | { etape: 'texte'; faits: string; texte: string; modele: string; coutDollars: number | null }
   | { etape: 'retenu'; faits: string; inconnus: number[] }
-  | { etape: 'erreur'; message: string }
+  | { etape: 'erreur'; message: string; cleRefusee?: boolean }
 
 const DOLLARS = new Intl.NumberFormat('fr-FR', {
   style: 'currency',
@@ -57,7 +58,7 @@ export function RedactionClaude({
   if (!cle) {
     return (
       <p className={styles.aide} data-testid={`${prefixe}-sans-cle`}>
-        {sansCle}
+        {sansCle} <LienReglageClaude />
       </p>
     )
   }
@@ -84,6 +85,7 @@ export function RedactionClaude({
         etape: 'erreur',
         message:
           erreur instanceof module.ErreurClaude ? erreur.message : 'La demande n’a pas abouti.',
+        cleRefusee: erreur instanceof module.ErreurClaude && erreur.cleRefusee,
       })
     }
   }
@@ -127,7 +129,7 @@ export function RedactionClaude({
       )}
       {etat.etape === 'erreur' && (
         <p className={styles.alerte} role="alert" data-testid={`${prefixe}-erreur`}>
-          {etat.message}
+          {etat.message} {etat.cleRefusee && <LienReglageClaude />}
         </p>
       )}
     </>

@@ -33,7 +33,7 @@ export function BilanDeSaison() {
         consigne={CONSIGNE_BILAN}
         message={messageDesFaits(faits)}
         libelle={`Écrire le bilan ${String(faits.annee)}`}
-        sansCle="Facultatif : collez votre clé d’API Anthropic dans Réglages pour que Claude écrive le bilan de votre année."
+        sansCle="Facultatif : avec votre clé d’API Anthropic, Claude peut écrire le bilan de votre année."
         prefixe="bilan"
         avant={
           annees.length > 1 && (

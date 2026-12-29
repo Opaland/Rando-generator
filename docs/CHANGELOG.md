@@ -30,6 +30,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
+- Réglages : deux sections nommées, « Comptage » et « Claude » ; les renvois vers la clé y mènent, en mode simple aussi (#762).
 - Confidentialité : la promesse de tête nomme son exception, la forme d’un itinéraire importé ou tracé (#840).
 - Tableau de bord : le palmarès et le nombre de « bouclés » ne retiennent que les itinéraires qui ont un nom ou un numéro (#911).
 

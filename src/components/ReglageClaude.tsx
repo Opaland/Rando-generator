@@ -1,12 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PLAFOND_HEURE, PLAFOND_JOUR } from '../core/plafondClaude.ts'
 import { useCleClaude } from '../store/cleClaude.ts'
 import styles from './ReglageClaude.module.css'
 
 /**
- * Le réglage de Claude, dans Réglages (issue #673) : désactivé tant
+ * La section « Claude » de Réglages (#673, #762) : rien ne part tant
  * qu'aucune clé n'est collée. La clé n'est jamais réaffichée : on peut
  * l'oublier, pas la relire.
+ *
+ * Repliée d'emblée, parce que facultative ; un renvoi « Réglages, section
+ * Claude » la déplie et y pose le focus.
  */
 export function ReglageClaude() {
   const cle = useCleClaude((s) => s.cle)
@@ -15,12 +18,24 @@ export function ReglageClaude() {
   const oublier = useCleClaude((s) => s.oublier)
   const [saisie, setSaisie] = useState('')
   const [garder, setGarder] = useState(false)
+  const vise = useCleClaude((s) => s.reglageVise)
+  const atteint = useCleClaude((s) => s.reglageAtteint)
+  const section = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    if (!vise || !section.current) return
+    section.current.open = true
+    // Sans défiler : c'est `App` qui amène la section, dans le seul panneau.
+    section.current.querySelector('summary')?.focus({ preventScroll: true })
+    atteint()
+  }, [vise, atteint])
 
   return (
-    <fieldset className={styles.bloc} data-testid="reglage-claude">
-      <legend className={`titre-3 ${styles.titre}`}>Claude (facultatif)</legend>
+    <details ref={section} className={styles.bloc} data-testid="reglage-claude">
+      <summary className="acc-summary">
+        <h2 className="titre-2" data-testid="claude-title">Claude</h2>
+      </summary>
       <p className={styles.aide}>
-        Avec votre propre clé d’API Anthropic, Claude peut écrire le bilan
+        Facultatif. Avec votre propre clé d’API Anthropic, Claude peut écrire le bilan
         de votre saison, raconter une sortie ou répondre à une question sur
         vos sorties. Ne partent que votre question, des totaux et
         des noms publics — kilomètres, dénivelé, zones prédéfinies traversées,
@@ -84,6 +99,6 @@ export function ReglageClaude() {
           </button>
         </form>
       )}
-    </fieldset>
+    </details>
   )
 }
