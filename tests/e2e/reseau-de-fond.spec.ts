@@ -221,7 +221,7 @@ test('la légende ne dit pas que le réseau du Département est balisé', async 
   await mockExternalNetwork(page)
   await page.goto('/')
   await page.getByTestId('zone-isere').click()
-  await expect(page.getByTestId('legende-reseau-de-fond')).toHaveText('réseau du Département', {
+  await expect(page.getByTestId('legende-reseau-de-fond')).toHaveText('réseau du Département, compté à part', {
     timeout: 15_000,
   })
 })

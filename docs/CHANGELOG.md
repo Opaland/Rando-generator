@@ -24,7 +24,9 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.0.0
+## Depuis la 1.1.0
+
+## 1.1.0 — 29/12
 
 ### Moteur
 
@@ -35,6 +37,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
+- « Réseau du Département » : une portion partagée par deux itinéraires se compte une fois (#1056).
 - Les pourcentages et les kilomètres parcourus pèsent chaque chemin à sa longueur : ils bougent tous une fois, surtout sur les boucles de moins de 5 km, et un itinéraire peut gagner ou perdre son « bouclé » (#971).
 
 ### Applicatif
@@ -45,6 +48,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
+- Carte : ce qui reste à marcher ressort mieux, et la légende dit que le réseau du Département est compté à part (#675, #701).
 - Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
 - Sauvegarde : déposée parmi ses sorties, elle est restaurée au lieu d’être refusée (#1004).
 - Hors ligne : un « Emporter » incomplet se relance et ne redemande que ce qui manque ; un appareil plein est annoncé (#1008).
@@ -57,6 +61,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
 - Outillage de construction mis à jour : Vite 8.4.6 (#1068).
+- Les mises à jour de dépendances aux contrôles verts se fusionnent seules (#663).
 - Dépendances de développement mises à jour contre des alertes de sécurité, dont ESLint 10.17.
 
 ## 1.0.0 — 28/12
@@ -75,7 +80,6 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
-- « Réseau du Département » : une portion partagée par deux itinéraires se compte une fois (#1056).
 - Les archives compressées s’ouvrent, jusqu’à 64 Mo une fois décompressées (#985).
 - Un fichier `.gpx.gz`, `.fit.gz` ou `.tcx.gz` seul est lu (#976).
 - Export Strava : deux sorties de même nom ne se confondent plus, et les noms en cyrillique ou en japonais sont gardés (#948).

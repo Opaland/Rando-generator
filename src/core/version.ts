@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.0.0'
+export const VERSION = '1.1.0'
 
 export const NOUVEAUTES = [
-  'Pour 5 à 20 km, l’application montre où partir pour avancer le plus sur un itinéraire mis en objectif.',
-  'Là où c’est publié, les chemins inscrits par le Département sont en fond de carte, avec les kilomètres déjà parcourus.',
-  'Sur un réseau faible ou muet, l’application et vos randonnées emportées s’ouvrent quand même.',
+  'Les chemins du Pas-de-Calais et des Pyrénées-Atlantiques s’ajoutent en fond de carte, là où le Département les publie.',
+  'Les pourcentages pèsent chaque chemin à sa vraie longueur : ils bougent tous une fois.',
+  'Sur la carte, ce qui reste à marcher ressort mieux.',
 ] as const

@@ -48,6 +48,16 @@ describe('les témoins « parcouru » et « restant » de la légende', () => {
     expect(Number(temoin.opacity)).toBe(peint.opacite)
   })
 
+  it('le restant est appuyé sans combler les tirets du déclaré (#675)', () => {
+    const largeur = (couche: string) => Number(peinture(couche).largeur)
+    for (const couche of ['trails-base', 'trails-base-grp']) {
+      // À 0,45, le fond gris du Département le dominait.
+      expect(peinture(couche).opacite).toBeGreaterThanOrEqual(0.65)
+      // Posé sous les tirets : à leur largeur, il en remplirait les trous.
+      expect(largeur(couche)).toBeLessThan(largeur('trails-declares'))
+    }
+  })
+
   it('les deux ont la même teinte : sur la carte, ce n’est pas la couleur qui les sépare', () => {
     expect(regle('lineDone').background).toBe(regle('lineTodo').background)
     expect(regle('lineDone').background).not.toContain('rouge')
