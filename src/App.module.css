@@ -25,6 +25,14 @@
   color: #fff;
 }
 
+/* En gros texte à 320 px, « À propos » passait à la ligne : 54 px de carte en
+   moins, et la carte d'itinéraire recouvrait le zoom. */
+@media (max-width: 360px) {
+  .brandName {
+    font-size: var(--texte-titre-2);
+  }
+}
+
 .privacy {
   margin: 0;
   font-size: var(--texte-mention);
@@ -227,6 +235,9 @@
      interceptait le tap sur ce bouton (refermer.spec, 21/10). */
   bottom: calc(var(--espace-7) + var(--bande-attribution));
   z-index: var(--z-overlay-guide);
+  /* Laisse leur colonne aux commandes de droite : avec une police large, à
+     320 px en gros texte, il passait sur le bouton de départ. */
+  max-width: calc(100% - 5.5rem);
 }
 
 .mapLoading {

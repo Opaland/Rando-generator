@@ -1304,6 +1304,12 @@ aside :is(button, label, p, li, h2, h3, span, output) {
      la graisse et la teinte suffisent à la distinguer. */
   --texte-mention: 1rem;
 
+  /* 28 px sous 20 px de texte. À 1,5, chaque ligne en prenait 30 : sur un
+     petit écran, la carte d'itinéraire montait sur le zoom. */
+  body {
+    line-height: 1.4;
+  }
+
   /* Contrastes renforcés. Le gris-vert passait tout juste le seuil AA sur du
      papier blanc ; ici il ne suffit plus, puisque c'est précisément une
      difficulté de lecture qu'on cherche à compenser.
