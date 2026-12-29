@@ -31,7 +31,16 @@ import styles from './Dashboard.module.css'
  * suit, un cran plus petit. Sans sortie, il reste seul et grand — un
  * « 0 km » en tête ne dirait que l'absence.
  */
-export function ChiffresDuBilan({ tracks, pct }: { tracks: Track[]; pct: string }) {
+export function ChiffresDuBilan({
+  tracks,
+  pct,
+  periode = null,
+}: {
+  tracks: Track[]
+  pct: string
+  /** « en 2026 » (#803), ou `null` depuis toujours. */
+  periode?: string | null | undefined
+}) {
   const stats = useMemo(() => historyStats(tracks), [tracks])
   const aDesSorties = stats.count > 0
   return (
@@ -54,7 +63,7 @@ export function ChiffresDuBilan({ tracks, pct }: { tracks: Track[]; pct: string 
           {pct}
         </p>
         <span className="portee" data-testid="global-portee">
-          de la zone
+          de la zone{periode === null ? '' : ` ${periode}`}
         </span>
       </div>
     </>

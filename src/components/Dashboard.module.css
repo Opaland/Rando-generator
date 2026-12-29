@@ -205,3 +205,34 @@
   font-size: var(--texte-mention);
   color: var(--encre-douce);
 }
+
+/* La période (#803) : le choix, puis ce qu'il ne change pas. */
+.periode {
+  display: grid;
+  gap: var(--pas-2);
+}
+
+.periodeChoix {
+  display: flex;
+  align-items: center;
+  gap: var(--pas-2);
+  font-size: var(--texte-courant);
+  white-space: nowrap;
+}
+
+.periodeChoix select {
+  flex: 1;
+  min-width: 0;
+}
+
+.periodeDates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pas-2) var(--pas-3);
+}
+
+.periodeNote {
+  margin: 0;
+  font-size: var(--texte-mention);
+  color: var(--encre-douce);
+}

@@ -1,12 +1,12 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { ChiffresDuBilan } from './ChiffresDuBilan.tsx'
 import { AnnonceDuCalcul } from './AnnonceDuCalcul.tsx'
 import { ActionDuBilan } from './ActionDuBilan.tsx'
 import type { Network } from '../core/types.ts'
-import { displayName, formatKm, formatPct, nomComplet } from '../lib/format.ts'
+import { formatKm, formatPct, nomComplet } from '../lib/format.ts'
 import { useCountUp } from '../lib/useCountUp.ts'
-import { nombreDeBoucles, palmares } from '../core/palmares.ts'
+import { nombreDeBoucles } from '../core/palmares.ts'
 import { tracesHorsZone } from '../core/couverture.ts'
 import {
   chiffresDeCompletion,
@@ -18,6 +18,10 @@ import { summaryCardBlob } from '../lib/summaryCard.ts'
 import { downloadBlob } from '../lib/download.ts'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import { ReseauDuDepartement } from './ReseauDuDepartement.tsx'
+import { PeriodeDuBilan } from './PeriodeDuBilan.tsx'
+import { PalmaresDuBilan } from './PalmaresDuBilan.tsx'
+import { TOUJOURS } from '../core/periode.ts'
+import { useBilanDePeriode } from '../store/bilanDePeriode.ts'
 import { Avis } from './Avis.tsx'
 import styles from './Dashboard.module.css'
 
@@ -42,15 +46,15 @@ export function Dashboard({
   /** Mène là où l'on ajoute une sortie : sans sortie, c'est ce qui manque. */
   onAjouterDesSorties: () => void
 }) {
-  const matching = useAppStore((s) => s.matching)
+  // Jamais retenue d'une visite à l'autre : un tableau de bord rouvert sur
+  // « l'an dernier » se lirait comme une progression perdue (#803).
+  const [choix, setChoix] = useState(TOUJOURS)
+  const { matching, tracks, declares, periode, enCalcul } = useBilanDePeriode(choix)
+  const aDesSorties = useAppStore((s) => s.tracks.length > 0)
   const itineraries = useAppStore((s) => s.itineraries)
-  const matchingBusy = useAppStore((s) => s.matchingBusy)
-  const selectItinerary = useAppStore((s) => s.selectItinerary)
   const celebration = useAppStore((s) => s.celebration)
   const dismissCelebration = useAppStore((s) => s.dismissCelebration)
   const seuilBoucle = useAppStore((s) => s.completionPct)
-  const tracks = useAppStore((s) => s.tracks)
-  const parcoursDeclares = useAppStore((s) => s.parcoursDeclares)
 
   // Le chiffre rattrape la barre : les voir bouger séparément donne
   // l'impression qu'ils ne parlent pas du même résultat.
@@ -86,24 +90,19 @@ export function Dashboard({
    * point GPS.
    */
   const partager = async () => {
+    if (!matching) return
     const etat = useAppStore.getState()
-    if (!etat.matching) return
     const bilan = buildSummary({
-      global: etat.matching.global,
-      results: etat.matching.results,
-      itineraries: etat.itineraries,
-      tracks: etat.tracks,
+      global: matching.global,
+      results: matching.results,
+      itineraries,
+      tracks,
       zoneLabel: etat.zoneLabel,
       completionPct: etat.completionPct,
     })
     const image = await summaryCardBlob(bilan)
     if (image) downloadBlob(summaryFilename(new Date().toISOString()), image)
   }
-
-  const top5 = useMemo(
-    () => palmares(matching?.results ?? [], itineraries),
-    [matching, itineraries],
-  )
 
   if (itineraries.length === 0) return null
 
@@ -122,13 +121,13 @@ export function Dashboard({
   // deux fois un sentier parcouru à moitié puis coché.
   const etatBilan = etatDuBilan({
     traces: tracks.length,
-    declarations: parcoursDeclares.length,
+    declarations: declares.length,
   })
   const chiffres =
     matching && global
       ? chiffresDeCompletion(
           { global, samples: matching.samples },
-          parcoursDeclares,
+          declares,
         )
       : null
   const itineraireFete = celebration
@@ -140,7 +139,7 @@ export function Dashboard({
       <summary className="acc-summary">
         <h2 id="dashboard-title" className={`titre-2 ${styles.title}`}>
           Tableau de bord
-          {matchingBusy && (
+          {enCalcul && (
             <span className={styles.busy} role="status">
               calcul…
             </span>
@@ -173,9 +172,13 @@ export function Dashboard({
         </Avis>
       )}
 
+      {aDesSorties && (
+        <PeriodeDuBilan periode={choix} onChange={setChoix} bilan={periode} />
+      )}
+
       {global && (
         <div className={styles.global}>
-          <ChiffresDuBilan tracks={tracks} pct={formatPct(pctAnime)} />
+          <ChiffresDuBilan tracks={tracks} pct={formatPct(pctAnime)} periode={periode?.libelle} />
           {/*
             Un zéro nu se lit comme un calcul en panne : il dit ici d'où il
             vient (issue #172). Depuis #158, « d'où il vient » a trois
@@ -189,7 +192,7 @@ export function Dashboard({
               etatBilan === 'mesure' ? 'global-km' : `global-${etatBilan === 'declare' ? 'declare-etat' : 'vide'}`
             }
           >
-            {libelleSousLeChiffre(etatBilan, global)}
+            {libelleSousLeChiffre(etatBilan, global, periode?.libelle)}
           </p>
           {chiffres && chiffres.pctDeclare > 0 && (
             <p className={styles.declare} data-testid="global-declare">
@@ -214,13 +217,16 @@ export function Dashboard({
             </p>
           )}
           <ProgressBalise pct={global.pct} label="Progression globale" />
-          <ActionDuBilan
-            vide={etatBilan === 'vide'}
-            onAjouterDesSorties={onAjouterDesSorties}
-            onPartager={() => {
-              void partager()
-            }}
-          />
+          {/* Une période vide n'a pas de bilan à enregistrer. */}
+          {(periode === null || tracks.length > 0) && (
+            <ActionDuBilan
+              vide={etatBilan === 'vide'}
+              onAjouterDesSorties={onAjouterDesSorties}
+              onPartager={() => {
+                void partager()
+              }}
+            />
+          )}
         </div>
       )}
 
@@ -249,38 +255,14 @@ export function Dashboard({
         </dl>
       )}
 
-      <ReseauDuDepartement />
+      {/* Compté sur toutes les sorties : hors de propos sur une période. */}
+      {periode === null && <ReseauDuDepartement />}
 
-      {top5.length > 0 && (
-        <div className={styles.top}>
-          <h3 className={`titre-3 ${styles.subtitle}`}>Vos 5 itinéraires les plus avancés</h3>
-          <ol className={styles.topList} data-testid="top5">
-            {top5.map((result) => {
-              const itin = byId.get(result.itineraryId)
-              if (!itin) return null
-              return (
-                <li key={result.itineraryId}>
-                  <button
-                    type="button"
-                    className={styles.topItem}
-                    onClick={() => {
-                      selectItinerary(result.itineraryId)
-                    }}
-                  >
-                    <span className={styles.topName}>{displayName(itin)}</span>
-                    <ProgressBalise
-                      pct={result.pct}
-                      network={itin.network}
-                      label={`Progression ${displayName(itin)}`}
-                    />
-                    <span className={styles.topPct}>{formatPct(result.pct)}</span>
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
-      )}
+      <PalmaresDuBilan
+        results={matching?.results ?? []}
+        itineraries={itineraries}
+        periode={periode?.libelle ?? null}
+      />
     </details>
   )
 }
