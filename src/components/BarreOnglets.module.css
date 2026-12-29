@@ -199,6 +199,11 @@
     color: HighlightText;
   }
 
+  /* Le liseré garderait sa teinte d'auteur, perdue sur cet aplat. */
+  .onglet[aria-current='page']:focus-visible {
+    outline-color: HighlightText;
+  }
+
   .temoin {
     forced-color-adjust: none;
   }

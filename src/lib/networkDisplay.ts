@@ -139,7 +139,6 @@ export const NETWORK_LABELS: Record<Network, string> = {
   INCONNU: 'Réseau non déclaré',
 }
 
-/** Nom court écrit à côté de la balise (les libellés longs cassent la mise en page). */
 /**
  * Le nom accessible d'une commande qui ne peint que le sigle (#1110).
  *
@@ -154,6 +153,7 @@ export function nomParlant(network: Network): string {
   return /\p{L}/u.test(sigle) && !mots.includes(sigle) ? `${sigle}, ${nom}` : nom
 }
 
+/** Nom court écrit à côté de la balise (les libellés longs cassent la mise en page). */
 export const NETWORK_BADGES: Record<Network, string> = {
   GR: 'GR',
   GRP: 'GRP',

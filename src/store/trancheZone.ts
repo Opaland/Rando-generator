@@ -202,8 +202,10 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       zoneLoadStage: !force && aUnExtrait(zoneKey) ? 'extrait' : 'requesting',
       zoneLoadBytes: 0,
     })
+    // Rend `false` quand on est parti : l'extrait s'arrête, Overpass continue.
     const montrerLesOctets = (octets: number) => {
       if (isCurrent()) deps.set({ zoneLoadBytes: octets })
+      return isCurrent()
     }
     const attente = { relance: false }
     const differer = (n: number) => (attente.relance = differerSiVide && n === 0)

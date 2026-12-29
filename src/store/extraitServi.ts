@@ -17,6 +17,13 @@ export function aUnExtrait(zoneKey: string): boolean {
   return ZONES.some((zone) => zone.id === zoneKey)
 }
 
+/**
+ * Ce qui est reçu, à chaque morceau ; rendre `false` arrête le téléchargement.
+ * Sans plafond de durée, l'extrait d'une zone quittée prendrait sinon tout le
+ * débit de la suivante (#1111).
+ */
+type OnOctets = (recus: number) => boolean
+
 /** Le corps, morceau par morceau : chacun prouve que le réseau répond encore. */
 async function lireEnSuivant(
   reponse: Response,
@@ -45,7 +52,7 @@ async function lireEnSuivant(
  */
 export async function lireLExtraitServi(
   zoneKey: string,
-  onOctets: (recus: number) => void = () => undefined,
+  onOctets: OnOctets = () => true,
 ): Promise<CachedZone | null> {
   if (!aUnExtrait(zoneKey)) return null
   // Le corps compte autant que l'en-tête : la minuterie couvre les deux.
@@ -66,7 +73,7 @@ export async function lireLExtraitServi(
     guetterLeSilence()
     const texte = await lireEnSuivant(reponse, (recus) => {
       guetterLeSilence()
-      onOctets(recus)
+      if (!onOctets(recus)) abandon.abort()
     })
     return relireLExtrait(texte, zoneKey)
   } catch {
@@ -90,7 +97,7 @@ export async function copieOuExtrait(
   copie: CachedZone | undefined,
   now: string,
   baseOuverte: () => Promise<SentiersDb | null>,
-  onOctets?: (recus: number) => void,
+  onOctets?: OnOctets,
 ): Promise<CachedZone | undefined> {
   if (copie && pourquoiPerimee(copie, now) === null) return copie
   const extrait = await lireLExtraitServi(zoneKey, onOctets)

@@ -119,12 +119,27 @@ describe('copieOuExtrait (#915)', () => {
     const recus: number[] = []
     const attente = copieOuExtrait('gers', undefined, MAINTENANT, base(vi.fn()), (n) => {
       recus.push(n)
+      return true
     })
     // 75 s en tout : plus que l'ancien délai de 45 s sur la durée totale.
     await vi.advanceTimersByTimeAsync(80_000)
     expect(await attente).toEqual(extrait)
     expect(recus).toHaveLength(5)
     expect(recus).toEqual([...recus].sort((a, b) => a - b))
+    vi.useRealTimers()
+  })
+
+  it('arrête l’extrait d’une zone quittée au morceau suivant (#1111)', async () => {
+    vi.useFakeTimers()
+    siteLent(ecrireLExtrait(zone('2026-12-21T04:00:00.000Z')), 1_000, 5)
+    const recus: number[] = []
+    const attente = copieOuExtrait('gers', undefined, MAINTENANT, base(vi.fn()), (n) => {
+      recus.push(n)
+      return recus.length < 2
+    })
+    await vi.advanceTimersByTimeAsync(10_000)
+    expect(await attente).toBeUndefined()
+    expect(recus).toHaveLength(2)
     vi.useRealTimers()
   })
 

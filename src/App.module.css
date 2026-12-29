@@ -681,8 +681,9 @@
   bottom: auto;
 }
 
-/* « Ma position », ancré à 224 px, dépassait de 5 px et faisait défiler la page
-   sous une feuille repliée. */
-.app[data-ecran='bas'] .main {
+/* « Ma position », posé sous le zoom, dépassait de 5 px à 320 × 256 et faisait
+   défiler la page sous une feuille repliée. Coupé au bord de la fenêtre et non
+   de la carte : le panneau de tracé monte par-dessus l'en-tête, avec son « × ». */
+.app[data-ecran='bas']:not(:has(.pleine)) {
   overflow: clip;
 }

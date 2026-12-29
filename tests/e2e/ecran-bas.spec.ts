@@ -83,3 +83,16 @@ for (const [width, height] of [
     })
   })
 }
+
+test('dézoomer rend la mi-hauteur, même après avoir touché un onglet', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 256 })
+  await mockExternalNetwork(page)
+  await mockTilesOk(page)
+  await page.goto('/')
+  await fermerLeGuide(page)
+  const feuille = page.getByTestId('sidebar')
+  await toucher(page, 'sorties')
+  await expect(feuille).toHaveAttribute('data-position', 'pleine')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(feuille).toHaveAttribute('data-position', 'moitie')
+})

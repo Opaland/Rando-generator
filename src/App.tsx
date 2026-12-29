@@ -274,14 +274,13 @@ function App() {
    */
   const [feuille, setFeuille] = useState<PositionFeuille | null>(null)
   const ecranBas = useEcranBas() && compact
-  const position = positionPeinte(
+  const positionVoulue =
     feuille ??
-      positionInitiale({
-        guideAffiche: guideDemarrageVisible(donnees, guideFerme),
-        zoneRestauree: zoneRestoredAtStartup,
-      }),
-    ecranBas,
-  )
+    positionInitiale({
+      guideAffiche: guideDemarrageVisible(donnees, guideFerme),
+      zoneRestauree: zoneRestoredAtStartup,
+    })
+  const position = positionPeinte(positionVoulue, ecranBas)
 
   /*
     Écran bas, feuille ouverte : la page devient plus haute que la fenêtre, de
@@ -346,7 +345,7 @@ function App() {
     setOngletActif(onglet)
     const ancre = section ? ancreDeSection(section) : ancreDeLOnglet(onglet)
     if (filtrage) {
-      setFeuille(positionPourOnglet(onglet, position, hasZoneData))
+      setFeuille(positionPourOnglet(onglet, positionVoulue, hasZoneData))
       panneauRef.current?.scrollTo({ top: 0 })
       if (section) viserLAncre(ancre)
       return

@@ -116,13 +116,13 @@ const PLAFONDS: Record<string, number> = {
   // +4 le 27/12 (#774) : `loadZone` pose la zone demandée, puis la rend.
   // +1 : la demande ne se rend pas sous les pieds d'un chargement plus récent.
   // +2 le 29/12 (#745) : le message d'une zone vide reçoit sa clé, deux fois.
-  // +9 le 29/12 (#1111) : le réseau du Département attend la fin de l'extrait,
+  // +11 le 29/12 (#1111) : le réseau du Département attend la fin de l'extrait,
   // et l'extrait montre ses octets. La règle vit dans `extraitServi.ts`.
-  'trancheZone.ts': 510,
+  'trancheZone.ts': 512,
   // L'extrait de zone servi par le site, et quand il l'emporte (#915).
-  // +17 le 29/12 (#1111) : le corps se lit morceau par morceau, pour ne
+  // +21 le 29/12 (#1111) : le corps se lit morceau par morceau, pour ne
   // renoncer qu'au silence du réseau.
-  'extraitServi.ts': 112,
+  'extraitServi.ts': 116,
   /*
     Sorti de `trancheZone.ts` le 16/09 en écrivant le GR Nord : 85 lignes.
     Le plafond laissait la place d'une troisième source (Ain, Isère — #87)
