@@ -34,6 +34,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Sortie : l’avis « pas enregistrée » disparaît quand elle a fini par l’être (#1012).
 - Carte : sur une tablette en gros texte, « + » et « − » visent de nouveau ce qu’on voit quand une fiche est ouverte (#1038).
 - Liste des itinéraires : le champ de filtre dit « numéro » et non plus « ref » (#1038).
+- Import : un gros export compressé deux fois (« .zip.gz ») s’ouvre, au lieu d’être refusé (#1065).
 - Hors ligne : une mise à jour incomplète n’abîme plus la version déjà installée (#1012).
 
 ## 1.1.0 — 29/12

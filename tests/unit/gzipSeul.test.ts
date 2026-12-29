@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { developperArchives, lireItineraires } from '../../src/store/lecture.ts'
-import { sansGzip } from '../../src/store/gzipSeul.ts'
+import { plafondDUnGzip, sansGzip } from '../../src/store/gzipSeul.ts'
 import { gzip } from '../fixtures/zip.ts'
 
 /** Ce qui ne passe pas par le magasin (#976, relecture du lot). */
@@ -23,6 +23,22 @@ describe('sansGzip', () => {
   it('refuse, par défaut, au-delà du plafond des archives', async () => {
     const bombe = copie(await gzip(new Uint8Array(65 * 1024 * 1024)))
     await expect(sansGzip(new File([bombe], 'b.gz'), bombe)).rejects.toThrow(/au-delà de 64 Mo/)
+  })
+
+  // #1065 : un ZIP déjà compressé ne rétrécit pas dans un gzip.
+  it('ouvre une grosse archive compressée une seconde fois', async () => {
+    const taille = 65 * 1024 * 1024
+    const dense = new Uint8Array(taille)
+    for (let i = 0; i < taille; i += 65_536) crypto.getRandomValues(dense.subarray(i, i + 65_536))
+    const compresse = copie(await gzip(dense))
+    const rendu = await sansGzip(new File([compresse], 'export.zip.gz'), compresse)
+    expect(rendu.size).toBe(taille)
+  }, 60_000)
+
+  it('ne laisse jamais plus de deux fois ce qui a été déposé, ou 64 Mo', () => {
+    const Mo = 1024 * 1024
+    expect(plafondDUnGzip(1 * Mo)).toBe(64 * Mo)
+    expect(plafondDUnGzip(300 * Mo)).toBe(600 * Mo)
   })
 })
 
