@@ -48,13 +48,14 @@ describe('au départ', () => {
       grosTexte: false,
       guideFerme: false,
       panneauReplie: false,
+      annonceCalculLue: false,
       demarrageFini: false,
     })
   })
 })
 
-describe('les trois drapeaux', () => {
-  it.each(['grosTexte', 'guideFerme', 'panneauReplie'] as const)(
+describe('les drapeaux', () => {
+  it.each(['grosTexte', 'guideFerme', 'panneauReplie', 'annonceCalculLue'] as const)(
     '%s s’écrit en 1, jamais en booléen',
     async (clef) => {
       const b = banc()
@@ -62,6 +63,7 @@ describe('les trois drapeaux', () => {
         grosTexte: b.actions.setGrosTexte,
         guideFerme: b.actions.setGuideFerme,
         panneauReplie: b.actions.setPanneauReplie,
+        annonceCalculLue: b.actions.setAnnonceCalculLue,
       }[clef]
       await poser(true)
       expect(b.ecrits).toEqual([{ clef, valeur: 1 }])
@@ -69,7 +71,7 @@ describe('les trois drapeaux', () => {
     },
   )
 
-  it.each(['grosTexte', 'guideFerme', 'panneauReplie'] as const)(
+  it.each(['grosTexte', 'guideFerme', 'panneauReplie', 'annonceCalculLue'] as const)(
     '%s s’écrit en 0 quand on le retire',
     async (clef) => {
       const b = banc()
@@ -77,6 +79,7 @@ describe('les trois drapeaux', () => {
         grosTexte: b.actions.setGrosTexte,
         guideFerme: b.actions.setGuideFerme,
         panneauReplie: b.actions.setPanneauReplie,
+        annonceCalculLue: b.actions.setAnnonceCalculLue,
       }[clef]
       await poser(false)
       expect(b.ecrits).toEqual([{ clef, valeur: 0 }])
@@ -86,7 +89,7 @@ describe('les trois drapeaux', () => {
 
   it('chacun n’écrit que sa propre clef', () => {
     /*
-      La garde du §4 : les trois passent par la même fabrique, et une
+      La garde du §4 : tous passent par la même fabrique, et une
       fabrique qui capturerait mal sa clef les ferait tous écrire la même —
       un défaut invisible tant qu'on n'en essaie qu'un.
     */
@@ -94,10 +97,12 @@ describe('les trois drapeaux', () => {
     void b.actions.setGrosTexte(true)
     void b.actions.setGuideFerme(true)
     void b.actions.setPanneauReplie(true)
+    void b.actions.setAnnonceCalculLue(true)
     expect(b.ecrits.map((e) => e.clef)).toEqual([
       'grosTexte',
       'guideFerme',
       'panneauReplie',
+      'annonceCalculLue',
     ])
   })
 })

@@ -80,7 +80,8 @@ const PLAFONDS: Record<string, number> = {
   */
   // +1 le 27/12 (#774) : `zoneDemandee`, l'état que la carte lit.
   // +2 le 28/12 (#1004) : l'import et le branchement de `restaurerEtDire`.
-  'appStore.ts': 1_113,
+  // +7 le 29/12 (#1089) : la reprise d'un réglage de plus, `annonceCalculLue`.
+  'appStore.ts': 1_120,
   /*
     Descendu de 540 à 530 le 01/09, quand la recherche de lieu est sortie
     (#454) : 510 lignes après. Un plafond qu'on ne redescend pas après un
