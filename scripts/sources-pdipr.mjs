@@ -285,6 +285,13 @@ export const SOURCES_PDIPR = {
     source: "Département de Maine-et-Loire - 08/06/2023 — tronçons inscrits au PDIPR, Licence Ouverte 2.0",
     nom: "Maine-et-Loire",
   },
+  "pyrenees-atlantiques": {
+    url:
+      "https://data64.opendatasoft.com/api/explore/v2.1/catalog/datasets/" +
+      "sentiers-inscrits-au-plan-departemental-des-itineraires-de-promenade-et-de-rando/exports/geojson",
+    source: "Département des Pyrénées-Atlantiques - 21/08/2020 — chemins inscrits au PDIPR, Licence Ouverte 2.0",
+    nom: "Pyrénées-Atlantiques",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

@@ -286,6 +286,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Pyrénées-Atlantiques, le 29/12. */
+  it('propose Pyrénées-Atlantiques dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'pyrenees-atlantiques')
+    expect(zone?.group).toBe('nouvelle-aquitaine')
+    expect(zone?.label).toBe('Pyrénées-Atlantiques')
+    const q = buildZoneQuery('pyrenees-atlantiques')
+    expect(q).toContain('"name"="Pyrénées-Atlantiques"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

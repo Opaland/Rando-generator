@@ -854,6 +854,34 @@ describe('jeuPdiprPour', () => {
     expect(pageTronquee('https://exemple.test/export/geojson', 100000)).toBe(false)
   })
 
+  /* Pyrénées-Atlantiques, le 29/12 : tronçons inscrits au PDIPR, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone pyrenees-atlantiques avec son crédit', () => {
+    const jeu = jeuPdiprPour('pyrenees-atlantiques')
+    expect(jeu?.fichier).toBe('data/pdipr-pyrenees-atlantiques.json')
+    expect(jeu?.credit.qui).toBe('Département des Pyrénées-Atlantiques - 21/08/2020')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de pyrenees-atlantiques les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('pyrenees-atlantiques')
+    expect(jeu).not.toBeNull()
+    const extremes = [[-1.7458, 43.3663], [-0.0244, 43.2634], [-0.5876, 42.9419], [-0.1293, 43.5753]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [-0.8, 43.3]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it('écarte des Pyrénées-Atlantiques les tronçons fermés, en projet ou à ouvrir', () => {
+    const retenir = jeuPdiprPour('pyrenees-atlantiques')?.retenir
+    expect(retenir?.({ id_etat: 'ouvert aménagé' })).toBe(true)
+    expect(retenir?.({ id_etat: null })).toBe(true)
+    expect(retenir?.({ id_etat: 'fermé' })).toBe(false)
+    expect(retenir?.({ id_etat: 'projet' })).toBe(false)
+    expect(retenir?.({ id_etat: 'à ouvrir' })).toBe(false)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

@@ -12,6 +12,7 @@ import {
   DEPARTEMENT_HERAULT,
   DEPARTEMENT_INDRE_ET_LOIRE,
   DEPARTEMENT_MAINE_ET_LOIRE,
+  DEPARTEMENT_PYRENEES_ATLANTIQUES,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -279,6 +280,12 @@ const EMPRISE_INDRE_ET_LOIRE: Emprise = { ouest: -0.01, est: 1.43, sud: 46.7, no
  * lui-même. Garde, pas filtre.
  */
 const EMPRISE_MAINE_ET_LOIRE: Emprise = { ouest: -1.41, est: 0.29, sud: 46.95, nord: 47.84 }
+
+/**
+ * L'emprise de la zone Pyrénées-Atlantiques, à environ 5 km près, mesurée le 29/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_PYRENEES_ATLANTIQUES: Emprise = { ouest: -1.82, est: 0.05, sud: 42.89, nord: 43.62 }
 
 /**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
@@ -610,6 +617,19 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     emprise: EMPRISE_MAINE_ET_LOIRE,
     credit: DEPARTEMENT_MAINE_ET_LOIRE,
     retenir: (proprietes) => proprietes?.['tpdipr_pdipr'] === 'Oui',
+  },
+  /*
+    Les Pyrénées-Atlantiques depuis le 29/12 : chemins inscrits, tronçon par tronçon. Écartés les 28 que le Département dit fermés, en projet ou à ouvrir (`id_etat`) ; 815 n’ont pas d’état.
+  */
+  'pyrenees-atlantiques': {
+    fichier: 'data/pdipr-pyrenees-atlantiques.json',
+    emprise: EMPRISE_PYRENEES_ATLANTIQUES,
+    credit: DEPARTEMENT_PYRENEES_ATLANTIQUES,
+    retenir: (proprietes) =>
+      !(
+        typeof proprietes?.['id_etat'] === 'string' &&
+        ['fermé', 'projet', 'à ouvrir'].includes(proprietes['id_etat'])
+      ),
   },
 }
 

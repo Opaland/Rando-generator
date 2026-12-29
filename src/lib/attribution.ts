@@ -415,6 +415,14 @@ export const DEPARTEMENT_MAINE_ET_LOIRE: Credit = {
   lien: 'https://data.maine-et-loire.fr/explore/dataset/224900019_troncons-ditinerance-touristique-en-maine-et-loire/',
 }
 
+/** Le PDIPR de la zone Pyrénées-Atlantiques (#87, 29/12) : les chemins inscrits au plan, publiés par le Département sur data64, Licence Ouverte 2.0. */
+export const DEPARTEMENT_PYRENEES_ATLANTIQUES: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département des Pyrénées-Atlantiques - 21/08/2020',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data64.opendatasoft.com/explore/dataset/sentiers-inscrits-au-plan-departemental-des-itineraires-de-promenade-et-de-rando/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,
