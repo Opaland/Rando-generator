@@ -82,7 +82,8 @@ test('une période sans sortie le dit, et deux dates inversées aussi', async ({
   await page.getByTestId('bilan-periode-au').fill('2019-12-31')
   const note = page.getByTestId('bilan-periode-note')
   await expect(note).toHaveText('La date de fin est avant la date de début.')
-  await expect(page.getByTestId('global-pct')).toHaveCount(0)
+  // Les chiffres restent ceux de la dernière période valable, et le disent.
+  await expect(page.getByTestId('global-portee')).toHaveText('de la zone en 2020')
   await note.scrollIntoViewIfNeeded()
   await expect.poll(() => estAlEcran(page, 'bilan-periode-note')).toBe(true)
 })

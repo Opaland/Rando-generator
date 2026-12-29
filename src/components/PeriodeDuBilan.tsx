@@ -9,7 +9,7 @@ const CHOIX: readonly (readonly [GenreDePeriode, string])[] = [
 ]
 
 /**
- * Le choix de la période, en tête du tableau de bord (#803).
+ * Le choix de la période, sous le grand chiffre du tableau de bord (#803).
  *
  * « Entre deux dates » sert la saison : celle de l'hiver à cheval sur deux
  * années n'est la même pour personne, l'application n'en décide pas (§2).
@@ -17,11 +17,11 @@ const CHOIX: readonly (readonly [GenreDePeriode, string])[] = [
 export function PeriodeDuBilan({
   periode,
   onChange,
-  bilan,
+  note,
 }: {
   periode: Periode
   onChange: (periode: Periode) => void
-  bilan: { sansDate: string | null; inversee: boolean } | null
+  note: { sansDate: string | null; inversee: boolean } | null
 }) {
   return (
     <div className={styles.periode}>
@@ -49,7 +49,7 @@ export function PeriodeDuBilan({
               <input
                 type="date"
                 value={periode[borne]}
-                aria-invalid={bilan?.inversee === true}
+                aria-invalid={note?.inversee === true}
                 data-testid={`bilan-periode-${borne}`}
                 onChange={(e) => {
                   onChange({ ...periode, [borne]: e.target.value })
@@ -59,13 +59,13 @@ export function PeriodeDuBilan({
           ))}
         </div>
       )}
-      {bilan && (
+      {note && (
         <p className={styles.periodeNote} role="status" data-testid="bilan-periode-note">
-          {bilan.inversee
+          {note.inversee
             ? 'La date de fin est avant la date de début.'
             : [
                 'Seul ce tableau de bord change : la carte, la liste et les suggestions comptent toutes vos sorties.',
-                bilan.sansDate,
+                note.sansDate,
               ]
                 .filter(Boolean)
                 .join(' ')}

@@ -51,7 +51,7 @@ export function Dashboard({
   const [choix, setChoix] = useState(TOUJOURS)
   const aDesSorties = useAppStore((s) => s.tracks.length > 0)
   // Sans aucune sortie le choix n'est plus à l'écran : il ne compte plus.
-  const { matching, tracks, declares, periode, enCalcul } = useBilanDePeriode(
+  const { matching, tracks, declares, libelle, note, enCalcul } = useBilanDePeriode(
     aDesSorties ? choix : TOUJOURS,
   )
   const itineraries = useAppStore((s) => s.itineraries)
@@ -102,7 +102,7 @@ export function Dashboard({
       tracks,
       zoneLabel: etat.zoneLabel,
       completionPct: etat.completionPct,
-      ...(periode && { choisie: periode.libelle }),
+      ...(libelle !== null && { choisie: libelle }),
     })
     const image = await summaryCardBlob(bilan)
     if (image) downloadBlob(summaryFilename(new Date().toISOString()), image)
@@ -176,13 +176,9 @@ export function Dashboard({
         </Avis>
       )}
 
-      {aDesSorties && (
-        <PeriodeDuBilan periode={choix} onChange={setChoix} bilan={periode} />
-      )}
-
       {global && (
         <div className={styles.global}>
-          <ChiffresDuBilan tracks={tracks} pct={formatPct(pctAnime)} periode={periode?.libelle} />
+          <ChiffresDuBilan tracks={tracks} pct={formatPct(pctAnime)} periode={libelle ?? undefined} />
           {/*
             Un zéro nu se lit comme un calcul en panne : il dit ici d'où il
             vient (issue #172). Depuis #158, « d'où il vient » a trois
@@ -196,7 +192,7 @@ export function Dashboard({
               etatBilan === 'mesure' ? 'global-km' : `global-${etatBilan === 'declare' ? 'declare-etat' : 'vide'}`
             }
           >
-            {libelleSousLeChiffre(etatBilan, global, periode?.libelle)}
+            {libelleSousLeChiffre(etatBilan, global, libelle ?? undefined)}
           </p>
           {chiffres && chiffres.pctDeclare > 0 && (
             <p className={styles.declare} data-testid="global-declare">
@@ -222,7 +218,7 @@ export function Dashboard({
           )}
           <ProgressBalise pct={global.pct} label="Progression globale" />
           {/* Une période vide n'a pas de bilan à enregistrer. */}
-          {(periode === null || tracks.length > 0) && (
+          {(libelle === null || tracks.length > 0) && (
             <ActionDuBilan
               vide={etatBilan === 'vide'}
               onAjouterDesSorties={onAjouterDesSorties}
@@ -232,6 +228,11 @@ export function Dashboard({
             />
           )}
         </div>
+      )}
+
+      {/* Sous le grand chiffre, que le téléphone montre sans défiler (#1025). */}
+      {aDesSorties && (
+        <PeriodeDuBilan periode={choix} onChange={setChoix} note={note} />
       )}
 
       {matching && (
@@ -260,12 +261,12 @@ export function Dashboard({
       )}
 
       {/* Compté sur toutes les sorties : hors de propos sur une période. */}
-      {periode === null && <ReseauDuDepartement />}
+      {libelle === null && <ReseauDuDepartement />}
 
       <PalmaresDuBilan
         results={matching?.results ?? []}
         itineraries={itineraries}
-        periode={periode?.libelle ?? null}
+        periode={libelle}
       />
     </details>
   )

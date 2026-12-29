@@ -16,18 +16,23 @@ import { computeMatching } from './matchingClient.ts'
 
 /** Ce que le tableau de bord montre : depuis toujours, ou sur une période (#803). */
 interface Bilan {
-  /** `null` tant que le calcul de la période court. */
   matching: MatchResult | null
   tracks: Track[]
   declares: ParcoursDeclare[]
-  /** `null` : depuis toujours. */
-  periode: { libelle: string; sansDate: string | null; inversee: boolean } | null
+  /**
+   * La période **de ces chiffres**, en mots ; `null` : depuis toujours. Tant
+   * qu'un calcul court ou que deux dates sont dans le désordre, c'est la
+   * précédente : la vider ferait sauter la page sous le doigt qui choisit.
+   */
+  libelle: string | null
+  /** Ce qu'il y a à dire de la période choisie, chiffres prêts ou non. */
+  note: { sansDate: string | null; inversee: boolean } | null
   enCalcul: boolean
 }
 
 /** Un calcul de période, et l'entrée exacte dont il vient : une autre le périme. */
 interface Calcul {
-  tracks: Track[]
+  borne: { tracks: Track[]; declares: ParcoursDeclare[]; libelle: string }
   itineraries: Itinerary[]
   toleranceMeters: number
   result: MatchResult
@@ -60,8 +65,8 @@ export function useBilanDePeriode(periode: Periode): Bilan {
     return {
       tracks: sorties.gardes,
       declares: coches.gardes,
-      periode: {
-        libelle: libelleDesBornes(bornes),
+      libelle: libelleDesBornes(bornes),
+      note: {
         sansDate: phraseSansDate(sorties.sansDate, coches.sansDate),
         inversee: bornesInversees(bornes),
       },
@@ -69,31 +74,35 @@ export function useBilanDePeriode(periode: Periode): Bilan {
   }, [periode, tracks, declares])
 
   // Deux dates dans le désordre ne se comptent pas : elles se corrigent.
-  const retenues = borne?.periode.inversee ? undefined : borne?.tracks
+  const retenues = borne?.note.inversee ? null : borne
   useEffect(() => {
     if (!retenues || itineraries.length === 0) return
     let abandonne = false
     void computeMatching({
       itineraries,
-      ...assemblerPourLAppariement(retenues),
+      ...assemblerPourLAppariement(retenues.tracks),
       toleranceMeters,
       stepMeters: STEP_METERS,
       computedAt: new Date().toISOString(),
     }).then((result) => {
-      if (!abandonne) setCalcul({ tracks: retenues, itineraries, toleranceMeters, result })
+      if (!abandonne) setCalcul({ borne: retenues, itineraries, toleranceMeters, result })
     })
     return () => {
       abandonne = true
     }
   }, [retenues, itineraries, toleranceMeters])
 
-  if (borne === null) {
-    return { matching, tracks, declares, periode: null, enCalcul: matchingBusy }
-  }
-  if (borne.periode.inversee) return { ...borne, matching: null, enCalcul: false }
+  const toujours = { matching, tracks, declares, libelle: null }
+  if (borne === null) return { ...toujours, note: null, enCalcul: matchingBusy }
+  const { note } = borne
   const aJour =
-    calcul?.tracks === borne.tracks &&
+    calcul?.borne === borne &&
     calcul.itineraries === itineraries &&
     calcul.toleranceMeters === toleranceMeters
-  return { ...borne, matching: aJour ? calcul.result : null, enCalcul: !aJour }
+  // Une autre zone n'a rien à montrer ici : ses chiffres seraient faux.
+  const chiffres =
+    calcul?.itineraries === itineraries
+      ? { ...calcul.borne, matching: calcul.result }
+      : toujours
+  return { ...chiffres, note, enCalcul: !aJour && !note.inversee }
 }
