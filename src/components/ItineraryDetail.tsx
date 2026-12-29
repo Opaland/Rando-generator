@@ -45,6 +45,7 @@ import { PoiSection } from './PoiSection.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import { SeulTenant } from './SeulTenant.tsx'
 import { Avis } from './Avis.tsx'
+import { AvisDeFermeture, FermeturesManquantes } from './AvisDeFermeture.tsx'
 import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './ItineraryDetail.module.css'
 import { penteMaximaleSurTroncons, libellePente } from '../core/pente.ts'
@@ -346,6 +347,8 @@ export function ItineraryDetail() {
         </p>
       </div>
 
+      <AvisDeFermeture itin={itin} />
+
       {seSignale(itin) && <SignalerUnProbleme sentier={nomComplet(itin)} />}
 
       {itin.details && (
@@ -473,13 +476,14 @@ export function ItineraryDetail() {
         </section>
       )}
 
-      {(qualite.warnings.length > 0 || itin.osmUpdatedAt || recouvrement) && (
+      {(qualite.warnings.length > 0 || solDecritParLaSource || recouvrement) && (
         <section className={styles.section} data-testid="detail-quality">
           <h4 className={`titre-3 ${styles.sectionTitle}`}>Qualité de la donnée</h4>
           <ul className={styles.quality}>
             {qualite.warnings.map((avertissement) => (
               <li key={avertissement}>{avertissement}</li>
             ))}
+            {solDecritParLaSource && <FermeturesManquantes />}
             {itin.osmUpdatedAt && (
               <li data-testid="detail-osm-updated">
                 Tracé modifié dans OpenStreetMap le{' '}

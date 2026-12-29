@@ -153,6 +153,8 @@ interface TrailProperties {
   /** Tous les itinéraires passant par ce way, pour le surlignage. */
   itineraryIds: number[]
   wayId: number
+  /** Présent, et vrai, sur les seuls chemins qu'OSM marque fermés (#1103). */
+  ferme?: true
 }
 
 interface LineFeature<P> {
@@ -224,8 +226,10 @@ export function buildTrailGeoJSON(
           itineraryId: itin.osmRelationId,
           itineraryIds: [itin.osmRelationId],
           wayId: way.osmWayId,
+          ...(way.fermeture ? { ferme: true } : {}),
         })
       } else {
+        if (way.fermeture) existing.ferme = true
         if (!existing.itineraryIds.includes(itin.osmRelationId)) {
           existing.itineraryIds.push(itin.osmRelationId)
         }

@@ -84,6 +84,12 @@ export function MapLegend() {
         </ul>
       )}
       {contenu.reseauDeFond && <LegendeDuFond />}
+      {contenu.fermetures && (
+        <div className={styles.item} data-testid="legende-fermetures">
+          <span className={styles.barres} />
+          marqué fermé dans OpenStreetMap
+        </div>
+      )}
       {contenu.etats && (
         <div className={styles.states} data-testid="legende-etats">
           <span className={styles.item}>

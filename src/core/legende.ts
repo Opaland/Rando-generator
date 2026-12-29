@@ -1,5 +1,6 @@
 import type { Itinerary, Network } from './types.ts'
 import { ORDRE_DES_RESEAUX } from './reseaux.ts'
+import { cheminsFermes } from './fermeture.ts'
 import { itinerairesVisibles } from './lisibilite.ts'
 import {
   segmentsDeRevetement,
@@ -62,6 +63,8 @@ interface ContenuLegende {
    * en avoir un, hors ligne, n'en dessine aucun.
    */
   reseauDeFond: boolean
+  /** Un tronçon barré est-il dessiné (#1103) ? */
+  fermetures: boolean
   /** Vrai quand il n'y a rien à nommer — la légende n'a alors pas à être là. */
   vide: boolean
 }
@@ -124,6 +127,8 @@ export function contenuLegende({
     terrains,
     etats: aDesTraces,
     reseauDeFond,
+    // Sans effet sur `vide` : un tronçon fermé vient avec son réseau.
+    fermetures: dessines.some((i) => cheminsFermes(i).length > 0),
     vide:
       reseaux.length === 0 &&
       !aDesTraces &&

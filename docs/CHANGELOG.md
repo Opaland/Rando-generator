@@ -44,6 +44,22 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Contrôle « ce qui sort » : « À propos » et la page « Pourquoi » ne peuvent plus diverger (#766).
 
+## 1.6.0 — 29/12
+
+### Moteur
+
+#### Nouveautés — enablers
+
+- Fermetures : les chemins qu'OpenStreetMap marque fermés à pied sont lus et gardés avec leur date, dans les zones comme dans leurs extraits (#1101).
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Fiche : les tronçons marqués fermés dans OpenStreetMap sont annoncés, avec le motif, la longueur et la date ; elle dit aussi que beaucoup de fermetures y manquent (#1102).
+- Carte : un tronçon marqué fermé est barré, et la légende le nomme (#1103).
+- Prochaine sortie et objectifs : une proposition qui passe par un tronçon marqué fermé le dit (#1104).
+
 ## 1.5.1 — 29/12
 
 ### Moteur

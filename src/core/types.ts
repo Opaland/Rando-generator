@@ -22,6 +22,19 @@ export type Network =
   | 'PERSO'
   | 'INCONNU'
 
+/** Une fermeture à pied, telle qu'OpenStreetMap la porte (`core/fermeture.ts`). */
+export interface Fermeture {
+  /** `highway=construction`, `foot=no`, ou `access=no`. */
+  motif: 'travaux' | 'pied' | 'acces'
+  /** AAAA-MM-JJ. */
+  date?: string
+  /**
+   * Ce que dit la date : le jour où quelqu'un a vérifié (`check_date`), ou
+   * la dernière modification du chemin. Jamais le début de la fermeture.
+   */
+  source?: 'verification' | 'modification'
+}
+
 export interface TrailWay {
   osmWayId: number
   coords: LonLat[]
@@ -47,6 +60,12 @@ export interface TrailWay {
     /** Telle qu'OSM l'écrit : se lit par `largeurLue` (#1115). */
     width?: string
   }
+  /**
+   * Présent sur les seuls chemins fermés à pied (#1101). Absent ne veut pas
+   * dire ouvert : OpenStreetMap ne sait pas tout, et une zone mise en cache
+   * avant le 29/12 ne l'a pas demandé.
+   */
+  fermeture?: Fermeture
 }
 
 /** Métadonnées éditoriales d'une boucle locale (source open data). */

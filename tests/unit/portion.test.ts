@@ -119,6 +119,22 @@ describe('portionQuiAvanceLePlus (#802)', () => {
     expect(p?.gagnesMetres).toBeGreaterThan(350)
   })
 
+  it('dit si elle passe par un tronçon fermé, sans changer de portion (#1104)', () => {
+    const [itin, samples] = monter(chemin(1, 0, '..........'), chemin(2, 10, 'xxxxx'))
+    const fermer = (id: number) => ({
+      ...itin,
+      ways: itin.ways.map((w) =>
+        w.osmWayId === id ? { ...w, fermeture: { motif: 'pied' as const } } : w,
+      ),
+    })
+    const choix = { distanceMetres: 500, traversee: true }
+    const libre = portionQuiAvanceLePlus(itin, samples, choix)
+    expect(libre?.ferme).toBe(false)
+    expect(portionQuiAvanceLePlus(fermer(1), samples, choix)).toEqual({ ...libre, ferme: true })
+    // Fermé, mais hors de la portion proposée.
+    expect(portionQuiAvanceLePlus(fermer(2), samples, choix)?.ferme).toBe(false)
+  })
+
   it('ne propose rien quand tout est fait', () => {
     expect(proposer([chemin(10, 0, 'xxxx')])).toBeNull()
   })

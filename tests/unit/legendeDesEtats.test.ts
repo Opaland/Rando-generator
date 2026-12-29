@@ -58,6 +58,24 @@ describe('les témoins « parcouru » et « restant » de la légende', () => {
     }
   })
 
+  it('les barres d’un tronçon fermé ont le motif de la carte (#1103)', () => {
+    const couche = baseStyle(IGN_TILES, ATTRIBUTION).layers.find((l) => l.id === 'trails-fermes')
+    if (couche?.type !== 'line') throw new Error('couche trails-fermes introuvable')
+    // La largeur de près, dernier palier de l'expression de zoom.
+    const largeur = Number((couche.paint?.['line-width'] as unknown[]).at(-1))
+    const [barre, vide] = couche.paint?.['line-dasharray'] as [number, number]
+    const px = (n: number) => `${String(Number((n * largeur).toFixed(2)))}px`
+    expect(regle('barres').height).toBe(`${String(largeur)}px`)
+    expect(regle('barres').background).toContain(`0 ${px(barre)}, transparent ${px(barre)} ${px(barre + vide)}`)
+  })
+
+  it('les barres passent au-dessus du parcouru et de la sélection', () => {
+    const ordre = baseStyle(IGN_TILES, ATTRIBUTION).layers.map((l) => l.id)
+    for (const dessous of ['trails-base', 'trails-done', 'trails-done-grp', 'trails-selected']) {
+      expect(ordre.indexOf('trails-fermes')).toBeGreaterThan(ordre.indexOf(dessous))
+    }
+  })
+
   it('les deux ont la même teinte : sur la carte, ce n’est pas la couleur qui les sépare', () => {
     expect(regle('lineDone').background).toBe(regle('lineTodo').background)
     expect(regle('lineDone').background).not.toContain('rouge')

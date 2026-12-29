@@ -1,3 +1,4 @@
+import { fermetureDuChemin } from './fermeture.ts'
 import { classifyNetwork } from './network.ts'
 import { polylineLengthMeters } from './sampling.ts'
 import type { Itinerary, LonLat, PartieDe, TrailWay } from './types.ts'
@@ -399,10 +400,17 @@ const ROUTE_FILTER = `["route"~"^(${ROUTES_A_PIED.join('|')})$"]`
  * déjà rendue par la relation, la redemander doublerait la réponse. Mesuré
  * sur la donnée réelle : les tags seuls coûtent +24 %, soit 129 octets par
  * chemin, là où la géométrie pèse l'essentiel.
+ *
+ * Puis `out meta` pour les seuls chemins qui portent une étiquette de
+ * fermeture (#1101) : leur horodatage est la seule date dont on dispose, un
+ * `check_date` étant rare (un chemin sur 29, mesuré le 29/12). Le tri fin —
+ * `foot` qui l'emporte, la chaussée qu'on écarte — se fait à la lecture.
  */
 const SORTIE_DES_ITINERAIRES = `.itineraires out meta geom;
-way(r.itineraires);
-out tags;`
+way(r.itineraires)->.chemins;
+.chemins out tags;
+(way.chemins["access"="no"]; way.chemins["foot"="no"]; way.chemins["highway"="construction"];);
+out meta;`
 
 /**
  * Les relations mères, sans géométrie : qui range quoi (#912, #911).
@@ -566,7 +574,7 @@ interface OverpassMember {
 interface OverpassElement {
   type: string
   id: number
-  /** Dernière modification de la relation dans OSM (`out meta`). */
+  /** Dernière modification dans OSM (`out meta`) : relations, et chemins peut-être fermés. */
   timestamp?: string
   tags?: Record<string, string>
   members?: OverpassMember[]
@@ -854,11 +862,18 @@ export function parseOverpassResponse(
 ): Itinerary[] {
   // Les chemins arrivent après les relations dans la réponse, et sont
   // partagés entre itinéraires : on les indexe une fois.
-  const tagsParWay = new Map<number, TrailWay['tags']>()
+  //
+  // Un chemin peut-être fermé y est deux fois : `out tags`, puis `out meta`
+  // avec sa date. La seconde remplace la première, et une occurrence sans
+  // date n'efface pas celle qui en a une.
+  const lusParWay = new Map<number, Pick<TrailWay, 'tags' | 'fermeture'>>()
   for (const element of data.elements) {
     if (element.type !== 'way') continue
-    const utiles = tagsUtiles(element.tags)
-    if (utiles) tagsParWay.set(element.id, utiles)
+    const tags = tagsUtiles(element.tags)
+    const fermeture = fermetureDuChemin(element.tags, element.timestamp)
+    if (!tags && !fermeture) continue
+    if (fermeture && !fermeture.date && lusParWay.get(element.id)?.fermeture?.date) continue
+    lusParWay.set(element.id, { ...(tags ? { tags } : {}), ...(fermeture ? { fermeture } : {}) })
   }
 
   const relations = new Map<number, OverpassElement>()
@@ -900,11 +915,7 @@ export function parseOverpassResponse(
       if (membre.type === 'way') {
         if (!membre.geometry || chemins.has(membre.ref)) continue
         const coords: LonLat[] = membre.geometry.map((g) => [g.lon, g.lat])
-        const tags = tagsParWay.get(membre.ref)
-        chemins.set(
-          membre.ref,
-          tags ? { osmWayId: membre.ref, coords, tags } : { osmWayId: membre.ref, coords },
-        )
+        chemins.set(membre.ref, { osmWayId: membre.ref, coords, ...lusParWay.get(membre.ref) })
       } else if (membre.type === 'relation') {
         const fille = relations.get(membre.ref)
         if (fille && absorbeePar(fille).includes(relation)) {

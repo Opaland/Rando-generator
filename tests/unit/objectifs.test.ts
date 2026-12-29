@@ -131,6 +131,9 @@ describe('tronconsRestants', () => {
     expect(troncons).toHaveLength(2)
     expect(troncons[0]?.meters).toBeGreaterThan(2_950)
     expect(troncons[0]?.meters).toBeLessThan(3_050)
+    // Tous ses chemins sont dits : un seul fermé, au milieu, doit se savoir (#1104).
+    expect([...(troncons[0]?.wayIds ?? [])].sort((a, b) => a - b)).toEqual(suite.map((w) => w.osmWayId))
+    expect(troncons[1]?.wayIds).toEqual([900])
     // On s'y rend par un bout, pas par le milieu.
     const bouts = [troncons[0]?.start[0] ?? 0, troncons[0]?.end[0] ?? 0].sort()
     expect(bouts[0]).toBeCloseTo(4.5, 2)

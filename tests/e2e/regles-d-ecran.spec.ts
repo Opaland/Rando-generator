@@ -12,6 +12,7 @@ import {
   ONGLETS,
   estAlEcran,
   grEnTroncons,
+  pilatFerme,
   pilatTroisGr,
 } from './helpers.ts'
 
@@ -197,6 +198,8 @@ const ETATS = [
   'version ouverte',
   // Les mots de la légende et les signes de la liste, dépliés (#763, §6quinquies).
   'mots expliqués',
+  // Un tronçon fermé : l'avis en tête de fiche et sa ligne de légende (#1102).
+  'tronçon fermé',
 ] as const
 type Etat = (typeof ETATS)[number]
 
@@ -234,6 +237,7 @@ async function atteindre(
   // Depuis #594 (volet 2), l'unique GR d'une zone n'est plus replié : le
   // Pilat d'origine n'a plus rien à masquer. Trois GR, pour qu'il y en ait.
   if (etat === 'réseaux masqués') overpass.setFixture(pilatTroisGr())
+  if (etat === 'tronçon fermé') overpass.setFixture(pilatFerme())
   if (etat === 'parcours groupé') overpass.setFixture(grEnTroncons())
   /*
     Pour mesurer le bouton qui déplie les points d'intérêt, il faut qu'il y
@@ -397,6 +401,11 @@ async function atteindre(
     return
   }
 
+  if (etat === 'tronçon fermé') {
+    await ouvrirLaFiche(page, compact, /Sentier des Crêtes/)
+    await expect(page.getByTestId('detail-fermeture')).toBeVisible()
+    return
+  }
   await ouvrirLaFiche(page, compact)
 
   if (etat === 'points repliés') {
@@ -434,7 +443,7 @@ function beaucoupDePois(): unknown {
  * fiche ouverte recouvre le panneau des réglages, si bien que l'inverse ne
  * marche pas du tout. Le test l'a appris en essayant.
  */
-async function ouvrirLaFiche(page: Page, compact: boolean): Promise<void> {
+async function ouvrirLaFiche(page: Page, compact: boolean, nom = /GR 7/): Promise<void> {
   /*
     On boucle sur **l'état final voulu** — la fiche est ouverte — en tentant
     chaque geste à chaque tour, plutôt que de chercher un ordre sûr
@@ -465,7 +474,7 @@ async function ouvrirLaFiche(page: Page, compact: boolean): Promise<void> {
         }
         await page
           .getByTestId('itinerary-list')
-          .getByRole('button', { name: /GR 7/ })
+          .getByRole('button', { name: nom })
           .first()
           .click({ timeout: 1_500 })
           .catch(() => undefined)

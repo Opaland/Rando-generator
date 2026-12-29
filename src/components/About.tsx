@@ -214,6 +214,16 @@ export function About() {
             outil de navigation : sur le terrain, emportez une carte à jour ou
             un topoguide, et adaptez vos sorties à la météo et à votre niveau.
           </p>
+          <p>
+            <strong>Un tronçon barré est marqué fermé dans OpenStreetMap</strong>&nbsp;:
+            en travaux, interdit à pied ou d’accès interdit. Nous n’avons pas
+            d’autre source, et elle ignore beaucoup de fermetures&nbsp;: arrêtés,
+            chantiers forestiers, éboulements récents. L’absence d’avertissement ne
+            veut donc pas dire que le passage est libre. La date affichée est
+            celle de la dernière modification du chemin, ou de sa dernière
+            vérification, jamais celle de la fermeture. Avant de partir,
+            regardez le site de la commune ou du comité de randonnée.
+          </p>
         </SectionDAPropos>
 
         <SectionDAPropos cle="calcul">

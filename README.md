@@ -456,6 +456,20 @@ deviner : son export ne portera aucune attribution, et la plupart des licences
 ouvertes en exigent une. Une attribution fausse serait pire qu'absente
 (issue #87).
 
+### Un tronçon marqué fermé se voit
+
+Quand OpenStreetMap marque un chemin fermé à pied — en travaux, interdit aux
+piétons ou d'accès interdit —, la carte le **barre**, la fiche le dit en
+donnant le motif, la longueur et la date, et « Prochaine sortie » comme les
+objectifs préviennent sur la ligne concernée, sans changer leur classement
+(#804). Le pourcentage ne bouge pas.
+
+**L'absence d'avertissement ne veut pas dire que le passage est libre**, et
+la fiche l'écrit : beaucoup de fermetures ne sont jamais saisies. La date est
+celle de la dernière modification du chemin, ou de sa dernière vérification,
+jamais celle de la fermeture. Les étiquettes lues, et celles qu'on écarte,
+viennent d'une mesure : `docs/MESURE_FERMETURES_29_12.md`.
+
 ### Rendre à OpenStreetMap
 
 Une relation trouée est signalée — nombre de morceaux, kilomètres
