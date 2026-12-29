@@ -72,7 +72,7 @@ const MAX_GAP_METERS = 1_000
  * minute — mais le corpus ne contient pas de course à pied, donc le seuil ne
  * peut pas se caler dessus sans risquer d'amputer un traileur en descente.
  */
-const MAX_WALK_SPEED_MPS = 800 / 100.91 // ≈ 7,93 m/s (28,5 km/h)
+export const MAX_WALK_SPEED_MPS = 800 / 100.91 // ≈ 7,93 m/s (28,5 km/h)
 
 /**
  * Fenêtre de lissage de la vitesse, en secondes (issue #150).
@@ -89,13 +89,13 @@ const MAX_WALK_SPEED_MPS = 800 / 100.91 // ≈ 7,93 m/s (28,5 km/h)
 const SPEED_WINDOW_S = 60
 
 /** Échantillons consécutifs minimum pour créditer un passage (~300 m). */
-const MIN_RUN_SAMPLES = 3
+export const MIN_RUN_SAMPLES = 3
 
 /** Part de la tolérance en deçà de laquelle un échantillon est « confirmé ». */
-const CONFIRM_FACTOR = 0.4
+export const CONFIRM_FACTOR = 0.4
 
 /** Part minimale d'échantillons confirmés pour créditer un passage. */
-const CONFIRM_RATIO = 0.25
+export const CONFIRM_RATIO = 0.25
 
 interface MatchOptions {
   toleranceMeters: number

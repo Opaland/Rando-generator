@@ -121,5 +121,6 @@ export function parseTcx(xmlText: string, parser: XmlParser): ParsedGpx {
     date:
       idActivite && instantDe(idActivite) !== null ? idActivite : premiereDate,
     pointsHorsLimites,
+    sports: enfants(doc, 'Activity').map((a) => a.getAttribute('Sport') ?? ''),
   }
 }

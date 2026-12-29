@@ -15,7 +15,7 @@ import type { CompletionResult, Itinerary } from './types.ts'
  */
 
 /** Au-delà, l'image du bilan devient un tableau qu'on ne lit plus. */
-const PALMARES_MAX = 5
+export const PALMARES_MAX = 5
 
 /** Un nom fait d'espaces n'en est pas un : OSM en porte. */
 export function estNomme(itin: Pick<Itinerary, 'ref' | 'name'>): boolean {
@@ -38,11 +38,12 @@ function resultatsNommes(
 export function palmares(
   results: readonly CompletionResult[],
   itineraires: readonly Reconnaissable[],
+  max: number = PALMARES_MAX,
 ): CompletionResult[] {
   return resultatsNommes(results, itineraires)
     .filter((r) => r.pct > 0)
     .sort((a, b) => b.pct - a.pct || b.doneMeters - a.doneMeters)
-    .slice(0, PALMARES_MAX)
+    .slice(0, max)
 }
 
 /** Combien d'itinéraires nommés ont atteint le seuil « bouclé ». */

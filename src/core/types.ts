@@ -57,6 +57,8 @@ export interface TrailWay {
     smoothness?: string
     tracktype?: string
     highway?: string
+    /** Telle qu'OSM l'écrit : se lit par `largeurLue` (#1115). */
+    width?: string
   }
   /**
    * Présent sur les seuls chemins fermés à pied (#1101). Absent ne veut pas

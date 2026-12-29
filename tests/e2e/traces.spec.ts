@@ -116,6 +116,26 @@ test('un doublon supposé reste importable par la personne (issue #165)', async 
   await expect(page.getByTestId('tracks-list')).toContainText('lundi.gpx')
 })
 
+test('un GPX de vélo déposé seul attend un avis, et s’importe si on le demande', async ({
+  page,
+}) => {
+  await mockExternalNetwork(page)
+  await page.goto('/')
+  await page.getByTestId('gpx-input').setInputFiles([
+    {
+      name: 'mercredi.gpx',
+      mimeType: 'application/gpx+xml',
+      buffer: Buffer.from(buildGpx(15).replace('<trk>', '<trk><type>cycling</type>'), 'utf-8'),
+    },
+  ])
+  const deCote = page.getByTestId('gpx-doublons')
+  await expect(deCote).toContainText('Un fichier vient d’un autre sport.')
+  await expect(deCote).toContainText('sport déclaré : Vélo')
+  await expect(page.getByTestId('tracks-list')).toHaveCount(0)
+  await deCote.getByRole('button', { name: 'Importer quand même' }).click()
+  await expect(page.getByTestId('tracks-list')).toContainText('mercredi.gpx')
+})
+
 test('un doublon écarté disparaît sans rien importer', async ({ page }) => {
   await mockExternalNetwork(page)
   await page.goto('/')

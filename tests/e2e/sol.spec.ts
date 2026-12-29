@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { afficherTousLesReseaux, mockExternalNetwork, openDetailFromMap } from './helpers.ts'
+import { afficherTousLesReseaux, estAlEcran, mockExternalNetwork, openDetailFromMap } from './helpers.ts'
 
 /**
  * Ce qu'il y a sous les pieds — ou sous les roues (issue #179).
@@ -95,4 +95,11 @@ test('la fiche donne les parts de revêtement, sans noyer l’inconnu', async ({
     sol,
     'la fiche laisse croire que « non renseigné » veut dire « facile »',
   ).toContainText('« Non renseigné » ne veut pas dire « facile »')
+  // La largeur (#1115) : connue sur un chemin seulement, et le reste est dit.
+  const largeur = page.getByTestId('detail-largeur')
+  await expect(largeur).toHaveText(
+    /^Largeur connue sur \d+ % du parcours : 1,2 m au plus étroit\. Ailleurs, le chemin peut être plus étroit\.$/,
+  )
+  await largeur.scrollIntoViewIfNeeded()
+  await expect.poll(() => estAlEcran(page, 'detail-largeur')).toBe(true)
 })

@@ -28,6 +28,8 @@ export interface FitOptions {
   truncate?: boolean
   /** Insère un message d'un autre type (session) avant les enregistrements. */
   withOtherMessage?: boolean
+  /** Une séance par numéro de sport du profil FIT (#910). */
+  sports?: number[]
 }
 
 const SEMICIRCLES_PER_DEGREE = 2 ** 31 / 180
@@ -92,6 +94,19 @@ export function buildFit(
     corps.u8(0x86) // uint32
     corps.u8(0x01) // donnée, type local 1
     corps.u32(1_000, le)
+  }
+
+  for (const sport of options.sports ?? []) {
+    corps.u8(0x42) // définition, type local 2
+    corps.u8(0)
+    corps.u8(le ? 0 : 1)
+    corps.u16(18, le) // session
+    corps.u8(1)
+    corps.u8(5) // sport
+    corps.u8(1)
+    corps.u8(0x00) // enum
+    corps.u8(0x02) // donnée, type local 2
+    corps.u8(sport)
   }
 
   // Définition du message « record » (20) : timestamp, lat, lon, altitude,

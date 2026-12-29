@@ -201,6 +201,7 @@
       "id": 200,
       "tags": {
         "surface": "gravel",
+        "width": "1.2",
         "highway": "track"
       }
     },

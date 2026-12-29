@@ -1,5 +1,6 @@
 import { estDansLeMonde } from './coordonnees.ts'
 import { verifierDomaine } from './domaine.ts'
+import { nomDuSportFit } from './sportDuFichier.ts'
 import type { LonLat } from './types.ts'
 
 /**
@@ -47,6 +48,8 @@ interface ParsedFit {
   hdops: null
   /** Précision GPS en mètres, alignée sur `points`. */
   precisionsMetres: (number | null)[]
+  /** Le sport de chaque séance (#910), nommé par `sportDuFichier.ts`. */
+  sports: string[]
 }
 
 /** L'époque FIT : 31 décembre 1989 à minuit UTC, en secondes Unix. */
@@ -54,6 +57,13 @@ export const FIT_EPOCH_SECONDS = 631_065_600
 
 /** Numéro du message global « record », celui qui porte les points de trace. */
 const RECORD_MESSAGE = 20
+
+/**
+ * Où un FIT dit son sport (#910) : le champ 5 du message « session » (18), le
+ * champ 0 du message « sport » (12). Numéros du profil FIT, relus dans celui
+ * de `fitdecode`.
+ */
+const CHAMP_DU_SPORT: Record<number, number> = { 18: 5, 12: 0 }
 
 /** Numéros de champ utiles dans un message « record ». */
 const FIELD_POSITION_LAT = 0
@@ -243,6 +253,7 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
   let pointsHorsLimites = 0
   const elevations: (number | null)[] = []
   let date: string | null = null
+  const sports = new Set<number>()
 
   let offset = headerSize
   while (offset < fin) {
@@ -263,7 +274,7 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
       offset += 5
       const fields: FieldDefinition[] = []
       for (let i = 0; i < fieldCount; i++) {
-        if (offset + 3 > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres)
+        if (offset + 3 > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports)
         fields.push({
           number: view.getUint8(offset),
           size: view.getUint8(offset + 1),
@@ -279,7 +290,7 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
         const devCount = view.getUint8(offset)
         offset += 1
         for (let i = 0; i < devCount; i++) {
-          if (offset + 3 > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres)
+          if (offset + 3 > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports)
           developerBytes += view.getUint8(offset + 1)
           offset += 3
         }
@@ -308,7 +319,11 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
     let precision: number | null = null
     let champOffset = offset
     for (const field of def.fields) {
-      if (champOffset + field.size > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres)
+      if (champOffset + field.size > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports)
+      if (CHAMP_DU_SPORT[def.globalNumber] === field.number) {
+        const sport = readNumber(view, champOffset, field.baseType, def.littleEndian)
+        if (sport !== null) sports.add(sport)
+      }
       if (def.globalNumber === RECORD_MESSAGE) {
         const taille = BASE_TYPE_SIZES[field.baseType & 0x1f] ?? field.size
         // Un champ peut contenir un tableau : on ne lit que la première
@@ -370,7 +385,7 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
     }
   }
 
-  return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres)
+  return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports)
 }
 
 function finish(
@@ -380,6 +395,7 @@ function finish(
   pointsHorsLimites: number,
   times: (number | null)[],
   precisionsMetres: (number | null)[],
+  sports: Set<number>,
 ): ParsedFit {
   // Troisième lecteur, même règle, même fonction nommée (issue #170,
   // CLAUDE.md §4). C'est celui qu'on oublie : il ne partage ni son format ni
@@ -398,5 +414,6 @@ function finish(
     // croire que la mesure existe et manque (#149).
     hdops: null,
     precisionsMetres,
+    sports: [...sports].map(nomDuSportFit),
   }
 }

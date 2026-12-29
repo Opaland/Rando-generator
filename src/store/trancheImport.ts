@@ -38,6 +38,7 @@ import { ajouterLesNeufs } from '../core/backup.ts'
 import { GpxError, deniveleParTroncons, trackFingerprint } from '../core/gpx.ts'
 import { FitError } from '../core/fit.ts'
 import { TcxError } from '../core/tcx.ts'
+import { autreSportDe } from '../core/sportDuFichier.ts'
 import { GeoJsonError } from '../core/geojson.ts'
 import { polylineLengthMeters } from '../core/sampling.ts'
 import { espacementTropGrand } from '../core/matching.ts'
@@ -79,8 +80,10 @@ function pause(): Promise<void> {
 export interface DoublonEnAttente {
   id: string
   filename: string
-  /** Nom du fichier dont l'empreinte coïncide. */
-  ressembleA: string
+  /** Nom du fichier dont l'empreinte coïncide, ou `null`. */
+  ressembleA: string | null
+  /** Le sport déclaré, quand il n'est pas à pied (#910). */
+  autreSport?: string
   track: Track
 }
 
@@ -187,7 +190,7 @@ export interface ActionsImport {
   removeTrack: (id: string) => Promise<void>
   removeCustomItinerary: (id: number) => Promise<void>
   clearImportErrors: () => void
-  importerDoublon: (id: string) => Promise<void>
+  importerDoublon: (...ids: string[]) => Promise<void>
   ignorerDoublon: (id: string) => void
   ignorerTousDoublons: () => void
 }
@@ -209,7 +212,11 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
       // rangé entrait une seconde fois au lieu d'être proposé en doublon.
       await deps.identifiantsPerso()
       const knownFingerprints = new Map(
-        deps.etat().tracks.map((t) => [trackFingerprint(t.points), t.filename]),
+        // Et ce qui attend déjà un avis : déposé deux fois, il s'ajouterait deux fois.
+        [...deps.etat().tracks, ...deps.etat().importDoublons.map((d) => d.track)].map((t) => [
+          trackFingerprint(t.points),
+          t.filename,
+        ]),
       )
       const doublons: DoublonEnAttente[] = []
       for (const [index, file] of liste.entries()) {
@@ -286,6 +293,13 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
             continue
           }
           knownFingerprints.set(fingerprint, file.name)
+          const autreSport = developpement.sportDit.has(file)
+            ? null
+            : autreSportDe(parsed.sports)
+          if (autreSport !== null) {
+            doublons.push({ id: track.id, filename: file.name, ressembleA: null, autreSport, track })
+            continue
+          }
           // La base est attendue si elle s'ouvre encore : pendant le
           // démarrage, un `db` figé à null aurait laissé la trace en mémoire
           // seulement.
@@ -450,27 +464,30 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
       deps.set({ importErrors: [], importAvis: [] })
     },
 
-    async importerDoublon(id) {
-      const doublon = deps.etat().importDoublons.find((d) => d.id === id)
-      if (!doublon) return
+    async importerDoublon(...ids) {
+      const choisis = deps.etat().importDoublons.filter((d) => ids.includes(d.id))
+      const ajoutes: Track[] = []
       // Écrire d'abord, retirer ensuite (#559) : retiré avant une écriture
       // refusée — appareil plein —, le doublon disparaissait de la liste
       // comme de la base, sans un mot. Il reste proposé, et on le dit.
       const db = await deps.baseOuverte()
-      try {
-        if (db) await db.saveTrack(doublon.track)
-      } catch {
-        deps.set((state) => ({
-          importErrors: [
-            ...state.importErrors,
-            `${doublon.filename} : le navigateur a refusé de l’enregistrer.`,
-          ],
-        }))
-        return
+      for (const { filename, track } of choisis) {
+        try {
+          if (db) await db.saveTrack(track)
+          ajoutes.push(track)
+        } catch {
+          deps.set((state) => ({
+            importErrors: [
+              ...state.importErrors,
+              `${filename} : le navigateur a refusé de l’enregistrer.`,
+            ],
+          }))
+        }
       }
+      if (ajoutes.length === 0) return
       deps.set((state) => ({
-        importDoublons: state.importDoublons.filter((d) => d.id !== id),
-        tracks: [...state.tracks, doublon.track],
+        importDoublons: state.importDoublons.filter((d) => !ajoutes.includes(d.track)),
+        tracks: [...state.tracks, ...ajoutes],
       }))
       await deps.recompute()
     },

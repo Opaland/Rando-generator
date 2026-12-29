@@ -30,6 +30,8 @@ export interface Summary {
   outings: number
   /** Première et dernière sortie datée (AAAA-MM-JJ), si elles existent. */
   period: { from: string; to: string } | null
+  /** La période choisie au tableau de bord, en mots ; absente : tout (#803). */
+  choisie?: string
   top: SummaryLine[]
   zoneLabel: string | null
   /**
@@ -59,6 +61,7 @@ interface SummaryInput {
   zoneLabel?: string | null
   /** Seuil « bouclé » retenu par l'utilisateur (défaut : celui du module). */
   completionPct?: number
+  choisie?: string
 }
 
 function isoDay(date: string | null): string | null {
@@ -96,6 +99,7 @@ export function buildSummary(input: SummaryInput): Summary {
     tracks,
     zoneLabel = null,
     completionPct = DEFAULT_COMPLETION_PCT,
+    choisie,
   } = input
   const nameById = new Map(
     itineraries.map((i) => [i.osmRelationId, displayName(i)]),
@@ -118,6 +122,7 @@ export function buildSummary(input: SummaryInput): Summary {
     totalMeters: global.totalMeters,
     outings: tracks.length,
     period: premier && dernier ? { from: premier, to: dernier } : null,
+    ...(choisie !== undefined && { choisie }),
     top,
     zoneLabel,
     sources: provenances(itineraries),

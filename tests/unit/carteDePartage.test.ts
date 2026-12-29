@@ -189,6 +189,11 @@ describe('la carte de partage dans les états qu’on ne lui donnait jamais', ()
     L'accord au singulier. Le dépôt porte déjà une cicatrice sur l'accord en
     français (#343), gardée exhaustivement ; celle-ci ne l'était pas.
   */
+  it('dit la période choisie, sans quoi son chiffre passerait pour le total (#803)', () => {
+    expect(textesEcrits(bilan({ choisie: 'en 2025' }))).toContain('Compté en 2025 seulement')
+    expect(textesEcrits(bilan()).join(' ')).not.toContain('Compté')
+  })
+
   it('écrit « 1 sortie » au singulier, et « 3 sorties » au pluriel', () => {
     expect(textesEcrits(bilan({ outings: 1 }))).toContain('1 sortie · 2025')
     expect(textesEcrits(bilan({ outings: 3 }))).toContain('3 sorties · 2025')

@@ -215,9 +215,12 @@ const PLAFONDS: Record<string, number> = {
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
   'sauvegardeDeposee.ts': 75,
-  // Relevé de 480 à 495 le 29/12 (#963) : un itinéraire importé reste à
-  // l'écran quand la place manque, et l'import attend les identifiants.
-  'trancheImport.ts': 495,
+  // Relevé de 480 à 515 le 29/12 : un itinéraire importé reste à l'écran
+  // quand la place manque (#963) ; un fichier d'un autre sport rejoint les
+  // doublons, et plusieurs s'ajoutent d'un geste avec un seul recalcul (#910).
+  'trancheImport.ts': 515,
+  // Neuf le 29/12 (#803) : le bilan d'une période, à côté de la progression.
+  'bilanDePeriode.ts': 125,
   'baseProtegee.ts': 45,
   // Relevé de 340 à 360 le 29/12 (#1012) : les traces que le disque a refusées se
   // retiennent ici, entre deux tâches de la file ; ce qu'on en dit vit à côté.
@@ -231,7 +234,9 @@ const PLAFONDS: Record<string, number> = {
   // 224 le 28/12 : un gzip se reconnaît avant le test ZIP (#985).
   // Relevé de 224 à 230 le 29/12 (#1038) : l'analyse part d'un contenu déjà lu,
   // pour ne plus lire trois fois le même fichier.
-  'lecture.ts': 230,
+  // Relevé à 240 le même jour (#910) : les fichiers dont le tableau de Strava a
+  // déjà dit le sport.
+  'lecture.ts': 240,
   'veilleGeo.ts': 130,
   // La clé d'API Anthropic de chacun (#673) : 74 lignes le 11/11, dont la
   // moitié dit où elle est gardée et pourquoi. Une clé, deux gestes.

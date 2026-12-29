@@ -1,5 +1,13 @@
 import { useEffect, useRef } from 'react'
 import type { SectionAPropos } from '../core/sommaireAPropos.ts'
+import {
+  CONFIRM_FACTOR,
+  CONFIRM_RATIO,
+  MAX_WALK_SPEED_MPS,
+  MIN_RUN_SAMPLES,
+} from '../core/matching.ts'
+import { DEFAULT_TOLERANCE_METERS, STEP_METERS } from '../core/types.ts'
+import { NETWORK_EXPLANATIONS } from '../lib/networkDisplay.ts'
 import { useAPropos } from '../store/aPropos.ts'
 import { SectionDAPropos } from './SectionDAPropos.tsx'
 import styles from './About.module.css'
@@ -25,6 +33,11 @@ function amener(dialog: HTMLDialogElement, section: SectionAPropos) {
 
 /** Entre l'en-tête et le titre amené, en pixels : le liseré de focus y tient. */
 const MARGE_DU_TITRE = 8
+
+/** Le seuil du calcul, tel qu'il se lit : « 28,5 ». */
+const VITESSE_MAX = (MAX_WALK_SPEED_MPS * 3.6).toLocaleString('fr-FR', {
+  maximumFractionDigits: 1,
+})
 
 /** Page À propos : licences, marques, engagement privacy. */
 export function About() {
@@ -133,20 +146,15 @@ export function About() {
           </p>
           <ul>
             <li>
-              <strong>GR — Grande Randonnée</strong> (balisage blanc et
-              rouge)&nbsp;: les grands itinéraires, souvent sur plusieurs jours,
-              parfois plusieurs semaines. Le GR 7 traverse la France des Vosges
-              aux Pyrénées.
+              <strong>GR</strong> — {NETWORK_EXPLANATIONS.GR} Le GR 7
+              traverse la France des Vosges aux Pyrénées.
             </li>
             <li>
-              <strong>GR de Pays</strong> (jaune et rouge)&nbsp;: une boucle
-              régionale de quelques jours, qui fait le tour d’un massif ou d’un
-              pays.
+              <strong>GRP</strong> — {NETWORK_EXPLANATIONS.GRP}
             </li>
             <li>
-              <strong>PR — Promenade et Randonnée</strong> (jaune)&nbsp;: un
-              circuit local, en général de deux à six heures. C’est la balade du
-              dimanche.
+              <strong>PR</strong> — {NETWORK_EXPLANATIONS.PR} C’est la balade
+              du dimanche.
             </li>
           </ul>
           <p>
@@ -220,19 +228,20 @@ export function About() {
 
         <SectionDAPropos cle="calcul">
           <p>
-            Chaque itinéraire est échantillonné tous les 100 mètres ; un point
+            Chaque itinéraire est échantillonné tous les {STEP_METERS} mètres ; un point
             est « parcouru » si l’une de vos sorties passe à moins de la
-            tolérance choisie (50 m par défaut). Chaque point vaut sa part de la
+            tolérance choisie ({DEFAULT_TOLERANCE_METERS} m par défaut). Chaque point vaut sa part de la
             longueur du chemin&nbsp;: la progression est le rapport des
             kilomètres parcourus sur l’ensemble.
           </p>
           <p>
             Trois règles évitent de compter ce qui n’a pas été marché&nbsp;: un
-            passage ne compte qu’à partir de trois points consécutifs, environ
-            300&nbsp;m — couper un sentier n’est pas le parcourir&nbsp;; au moins
-            un quart de ces points doit être frôlé, à moins de 40&nbsp;% de la
+            passage ne compte qu’à partir de {MIN_RUN_SAMPLES} points consécutifs,
+            environ {MIN_RUN_SAMPLES * STEP_METERS}&nbsp;m — couper un sentier n’est
+            pas le parcourir&nbsp;; au moins {CONFIRM_RATIO * 100}&nbsp;% de ces
+            points doivent être frôlés, à moins de {CONFIRM_FACTOR * 100}&nbsp;% de la
             tolérance — longer un sentier à distance ne suffit pas&nbsp;; et ce
-            qui est parcouru à plus de 28,5&nbsp;km/h, en voiture par exemple,
+            qui est parcouru à plus de {VITESSE_MAX}&nbsp;km/h, en voiture par exemple,
             ne compte pas.
           </p>
         </SectionDAPropos>

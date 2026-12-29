@@ -21,6 +21,7 @@ import {
 } from '../core/network.ts'
 import { decrireBalisage } from '../core/balisage.ts'
 import { BaliseReseau } from './BaliseReseau.tsx'
+import { largeurDeLItineraire, phraseDeLargeur } from '../core/largeur.ts'
 import { partsDeRevetement } from '../core/revetement.ts'
 import { lienSortant } from '../core/lienSortant.ts'
 import { ecartAuParcours, phraseDEcart } from '../core/ecartAuParcours.ts'
@@ -441,6 +442,9 @@ export function ItineraryDetail() {
                   </li>
                 ))}
               </ul>
+              <p className={styles.hint} data-testid="detail-largeur">
+                {phraseDeLargeur(largeurDeLItineraire(itin))}
+              </p>
               <p className={styles.hint}>
                 Calculé sur la longueur, d’après ce qu’OpenStreetMap renseigne
                 chemin par chemin. « Non renseigné » ne veut pas dire

@@ -64,7 +64,9 @@ const PLAFONDS: Record<string, number> = {
   'IconeAvis.tsx': 70,
   'AvisDInterruption.tsx': 65,
   'AvisDisquePlein.tsx': 35,
-  'TrackManager.tsx': 580,
+  // Redescendu de 580 le 29/12 : les fichiers mis de côté sont sortis (#910).
+  'TrackManager.tsx': 530,
+  'FichiersDeCote.tsx': 70,
   'ElevationChart.tsx': 495,
   // 407 le 09/12 : les commandes du choix de zone se désactivent pendant un
   // chargement et perdaient le focus (#752). La garde se pose une fois, en
@@ -89,8 +91,9 @@ const PLAFONDS: Record<string, number> = {
   // (#673) s'y ajoute.
   // 235 le 29/12 (#768) : amener une section sous l'en-tête, seize lignes qui
   // tiennent au dialogue. Le sommaire et la section ont leur composant.
-  // 245 le 29/12 : ce que vaut un tronçon marqué fermé (#1102), onze lignes de texte.
-  'About.tsx': 245,
+  // 260 le 29/12 : ce que vaut un tronçon marqué fermé (#1102), onze lignes de
+  // texte, et les chiffres du calcul importés plutôt que recopiés (#766).
+  'About.tsx': 260,
   'SectionDAPropos.tsx': 40,
   'SommaireAPropos.tsx': 35,
   'LienAide.tsx': 50,
@@ -115,13 +118,18 @@ const PLAFONDS: Record<string, number> = {
   'ReseauxDepartementaux.tsx': 100,
   'ActionDuBilan.tsx': 50,
   'AlerteDeSortie.tsx': 50,
-  'ChiffresDuBilan.tsx': 70,
+  // 72 le 29/12 (#803) : la période dans la portée du pourcentage.
+  'ChiffresDuBilan.tsx': 75,
   // 40 lignes : une annonce et son bouton (#1089).
   'AnnonceDuCalcul.tsx': 50,
   'BilanDImport.tsx': 50,
   'RetoursDImport.tsx': 60,
   'VenirDeStrava.tsx': 55,
   'Dashboard.tsx': 295,
+  // Neufs le 29/12 (#803) : le choix de la période, et le palmarès sorti du
+  // tableau de bord, qui touchait son plafond.
+  'PeriodeDuBilan.tsx': 90,
+  'PalmaresDuBilan.tsx': 100,
   // 36 lignes : la ligne « Réseau du Département » du tableau de bord
   // (#909), sortie de Dashboard.tsx qui touchait son plafond. La place d'une
   // réserve par département (#857), pas d'un second bloc.

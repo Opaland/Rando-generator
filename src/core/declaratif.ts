@@ -190,7 +190,14 @@ export function etatDuBilan(compte: {
 export function libelleSousLeChiffre(
   etat: EtatBilan,
   global: { doneMeters: number; totalMeters: number },
+  /** « en 2026 » (#803) : « restants » n'aurait pas de sens sur une période. */
+  periode?: string,
 ): string {
+  if (periode !== undefined) {
+    return etat === 'mesure'
+      ? `${formatKm(global.doneMeters)} parcourus ${periode}, sur ${formatKm(global.totalMeters)}`
+      : `Aucune sortie enregistrée ${periode}.`
+  }
   if (etat === 'vide') {
     return `Aucune sortie importée pour l’instant — ${formatKm(
       global.totalMeters,
