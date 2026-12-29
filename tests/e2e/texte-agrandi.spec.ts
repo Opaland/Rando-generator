@@ -78,7 +78,7 @@ test.describe('à 320 px, texte à sa taille', () => {
     await ouvrir(page, 100)
     await expect
       .poll(async () => (await libelles(page)).map((o) => `${o.mot}:${String(o.lignes)}`))
-      .toEqual(['Carte:1', 'Sorties:1', 'Progrès:1', 'Réglages:1'])
+      .toEqual(['Carte:1', 'Sorties:1', 'Progression:1', 'Réglages:1'])
   })
 })
 
@@ -112,6 +112,28 @@ test.describe('la barre à taille ordinaire et en gros texte', () => {
     await expect.poll(() => disposition(page)).toEqual({ rangees: 2, icones: 0 })
   })
 })
+
+/*
+  #746 : en gros texte, « Progression » devenait « Progrès » — un autre mot,
+  pour quelqu'un qui apprend les mots. Le même texte se peint dans les deux
+  modes, entier.
+*/
+for (const [largeur, hauteur] of [[320, 640], [360, 740], [390, 844], [430, 932], [1280, 800]] as const) {
+  test.describe(`les mots des onglets à ${String(largeur)} px`, () => {
+    test.use({ viewport: { width: largeur, height: hauteur }, hasTouch: largeur < 800 })
+
+    test('ne changent pas avec le gros texte', async ({ page }) => {
+      await mockExternalNetwork(page)
+      await page.goto('/')
+      await fermerLeGuide(page)
+      const mots = async () => (await libelles(page)).map((o) => `${o.mot}:${String(o.lignes)}`)
+      const attendus = ['Carte:1', 'Sorties:1', 'Progression:1', 'Réglages:1']
+      await expect.poll(mots).toEqual(attendus)
+      await activerLeGrosTexte(page, largeur < 800)
+      await expect.poll(mots).toEqual(attendus)
+    })
+  })
+}
 
 test.describe('à 1 280 px, texte à 200 %', () => {
   test.use({ viewport: { width: 1280, height: 800 } })

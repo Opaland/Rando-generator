@@ -237,6 +237,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
         // des trois — « vos pourcentages sont surestimés » — était tu
         // pendant tout ce temps.
         const message = messageDeZone({
+          zoneKey,
           itineraires: cached.itineraries.length,
           partielle: cached.partielle,
           perdues: cached.perdues,
@@ -307,6 +308,7 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
         await deps.persistLastZone(zoneKey)
         deps.setItineraries(zoneKey, zoneLabel, itineraries, now)
         const message = messageDeZone({
+          zoneKey,
           itineraires: itineraries.length,
           partielle,
           perdues,

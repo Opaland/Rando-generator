@@ -38,6 +38,7 @@ export async function restaurerLaDerniereZone(
   )
   ports.poserMessage(
     messageDeRestauration({
+      zoneKey,
       itineraires: cached.itineraries.length,
       partielle: cached.partielle,
       perdues: cached.perdues,

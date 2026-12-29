@@ -49,7 +49,10 @@ async function pauseRendu(): Promise<void> {
  * lisible, et un fichier renommé en .fit ne trompe personne.
  */
 export async function parseTraceFile(file: File): Promise<ParsedGpx> {
-  const buffer = await file.arrayBuffer()
+  return analyserTrace(await file.arrayBuffer())
+}
+
+function analyserTrace(buffer: ArrayBuffer): ParsedGpx {
   if (looksLikeFit(buffer)) {
     const fit = parseFit(buffer)
     return {
@@ -192,8 +195,10 @@ export async function lireItineraires(depose: File): Promise<{
    */
   source: SourceItineraire | null
 }> {
-  const file = await sansGzip(depose, await depose.arrayBuffer())
-  const buffer = await file.arrayBuffer()
+  // Une seule lecture : trois tenaient en mémoire un fichier lourd (#1038).
+  const recu = await depose.arrayBuffer()
+  const file = await sansGzip(depose, recu)
+  const buffer = file === depose ? recu : await file.arrayBuffer()
   if (!looksLikeFit(buffer)) {
     const texte = new TextDecoder().decode(buffer)
     if (looksLikeGeoJson(texte)) {
@@ -210,7 +215,7 @@ export async function lireItineraires(depose: File): Promise<{
       }
     }
   }
-  const trace = await parseTraceFile(file)
+  const trace = analyserTrace(buffer)
   // La source que le fichier déclare, s'il en déclare une (#557). Ce
   // `null` était justifié par « un tracé qu'on a dessiné ou relevé
   // soi-même : rien à attribuer » — sur l'écran qui propose d'y déposer un

@@ -108,8 +108,8 @@ export function margeBasseCadrable(cadre: Rect, bord: number, recouvre: number):
 /** Au-delà, une légende barre la carte ; en deçà, elle en occupe un coin. */
 const PART_LARGEUR_DU_HAUT = 0.5
 
-/** L'air laissé entre la légende et ce qu'on cadre dessous, en pixels. */
-const JEU_SOUS_LA_LEGENDE = 12
+/** L'air laissé entre ce qu'on cadre et la légende, ou les commandes de droite. */
+const JEU = 12
 
 /**
  * Ce que la légende couvre du haut de la carte, en pixels, ou zéro.
@@ -139,8 +139,31 @@ export function margeHauteCadrable(
   haut: number,
   bas: number,
 ): number {
-  const voulue = Math.max(bord, haut === 0 ? 0 : haut + JEU_SOUS_LA_LEGENDE)
+  const voulue = Math.max(bord, haut === 0 ? 0 : haut + JEU)
   const sansElle = cadre.bottom - cadre.top - 2 * bord - bas
   const avecElle = sansElle - (voulue - bord)
   return avecElle > 0 && avecElle >= sansElle / 2 ? voulue : bord
+}
+
+/**
+ * La marge droite d'un cadrage au téléphone : avant le zoom, « Démarrer » et
+ * « Ma position », ou le bord commun (#1077).
+ *
+ * Seule compte une commande peinte dans la moitié droite : « Ma position »
+ * passe à gauche quand une fiche s'ouvre. Et seulement si elle est étroite :
+ * à l'accueil, « Démarrer » porte son mot, et lui réserver toute la hauteur
+ * coûterait un tiers de la carte pour une bande de 44 px. Au-delà du quart de
+ * ce qui restait à cadrer, elle déborde — tranché au jugement (§2).
+ */
+export function margeDroiteCadrable(
+  cadre: Rect,
+  bord: number,
+  commandes: readonly (Rect | null | undefined)[],
+): number {
+  const milieu = cadre.left + cadre.width / 2
+  const auPlus = bord + (cadre.width - 2 * bord) / 4
+  const voulues = commandes.map((c) =>
+    c && c.right > c.left && c.left > milieu ? cadre.right - c.left + JEU : 0,
+  )
+  return Math.max(bord, ...voulues.filter((v) => v <= auPlus))
 }

@@ -120,6 +120,19 @@ describe('ce qu’une zone a de travers', () => {
     )
   })
 
+  // #745 : « Actualiser » refaisait la même recherche vide.
+  it('propose la zone du territoire à une ville de Nouvelle-Calédonie', () => {
+    const vide = (zoneKey: string) => messageDeZone({ itineraires: 0, zoneKey }) ?? ''
+    for (const cle of ['autour:166.4500,-22.2700,25000', 'autour:167.2400,-20.9200,25000']) {
+      expect(vide(cle)).toContain('« Nouvelle-Calédonie »')
+      expect(vide(cle)).not.toContain('Actualiser')
+    }
+    // Lyon, Saint-Denis de La Réunion, et la zone du territoire elle-même.
+    for (const cle of ['autour:4.8350,45.7500', 'autour:55.4500,-20.8800,25000', 'nouvelle-caledonie']) {
+      expect(vide(cle)).toContain('Actualiser')
+    }
+  })
+
   /*
     Une zone tronquée est le plus coûteux des trois : rien ne la distingue
     d'une zone entière à l'écran, et le pourcentage calculé dessus est

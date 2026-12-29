@@ -244,8 +244,9 @@ function enGzip(octets: Uint8Array): boolean {
 }
 
 /**
- * Le contenu d'un `.gz` déposé seul (#976) : le même décompresseur et le même
- * plafond que pour un `.gpx.gz` rangé dans une archive.
+ * Le contenu d'un `.gz` déposé seul (#976) : le même décompresseur que pour un
+ * `.gpx.gz` rangé dans une archive. L'appelant peut relever le plafond
+ * (`store/gzipSeul.ts`, #1065).
  */
 export async function ouvrirUnGzip(
   buffer: ArrayBuffer,

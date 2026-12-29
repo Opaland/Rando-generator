@@ -774,6 +774,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       for (const trace of aEcrire) {
         try {
           await db.saveTrack(trace)
+          sortie.traceRattrapee(trace.id)
         } catch {
           // Quota dépassé : la trace reste en mémoire pour cette session.
         }

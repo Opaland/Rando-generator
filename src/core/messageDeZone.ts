@@ -1,3 +1,5 @@
+import { zoneDuTerritoire } from './territoire.ts'
+
 /**
  * Ce qu'une zone a de travers, dit en une phrase (issue #404).
  *
@@ -37,6 +39,8 @@ interface FaitsDeZone {
   partielle?: boolean | undefined
   /** Combien d'itinéraires découpés n'ont rendu aucun tronçon. */
   perdues?: number | undefined
+  /** La clé de la zone : une ville hors métropole a une zone à proposer. */
+  zoneKey?: string | undefined
 }
 
 /**
@@ -48,6 +52,11 @@ interface FaitsDeZone {
  */
 export function messageDeZone(faits: FaitsDeZone): string | null {
   if (faits.itineraires === 0) {
+    // « Actualiser » referait la même recherche vide (#745).
+    const territoire = zoneDuTerritoire(faits.zoneKey)
+    if (territoire !== null) {
+      return `Aucun itinéraire balisé trouvé autour de cette ville sur OpenStreetMap. Choisissez « ${territoire} » dans la liste des zones : elle couvre tout le territoire.`
+    }
     return 'Aucun itinéraire balisé trouvé dans cette zone sur OpenStreetMap. Réessayez avec « Actualiser les tracés », ou choisissez une autre zone.'
   }
   if (faits.partielle === true) {
