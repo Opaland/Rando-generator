@@ -51,7 +51,7 @@ test('aucune cible tactile sous 24 px sur un écran de téléphone', async ({
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
   await ouvrirOnglet(page, 'progression')
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   // Tout déplier : les filtres et le bilan de sortie comptent aussi.
   await page.getByTestId('discovery-filters').locator('summary').click()
   await ouvrirOnglet(page, 'sorties')
@@ -210,7 +210,7 @@ test('rien ne descend sous 13 px sur un écran de téléphone', async ({
     buffer: Buffer.from(buildGpx(15), 'utf-8'),
   })
   await ouvrirOnglet(page, 'progression')
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
 
   // Les quatre onglets, pour la même raison que l'audit des cibles.
   const textes: {

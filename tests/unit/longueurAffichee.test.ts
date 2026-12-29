@@ -21,12 +21,12 @@ function mesurer(itin: ReturnType<typeof makeItinerary>) {
 }
 
 describe('longueursDeLItineraire', () => {
-  it('rend la longueur exacte, pas les échantillons', () => {
+  it('rend la longueur exacte, et le calcul dit la même (#971)', () => {
     const itin = makeItinerary(1, [
       { osmWayId: 1, coords: straightLine(4.5, 45.4, 1_250, 50) },
     ])
     const resultat = mesurer(itin)
-    expect(resultat?.totalMeters).not.toBeCloseTo(itin.totalMeters, 0)
+    expect(resultat?.totalMeters).toBeCloseTo(itin.totalMeters, 6)
     expect(longueursDeLItineraire(itin, resultat).total).toBeCloseTo(
       itin.totalMeters,
       6,

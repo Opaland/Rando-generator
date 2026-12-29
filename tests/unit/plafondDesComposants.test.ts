@@ -20,7 +20,7 @@ import { describe, it, expect } from 'vitest'
  * carte, pas des composants React, et ils n'ont pas la même forme.
  */
 
-const fichiers: Record<string, string> = import.meta.glob<string>(
+const fichiers = import.meta.glob<string>(
   '../../src/components/*.tsx',
   { query: '?raw', import: 'default', eager: true },
 )
@@ -108,7 +108,7 @@ const PLAFONDS: Record<string, number> = {
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
   'CustomItineraries.tsx': 200,
-  'BoutonEmporter.tsx': 180,
+  'BoutonEmporter.tsx': 205,
   'MapView.tsx': 175,
   'Settings.tsx': 175,
   // Claude, la clé de chacun (#673) : un formulaire et deux états. 75 lignes

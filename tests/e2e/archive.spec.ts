@@ -59,7 +59,7 @@ test('une archive d’export s’ouvre sur l’appareil et livre ses traces', as
   await expect(page.getByTestId('tracks-list')).toContainText('1001.gpx')
   await expect(page.getByTestId('tracks-list')).toContainText('1002.gpx')
   // Ensemble, elles couvrent le GR 7 comme le ferait un seul fichier.
-  await expect(page.getByTestId('global-pct')).toHaveText('54,5 %')
+  await expect(page.getByTestId('global-pct')).toHaveText('55,3 %')
   // Le CSV et la photo ne sont pas des erreurs : ils ne nous concernent pas.
   await expect(page.getByTestId('gpx-errors')).toHaveCount(0)
 })

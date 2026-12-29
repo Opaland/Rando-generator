@@ -6,15 +6,14 @@ import { NETWORK_COLOR_VARS } from '../../src/lib/networkDisplay.ts'
  *
  * Un même jeton, `--rouge-balisage`, disait « agir », « choisi » et « GR ».
  * Vingt-cinq déclarations ont pris un nom de rôle (`--action`,
- * `--selection`, `--erreur-bord`) ; aucune n'a changé de couleur, les rôles
- * valent encore le rouge. Ce que ce fichier garde, c'est que la confusion ne
+ * `--selection`, `--erreur-bord`) ; l'action et la sélection sont
+ * passées à l'encre (#965). Ce que ce fichier garde, c'est que la confusion ne
  * revienne pas : une règle écrite demain d'après sa voisine reprendrait le
  * jeton de balisage **en silence**, puisque les valeurs coïncident.
  *
  * Ce qui a encore droit au rouge du balisage est nommé ci-dessous, règle par
- * règle, avec la raison. La liste n'est pas un état voulu partout : les
- * lignes marquées « à décider » attendent un rôle (filets d'avis : #728).
- * En retirer une est un progrès ; en ajouter une demande une raison.
+ * règle, avec la raison. Il n'y reste que le balisage et le focus : en
+ * ajouter une demande une raison.
  */
 const FEUILLES: Record<string, string> = import.meta.glob(
   '../../src/**/*.css',
@@ -33,18 +32,6 @@ const ADMIS: Record<string, string> = {
   'index.css | :root': 'les définitions : --couleur-focus et les rôles',
   'index.css | .maplibregl-map .maplibregl-ctrl-group button:focus:focus-visible':
     'le focus des commandes de carte',
-  // À décider : ces emplois n'ont pas encore de rôle nommé.
-  'ElevationChart.module.css | .chart:focus-visible': 'à décider : un focus hors jeton',
-  'ElevationChart.module.css | .cursor line': 'à décider : le repère du profil',
-  'ElevationChart.module.css | .cursor circle': 'à décider : le repère du profil',
-  'History.module.css | .bar': 'à décider : les barres de l’historique',
-  'BarreOnglets.module.css | .temoin': 'à décider : le témoin d’enregistrement',
-  'BarreOnglets.module.css | .temoinPause': 'à décider : le témoin d’enregistrement',
-  'Dashboard.module.css | .celebration': 'à décider : un filet d’avis (#728)',
-  'TrackManager.module.css | .outing': 'à décider : un filet d’avis (#728)',
-  'Dashboard.module.css | .busy': 'à décider : un état écrit en rouge',
-  'ItineraryList.module.css | .done': 'à décider : un état écrit en rouge',
-  'ZonePicker.module.css | .lieuError': 'à décider : une erreur écrite en rouge',
 }
 
 /** Chaque règle qui emploie le rouge du balisage : « feuille | sélecteur ». */
@@ -71,7 +58,7 @@ describe('le rouge du balisage ne porte plus de rôle d’interface (#732)', () 
   const emplois = emploisDuRouge()
 
   it('la sonde lit bien les feuilles', () => {
-    expect(emplois.length).toBeGreaterThan(10)
+    expect(emplois.length).toBeGreaterThan(5)
   })
 
   it('aucune règle hors de la liste ne se peint au rouge du balisage', () => {

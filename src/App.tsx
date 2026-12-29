@@ -735,7 +735,7 @@ function App() {
           {rappelGuideVisible(donnees, guideFerme) && (
             <button
               type="button"
-              className={styles.rappelGuide}
+              className={`btn-carte ${styles.rappelGuide}`}
               data-testid="onboarding-rouvrir"
               onClick={() => {
                 // Le rappel part, le guide revient : le focus va à son « × » (#752).

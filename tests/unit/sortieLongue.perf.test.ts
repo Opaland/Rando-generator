@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { describe, it, expect } from 'vitest'
-import { openSentiersDb, type SentiersDb } from '../../src/db/database.ts'
+import { openSentiersDb } from '../../src/db/database.ts'
 import { entete, pointsAEcrire } from '../../src/core/reprise.ts'
 import {
   ajouterPoint,
@@ -95,7 +95,7 @@ describe('une sortie de quatre heures', () => {
    * mille. En quadratique il en faudrait deux millions.
    */
   it('n’écrit chaque point qu’une fois sur toute la sortie', async () => {
-    const base: SentiersDb = await openSentiersDb('sentiers-perf-sortie')
+    const base = await openSentiersDb('sentiers-perf-sortie')
     const e = sortieDe(2_000)
 
     // Le même geste que le store : un compteur en mémoire, avancé après

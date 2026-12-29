@@ -1,5 +1,5 @@
 import type { Feature, FeatureCollection, LineString } from 'geojson'
-import { polylineLengthMeters, slicePolyline } from './sampling.ts'
+import { partFaite, polylineLengthMeters, slicePolyline } from './sampling.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 
 /**
@@ -193,6 +193,6 @@ export function lireLeReseauParcouru(
       }
     })
   }
-  lu.pct = lu.totalMeters === 0 ? 0 : (lu.doneMeters / lu.totalMeters) * 100
+  lu.pct = partFaite(lu.doneMeters, lu.totalMeters)
   return lu
 }

@@ -32,6 +32,10 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Claude peut conclure par un outil, dont l’appel est sa réponse.
 
+#### Bugs corrigés
+
+- Les pourcentages et les kilomètres parcourus pèsent chaque chemin à sa longueur : ils bougent tous une fois, surtout sur les boucles de moins de 5 km, et un itinéraire peut gagner ou perdre son « bouclé » (#971).
+
 ### Applicatif
 
 #### Nouveautés — features
@@ -42,13 +46,21 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 #### Bugs corrigés
 
+- Carte : au téléphone, ce qu'on ouvre se cadre sous la légende, et non derrière (#1033).
+- Sauvegarde : déposée parmi ses sorties, elle est restaurée au lieu d’être refusée (#1004).
+- Hors ligne : un « Emporter » incomplet se relance et ne redemande que ce qui manque ; un appareil plein est annoncé (#1008).
+- Exemple : au téléphone, le bandeau « Démonstration » ne cache plus le chiffre principal (#1025).
+- Mes sorties : à un seul mois, plus de barre pleine largeur qui ne compare rien (#1022).
+- Carte : « Ma position » et « Guide de démarrage » ont le même dessin (#729).
+- Couleurs : le rouge ne désigne plus que le balisage et les dangers ; le témoin d’enregistrement se lit en thème sombre (#732).
 - Mise à jour : l’application installée cherche une nouvelle version quand on la reprend.
 
 #### Nouveautés — technical enablers
 
 - Les notes de version sont lisibles : classées par type, le moteur à part (#1066).
-- Deux skills : audit de la PWA et ajout d’un outil Claude ; le contrôle réel éprouve aussi le guide.
 - Outillage de construction mis à jour : Vite 8.4.6 (#1068).
+- Dépendances de développement mises à jour contre des alertes de sécurité, dont ESLint 10.17.
+- Deux skills : audit de la PWA et ajout d’un outil Claude ; le contrôle réel éprouve aussi le guide.
 
 ## 1.0.0 — 28/12
 

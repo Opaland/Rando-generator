@@ -34,7 +34,7 @@ import { describe, it, expect } from 'vitest'
  * test rend impossible.
  */
 
-const fichiers: Record<string, string> = import.meta.glob<string>(
+const fichiers = import.meta.glob<string>(
   '../../src/store/*.ts',
   { query: '?raw', import: 'default', eager: true },
 )
@@ -79,7 +79,8 @@ const PLAFONDS: Record<string, number> = {
     composition elle-même, elle ne peut pas vivre ailleurs.
   */
   // +1 le 27/12 (#774) : `zoneDemandee`, l'état que la carte lit.
-  'appStore.ts': 1_111,
+  // +2 le 28/12 (#1004) : l'import et le branchement de `restaurerEtDire`.
+  'appStore.ts': 1_113,
   /*
     Descendu de 540 à 530 le 01/09, quand la recherche de lieu est sortie
     (#454) : 510 lignes après. Un plafond qu'on ne redescend pas après un
@@ -190,6 +191,7 @@ const PLAFONDS: Record<string, number> = {
   'reseauxVisibles.ts': 100,
   'trancheAffichage.ts': 130,
   'reglagesPersistants.ts': 130,
+  'sauvegardeDeposee.ts': 75,
   'trancheImport.ts': 480,
   'baseProtegee.ts': 45,
   'enregistrementSlice.ts': 340,
