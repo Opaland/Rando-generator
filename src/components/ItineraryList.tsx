@@ -407,7 +407,7 @@ export function ItineraryList() {
         <input
           type="search"
           className={styles.search}
-          placeholder="Filtrer par nom ou ref…"
+          placeholder="Filtrer par nom ou numéro…"
           aria-label="Filtrer les itinéraires par texte"
           data-testid="list-filter"
           value={query}

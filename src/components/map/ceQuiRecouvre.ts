@@ -1,5 +1,6 @@
 import type { EaseToOptions, LngLat, Map as MaplibreMap } from 'maplibre-gl'
 import {
+  margeBasseCadrable,
   margeBasseRecouverte,
   margeHauteCadrable,
   margeHautePanneau,
@@ -45,9 +46,14 @@ export function margeDuHaut(map: MaplibreMap, bas: number): number {
  * De combien le milieu de ce qu'on voit est décalé de celui de la carte, vers
  * le bas. Le même milieu que celui des cadrages : sinon chaque « + »
  * éloignerait ce qu'on vient de cadrer.
+ *
+ * La même limite qu'eux, aussi : une fiche qui couvre la carte de haut en bas
+ * ne laisse rien à viser au-dessus d'elle. Sur une tablette en gros texte,
+ * « + » visait le bord haut de la carte (#1038).
  */
 function decalageDuMilieu(map: MaplibreMap): number {
-  const bas = recouvrementDuBas(map)
+  const cadre = map.getContainer().getBoundingClientRect()
+  const bas = margeBasseCadrable(cadre, BORD_DE_CADRAGE, recouvrementDuBas(map))
   return (margeDuHaut(map, bas) - BORD_DE_CADRAGE - bas) / 2
 }
 

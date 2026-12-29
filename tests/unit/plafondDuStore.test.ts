@@ -206,7 +206,9 @@ const PLAFONDS: Record<string, number> = {
   'trancheTrace.ts': 360,
   'trancheFiche.ts': 260,
   // 224 le 28/12 : un gzip se reconnaît avant le test ZIP (#985).
-  'lecture.ts': 224,
+  // Relevé de 224 à 230 le 29/12 (#1038) : l'analyse part d'un contenu déjà lu,
+  // pour ne plus lire trois fois le même fichier.
+  'lecture.ts': 230,
   'veilleGeo.ts': 130,
   // La clé d'API Anthropic de chacun (#673) : 74 lignes le 11/11, dont la
   // moitié dit où elle est gardée et pourquoi. Une clé, deux gestes.

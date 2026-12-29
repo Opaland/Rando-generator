@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { developperArchives } from '../../src/store/lecture.ts'
+import { developperArchives, lireItineraires } from '../../src/store/lecture.ts'
 import { sansGzip } from '../../src/store/gzipSeul.ts'
 import { gzip } from '../fixtures/zip.ts'
 
@@ -36,5 +36,24 @@ it('un fichier déposé n’est lu qu’une fois avant d’être analysé', asyn
     },
   })
   await developperArchives([fichier], () => undefined)
+  expect(lectures).toBe(1)
+})
+
+/** #1038 : trois lectures d'un fichier lourd, là où une suffit. */
+it('un fichier de « Mes itinéraires » n’est lu qu’une fois', async () => {
+  let lectures = 0
+  const geojson = JSON.stringify({
+    type: 'Feature',
+    properties: { nom: 'Boucle' },
+    geometry: { type: 'LineString', coordinates: [[4, 45], [4.1, 45.1]] },
+  })
+  const fichier = new File([geojson], 'x.geojson')
+  Object.defineProperty(fichier, 'arrayBuffer', {
+    value: () => {
+      lectures++
+      return Promise.resolve(new TextEncoder().encode(geojson).buffer)
+    },
+  })
+  expect((await lireItineraires(fichier)).trails).toHaveLength(1)
   expect(lectures).toBe(1)
 })
