@@ -122,3 +122,63 @@ describe('le réseau du Département, compté (#909)', () => {
     expect(compter(reseau(SUIVIE), []).pct).toBe(0)
   })
 })
+
+/*
+  #1056 : deux itinéraires du Département partagent souvent une **portion**,
+  pas la ligne entière (32 % du linéaire compté dans les Côtes-d'Armor). Elle
+  se compte une fois, sur l'identité exacte des segments : aucun seuil.
+*/
+describe('une portion partagée par deux itinéraires (#1056)', () => {
+  const A: LonLat = [4.5, LAT]
+  const B: LonLat = [4.51, LAT]
+  const C: LonLat = [4.52, LAT]
+  const D: LonLat = [4.53, LAT]
+  const unTiers = (lu: { totalMeters: number }) => lu.totalMeters / 3
+
+  it('entre une seule fois dans le total et dans le parcouru', () => {
+    const lu = compter(reseau([A, B, C], [B, C, D]), marche(4.5, 4.53))
+    const seule = compter(reseau([A, B, C, D]), marche(4.5, 4.53))
+    expect(lu.totalMeters).toBeCloseTo(seule.totalMeters, 3)
+    expect(lu.doneMeters).toBeCloseTo(lu.totalMeters, 3)
+  })
+
+  it('ne vaut pas deux quand on ne marche qu’elle', () => {
+    const lu = compter(reseau([A, B, C], [B, C, D]), marche(4.51, 4.52))
+    expect(lu.doneMeters).toBeGreaterThan(unTiers(lu) * 0.9)
+    expect(lu.doneMeters).toBeLessThan(unTiers(lu) * 1.2)
+  })
+
+  it('est reconnue quand le second la numérise à l’envers', () => {
+    const lu = compter(reseau([A, B, C], [D, C, B]), marche(4.5, 4.53))
+    const seule = compter(reseau([A, B, C, D]), marche(4.5, 4.53))
+    expect(lu.totalMeters).toBeCloseTo(seule.totalMeters, 3)
+  })
+
+  it('se compte une fois aussi dans un aller-retour d’une même ligne', () => {
+    const lu = compter(reseau([A, B, C, B]), marche(4.5, 4.52))
+    const seule = compter(reseau([A, B, C]), marche(4.5, 4.52))
+    expect(lu.totalMeters).toBeCloseTo(seule.totalMeters, 3)
+    expect(lu.doneMeters).toBeCloseTo(lu.totalMeters, 3)
+  })
+
+  it('reste créditée à qui marche le second, quand elle est courte', () => {
+    // Y arrive du sud, suit X sur 80 m entre deux échantillons de X, repart
+    // au nord. Découper les lignes ne laissait à X qu’un échantillon sur ces
+    // 80 m, que la règle de continuité efface (relecture adverse du 28/12).
+    const O: LonLat = [4.5, LAT]
+    const E: LonLat = [4.526, LAT]
+    const P: LonLat = [4.512355, LAT]
+    const Q: LonLat = [4.513385, LAT]
+    const sud: LonLat = [4.512355, LAT - 500 * METRE_LAT]
+    const nord: LonLat = [4.513385, LAT + 500 * METRE_LAT]
+    const X: LonLat[] = [O, P, Q, E]
+    const Y: LonLat[] = [sud, P, Q, nord]
+    const trace: LonLat[] = []
+    for (let m = 500; m >= 0; m -= 8) trace.push([P[0], LAT - m * METRE_LAT])
+    trace.push(...marche(P[0], Q[0], 0))
+    for (let m = 0; m <= 500; m += 8) trace.push([Q[0], LAT + m * METRE_LAT])
+    const lu = compter(reseau(X, Y), trace)
+    // Y mesure 1 080 m : marché en entier, il est crédité en entier.
+    expect(lu.doneMeters).toBeGreaterThan(1_070)
+  })
+})

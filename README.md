@@ -188,7 +188,8 @@ par le CLI Playwright.
    où un tel réseau est dessiné, ce que vos traces en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
-   — même règle d'appariement que les itinéraires, hors du pourcentage de la
+   — même règle d'appariement que les itinéraires, une portion partagée par
+   deux d'entre eux comptée une fois (#1056), hors du pourcentage de la
    zone (#909). Ou
    encore
    un numéro d'itinéraire (ex. « GR 20 »), avec quelques **grands itinéraires**
