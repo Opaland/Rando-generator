@@ -185,12 +185,14 @@ const ILE_DE_FRANCE_DEPARTEMENTS: { id: string; label: string; name: string }[] 
 ]
 
 /**
- * La Nouvelle-Aquitaine, département par département — la Dordogne (21/12) et
- * la Charente (28/12), venues pour leur PDIPR en Licence Ouverte 2.0.
+ * La Nouvelle-Aquitaine, département par département — la Dordogne (21/12), la
+ * Charente (28/12) et les Pyrénées-Atlantiques (29/12), venues pour leur PDIPR
+ * en Licence Ouverte 2.0.
  */
 const NOUVELLE_AQUITAINE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'dordogne', label: 'Dordogne', name: 'Dordogne' },
   { id: 'charente', label: 'Charente', name: 'Charente' },
+  { id: 'pyrenees-atlantiques', label: 'Pyrénées-Atlantiques', name: 'Pyrénées-Atlantiques' },
 ]
 
 /**

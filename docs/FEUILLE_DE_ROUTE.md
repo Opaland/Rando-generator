@@ -257,6 +257,8 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
   - **Pas-de-Calais** — **livré le 28/12**, en réseau de fond (copie 2021 du
     jeu du Département publiée par Madada, sans les tronçons qu'il signale),
     avec sa zone (groupe « Hauts-de-France ») ;
+  - **Pyrénées-Atlantiques** — **livrées le 29/12**, en réseau de fond (les
+    chemins inscrits au plan), avec leur zone (groupe « Nouvelle-Aquitaine ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

@@ -6,6 +6,7 @@ import {
   DEPARTEMENT_HERAULT,
   DEPARTEMENT_INDRE_ET_LOIRE,
   DEPARTEMENT_MAINE_ET_LOIRE,
+  DEPARTEMENT_PYRENEES_ATLANTIQUES,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -98,5 +99,10 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'Dans le Pas-de-Calais',
     credit: DEPARTEMENT_PAS_DE_CALAIS,
     reseau: 'réseau des itinéraires que le Département y inscrit',
+  },
+  {
+    ou: 'Dans les Pyrénées-Atlantiques',
+    credit: DEPARTEMENT_PYRENEES_ATLANTIQUES,
+    reseau: 'réseau des chemins que le Département y inscrit',
   },
 ]

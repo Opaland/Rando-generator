@@ -344,3 +344,7 @@ ne s'efface pas (CLAUDE.md §4bis).
   lire les valeurs de **tous** les champs, texte libre compris, avant
   d'embarquer ; et depuis #917 un réseau de fond est compté à part : ne plus
   écrire « rien n'est compté ».
+- 2026-12-29 — tous — un script d'insertion repéré sur « la fonction qui
+  suit la table » s'est trompé le jour où une autre fonction est venue
+  s'intercaler → repérer l'accolade fermante de la table elle-même.
+
