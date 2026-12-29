@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import { useDefilerVersAlerte } from '../lib/useDefilerVersAlerte.ts'
 
 /**
  * La réponse à une action, amenée à l'écran quand elle arrive ou change.
@@ -20,10 +21,7 @@ export function ReponseAmenee({
   testId: string
   children?: ReactNode
 }) {
-  const ref = useRef<HTMLParagraphElement | null>(null)
-  useEffect(() => {
-    ref.current?.scrollIntoView({ block: 'center' })
-  }, [texte])
+  const ref = useDefilerVersAlerte<HTMLParagraphElement>(true, texte)
 
   return (
     <p ref={ref} className={className} role={role} data-testid={testId}>

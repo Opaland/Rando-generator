@@ -136,8 +136,8 @@ test('le crédit nomme le Département de la zone peinte, et lui seul', async ({
   await expect.poll(() => creditDeLaCarte(page), { timeout: 5_000 }).toContain(
     "Département de l’Isère",
   )
-  expect(await creditDeLaCarte(page)).not.toContain('Département de l’Ain')
-  expect(await creditDeLaCarte(page)).not.toContain("Département de l’Ain")
+  // Les deux apostrophes : la courbe de l'interface, la droite d'un fichier.
+  expect(await creditDeLaCarte(page)).not.toMatch(/Département de l[’']Ain/)
   // Juste au-dessus du fond de carte, comme `style.ts` le pose.
   expect(await rangDuReseau(page)).toBe(1)
 

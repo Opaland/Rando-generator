@@ -4,6 +4,20 @@ import { pourChercher } from '../core/texte.ts'
 import type { Critere } from '../core/listeVide.ts'
 import type { Itinerary, Network } from '../core/types.ts'
 
+/**
+ * Le nom de la commande qui règle chaque filtre. Un `Record` et non une liste
+ * d'appels : un filtre ajouté sans son nom ne compile pas (#1052).
+ */
+const COMMANDE: Record<keyof DiscoveryFilters, string> = {
+  minKm: 'la longueur',
+  maxKm: 'la longueur',
+  maxMinutes: 'la durée',
+  maxGain: 'le dénivelé',
+  maxAwayKm: 'la proximité',
+  shape: 'la forme',
+  sol: 'le sol',
+}
+
 /** Un critère par commande de la liste : voir `core/listeVide.ts` (#744). */
 export function criteresDeListe({
   query,
@@ -21,12 +35,17 @@ export function criteresDeListe({
   detoursById: ReadonlyMap<number, { water: number | null }>
 }): Critere<Itinerary>[] {
   const cherche = pourChercher(query.trim())
-  const faits = (nom: string, seuls: Partial<DiscoveryFilters>) => ({
-    nom,
-    passe: (itin: Itinerary) => {
-      const f = factsById.get(itin.osmRelationId)
-      return !f || matchesFilters(f, { ...ALL_FILTERS, ...seuls })
-    },
+  const faits = [...new Set(Object.values(COMMANDE))].map((nom) => {
+    const seuls = Object.fromEntries(
+      Object.entries(filters).filter(([cle]) => COMMANDE[cle as keyof DiscoveryFilters] === nom),
+    ) as Partial<DiscoveryFilters>
+    return {
+      nom,
+      passe: (itin: Itinerary) => {
+        const f = factsById.get(itin.osmRelationId)
+        return !f || matchesFilters(f, { ...ALL_FILTERS, ...seuls })
+      },
+    }
   })
   return [
     {
@@ -44,12 +63,7 @@ export function criteresDeListe({
       },
     },
     { nom: 'les réseaux affichés', passe: (itin) => networks.has(itin.network) },
-    faits('la longueur', { minKm: filters.minKm, maxKm: filters.maxKm }),
-    faits('la durée', { maxMinutes: filters.maxMinutes }),
-    faits('le dénivelé', { maxGain: filters.maxGain }),
-    faits('la proximité', { maxAwayKm: filters.maxAwayKm }),
-    faits('la forme', { shape: filters.shape }),
-    faits('le sol', { sol: filters.sol }),
+    ...faits,
     {
       nom: 'la recherche',
       passe: (itin) =>
