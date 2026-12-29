@@ -62,6 +62,7 @@ function analyserTrace(buffer: ArrayBuffer): ParsedGpx {
       pointsHorsLimites: fit.pointsHorsLimites,
       times: fit.times,
       hdops: fit.hdops,
+      sports: fit.sports,
       precisionsMetres: fit.precisionsMetres,
     }
   }
@@ -110,10 +111,17 @@ async function lireLExport(
 export async function developperArchives(
   fichiers: File[],
   avancement: (nom: string, faits: number, total: number) => void,
-): Promise<{ fichiers: File[]; erreurs: string[]; avis: string[] }> {
+): Promise<{
+  fichiers: File[]
+  erreurs: string[]
+  avis: string[]
+  /** Ceux dont `activities.csv` a dit le sport : il l'emporte sur le fichier. */
+  sportDit: Set<File>
+}> {
   const sortie: File[] = []
   const erreurs: string[] = []
   const lesAvis: string[] = []
+  const dejaTries = new Set<File>()
   for (const depose of fichiers) {
     let fichier = depose
     let buffer: ArrayBuffer
@@ -149,7 +157,7 @@ export async function developperArchives(
         )
         continue
       }
-      const { noms, gardes, avis } = await lireLExport(buffer, entrees, traces)
+      const { noms, gardes, sportDit, avis } = await lireLExport(buffer, entrees, traces)
       if (avis !== null) lesAvis.push(`${fichier.name} : ${avis}`)
       for (const [index, entree] of traces.entries()) {
         if (gardes[index] === false) continue
@@ -158,7 +166,9 @@ export async function developperArchives(
         await pauseRendu()
         try {
           const contenu = await readZipEntry(buffer, entree)
-          sortie.push(new File([contenu as BlobPart], nom))
+          const extrait = new File([contenu as BlobPart], nom)
+          sortie.push(extrait)
+          if (sportDit[index]) dejaTries.add(extrait)
         } catch (error) {
           erreurs.push(
             error instanceof ZipError
@@ -175,7 +185,7 @@ export async function developperArchives(
       )
     }
   }
-  return { fichiers: sortie, erreurs, avis: lesAvis }
+  return { fichiers: sortie, erreurs, avis: lesAvis, sportDit: dejaTries }
 }
 
 /**

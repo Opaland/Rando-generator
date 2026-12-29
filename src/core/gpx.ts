@@ -70,6 +70,11 @@ export interface ParsedGpx {
    */
   source?: SourceItineraire | null
   /**
+   * Les sports que le fichier déclare, tels qu'écrits (#910) : `<trk><type>`
+   * d'un GPX, `sport` d'un FIT, `Sport` d'un TCX. Vide s'il n'en dit rien.
+   */
+  sports: string[]
+  /**
    * Précision horizontale en **mètres**, alignée sur `points`. C'est ce que
    * rapporte le FIT (`gps_accuracy`), et le GPX ne la porte pas — d'où
    * `null` chez ce dernier.
@@ -154,6 +159,7 @@ export function parseGpx(xmlText: string, parser: XmlParser): ParsedGpx {
     precisionsMetres: null,
     debutsDeSegment,
     source: copyrightDe(doc),
+    sports: sportsDe(doc),
     // Une date illisible ne vaut pas mieux qu'une date absente : elle
     // s'affichait « Invalid Date » (#567).
     date:
@@ -162,6 +168,14 @@ export function parseGpx(xmlText: string, parser: XmlParser): ParsedGpx {
         : firstPointDate,
     pointsHorsLimites,
   }
+}
+
+/** Le `<type>` de chaque `<trk>` : un enfant direct, pas celui d'un point. */
+function sportsDe(doc: Document): string[] {
+  return Array.from(doc.getElementsByTagName('trk')).map((trk) => {
+    const type = Array.from(trk.children).find((e) => e.localName === 'type')
+    return type?.textContent.trim() ?? ''
+  })
 }
 
 /** `<copyright author="…"><license>…</license></copyright>`, s'il est complet. */

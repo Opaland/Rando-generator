@@ -6,6 +6,7 @@ import { formatDenivele, formatKm, importProgressLabel } from '../lib/format.ts'
 import { MIN_OUTING_METERS, outingLabel } from '../core/outing.ts'
 import { listerDeclarations } from '../core/declaratif.ts'
 import { VenirDeStrava } from './VenirDeStrava.tsx'
+import { FichiersDeCote } from './FichiersDeCote.tsx'
 import { RetoursDImport } from './RetoursDImport.tsx'
 import {
   preparerHistorique,
@@ -50,10 +51,6 @@ export function TrackManager({
   const outingDetail = useAppStore((s) => s.outingDetail)
   const toggleOutingDetail = useAppStore((s) => s.toggleOutingDetail)
   const removeTrack = useAppStore((s) => s.removeTrack)
-  const importDoublons = useAppStore((s) => s.importDoublons)
-  const importerDoublon = useAppStore((s) => s.importerDoublon)
-  const ignorerDoublon = useAppStore((s) => s.ignorerDoublon)
-  const ignorerTousDoublons = useAppStore((s) => s.ignorerTousDoublons)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [dragOver, setDragOver] = useState(false)
   const [importing, setImporting] = useState(false)
@@ -214,50 +211,7 @@ export function TrackManager({
 
       <RetoursDImport />
 
-      {importDoublons.length > 0 && (
-        <Avis
-          ton="attention"
-          mot="À vous de voir."
-          className={styles.doublons}
-          testId="gpx-doublons"
-        >
-          {' '}
-          {importDoublons.length === 1
-            ? 'Un fichier ressemble à une sortie déjà importée.'
-            : `${String(importDoublons.length)} fichiers ressemblent à des sorties déjà importées.`}
-          <ul>
-            {importDoublons.map((doublon) => (
-              <li key={doublon.id}>
-                <span className={styles.doublonNom}>{doublon.filename}</span>
-                <span>ressemble à « {doublon.ressembleA} »</span>
-                <span className={styles.doublonActions}>
-                  <button
-                    type="button"
-                    onClick={() => void importerDoublon(doublon.id)}
-                  >
-                    Importer quand même
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      ignorerDoublon(doublon.id)
-                    }}
-                  >
-                    Ignorer
-                  </button>
-                </span>
-              </li>
-            ))}
-          </ul>
-          {importDoublons.length > 1 && (
-            <span className={styles.doublonActions}>
-              <button type="button" onClick={ignorerTousDoublons}>
-                Tout ignorer
-              </button>
-            </span>
-          )}
-        </Avis>
-      )}
+      <FichiersDeCote />
 
       {tracks.length === 0 ? (
         <EtatVide mot="Aucune sortie pour l’instant." testId="tracks-empty">

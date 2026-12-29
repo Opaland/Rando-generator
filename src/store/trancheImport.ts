@@ -38,6 +38,7 @@ import { ajouterLesNeufs } from '../core/backup.ts'
 import { GpxError, deniveleParTroncons, trackFingerprint } from '../core/gpx.ts'
 import { FitError } from '../core/fit.ts'
 import { TcxError } from '../core/tcx.ts'
+import { autreSportDe } from '../core/sportDuFichier.ts'
 import { GeoJsonError } from '../core/geojson.ts'
 import { polylineLengthMeters } from '../core/sampling.ts'
 import { espacementTropGrand } from '../core/matching.ts'
@@ -79,8 +80,10 @@ function pause(): Promise<void> {
 export interface DoublonEnAttente {
   id: string
   filename: string
-  /** Nom du fichier dont l'empreinte coïncide. */
-  ressembleA: string
+  /** Nom du fichier dont l'empreinte coïncide, ou `null`. */
+  ressembleA: string | null
+  /** Le sport déclaré, quand il n'est pas à pied (#910). */
+  autreSport?: string
   track: Track
 }
 
@@ -280,6 +283,13 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
               ressembleA,
               track,
             })
+            continue
+          }
+          const autreSport = developpement.sportDit.has(file)
+            ? null
+            : autreSportDe(parsed.sports)
+          if (autreSport !== null) {
+            doublons.push({ id: track.id, filename: file.name, ressembleA: null, autreSport, track })
             continue
           }
           knownFingerprints.set(fingerprint, file.name)
