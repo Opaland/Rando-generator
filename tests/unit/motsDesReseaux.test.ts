@@ -3,6 +3,7 @@ import type { Network } from '../../src/core/types.ts'
 import {
   NETWORK_BADGES,
   NETWORK_LABELS,
+  nomParlant,
   NETWORK_EXPLANATIONS,
 } from '../../src/lib/networkDisplay.ts'
 
@@ -105,5 +106,17 @@ describe('une explication introduit le sigle (#145)', () => {
       (r) => NETWORK_EXPLANATIONS[r].trim() === NETWORK_LABELS[r].trim(),
     )
     expect(steriles).toEqual([])
+  })
+})
+
+describe('le nom d’une case de réseau, à la voix (#1110)', () => {
+  it.each([
+    ['GRP', 'GRP, GR de Pays'],
+    ['INTERNATIONAL', 'INTER, Itinéraire international'],
+    ['GR', 'GR'],
+    ['LOCAL', 'Boucle locale'],
+    ['INCONNU', 'Réseau non déclaré'],
+  ] as const)('%s se dit « %s »', (reseau, nom) => {
+    expect(nomParlant(reseau)).toBe(nom)
   })
 })

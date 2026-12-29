@@ -88,9 +88,9 @@ const SUIVANTE: Record<PositionFeuille, PositionFeuille> = {
 }
 
 const ACTION: Record<PositionFeuille, string> = {
-  repliee: 'Ouvrir le panneau de contrôle',
-  moitie: 'Agrandir le panneau de contrôle',
-  pleine: 'Réduire le panneau de contrôle',
+  repliee: 'ouvrir le panneau',
+  moitie: 'agrandir le panneau',
+  pleine: 'réduire le panneau',
 }
 
 /**
@@ -567,7 +567,6 @@ function App() {
             type="button"
             className={styles.poignee}
             data-testid="sheet-handle"
-            aria-label={ACTION[position]}
             aria-expanded={position !== 'repliee'}
             onClick={() => {
               setFeuille(SUIVANTE[position])
@@ -580,6 +579,10 @@ function App() {
             >
               <PoigneeTexte pourcentage={globalPct} />
             </span>
+            {/* À la suite du texte peint, et non à sa place : le nom doit
+                contenir ce qui se lit (WCAG 2.5.3), et un `aria-label`
+                taisait le pourcentage (#1110). */}
+            <span className="sr-only">, {ACTION[position]}</span>
           </button>
           {/*
             Tout ce que la feuille repliée ne montre pas vit ici, dans un seul

@@ -32,6 +32,7 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Zone : sur un réseau lent, une grosse zone finit de s’ouvrir au lieu d’être abandonnée à 45 secondes, et l’attente dit combien est déjà reçu (#1111).
 - Contraste élevé : la légende garde ses couleurs, l’onglet où l’on est se reconnaît et une barre pleine diffère d’une barre vide (#1108).
+- Commande vocale : « GRP » et le texte de la poignée du panneau répondent quand on les dit (#1110).
 
 ## 1.3.0 — 29/12
 

@@ -140,6 +140,20 @@ export const NETWORK_LABELS: Record<Network, string> = {
 }
 
 /** Nom court écrit à côté de la balise (les libellés longs cassent la mise en page). */
+/**
+ * Le nom accessible d'une commande qui ne peint que le sigle (#1110).
+ *
+ * Il commence par ce qui est écrit : qui commande à la voix dit « GRP », et
+ * « GR de Pays » seul ne répondait pas (WCAG 2.5.3). Un sigle déjà contenu dans
+ * le nom ne se répète pas, et « ? » ne se dit pas (#754).
+ */
+export function nomParlant(network: Network): string {
+  const sigle = NETWORK_BADGES[network]
+  const nom = NETWORK_LABELS[network]
+  const mots = nom.split(' ')
+  return /\p{L}/u.test(sigle) && !mots.includes(sigle) ? `${sigle}, ${nom}` : nom
+}
+
 export const NETWORK_BADGES: Record<Network, string> = {
   GR: 'GR',
   GRP: 'GRP',
