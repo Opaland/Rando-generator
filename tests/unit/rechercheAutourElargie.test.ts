@@ -116,6 +116,7 @@ describe('« autour de » vide s’élargit à 25 km (#591)', () => {
 
     expect(reseau.requetes).toHaveLength(2)
     expect(etat.zoneError).toMatch(/Aucun itinéraire/)
+    expect(etat.zoneError).toContain('« Nouvelle-Calédonie »') // #745
   })
 
   it('ne relance pas sur une panne : on ne sait pas qu’il n’y a rien', async () => {

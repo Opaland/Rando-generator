@@ -115,7 +115,8 @@ const PLAFONDS: Record<string, number> = {
   */
   // +4 le 27/12 (#774) : `loadZone` pose la zone demandée, puis la rend.
   // +1 : la demande ne se rend pas sous les pieds d'un chargement plus récent.
-  'trancheZone.ts': 499,
+  // +2 le 29/12 (#745) : le message d'une zone vide reçoit sa clé, deux fois.
+  'trancheZone.ts': 501,
   // L'extrait de zone servi par le site, et quand il l'emporte (#915).
   'extraitServi.ts': 95,
   /*
