@@ -116,9 +116,13 @@ const PLAFONDS: Record<string, number> = {
   // +4 le 27/12 (#774) : `loadZone` pose la zone demandée, puis la rend.
   // +1 : la demande ne se rend pas sous les pieds d'un chargement plus récent.
   // +2 le 29/12 (#745) : le message d'une zone vide reçoit sa clé, deux fois.
-  'trancheZone.ts': 501,
+  // +11 le 29/12 (#1111) : le réseau du Département attend la fin de l'extrait,
+  // et l'extrait montre ses octets. La règle vit dans `extraitServi.ts`.
+  'trancheZone.ts': 512,
   // L'extrait de zone servi par le site, et quand il l'emporte (#915).
-  'extraitServi.ts': 95,
+  // +21 le 29/12 (#1111) : le corps se lit morceau par morceau, pour ne
+  // renoncer qu'au silence du réseau.
+  'extraitServi.ts': 116,
   /*
     Sorti de `trancheZone.ts` le 16/09 en écrivant le GR Nord : 85 lignes.
     Le plafond laissait la place d'une troisième source (Ain, Isère — #87)
@@ -137,7 +141,8 @@ const PLAFONDS: Record<string, number> = {
   // **demandée**, et `abandonnerLeReseauDe` dit quand il revient à la zone
   // affichée — une règle sur le même état, pas une tranche. 102 lignes,
   // dont la moitié du neuf en commentaire de décision (Cédric, 02/12).
-  'reseauDeFond.ts': 110,
+  // +10 le 29/12 (#1111) : le fond passe derrière l'extrait de la zone.
+  'reseauDeFond.ts': 120,
   // 39 lignes : ce qui désigne un itinéraire perso sans en faire partie
   // (#549). La place d'une quatrième référence, pas d'une tranche.
   'referencesPerso.ts': 55,

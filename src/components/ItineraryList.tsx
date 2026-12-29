@@ -24,7 +24,7 @@ import { displayName, nomComplet } from '../lib/format.ts'
 import { ExplicationDesSignes } from './ExplicationDesSignes.tsx'
 import { LigneDItineraire } from './LigneDItineraire.tsx'
 import { ParcoursDansLaListe } from './ParcoursDansLaListe.tsx'
-import { NETWORK_BADGES, NETWORK_LABELS } from '../lib/networkDisplay.ts'
+import { NETWORK_BADGES, nomParlant } from '../lib/networkDisplay.ts'
 import { direLesMasques } from '../lib/reseauxMasques.ts'
 import { detoursParItineraire, type DetoursPoi } from '../core/poisDeZone.ts'
 import { lireIntention } from '../core/intention.ts'
@@ -425,12 +425,11 @@ export function ItineraryList() {
         >
           {RESEAUX_FILTRABLES.map((network) => (
             <label key={network} className={styles.networkToggle}>
-              {/* Le nom dit le réseau en toutes lettres ; le sigle reste
-                  peint. « ? » ou « INTER » ne disaient rien à un lecteur
+              {/* Le nom dit le sigle peint, puis le réseau en toutes lettres. « ? » ou « INTER » ne disaient rien à un lecteur
                   d'écran (#754). */}
               <input
                 type="checkbox"
-                aria-label={NETWORK_LABELS[network]}
+                aria-label={nomParlant(network)}
                 checked={networks.has(network)}
                 onChange={() => {
                   basculerReseau(network)

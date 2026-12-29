@@ -48,6 +48,7 @@ import {
   contenuHorsDAtteinte,
   dispositionDemandee,
   positionInitiale,
+  positionPeinte,
   positionPourOnglet,
   sectionsDeLOnglet,
   type Onglet,
@@ -55,7 +56,7 @@ import {
   type SectionApp,
 } from './core/maquetteOnglets.ts'
 import { ZonePicker } from './components/ZonePicker.tsx'
-import { useEcranCompact } from './lib/ecran.ts'
+import { useEcranBas, useEcranCompact } from './lib/ecran.ts'
 import { pourcentageMesurable } from './core/milestones.ts'
 import { useAppStore } from './store/appStore.ts'
 import { useCleClaude } from './store/cleClaude.ts'
@@ -88,9 +89,9 @@ const SUIVANTE: Record<PositionFeuille, PositionFeuille> = {
 }
 
 const ACTION: Record<PositionFeuille, string> = {
-  repliee: 'Ouvrir le panneau de contrôle',
-  moitie: 'Agrandir le panneau de contrôle',
-  pleine: 'Réduire le panneau de contrôle',
+  repliee: 'ouvrir le panneau',
+  moitie: 'agrandir le panneau',
+  pleine: 'réduire le panneau',
 }
 
 /**
@@ -272,12 +273,28 @@ function App() {
    * c'est ce choix-là qui vaut.
    */
   const [feuille, setFeuille] = useState<PositionFeuille | null>(null)
-  const position: PositionFeuille =
+  const ecranBas = useEcranBas() && compact
+  const positionVoulue =
     feuille ??
     positionInitiale({
       guideAffiche: guideDemarrageVisible(donnees, guideFerme),
       zoneRestauree: zoneRestoredAtStartup,
     })
+  const position = positionPeinte(positionVoulue, ecranBas)
+
+  /*
+    Écran bas, feuille ouverte : la page devient plus haute que la fenêtre, de
+    l'en-tête exactement (App.module.css), et défile jusqu'à la feuille. On
+    remonte pour retrouver « À propos ». Seulement après un geste : au
+    démarrage, l'en-tête dit où l'on est (#1109).
+  */
+  const layoutRef = useRef<HTMLDivElement>(null)
+  const feuilleTouchee = feuille !== null
+  useEffect(() => {
+    if (ecranBas && feuilleTouchee && position === 'pleine') {
+      layoutRef.current?.scrollIntoView({ block: 'start' })
+    }
+  }, [ecranBas, feuilleTouchee, position, ongletActif])
 
   /**
    * Ce qui est replié n'est pas atteignable au clavier.
@@ -328,7 +345,7 @@ function App() {
     setOngletActif(onglet)
     const ancre = section ? ancreDeSection(section) : ancreDeLOnglet(onglet)
     if (filtrage) {
-      setFeuille(positionPourOnglet(onglet, position, hasZoneData))
+      setFeuille(positionPourOnglet(onglet, positionVoulue, hasZoneData))
       panneauRef.current?.scrollTo({ top: 0 })
       if (section) viserLAncre(ancre)
       return
@@ -450,7 +467,7 @@ function App() {
       vient de coûter une journée à un sélecteur structurel qui ne
       désignait rien.
     */
-    <div className={styles.app} data-testid="app">
+    <div className={styles.app} data-testid="app" data-ecran={ecranBas ? 'bas' : undefined}>
       {/*
         `data-testid` plutôt qu'un sélecteur de structure (issue #385).
 
@@ -519,7 +536,7 @@ function App() {
         </p>
       )}
 
-      <div className={styles.layout} data-testid="layout">
+      <div ref={layoutRef} className={styles.layout} data-testid="layout">
         {/* Au bureau, en tête du panneau qu'elle commande, et repliée avec lui
             (#736) ; avant lui dans le document, pour que Tab suive l'œil. Au
             téléphone, elle est fixée en bas et vient après le contenu. */}
@@ -567,7 +584,6 @@ function App() {
             type="button"
             className={styles.poignee}
             data-testid="sheet-handle"
-            aria-label={ACTION[position]}
             aria-expanded={position !== 'repliee'}
             onClick={() => {
               setFeuille(SUIVANTE[position])
@@ -580,6 +596,10 @@ function App() {
             >
               <PoigneeTexte pourcentage={globalPct} />
             </span>
+            {/* À la suite du texte peint, et non à sa place : le nom doit
+                contenir ce qui se lit (WCAG 2.5.3), et un `aria-label`
+                taisait le pourcentage (#1110). */}
+            <span className="sr-only">, {ACTION[position]}</span>
           </button>
           {/*
             Tout ce que la feuille repliée ne montre pas vit ici, dans un seul

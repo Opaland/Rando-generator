@@ -59,9 +59,12 @@ let derniereDemande = 0
 /**
  * Charge le réseau de fond de cette zone — vide quand aucun département ne
  * le publie pour elle, et jamais téléchargé alors, puisqu'il pèse plus que
- * l'application.
+ * l'application. `apres` le fait passer derrière un téléchargement attendu.
  */
-export async function chargerReseauDeFond(zoneKey: string | null): Promise<void> {
+export async function chargerReseauDeFond(
+  zoneKey: string | null,
+  apres?: Promise<void>,
+): Promise<void> {
   derniereDemande += 1 // avant tout `await` : `demanderReseauDeFond` le lit aussitôt
   // Changer de zone efface tout de suite l'ancien réseau : l'Isère ne doit
   // pas rester peinte sous la Loire le temps d'un téléchargement.
@@ -69,6 +72,8 @@ export async function chargerReseauDeFond(zoneKey: string | null): Promise<void>
     useReseauDeFond.setState({ reseau: reseauVide(), attribution: null })
   }
   zoneDemandee = zoneKey
+  if (apres) await apres
+  if (zoneDemandee !== zoneKey) return
   const reseau = await telecharger(zoneKey)
   if (zoneDemandee !== zoneKey) return
   const jeu = jeuPdiprPour(zoneKey)
@@ -102,8 +107,12 @@ export async function abandonnerLeReseauDe(
   await chargerReseauDeFond(zoneAffichee)
 }
 
-/** Demande le réseau de cette zone et rend le numéro de la demande. */
-export function demanderReseauDeFond(zoneKey: string): number {
-  void chargerReseauDeFond(zoneKey)
+/**
+ * Demande le réseau de cette zone et rend le numéro de la demande. Le fichier
+ * ne part qu'`apres` l'extrait (#1111) : ensemble, ils se partageaient le débit
+ * d'un réseau lent, et ce fond retardait les itinéraires eux-mêmes.
+ */
+export function demanderReseauDeFond(zoneKey: string, apres: Promise<void>): number {
+  void chargerReseauDeFond(zoneKey, apres)
   return derniereDemande
 }

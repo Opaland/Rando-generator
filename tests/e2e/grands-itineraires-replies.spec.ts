@@ -180,13 +180,13 @@ test('l’unique GR d’une zone est montré dès le premier écran', async ({ p
   était son nom court — « ? » pour le réseau non déclaré, « INTER »
   pour l'international. « Case à cocher, point d'interrogation, cochée » :
   on ne savait pas ce qu'on filtrait. Le nom court reste peint ; le nom dit le
-  réseau en toutes lettres (NETWORK_LABELS).
+  réseau en toutes lettres (`nomParlant`), après le sigle peint (#1110).
 */
 test('chaque case de réseau porte un nom qui dit le réseau', async ({ page }) => {
   await chargerLePilat(page)
   const groupe = page.getByRole('group', { name: 'Filtrer par réseau' })
   await expect(groupe.getByRole('checkbox', { name: 'Réseau non déclaré', exact: true })).toHaveCount(1)
-  await expect(groupe.getByRole('checkbox', { name: 'Itinéraire international', exact: true })).toHaveCount(1)
+  await expect(groupe.getByRole('checkbox', { name: 'INTER, Itinéraire international', exact: true })).toHaveCount(1)
   const noms = [...(await groupe.ariaSnapshot()).matchAll(/checkbox "([^"]*)"/g)].map((m) => m[1])
   expect(noms.length).toBeGreaterThan(3)
   expect(noms.filter((n) => n.length < 2), `noms trop courts : ${JSON.stringify(noms)}`).toEqual([])

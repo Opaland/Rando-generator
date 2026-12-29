@@ -50,6 +50,17 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Crédits : les réseaux des Départements disent de quand date leur jeu, quand le Département le dit (#1057).
 
+## 1.3.1 — 29/12
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Zone : sur un réseau lent, une grosse zone finit de s’ouvrir au lieu d’être abandonnée à 45 secondes, et l’attente dit combien est déjà reçu (#1111).
+- Contraste élevé : la légende garde ses couleurs, l’onglet où l’on est se reconnaît et une barre pleine diffère d’une barre vide (#1108).
+- Zoom à 300 ou 400 % : toucher un onglet montre son contenu, l’en-tête défile pour lui laisser la place (#1109).
+- Commande vocale : « GRP » et le texte de la poignée du panneau répondent quand on les dit (#1110).
+
 ## 1.3.0 — 29/12
 
 ### Applicatif
