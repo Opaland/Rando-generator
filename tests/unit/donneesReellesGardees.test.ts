@@ -106,6 +106,23 @@ describe('l’exemple ne prend pas la place des vraies sorties', () => {
     expect(noms(store().tracks)).toEqual(['ma-sortie.gpx'])
   })
 
+  it('s’ouvre même si la base, vide, finit de s’ouvrir pendant qu’il se prépare', async () => {
+    let arriver = () => {}
+    boucles = () =>
+      new Promise((resoudre) => {
+        arriver = () => {
+          resoudre(BOUCLES)
+        }
+      })
+    const demarrage = store().init()
+    const exemple = store().demarrerDemonstration()
+    await demarrage
+    arriver()
+    await exemple
+    expect(store().demonstration).toBe(true)
+    expect(store().tracks).toHaveLength(3)
+  })
+
   it('rend ce que la base portait quand il a démarré avant sa lecture', async () => {
     await store().init()
     await store().db!.saveTrack(trace('vraie', 45.4))
@@ -165,7 +182,7 @@ describe('restaurer une sauvegarde après un stockage plein', () => {
 describe('importer', () => {
   it('garde les itinéraires d’un fichier quand la place manque, et dit pourquoi', async () => {
     await store().init()
-    const vrai = store().db!.saveCustomItinerary
+    const vrai = store().db!.saveCustomItinerary.bind(store().db!)
     let appels = 0
     vi.spyOn(store().db!, 'saveCustomItinerary').mockImplementation((i) =>
       ++appels === 2
@@ -202,6 +219,7 @@ describe('une base qui se lit mal', () => {
     await store().init()
     await store().importGpxFiles([gpx('dimanche.gpx', 45.4)])
     rouvrir()
+    // eslint-disable-next-line @typescript-eslint/unbound-method -- appelée par `call`, avec son magasin
     const lireTout = IDBObjectStore.prototype.getAll
     vi.spyOn(IDBObjectStore.prototype, 'getAll').mockImplementation(function (
       this: IDBObjectStore,

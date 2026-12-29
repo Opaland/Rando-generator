@@ -157,7 +157,9 @@ export function trancheDemonstration(
       const boucles = await deps.bouclesLocales()
       // Une vraie sortie est arrivée pendant « Préparation… » : l'exemple
       // prenait sa place à l'écran, et la sauvegarde partait sans elle.
-      if (deps.lire().tracks !== avant) return
+      // Et non « la liste a changé » : la base qui finit de s'ouvrir en pose une
+      // neuve, même vide, et l'exemple s'annulait sans un mot.
+      if (deps.lire().tracks.some((t) => !avant.includes(t))) return
       const sorties = construireDemonstration(boucles)
       if (sorties.length === 0) {
         deps.set({

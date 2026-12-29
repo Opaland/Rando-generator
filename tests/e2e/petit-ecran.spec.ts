@@ -5,6 +5,7 @@ import {
   fermerLeGuide,
   mockBoucles,
   mockExternalNetwork,
+  openDetailFromMap,
   ouvrirLaFicheDuGr7,
   ouvrirOnglet,
   retenirLaReponse,
@@ -85,6 +86,17 @@ for (const [width, height] of [[320, 568], [390, 844]] as const) {
           return false
         })
         .toBe(true)
+
+      // Feuille rouverte, retoucher sur la carte le tracé déjà choisi le
+      // remontre : cachée, la fiche ne répondait plus à rien. À 320 × 568,
+      // le tracé n'a pas de point libre au-dessus de la feuille.
+      if (height < 600) return
+      await ouvrirOnglet(page, 'sorties')
+      await expect(page.getByTestId('itinerary-detail')).toBeHidden()
+      await openDetailFromMap(page, 4.502, 45.4)
+      await expect
+        .poll(() => partPeinte(page, parTestId('itinerary-detail')))
+        .toBeGreaterThan(0.5)
     })
 
     test('un double toucher sur une zone la charge, sans l’annuler', async ({ page }) => {

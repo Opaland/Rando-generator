@@ -135,8 +135,7 @@ export function EmptyState({
               void demarrerDemonstration().finally(() => {
                 setPrepare(false)
                 // Le guide part avec le bouton : le focus restait sur BODY
-                // (#887). Il va à la sortie de l'exemple, sinon à la poignée
-                // de la feuille ; l'exemple raté, au bouton revenu.
+                // (#887). Exemple raté : il revient au bouton.
                 rendreLeFocusA(
                   parTestId('demo-quitter'),
                   parTestId('sheet-handle'),

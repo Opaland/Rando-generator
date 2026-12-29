@@ -618,9 +618,9 @@
   bureau, hauteur d'un tiroir. En gros texte, la phrase de l'en-tête prenait
   six lignes et 201 px sur 390, et le « − » du zoom n'avait plus un point
   peint. Elle vit alors dans « À propos », comme au téléphone (#584) ; la
-  boussole s'efface aussi. Même seuil que `ItineraryCard.module.css`.
+  boussole s'efface aussi. Le seuil est `HAUTEUR_BASSE_MAX` (`src/lib/ecran.ts`).
 */
-@media (min-width: 801px) and (max-height: 520px) {
+@media (min-width: 801px) and (max-height: 480px) {
   .privacy {
     display: none;
   }

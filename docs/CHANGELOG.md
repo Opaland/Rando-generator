@@ -24,7 +24,31 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.5.0
+## Depuis la 1.5.1
+
+## 1.5.1 — 29/12
+
+### Moteur
+
+#### Bugs corrigés
+
+- Objectifs : un sentier que la carte découpe en morceaux se compte d'un trait, au lieu d'être annoncé par bouts de cent mètres (#1038).
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Exemple : le quitter ne fait plus disparaître une sortie importée pendant qu'il se préparait (#887).
+- Sauvegarde : restaurer deux fichiers d'affilée garde les sorties des deux, et réécrit celles que l'appareil plein avait refusées (#963).
+- Données : si une partie ne se lit pas, le reste s'affiche et Sentiers dit qu'il en manque (#989).
+- Itinéraires : un import garde ce qu'il a lu quand la place manque, et dit que rien n'est enregistré (#989).
+- Hors connexion : sur un réseau lent, « Pourquoi Sentiers » s'ouvre au lieu de l'application (#1015).
+- Strava : les sorties en fauteuil sont proposées à l'import (#868).
+- Zone : toucher deux fois une zone la charge, au lieu d'annuler aussitôt, et « Annuler » se voit sur un petit téléphone (#989).
+- Carte : sur un petit téléphone, « Ma position » n'est plus cachée par le crédit (#1038).
+- Fiche : elle ne dépasse plus derrière le panneau ouvert (#1038).
+- Téléphone couché : les commandes restent sur la carte et « Voir la fiche » se touche (#1038).
+- Clavier : le focus ne se perd plus en ouvrant l'exemple ni en le quittant (#887).
 
 ## 1.5.0 — 29/12
 

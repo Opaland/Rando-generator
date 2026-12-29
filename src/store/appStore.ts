@@ -946,7 +946,7 @@ export const useAppStore = create<AppState>()((set, get) => {
 
     ...trancheDemonstration({
       set,
-      lire: get,
+      lire: () => get(),
       bouclesLocales: fetchLocalBoucles,
       baseOuverte,
       recalculer: recompute,

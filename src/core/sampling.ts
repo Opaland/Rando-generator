@@ -112,7 +112,7 @@ export function slicePolyline(
  *
  * Ce n'est **pas** une position : le k-ième échantillon d'un chemin reste à
  * `k × stepMeters` de son départ, et ce qui découpe un tracé (étapes,
- * tronçons restants, portions peintes) continue de compter en pas.
+ * tronçons restants, portions peintes) se repère en pas.
  */
 export function metresDe(sample: Pick<Sample, 'metres'>, stepMeters: number): number {
   return sample.metres ?? stepMeters

@@ -75,7 +75,9 @@ const PLAFONDS: Record<string, number> = {
   'PresentationDeZone.tsx': 25,
   'TexteDeLaNuit.tsx': 25,
   // 430 → 432 : la présentation de la zone (#797), un import et une ligne.
-  'ZonePicker.tsx': 432,
+  // 432 → 436 le 29/12 (#989) : « Annuler » ignore le second temps d'un double
+  // toucher. La règle vit dans `lib/doubleClic.ts` ; ici, son appel.
+  'ZonePicker.tsx': 436,
   // « Données et licences » sortie dans DonneesEtLicences.tsx le 18/10 : le
   // PDIPR de l'Isère (#87) portait About.tsx à 342 lignes. Redescendu de 325
   // à 270 (253 après) : un plafond qu'on ne redescend pas après un découpage

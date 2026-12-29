@@ -171,7 +171,7 @@
    panneau. Écrits en toutes lettres, « Démarrer une sortie » et « Ma
    position » montaient sur le panneau (92 px à 844 × 390). L'icône suffit ;
    le nom reste lu (`title`). */
-@media (min-width: 801px) and (max-height: 520px) {
+@media (min-width: 801px) and (max-height: 480px) {
   .label {
     display: none;
   }

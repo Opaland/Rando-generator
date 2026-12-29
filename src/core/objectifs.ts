@@ -165,7 +165,7 @@ export function tronconsRestants(
 /**
  * Ce qu'il reste à marcher, en polylignes à emporter (#801).
  *
- * Trois choses distinguent ce fichier de la liste des objectifs, et aucune
+ * Deux choses distinguent ce fichier de la liste des objectifs, et aucune
  * ne change ce qui est compté :
  *
  * - **tout** y est, pas les `MAX_TRONCONS` plus longs : la liste est un plan
@@ -175,12 +175,13 @@ export function tronconsRestants(
  *   exactement ce que la carte ne peint pas en « parcouru ». Elle est donc
  *   plus longue d'un pas que les mètres annoncés, qui comptent des
  *   échantillons : le fichier rejoint ce qui est déjà marché au lieu de
- *   commencer cent mètres plus loin ;
- * - deux portions qui **se touchent** sont recollées, dans le sens de la
- *   marche, par le chaînage qui fait déjà la géométrie d'un itinéraire
- *   (`chainWays`). Ici la continuité n'est pas promise, elle est constatée :
- *   mêmes extrémités, au mètre. Sans cela, un GR jamais commencé partirait
- *   en autant de traces qu'OpenStreetMap y compte de chemins.
+ *   commencer cent mètres plus loin.
+ *
+ * Comme dans la liste, deux portions qui **se touchent** sont recollées, dans
+ * le sens de la marche, par le chaînage qui fait déjà la géométrie d'un itinéraire
+ * (`chainWays`). La continuité n'est pas promise, elle est constatée :
+ * mêmes extrémités, au mètre. Sans cela, un GR jamais commencé partirait
+ * en autant de traces qu'OpenStreetMap y compte de chemins.
  */
 export function portionsRestantes(
   itinerary: Itinerary,
