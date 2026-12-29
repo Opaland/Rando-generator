@@ -339,4 +339,7 @@ ne s'efface pas (CLAUDE.md §4bis).
   `urls` d'un jeu paginé, rend le contrôle des sources rouge (« aucune ligne
   retenue ») → pas de page vide : `pageTronquee` arrête la préparation si la
   dernière revient pleine.
+- 2026-12-29 — tous — un script d'insertion repéré sur « la fonction qui
+  suit la table » s'est trompé le jour où une autre fonction est venue
+  s'intercaler → repérer l'accolade fermante de la table elle-même.
 

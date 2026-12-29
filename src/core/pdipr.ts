@@ -324,7 +324,8 @@ interface JeuPdipr {
  * l'Eure-et-Loir depuis le 14/12 ; les Hauts-de-Seine depuis le 15/12 ; le
  * Gard depuis le 16/12 ; la Dordogne depuis le 21/12 ; les Côtes-d'Armor
  * depuis le 22/12 ; le Finistère depuis le 25/12 ; la Loire-Atlantique depuis
- * le 27/12.
+ * le 27/12 ; la Charente, l'Hérault, l'Indre-et-Loire et le Maine-et-Loire
+ * depuis le 28/12 ; les Pyrénées-Atlantiques depuis le 29/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -619,7 +620,8 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     retenir: (proprietes) => proprietes?.['tpdipr_pdipr'] === 'Oui',
   },
   /*
-    Les Pyrénées-Atlantiques depuis le 29/12 : chemins inscrits, tronçon par tronçon. Écartés les 28 que le Département dit fermés, en projet ou à ouvrir (`id_etat`) ; 815 n’ont pas d’état.
+    Les Pyrénées-Atlantiques depuis le 29/12 : chemins inscrits, tronçon par tronçon. Écartés les 28 que le Département dit fermés, en projet ou à ouvrir (`id_etat`) ; 815 n’ont pas d’état ; 10 « en réserve » sont
+    montrés, comme la réserve du Rhône.
   */
   'pyrenees-atlantiques': {
     fichier: 'data/pdipr-pyrenees-atlantiques.json',
