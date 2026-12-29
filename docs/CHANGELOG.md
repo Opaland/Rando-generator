@@ -24,7 +24,15 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.7.0
+## Depuis la 1.7.1
+
+## 1.7.1 — 30/12
+
+### Moteur
+
+#### Bugs corrigés
+
+- Étapes : elles se comptent en vrais kilomètres et leurs coupures se calent sur le bon refuge ; le GR 5 des Vosges annonçait 300 km pour 234 (#838).
 
 ## 1.7.0 — 29/12
 
