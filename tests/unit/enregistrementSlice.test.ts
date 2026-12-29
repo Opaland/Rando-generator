@@ -812,6 +812,120 @@ describe('démarrer avant que l’ancienne sortie ait été relue (#1000)', () =
     expect(etat.sortieInterrompue).toBe('non-ecrite')
   })
 
+  it('dit que l’ancienne n’a pas pu être relue, au lieu de l’effacer sans un mot (#1012)', async () => {
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage({
+      ...base,
+      lirePointsEnregistres: () => Promise.reject(new Error('illisible (test)')),
+    })
+    expect(etat.sortieInterrompue).toBe('illisible')
+    expect(etat.enregistrement.etat).toBe('enregistrement')
+  })
+
+  it('retire l’avis quand le rattrapage du démarrage a fini par l’écrire (#1012)', async () => {
+    const apres = await rouvrir()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(base)
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+    apres.traceRattrapee('une-autre')
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+    apres.traceRattrapee(rangees[0]?.id ?? '')
+    expect(etat.sortieInterrompue).toBeNull()
+  })
+
+  it('retire aussi l’alerte d’une sortie finie avant l’ouverture, et son tampon (#1012)', async () => {
+    const saine = base
+    base = { ...base, saveTrack: () => Promise.reject(new Error('quota dépassé (test)')) }
+    const apres = creerTrancheSortie(ports())
+    apres.attendreLeTampon()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 1; i < 4; i++) apres.surPosition(position(i))
+    await apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await apres.ecrituresTerminees()
+    expect(etat.sortieErreur).not.toBeNull()
+    expect(await saine.lireEntete()).toBeDefined()
+
+    apres.traceRattrapee(rangees[0]?.id ?? '')
+    await apres.ecrituresTerminees()
+    expect(etat.sortieErreur).toBeNull()
+    // Sinon la même sortie serait rangée, puis reproposée au lancement suivant.
+    expect(await saine.lireEntete()).toBeUndefined()
+  })
+
+  it('le dit aussi quand on démarre après une relecture ratée (relecture)', async () => {
+    const apres = await rouvrir()
+    await apres.reprendreAuDemarrage({
+      ...base,
+      lirePointsEnregistres: () => Promise.reject(new Error('illisible (test)')),
+    })
+    expect(etat.sortieInterrompue).toBeNull()
+    apres.actions.demarrerSortie()
+    expect(etat.sortieInterrompue).toBe('illisible')
+  })
+
+  it('le dit aussi quand c’est l’en-tête qui ne se lit pas, s’il reste des points', async () => {
+    const illisible = { ...base, lireEntete: () => Promise.reject(new Error('illisible (test)')) }
+    const apres = await rouvrir()
+    apres.actions.demarrerSortie()
+    await apres.reprendreAuDemarrage(illisible)
+    expect(etat.sortieInterrompue).toBe('illisible')
+  })
+
+  it('retire l’avis de l’une quand l’autre s’est écrite d’elle-même', async () => {
+    const apres = await rouvrir()
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 100; i < 103; i++) apres.surPosition(position(i))
+    const fini = apres.actions.terminerSortie()
+    await apres.reprendreAuDemarrage(base)
+    await fini
+    await apres.ecrituresTerminees()
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+    apres.traceRattrapee(`sortie-${String(T0)}`)
+    expect(etat.sortieInterrompue).toBeNull()
+  })
+
+  /** A interrompue, B démarrée avant la lecture ; le disque refuse les deux. */
+  async function deuxRefusees(finie: 'avant' | 'après') {
+    const saine = base
+    const apres = await rouvrir()
+    base = { ...saine, saveTrack: () => Promise.reject(new Error('quota dépassé (test)')) }
+    rangement = () => Promise.resolve(false)
+    apres.actions.demarrerSortie()
+    for (let i = 100; i < 103; i++) apres.surPosition(position(i))
+    const fini = finie === 'avant' ? apres.actions.terminerSortie() : null
+    await apres.reprendreAuDemarrage(base)
+    await (fini ?? apres.actions.terminerSortie())
+    await apres.ecrituresTerminees()
+    const [a, b] = [`sortie-${String(T0)}`, `sortie-${String(T0 + 60_000)}`]
+    expect(rangees.map((t) => t.id).sort()).toEqual([a, b].sort())
+    return { apres, saine, a, b }
+  }
+
+  it('rattraper l’une n’efface pas le tampon de l’autre (relecture)', async () => {
+    const { apres, saine, a } = await deuxRefusees('après')
+    expect(await saine.compterPointsEnregistres()).toBe(3)
+    apres.traceRattrapee(a)
+    await apres.ecrituresTerminees()
+    expect(await saine.compterPointsEnregistres()).toBe(3)
+    expect(etat.sortieErreur).not.toBeNull()
+  })
+
+  it('rattraper l’autre ne dit pas la première rangée (relecture)', async () => {
+    const { apres, saine, a, b } = await deuxRefusees('avant')
+    apres.traceRattrapee(b)
+    await apres.ecrituresTerminees()
+    expect(await saine.compterPointsEnregistres()).toBe(0)
+    expect(etat.sortieInterrompue).toBe('non-ecrite')
+    apres.traceRattrapee(a)
+    expect(etat.sortieInterrompue).toBeNull()
+    expect(etat.sortieErreur).toBeNull()
+  })
+
   it('n’attend pas pour toujours quand il n’y a pas de base', async () => {
     const apres = await rouvrir()
     apres.actions.demarrerSortie()
@@ -973,7 +1087,7 @@ describe('sans stockage, une sortie finie trop tôt se dit (#1012)', () => {
       poser: (p: Partial<EtatSortie>) => poses.push(p),
       base: () => null,
     } as unknown as PortsSortie
-    expect(await rangerApresCoup({} as Track, ports)).toBe(false)
+    expect(await rangerApresCoup({} as Track, ports)).toBe('refusee')
     expect(poses[0]?.sortieErreur).toMatch(/exportez-la en GPX/)
   })
 })

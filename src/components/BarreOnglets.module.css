@@ -16,9 +16,10 @@
      aurait cassé la session au lieu de la renseigner. */
   z-index: var(--z-onglets);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  /* Deux conteneurs, nommés : sans nom, une règle visant l'icône mesure son
-     onglet et non la barre. */
+  /* Chaque onglet prend la largeur de son mot, puis tous se partagent le
+     reste. À quarts égaux, « Progression » n'y tenait pas en gros texte, et
+     la barre disait « Progrès » : un autre mot pour la même chose (#746). */
+  grid-template-columns: repeat(4, auto);
   container: barre / inline-size;
   background: var(--papier);
   /* Pas de bordure : elle s'ajoutait à la hauteur et décalait la barre d'un
@@ -48,8 +49,6 @@
   /* 44 px de haut au minimum, cible tactile de l'issue. */
   min-height: 44px;
   padding: var(--espace-3) var(--espace-2);
-  /* Le libellé se choisit sur la place de l'onglet, voir `.libelleCourt`. */
-  container: onglet / inline-size;
   border: none;
   background: none;
   color: var(--encre-douce);
@@ -83,64 +82,11 @@
 }
 
 .libelle {
-  /* La mention et non le corps : à 16 px, « Progression » ne tient pas dans
-     le quart d'un écran de 390 px et se coupait avant son dernier « n ». */
+  /* La mention et non le corps : quatre mots de front sur un téléphone,
+     « Progression » compris (`tests/e2e/texte-agrandi.spec.ts`). */
   font-size: var(--texte-mention);
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-/*
-  En gros texte à 390 px, « Progression » ne tient pas dans le quart de la
-  largeur : `overflow-wrap` le coupait en « Progressi / on », seconde ligne
-  hors de l'écran (#556, mesuré le 19/10). La barre affiche alors
-  « Progrès » ; le mot entier reste dans l'arbre d'accessibilité, masqué à
-  l'œil seulement (même technique que `.sr-only`).
-
-  Choix de présentation, tranché au jugement le 21/10 (§2). Écartée : l'icône
-  seule (« une icône seule se devine, et se devine mal »,
-  `core/maquetteOnglets.ts`). La même bascule joue aussi quand l'onglet
-  manque de place sans le gros texte, voir la requête de conteneur plus bas.
-*/
-.libelleCourt {
-  display: none;
-}
-
-:root[data-gros-texte='oui'] .libelleLong {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-:root[data-gros-texte='oui'] .libelleCourt {
-  display: inline;
-}
-
-/*
-  La même bascule quand c'est l'onglet qui manque de place, sans le mode
-  gros texte : « Progression » se coupait en deux à 320 px (#756). En `rem`,
-  pour suivre le texte du navigateur. La marge au-dessus du mot (5,06rem avec
-  les polices du conteneur) est voulue : celles de la CI sont plus larges, et
-  à 82 px de place il s'y coupait en deux.
-*/
-@container onglet (max-width: 5.25rem) {
-  .libelleLong {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .libelleCourt {
-    display: inline;
-  }
 }
 
 /*
@@ -155,6 +101,10 @@
 @container barre (max-width: 19rem) {
   .onglet {
     grid-column: span 2;
+    /* Pas de moitiés égales : à 320 px et 200 %, « Progression » demande plus
+       que la sienne. Le retrait latéral s'efface aussi, pour les polices plus
+       larges que celles du conteneur. */
+    padding-inline: 0;
   }
 
   .icone:not(:has(.temoin)) {

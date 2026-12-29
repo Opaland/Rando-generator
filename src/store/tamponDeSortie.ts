@@ -20,6 +20,8 @@ export interface TamponDeSortie {
    * disque ? C'est ce qui autorise à promettre qu'elle sera reproposée.
    */
   garder: (e: Enregistrement, seulementSi: () => boolean) => Promise<boolean>
+  /** Le disque tient-il cette sortie-là, et non une autre ? */
+  tient: (sortie: number) => boolean
   /** Ce que le disque contient, quand c'est un autre qui vient de le savoir. */
   contient: (points: number, sortie: number | null) => void
 }
@@ -68,6 +70,8 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
       enteteDue = null
     }
   }
+
+  const contenue = () => enteteDue?.demarreA ?? (effacementDu ? null : sortieGardee)
 
   async function rattraper(base: SentiersDb, e: Enregistrement): Promise<void> {
     await solder(base)
@@ -124,8 +128,7 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
       await ports.enfiler(async () => {
         const base = ports.base()
         if (!base || !seulementSi()) return
-        const contenue = enteteDue?.demarreA ?? (effacementDu ? null : sortieGardee)
-        if (contenue !== e.demarreA) return
+        if (contenue() !== e.demarreA) return
         try {
           await rattraper(base, e)
           entiere = true
@@ -135,6 +138,8 @@ export function creerTampon(ports: PortsTampon): TamponDeSortie {
       })
       return entiere
     },
+
+    tient: (sortie) => contenue() === sortie,
 
     contient(points, sortie) {
       pointsEcrits = points

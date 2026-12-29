@@ -81,7 +81,8 @@ const PLAFONDS: Record<string, number> = {
   // +1 le 27/12 (#774) : `zoneDemandee`, l'état que la carte lit.
   // +2 le 28/12 (#1004) : l'import et le branchement de `restaurerEtDire`.
   // +7 le 29/12 (#1089) : la reprise d'un réglage de plus, `annonceCalculLue`.
-  'appStore.ts': 1_120,
+  // +1 le 29/12 (#1012) : le rattrapage du démarrage prévient la sortie rangée.
+  'appStore.ts': 1_121,
   /*
     Descendu de 540 à 530 le 01/09, quand la recherche de lieu est sortie
     (#454) : 510 lignes après. Un plafond qu'on ne redescend pas après un
@@ -114,7 +115,8 @@ const PLAFONDS: Record<string, number> = {
   */
   // +4 le 27/12 (#774) : `loadZone` pose la zone demandée, puis la rend.
   // +1 : la demande ne se rend pas sous les pieds d'un chargement plus récent.
-  'trancheZone.ts': 499,
+  // +2 le 29/12 (#745) : le message d'une zone vide reçoit sa clé, deux fois.
+  'trancheZone.ts': 501,
   // L'extrait de zone servi par le site, et quand il l'emporte (#915).
   'extraitServi.ts': 95,
   /*
@@ -195,7 +197,9 @@ const PLAFONDS: Record<string, number> = {
   'sauvegardeDeposee.ts': 75,
   'trancheImport.ts': 480,
   'baseProtegee.ts': 45,
-  'enregistrementSlice.ts': 340,
+  // Relevé de 340 à 360 le 29/12 (#1012) : les traces que le disque a refusées se
+  // retiennent ici, entre deux tâches de la file ; ce qu'on en dit vit à côté.
+  'enregistrementSlice.ts': 360,
   // Sorties de la tranche ci-dessus le 27/12 (#1000), qui touchait son plafond.
   'fileDEcriture.ts': 65,
   'sortieInterrompue.ts': 110,
@@ -203,7 +207,9 @@ const PLAFONDS: Record<string, number> = {
   'trancheTrace.ts': 360,
   'trancheFiche.ts': 260,
   // 224 le 28/12 : un gzip se reconnaît avant le test ZIP (#985).
-  'lecture.ts': 224,
+  // Relevé de 224 à 230 le 29/12 (#1038) : l'analyse part d'un contenu déjà lu,
+  // pour ne plus lire trois fois le même fichier.
+  'lecture.ts': 230,
   'veilleGeo.ts': 130,
   // La clé d'API Anthropic de chacun (#673) : 74 lignes le 11/11, dont la
   // moitié dit où elle est gardée et pourquoi. Une clé, deux gestes.

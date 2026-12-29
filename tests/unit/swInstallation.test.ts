@@ -180,6 +180,15 @@ describe('une mise à jour du service worker (#1001)', () => {
     expect(await v1.demander('./', 'navigate')).toBe(page('v1'))
   })
 
+  it('sous la même empreinte, une page plus récente n’écrase pas celle qui sert (#1012)', async () => {
+    const { nav, v1 } = await appliV1()
+    nav.regler(servir('v2'))
+    expect(await nav.version('v1', V1).livrer()).toBe(false)
+    nav.regler(() => null)
+    expect(await v1.demander('./', 'navigate')).toBe(page('v1'))
+    expect(await v1.demander('./assets/index-v1.js')).toBe('index-v1.js@v1')
+  })
+
   it('ne prend pas la page d’avant dans le cache HTTP du navigateur', async () => {
     const { nav } = await appliV1()
     for (const url of ['./', './index.html']) nav.garderEnHttp(url, reponse(page('v1')))

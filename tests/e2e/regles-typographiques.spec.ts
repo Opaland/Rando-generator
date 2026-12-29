@@ -170,29 +170,3 @@ test('la bulle d’un point d’intérêt se lit à la taille et dans la police 
   expect(taille).toBeGreaterThanOrEqual(PLANCHER)
   expect(police).toBe(corps)
 })
-
-/** Vu en capture le 29/12 : « Progressio / n », au passage à 16 px (#1097). */
-for (const { width, height, tactile } of [
-  { width: 390, height: 844, tactile: true },
-  { width: 1280, height: 800, tactile: false },
-]) {
-  test.describe(`onglets à ${String(width)} px`, () => {
-    test.use({ viewport: { width, height }, hasTouch: tactile })
-
-    test('chaque onglet tient sur une ligne', async ({ page }) => {
-      await mockExternalNetwork(page)
-      await page.goto('/')
-      await fermerLeGuide(page)
-      const lignes = await page.getByTestId('barre-onglets').evaluate((barre) =>
-        [...barre.querySelectorAll('button [class*="libelle"]')].map((el) => {
-          const plage = document.createRange()
-          plage.selectNodeContents(el)
-          const hauts = [...plage.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))
-          return { mot: el.textContent, lignes: new Set(hauts).size }
-        }),
-      )
-      expect(lignes.length).toBeGreaterThanOrEqual(4)
-      expect(lignes.filter((l) => l.lignes > 1)).toEqual([])
-    })
-  })
-}

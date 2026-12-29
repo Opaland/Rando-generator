@@ -41,6 +41,22 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Clavier : le trait qui montre où l’on est ne se confond plus avec le tracé d’un GR (#1096).
 - Textes secondaires et avis d’erreur : plus contrastés, et l’erreur n’a plus le rouge du GR (#1096).
 
+## 1.2.1 — 29/12
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Sortie : si celle d’avant ne peut pas être relue, Sentiers le dit au lieu de l’effacer sans un mot (#1012).
+- Sortie : l’avis « pas enregistrée » disparaît quand elle a fini par l’être (#1012).
+- Carte : sur une tablette en gros texte, « + » et « − » visent de nouveau ce qu’on voit quand une fiche est ouverte (#1038).
+- Liste des itinéraires : le champ de filtre dit « numéro » et non plus « ref » (#1038).
+- Zone : autour d’une ville de Nouvelle-Calédonie où rien n’est balisé, Sentiers propose la zone du territoire (#745).
+- Onglets : « Progression » garde son nom en gros texte et sur un petit écran (#746).
+- Import : un gros export compressé deux fois (« .zip.gz ») s’ouvre, au lieu d’être refusé (#1065).
+- Carte : au téléphone, les boutons de droite ne cachent plus le bord de ce qu’on cadre (#1077).
+- Hors ligne : une mise à jour incomplète n’abîme plus la version déjà installée (#1012).
+
 ## 1.2.0 — 29/12
 
 ### Applicatif

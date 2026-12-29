@@ -159,23 +159,32 @@ self.addEventListener('message', (event) => {
 
 const PAGES = ['./', './index.html']
 
-/** Sans ce fichier du précache, l'application ne s'ouvre pas. */
+/** Sans ce fichier du précache, l'application ne s'ouvre pas ; la page est à part. */
 function estVital(url) {
-  return PAGES.includes(url) || /\.(js|css)$/.test(url)
+  return /\.(js|css)$/.test(url)
 }
 
 /**
- * La page rangée est-elle bien celle de cette version ? Un relais qui n'est
- * pas encore à jour peut rendre celle d'avant, dont les scripts ne sont pas
- * dans ce cache : hors ligne, elle resterait blanche.
+ * Va chercher les pages de cette version, sans rien ranger encore.
+ *
+ * Un relais qui n'est pas encore à jour peut rendre la page d'avant, dont les
+ * scripts ne sont pas dans ce cache : hors ligne, elle resterait blanche. Et
+ * quand l'empreinte n'a pas changé, ce cache est celui qui sert déjà : la
+ * vérifier après l'avoir rangée l'aurait écrasée (#1012).
  */
-async function verifierLaPage(cache) {
-  for (const page of PAGES) {
-    const html = await (await cache.match(page)).text()
-    for (const [script] of html.matchAll(/\.\/assets\/[\w.-]+\.(?:js|css)/g)) {
-      if (!self.__PRECACHE__.includes(script)) throw new Error(`page d'une autre version : ${script}`)
-    }
-  }
+async function chercherLesPages(fichiers) {
+  const pages = fichiers.filter((url) => PAGES.includes(url))
+  return Promise.all(
+    pages.map(async (url) => {
+      const reponse = await fetch(new Request(url, { cache: 'reload' }))
+      if (!reponse.ok) throw new Error(`page refusée : ${url}`)
+      const html = await reponse.clone().text()
+      for (const [script] of html.matchAll(/\.\/assets\/[\w.-]+\.(?:js|css)/g)) {
+        if (!self.__PRECACHE__.includes(script)) throw new Error(`page d'une autre version : ${script}`)
+      }
+      return [url, reponse]
+    }),
+  )
 }
 
 /*
@@ -194,13 +203,16 @@ async function installer() {
     // `reload` : l'hébergeur laisse dix minutes à une page dans le cache du
     // navigateur, qui rendrait donc volontiers celle de la version d'avant.
     // `allSettled` : rien ne doit encore s'écrire quand on efface plus bas.
+    const pages = await chercherLesPages(fichiers)
+    const autres = fichiers.filter((url) => !PAGES.includes(url))
     const issues = await Promise.allSettled(
-      fichiers.map((url) => cache.add(new Request(url, { cache: 'reload' }))),
+      autres.map((url) => cache.add(new Request(url, { cache: 'reload' }))),
     )
     issues.forEach((issue, i) => {
-      if (issue.status === 'rejected' && estVital(fichiers[i])) throw issue.reason
+      if (issue.status === 'rejected' && estVital(autres[i])) throw issue.reason
     })
-    await verifierLaPage(cache)
+    // La page en dernier : elle ne sert qu'avec tous ses scripts.
+    for (const [url, reponse] of pages) await cache.put(url, reponse)
   } catch (erreur) {
     // Un essai raté ne laisse rien derrière lui — sauf si ce cache servait
     // déjà : quand seul ce fichier-ci change, l'empreinte reste la même.

@@ -14,7 +14,7 @@ import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../co
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import { creerFileDEcriture } from './fileDEcriture.ts'
-import { direNonRangee, rangerApresCoup, rangerLInterrompue, resteAExporter } from './sortieInterrompue.ts'
+import { direNonRangee, idDeSortie, rangerApresCoup, rangerLInterrompue, resteAExporter, retirerLAvis } from './sortieInterrompue.ts'
 import { creerTampon } from './tamponDeSortie.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
 
@@ -45,7 +45,7 @@ export interface EtatSortie {
   sortieReprise: boolean
   sortieErreur: string | null
   /** Ce qu'est devenue la sortie d'avant, retrouvée trop tard (#1000). */
-  sortieInterrompue: 'rangee' | 'non-ecrite' | null
+  sortieInterrompue: 'rangee' | 'non-ecrite' | 'illisible' | null
   /** Le disque refuse la sortie en cours, qui n'est plus qu'en mémoire (#1003). */
   disqueRefuse: boolean
 }
@@ -101,6 +101,8 @@ export interface TrancheSortie {
   attendreLeTampon: () => void
   /** Retrouve une sortie que personne n'a terminée ; `null` sans stockage. */
   reprendreAuDemarrage: (base: SentiersDb | null) => Promise<void>
+  /** Le démarrage a fini par écrire cette trace, refusée plus tôt (#1012). */
+  traceRattrapee: (idTrace: string) => void
   /** Attend que les écritures en attente soient allées au disque. */
   ecrituresTerminees: () => Promise<void>
 }
@@ -115,6 +117,10 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
   const { enfiler } = file
   /** Une sortie a démarré pendant que les écritures étaient retenues. */
   let demarreeAvantLecture = false
+  /** Les traces que le disque a refusées, et le départ de leur sortie (#1012). */
+  const refusees = new Map<string, number | null>()
+  /** Une sortie attend sur le disque, que personne n'a pu relire (#1012). */
+  let illisible = false
 
   const tampon = creerTampon({
     base: ports.base,
@@ -156,8 +162,9 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         sortieReprise: false,
         sortieErreur: null,
         disqueRefuse: false,
-        sortieInterrompue: resteAExporter(ports.lire()),
+        sortieInterrompue: resteAExporter(ports.lire()) ?? (illisible ? 'illisible' : null),
       })
+      illisible = false
       void tampon.vider()
       void tampon.ecrireEntete(debut)
     },
@@ -200,7 +207,7 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         maintenant(),
       )
       ports.veille.arreter('sortie')
-      const trace = versTrace(fini, `sortie-${String(fini.demarreA ?? 0)}`)
+      const trace = versTrace(fini, idDeSortie(fini))
       ports.poser({
         enregistrement: enregistreurVide(),
         sortieReprise: false,
@@ -219,9 +226,12 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
       const avantLecture = file.retenue()
       const ecrite = await ports.rangerTrace(trace)
       if (!ecrite) {
+        refusees.set(trace.id, fini.demarreA)
         if (avantLecture) {
           void enfiler(async () => {
-            if (await rangerApresCoup(trace, ports)) tampon.contient(0, null)
+            const issue = await rangerApresCoup(trace, ports)
+            if (issue !== 'refusee') refusees.delete(trace.id)
+            if (issue === 'videe') tampon.contient(0, null)
           })
         } else if (ports.base()) {
           // Une promesse de reprise se vérifie avant de s'écrire (#1003).
@@ -298,16 +308,19 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
      * compte. L'interrompue n'est pas jetée pour autant : elle est rangée.
      */
     async reprendreAuDemarrage(base) {
+      let attendue = false
       try {
         const tete = await base?.lireEntete()
         if (!base || !tete) return
+        attendue = tete.demarreA !== null
         const repris = reprendreApresInterruption(
           tete,
           await base.lirePointsEnregistres(),
         )
         if (!repris) return
         if (demarreeAvantLecture) {
-          await rangerLInterrompue(repris, ports, maintenant())
+          const refusee = await rangerLInterrompue(repris, ports, maintenant())
+          if (refusee !== null) refusees.set(refusee, repris.demarreA)
           return
         }
         if (ports.lire().enregistrement.etat !== 'repos') return
@@ -318,10 +331,25 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         await tampon.ecrireEntete(repris)
       } catch {
         // Un tampon illisible ne doit pas empêcher l'application d'ouvrir.
+        // Celle qui démarre l'efface, et le dit (#1012). Sans en-tête lisible,
+        // des points restés là disent qu'il y en avait une.
+        attendue ||= (await base?.compterPointsEnregistres().catch(() => 0) ?? 0) > 0
+        if (attendue && demarreeAvantLecture) {
+          ports.poser({ sortieInterrompue: 'illisible' })
+        } else illisible = attendue
       } finally {
         file.relacher()
         demarreeAvantLecture = false
       }
+    },
+
+    traceRattrapee(idTrace) {
+      const depart = refusees.get(idTrace) ?? null
+      if (!refusees.delete(idTrace)) return
+      // Une autre n'est encore qu'en mémoire : le conseil de l'exporter vaut.
+      if (refusees.size === 0) retirerLAvis(ports)
+      // Rangée, elle ne doit pas être reproposée — mais elle seule.
+      void tampon.vider(() => auRepos() && depart !== null && tampon.tient(depart))
     },
 
     ecrituresTerminees: file.terminees,
