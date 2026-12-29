@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
-import { REQUETE_COMPACTE } from '../../lib/ecran.ts'
+import { REQUETE_BASSE, REQUETE_COMPACTE } from '../../lib/ecran.ts'
 
 const CREDIT_DEPLIE =
   '.maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show'
@@ -60,7 +60,9 @@ export function useCreditReplie(
 
   useEffect(() => {
     if (!ready || !panneauOuvert) return
-    if (!window.matchMedia(REQUETE_COMPACTE).matches) return
+    // Téléphone couché : assez large pour la disposition du bureau, trop bas
+    // pour elle. À 844 × 390, le crédit couvrait « Voir la fiche » (29/12).
+    if (!window.matchMedia(`${REQUETE_COMPACTE}, ${REQUETE_BASSE}`).matches) return
     repliePourLaPlace.current = false
     replier(containerRef.current)
   }, [containerRef, ready, panneauOuvert])

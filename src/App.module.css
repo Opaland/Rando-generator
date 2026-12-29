@@ -597,6 +597,50 @@
 }
 
 /*
+  Écran court, feuille à mi-hauteur : la bande de carte ne tient pas le zoom,
+  la boussole, ▶, « Ma position » et le ⓘ du crédit. Mesuré à 320 × 568 : le ⓘ
+  couvrait « Ma position » en entier (0 point peint sur 25). La boussole et ▶
+  s'effacent, comme fiche ouverte (#584) ; ils reviennent feuille repliée, et
+  « Démarrer » reste sous « Sorties ».
+
+  600 px est tranché au jugement (§2) : 568 est touché, 640 ne l'est pas. Seule
+  la présentation en dépend.
+*/
+@media (max-width: 800px) and (max-height: 600px) {
+  .layout:has([data-position='moitie']) .main :global(.maplibregl-ctrl-compass),
+  .layout:has([data-position='moitie']) .main :global([data-testid='demarrer-rapide']) {
+    display: none;
+  }
+}
+
+/*
+  Téléphone couché au-dessus du point de rupture (844 × 390) : disposition du
+  bureau, hauteur d'un tiroir. En gros texte, la phrase de l'en-tête prenait
+  six lignes et 201 px sur 390, et le « − » du zoom n'avait plus un point
+  peint. Elle vit alors dans « À propos », comme au téléphone (#584) ; la
+  boussole s'efface aussi. Le seuil est `HAUTEUR_BASSE_MAX` (`src/lib/ecran.ts`).
+*/
+@media (min-width: 801px) and (max-height: 480px) {
+  .privacy {
+    display: none;
+  }
+
+  .brand {
+    flex: 1;
+  }
+
+  .main :global(.maplibregl-ctrl-compass) {
+    display: none;
+  }
+
+  /* Replié, le crédit fait 24 px et son « ⓘ » 44 au doigt : il dépassait de
+     dix pixels sous l'écran. */
+  .main :global(.maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show)) {
+    min-height: 40px;
+  }
+}
+
+/*
   Au-dessus du point de rupture, la fiche occupe toute la hauteur du bord
   droit : le zoom, en haut à droite, s'en écarte comme « Ma position »
   (LocateButton.module.css). Mesuré le 19/10 (#553) : à 1 280 le centre des

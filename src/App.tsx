@@ -435,6 +435,12 @@ function App() {
         ) {
           setFeuille('repliee')
         }
+        // Retoucher sur la carte le tracé déjà choisi rouvre sa fiche, dont
+        // l'identifiant ne change pas : c'est la lecture du profil, relancée à
+        // chaque ouverture, qui le dit. Feuille ouverte, elle resterait cachée.
+        if (etat.detailItineraryId !== null && etat.elevationLoading && !precedent.elevationLoading) {
+          setFeuille('repliee')
+        }
         // Même geste pour le tracé (#546) : on trace sur la carte, la
         // feuille à mi-course recouvrait le panneau de tracé tout entier.
         if (etat.drawMode && !precedent.drawMode) setFeuille('repliee')

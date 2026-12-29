@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.5.0'
+export const VERSION = '1.5.1'
 
 export const NOUVEAUTES = [
-  'La Corse, la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte se choisissent comme zones.',
-  'Les sigles de la légende et les signes de la liste s’expliquent quand on les touche.',
-  'Un balisage effacé ? La fiche donne votre position à copier dans le signalement.',
+  'Une sauvegarde restaurée réécrit aussi les sorties que l’appareil plein avait refusées.',
+  'Sur un petit téléphone, « Ma position » et « Annuler » ne sont plus cachés.',
+  'Un objectif compte d’un trait un sentier que la carte découpe en morceaux.',
 ] as const

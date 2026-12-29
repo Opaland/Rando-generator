@@ -149,6 +149,7 @@ function banc(
       Promise.resolve(
         base as unknown as Awaited<ReturnType<DependancesSauvegarde['baseOuverte']>>,
       ),
+    rattraper: () => Promise.resolve(0),
     identifiantsPerso: () => Promise.resolve(new AllocateurPerso()),
     recalculer: () => {
       journal.push('recalculer')
