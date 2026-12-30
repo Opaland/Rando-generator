@@ -21,6 +21,11 @@ export const MESSAGE_SORTIE_SANS_COPIE =
   'indisponible). Elle disparaîtra, au moins en partie, à la fermeture de ' +
   'Sentiers : exportez-la en GPX, dans « Mes sorties », avant de fermer.'
 
+/** « Terminer » sans tracé possible : rien n'est rangé, et on dit pourquoi. */
+export const MESSAGE_SORTIE_SANS_TRACE =
+  'Rien n’a été enregistré : il faut au moins deux positions pour tracer une ' +
+  'sortie, et l’appareil n’en a pas envoyé assez.'
+
 /** L'identifiant de la trace d'une sortie : le même à chaque rangement. */
 export function idDeSortie(e: Enregistrement): string {
   return `sortie-${String(e.demarreA ?? 0)}`
