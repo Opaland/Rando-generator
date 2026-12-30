@@ -6,7 +6,7 @@
 export const VERSION = '1.9.0'
 
 export const NOUVEAUTES = [
-  'Le tableau de bord se lit sur une période : cette année, l’année passée ou deux dates.',
+  'La fiche cherche les commerces, les lits et la mairie des villages traversés, à votre demande.',
   'Tracer un itinéraire par un tronçon marqué fermé dans OpenStreetMap vous prévient.',
   'Le fichier de ce qu’il reste à marcher prévient des tronçons marqués fermés.',
 ] as const

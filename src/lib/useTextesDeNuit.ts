@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Les textes de la nuit d'une fonction (#796, #797), lus au premier objet qui
+ * Les textes de la nuit d'une fonction (#795 à #797), lus au premier objet qui
  * peut en montrer un. Un fichier absent (404 : aucun texte écrit) est retenu
  * pour la session ; une panne de réseau se retente à l'objet suivant.
  */
-export type FonctionAffichee = 'gr-etapes' | 'zones'
+export type FonctionAffichee = 'gr-etapes' | 'zones' | 'itineraires'
 
 const chargements = new Map<FonctionAffichee, Promise<unknown>>()
 

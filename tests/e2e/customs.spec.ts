@@ -10,7 +10,7 @@ test('itinéraire perso : import GPX cible, progression, suppression, persistanc
   // Premier lancement : le guide d'accueil est affiché.
   await expect(page.getByTestId('onboarding')).toBeVisible()
   await expect(page.getByTestId('onboarding')).toContainText(
-    'Choisissez une zone',
+    'choisissez une zone',
   )
 
   // Importer un GPX comme itinéraire À FAIRE (aucune zone chargée).

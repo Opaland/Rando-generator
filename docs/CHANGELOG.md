@@ -35,6 +35,23 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Tracé : dessiner un itinéraire qui emprunte un tronçon marqué fermé dans OpenStreetMap vous prévient (#1121).
 - Objectifs : « Emporter ce qu'il reste » prévient d'un tronçon marqué fermé, à l'écran et dans le GPX (#1121).
 
+## 1.8.0 — 30/12
+
+### Moteur
+
+#### Nouveautés — features
+
+- Itinéraire : la nuit, Claude présente les GR et GR de Pays des zones
+  publiées, à partir de ce qu'OpenStreetMap en dit (#795).
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Fiche : « Au village » cherche, à votre demande, les commerces, les lits, les tables, la mairie et le dépannage à moins d'un kilomètre du tracé, village par village (#285).
+- Guide de démarrage : « À propos » le rouvre à tout moment ; il nomme les onglets et l'endroit où ajouter ses sorties (#767).
+- « À propos » et la page « Pourquoi » se lient dans les deux sens (#767).
+
 ## 1.7.0 — 29/12
 
 ### Applicatif

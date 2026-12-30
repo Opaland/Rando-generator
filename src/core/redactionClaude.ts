@@ -132,6 +132,19 @@ export const CONSIGNE_ZONE = [
   'Forme : deux ou trois phrases, au vouvoiement s’il en faut un, sans titre, sans liste, sans mise en forme. Ton sobre.',
 ].join('\n')
 
+/** La consigne de la présentation d'un itinéraire (`faitsDItineraire`, textes de la nuit, #795). */
+export const CONSIGNE_ITINERAIRE = [
+  'Tu écris, en français, la courte présentation d’un itinéraire de randonnée balisé, à partir des faits fournis en JSON : d’où à où il va, sur quelle sorte de voies il passe, et quels autres itinéraires il suit ou croise.',
+  ...REGLES,
+  '- Une valeur à null ou une liste vide ne se mentionne pas : n’écris jamais qu’il ne croise ou ne suit aucun itinéraire.',
+  '- Ne dis « GR » ou « GR de Pays » que si ref ou nom l’écrivent. Reprends les noms tels quels.',
+  '- depart et arrivee sont ceux qu’OpenStreetMap donne au tracé ; s’ils sont identiques, il revient à son point de départ. tronconDe nomme les parcours plus longs dont il fait partie.',
+  '- voiesPourcent donne des parts de la longueur : cite la ou les plus grandes. autresOuInconnues ne se mentionne pas. Ne parle ni de revêtement, ni de forêt, ni de circulation.',
+  '- suitAussi : les deux itinéraires empruntent les mêmes chemins sur ce nombre de kilomètres. croise : ils se touchent. Ces listes ne sont pas complètes : écris « notamment », et cite trois noms au plus dans chacune.',
+  '- Rien sur le relief, les paysages, la difficulté, la durée, la saison, la sécurité ou l’équipement : les faits n’en disent rien.',
+  'Forme : deux ou trois phrases, au vouvoiement s’il en faut un, sans titre, sans liste, sans mise en forme. Ton sobre.',
+].join('\n')
+
 /** Le message envoyé : les faits, et rien d'autre. */
 export function messageDesFaits(faits: unknown): string {
   return `Faits (JSON) :\n${JSON.stringify(faits, null, 1)}`
