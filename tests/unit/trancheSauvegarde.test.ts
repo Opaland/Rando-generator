@@ -223,6 +223,28 @@ describe('exporterSauvegarde', () => {
     expect(etat().sauvegardeErreur).toBeNull()
   })
 
+  it('attend que la base soit relue : la copie n’oublie pas les années passées', async () => {
+    // Un fichier importé pendant l'ouverture de la base rend le bouton
+    // cliquable alors que l'historique n'est pas encore en mémoire.
+    const { deps, telechargements } = banc({ ...etatInitial(), tracks: [TRACE_B] })
+    deps.identifiantsPerso = () => {
+      deps.set({ tracks: [TRACE_A, TRACE_B] })
+      return Promise.resolve(new AllocateurPerso())
+    }
+    await trancheSauvegarde(deps).exporterSauvegarde()
+    const relue = await lireArchiveBackup(await telechargements[0]!.contenu.arrayBuffer())
+    expect(relue.tracks.map((t) => t.id)).toEqual(['a', 'b'])
+  })
+
+  it('une sauvegarde coupée au téléchargement est dite incomplète', async () => {
+    const { deps, etat } = banc()
+    const entiere = new Uint8Array(await (await archive({ tracks: [TRACE_A] })).arrayBuffer())
+    await trancheSauvegarde(deps).importerSauvegarde(
+      new File([entiere.slice(0, entiere.length - 20)], 'coupee.json.gz'),
+    )
+    expect(etat().sauvegardeErreur).toMatch(/^coupee\.json\.gz : .*incomplète/)
+  })
+
   it('dit aussi sous « Sauvegarde » qu’un fichier ne se lit pas (#1039)', async () => {
     const { deps, etat, erreurs } = banc()
     await trancheSauvegarde(deps).importerSauvegarde(
