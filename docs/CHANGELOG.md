@@ -26,23 +26,6 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.8.0
 
-## 1.8.0 — 30/12
-
-### Moteur
-
-#### Nouveautés — features
-
-- Itinéraire : la nuit, Claude présente les GR et GR de Pays des zones
-  publiées, à partir de ce qu'OpenStreetMap en dit (#795).
-
-### Applicatif
-
-#### Nouveautés — features
-
-- Fiche : « Au village » cherche, à votre demande, les commerces, les lits, les tables, la mairie et le dépannage à moins d'un kilomètre du tracé, village par village (#285).
-- Guide de démarrage : « À propos » le rouvre à tout moment ; il nomme les onglets et l'endroit où ajouter ses sorties (#767).
-- « À propos » et la page « Pourquoi » se lient dans les deux sens (#767).
-
 ### Moteur
 
 #### Bugs corrigés
@@ -60,6 +43,23 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Sortie : terminée sans position reçue, elle dit que rien n'a été enregistré ; une seule position ne range plus une sortie de 0 km (#1133).
 - Import : toucher deux fois un doublon ne l'ajoute plus deux fois (#1134).
 - Sauvegarde : faite pendant le démarrage, elle attend toutes vos sorties ; restaurée incomplète, elle le dit (#1134).
+
+## 1.8.0 — 30/12
+
+### Moteur
+
+#### Nouveautés — features
+
+- Itinéraire : la nuit, Claude présente les GR et GR de Pays des zones
+  publiées, à partir de ce qu'OpenStreetMap en dit (#795).
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Fiche : « Au village » cherche, à votre demande, les commerces, les lits, les tables, la mairie et le dépannage à moins d'un kilomètre du tracé, village par village (#285).
+- Guide de démarrage : « À propos » le rouvre à tout moment ; il nomme les onglets et l'endroit où ajouter ses sorties (#767).
+- « À propos » et la page « Pourquoi » se lient dans les deux sens (#767).
 
 ## 1.7.0 — 29/12
 
