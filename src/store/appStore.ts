@@ -964,6 +964,7 @@ export const useAppStore = create<AppState>()((set, get) => {
           tracks: etat.tracks,
           customItineraries: etat.customItineraries,
           parcoursDeclares: etat.parcoursDeclares,
+          objectifs: etat.objectifs,
           toleranceMeters: etat.toleranceMeters,
           completionPct: etat.completionPct,
         }
@@ -975,6 +976,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       baseOuverte,
       rattraper: (db) => rattraperLaBase(db, get, sortie.traceRattrapee),
       identifiantsPerso,
+      ajouterObjectifs: (ids) => get().ajouterObjectifs(ids),
       recalculer: recompute,
       telecharger: downloadBlob,
       maintenant: () => new Date().toISOString(),

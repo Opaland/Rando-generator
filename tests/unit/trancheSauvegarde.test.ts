@@ -78,6 +78,7 @@ function etatInitial(): LectureSauvegarde {
     tracks: [],
     customItineraries: [],
     parcoursDeclares: [],
+    objectifs: [],
     toleranceMeters: 25,
     completionPct: 80,
   }
@@ -151,6 +152,10 @@ function banc(
       ),
     rattraper: () => Promise.resolve(0),
     identifiantsPerso: () => Promise.resolve(new AllocateurPerso()),
+    ajouterObjectifs: (ids) => {
+      courant = { ...courant, objectifs: [...courant.objectifs, ...ids] }
+      return Promise.resolve()
+    },
     recalculer: () => {
       journal.push('recalculer')
       return Promise.resolve()
@@ -195,6 +200,15 @@ beforeEach(() => {
 })
 
 describe('exporterSauvegarde', () => {
+  // #1150 : la seule copie qui vous appartienne les oubliait.
+  it('emporte les objectifs', async () => {
+    const b = banc({ ...etatInitial(), objectifs: [7, -1] })
+    await trancheSauvegarde(b.deps).exporterSauvegarde()
+    const [remis] = b.telechargements
+    const relue = await lireArchiveBackup(await new Response(remis?.contenu).arrayBuffer())
+    expect(relue.objectifs).toEqual([7, -1])
+  })
+
   it('remet un fichier daté de l’instant de l’export', async () => {
     // Le nom du fichier vient de `maintenant()`, injecté pour cette raison :
     // un nom qui change à chaque seconde ne s'asserte pas.

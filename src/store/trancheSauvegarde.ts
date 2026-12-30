@@ -7,6 +7,7 @@ import {
   fusionnerItineraires,
   fusionnerTraces,
   lireArchiveBackup,
+  objectifsAImporter,
   serialiserBackup,
   BackupError,
 } from '../core/backup.ts'
@@ -78,6 +79,7 @@ export interface LectureSauvegarde {
   tracks: Track[]
   customItineraries: Itinerary[]
   parcoursDeclares: ParcoursDeclare[]
+  objectifs: number[]
   toleranceMeters: number
   completionPct: number
 }
@@ -109,6 +111,8 @@ export interface DependancesSauvegarde {
   rattraper: (db: SentiersDb | null) => Promise<number>
   /** Le distributeur de numéros perso du store, une fois la base lue (#543). */
   identifiantsPerso: () => Promise<AllocateurPerso>
+  /** Épingle des objectifs de plus, sans toucher à ceux d'ici (#1150). */
+  ajouterObjectifs: (ids: number[]) => Promise<void>
   recalculer: () => Promise<void>
   /**
    * Remettre le fichier à l'utilisateur.
@@ -230,11 +234,23 @@ export function trancheSauvegarde(
       await deps.recalculer()
     }
 
+    // Après une écriture refusée, rien de plus : un objectif désignerait un
+    // itinéraire personnel qui n'est peut-être pas entré.
+    const neufsObjectifs = ecrit.interrompue
+      ? []
+      : objectifsAImporter(
+          deps.lire().objectifs,
+          backup.objectifs,
+          backup.customItineraries,
+          persos.renumerotes,
+        )
+    if (neufsObjectifs.length > 0) await deps.ajouterObjectifs(neufsObjectifs)
+
     // Les réglages de la sauvegarde ne sont **jamais** repris : restaurer
     // ajoute sans remplacer, comme le promettent l'écran, le PRD et les
     // personas. Ils les remettaient sans le dire — tranché par Cédric le
     // 20/10 (#559, point 2). Ils restent écrits dans le fichier.
-    deps.set({ backupMessage: resumeDeRestauration(ecrit, traces, persos, rattrapes) })
+    deps.set({ backupMessage: resumeDeRestauration(ecrit, traces, persos, rattrapes, neufsObjectifs.length) })
   }
 
   return {
@@ -265,6 +281,7 @@ export function trancheSauvegarde(
           // changement de navigateur — et la sauvegarde, « la seule copie qui
           // vous appartienne », mentirait par omission (issue #158).
           parcoursDeclares: etat.parcoursDeclares,
+          objectifs: etat.objectifs,
           exportedAt: deps.maintenant(),
         })
         const octets = await compresserBackup(serialiserBackup(backup))

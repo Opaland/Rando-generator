@@ -24,6 +24,8 @@ export interface EtatObjectifs {
 export interface ActionsObjectifs {
   /** Épingle (ou dépingle) un itinéraire comme objectif. */
   basculerObjectif: (id: number) => Promise<void>
+  /** Épingle ceux d'une sauvegarde, sans toucher aux autres (#1150). */
+  ajouterObjectifs: (ids: number[]) => Promise<void>
   /** Ce qu'il reste sur un objectif : mètres, pourcentage, tronçons. */
   resumeDeLObjectif: (id: number) => ResumeObjectif | null
 }
@@ -67,19 +69,23 @@ interface DependancesObjectifs {
 export function trancheObjectifs(
   deps: DependancesObjectifs,
 ): ActionsObjectifs {
+  const poser = (objectifs: number[]) =>
+    deps.enregistrerReglage('objectifs', JSON.stringify(objectifs), () => {
+      deps.set({ objectifs })
+    })
+
   return {
     async basculerObjectif(id) {
       const actuels = deps.lire().objectifs
-      const objectifs = actuels.includes(id)
-        ? actuels.filter((autre) => autre !== id)
-        : [...actuels, id]
-      await deps.enregistrerReglage(
-        'objectifs',
-        JSON.stringify(objectifs),
-        () => {
-          deps.set({ objectifs })
-        },
+      await poser(
+        actuels.includes(id)
+          ? actuels.filter((autre) => autre !== id)
+          : [...actuels, id],
       )
+    },
+
+    async ajouterObjectifs(ids) {
+      await poser([...new Set([...deps.lire().objectifs, ...ids])])
     },
 
     resumeDeLObjectif(id) {
