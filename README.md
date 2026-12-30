@@ -157,7 +157,8 @@ par le CLI Playwright.
    **Côtes-d'Armor** et le **Finistère** (en Bretagne), la
    **Loire-Atlantique** et le **Maine-et-Loire** (en Pays de la Loire), le
    **Pas-de-Calais** (en Hauts-de-France) — venus
-   pour leur plan départemental de randonnée ouvert —, la **Corse**, la
+   pour leur plan départemental de randonnée ouvert, ou pour ses circuits
+   balisés en Saône-et-Loire —, la **Corse**, la
    **Guadeloupe**, la **Martinique**, la **Guyane**, **La Réunion**,
    **Mayotte**, ou la
    **Nouvelle-Calédonie**

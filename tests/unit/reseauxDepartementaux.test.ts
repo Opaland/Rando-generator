@@ -14,4 +14,12 @@ describe('« Données et licences », réseaux départementaux', () => {
     const texte = html.replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' ')
     expect(texte).toContain('© Source : Conseil départemental du Finistère - 02/02/2024')
   })
+
+  it('n’attribue pas les « Balades vertes » au plan départemental, et le garde aux autres', () => {
+    const html = renderToStaticMarkup(createElement(ReseauxDepartementaux))
+    const lignes = html.split('</li>').map((l) => l.replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' '))
+    const ligne = (debut: string) => lignes.find((l) => l.startsWith(debut))
+    expect(ligne('En Saône-et-Loire')).toContain('« Balades vertes » du Département (© Département de Saône-et-Loire')
+    expect(ligne('Dans le Loiret')).toContain('(son plan des itinéraires de promenade et de randonnée, © ')
+  })
 })
