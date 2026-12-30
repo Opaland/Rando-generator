@@ -147,6 +147,7 @@ export function BoutonEmporter({ itin }: { itin: Itinerary }) {
             setSansServiceWorker(true)
             return
           }
+          setSansServiceWorker(false)
           arreter.current = stop
           // Au second appui, seuls des points d'intérêt manqués repartent.
           const poisADemander = progres === null || poisEmportes === false
@@ -215,9 +216,11 @@ export function BoutonEmporter({ itin }: { itin: Itinerary }) {
       )}
       {sansServiceWorker && (
         <p className={styles.aide} role="status">
-          Le mode hors-ligne n’est pas actif sur cette page : rechargez-la,
-          puis réessayez. S’il ne revient pas, c’est que le navigateur ne
-          l’autorise pas ici — il demande une adresse en <code>https</code>.
+          Le mode hors-ligne n’est pas encore actif : il s’installe à la
+          première visite, après la carte et la zone. Réessayez dans une
+          minute, puis rechargez la page. S’il ne vient toujours pas, c’est que
+          le navigateur ne l’autorise pas ici : il demande une adresse en{' '}
+          <code>https</code>.
         </p>
       )}
     </div>

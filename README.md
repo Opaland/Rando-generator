@@ -604,7 +604,8 @@ rien.
 L'application s'installe et se relance **sans réseau** une fois visitée
 (service worker, `public/sw.js`). Fonctionnent hors connexion :
 
-- l'application elle-même et son interface — une mise à jour qui n'arrive pas
+- l'application elle-même et son interface, installées après la carte et la
+  première zone pour ne pas leur prendre le débit — une mise à jour qui n'arrive pas
   entière est refusée, et la version d'avant reste ; un réseau présent mais
   muet n'est attendu que quatre secondes, y compris pour le profil d'une
   randonnée emportée ;
