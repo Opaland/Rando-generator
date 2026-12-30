@@ -50,7 +50,9 @@ const PLAFONDS: Record<string, number> = {
   'ItineraryDetail.tsx': 640,
   'ActionsDeLaFiche.tsx': 105,
   'EtapesDeLItineraire.tsx': 165,
-  'PoiSection.tsx': 250,
+  'PoiSection.tsx': 215,
+  // Les services des villages, à la demande (#285) : 190 lignes.
+  'AuVillage.tsx': 205,
   // L'avis et ses trois voisins (#1098). Relevés du même geste, de quelques
   // lignes chacun : `Avis` demande un mot en gras et un signe, là où un
   // paragraphe ne demandait rien (AvisDInterruption, ZonePicker, Enregistreur,
@@ -93,7 +95,8 @@ const PLAFONDS: Record<string, number> = {
   // tiennent au dialogue. Le sommaire et la section ont leur composant.
   // 260 le 29/12 : ce que vaut un tronçon marqué fermé (#1102), onze lignes de
   // texte, et les chiffres du calcul importés plutôt que recopiés (#766).
-  'About.tsx': 260,
+  // 270 → 285 : le guide rouvrable et le lien « Pourquoi » (#767).
+  'About.tsx': 285,
   'SectionDAPropos.tsx': 40,
   'SommaireAPropos.tsx': 35,
   'LienAide.tsx': 50,
@@ -202,7 +205,8 @@ const PLAFONDS: Record<string, number> = {
   // sien ; l'extraire pour un seul appelant ne ferait que le disperser.
   // 165 → 170 le 29/12 (#887) : le focus rendu quand le guide s'efface devant
   // l'exemple, sans le reprendre à la sortie.
-  'EmptyState.tsx': 170,
+  // 181 : rouvert avec des données, il tait l'exemple (#767).
+  'EmptyState.tsx': 195,
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
