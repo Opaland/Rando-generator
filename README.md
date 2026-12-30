@@ -466,7 +466,9 @@ Quand OpenStreetMap marque un chemin fermé à pied — en travaux, interdit aux
 piétons ou d'accès interdit —, la carte le **barre**, la fiche le dit en
 donnant le motif, la longueur et la date, et « Prochaine sortie » comme les
 objectifs préviennent sur la ligne concernée, sans changer leur classement
-(#804). Le pourcentage ne bouge pas.
+(#804). Le pourcentage ne bouge pas. Un tracé dessiné sur la carte et le GPX
+de « ce qu'il reste » préviennent aussi quand ils y passent, sans le
+contourner ; le fichier l'écrit dans sa description (#1121).
 
 **L'absence d'avertissement ne veut pas dire que le passage est libre**, et
 la fiche l'écrit : beaucoup de fermetures ne sont jamais saisies. La date est

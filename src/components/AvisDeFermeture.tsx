@@ -1,4 +1,4 @@
-import { cheminsFermes, type CheminFerme } from '../core/fermeture.ts'
+import { cheminsFermes, compteDeFermes, type CheminFerme } from '../core/fermeture.ts'
 import { vientDOpenStreetMap } from '../core/provenance.ts'
 import { polylineLengthMeters } from '../core/sampling.ts'
 import type { Fermeture, Itinerary } from '../core/types.ts'
@@ -56,7 +56,7 @@ export function AvisDeFermeture({ itin }: { itin: Itinerary }) {
   return (
     <Avis
       ton="attention"
-      mot={fermes.length === 1 ? '1 tronçon marqué fermé' : `${String(fermes.length)} tronçons marqués fermés`}
+      mot={compteDeFermes(fermes.length)}
       testId="detail-fermeture"
       suite={
         <>

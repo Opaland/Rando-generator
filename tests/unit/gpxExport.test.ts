@@ -323,6 +323,20 @@ describe('gpxDuReste (#801)', () => {
     expect(seul).not.toContain('<copyright')
   })
 
+  it('porte l’avertissement en description, à sa place dans le schéma, et rien sinon (#1121)', () => {
+    const averti = gpxDuReste({
+      name: 'GR 7',
+      portions: PORTIONS,
+      attribution: gpxAttributionFor('GR'),
+      createdAt: CREATED_AT,
+      avertissement: 'Passe par <1> tronçon',
+    })
+    expect(averti).toMatch(
+      /<\/name>\n {4}<desc>Passe par &lt;1&gt; tronçon<\/desc>\n {4}<copyright /,
+    )
+    expect(gpx).not.toContain('<desc>')
+  })
+
   it('refuse d’écrire un fichier quand il ne reste rien', () => {
     expect(() =>
       gpxDuReste({ name: 'GR 7', portions: [], attribution: null, createdAt: CREATED_AT }),

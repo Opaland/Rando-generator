@@ -24,9 +24,16 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.8.0
+## Depuis la 1.9.0
+
+## 1.9.0 — 30/12
 
 ### Applicatif
+
+#### Nouveautés — features
+
+- Tracé : dessiner un itinéraire qui emprunte un tronçon marqué fermé dans OpenStreetMap vous prévient (#1121).
+- Objectifs : « Emporter ce qu'il reste » prévient d'un tronçon marqué fermé, à l'écran et dans le GPX (#1121).
 
 #### Bugs corrigés
 
