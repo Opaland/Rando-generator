@@ -256,7 +256,7 @@ function classify(tags: Record<string, string>): PoiKind | null {
   return null
 }
 
-function trimmed(value: string | undefined): string | null {
+export function trimmed(value: string | undefined): string | null {
   return typeof value === 'string' && value.trim() !== '' ? value.trim() : null
 }
 
@@ -285,7 +285,7 @@ function potabilite(tags: Record<string, string>): PoiDetails['drinkingWater'] {
   }
 }
 
-function detailsOf(
+export function detailsOf(
   tags: Record<string, string>,
   horodatage: string | undefined,
 ): PoiDetails {

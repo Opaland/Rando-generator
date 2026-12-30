@@ -1,0 +1,48 @@
+/* « Au village » (#285) : un village par pli, dans l'ordre du chemin. */
+.village {
+  border: 1px solid var(--gris-vert-clair);
+  border-radius: var(--rayon);
+  background: var(--blanc-carte);
+  padding: 0 var(--pas-3);
+}
+
+.village + .village {
+  margin-top: var(--pas-2);
+}
+
+.village summary {
+  min-height: 44px;
+  padding: var(--pas-2) 0;
+  cursor: pointer;
+}
+
+.village[open] {
+  padding-bottom: var(--pas-3);
+}
+
+.nom {
+  font-weight: 600;
+  margin-right: var(--pas-2);
+}
+
+.faits {
+  font-size: var(--texte-mention);
+  color: var(--encre-douce);
+}
+
+.faits a {
+  color: var(--action-lisible);
+}
+
+.genre {
+  margin: var(--pas-2) 0 var(--pas-1);
+}
+
+.services {
+  margin: 0;
+  padding-left: var(--pas-4);
+  display: grid;
+  gap: var(--pas-2);
+  font-size: var(--texte-courant);
+  overflow-wrap: anywhere;
+}

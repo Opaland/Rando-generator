@@ -8,6 +8,7 @@ import {
 } from '../core/matching.ts'
 import { DEFAULT_TOLERANCE_METERS, STEP_METERS } from '../core/types.ts'
 import { NETWORK_EXPLANATIONS } from '../lib/networkDisplay.ts'
+import { parTestId } from '../lib/focusSuivant.ts'
 import { useAPropos } from '../store/aPropos.ts'
 import { SectionDAPropos } from './SectionDAPropos.tsx'
 import styles from './About.module.css'
@@ -44,13 +45,19 @@ export function About() {
   const open = useAPropos((s) => s.ouvert)
   const section = useAPropos((s) => s.section)
   const onClose = useAPropos((s) => s.fermer)
+  const demanderLeGuide = useAPropos((s) => s.demanderLeGuide)
   const dialogRef = useRef<HTMLDialogElement | null>(null)
 
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
     if (open && !dialog.open) dialog.showModal()
-    if (!open && dialog.open) dialog.close()
+    if (!open && dialog.open) {
+      dialog.close()
+      // Le dialogue vient de rendre le focus à son bouton : le guide, demandé
+      // d'ici (#767), le prend après lui.
+      if (useAPropos.getState().guideDemande) parTestId('onboarding-fermer')()?.focus()
+    }
     if (!open) return
     if (section) amener(dialog, section)
     else dialog.scrollTop = 0
@@ -90,6 +97,20 @@ export function About() {
             if (dialogRef.current) amener(dialogRef.current, cle)
           }}
         />
+
+        <div className={styles.aide}>
+          <button
+            type="button"
+            className="btn-secondary"
+            data-testid="about-guide"
+            onClick={demanderLeGuide}
+          >
+            Guide de démarrage
+          </button>
+          <a href="pourquoi.html" data-testid="about-pourquoi">
+            Pourquoi Sentiers&nbsp;?
+          </a>
+        </div>
 
         <SectionDAPropos cle="local" testId="about-local">
           <p>

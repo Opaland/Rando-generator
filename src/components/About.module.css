@@ -50,6 +50,13 @@
   text-align: left;
 }
 
+.aide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pas-2) var(--pas-4);
+}
+
 .content a {
   color: var(--action-lisible);
 }
