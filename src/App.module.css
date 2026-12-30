@@ -673,21 +673,17 @@
   entre le panneau et lui, et la légende y couvrait le zoom — aucun point peint
   sur une tablette debout (#1158). Trois cas, au jugement (§2) :
 
-  - au-dessus de 1 000 px, la légende se replie à gauche du zoom ;
-  - en dessous, elle n'a plus la place : le zoom descend sous elle. 40 % passe
-    sous la légende en gros texte et au-dessus de « Démarrer une sortie » ;
-  - et sous 700 px de haut, il n'y a pas non plus de place dessous (206 px pour
-    le zoom et la boussole au doigt) : la légende s'efface jusqu'à la
-    fermeture. La fiche nomme elle-même le sol et les fermetures.
+  - le zoom descend sous la légende. 40 % passe sous elle en gros texte et
+    au-dessus de « Démarrer une sortie » ;
+  - sous 700 px de haut, il n'y a pas de place dessous (206 px pour le zoom et
+    la boussole au doigt) : le zoom reste en haut, et la légende se replie à sa
+    gauche. Plus haut, repliée, elle couvrirait le milieu de la carte, où l'on
+    trace ;
+  - et sous 1 000 px de large avec cela, elle n'a de place nulle part : elle
+    s'efface jusqu'à la fermeture. La fiche nomme elle-même le sol et les
+    fermetures.
 */
-@media (min-width: 1001px) and (max-width: 1100px) {
-  :root:is([data-fiche='ouverte'], [data-trace='ouvert']) .main :global([data-testid='map-legend']) {
-    /* La fiche, le zoom au doigt (44 px), et les marges entre les trois. */
-    max-width: calc(100% - var(--largeur-fiche) - 44px - 4 * var(--pas-3));
-  }
-}
-
-@media (min-width: 801px) and (max-width: 1000px) {
+@media (min-width: 801px) and (max-width: 1100px) {
   :root:is([data-fiche='ouverte'], [data-trace='ouvert'])
     .main
     :global(.maplibregl-ctrl-top-right) {
@@ -695,13 +691,20 @@
   }
 }
 
-@media (min-width: 801px) and (max-width: 1000px) and (max-height: 700px) {
+@media (min-width: 801px) and (max-width: 1100px) and (max-height: 700px) {
   :root:is([data-fiche='ouverte'], [data-trace='ouvert'])
     .main
     :global(.maplibregl-ctrl-top-right) {
     top: 0;
   }
 
+  :root:is([data-fiche='ouverte'], [data-trace='ouvert']) .main :global([data-testid='map-legend']) {
+    /* La fiche, le zoom au doigt (44 px), et les marges entre les trois. */
+    max-width: calc(100% - var(--largeur-fiche) - 44px - 4 * var(--pas-3));
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1000px) and (max-height: 700px) {
   :root:is([data-fiche='ouverte'], [data-trace='ouvert']) .main :global([data-testid='map-legend']) {
     display: none;
   }
