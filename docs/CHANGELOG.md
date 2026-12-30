@@ -26,6 +26,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.7.0
 
+### Moteur
+
+#### Nouveautés — features
+
+- Réseau PDIPR du Loir-et-Cher en fond, avec sa zone (#1148).
+
 ## 1.7.0 — 29/12
 
 ### Applicatif
