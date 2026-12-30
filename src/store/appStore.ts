@@ -195,6 +195,8 @@ interface AppState
   zoneLoadStage: ZoneLoadStage
   /** Octets reçus du serveur Overpass pendant l'étape de téléchargement. */
   zoneLoadBytes: number
+  /** Ce que l'extrait pèsera en tout ; `null` pour Overpass, qui ne le dit pas. */
+  zoneLoadTotal: number | null
   /** Compte rendu du dernier import de sauvegarde, à afficher puis effacer. */
   backupMessage: string | null
   sauvegardeErreur: string | null
@@ -600,6 +602,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     ...poisDeZoneVides(),
     zoneLoadStage: null,
     zoneLoadBytes: 0,
+    zoneLoadTotal: null,
     zoneError: null,
     tracks: [],
     ...SORTIES_RESEAU_AU_REPOS,

@@ -93,4 +93,17 @@ test('le repli IGN → OSM conserve les tracés affichés', async ({ page }) => 
   const finalStats = (await stats())!
   expect(finalStats.base).toBeGreaterThan(0)
   expect(finalStats.done).toBeGreaterThan(0)
+  // Le témoin dit ce qu'on a voulu poser ; la source, ce que la carte a reçu.
+  const dansLaCarte = () =>
+    page.evaluate(async () => {
+      const map = (
+        window as unknown as {
+          __sentiersMap?: {
+            getSource: (id: string) => { getData: () => Promise<{ features: unknown[] }> }
+          }
+        }
+      ).__sentiersMap
+      return (await map?.getSource('trails').getData())?.features.length
+    })
+  await expect.poll(dansLaCarte).toBe(finalStats.base)
 })

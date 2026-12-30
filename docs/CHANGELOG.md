@@ -24,7 +24,18 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.10.0
+## Depuis la 1.10.1
+
+## 1.10.1 — 30/12
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Première visite : sur un réseau lent, la carte et la zone arrivent bien plus tôt, l’installation hors ligne passe après elles (#1111).
+- Zone : l’attente d’une grosse zone dit quelle part est déjà reçue (#1111).
+- Carte : cocher un réseau ne fige plus une grosse zone deux secondes, sauf s’il en est presque tout (#1111).
+- Emporter : si le mode hors ligne s’installe encore, le bouton dit d’attendre au lieu de demander de recharger (#1111).
 
 ## 1.10.0 — 30/12
 

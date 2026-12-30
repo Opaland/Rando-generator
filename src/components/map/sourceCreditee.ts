@@ -1,8 +1,31 @@
 import type { FeatureCollection } from 'geojson'
+import { ecartDesTraces } from '../../core/ecartDesTraces.ts'
 import type { GeoJSONSource, Map as MaplibreMap } from 'maplibre-gl'
 
 /** Les dernières données demandées pour chaque source, pour les reposer. */
 const derniere = new WeakMap<MaplibreMap, Map<string, FeatureCollection>>()
+
+/**
+ * Ce que chaque source montre à coup sûr. Oublié à chaque `style.load` : au
+ * repli du fond de carte, `setStyle` vide la source **sans la recréer**, et un
+ * envoi partiel laisserait la carte sans tracés (revue du 30/12).
+ */
+const enPlace = new WeakMap<GeoJSONSource, FeatureCollection>()
+
+type Chemins = Parameters<typeof ecartDesTraces>[0]
+
+/** N'envoie que ce qui change, quand la source sait nommer ses chemins. */
+function envoyer(map: MaplibreMap, source: GeoJSONSource, donnees: FeatureCollection): void {
+  const avant = enPlace.get(source)
+  const ecart =
+    avant && source.promoteId === 'wayId'
+      ? ecartDesTraces(avant.features as unknown as Chemins, donnees.features as unknown as Chemins)
+      : null
+  if (!avant) map.once('style.load', () => enPlace.delete(source))
+  enPlace.set(source, donnees)
+  if (ecart) void source.updateData(ecart)
+  else void source.setData(donnees)
+}
 
 /**
  * Une source recréée pendant qu'elle chargeait perd parfois ses données : le
@@ -50,7 +73,7 @@ export function poserUneSourceCreditee(
   // Typée `string`, absente en vrai quand la source n'en a pas reçu.
   const actuelle = (source.attribution as string | undefined) ?? null
   if (actuelle === attribution) {
-    void source.setData(donnees)
+    envoyer(map, source, donnees)
     return
   }
   const couches = map.getStyle().layers
@@ -66,6 +89,9 @@ export function poserUneSourceCreditee(
   map.addSource(id, {
     type: 'geojson',
     data: donnees,
+    // Pas dans `enPlace` : elle peut les perdre (ci-dessus), le prochain envoi
+    // sera donc entier.
+    ...(source.promoteId ? { promoteId: source.promoteId } : {}),
     ...(attribution === null ? {} : { attribution }),
   })
   // Dans l'ordre d'origine, chacune devant le même repère : l'ordre relatif

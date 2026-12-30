@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
+import { apresLEssentiel } from './lib/apresLEssentiel.ts'
 import { observerReseau } from './lib/observerReseau.ts'
 import { conteneurServiceWorker } from './lib/serviceWorker.ts'
 import { useAppStore } from './store/appStore.ts'
@@ -30,8 +31,9 @@ createRoot(rootElement).render(
 const conteneur = conteneurServiceWorker()
 if (conteneur && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    conteneur
-      .register(`${import.meta.env.BASE_URL}sw.js`)
+    // Le même morceau que le `lazy` d'App.tsx : il n'est téléchargé qu'une fois.
+    apresLEssentiel(() => import('./components/MapView.tsx'), useAppStore)
+      .then(() => conteneur.register(`${import.meta.env.BASE_URL}sw.js`))
       .catch(() => {
         // Contexte non sécurisé ou navigateur sans support : l'application
         // fonctionne exactement comme avant, simplement sans hors-ligne.

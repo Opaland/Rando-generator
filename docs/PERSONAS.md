@@ -772,11 +772,13 @@ en entrant dans la liste des zones (#528). Aucune mesure d'ici ne le dira.
 
 Une barre de réseau au village, un forfait compté.
 
-**Ce qui marche.** À 400 kbit/s, le guide est là en 4,8 s et la carte en 10,8 s.
+**Ce qui marche.** À 400 kbit/s, le guide est là en 5 s et la carte en 15 s
+(`docs/MESURE_RESEAU_LENT_30_12.md`).
 
 **Trouvé.** Un extrait de 3 Mo est abandonné au bout de 45 s alors qu'il
 avançait encore ; l'application repart alors sur Overpass, bien plus lourd, et
-ce qui était reçu est perdu. Corrigé (#1111).
+ce qui était reçu est perdu. Corrigé (#1111). L'installation hors ligne prenait
+le débit de la carte et de la zone : elle passe après.
 
 ### Martine, 61 ans, animatrice d'un club de randonnée — issue #1113
 
