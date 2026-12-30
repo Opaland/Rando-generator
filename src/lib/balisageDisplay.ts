@@ -1,5 +1,5 @@
 import { BLANC_BALISAGE } from './couleursPartagees.ts'
-import { COULEURS, lireBalisage } from '../core/balisage.ts'
+import { lireBalisage } from '../core/balisage.ts'
 
 /**
  * Dessiner la balise plutôt que la décrire (issue #381).
@@ -116,10 +116,3 @@ export function figureDuBalisage(tag: string | undefined): Figure | null {
 
   return null
 }
-
-/**
- * Les couleurs qu'on sait nommer et celles qu'on sait peindre sont la même
- * liste — écrite deux fois, dans deux modules qui ne changent jamais
- * ensemble. `tests/unit/balisageDessin.test.ts` les compare (§4ter).
- */
-export const COULEURS_NOMMEES = COULEURS

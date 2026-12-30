@@ -199,6 +199,31 @@ describe('la remise à zéro du tracé', () => {
     expect(b.etat().drawError).toMatch(/proximité/)
     expect(b.etat().drawPath).toBe(avant)
   })
+
+  it('un point sur un tronçon que rien ne relie au premier le dit, sans toucher au tracé', () => {
+    const b = banc([segment(1, [4.5, 45.4]), segment(2, [4.7, 45.4])])
+    b.actions.toggleDrawMode()
+    b.actions.addDrawPoint([4.5, 45.4])
+    const avant = b.etat()
+    b.actions.addDrawPoint([4.7, 45.4])
+    expect(b.etat()).toEqual({ ...avant, drawError: expect.stringMatching(/relier/) as string })
+  })
+
+  /** La zone change sous un tracé en cours : ses étapes ne sont plus nulle part. */
+  it.each([
+    ['allerRetourTrace', /sens inverse/],
+    ['bouclerTrace', /point de départ/],
+  ] as const)('%s le dit quand le réseau du tracé a disparu', (action, message) => {
+    const b = banc([])
+    b.changerLesPerso([segment(1, [4.5, 45.4])])
+    b.actions.toggleDrawMode()
+    for (const lon of [4.5, 4.501, 4.502]) b.actions.addDrawPoint([lon, 45.4])
+    const avant = b.etat()
+    expect(avant.drawWaypointKeys).toHaveLength(3)
+    b.changerLesPerso([])
+    b.actions[action]()
+    expect(b.etat()).toEqual({ ...avant, drawError: expect.stringMatching(message) as string })
+  })
 })
 
 describe('enregistrer un tracé', () => {

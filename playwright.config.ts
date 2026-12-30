@@ -1,3 +1,4 @@
+import path from 'node:path'
 import { defineConfig, devices } from '@playwright/test'
 import { cibleServieDIci } from './tests/e2e/relais-reseau'
 
@@ -19,6 +20,19 @@ import { cibleServieDIci } from './tests/e2e/relais-reseau'
  */
 const CIBLE = process.env.SENTIERS_URL
 const CIBLE_LOCALE = cibleServieDIci(CIBLE)
+
+/**
+ * La police de la CI, ici aussi.
+ *
+ * Le conteneur cloud peint `system-ui` en Inter ; la CI, sans Inter, en
+ * DejaVu Sans, plus large. Des tests d'écran passaient donc ici et tombaient
+ * là-bas : neuf le 29/12 sur la PR 1107. `police-de-la-ci.conf` écarte Inter,
+ * et Chromium lit cette variable au lancement. Sous Windows et macOS elle ne
+ * joue pas ; `police.spec.ts` vérifie le résultat sous Linux.
+ */
+if (process.platform === 'linux' && !process.env.CI) {
+  process.env.FONTCONFIG_FILE ??= path.resolve('tests/e2e/police-de-la-ci.conf')
+}
 
 export default defineConfig({
   testDir: 'tests/e2e',

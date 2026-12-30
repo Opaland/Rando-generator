@@ -44,7 +44,7 @@ export function erreurSansRetour(code: number): boolean {
  * tracé est coupé et le trou n'est ni mesuré ni relié (`MAX_GAP_MS` dans
  * `sortieEnCours.ts`) ; en deçà, les deux points sont reliés en ligne droite.
  */
-export const MESSAGE_SIGNAL_PERDU =
+const MESSAGE_SIGNAL_PERDU =
   'Signal GPS introuvable pour l’instant. L’enregistrement continue et le ' +
   'tracé reprendra dès que la position revient ; le chemin fait sans signal ' +
   'peut ne pas être compté.'
