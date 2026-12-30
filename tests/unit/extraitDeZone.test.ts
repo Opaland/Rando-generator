@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { ecrireLExtrait, relireLExtrait, FORMAT_EXTRAIT } from '../../src/core/extraitDeZone.ts'
+import {
+  annoncerLaTaille,
+  ecrireLExtrait,
+  relireLExtrait,
+  tailleAnnoncee,
+  FORMAT_EXTRAIT,
+} from '../../src/core/extraitDeZone.ts'
 import { SCHEMA_ZONE, type CachedZone } from '../../src/db/database.ts'
 import { parseOverpassResponse } from '../../src/core/overpass.ts'
 import reponse from '../fixtures/overpass/pilat.json' with { type: 'json' }
@@ -45,6 +51,14 @@ const ZONE: CachedZone = {
 }
 
 describe('l’extrait de zone (#915)', () => {
+  it('annonce sa taille exacte sans rien changer à la zone, même deux fois (#1111)', () => {
+    const texte = ecrireLExtrait(ZONE)
+    const annonce = annoncerLaTaille(annoncerLaTaille(texte))
+    expect(tailleAnnoncee(annonce)).toBe(new TextEncoder().encode(annonce).byteLength)
+    expect(relireLExtrait(annonce, 'finistere')).toEqual(relireLExtrait(texte, 'finistere'))
+    expect(tailleAnnoncee(texte)).toBeNull()
+  })
+
   it('garde la fermeture d’un chemin et sa date (#1101)', () => {
     const fermeture = { motif: 'acces', date: '2025-11-12', source: 'modification' } as const
     const zone = { ...ZONE, itineraries: [itineraire(1, [{ ...PARTAGE, fermeture }])] }

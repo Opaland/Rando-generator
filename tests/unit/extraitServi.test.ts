@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from 'vitest'
 import { copieOuExtrait } from '../../src/store/extraitServi.ts'
-import { ecrireLExtrait } from '../../src/core/extraitDeZone.ts'
+import { annoncerLaTaille, ecrireLExtrait } from '../../src/core/extraitDeZone.ts'
 import { SCHEMA_ZONE, type CachedZone, type SentiersDb } from '../../src/db/database.ts'
 
 const MAINTENANT = '2026-12-27T12:00:00.000Z'
@@ -127,6 +127,25 @@ describe('copieOuExtrait (#915)', () => {
     expect(recus).toHaveLength(5)
     expect(recus).toEqual([...recus].sort((a, b) => a - b))
     vi.useRealTimers()
+  })
+
+  it('dit combien il en reste, quand l’extrait annonce sa taille (#1111)', async () => {
+    const texte = annoncerLaTaille(ecrireLExtrait(zone('2026-12-21T04:00:00.000Z', 'é'.repeat(200))))
+    siteLent(texte, 0, 5)
+    const parts: (number | null)[] = []
+    await copieOuExtrait('gers', undefined, MAINTENANT, base(vi.fn()), (recus, total) => {
+      parts.push(total === null ? null : Math.round((100 * recus) / total))
+      return true
+    })
+    expect(parts).toEqual([20, 40, 60, 80, 100])
+
+    parts.length = 0
+    siteLent(ecrireLExtrait(zone('2026-12-21T04:00:00.000Z')), 0, 5)
+    await copieOuExtrait('gers', undefined, MAINTENANT, base(vi.fn()), (_, total) => {
+      parts.push(total)
+      return true
+    })
+    expect(parts).toEqual([null, null, null, null, null])
   })
 
   it('arrête l’extrait d’une zone quittée au morceau suivant (#1111)', async () => {

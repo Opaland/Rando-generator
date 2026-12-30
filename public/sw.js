@@ -187,6 +187,26 @@ async function chercherLesPages(fichiers) {
   )
 }
 
+/**
+ * Un script au nom haché est le bon où qu'il soit : la page vient de le
+ * télécharger, on prend sa copie dans le cache du navigateur. `reload` le
+ * redemandait, et doublait 600 Ko sur un réseau lent (#1111). Tout le reste
+ * garde `reload` : l'hébergeur laisse dix minutes à une page, qui serait
+ * volontiers celle de la version d'avant. Le second essai l'emploie aussi,
+ * au cas où la copie du navigateur serait mauvaise.
+ */
+async function ajouter(cache, url) {
+  if (url.startsWith('./assets/')) {
+    try {
+      await cache.add(new Request(url, { cache: 'default' }))
+      return
+    } catch {
+      // Redemandé au réseau juste après.
+    }
+  }
+  await cache.add(new Request(url, { cache: 'reload' }))
+}
+
 /*
  * Tout ou rien, pour ce qui est vital (#1001).
  *
@@ -200,14 +220,10 @@ async function installer() {
   const cache = await caches.open(CACHE_APP)
   const fichiers = self.__PRECACHE__.length ? self.__PRECACHE__ : PAGES
   try {
-    // `reload` : l'hébergeur laisse dix minutes à une page dans le cache du
-    // navigateur, qui rendrait donc volontiers celle de la version d'avant.
     // `allSettled` : rien ne doit encore s'écrire quand on efface plus bas.
     const pages = await chercherLesPages(fichiers)
     const autres = fichiers.filter((url) => !PAGES.includes(url))
-    const issues = await Promise.allSettled(
-      autres.map((url) => cache.add(new Request(url, { cache: 'reload' }))),
-    )
+    const issues = await Promise.allSettled(autres.map((url) => ajouter(cache, url)))
     issues.forEach((issue, i) => {
       if (issue.status === 'rejected' && estVital(autres[i])) throw issue.reason
     })

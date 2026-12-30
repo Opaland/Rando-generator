@@ -25,7 +25,7 @@ import {
   parseOverpassResponse,
   relationsPerdues,
 } from "../src/core/overpass.ts";
-import { ecrireLExtrait, relireLExtrait } from "../src/core/extraitDeZone.ts";
+import { annoncerLaTaille, ecrireLExtrait, relireLExtrait } from "../src/core/extraitDeZone.ts";
 import { SCHEMA_ZONE } from "../src/db/database.ts";
 
 /** Entre deux zones : laisser le serveur rendre le créneau. Jugement (§2). */
@@ -119,7 +119,7 @@ function publier(depuis, vers) {
       console.log(`${id} : écarté, illisible ou d'une autre version.`);
       continue;
     }
-    writeFileSync(join(vers, `${id}.json`), texte);
+    writeFileSync(join(vers, `${id}.json`), annoncerLaTaille(texte));
     copies += 1;
   }
   console.log(`${copies} extrait(s) publié(s).`);

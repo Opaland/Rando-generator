@@ -8,6 +8,7 @@ import {
   DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_PYRENEES_ATLANTIQUES,
   DEPARTEMENT_LOIR_ET_CHER,
+  DEPARTEMENT_SAONE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -34,11 +35,15 @@ import type { CreditDepartemental } from './ReseauxDepartementaux.tsx'
  * `reseau` remplace « réseau balisé du Département » quand le producteur ne
  * dit pas que son réseau est balisé (les Hauts-de-Seine, 16/12 : la fiche
  * parle d'« itinéraires ouverts à la randonnée », jamais de balisage).
+ *
+ * `horsDuPlan` tait « son plan des itinéraires de promenade et de randonnée » :
+ * les « Balades vertes » de Saône-et-Loire sont un label à part, pas le PDIPR.
  */
 export const TRONCONS_SANS_NOM: readonly {
   ou: string
   credit: CreditDepartemental
   reseau?: string
+  horsDuPlan?: true
 }[] = [
   { ou: 'Dans le Rhône', credit: DEPARTEMENT_RHONE },
   { ou: 'En Haute-Savoie', credit: DEPARTEMENT_HAUTE_SAVOIE },
@@ -110,5 +115,11 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'Dans le Loir-et-Cher',
     credit: DEPARTEMENT_LOIR_ET_CHER,
     reseau: 'réseau des chemins que le Département y inscrit',
+  },
+  {
+    ou: 'En Saône-et-Loire',
+    credit: DEPARTEMENT_SAONE_ET_LOIRE,
+    reseau: 'réseau des circuits « Balades vertes » du Département',
+    horsDuPlan: true,
   },
 ]

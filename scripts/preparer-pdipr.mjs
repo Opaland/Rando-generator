@@ -48,6 +48,9 @@
     npm run pdipr -- loire-atlantique
                              (depuis le 27/12 : l'export GeoJSON du portail
                              du Département)
+    npm run pdipr -- saone-et-loire chemin/l_axe_rando_71.shp
+                             (depuis le 30/12 : le .shp du zip publié sur
+                             IDéO BFC)
     npm run pdipr -- loir-et-cher
                              (depuis le 29/12)
     npm run pdipr -- pyrenees-atlantiques

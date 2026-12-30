@@ -44,9 +44,11 @@ function navigateur() {
   const annonces: unknown[] = []
   /** Le cache HTTP : dix minutes chez l'hébergeur, et `reload` le saute. */
   const http = new Map<string, Reponse>()
+  const demandes: string[] = []
   const chercher = (r: string | Requete) => {
     const url = absolue(typeof r === 'string' ? r : r.url)
     const gardee = typeof r !== 'string' && r.cache === 'reload' ? undefined : http.get(url)
+    if (!gardee) demandes.push(url)
     const recue = gardee ?? reseau(url)
     if (muet) return new Promise<Reponse>((resoudre) => (repondre = resoudre))
     return recue ? Promise.resolve(recue) : Promise.reject(new TypeError('hors ligne'))
@@ -130,6 +132,7 @@ function navigateur() {
     version,
     caches,
     annonces,
+    demandes,
     seTaire: () => {
       muet = true
     },
@@ -198,6 +201,17 @@ describe('une mise à jour du service worker (#1001)', () => {
     nav.regler(() => null)
     const enCache = await (await nav.caches.open('sentiers-app-v2')).match('./')
     expect(enCache?.corps).toBe(page('v2'))
+  })
+
+  it('ne retélécharge pas les scripts que la page vient de recevoir (#1111)', async () => {
+    const nav = navigateur()
+    nav.regler(servir('v1'))
+    for (const url of V1.slice(3)) nav.garderEnHttp(url, reponse(`${url}, du navigateur`))
+    const v1 = nav.version('v1', V1)
+    expect(await v1.livrer()).toBe(true)
+    expect(nav.demandes.filter((url) => url.includes('/assets/'))).toEqual([])
+    nav.regler(() => null)
+    expect(await v1.demander('./assets/index-v1.js')).toContain('du navigateur')
   })
 
   it('refuse la page d’une autre version, rendue par un relais en retard', async () => {

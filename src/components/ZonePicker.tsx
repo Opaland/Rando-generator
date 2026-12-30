@@ -28,6 +28,7 @@ export function ZonePicker() {
   const zoneLoading = useAppStore((s) => s.zoneLoading)
   const zoneLoadStage = useAppStore((s) => s.zoneLoadStage)
   const zoneLoadBytes = useAppStore((s) => s.zoneLoadBytes)
+  const zoneLoadTotal = useAppStore((s) => s.zoneLoadTotal)
   const zoneError = useAppStore((s) => s.zoneError)
   const zoneFetchedAt = useAppStore((s) => s.zoneFetchedAt)
   const itineraries = useAppStore((s) => s.itineraries)
@@ -391,7 +392,10 @@ export function ZonePicker() {
           )}
           {zoneLoadBytes > 0 && (
             <span className={styles.received} data-testid="zone-loading-bytes">
-              {formatOctets(zoneLoadBytes)} reçus
+              {zoneLoadTotal === null
+                ? formatOctets(zoneLoadBytes)
+                : `${String(Math.min(100, Math.floor((100 * zoneLoadBytes) / zoneLoadTotal)))} %`}{' '}
+              reçus
             </span>
           )}
         </Avis>

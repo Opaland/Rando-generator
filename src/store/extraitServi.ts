@@ -1,4 +1,4 @@
-import { relireLExtrait } from '../core/extraitDeZone.ts'
+import { relireLExtrait, tailleAnnoncee } from '../core/extraitDeZone.ts'
 import { ZONES } from '../core/overpass.ts'
 import { pourquoiPerimee, type CachedZone, type SentiersDb } from '../db/database.ts'
 
@@ -22,24 +22,30 @@ export function aUnExtrait(zoneKey: string): boolean {
  * Sans plafond de durée, l'extrait d'une zone quittée prendrait sinon tout le
  * débit de la suivante (#1111).
  */
-type OnOctets = (recus: number) => boolean
+type OnOctets = (recus: number, total: number | null) => boolean
+
+/** L'en-tête qui annonce la taille tient dans ces premiers caractères. */
+const EN_TETE = 64
 
 /** Le corps, morceau par morceau : chacun prouve que le réseau répond encore. */
 async function lireEnSuivant(
   reponse: Response,
-  onOctets: (recus: number) => void,
+  onOctets: (recus: number, total: number | null) => void,
 ): Promise<string> {
   const lecteur = reponse.body?.getReader()
   if (!lecteur) return reponse.text()
   const decodeur = new TextDecoder()
   let texte = ''
   let recus = 0
+  let total: number | null = null
   for (;;) {
     const { done, value } = await lecteur.read()
     if (done) return texte + decodeur.decode()
     recus += value.byteLength
+    const enTete = texte.length < EN_TETE
     texte += decodeur.decode(value, { stream: true })
-    onOctets(recus)
+    if (enTete) total = tailleAnnoncee(texte.slice(0, EN_TETE))
+    onOctets(recus, total)
   }
 }
 
@@ -71,9 +77,9 @@ async function lireLExtraitServi(
     })
     if (!reponse.ok) return null
     guetterLeSilence()
-    const texte = await lireEnSuivant(reponse, (recus) => {
+    const texte = await lireEnSuivant(reponse, (recus, total) => {
       guetterLeSilence()
-      if (!onOctets(recus)) abandon.abort()
+      if (!onOctets(recus, total)) abandon.abort()
     })
     return relireLExtrait(texte, zoneKey)
   } catch {

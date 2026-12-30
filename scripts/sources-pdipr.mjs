@@ -313,6 +313,21 @@ export const SOURCES_PDIPR = {
     source: "Conseil départemental du Loir-et-Cher - 10/02/2023 — chemins du PDIPR, Licence Ouverte 2.0",
     nom: "Loir-et-Cher",
   },
+  /*
+    La Saône-et-Loire, le 30/12 : les circuits « Balades vertes » du
+    Département, publiés sur IDéO BFC en Licence Ouverte 2.0 (fiche du portail
+    lue le 30/12, `lov2` sur data.gouv.fr). La fiche de data.gouv.fr renvoie à
+    une adresse morte ; le zip se télécharge depuis celle du crédit
+    (`src/lib/attribution.ts`), s'ouvre, et le `.shp` se donne sur la ligne de
+    commande. Le second jeu du Département, les 22 115 tronçons inscrits au
+    PDIPR, n'est pas pris : il compte des routes départementales et 848
+    chemins privés qui « peuvent » être inscrits, et ne dit rien du balisage.
+  */
+  "saone-et-loire": {
+    shapefile: "Lambert-93",
+    source: "Département de Saône-et-Loire - 06/01/2026 — circuits « Balades vertes », Licence Ouverte 2.0",
+    nom: "Saône-et-Loire",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */
