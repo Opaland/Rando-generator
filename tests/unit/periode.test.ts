@@ -36,12 +36,27 @@ describe('les bornes d’une période (#803)', () => {
       du: '2026-04-01',
       au: null,
     })
+    expect(bornesDe(dates('', '2026-09-30'), LE_29_DECEMBRE)).toEqual({
+      du: null,
+      au: '2026-09-30',
+    })
   })
 
   it('voit deux dates dans le désordre, et pas un seul jour', () => {
     expect(bornesInversees({ du: '2026-05-02', au: '2026-05-01' })).toBe(true)
     expect(bornesInversees({ du: '2026-05-01', au: '2026-05-01' })).toBe(false)
     expect(bornesInversees({ du: '2026-05-01', au: null })).toBe(false)
+  })
+})
+
+describe('« en 2026 » ne se dit que de l’année entière', () => {
+  it.each([
+    [{ du: '2026-01-01', au: '2026-12-31' }, 'en 2026'],
+    [{ du: '2026-03-01', au: '2026-12-31' }, 'du 01/03/2026 au 31/12/2026'],
+    [{ du: '2026-01-01', au: '2026-06-30' }, 'du 01/01/2026 au 30/06/2026'],
+    [{ du: '2025-01-01', au: '2026-12-31' }, 'du 01/01/2025 au 31/12/2026'],
+  ])('%o', (bornes, attendu) => {
+    expect(libelleDesBornes(bornes)).toBe(attendu)
   })
 })
 

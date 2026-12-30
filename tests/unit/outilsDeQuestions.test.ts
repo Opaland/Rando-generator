@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import contoursEmbarques from '../../public/data/contours-de-zone.json' with { type: 'json' }
+import type { ContoursDeZone } from '../../src/core/lieuxDeTrace.ts'
 import { OUTILS_DE_QUESTIONS, executerOutil } from '../../src/core/outilsDeQuestions.ts'
 import type { CompletionResult, Itinerary, LonLat, Track } from '../../src/core/types.ts'
 
@@ -82,6 +84,35 @@ describe('executerOutil', () => {
     expect(
       (executerOutil('plus_longues', { nombre: 50 }, { ...donnees, tracks: sept }) as unknown[]).length,
     ).toBe(5)
+  })
+
+  it('par_zone : chaque zone traversée, la plus fréquentée d’abord', () => {
+    const contours = contoursEmbarques as unknown as ContoursDeZone
+    const ici = (id: string, date: string, lon: number, lat: number): Track => ({
+      ...trace(id, date, 0),
+      points: [
+        [lon, lat],
+        [lon + 0.01, lat],
+      ],
+    })
+    // Bourg-en-Bresse (Ain) deux fois, Annecy (Haute-Savoie) une fois, la mer.
+    const tracks = [
+      ici('annecy', '2026-05-01T09:00:00Z', 6.12, 45.9),
+      ici('bourg-1', '2026-05-02T09:00:00Z', 5.22, 46.2),
+      ici('bourg-2', '2025-05-02T09:00:00Z', 5.22, 46.2),
+      ici('large', '2026-05-03T09:00:00Z', -8, 46),
+    ]
+    const zones = (entree: unknown) =>
+      executerOutil('par_zone', entree, { ...donnees, tracks, contours })
+    expect(zones({})).toEqual([
+      { zone: 'Ain', sorties: 2, km: 1.5 },
+      { zone: 'Haute-Savoie', sorties: 1, km: 0.8 },
+    ])
+    // Une année ne garde que ses sorties ; à égalité, l'ordre alphabétique.
+    expect(zones({ annee: 2026 })).toEqual([
+      { zone: 'Ain', sorties: 1, km: 0.8 },
+      { zone: 'Haute-Savoie', sorties: 1, km: 0.8 },
+    ])
   })
 
   it('itineraires : les publics seulement, avec leur avancement', () => {
