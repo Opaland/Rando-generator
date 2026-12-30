@@ -28,17 +28,6 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## 1.9.1 — 30/12
 
-### Applicatif
-
-#### Bugs corrigés
-
-- Carte : au téléphone, le crédit ne se pose plus sur « Ma position » ni sur « Démarrer » d'un onglet à l'autre (#1138).
-- Clavier : le focus suit le geste au lieu de repartir du haut de la page — sortie, déclaration, suppression, recherche d'eau, tracé, choix d'un itinéraire, panneau replié (#1139).
-- Fiche : le nom des points d'intérêt se lit en entier (#1140).
-- Lecteur d'écran : l'attente d'une zone et sa fin se disent aussi feuille repliée ou sur un autre onglet (#989).
-- Lecteur d'écran : le plan des titres ne saute plus de niveau au bilan de saison (#1141).
-- Zones : la liste grandit avec le gros texte (#865).
-
 ### Moteur
 
 #### Bugs corrigés
@@ -56,6 +45,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Sortie : terminée sans position reçue, elle dit que rien n'a été enregistré ; une seule position ne range plus une sortie de 0 km (#1133).
 - Import : toucher deux fois un doublon ne l'ajoute plus deux fois (#1134).
 - Sauvegarde : faite pendant le démarrage, elle attend toutes vos sorties ; restaurée incomplète, elle le dit (#1134).
+- Carte : au téléphone, le crédit ne se pose plus sur « Ma position » ni sur « Démarrer » d'un onglet à l'autre (#1138).
+- Clavier : le focus suit le geste au lieu de repartir du haut de la page — sortie, déclaration, suppression, recherche d'eau, tracé, choix d'un itinéraire, panneau replié (#1139).
+- Fiche : le nom des points d'intérêt se lit en entier (#1140).
+- Lecteur d'écran : l'attente d'une zone et sa fin se disent aussi feuille repliée ou sur un autre onglet (#989).
+- Lecteur d'écran : le plan des titres ne saute plus de niveau au bilan de saison (#1141).
+- Zones : la liste grandit avec le gros texte (#865).
 
 ## 1.9.0 — 30/12
 
