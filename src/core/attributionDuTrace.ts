@@ -1,5 +1,5 @@
 import { attributionDe, type GpxAttribution } from './gpxExport.ts'
-import { nodeKey } from './routing.ts'
+import { clefDePas } from './routing.ts'
 import type { Itinerary, LonLat } from './types.ts'
 
 /**
@@ -14,7 +14,7 @@ import type { Itinerary, LonLat } from './types.ts'
  *
  * Un sentier est crédité quand le tracé **emprunte** l'une de ses arêtes, pas
  * quand il le croise : toucher un GR en un point n'en copie rien. Les
- * arêtes se comparent par `nodeKey`, la clé même du graphe.
+ * arêtes se comparent par `clefDePas`, bâtie sur la clé même du graphe.
  *
  * ## Plusieurs sources
  *
@@ -37,8 +37,8 @@ export function attributionDuTrace(
   for (let i = 1; i < chemin.length; i++) {
     const a = chemin[i - 1] as LonLat
     const b = chemin[i] as LonLat
-    pas.set(arete(a, b), i)
-    pas.set(arete(b, a), i)
+    pas.set(clefDePas(a, b), i)
+    pas.set(clefDePas(b, a), i)
   }
 
   const rencontrees: { rang: number; source: GpxAttribution }[] = []
@@ -49,7 +49,7 @@ export function attributionDuTrace(
     for (const way of itin.ways) {
       for (let i = 1; i < way.coords.length; i++) {
         const rang = pas.get(
-          arete(way.coords[i - 1] as LonLat, way.coords[i] as LonLat),
+          clefDePas(way.coords[i - 1] as LonLat, way.coords[i] as LonLat),
         )
         if (rang !== undefined && rang < premier) premier = rang
       }
@@ -90,8 +90,4 @@ export function sourcesDe(attribution: GpxAttribution): GpxAttribution[] {
     return [attribution]
   }
   return auteurs.map((author, i) => ({ author, license: licences[i] ?? '' }))
-}
-
-function arete(a: LonLat, b: LonLat): string {
-  return `${nodeKey(a[0], a[1])}>${nodeKey(b[0], b[1])}`
 }

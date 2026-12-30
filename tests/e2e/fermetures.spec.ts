@@ -1,12 +1,16 @@
+import { readFile } from 'node:fs/promises'
 import { test, expect, type Page } from '@playwright/test'
 import {
+  activerLeGrosTexte,
   afficherTousLesReseaux,
+  clickOnMap,
   estAlEcran,
   fermerLeGuide,
   hasMap,
   mockElevation,
   mockExternalNetwork,
   mockTilesOk,
+  ouvrirOnglet,
   pilatFerme,
   waitForMapReady,
 } from './helpers.ts'
@@ -105,6 +109,77 @@ test('un objectif dit ce qui, dans le reste à marcher, est marqué fermé', asy
   await expect(objectifs.getByRole('button').filter({ hasText: phrase })).toHaveCount(1)
   await expect(objectifs.getByRole('button').filter({ hasText: 'd’un trait' }).filter({ hasNotText: phrase })).not.toHaveCount(0)
 })
+
+test('« Emporter ce qu’il reste » prévient à l’écran et dans le fichier (#1121)', async ({ page }) => {
+  await charger(page, pilatFerme())
+  for (const nom of [/Sentier des Crêtes/, /GR 7/]) {
+    await page.getByTestId('itinerary-list').getByRole('button', { name: nom }).first().click()
+    await page.getByTestId('itinerary-card-objectif').click()
+  }
+  await page.getByTestId('itinerary-card-close').click()
+  const emporter = async (id: number) => {
+    const telechargement = page.waitForEvent('download')
+    await page.getByTestId(`objectif-reste-gpx-${String(id)}`).click()
+    return readFile(await (await telechargement).path(), 'utf-8')
+  }
+
+  // 1002, le Sentier des Crêtes, porte le chemin 300, fermé.
+  const avis = page.getByTestId('objectif-reste-ferme-1002')
+  await avis.scrollIntoViewIfNeeded()
+  await expect.poll(() => estAlEcran(page, 'objectif-reste-ferme-1002')).toBe(true)
+  await expect(avis).toContainText('passe par 1 tronçon marqué fermé dans OpenStreetMap')
+  await expect(page.getByTestId('objectif-reste-gpx-1002')).toHaveAccessibleDescription(/marqué fermé/)
+  expect(await emporter(1002)).toMatch(/<desc>[^<]*1 tronçon marqué fermé dans OpenStreetMap/)
+
+  // 1001, le GR 7, n'en porte pas.
+  await expect(page.getByTestId('objectif-reste-ferme-1001')).toHaveCount(0)
+  expect(await emporter(1001)).not.toContain('<desc>')
+})
+
+// En gros texte aussi : l'avis poussait « Enregistrer » hors du panneau.
+for (const { largeur, gros, centre } of [
+  { largeur: 1280, gros: false, centre: [4.525, 45.375] },
+  { largeur: 1024, gros: true, centre: [4.55, 45.38] },
+  { largeur: 390, gros: false, centre: [4.525, 45.375] },
+]) {
+  test(`le tracé prévient dès qu’il emprunte un tronçon fermé, à ${String(largeur)} px${gros ? ' en gros texte' : ''} (#1121)`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: 844 })
+    await charger(page, pilatFerme())
+    test.skip(!(await hasMap(page)), 'WebGL indisponible dans ce navigateur headless')
+    if (gros) await activerLeGrosTexte(page, false)
+    if (largeur === 390) await ouvrirOnglet(page, 'sorties')
+    await page.getByTestId('custom-draw').click()
+    const avis = page.getByTestId('route-drawer-ferme')
+    await expect(page.getByTestId('route-drawer')).toBeVisible()
+    // Les trois points au-dessus du panneau, qui couvre le bas de la carte.
+    await waitForMapReady(page)
+    await page.evaluate((center) => {
+      const carte = (
+        window as unknown as {
+          __sentiersMap: { jumpTo: (o: { center: number[]; zoom: number }) => void }
+        }
+      ).__sentiersMap
+      carte.jumpTo({ center, zoom: 12 })
+    }, centre)
+
+    // Jusqu'au carrefour où commence le chemin fermé : on le touche, sans plus.
+    await clickOnMap(page, 4.52, 45.4)
+    await clickOnMap(page, 4.53, 45.4)
+    await expect(page.getByTestId('route-drawer-stats')).toContainText('2 étapes')
+    await expect(avis).toHaveCount(0)
+
+    await clickOnMap(page, 4.53, 45.41)
+    await expect(page.getByTestId('route-drawer-stats')).toContainText('3 étapes')
+    await expect.poll(() => estAlEcran(page, 'route-drawer-ferme')).toBe(true)
+    await expect(avis).toContainText('1 tronçon marqué fermé dans OpenStreetMap, sur ce tracé')
+    // Prévenir n'empêche rien : le tracé reste enregistrable, sans défiler.
+    await expect.poll(() => estAlEcran(page, 'route-drawer-save')).toBe(true)
+    await expect(page.getByTestId('route-drawer-save')).toBeEnabled()
+
+    await page.getByTestId('route-drawer-undo').click()
+    await expect(avis).toHaveCount(0)
+  })
+}
 
 test('sans tronçon fermé, rien ne dit que la voie est libre', async ({ page }) => {
   await charger(page)

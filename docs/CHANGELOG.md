@@ -24,9 +24,9 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.8.1
+## Depuis la 1.9.1
 
-## 1.8.1 — 30/12
+## 1.9.1 — 30/12
 
 ### Applicatif
 
@@ -38,6 +38,18 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Lecteur d'écran : l'attente d'une zone et sa fin se disent aussi feuille repliée ou sur un autre onglet (#989).
 - Lecteur d'écran : le plan des titres ne saute plus de niveau au bilan de saison (#1141).
 - Zones : la liste grandit avec le gros texte (#865).
+
+## 1.9.0 — 30/12
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Tracé : dessiner un itinéraire qui emprunte un tronçon marqué fermé dans OpenStreetMap vous prévient (#1121).
+- Objectifs : « Emporter ce qu'il reste » prévient d'un tronçon marqué fermé, à l'écran et dans le GPX (#1121).
+
+#### Bugs corrigés
+
 - Grosse zone : la carte ne se fige plus quand la progression arrive, quand on ouvre une fiche ou à chaque point GPS d'une sortie (#1125).
 - Grosse zone : elle s'ouvre et se rouvre nettement plus vite, et changer la tolérance bloque beaucoup moins l'écran (#1126).
 - Liste : taper dans le filtre ou choisir un itinéraire ne redessine plus toutes les lignes (#1127).
