@@ -1,4 +1,5 @@
 import { runMatching, type MatchResult } from '../core/matching.ts'
+import { compacter, compacterLesPoints } from '../core/geometrieCompacte.ts'
 import type { Itinerary, LonLat } from '../core/types.ts'
 import type { MatchRequest, MatchResponse } from '../workers/matching.worker.ts'
 
@@ -94,10 +95,15 @@ export async function computeMatching(
 ): Promise<MatchResult> {
   const w = getWorker()
   if (w) {
+    const { itineraries, trackPoints, ...reste } = input
+    const itineraires = compacter(itineraries)
+    const points = compacterLesPoints(trackPoints)
     const result = await new Promise<MatchResult | null>((resolve) => {
       const requestId = nextRequestId++
       pending.set(requestId, resolve)
-      w.postMessage({ requestId, ...input } satisfies MatchRequest)
+      const requete: MatchRequest = { requestId, ...reste, itineraires, trackPoints: points }
+      // Cédés, pas recopiés : personne d'autre ne les tient.
+      w.postMessage(requete, [itineraires.coords.buffer, points.buffer])
     })
     if (result) return result
   }
