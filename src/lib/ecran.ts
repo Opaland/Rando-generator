@@ -33,7 +33,7 @@ export const REQUETE_COMPACTE = `(max-width: ${String(LARGEUR_COMPACTE_MAX)}px)`
  * les petits téléphones couchés. Écartés : 400, qui laissait 85 px à
  * 512 × 410 (zoom à 250 %), et 600, qui retirait la carte aux petites tablettes.
  */
-export const HAUTEUR_BASSE_MAX = 480
+const HAUTEUR_BASSE_MAX = 480
 
 export const REQUETE_BASSE = `(max-height: ${String(HAUTEUR_BASSE_MAX)}px)`
 

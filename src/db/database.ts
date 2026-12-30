@@ -19,7 +19,7 @@ export class DbError extends Error {
   }
 }
 
-export const DB_NAME = 'sentiers'
+const DB_NAME = 'sentiers'
 export const DB_VERSION = 5
 
 /** Durée de vie du cache des tracés : celle de `core/fraicheur.ts`. */
@@ -199,7 +199,7 @@ export type SettingKey =
  * en même temps, et deux tampons concurrents ne poseraient que des
  * questions sans réponse — lequel reprendre, lequel jeter.
  */
-export const CLEF_ENREGISTREMENT = 'encours'
+const CLEF_ENREGISTREMENT = 'encours'
 
 interface SentiersSchema extends DBSchema {
   zones: { key: string; value: CachedZone }

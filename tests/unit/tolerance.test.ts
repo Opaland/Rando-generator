@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
   NIVEAUX_TOLERANCE,
-  metresDuNiveau,
   niveauDesMetres,
   TOLERANCE_MAX,
   TOLERANCE_MIN,
@@ -17,11 +16,13 @@ import {
  * rendrait l'arbitraire invisible au lieu de le réduire.
  */
 describe('niveaux de tolérance', () => {
+  const metresDe = (id: string) => NIVEAUX_TOLERANCE.find((n) => n.id === id)?.metres
+
   it('n’invente aucune valeur : les trois crans sont ceux déjà en place', () => {
-    expect(metresDuNiveau('precis')).toBe(TOLERANCE_MIN)
-    expect(metresDuNiveau('souple')).toBe(TOLERANCE_MAX)
+    expect(metresDe('precis')).toBe(TOLERANCE_MIN)
+    expect(metresDe('souple')).toBe(TOLERANCE_MAX)
     // Le défaut historique du produit, ni arrondi ni déplacé.
-    expect(metresDuNiveau('normal')).toBe(50)
+    expect(metresDe('normal')).toBe(50)
   })
 
   it('propose exactement trois choix, dans l’ordre du plus exigeant', () => {
@@ -57,9 +58,8 @@ describe('niveaux de tolérance', () => {
   })
 
   it('couvre tous les niveaux déclarés', () => {
-    const ids = NIVEAUX_TOLERANCE.map((n) => n.id)
-    for (const id of ids) {
-      expect(niveauDesMetres(metresDuNiveau(id))).toBe(id)
+    for (const { id, metres } of NIVEAUX_TOLERANCE) {
+      expect(niveauDesMetres(metres)).toBe(id)
     }
   })
 })

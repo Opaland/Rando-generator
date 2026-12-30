@@ -130,15 +130,6 @@ export function monthlyBuckets(tracks: Track[]): MonthBucket[] {
   return complet
 }
 
-/** Distances cumulées mois après mois. */
-export function cumulativeDistances(buckets: MonthBucket[]): number[] {
-  let total = 0
-  return buckets.map((bucket) => {
-    total += bucket.distanceMeters
-    return total
-  })
-}
-
 const MOIS_FORMAT = new Intl.DateTimeFormat('fr-FR', {
   month: 'short',
   year: 'numeric',

@@ -186,7 +186,7 @@ export function ecarterLesAutresSports(
 }
 
 /** La phrase qui dit ce qui n'a pas été importé, ou `null` s'il n'y a rien. */
-export function phraseDesSportsEcartes(ecartes: Map<string, number>): string | null {
+function phraseDesSportsEcartes(ecartes: Map<string, number>): string | null {
   const total = [...ecartes.values()].reduce((somme, n) => somme + n, 0)
   if (total === 0) return null
   const detail = [...ecartes].map(([sport, n]) => `${String(n)} × ${sport}`).join(', ')
