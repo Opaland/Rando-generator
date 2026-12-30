@@ -6,6 +6,7 @@ import type { GeoJSONSource, Map as MaplibreMap } from 'maplibre-gl'
 import { useMapSources } from '../../src/components/map/useMapSources.ts'
 import { useAppStore } from '../../src/store/appStore.ts'
 import { useReseauDeFond } from '../../src/store/reseauDeFond.ts'
+import { runMatching } from '../../src/core/matching.ts'
 import type { Itinerary, TrailWay } from '../../src/core/types.ts'
 
 /**
@@ -157,6 +158,44 @@ describe('useMapSources', () => {
     const { map, setData } = carteFactice()
     const { demonter } = monterLeHook({ current: map })
     expect(setData.get('pdipr')?.mock.calls.at(-1)?.[0]).toEqual(reseau)
+    demonter()
+  })
+
+  /*
+    #1125 : sur la Savoie, chaque envoi des tracés recopie 25 000 lignes sur le
+    fil principal (1,5 à 2,3 s à processeur ×4). Tout tenait dans un seul
+    effet : ouvrir une fiche ou recevoir un point GPS les renvoyait.
+  */
+  it('ne renvoie les tracés de la zone que lorsqu’ils changent (#1125)', () => {
+    const itin = itineraire(1, 'PR 1')
+    useAppStore.setState({ itineraries: [itin] }, false)
+    const { map, setData } = carteFactice()
+    const { demonter } = monterLeHook({ current: map })
+    const envois = (id: string) => setData.get(id)?.mock.calls.length ?? 0
+    const avant = envois('trails')
+    expect(avant).toBeGreaterThan(0)
+
+    const poser = (partiel: Partial<ReturnType<typeof useAppStore.getState>>) => {
+      act(() => {
+        useAppStore.setState(partiel, false)
+      })
+    }
+    const suivis = ['trails-done', 'trails-revetement', 'tracks', 'pois', 'trails-declares']
+    const avantSuivis = suivis.map(envois)
+    poser({ matching: runMatching([itin], itin.ways[0]?.coords ?? [], { toleranceMeters: 50, computedAt: '' }) })
+    poser({ detailItineraryId: 1 })
+    poser({ tracks: [{ id: 't', filename: 't.gpx', points: [[4.5, 45.4], [4.51, 45.4]], date: null, importedAt: '' }] })
+    poser({ pois: [...useAppStore.getState().pois] })
+    poser({ parcoursDeclares: [{ itineraryId: 1, date: null, declareLe: '' }] })
+    // Chacune a bien atteint sa propre source : sans cela, « les tracés ne
+    // repartent pas » serait vrai d'un crochet débranché.
+    expect(suivis.map(envois)).toEqual(avantSuivis.map((n) => n + 1))
+    expect(envois('trails')).toBe(avant)
+    const faits = setData.get('trails-done')?.mock.calls.at(-1)?.[0] as { features: unknown[] }
+    expect(faits.features).toHaveLength(1)
+
+    poser({ itineraries: [itin, itineraire(2, 'PR 2')] })
+    expect(envois('trails')).toBe(avant + 1)
     demonter()
   })
 })
