@@ -13,6 +13,7 @@ import {
   DEPARTEMENT_INDRE_ET_LOIRE,
   DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_PYRENEES_ATLANTIQUES,
+  DEPARTEMENT_LOIR_ET_CHER,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -306,6 +307,12 @@ const EMPRISE_MAINE_ET_LOIRE: Emprise = { ouest: -1.41, est: 0.29, sud: 46.95, n
 const EMPRISE_PYRENEES_ATLANTIQUES: Emprise = { ouest: -1.82, est: 0.05, sud: 42.89, nord: 43.62 }
 
 /**
+ * L'emprise de la zone Loir-et-Cher, à environ 5 km près, mesurée le 29/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_LOIR_ET_CHER: Emprise = { ouest: 0.51, est: 2.31, sud: 47.14, nord: 48.18 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -330,6 +337,14 @@ interface JeuPdipr {
    */
   readonly retenir?: (proprietes: Proprietes) => boolean
 }
+
+/**
+ * Ce que le Loir-et-Cher écrit en texte libre (`observatio`) d'un tronçon qui
+ * n'est plus marchable ou pas encore inscrit : la règle que Cédric a choisie
+ * pour le Pas-de-Calais (#960), avec les mots de ce jeu-ci.
+ */
+const SIGNALE_LOIR_ET_CHER =
+  /priv|disparu|int[ée]rrompu|supprimer|non inscrit|inexistant|clôtur|grillage|impossible|appartient désormais|à faire adopter|échangeur/i
 
 /**
  * L'Isère depuis le 18/10 ; l'Ain depuis le 21/10, quand data.gouv.fr a de
@@ -664,6 +679,21 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
         typeof proprietes?.['id_etat'] === 'string' &&
         ['fermé', 'projet', 'à ouvrir'].includes(proprietes['id_etat'])
       ),
+  },
+  /*
+    Le Loir-et-Cher depuis le 29/12, en tronçons. Écartés, comme au Pas-de-Calais (#960) : ce que `observatio` dit devenu privé, disparu, interrompu, à supprimer ou à faire adopter, et `inscrit` = N.
+  */
+  'loir-et-cher': {
+    fichier: 'data/pdipr-loir-et-cher.json',
+    emprise: EMPRISE_LOIR_ET_CHER,
+    credit: DEPARTEMENT_LOIR_ET_CHER,
+    retenir: (proprietes) => {
+      const observation = proprietes?.['observatio']
+      return (
+        proprietes?.['inscrit'] !== 'N' &&
+        (typeof observation !== 'string' || !SIGNALE_LOIR_ET_CHER.test(observation))
+      )
+    },
   },
 }
 

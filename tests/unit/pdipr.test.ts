@@ -924,6 +924,43 @@ describe('jeuPdiprPour', () => {
     expect(retenir?.({ id_etat: 'à ouvrir' })).toBe(false)
   })
 
+  /* Loir-et-Cher, le 29/12 : tronçons du PDIPR, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone loir-et-cher avec son crédit', () => {
+    const jeu = jeuPdiprPour('loir-et-cher')
+    expect(jeu?.fichier).toBe('data/pdipr-loir-et-cher.json')
+    expect(jeu?.credit.qui).toBe('Conseil départemental du Loir-et-Cher - 10/02/2023')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de loir-et-cher les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('loir-et-cher')
+    expect(jeu).not.toBeNull()
+    const extremes = [[0.5814, 47.713], [2.2413, 47.6229], [1.3454, 47.1947], [1.0302, 48.133]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [1.35, 47.6]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it('écarte du Loir-et-Cher les tronçons devenus privés, disparus, interrompus ou pas encore inscrits (#960)', () => {
+    const retenir = jeuPdiprPour('loir-et-cher')?.retenir
+    for (const observatio of [
+      'Devenu AL427 (privé)',
+      'Chemin disparu',
+      'Chemin intérrompu par A85, à supprimer du PDIPR',
+      'ZE81 non inscrite au PDIPR (AF)',
+      'à faire adopter par le département',
+      'à revoir (échangeur A71 et A85)',
+    ]) {
+      expect(retenir?.({ observatio }), observatio).toBe(false)
+    }
+    expect(retenir?.({ inscrit: 'N' })).toBe(false)
+    for (const observatio of [null, 'Devenu CR 13', 'Parcellaire à revoir', 'Limite de commune']) {
+      expect(retenir?.({ observatio }), String(observatio)).toBe(true)
+    }
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

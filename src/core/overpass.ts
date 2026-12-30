@@ -154,6 +154,7 @@ const CENTRE_VAL_DE_LOIRE_DEPARTEMENTS: { id: string; label: string; name: strin
   { id: 'loiret', label: 'Loiret', name: 'Loiret' },
   { id: 'eure-et-loir', label: 'Eure-et-Loir', name: 'Eure-et-Loir' },
   { id: 'indre-et-loire', label: 'Indre-et-Loire', name: 'Indre-et-Loire' },
+  { id: 'loir-et-cher', label: 'Loir-et-Cher', name: 'Loir-et-Cher' },
 ]
 
 /**

@@ -429,6 +429,14 @@ export const DEPARTEMENT_PYRENEES_ATLANTIQUES: Credit = {
   lien: 'https://data64.opendatasoft.com/explore/dataset/sentiers-inscrits-au-plan-departemental-des-itineraires-de-promenade-et-de-rando/',
 }
 
+/** Le PDIPR de la zone Loir-et-Cher (#87, 29/12) : les chemins du plan, publiés par l'Observatoire de l'économie et des territoires pour le Conseil départemental, Licence Ouverte 2.0. */
+export const DEPARTEMENT_LOIR_ET_CHER: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Conseil départemental du Loir-et-Cher - 10/02/2023',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://data.opendatasoft.com/explore/dataset/pdipr@departement41-centrevaldeloire/',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

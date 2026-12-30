@@ -48,6 +48,8 @@
     npm run pdipr -- loire-atlantique
                              (depuis le 27/12 : l'export GeoJSON du portail
                              du Département)
+    npm run pdipr -- loir-et-cher
+                             (depuis le 29/12)
     npm run pdipr -- pyrenees-atlantiques
                              (depuis le 29/12)
     npm run pdipr -- maine-et-loire
