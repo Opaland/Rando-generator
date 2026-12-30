@@ -324,6 +324,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+.stageRavitaillement {
+  display: block;
+  font-weight: 400;
+  color: var(--encre-douce);
+  overflow-wrap: anywhere;
+}
+
 .stagePct {
   font-variant-numeric: tabular-nums;
   text-align: right;

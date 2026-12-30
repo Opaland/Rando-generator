@@ -1,8 +1,8 @@
-import { cheminsFermes, compteDeFermes, type CheminFerme } from '../core/fermeture.ts'
-import { vientDOpenStreetMap } from '../core/provenance.ts'
-import { polylineLengthMeters } from '../core/sampling.ts'
+import { useMemo } from 'react'
+import { compteDeFermes, etatDesFermetures, type FermetureEmpruntee } from '../core/fermeture.ts'
 import type { Fermeture, Itinerary } from '../core/types.ts'
 import { formatAnciennete, formatDistance } from '../lib/format.ts'
+import { useAppStore } from '../store/appStore.ts'
 import { Avis } from './Avis.tsx'
 import { LienAide } from './LienAide.tsx'
 import styles from './AvisDeFermeture.module.css'
@@ -30,11 +30,11 @@ function phraseDeDate({ date, source }: Fermeture): string {
   return `${source === 'verification' ? 'vérifié' : 'chemin modifié'} le ${jour} (${age})`
 }
 
-function LigneDeFermeture({ chemin }: { chemin: CheminFerme }) {
+function LigneDeFermeture({ chemin }: { chemin: FermetureEmpruntee }) {
   return (
     <li>
       {MOTIFS[chemin.fermeture.motif]} sur{' '}
-      {longueur(polylineLengthMeters(chemin.coords))}, {phraseDeDate(chemin.fermeture)}.{' '}
+      {longueur(chemin.metres)}, {phraseDeDate(chemin.fermeture)}.{' '}
       <a
         href={`https://www.openstreetmap.org/way/${String(chemin.osmWayId)}`}
         target="_blank"
@@ -49,9 +49,18 @@ function LigneDeFermeture({ chemin }: { chemin: CheminFerme }) {
 
 /** Les tronçons qu'OpenStreetMap marque fermés, en tête de fiche (#1102). */
 export function AvisDeFermeture({ itin }: { itin: Itinerary }) {
-  const fermes = cheminsFermes(itin)
-  if (fermes.length === 0 || !vientDOpenStreetMap(itin)) return null
-  const metres = fermes.reduce((somme, c) => somme + polylineLengthMeters(c.coords), 0)
+  const zone = useAppStore((s) => s.itineraries)
+  const { fermes, verifie } = useMemo(() => etatDesFermetures(itin, zone), [itin, zone])
+  if (fermes.length === 0) {
+    return verifie ? null : (
+      <Avis ton="discret" mot="Fermetures non vérifiées." testId="detail-fermeture-inconnue">
+        {' '}
+        La zone ouverte ne contient pas tous les chemins de ce tracé. Ouvrez celle où vous
+        l’avez dessiné pour savoir s’il passe par un tronçon marqué fermé.
+      </Avis>
+    )
+  }
+  const metres = fermes.reduce((somme, c) => somme + c.metres, 0)
   const reste = fermes.length - MAX_DETAILLES
   return (
     <Avis

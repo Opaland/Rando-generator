@@ -1,6 +1,9 @@
+import { distanceMeters } from '../../src/core/geo.ts'
 import { describe, expect, it } from 'vitest'
 import {
+  avertissementDeFermeture,
   cheminsFermes,
+  etatDesFermetures,
   fermesSurLeTrace,
   fermetureDuChemin,
   motifDeFermeture,
@@ -172,5 +175,63 @@ describe('fermesSurLeTrace', () => {
     const ouvert = [itineraire(1, false)]
     expect(fermesSurLeTrace(trace(ouvert, A, NORD), ouvert)).toEqual([])
     expect(fermesSurLeTrace([], [itineraire(1, true)])).toEqual([])
+  })
+})
+
+/** Un itinéraire tracé puis enregistré n'est que des points (#1128). */
+describe('etatDesFermetures', () => {
+  const A: LonLat = [4.5, 45.4]
+  const B: LonLat = [4.51, 45.4]
+  const C: LonLat = [4.52, 45.4]
+  const D: LonLat = [4.53, 45.4]
+  const itin = (network: Itinerary['network'], ways: Itinerary['ways']): Itinerary => ({
+    osmRelationId: network === 'PERSO' ? -1 : 1,
+    ref: null,
+    name: null,
+    network,
+    ways,
+    totalMeters: 0,
+    fetchedAt: '2026-12-30T00:00:00Z',
+  })
+  const fermeture = { motif: 'travaux' as const }
+  const zone = [
+    itin('GR', [
+      { osmWayId: 1, coords: [A, B] },
+      { osmWayId: 2, coords: [B, C, D], fermeture },
+    ]),
+  ]
+  const dessine = itin('PERSO', [{ osmWayId: -1, coords: [A, B, C] }])
+
+  it('retrouve la fermeture, et ne compte que la part empruntée', () => {
+    const { fermes, verifie } = etatDesFermetures(dessine, zone)
+    expect(verifie).toBe(true)
+    expect(fermes).toEqual([{ osmWayId: 2, fermeture, metres: distanceMeters(B, C) }])
+    expect(avertissementDeFermeture({ fermes, verifie })).toContain('1 tronçon marqué fermé')
+  })
+
+  it('cesse de le dire quand la fermeture est levée', () => {
+    const levee = [itin('GR', zone[0]!.ways.map(({ osmWayId, coords }) => ({ osmWayId, coords })))]
+    const etat = etatDesFermetures(dessine, levee)
+    expect(etat).toEqual({ fermes: [], verifie: true })
+    expect(avertissementDeFermeture(etat)).toBeUndefined()
+  })
+
+  it('avoue ne pas savoir hors de sa zone, même pour un seul pas manquant', () => {
+    const partielle = [itin('GR', [{ osmWayId: 1, coords: [A, B] }])]
+    for (const z of [[], partielle]) {
+      const etat = etatDesFermetures(dessine, z)
+      expect(etat).toEqual({ fermes: [], verifie: false })
+      expect(avertissementDeFermeture(etat)).toContain('non vérifiées')
+    }
+  })
+
+  it('ne demande pas d’ouvrir une zone pour un fichier déposé', () => {
+    expect(etatDesFermetures({ ...dessine, importe: true }, []).verifie).toBe(true)
+    expect(etatDesFermetures({ ...dessine, importe: true }, zone).fermes).toHaveLength(1)
+  })
+
+  it('lit un itinéraire balisé sur lui-même, et se tait sur une boucle locale', () => {
+    expect(etatDesFermetures(zone[0]!, []).fermes).toMatchObject([{ osmWayId: 2 }])
+    expect(etatDesFermetures(itin('LOCAL', zone[0]!.ways), zone)).toEqual({ fermes: [], verifie: true })
   })
 })

@@ -106,3 +106,86 @@ test('un serveur qui refuse se dit, et la recherche se relance', async ({ page }
   await expect(page.getByTestId('village')).toHaveCount(1)
   await expect(page.getByTestId('village-erreur')).toHaveCount(0)
 })
+
+/** Un GR de 60 km, trois étapes de 20 : le seul commerce est au km 30 (#1135). */
+const GR_LONG = {
+  elements: [
+    {
+      type: 'relation',
+      id: 2001,
+      tags: { type: 'route', route: 'hiking', network: 'nwn', ref: 'GR 7', name: 'Traversée' },
+      members: [
+        {
+          type: 'way',
+          ref: 900,
+          role: '',
+          geometry: Array.from({ length: 61 }, (_, i) => ({ lat: 45.4, lon: 4.5 + i / 78 })),
+        },
+      ],
+    },
+  ],
+}
+const AU_MILIEU = {
+  elements: [
+    { type: 'node', id: 1, lat: 45.4, lon: 4.5 + 30 / 78, tags: { place: 'village', name: 'Mi-Chemin' } },
+    { type: 'node', id: 2, lat: 45.4, lon: 4.5 + 30 / 78, tags: { shop: 'bakery', name: 'Le Fournil' } },
+  ],
+}
+
+for (const largeur of [390, 1280]) {
+  test.describe(`emporté, à ${String(largeur)} px`, () => {
+    test.use({ viewport: { width: largeur, height: 844 }, hasTouch: largeur < 800 })
+
+    test('les commerces reviennent sans réseau, datés, et chaque étape dit si elle ravitaille (#1135)', async ({ page }) => {
+      let reseau = true
+      const overpass = await mockExternalNetwork(page)
+      overpass.setFixture(GR_LONG)
+      await mockElevation(page)
+      // Le service worker est doublé : ce test ne parle pas de tuiles.
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator.serviceWorker, 'controller', {
+          configurable: true,
+          get: () => ({ postMessage: () => undefined }),
+        })
+      })
+      await page.route('**/api/interpreter', async (route) => {
+        if (!reseau) return route.abort('failed')
+        const ql = new URLSearchParams(route.request().postData() ?? '').get('data') ?? ''
+        return ql.includes('townhall') ? route.fulfill({ json: AU_MILIEU }) : route.fallback()
+      })
+      await page.goto('/')
+      await fermerLeGuide(page)
+      await ouvrirOnglet(page, 'carte')
+      await page.getByTestId('zone-pilat').click()
+      await expect(page.getByTestId('zone-meta')).toContainText('1 itinéraire', { timeout: 15_000 })
+      await ouvrirLaFicheDuGr7(page, largeur < 800)
+
+      const lignes = page.getByTestId('etape-ravitaillement')
+      await expect(page.getByTestId('detail-stages').locator('li')).toHaveCount(3)
+      await expect(lignes).toHaveCount(0)
+      await page.getByTestId('itinerary-detail-emporter').click()
+      const attendu = ['Aucun ravitaillement connu', 'Ravitaillement : Mi-Chemin', 'Aucun ravitaillement connu']
+      await expect(lignes).toHaveText(attendu.map((t) => new RegExp(`^\\s*${t}$`)))
+      await expect(page.getByTestId('village-garde')).toHaveCount(0)
+
+      // Le réseau tombe ; l'application est rechargée, la fiche rouverte.
+      reseau = false
+      await page.reload()
+      await ouvrirLaFicheDuGr7(page, largeur < 800)
+      const garde = page.getByTestId('village-garde')
+      await garde.scrollIntoViewIfNeeded()
+      await expect.poll(() => estAlEcran(page, 'village-garde')).toBe(true)
+      await expect(garde).toContainText('(aujourd’hui)')
+      await expect(page.getByTestId('village').locator('summary')).toContainText('Mi-Chemin')
+      await expect(lignes).toHaveText(attendu.map((t) => new RegExp(`^\\s*${t}$`)))
+      const deuxieme = lignes.nth(1)
+      await deuxieme.scrollIntoViewIfNeeded()
+      await expect(deuxieme).toBeInViewport()
+
+      // Une nouvelle recherche qui échoue ne retire pas ce qu'on avait.
+      await page.getByTestId('village-chercher').click()
+      await expect(page.getByTestId('village-erreur')).toBeVisible()
+      await expect(page.getByTestId('village')).toHaveCount(1)
+    })
+  })
+}

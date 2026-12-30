@@ -335,6 +335,18 @@ describe('poisEmportes', () => {
     expect(relue?.recuperesLe).toBe('2026-08-24T10:00:00.000Z')
   })
 
+  /** Deux demandes, deux moments, une ligne : aucune n'efface l'autre (#1135). */
+  it('garde le relevé des villages quand les points se réécrivent, et l’inverse', async () => {
+    const villages = { villages: [], coupes: [], releveLe: '2026-12-30T10:00:00.000Z' }
+    await db.ecrireVillagesEmportes(42, villages)
+    await expect(db.lirePoisEmportes(42)).resolves.toMatchObject({ pois: [], villages })
+    await db.ecrirePoisEmportes(reserve)
+    await expect(db.lirePoisEmportes(42)).resolves.toEqual({ ...reserve, villages })
+    const apres = { ...villages, releveLe: '2026-12-31T10:00:00.000Z' }
+    await db.ecrireVillagesEmportes(42, apres)
+    await expect(db.lirePoisEmportes(42)).resolves.toEqual({ ...reserve, villages: apres })
+  })
+
   it('oublie sur demande', async () => {
     await db.ecrirePoisEmportes(reserve)
     await db.effacerPoisEmportes(42)

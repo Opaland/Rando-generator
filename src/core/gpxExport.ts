@@ -126,6 +126,8 @@ interface GpxExportOptions {
   pointTimes?: (string | null)[]
   /** Où commence chaque tronçon, aligné sur `coords` (#560). */
   debutsDeSegment?: number[]
+  /** Ce que le fichier doit dire hors de l'application : un tronçon fermé (#1121). */
+  avertissement?: string | undefined
 }
 
 function escapeXml(text: string): string {
@@ -232,6 +234,7 @@ export function buildGpxDocument(options: GpxExportOptions): string {
     attribution,
     createdAt,
     waypoints: options.waypoints,
+    description: options.avertissement,
     traces: [trace(safeName, segments)],
   })
 }

@@ -1,4 +1,6 @@
+import { formatAnciennete } from '../lib/format.ts'
 import { distanceMeters, distanceToSegmentMeters } from './geo.ts'
+import { metresDeChemin, type Interruption } from './mapdata.ts'
 import { detailsOf, trimmed } from './poi.ts'
 import type { LonLat, PoiDetails } from './types.ts'
 
@@ -90,7 +92,10 @@ export interface ServiceDeVillage {
 export interface Village {
   /** `null` : aucun village connu à proximité de ces services. */
   nom: string | null
-  /** Le point du tracé le plus proche d'un de ses services, depuis le départ. */
+  /**
+   * Le point du tracé le plus proche d'un de ses services, en mètres de chemin
+   * depuis le départ, sauts non comptés : l'unité des étapes de la même fiche.
+   */
   metresLeLongDuTrace: number
   ecartMetres: number
   services: ServiceDeVillage[]
@@ -100,6 +105,12 @@ export interface Villages {
   villages: Village[]
   /** Les genres dont la liste a atteint son plafond : il en manque. */
   coupes: GenreDeService[]
+}
+
+/** Un relevé gardé sur l'appareil pour le jour sans réseau (#1135). */
+export interface ReleveDesVillages extends Villages {
+  /** Instant ISO de la réponse d'Overpass. */
+  releveLe: string
 }
 
 /** Le tracé éclairci, et le rayon qui rattrape ce que l'éclaircie écarte. */
@@ -167,6 +178,14 @@ function classer(tags: Record<string, string>): { genre: GenreDeService; nature:
 /** Au-delà, un segment ne peut pas être à moins de `ECART_AU_VILLAGE_METRES` : 2 km, en degrés. */
 const LOIN_EN_LATITUDE = 0.018
 
+/** Écarte sans calcul un segment trop au nord ou trop au sud. */
+function estLoin(point: LonLat, a: LonLat, b: LonLat): boolean {
+  return (
+    Math.min(a[1], b[1]) - point[1] > LOIN_EN_LATITUDE ||
+    point[1] - Math.max(a[1], b[1]) > LOIN_EN_LATITUDE
+  )
+}
+
 /** L'écart au tracé, et où l'on en est quand on y passe. `null` au-delà du rayon. */
 function situer(
   point: LonLat,
@@ -178,12 +197,7 @@ function situer(
   for (let i = 1; i < trace.length; i++) {
     const a = trace[i - 1] as LonLat
     const b = trace[i] as LonLat
-    if (
-      Math.min(a[1], b[1]) - point[1] > LOIN_EN_LATITUDE ||
-      point[1] - Math.max(a[1], b[1]) > LOIN_EN_LATITUDE
-    ) {
-      continue
-    }
+    if (estLoin(point, a, b)) continue
     const d = distanceToSegmentMeters(point, a, b)
     if (d < ecartMetres) {
       ecartMetres = d
@@ -204,14 +218,24 @@ interface ElementOverpass {
   timestamp?: string
 }
 
-export function lireLesVillages(reponse: unknown, trace: LonLat[]): Villages {
-  const elements = (reponse as { elements?: ElementOverpass[] } | null)?.elements
-  if (!Array.isArray(elements)) return { villages: [], coupes: [] }
-
+/** La distance de l'axe à chaque point du tracé. */
+function cumulDe(trace: LonLat[]): number[] {
   const cumul = [0]
   for (let i = 1; i < trace.length; i++) {
     cumul.push((cumul[i - 1] ?? 0) + distanceMeters(trace[i - 1] as LonLat, trace[i] as LonLat))
   }
+  return cumul
+}
+
+export function lireLesVillages(
+  reponse: unknown,
+  trace: LonLat[],
+  interruptions: readonly Interruption[] = [],
+): Villages {
+  const elements = (reponse as { elements?: ElementOverpass[] } | null)?.elements
+  if (!Array.isArray(elements)) return { villages: [], coupes: [] }
+
+  const cumul = cumulDe(trace).map((metres) => metresDeChemin(metres, interruptions))
 
   const centres: { nom: string; point: LonLat }[] = []
   const services = new Map<string, ServiceDeVillage & { metresLeLongDuTrace: number }>()
@@ -285,4 +309,86 @@ export function lireLesVillages(reponse: unknown, trace: LonLat[]): Villages {
     ),
     coupes: GENRES_DE_SERVICE.filter((genre) => (recus.get(genre) ?? 0) >= MAX_SERVICES),
   }
+}
+
+/** Où se ravitailler sur une étape. */
+export interface RavitaillementDEtape {
+  villages: string[]
+  /** Un commerce au bord de l'étape, loin de tout village connu. */
+  horsVillage: boolean
+}
+
+/**
+ * Ce qui ravitaille le long de chaque étape (#1135) : les commerces à moins de
+ * `ECART_AU_VILLAGE_METRES` d'elle.
+ *
+ * Mesuré contre le tracé de l'étape, et non par la place du village sur
+ * l'itinéraire : une boucle repasse par son départ, et un village à cheval sur
+ * une coupure sert les deux étapes. Aucune coupure ne bouge : les caler sur les
+ * commerces changerait ce qui est calculé (§2).
+ */
+export function ravitaillementParEtape(
+  { villages }: Villages,
+  trace: LonLat[],
+  interruptions: readonly Interruption[],
+  etapes: readonly { startMeters: number; endMeters: number }[],
+): RavitaillementDEtape[] {
+  const axe = cumulDe(trace)
+  const cumul = axe.map((metres) => metresDeChemin(metres, interruptions))
+  const morceaux = etapes.map(({ startMeters, endMeters }) => {
+    const segments: [LonLat, LonLat][] = []
+    for (let i = 1; i < trace.length; i++) {
+      const debut = cumul[i - 1] ?? 0
+      const fin = cumul[i] ?? 0
+      // Un saut entre deux morceaux ne fait pas avancer : on ne le marche pas.
+      // À la moitié près, et non à zéro : la soustraction laisse un reste.
+      const saute = fin - debut < ((axe[i] ?? 0) - (axe[i - 1] ?? 0)) / 2
+      if (!saute && debut < endMeters && fin > startMeters) {
+        segments.push([trace[i - 1] as LonLat, trace[i] as LonLat])
+      }
+    }
+    return segments
+  })
+  return morceaux.map((segments) => {
+    const servis = villages.filter(({ services }) =>
+      services.some(
+        ({ genre, lon, lat }) =>
+          genre === 'ravitaillement' &&
+          segments.some(
+            ([a, b]) =>
+              !estLoin([lon, lat], a, b) &&
+              distanceToSegmentMeters([lon, lat], a, b) <= ECART_AU_VILLAGE_METRES,
+          ),
+      ),
+    )
+    return {
+      villages: servis.flatMap(({ nom }) => (nom === null ? [] : [nom])),
+      horsVillage: servis.some(({ nom }) => nom === null),
+    }
+  })
+}
+
+/** Villages nommés sur la ligne d'une étape ; les autres sont comptés. Jugement (§2). */
+const VILLAGES_NOMMES = 3
+
+/** Ce que la ligne de l'étape en dit. « Connu » : OpenStreetMap n'a pas tout. */
+export function phraseDeRavitaillement(
+  { villages, horsVillage }: RavitaillementDEtape,
+  listeCoupee: boolean,
+): string {
+  if (villages.length > 0) {
+    const reste = villages.length - VILLAGES_NOMMES
+    const autres = reste > 0 ? ` et ${String(reste)} ${reste > 1 ? 'autres' : 'autre'}` : ''
+    return `Ravitaillement : ${villages.slice(0, VILLAGES_NOMMES).join(', ')}${autres}`
+  }
+  if (horsVillage) return 'Ravitaillement hors d’un village'
+  // Une liste au plafond ne permet pas de conclure à l'absence.
+  return listeCoupee ? 'Ravitaillement : relevé incomplet' : 'Aucun ravitaillement connu'
+}
+
+/** De quand date un relevé gardé, et ce que ça change. */
+export function mentionDuReleve(releveLe: string, maintenant: Date): string {
+  const pris = new Date(releveLe)
+  const jours = Math.round((maintenant.getTime() - pris.getTime()) / 86_400_000)
+  return `Relevé gardé sur cet appareil le ${pris.toLocaleDateString('fr-FR')} (${formatAnciennete(jours)}). Un commerce a pu fermer depuis.`
 }

@@ -1,20 +1,20 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { lienSortant } from '../core/lienSortant.ts'
-import { itineraryCoords } from '../core/mapdata.ts'
-import { fetchOverpass, OverpassError } from '../core/overpass.ts'
+import { OverpassError } from '../core/overpass.ts'
 import type { Itinerary } from '../core/types.ts'
 import {
   ECART_AU_VILLAGE_METRES,
   GENRES_DE_SERVICE,
-  lireLesVillages,
-  requeteDesVillages,
+  mentionDuReleve,
   type GenreDeService,
   type ServiceDeVillage,
   type Village,
-  type Villages,
 } from '../core/village.ts'
 import { formatDistance, formatKm } from '../lib/format.ts'
 import { faitsAnnonces } from '../lib/poiDisplay.ts'
+import { releverLesVillages } from '../lib/releverLesVillages.ts'
+import { useAppStore } from '../store/appStore.ts'
+import { useVillages } from '../store/villages.ts'
 import { Avis } from './Avis.tsx'
 import fiche from './ItineraryDetail.module.css'
 import styles from './AuVillage.module.css'
@@ -94,26 +94,42 @@ function UnVillage({ village }: { village: Village }) {
 
 /**
  * Ce qu'il y a aux villages que l'itinéraire traverse (#285), à la demande :
- * la requête est lourde, et la fiche en fait déjà une à son ouverture.
+ * la requête est lourde, et la fiche en fait déjà une à son ouverture. Ce qu'on
+ * a cherché ou emporté revient de la réserve, daté, avec ou sans réseau (#1135).
  */
 export function AuVillage({ itin }: { itin: Itinerary }) {
-  const [trouves, setTrouves] = useState<Villages | null>(null)
+  const id = itin.osmRelationId
+  const base = useAppStore((s) => s.db)
+  const { itineraryId, releve, garde, ouvrir, poser } = useVillages()
+  const trouves = itineraryId === id ? releve : null
   const [enCours, setEnCours] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
   const titre = useRef<HTMLHeadingElement>(null)
   const bouton = useRef<HTMLButtonElement>(null)
-  const trace = itineraryCoords(itin)
-  if (trace.length < 2) return null
+
+  useEffect(() => {
+    ouvrir(id)
+  }, [id, ouvrir])
+  useEffect(() => {
+    base?.lirePoisEmportes(id).then(
+      (reserve) => {
+        if (reserve?.villages) poser(id, reserve.villages, true)
+      },
+      () => undefined, // Réserve illisible : la recherche reste proposée.
+    )
+  }, [base, id, poser])
+
+  if (itin.ways.every((way) => way.coords.length < 2)) return null
 
   const chercher = async () => {
     setEnCours(true)
     setErreur(null)
     try {
-      const lus = lireLesVillages(await fetchOverpass(requeteDesVillages(trace)), trace)
+      const lus = await releverLesVillages(itin, base)
       // Le bouton part avec la réponse : le focus va au titre de la section,
       // sauf si la personne l'a posé ailleurs en attendant.
       if (document.activeElement === bouton.current) titre.current?.focus({ preventScroll: true })
-      setTrouves(lus)
+      poser(id, lus.releve, false)
     } catch (e) {
       setErreur(
         e instanceof OverpassError ? e.message : 'La recherche des villages n’a pas abouti.',
@@ -128,7 +144,7 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
       <h4 id="village-title" ref={titre} tabIndex={-1} className={`titre-3 ${fiche.sectionTitle}`}>
         Au village
       </h4>
-      {!trouves && (
+      {(!trouves || garde) && (
         <button
           ref={bouton}
           type="button"
@@ -139,7 +155,11 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
             if (!enCours) void chercher()
           }}
         >
-          {enCours ? 'Recherche des villages…' : 'Chercher commerces et services'}
+          {enCours
+            ? 'Recherche des villages…'
+            : garde
+              ? 'Chercher à nouveau'
+              : 'Chercher commerces et services'}
         </button>
       )}
       <div role="status">
@@ -156,6 +176,11 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
               : `À moins de ${formatDistance(ECART_AU_VILLAGE_METRES)} du tracé, à vol d’oiseau, dans l’ordre du chemin. OpenStreetMap ne sait pas si un commerce est ouvert, surtout hors saison : téléphonez avant de compter dessus.`}
             {trouves.coupes.length > 0 &&
               ` Liste incomplète : trop de réponses pour ${trouves.coupes.map((g) => `« ${TITRES[g].toLowerCase()} »`).join(', ')}.`}
+          </p>
+        )}
+        {trouves && garde && (
+          <p className={fiche.hint} data-testid="village-garde">
+            {mentionDuReleve(trouves.releveLe, new Date())}
           </p>
         )}
       </div>

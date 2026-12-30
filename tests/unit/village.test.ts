@@ -3,6 +3,9 @@ import {
   ECART_AU_VILLAGE_METRES,
   lireLesVillages,
   MAX_SERVICES,
+  mentionDuReleve,
+  phraseDeRavitaillement,
+  ravitaillementParEtape,
   requeteDesVillages,
 } from '../../src/core/village.ts'
 import type { LonLat } from '../../src/core/types.ts'
@@ -115,4 +118,93 @@ describe('lireLesVillages', () => {
     expect(lire({ type: 'way', id: 9, tags: { shop: 'supermarket' } }).villages).toEqual([])
     expect(lireLesVillages(null, TRACE).villages).toEqual([])
   })
+})
+
+/** Quelle étape ravitaille (#1135). Le tracé fait 15,7 km : trois étapes. */
+describe('ravitaillementParEtape', () => {
+  const ETAPES = [
+    { startMeters: 0, endMeters: 5_000 },
+    { startMeters: 5_000, endMeters: 10_000 },
+    { startMeters: 10_000, endMeters: 15_800 },
+  ]
+  const village = (nom: string, lon: number) => point(lon, 45.002, { place: 'village', name: nom })
+
+  it('nomme les villages au bord de chaque étape, et eux seuls', () => {
+    const lus = lire(
+      village('Premier', 4.02),
+      point(4.02, 45.001, { shop: 'bakery' }),
+      // Une table n'est pas un commerce : on n'y remplit pas son sac.
+      village('Second', 4.1),
+      point(4.1, 45.001, { amenity: 'restaurant' }),
+    )
+    expect(ravitaillementParEtape(lus, TRACE, [], ETAPES)).toEqual([
+      { villages: ['Premier'], horsVillage: false },
+      { villages: [], horsVillage: false },
+      { villages: [], horsVillage: false },
+    ])
+  })
+
+  it('compte un village à cheval sur une coupure pour les deux étapes', () => {
+    const lus = lire(village('Coupure', 4.064), point(4.064, 45, { shop: 'convenience' }))
+    expect(ravitaillementParEtape(lus, TRACE, [], ETAPES).map((e) => e.villages)).toEqual([
+      ['Coupure'],
+      ['Coupure'],
+      [],
+    ])
+  })
+
+  it('retrouve le village du départ à l’arrivée d’une boucle', () => {
+    const boucle = [...TRACE, ...TRACE.slice(0, -1).reverse()]
+    const lus = lireLesVillages(
+      { elements: [village('Départ', 4), point(4, 45, { shop: 'bakery' })] },
+      boucle,
+    )
+    const etapes = [0, 1, 2].map((i) => ({ startMeters: i * 10_480, endMeters: (i + 1) * 10_480 }))
+    expect(ravitaillementParEtape(lus, boucle, [], etapes).map((e) => e.villages)).toEqual([
+      ['Départ'],
+      [],
+      ['Départ'],
+    ])
+  })
+
+  it('ne compte pas un saut entre deux morceaux, ni en mètres ni comme du chemin', () => {
+    // Deux morceaux de 5 pas, séparés par un trou de 10 pas (7,86 km).
+    const pas = 786.3
+    const trace = [...TRACE.slice(0, 6), ...TRACE.slice(15)]
+    const saut = [{ debutMetres: 5 * pas, finMetres: 15 * pas }]
+    const elements = [
+      village('Dans le trou', 4.1),
+      point(4.1, 45, { shop: 'bakery' }),
+      village('Après', 4.18),
+      point(4.18, 45, { shop: 'bakery' }),
+    ]
+    const lus = lireLesVillages({ elements }, trace, saut)
+    expect(lus.villages.find((v) => v.nom === 'Après')?.metresLeLongDuTrace).toBeCloseTo(8 * pas, -2)
+    const etapes = [
+      { startMeters: 0, endMeters: 5 * pas },
+      { startMeters: 5 * pas, endMeters: 10 * pas },
+    ]
+    expect(ravitaillementParEtape(lus, trace, saut, etapes).map((e) => e.villages)).toEqual([
+      [],
+      ['Après'],
+    ])
+  })
+})
+
+describe('phraseDeRavitaillement', () => {
+  it.each([
+    [['A'], false, false, 'Ravitaillement : A'],
+    [['A', 'B', 'C', 'D'], false, false, 'Ravitaillement : A, B, C et 1 autre'],
+    [['A', 'B', 'C', 'D', 'E'], true, true, 'Ravitaillement : A, B, C et 2 autres'],
+    [[], true, false, 'Ravitaillement hors d’un village'],
+    [[], false, false, 'Aucun ravitaillement connu'],
+    [[], false, true, 'Ravitaillement : relevé incomplet'],
+  ])('%j, hors village %s, liste coupée %s', (villages, horsVillage, coupee, attendu) => {
+    expect(phraseDeRavitaillement({ villages, horsVillage }, coupee)).toBe(attendu)
+  })
+})
+
+it('date un relevé gardé', () => {
+  const mention = mentionDuReleve('2026-12-20T10:00:00.000Z', new Date('2026-12-30T10:00:00.000Z'))
+  expect(mention).toContain('le 20/12/2026 (il y a 10 jours)')
 })

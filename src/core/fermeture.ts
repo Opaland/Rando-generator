@@ -1,4 +1,7 @@
+import { distanceMeters } from './geo.ts'
+import { vientDOpenStreetMap } from './provenance.ts'
 import { clefDePas } from './routing.ts'
+import { polylineLengthMeters } from './sampling.ts'
 import type { Fermeture, Itinerary, LonLat, TrailWay } from './types.ts'
 
 /**
@@ -87,30 +90,146 @@ export function idsDesCheminsFermes(itineraire: Itinerary): ReadonlySet<number> 
   return new Set(cheminsFermes(itineraire).map((way) => way.osmWayId))
 }
 
+/** Ce qu'un tracé emprunte d'un chemin fermé. */
+export interface FermetureEmpruntee {
+  osmWayId: number
+  fermeture: Fermeture
+  /** La part empruntée, pas le chemin entier : on peut en sortir à mi-course. */
+  metres: number
+}
+
+/** Les pas d'un tracé, dans les deux sens, par la clé du graphe de routage. */
+function pasDe(morceaux: readonly (readonly LonLat[])[]): Set<string> {
+  const pas = new Set<string>()
+  for (const trace of morceaux) {
+    for (let i = 1; i < trace.length; i++) {
+      const a = trace[i - 1] as LonLat
+      const b = trace[i] as LonLat
+      pas.add(clefDePas(a, b)).add(clefDePas(b, a))
+    }
+  }
+  return pas
+}
+
 /**
- * Les chemins fermés qu'un tracé emprunte (#1121), par identifiant.
+ * Les chemins fermés que des tracés empruntent (#1121, #1128).
  *
  * Le routage ne rend que des points : l'information se retrouve en comparant
  * les pas du tracé à ceux des chemins fermés, par la clé du graphe. Croiser
  * un chemin fermé n'est pas l'emprunter. On prévient sans contourner :
  * l'étiquette peut être périmée.
  */
+export function fermeturesEmpruntees(
+  morceaux: readonly (readonly LonLat[])[],
+  itineraires: readonly Itinerary[],
+): FermetureEmpruntee[] {
+  const pas = pasDe(morceaux)
+  const empruntees = new Map<number, FermetureEmpruntee>()
+  for (const { osmWayId, coords, fermeture } of itineraires.flatMap(cheminsFermes)) {
+    if (empruntees.has(osmWayId)) continue
+    let metres = 0
+    let emprunte = false
+    for (let i = 1; i < coords.length; i++) {
+      const a = coords[i - 1] as LonLat
+      const b = coords[i] as LonLat
+      if (!pas.has(clefDePas(a, b))) continue
+      emprunte = true
+      metres += distanceMeters(a, b)
+    }
+    if (emprunte) empruntees.set(osmWayId, { osmWayId, fermeture, metres })
+  }
+  return [...empruntees.values()]
+}
+
+/** Les mêmes pour le tracé en cours, par identifiant. */
 export function fermesSurLeTrace(
   trace: readonly LonLat[],
   itineraires: readonly Itinerary[],
 ): number[] {
-  const pas = new Set<string>()
-  for (let i = 1; i < trace.length; i++) {
-    const a = trace[i - 1] as LonLat
-    const b = trace[i] as LonLat
-    pas.add(clefDePas(a, b)).add(clefDePas(b, a))
+  return fermeturesEmpruntees([trace], itineraires).map((f) => f.osmWayId)
+}
+
+/** Dessiné dans l'application, et non venu d'un fichier déposé. */
+export function estDessine(itineraire: Itinerary): boolean {
+  return itineraire.network === 'PERSO' && itineraire.importe !== true
+}
+
+export interface EtatDesFermetures {
+  fermes: FermetureEmpruntee[]
+  /**
+   * Faux pour un tracé dessiné dont la zone chargée ne porte pas tous les
+   * chemins : on ne sait alors rien du reste, et se taire le cacherait.
+   */
+  verifie: boolean
+}
+
+/**
+ * Ce qu'on sait des fermetures d'un itinéraire (#1128).
+ *
+ * Un itinéraire tracé n'est enregistré que par ses points. Ses fermetures se
+ * retrouvent contre la zone chargée au moment où on le regarde, et ne sont pas
+ * figées à l'enregistrement : une fermeture levée cesse d'être dite.
+ *
+ * Un fichier déposé dont les points sont ceux d'OpenStreetMap (un export de
+ * Sentiers) est prévenu aussi. Les autres ne le sont pas, et la fiche n'en dit
+ * rien : aucune zone à ouvrir n'y changerait quelque chose.
+ */
+export function etatDesFermetures(
+  itineraire: Itinerary,
+  zone: readonly Itinerary[],
+): EtatDesFermetures {
+  if (itineraire.network !== 'PERSO') {
+    const fermes = vientDOpenStreetMap(itineraire) ? cheminsFermes(itineraire) : []
+    return {
+      fermes: fermes.map(({ osmWayId, fermeture, coords }) => ({
+        osmWayId,
+        fermeture,
+        metres: polylineLengthMeters(coords),
+      })),
+      verifie: true,
+    }
   }
-  const empruntes = itineraires
-    .flatMap(cheminsFermes)
-    .filter(({ coords }) =>
-      coords.some((b, i) => i > 0 && pas.has(clefDePas(coords[i - 1] as LonLat, b))),
-    )
-  return [...new Set(empruntes.map((way) => way.osmWayId))]
+  const morceaux = itineraire.ways.map((way) => way.coords)
+  return {
+    fermes: fermeturesEmpruntees(morceaux, zone),
+    verifie: !estDessine(itineraire) || tousConnus(morceaux, zone),
+  }
+}
+
+/** Chaque pas du tracé est-il celui d'un chemin de la zone ? */
+function tousConnus(
+  morceaux: readonly (readonly LonLat[])[],
+  zone: readonly Itinerary[],
+): boolean {
+  const inconnus = pasDe(morceaux)
+  for (const { ways } of zone) {
+    for (const { coords } of ways) {
+      if (inconnus.size === 0) return true
+      for (let i = 1; i < coords.length; i++) {
+        const a = coords[i - 1] as LonLat
+        const b = coords[i] as LonLat
+        inconnus.delete(clefDePas(a, b))
+        inconnus.delete(clefDePas(b, a))
+      }
+    }
+  }
+  return inconnus.size === 0
+}
+
+/**
+ * L'avertissement qu'un GPX porte avec lui (#1121), ou `undefined`. Le fichier
+ * part sur une montre, où la fiche n'est plus là pour le dire.
+ */
+export function avertissementDeFermeture({
+  fermes,
+  verifie,
+}: EtatDesFermetures): string | undefined {
+  if (fermes.length > 0) {
+    return `Ce tracé passe par ${compteDeFermes(fermes.length)} dans OpenStreetMap. Renseignez-vous avant de partir : la situation a pu changer.`
+  }
+  return verifie
+    ? undefined
+    : 'Fermetures non vérifiées : la zone ouverte à l’export ne contenait pas tous les chemins de ce tracé.'
 }
 
 /** « 1 tronçon marqué fermé », « 3 tronçons marqués fermés ». */
