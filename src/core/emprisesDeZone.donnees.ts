@@ -67,6 +67,8 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'alpes-de-haute-provence': [5.4964, 43.6682, 6.9691, 44.6599],
   // relation 7462
   'doubs': [5.6988, 46.554, 7.0624, 47.58],
+  // relation 7397
+  'saone-et-loire': [3.6223, 46.156, 5.4654, 47.1554],
   // relation 7449
   'hauts-de-seine': [2.1457, 48.7293, 2.337, 48.9511],
   // relation 7375

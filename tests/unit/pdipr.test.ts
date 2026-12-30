@@ -961,6 +961,25 @@ describe('jeuPdiprPour', () => {
     }
   })
 
+  /* La Saône-et-Loire, le 30/12 : les circuits « Balades vertes », Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone saone-et-loire avec son crédit', () => {
+    const jeu = jeuPdiprPour('saone-et-loire')
+    expect(jeu?.fichier).toBe('data/pdipr-saone-et-loire.json')
+    expect(jeu?.credit.qui).toBe('Département de Saône-et-Loire - 06/01/2026')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de saone-et-loire les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('saone-et-loire')
+    expect(jeu).not.toBeNull()
+    const extremes = [[3.6862, 46.7242], [5.0362, 46.63], [4.3333, 46.209], [4.4458, 46.943]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [4.5, 46.6]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()

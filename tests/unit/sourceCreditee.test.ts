@@ -15,28 +15,43 @@ interface Couche {
   source?: string
 }
 
+interface SourceFactice {
+  attribution?: string | undefined
+  promoteId?: string | undefined
+  donnees: unknown
+  /** Le même objet à chaque lecture, comme MapLibre. */
+  objet?: object
+}
+
 function carteFactice(couches: Couche[], presentes: unknown[] = []) {
-  const sources = new Map<string, { attribution?: string | undefined; donnees: unknown }>()
-  sources.set('trails', { donnees: null })
+  const sources = new Map<string, SourceFactice>()
+  sources.set('trails', { donnees: null, promoteId: 'wayId' })
   sources.set('pdipr', { donnees: null })
   let ordre = [...couches]
   const appels: string[] = []
   const auRepos: (() => void)[] = []
+  const auStyle: (() => void)[] = []
   const carte = {
-    once: (_: string, f: () => void) => {
-      auRepos.push(f)
+    once: (evenement: string, f: () => void) => {
+      ;(evenement === 'style.load' ? auStyle : auRepos).push(f)
     },
     // Une source recréée qui a perdu ses données (#847).
     querySourceFeatures: () => presentes,
     getSource: (id: string) => {
       const s = sources.get(id)
-      return s && {
+      if (!s) return undefined
+      s.objet ??= {
         attribution: s.attribution,
+        promoteId: s.promoteId,
         setData: (d: unknown) => {
           appels.push(`setData ${id}`)
           s.donnees = d
         },
+        updateData: (ecart: { add: unknown[] }) => {
+          appels.push(`updateData ${id} +${String(ecart.add.length)}`)
+        },
       }
+      return s.objet
     },
     getStyle: () => ({ layers: ordre }),
     removeLayer: (id: string) => {
@@ -46,9 +61,13 @@ function carteFactice(couches: Couche[], presentes: unknown[] = []) {
       if (ordre.some((c) => c.source === id)) throw new Error(`${id} encore lue`)
       sources.delete(id)
     },
-    addSource: (id: string, spec: { attribution?: string; data: unknown }) => {
+    addSource: (id: string, spec: { attribution?: string; promoteId?: string; data: unknown }) => {
       appels.push(`addSource ${id}`)
-      sources.set(id, { attribution: spec.attribution, donnees: spec.data })
+      sources.set(id, {
+        attribution: spec.attribution,
+        promoteId: spec.promoteId,
+        donnees: spec.data,
+      })
     },
     addLayer: (couche: Couche, avant?: string) => {
       const rang = avant === undefined ? ordre.length : ordre.findIndex((c) => c.id === avant)
@@ -61,12 +80,16 @@ function carteFactice(couches: Couche[], presentes: unknown[] = []) {
     ordre: () => ordre.map((c) => c.id),
     attribution: (id: string) => sources.get(id)?.attribution,
     appels,
+    changerDeStyle: () => {
+      for (const f of auStyle.splice(0)) f()
+    },
     reposer: () => {
       for (const f of auRepos.splice(0)) f()
     },
   }
 }
 
+const POINTS = [[0, 0], [1, 1]]
 const VIDE = { type: 'FeatureCollection' as const, features: [] }
 
 const COUCHES: Couche[] = [
@@ -104,6 +127,47 @@ describe('poserUneSourceCreditee', () => {
     const f = carteFactice(COUCHES)
     poserUneSourceCreditee(f.carte, 'trails', VIDE, null)
     expect(f.appels).toEqual(['setData trails'])
+  })
+
+  const chemins = (...ids: number[]) => ({
+    type: 'FeatureCollection' as const,
+    features: ids.map((wayId) => ({
+      type: 'Feature' as const,
+      geometry: { type: 'LineString' as const, coordinates: POINTS },
+      properties: { wayId },
+    })),
+  })
+
+  it('n’envoie que les chemins ajoutés, une fois la zone en place', () => {
+    const f = carteFactice(COUCHES)
+    poserUneSourceCreditee(f.carte, 'trails', chemins(1, 2, 3), null)
+    poserUneSourceCreditee(f.carte, 'trails', chemins(1, 2, 3, 4), null)
+    expect(f.appels).toEqual(['setData trails', 'updateData trails +1'])
+  })
+
+  it('renvoie tout après un changement de fond, qui vide la source sans la recréer', () => {
+    const f = carteFactice(COUCHES)
+    const zone = chemins(1, 2, 3)
+    for (let k = 0; k < 2; k++) {
+      poserUneSourceCreditee(f.carte, 'trails', zone, null)
+      f.changerDeStyle()
+    }
+    poserUneSourceCreditee(f.carte, 'trails', zone, null)
+    expect(f.appels).toEqual(['setData trails', 'setData trails', 'setData trails'])
+  })
+
+  it('renvoie tout à une source recréée, qui a pu perdre ses données (#847)', () => {
+    const f = carteFactice(COUCHES)
+    poserUneSourceCreditee(f.carte, 'trails', chemins(1, 2, 3), null)
+    poserUneSourceCreditee(f.carte, 'trails', chemins(1, 2, 3), 'x')
+    poserUneSourceCreditee(f.carte, 'trails', chemins(1, 2, 3, 4), 'x')
+    poserUneSourceCreditee(f.carte, 'trails', chemins(1, 2, 3, 4, 5), 'x')
+    expect(f.appels).toEqual([
+      'setData trails',
+      'addSource trails',
+      'setData trails',
+      'updateData trails +1',
+    ])
   })
 
   it('ne touche pas aux couches des autres sources', () => {

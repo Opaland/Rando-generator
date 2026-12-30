@@ -244,7 +244,7 @@ distinct — `network: 'PERSO'` reste le réseau de tout import, le routage du
 matching et l'export GPX s'appuyant déjà sur cette étiquette pour un sens
 différent de « source institutionnelle ». Deux e2e (`tests/e2e/attribution-
 import.spec.ts`) couvrent le cas positif et l'absence de mention inventée.
-Reste ouvert : les PDIPR hors Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Doubs, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault, Indre-et-Loire, Maine-et-Loire, Pas-de-Calais, Pyrénées-Atlantiques et Loir-et-Cher (#87).
+Reste ouvert : les PDIPR hors Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Doubs, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault, Indre-et-Loire, Maine-et-Loire, Pas-de-Calais, Pyrénées-Atlantiques, Loir-et-Cher et Saône-et-Loire (#87).
 
 ## Ce que la seconde passe a trouvé
 
@@ -772,11 +772,13 @@ en entrant dans la liste des zones (#528). Aucune mesure d'ici ne le dira.
 
 Une barre de réseau au village, un forfait compté.
 
-**Ce qui marche.** À 400 kbit/s, le guide est là en 4,8 s et la carte en 10,8 s.
+**Ce qui marche.** À 400 kbit/s, le guide est là en 5 s et la carte en 15 s
+(`docs/MESURE_RESEAU_LENT_30_12.md`).
 
 **Trouvé.** Un extrait de 3 Mo est abandonné au bout de 45 s alors qu'il
 avançait encore ; l'application repart alors sur Overpass, bien plus lourd, et
-ce qui était reçu est perdu. Corrigé (#1111).
+ce qui était reçu est perdu. Corrigé (#1111). L'installation hors ligne prenait
+le débit de la carte et de la zone : elle passe après.
 
 ### Martine, 61 ans, animatrice d'un club de randonnée — issue #1113
 
