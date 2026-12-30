@@ -18,6 +18,10 @@ export interface FitRecord {
   lon?: number
   /** Mètres ; convertis à l'échelle FIT ((m + 500) × 5). */
   altitude?: number
+  /** Le chronomètre s'arrête, ou repart, juste avant ce point. */
+  chrono?: 'arret' | 'depart' | 'pause'
+  /** Écrit l'heure sur les cinq bits de l'en-tête, sans champ timestamp. */
+  heureCompressee?: boolean
 }
 
 export interface FitOptions {
@@ -138,7 +142,45 @@ export function buildFit(
     corps.u8(0) // index de données développeur
   }
 
+  if (records.some((r) => r.chrono)) {
+    corps.u8(0x43) // définition, type local 3
+    corps.u8(0)
+    corps.u8(le ? 0 : 1)
+    corps.u16(21, le) // event
+    corps.u8(2)
+    for (const champ of [0, 1]) {
+      corps.u8(champ) // event, event_type
+      corps.u8(1)
+      corps.u8(0x00) // enum
+    }
+  }
+  if (records.some((r) => r.heureCompressee)) {
+    corps.u8(0x41) // définition, type local 1 : un record sans timestamp
+    corps.u8(0)
+    corps.u8(le ? 0 : 1)
+    corps.u16(20, le)
+    corps.u8(2)
+    for (const champ of [0, 1]) {
+      corps.u8(champ)
+      corps.u8(4)
+      corps.u8(0x85)
+    }
+  }
+  const evenement = (type: number) => {
+    corps.u8(0x03)
+    corps.u8(0) // timer
+    corps.u8(type)
+  }
+
   for (const record of records) {
+    if (record.chrono === 'arret' || record.chrono === 'pause') evenement(4) // stop_all
+    if (record.chrono === 'depart' || record.chrono === 'pause') evenement(0) // start
+    if (record.heureCompressee) {
+      corps.u8(0x80 | (1 << 5) | ((record.timestamp ?? 0) & 0x1f))
+      corps.i32(semicircles(record.lat ?? 0), le)
+      corps.i32(semicircles(record.lon ?? 0), le)
+      continue
+    }
     corps.u8(0x00) // donnée, type local 0
     corps.u32(record.timestamp ?? 0xffffffff, le)
     corps.i32(

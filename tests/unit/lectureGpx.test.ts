@@ -88,7 +88,8 @@ describe('parseGpx', () => {
     const parPoint = parseGpx(gpx(pt(4.5, '  2026-05-01T08:00:00Z \n') + pt(4.501, '2026-05-01T09:00:00Z')), parser)
     expect(parPoint.date).toBe('2026-05-01T08:00:00Z')
     const parMetadonnees = parseGpx(
-      gpx(pt(4.5, '2026-05-01T08:00:00Z') + pt(4.501, '2026-05-01T09:00:00Z'), '<metadata><time> 2026-04-30T07:00:00Z </time></metadata>'),
+      // Des points sans heure : sinon c'est la leur qui date la marche.
+      gpx(pt(4.5, '') + pt(4.501, ''), '<metadata><time> 2026-04-30T07:00:00Z </time></metadata>'),
       parser,
     )
     expect(parMetadonnees.date).toBe('2026-04-30T07:00:00Z')

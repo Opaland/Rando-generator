@@ -62,3 +62,16 @@ export function messageTropEspacee(metres: number): string {
   })
   return `cette sortie n’enregistre qu’un point tous les ${km} km — trop espacé pour situer un passage : ces portions ne seront pas comptées comme parcourues.`
 }
+
+/**
+ * Les fichiers d'une archive où la montre n'a relevé aucune position : une
+ * séance en salle, une nuit de sommeil. Un export Garmin en contient des
+ * centaines ; une erreur par fichier noyait celles qui comptent.
+ */
+export function messageSansPosition(fichiers: string[]): string | null {
+  const [premier] = fichiers
+  if (premier === undefined) return null
+  return fichiers.length === 1
+    ? `${premier} ne contient aucune position : laissé de côté.`
+    : `${String(fichiers.length)} fichiers de l’archive ne contiennent aucune position (séance en salle, sommeil…) : laissés de côté.`
+}

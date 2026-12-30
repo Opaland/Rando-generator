@@ -247,7 +247,9 @@ par le CLI Playwright.
 3. **Importer des sorties** — fichiers GPX, FIT, TCX, ou une archive ZIP qui en
    contient (multi-fichiers, drag & drop), compressés en `.gz` ou non.
    « Je viens de Strava » déplie, au même endroit, le chemin pour récupérer
-   son archive. Dans un export Strava, les
+   son archive. L'export de compte Garmin se dépose tel quel : les archives
+   qu'il contient sont ouvertes aussi, et ses fichiers sans position (salle,
+   sommeil) sont laissés de côté en une phrase. Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
    d'activités est reconnu, et les activités d'un autre sport — vélo,
    natation, ski alpin… — ne sont pas importées : l'import dit combien.
