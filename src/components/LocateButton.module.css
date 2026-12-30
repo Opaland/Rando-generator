@@ -101,6 +101,8 @@
     right: auto;
     left: var(--pas-3);
     justify-items: start;
+    /* Le zoom garde le bord droit : un message à 320 px montait dessus (#954). */
+    max-width: min(280px, calc(100% - var(--pas-3) - 64px));
     bottom: calc(var(--pas-3) + var(--haut-de-la-fiche));
   }
 }

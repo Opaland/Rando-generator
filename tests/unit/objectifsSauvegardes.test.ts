@@ -81,4 +81,15 @@ describe('les objectifs d’une sauvegarde', () => {
     expect(Object.values(localStorage).join()).toContain(JSON.stringify(etat.objectifs))
     expect(etat.backupMessage).toMatch(/^1 itinéraire ajouté, 2 objectifs ajoutés\./)
   })
+
+  // Sans base, la liste en mémoire est vide : l'écrire effaçait la vraie.
+  it('sans base, ne remplacent pas ceux que l’appareil garde', async () => {
+    const cle = 'sentiers.reglage.objectifs'
+    localStorage.setItem(cle, 'intact')
+    await useAppStore.getState().ajouterObjectifs([8], false)
+    expect(useAppStore.getState().objectifs).toEqual([8])
+    expect(localStorage.getItem(cle)).toBe('intact')
+    await useAppStore.getState().ajouterObjectifs([10], true)
+    expect(localStorage.getItem(cle)).toContain('[8,10]')
+  })
 })

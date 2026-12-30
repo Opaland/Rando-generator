@@ -199,6 +199,20 @@ beforeEach(() => {
   vi.restoreAllMocks()
 })
 
+describe('des objectifs que l’appareil refuse', () => {
+  it('n’emportent pas le compte rendu du reste, et l’arrêt se dit', async () => {
+    const b = banc(etatInitial(), baseFactice().base)
+    b.deps.ajouterObjectifs = () => Promise.reject(new Error('quota'))
+    const texte = serialiserBackup(
+      buildBackup({ tracks: [TRACE_A], customItineraries: [], settings: {}, objectifs: [7], exportedAt: '' }),
+    )
+    await trancheSauvegarde(b.deps).importerSauvegarde(new File([texte], 's.json'))
+    const message = b.etat().backupMessage ?? ''
+    expect(estInterrompue(message)).toBe(true)
+    expect(message).toContain('1 sortie ajoutée')
+  })
+})
+
 describe('exporterSauvegarde', () => {
   // #1150 : la seule copie qui vous appartienne les oubliait.
   it('emporte les objectifs', async () => {

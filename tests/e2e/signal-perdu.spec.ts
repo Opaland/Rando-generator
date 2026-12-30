@@ -1,9 +1,12 @@
 import { expect, test, type Page } from '@playwright/test'
 import {
+  afficherTousLesReseaux,
   estAlEcran,
   fermerLeGuide,
   installerGeolocalisationPilotee,
+  mockElevation,
   mockExternalNetwork,
+  ouvrirLaFicheDuGr7,
   ouvrirOnglet,
 } from './helpers.ts'
 
@@ -76,4 +79,41 @@ test('pendant une sortie, la carte dit que le signal manque', async ({ page }) =
   await ouvrirOnglet(page, 'carte')
   await situer(page)
   await expect(page.getByTestId('signal-perdu-carte')).toHaveCount(0)
+})
+
+test('panneau replié sur « Sorties », la carte le dit aussi', async ({ page }) => {
+  await page.getByTestId('demarrer-rapide').click()
+  await expect(page.getByTestId('sortie-pause')).toBeVisible()
+  await perdre(page, 2)
+  await expect(page.getByTestId('sortie-erreur')).toBeVisible()
+  await expect(page.getByTestId('signal-perdu-carte')).toHaveCount(0)
+
+  const poignee = page.getByTestId('sheet-handle')
+  await expect(async () => {
+    if ((await poignee.getAttribute('aria-expanded')) === 'true') await poignee.click()
+    await expect(poignee).toHaveAttribute('aria-expanded', 'false', { timeout: 500 })
+  }).toPass()
+  await expect.poll(() => estAlEcran(page, 'signal-perdu-carte')).toBe(true)
+})
+
+test.describe('petit téléphone, fiche ouverte (320 × 480)', () => {
+  test.use({ viewport: { width: 320, height: 480 } })
+
+  test('le signal perdu se dit, sans monter sur le zoom', async ({ page }) => {
+    await mockElevation(page)
+    await ouvrirOnglet(page, 'sorties')
+    await page.getByTestId('sortie-demarrer').click()
+    await ouvrirOnglet(page, 'carte')
+    await page.getByTestId('zone-pilat').click()
+    await page.getByTestId('zone-meta').waitFor({ state: 'attached' })
+    await afficherTousLesReseaux(page)
+    await ouvrirLaFicheDuGr7(page, true)
+    await perdre(page, 2)
+
+    await expect.poll(() => estAlEcran(page, 'signal-perdu-carte')).toBe(true)
+    await page.screenshot({ path: 'test-results/signal-perdu-fiche.png' })
+    const avis = await page.getByTestId('signal-perdu-carte').boundingBox()
+    const zoom = await page.locator('.maplibregl-ctrl-zoom-in').boundingBox()
+    expect((avis?.x ?? 999) + (avis?.width ?? 0)).toBeLessThanOrEqual(zoom?.x ?? 0)
+  })
 })

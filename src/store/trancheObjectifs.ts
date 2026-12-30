@@ -24,8 +24,12 @@ export interface EtatObjectifs {
 export interface ActionsObjectifs {
   /** Épingle (ou dépingle) un itinéraire comme objectif. */
   basculerObjectif: (id: number) => Promise<void>
-  /** Épingle ceux d'une sauvegarde, sans toucher aux autres (#1150). */
-  ajouterObjectifs: (ids: number[]) => Promise<void>
+  /**
+   * Épingle ceux d'une sauvegarde, sans toucher aux autres (#1150). `garder`
+   * à faux quand la base ne s'est pas ouverte : la liste en mémoire n'est
+   * alors pas celle de l'appareil, et l'écrire effacerait la vraie.
+   */
+  ajouterObjectifs: (ids: number[], garder: boolean) => Promise<void>
   /** Ce qu'il reste sur un objectif : mètres, pourcentage, tronçons. */
   resumeDeLObjectif: (id: number) => ResumeObjectif | null
 }
@@ -84,8 +88,10 @@ export function trancheObjectifs(
       )
     },
 
-    async ajouterObjectifs(ids) {
-      await poser([...new Set([...deps.lire().objectifs, ...ids])])
+    async ajouterObjectifs(ids, garder) {
+      const objectifs = [...new Set([...deps.lire().objectifs, ...ids])]
+      if (garder) await poser(objectifs)
+      else deps.set({ objectifs })
     },
 
     resumeDeLObjectif(id) {

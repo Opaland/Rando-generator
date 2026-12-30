@@ -112,7 +112,7 @@ export interface DependancesSauvegarde {
   /** Le distributeur de numéros perso du store, une fois la base lue (#543). */
   identifiantsPerso: () => Promise<AllocateurPerso>
   /** Épingle des objectifs de plus, sans toucher à ceux d'ici (#1150). */
-  ajouterObjectifs: (ids: number[]) => Promise<void>
+  ajouterObjectifs: (ids: number[], garder: boolean) => Promise<void>
   recalculer: () => Promise<void>
   /**
    * Remettre le fichier à l'utilisateur.
@@ -244,7 +244,13 @@ export function trancheSauvegarde(
           backup.customItineraries,
           persos.renumerotes,
         )
-    if (neufsObjectifs.length > 0) await deps.ajouterObjectifs(neufsObjectifs)
+    if (neufsObjectifs.length > 0) {
+      // Refusés par l'appareil, ils sont là pour cette visite. Un rejet, ici,
+      // emportait le compte rendu de tout ce qui est entré.
+      await deps.ajouterObjectifs(neufsObjectifs, db !== null).catch(() => {
+        ecrit.interrompue = true
+      })
+    }
 
     // Les réglages de la sauvegarde ne sont **jamais** repris : restaurer
     // ajoute sans remplacer, comme le promettent l'écran, le PRD et les

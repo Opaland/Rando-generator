@@ -199,8 +199,8 @@ const PLAFONDS: Record<string, number> = {
   // Relevé de 270 à 290 le 29/12 (#989) : deux fichiers déposés d'affilée se
   // restaurent l'un après l'autre. L'ordre se tient là où l'action commence ;
   // le rattrapage de la base, lui, vit dans `baseEtMemoire.ts`.
-  // +20 le 30/12 (#1150) : les objectifs, qui n'y étaient pas.
-  'trancheSauvegarde.ts': 310,
+  // +25 le 30/12 (#1150) : les objectifs, qui n'y étaient pas.
+  'trancheSauvegarde.ts': 315,
   // Sorti de trancheSauvegarde le 20/10 (#559, point 5) : ce que la base a
   // reçu d'une restauration interrompue. Le correctif portait la tranche à
   // 301 lignes pour un plafond de 270. Relevé de 90 à 110 le même jour :

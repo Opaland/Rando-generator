@@ -1,15 +1,15 @@
-import { signalPerdu } from '../core/geolocation.ts'
+import { positionAncienne, signalPerdu } from '../core/geolocation.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { Avis } from './Avis.tsx'
 import styles from './LocateButton.module.css'
 
 /**
  * Le signal GPS manque à la sortie en cours, et l'on regarde la carte : son
- * alerte n'est montée que sous « Sorties » (#954). Muet quand la carte suit
+ * alerte n'est peinte que sous « Sorties », panneau déplié (#954). Muet quand la carte suit
  * aussi la position : elle dit déjà qu'elle la cherche.
  */
 export function SignalPerduSurLaCarte() {
-  const perdu = useAppStore((s) => signalPerdu(s.sortieErreur) && s.geoError === null)
+  const perdu = useAppStore((s) => signalPerdu(s.sortieErreur) && !positionAncienne(s))
   if (!perdu) return null
   return (
     <Avis

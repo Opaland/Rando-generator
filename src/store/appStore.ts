@@ -976,7 +976,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       baseOuverte,
       rattraper: (db) => rattraperLaBase(db, get, sortie.traceRattrapee),
       identifiantsPerso,
-      ajouterObjectifs: (ids) => get().ajouterObjectifs(ids),
+      ajouterObjectifs: (ids, garder) => get().ajouterObjectifs(ids, garder),
       recalculer: recompute,
       telecharger: downloadBlob,
       maintenant: () => new Date().toISOString(),
