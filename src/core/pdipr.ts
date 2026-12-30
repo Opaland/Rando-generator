@@ -14,6 +14,7 @@ import {
   DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_PYRENEES_ATLANTIQUES,
   DEPARTEMENT_LOIR_ET_CHER,
+  DEPARTEMENT_SAONE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
   DEPARTEMENT_EURE_ET_LOIR,
@@ -313,6 +314,12 @@ const EMPRISE_PYRENEES_ATLANTIQUES: Emprise = { ouest: -1.82, est: 0.05, sud: 42
 const EMPRISE_LOIR_ET_CHER: Emprise = { ouest: 0.51, est: 2.31, sud: 47.14, nord: 48.18 }
 
 /**
+ * L'emprise de la zone Saône-et-Loire, à environ 5 km près, mesurée le 30/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_SAONE_ET_LOIRE: Emprise = { ouest: 3.62, est: 5.1, sud: 46.16, nord: 46.99 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -358,7 +365,8 @@ const SIGNALE_LOIR_ET_CHER =
  * Gard depuis le 16/12 ; la Dordogne depuis le 21/12 ; les Côtes-d'Armor
  * depuis le 22/12 ; le Finistère depuis le 25/12 ; la Loire-Atlantique depuis
  * le 27/12 ; la Charente, l'Hérault, l'Indre-et-Loire et le Maine-et-Loire
- * depuis le 28/12 ; les Pyrénées-Atlantiques depuis le 29/12.
+ * depuis le 28/12 ; les Pyrénées-Atlantiques et le Loir-et-Cher depuis le
+ * 29/12 ; la Saône-et-Loire depuis le 30/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -694,6 +702,17 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
         (typeof observation !== 'string' || !SIGNALE_LOIR_ET_CHER.test(observation))
       )
     },
+  },
+  /*
+    La Saône-et-Loire depuis le 30/12 : les 197 circuits « Balades vertes »,
+    tous balisés en jaune (`COULEUR`). Aucun champ de diffusion, donc pas de
+    règle `retenir` ; les deux circuits VTT sont montrés avec le reste, comme
+    ceux du Puy-de-Dôme (Cédric, 18/11).
+  */
+  'saone-et-loire': {
+    fichier: 'data/pdipr-saone-et-loire.json',
+    emprise: EMPRISE_SAONE_ET_LOIRE,
+    credit: DEPARTEMENT_SAONE_ET_LOIRE,
   },
 }
 

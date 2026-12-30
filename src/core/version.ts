@@ -3,7 +3,7 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.10.1'
+export const VERSION = '1.11.1'
 
 export const NOUVEAUTES = [
   'Sur un réseau lent, la carte et la première zone arrivent bien plus tôt.',
