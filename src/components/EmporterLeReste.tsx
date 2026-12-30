@@ -1,5 +1,6 @@
+import { compteDeFermes } from '../core/fermeture.ts'
 import { attributionDe, gpxDuReste, gpxFilename } from '../core/gpxExport.ts'
-import { portionsRestantes } from '../core/objectifs.ts'
+import { fermesDansLeReste, portionsRestantes } from '../core/objectifs.ts'
 import type { Itinerary, Sample } from '../core/types.ts'
 import { downloadTextFile } from '../lib/download.ts'
 import { displayName } from '../lib/format.ts'
@@ -20,11 +21,16 @@ export function EmporterLeReste({
   samples: Sample[]
 }) {
   const nom = displayName(itineraire)
-  return (
+  const id = itineraire.osmRelationId
+  const fermes = fermesDansLeReste(itineraire, samples).length
+  // Le fichier part sur une montre : il porte l'avertissement avec lui (#1121).
+  const passage = `passe par ${compteDeFermes(fermes)} dans OpenStreetMap`
+  const bouton = (
     <button
       type="button"
       className="btn-secondary"
-      data-testid={`objectif-reste-gpx-${itineraire.osmRelationId}`}
+      data-testid={`objectif-reste-gpx-${id}`}
+      aria-describedby={fermes > 0 ? `reste-ferme-${id}` : undefined}
       onClick={() => {
         downloadTextFile(
           gpxFilename(`${nom} reste`),
@@ -33,11 +39,24 @@ export function EmporterLeReste({
             portions: portionsRestantes(itineraire, samples),
             attribution: attributionDe(itineraire),
             createdAt: new Date().toISOString(),
+            avertissement:
+              fermes > 0
+                ? `Ce tracé ${passage}. Renseignez-vous avant de partir : la situation a pu changer.`
+                : undefined,
           }),
         )
       }}
     >
       Emporter ce qu’il reste (GPX)
     </button>
+  )
+  if (fermes === 0) return bouton
+  return (
+    <>
+      <p id={`reste-ferme-${id}`} data-testid={`objectif-reste-ferme-${id}`}>
+        <strong>Ce qu’il reste {passage}.</strong> Le fichier le dit aussi.
+      </p>
+      {bouton}
+    </>
   )
 }

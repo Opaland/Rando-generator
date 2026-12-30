@@ -1,5 +1,6 @@
 import { chainWays } from './chainage.ts'
 import { groupesQuiSeTouchent } from './connected.ts'
+import { idsDesCheminsFermes } from './fermeture.ts'
 import { metresDe, partFaite, slicePolyline } from './sampling.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 import { STEP_METERS } from './types.ts'
@@ -223,6 +224,21 @@ export function portionsRestantes(
     }
   }
   return portions
+}
+
+/**
+ * Les chemins fermés que `portionsRestantes` emporte (#1121), par identifiant.
+ * Tous, comme le fichier : la liste des objectifs s'arrête aux plus longs.
+ */
+export function fermesDansLeReste(
+  itinerary: Itinerary,
+  samples: Sample[],
+  stepMeters: number = STEP_METERS,
+): number[] {
+  const fermes = idsDesCheminsFermes(itinerary)
+  if (fermes.size === 0) return []
+  const restants = new Set(tronconsSitues(itinerary, samples, stepMeters).map((t) => t.wayId))
+  return [...fermes].filter((id) => restants.has(id))
 }
 
 /** Ce qu'il reste sur un objectif : des mètres, un pourcentage, des tronçons. */
