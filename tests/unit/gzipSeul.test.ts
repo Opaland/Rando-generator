@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { GpxError } from '../../src/core/gpx.ts'
 import { developperArchives } from '../../src/store/archives.ts'
 import { lireItineraires } from '../../src/store/lecture.ts'
 import { plafondDUnGzip, sansGzip } from '../../src/store/gzipSeul.ts'
@@ -19,6 +20,15 @@ describe('sansGzip', () => {
   it('laisse un fichier ordinaire tel quel', async () => {
     const fichier = new File(['<gpx/>'], 'x.gpx')
     expect(await sansGzip(fichier, new TextEncoder().encode('<gpx/>').buffer)).toBe(fichier)
+  })
+
+  /** `messageDeLecture` ne montre la phrase que d'une `GpxError`. */
+  it('un .gz abîmé est une `GpxError`, avec une phrase lisible', async () => {
+    const entier = await gzip(new TextEncoder().encode('<gpx/>'.repeat(200)))
+    const coupe = copie(entier.slice(0, entier.length - 12))
+    const echec: unknown = await sansGzip(new File([coupe], 'coupe.gpx.gz'), coupe).catch((e: unknown) => e)
+    expect(echec).toBeInstanceOf(GpxError)
+    expect((echec as Error).message).toMatch(/endommagé/)
   })
 
   it('refuse, par défaut, au-delà du plafond des archives', async () => {

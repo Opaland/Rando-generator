@@ -9,14 +9,14 @@ import type { EtatSortie, PortsSortie } from './enregistrementSlice.ts'
  * si une autre sortie démarre d'ici là, puisque démarrer efface le tampon :
  * le message le dit plutôt que de le taire.
  */
-export const MESSAGE_SORTIE_NON_RANGEE =
+const MESSAGE_SORTIE_NON_RANGEE =
   'La sortie n’a pas pu être enregistrée sur l’appareil (stockage plein ou ' +
   'indisponible). Elle reste visible pendant cette visite, et sera ' +
   'reproposée au prochain lancement de Sentiers si vous ne démarrez pas ' +
   'd’autre sortie d’ici là.'
 
 /** Quand le tampon non plus n'a pas pu tout garder : rien à promettre (#1003). */
-export const MESSAGE_SORTIE_SANS_COPIE =
+const MESSAGE_SORTIE_SANS_COPIE =
   'La sortie n’a pas pu être enregistrée sur l’appareil (stockage plein ou ' +
   'indisponible). Elle disparaîtra, au moins en partie, à la fermeture de ' +
   'Sentiers : exportez-la en GPX, dans « Mes sorties », avant de fermer.'

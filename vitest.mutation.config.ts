@@ -112,6 +112,15 @@ export default defineConfig({
       'tests/unit/schemaDeZone.test.ts',
       'tests/unit/plafondDuStore.test.ts',
       'tests/unit/etatDeclare.test.ts',
+      /*
+        Il change de fuseau par `process.env.TZ`, sans effet dans un fil, et
+        Stryker tourne en fils : il tombait au galop d'essai, et la vague ne
+        démarrait plus (vu le 30/12). Passer Stryker en `forks` la fait
+        repartir mais ment : les mutants des constantes de module y survivent
+        tous, même ceux que la suite tue (`fermeture.ts`, lignes 24 à 29 :
+        cinq survivants en `forks`, aucun en fils).
+      */
+      'tests/unit/jourLocal.test.ts',
     ],
     passWithNoTests: true,
     // Sans cela, un import `?raw` d'une feuille de style rend une chaîne

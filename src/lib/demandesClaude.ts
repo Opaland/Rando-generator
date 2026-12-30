@@ -9,7 +9,7 @@ import { decider, echeance, elaguer, messageDePlafond } from '../core/plafondCla
  * que des instants, ceux des 24 dernières heures. Sans stockage (navigation
  * privée stricte), il vit en mémoire, pour l'onglet.
  */
-export const CLEF_DEMANDES = 'sentiers.claude.demandes'
+const CLEF_DEMANDES = 'sentiers.claude.demandes'
 
 let enMemoire: number[] = []
 

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
   distanceMeters,
-  cellKey,
   cellKeyFromIndices,
   cellIndices,
   interpolate,
@@ -56,24 +55,21 @@ describe('distanceMeters', () => {
   })
 })
 
-describe('cellKey / cellIndices', () => {
+describe('cellIndices / cellKeyFromIndices', () => {
+  const cle = (lon: number, lat: number) => cellKeyFromIndices(...cellIndices(lon, lat))
+
   it('regroupe deux points de la même cellule sous la même clé', () => {
-    expect(cellKey(4.50001, 45.40001)).toBe(cellKey(4.50002, 45.40002))
+    expect(cle(4.50001, 45.40001)).toBe(cle(4.50002, 45.40002))
   })
 
   it('sépare deux points distants de plus d’une cellule', () => {
-    expect(cellKey(4.5, 45.4)).not.toBe(cellKey(4.5 + 0.0031, 45.4))
-    expect(cellKey(4.5, 45.4)).not.toBe(cellKey(4.5, 45.4 + 0.0031))
+    expect(cle(4.5, 45.4)).not.toBe(cle(4.5 + 0.0031, 45.4))
+    expect(cle(4.5, 45.4)).not.toBe(cle(4.5, 45.4 + 0.0031))
   })
 
   it('gère les coordonnées négatives sans collision autour de zéro', () => {
     // floor (et non troncature) : -0.0001 et +0.0001 sont dans des cellules différentes
-    expect(cellKey(-0.0001, 45.4)).not.toBe(cellKey(0.0001, 45.4))
-  })
-
-  it('cellIndices et cellKeyFromIndices sont cohérents avec cellKey', () => {
-    const [cx, cy] = cellIndices(4.5123, 45.4567)
-    expect(cellKeyFromIndices(cx, cy)).toBe(cellKey(4.5123, 45.4567))
+    expect(cle(-0.0001, 45.4)).not.toBe(cle(0.0001, 45.4))
   })
 })
 
