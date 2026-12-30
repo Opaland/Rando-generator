@@ -93,6 +93,38 @@ describe('cache des zones', () => {
     expect(cached?.itineraries[0]?.ways[0]?.coords).toHaveLength(6)
   })
 
+  it('range la géométrie dans un seul tableau, et la rend intacte (#1126)', async () => {
+    const zone = {
+      zoneKey: 'pilat',
+      label: 'PNR du Pilat',
+      itineraries: [
+        makeItinerary(1, [{ osmWayId: 10, coords: straightLine(4.5, 45.4, 500, 100) }]),
+      ],
+      fetchedAt: '2026-02-01T12:00:00Z',
+      partielle: true,
+      perdues: 2,
+    }
+    await db.saveZone(zone)
+    const brute = (await db.raw.get('zones', 'pilat')) as unknown as {
+      itineraries?: unknown
+      compacts: { coords: Float64Array }
+    }
+    expect(brute.itineraries).toBeUndefined()
+    expect(brute.compacts.coords).toHaveLength(12)
+    expect(await db.getZone('pilat')).toEqual(zone)
+  })
+
+  it('relit une zone rangée sous l’ancienne forme', async () => {
+    const zone = {
+      zoneKey: 'ancienne',
+      label: 'Ancienne',
+      itineraries: [makeItinerary(1, [{ osmWayId: 10, coords: straightLine(4.5, 45.4, 500, 100) }])],
+      fetchedAt: '2026-02-01T12:00:00Z',
+    }
+    await db.raw.put('zones', zone)
+    expect(await db.getZone('ancienne')).toEqual(zone)
+  })
+
   it('retourne undefined pour une zone jamais chargée', async () => {
     expect(await db.getZone('inconnue')).toBeUndefined()
   })

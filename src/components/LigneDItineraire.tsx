@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import type { ItineraryFacts } from '../core/discovery.ts'
 import { isCompleted, phraseBoucle } from '../core/milestones.ts'
 import type { Itinerary } from '../core/types.ts'
@@ -14,8 +15,11 @@ import styles from './ItineraryList.module.css'
  *
  * Son titre lui est donné : dans son parcours, elle se nomme par ses villes
  * — douze lignes « GR 70 » sous un titre « GR 70 » ne diraient rien.
+ *
+ * Mémoïsée (#1127) : la Savoie en a 535, et chaque lettre tapée dans le
+ * filtre, chaque sélection les redessinait toutes.
  */
-export function LigneDItineraire({
+export const LigneDItineraire = memo(function LigneDItineraire({
   itin,
   pct,
   facts,
@@ -109,4 +113,4 @@ export function LigneDItineraire({
       </span>
     </button>
   )
-}
+})

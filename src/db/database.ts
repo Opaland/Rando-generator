@@ -1,5 +1,10 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import { DUREE_DE_VIE_MS, estFrais } from '../core/fraicheur.ts'
+import {
+  compacter,
+  decompacter,
+  type ItinerairesCompacts,
+} from '../core/geometrieCompacte.ts'
 import type { Itinerary, Track } from '../core/types.ts'
 import type { PointBrut } from '../core/recorder.ts'
 import type { EnteteEnregistrement } from '../core/reprise.ts'
@@ -20,7 +25,12 @@ export class DbError extends Error {
 }
 
 const DB_NAME = 'sentiers'
-export const DB_VERSION = 5
+/**
+ * La 6 n'ajoute aucun magasin : les zones s'y rangent compactes (#1126). Sans
+ * elle, un onglet resté sur l'ancienne version lirait une zone sans
+ * `itineraries` ; avec elle, sa connexion se ferme, comme à chaque migration.
+ */
+export const DB_VERSION = 6
 
 /** Durée de vie du cache des tracés : celle de `core/fraicheur.ts`. */
 export const CACHE_TTL_MS = DUREE_DE_VIE_MS
@@ -201,8 +211,12 @@ export type SettingKey =
  */
 const CLEF_ENREGISTREMENT = 'encours'
 
+/** Une zone telle qu'elle est rangée depuis #1126. */
+type ZoneRangee = Omit<CachedZone, 'itineraries'> & { compacts: ItinerairesCompacts }
+
 interface SentiersSchema extends DBSchema {
-  zones: { key: string; value: CachedZone }
+  /** L'ancienne forme se lit toujours : une zone tient trente jours, et plus hors ligne. */
+  zones: { key: string; value: CachedZone | ZoneRangee }
   tracks: { key: string; value: Track }
   settings: { key: string; value: number | string }
   /** Itinéraires créés par l'utilisateur (ids négatifs, réseau PERSO). */
@@ -435,10 +449,14 @@ export async function openSentiersDb(
   return {
     raw,
     async saveZone(zone) {
-      await raw.put('zones', zone)
+      const { itineraries, ...reste } = zone
+      await raw.put('zones', { ...reste, compacts: compacter(itineraries) })
     },
-    getZone(zoneKey) {
-      return raw.get('zones', zoneKey)
+    async getZone(zoneKey) {
+      const rangee = await raw.get('zones', zoneKey)
+      if (!rangee || !('compacts' in rangee)) return rangee
+      const { compacts, ...reste } = rangee
+      return { ...reste, itineraries: decompacter(compacts) }
     },
     async deleteZone(zoneKey) {
       await raw.delete('zones', zoneKey)
