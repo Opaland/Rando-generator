@@ -1,7 +1,7 @@
 import { estDansLeMonde } from './coordonnees.ts'
 import { verifierDomaine } from './domaine.ts'
 import type { ParsedGpx, XmlParser } from './gpx.ts'
-import { instantDe, nombreLu } from './valeurLue.ts'
+import { dateDeReleve, instantDe, nombreLu } from './valeurLue.ts'
 import type { LonLat } from './types.ts'
 
 /**
@@ -70,6 +70,11 @@ export function parseTcx(xmlText: string, parser: XmlParser): ParsedGpx {
   const points: LonLat[] = []
   const elevations: (number | null)[] = []
   const times: (number | null)[] = []
+  // Un tour contient plusieurs `<Track>` quand la montre a été mise en pause.
+  // D'un tour à l'autre, en revanche, la marche continue : un tour se ferme
+  // tout seul à chaque kilomètre.
+  const debutsDeSegment: number[] = []
+  let trackDuDernierGarde: Element | null = null
   let premiereDate: string | null = null
   let pointsHorsLimites = 0
 
@@ -77,9 +82,7 @@ export function parseTcx(xmlText: string, parser: XmlParser): ParsedGpx {
     // L'heure est relevée avant la position : un point non localisé dit quand
     // la sortie a commencé, même s'il ne dit pas où.
     const time = enfants(trackpoint, 'Time')[0]?.textContent.trim()
-    if (premiereDate === null && time && instantDe(time) !== null) {
-      premiereDate = time
-    }
+    premiereDate ??= dateDeReleve(time)
     const position = enfants(trackpoint, 'Position')[0]
     if (!position) continue
     const lat = nombre(enfants(position, 'LatitudeDegrees')[0])
@@ -91,6 +94,15 @@ export function parseTcx(xmlText: string, parser: XmlParser): ParsedGpx {
       pointsHorsLimites += 1
       continue
     }
+    const track = trackpoint.parentElement
+    if (
+      trackDuDernierGarde !== null &&
+      track !== trackDuDernierGarde &&
+      track?.parentElement === trackDuDernierGarde.parentElement
+    ) {
+      debutsDeSegment.push(points.length)
+    }
+    trackDuDernierGarde = track
     points.push([lon, lat])
     elevations.push(nombre(enfants(trackpoint, 'AltitudeMeters')[0]))
     // Poussé ici et non plus haut : un point horodaté mais non localisé ne
@@ -118,8 +130,8 @@ export function parseTcx(xmlText: string, parser: XmlParser): ParsedGpx {
     // SensorState. Ni l'une ni l'autre : `null` des deux côtés (#149).
     hdops: null,
     precisionsMetres: null,
-    date:
-      idActivite && instantDe(idActivite) !== null ? idActivite : premiereDate,
+    date: dateDeReleve(idActivite) ?? premiereDate,
+    debutsDeSegment,
     pointsHorsLimites,
     sports: enfants(doc, 'Activity').map((a) => a.getAttribute('Sport') ?? ''),
   }

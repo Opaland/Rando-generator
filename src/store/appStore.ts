@@ -64,6 +64,7 @@ import {
   type ActionsTrace,
   type EtatTrace,
 } from './trancheTrace.ts'
+import { useReseauxVisibles } from './reseauxVisibles.ts'
 import { poisDeZoneVides, reponseEncoreValable } from './poisDeZone.ts'
 import { apparierReseauEtPersos } from './apparierReseauEtPersos.ts'
 import { apparierLaProgression } from './comptageDuFond.ts'
@@ -501,6 +502,8 @@ export const useAppStore = create<AppState>()((set, get) => {
     itineraries: Itinerary[],
     fetchedAt: string,
   ): void {
+    // Avant les itinéraires : après, la carte les peindrait deux fois (#1125).
+    useReseauxVisibles.getState().adapterALaZone(zoneKey, itineraries)
     // Un chargement explicite : ce n'est plus la zone restaurée au démarrage.
     set({ zoneRestoredAtStartup: false })
     // Nouvelle zone : les pourcentages précédents ne veulent plus rien dire,

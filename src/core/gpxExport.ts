@@ -169,6 +169,7 @@ function documentGpx(parties: {
   attribution: GpxAttribution | null
   createdAt: string
   waypoints?: GpxWaypoint[] | undefined
+  description?: string | undefined
   traces: string[]
 }): string {
   const { nomEchappe, attribution, createdAt } = parties
@@ -178,6 +179,9 @@ function documentGpx(parties: {
     ? `    <copyright author="${escapeXml(attribution.author)}">
       <license>${escapeXml(attribution.license)}</license>
     </copyright>\n`
+    : ''
+  const desc = parties.description
+    ? `    <desc>${escapeXml(parties.description)}</desc>\n`
     : ''
 
   /*
@@ -199,7 +203,7 @@ function documentGpx(parties: {
 <gpx version="1.1" creator="Sentiers" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
     <name>${nomEchappe}</name>
-${copyright}    <time>${escapeXml(createdAt)}</time>
+${desc}${copyright}    <time>${escapeXml(createdAt)}</time>
   </metadata>
 ${blocReperes}${parties.traces.join('\n')}
 </gpx>
@@ -240,6 +244,8 @@ interface GpxDuResteOptions {
   attribution: GpxAttribution | null
   /** Horodatage ISO — injecté pour garder la fonction pure. */
   createdAt: string
+  /** Ce que le fichier doit dire hors de l'application : un tronçon fermé (#1121). */
+  avertissement?: string | undefined
 }
 
 /**
@@ -266,6 +272,7 @@ export function gpxDuReste(options: GpxDuResteOptions): string {
     nomEchappe: ensemble,
     attribution: options.attribution,
     createdAt: options.createdAt,
+    description: options.avertissement,
     traces: portions.map((portion, rang) =>
       trace(
         portions.length === 1

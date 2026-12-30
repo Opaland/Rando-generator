@@ -24,15 +24,73 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.7.1
+## Depuis la 1.9.2
 
-## 1.7.1 — 30/12
+## 1.9.2 — 30/12
 
 ### Moteur
 
 #### Bugs corrigés
 
 - Étapes : elles se comptent en vrais kilomètres et leurs coupures se calent sur le bon refuge ; le GR 5 des Vosges annonçait 300 km pour 234 (#838).
+
+## 1.9.1 — 30/12
+
+### Moteur
+
+#### Bugs corrigés
+
+- Import : le trajet fait pendant une pause n'est plus compté dans un TCX ou un FIT, ni relié dans un itinéraire importé (#1130).
+- Import : une sortie GPX porte la date de la marche, pas celle de l'export du fichier, et plus jamais 1970 (#1131).
+- Import : un GPX en UTF-16 se lit, et les noms d'un ZIP fait sous Windows gardent leurs accents (#1132).
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Import : l'export de compte Garmin se dépose tel quel, avec les archives qu'il contient ; ses fichiers sans position tiennent en une phrase (#1129).
+- Import : une archive protégée par un mot de passe le dit, avec quoi faire (#1132).
+- Sortie : terminée sans position reçue, elle dit que rien n'a été enregistré ; une seule position ne range plus une sortie de 0 km (#1133).
+- Import : toucher deux fois un doublon ne l'ajoute plus deux fois (#1134).
+- Sauvegarde : faite pendant le démarrage, elle attend toutes vos sorties ; restaurée incomplète, elle le dit (#1134).
+- Carte : au téléphone, le crédit ne se pose plus sur « Ma position » ni sur « Démarrer » d'un onglet à l'autre (#1138).
+- Clavier : le focus suit le geste au lieu de repartir du haut de la page — sortie, déclaration, suppression, recherche d'eau, tracé, choix d'un itinéraire, panneau replié (#1139).
+- Fiche : le nom des points d'intérêt se lit en entier (#1140).
+- Lecteur d'écran : l'attente d'une zone et sa fin se disent aussi feuille repliée ou sur un autre onglet (#989).
+- Lecteur d'écran : le plan des titres ne saute plus de niveau au bilan de saison (#1141).
+- Zones : la liste grandit avec le gros texte (#865).
+
+## 1.9.0 — 30/12
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Tracé : dessiner un itinéraire qui emprunte un tronçon marqué fermé dans OpenStreetMap vous prévient (#1121).
+- Objectifs : « Emporter ce qu'il reste » prévient d'un tronçon marqué fermé, à l'écran et dans le GPX (#1121).
+
+#### Bugs corrigés
+
+- Grosse zone : la carte ne se fige plus quand la progression arrive, quand on ouvre une fiche ou à chaque point GPS d'une sortie (#1125).
+- Grosse zone : elle s'ouvre et se rouvre nettement plus vite, et changer la tolérance bloque beaucoup moins l'écran (#1126).
+- Liste : taper dans le filtre ou choisir un itinéraire ne redessine plus toutes les lignes (#1127).
+
+## 1.8.0 — 30/12
+
+### Moteur
+
+#### Nouveautés — features
+
+- Itinéraire : la nuit, Claude présente les GR et GR de Pays des zones
+  publiées, à partir de ce qu'OpenStreetMap en dit (#795).
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Fiche : « Au village » cherche, à votre demande, les commerces, les lits, les tables, la mairie et le dépannage à moins d'un kilomètre du tracé, village par village (#285).
+- Guide de démarrage : « À propos » le rouvre à tout moment ; il nomme les onglets et l'endroit où ajouter ses sorties (#767).
+- « À propos » et la page « Pourquoi » se lient dans les deux sens (#767).
 
 ## 1.7.0 — 29/12
 

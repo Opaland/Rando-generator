@@ -54,6 +54,47 @@ describe('filtresPoses', () => {
   })
 })
 
+describe('lancerLaQuestion, à moitié comprise', () => {
+  it('pose ce qu’elle comprend, et rend le reste', () => {
+    lancerLaQuestion('une boucle avec un xylophone')
+    expect(etat()).toMatchObject({ shape: 'loop', depuisQuestion: null })
+    expect(etat().compris).not.toEqual([])
+    expect(etat().incompris).toContain('xylophone')
+  })
+})
+
+describe('reprendreLaMain, quand la question tient deux champs', () => {
+  it('ne rend que le champ touché, et la question garde l’autre', () => {
+    lancerLaQuestion('moins de 12 km et moins de 3 heures')
+    expect(filtresPoses(etat())).toMatchObject({ maxKm: 12, maxMinutes: 180 })
+    reprendreLaMain('longueur')
+    expect(filtresPoses(etat())).toMatchObject({ maxKm: null, maxMinutes: 180 })
+    reprendreLaMain('duree')
+    expect(etat().depuisQuestion).toBeNull()
+    // Plus rien à rendre : un second geste ne lève pas.
+    reprendreLaMain('duree')
+    expect(etat().depuisQuestion).toBeNull()
+  })
+})
+
+describe('lancerLaQuestion, sans rien comprendre', () => {
+  it('retire ce que la question d’avant avait posé, et rend les mots incompris', () => {
+    lancerLaQuestion('moins de 12 km')
+    expect(filtresPoses(etat()).maxKm).toBe(12)
+    expect(etat().compris).not.toEqual([])
+    lancerLaQuestion('xylophone')
+    expect(filtresPoses(etat())).toEqual(filtresPoses(FILTRES_DE_DEPART))
+    expect(etat().compris).toEqual([])
+    expect(etat().incompris).toContain('xylophone')
+  })
+
+  it('laisse les choix faits à la main', () => {
+    useFiltresDeSortie.setState({ shape: 'loop', sol: 'roulant' })
+    lancerLaQuestion('xylophone')
+    expect(etat()).toMatchObject({ shape: 'loop', sol: 'roulant' })
+  })
+})
+
 describe('reinitialiserLesFiltres', () => {
   it('garde le tri et le filtre par nom, qui ne sont pas des critères', () => {
     useFiltresDeSortie.setState({ query: 'crêtes', sortKey: 'name', dureeIndex: 2, question: 'x' })

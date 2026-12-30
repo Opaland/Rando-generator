@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
-import { mockExternalNetwork } from './helpers.ts'
+import pilat from '../fixtures/overpass/pilat.json' with { type: 'json' }
+import { buildGpx, mockExternalNetwork, ouvrirOnglet, retenirLaReponse } from './helpers.ts'
 
 /**
  * #753 : ni un filtre qui vide la liste ni la fin d'un chargement de zone
@@ -50,4 +51,40 @@ test('les régions masquées n’allongent pas la page (relecture adverse)', asy
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
     .toBeLessThanOrEqual(0)
+})
+
+test.describe('au téléphone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  test('l’attente d’une zone et sa fin se disent hors de l’onglet « Carte » (#989)', async ({ page }) => {
+    const relacher = await retenirLaReponse(page, '**/api/interpreter', (route) =>
+      route.fulfill({ json: pilat }),
+    )
+    await page.getByTestId('zone-pilat').click()
+    await ouvrirOnglet(page, 'progression')
+    const region = page.getByTestId('zone-annonce')
+    await expect(region).toHaveText('Chargement de la zone…')
+    // Dans un conteneur `inert`, une région ne s'annonce pas.
+    expect(await region.evaluate((e) => e.closest('[inert]') === null)).toBe(true)
+    relacher()
+    await expect(region).toContainText('Zone affichée : PNR du Pilat', { timeout: 15_000 })
+  })
+})
+
+test('les titres ne sautent aucun niveau, sorties importées', async ({ page }) => {
+  await chargerLePilat(page)
+  await page.getByTestId('gpx-input').setInputFiles({
+    name: 'sortie.gpx',
+    mimeType: 'application/gpx+xml',
+    buffer: Buffer.from(buildGpx(5)),
+  })
+  await expect(page.getByTestId('bilan-saison')).toHaveCount(1)
+  // Le plan de la page, replis compris : c'est ce qu'on parcourt de titre en titre.
+  const sauts = await page.locator('h1, h2, h3, h4, h5, h6').evaluateAll((titres) => {
+    const niveau = (t: Element) => Number(t.tagName.slice(1))
+    return titres
+      .filter((t, i) => niveau(t) > (i === 0 ? 1 : niveau(titres[i - 1] as Element) + 1))
+      .map((t) => `${t.tagName} ${t.textContent}`)
+  })
+  expect(sauts).toEqual([])
 })

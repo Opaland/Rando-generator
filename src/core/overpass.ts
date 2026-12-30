@@ -805,7 +805,7 @@ function peutEtreMere(tags: Record<string, string>): boolean {
 }
 
 /** Ce qui suit le nom d'un parcours réduit à ce qu'il a rangé. */
-export const LIBELLE_TRONCONS_SANS_NOM = 'tronçons sans nom'
+const LIBELLE_TRONCONS_SANS_NOM = 'tronçons sans nom'
 
 /**
  * Une mère range-t-elle cette fille en elle, au lieu de la laisser paraître ?

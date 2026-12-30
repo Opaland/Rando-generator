@@ -113,15 +113,35 @@ export const parSelecteur = (selecteur: string) => (): HTMLElement | null =>
 export const parTestId = (id: string) => parSelecteur(`[data-testid="${id}"]`)
 
 /**
+ * Dans une partie que l'application vient de fermer : la feuille repliée
+ * (`inert`), le panneau replié au bureau (`hidden`). Le bouton y est encore,
+ * activable, mais le navigateur lui retire le focus au rendu suivant : sans
+ * cette question, on prenait ce retrait pour un geste de la personne.
+ */
+const horsDAtteinte = (el: Element): boolean => el.closest('[inert], [hidden]') !== null
+
+/**
  * Le focus est-il tenu par cet élément ? Dans le document, pas `BODY`, pas
  * désactivé — un SVG compris : le profil altimétrique se parcourt au
  * clavier, et le prendre pour un focus perdu le volait (revue du 09/12).
  */
 const tientLeFocus = (el: Element | null): boolean =>
-  el !== null && el !== document.body && el.isConnected && !el.matches(':disabled')
+  el !== null &&
+  el !== document.body &&
+  el.isConnected &&
+  !el.matches(':disabled') &&
+  !horsDAtteinte(el)
 
 /** Une cible à qui donner le focus. */
-const activable = (el: HTMLElement): boolean => el.isConnected && !el.matches(':disabled')
+const activable = (el: HTMLElement): boolean =>
+  el.isConnected && !el.matches(':disabled') && !horsDAtteinte(el)
+
+/**
+ * Un seul geste observé à la fois, le dernier : ▶ surveillait encore « Pause »
+ * quand on l'activait, et rendait le focus à sa propre cible de repli, la
+ * poignée, au lieu de « Reprendre ».
+ */
+let arreterLeGestePrecedent: () => void = () => undefined
 
 /**
  * Rend le focus à la première des cibles que rendent `cibles`, si le geste
@@ -146,6 +166,7 @@ const activable = (el: HTMLElement): boolean => el.isConnected && !el.matches(':
  * tour, le focus lui revient encore.
  */
 export function rendreLeFocusA(...cibles: (() => HTMLElement | null)[]): void {
+  arreterLeGestePrecedent()
   let depart = document.activeElement
   // Retenu une fois constaté : un départ retiré puis remis (une zone
   // rechargée) reste un départ perdu par le geste.
@@ -190,10 +211,13 @@ export function rendreLeFocusA(...cibles: (() => HTMLElement | null)[]): void {
     arreter()
   }, ATTENTE_MAX_MS)
   function arreter() {
+    // Une garde finie reste « la précédente » du geste suivant.
+    if (fini) return
     fini = true
     observateur.disconnect()
     clearTimeout(delai)
   }
+  arreterLeGestePrecedent = arreter
   observateur.observe(document.body, {
     subtree: true,
     childList: true,
@@ -236,5 +260,43 @@ export function garderLeFocusDuChoixDeZone(): void {
   rendreLeFocusAuDepart(
     parSelecteur('[data-testid="zone-liste"] [aria-pressed="true"]'),
     parTestId('lieu-input'),
+  )
+}
+
+/**
+ * Après une suppression confirmée, le focus va à ce qui suivait la ligne
+ * partie, et à défaut à ce qui la précédait : la liste continue là où on la
+ * lisait. Repéré avant, puisqu'après, la ligne n'est plus dans le document.
+ */
+export function rendreLeFocusAuVoisin(element: HTMLElement): void {
+  const precedents = [
+    ...element.ownerDocument.querySelectorAll<HTMLElement>(FOCALISABLES),
+  ].filter(
+    (c) =>
+      atteignable(c) &&
+      (element.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_PRECEDING) !== 0,
+  )
+  rendreLeFocusA(
+    ...[...focusablesSuivants(element), ...precedents.reverse()].map(
+      (c) => () => (c.isConnected ? c : null),
+    ),
+  )
+}
+
+/** L'enregistreur : chaque geste remplace le bouton activé par le suivant. */
+export function garderLeFocusDeLaSortie(): void {
+  rendreLeFocusAuDepart(
+    parTestId('sortie-pause'),
+    parTestId('sortie-reprendre'),
+    parTestId('sortie-demarrer'),
+  )
+}
+
+/** « Je l'ai déjà fait » : chaque étape remplace la précédente. */
+export function garderLeFocusDeLaDeclaration(): void {
+  rendreLeFocusAuDepart(
+    parTestId('declare-date'),
+    parTestId('declare-retirer'),
+    parTestId('declare-ouvrir'),
   )
 }

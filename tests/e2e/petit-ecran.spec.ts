@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 import pilat from '../fixtures/overpass/pilat.json' with { type: 'json' }
 import {
   activerLeGrosTexte,
+  afficherTousLesReseaux,
   fermerLeGuide,
   mockBoucles,
   mockExternalNetwork,
@@ -146,6 +147,77 @@ test.describe('le plus petit téléphone, zone chargée', () => {
     await expect(page.getByTestId('sidebar')).toHaveAttribute('data-position', 'moitie')
     await expect.poll(() => partPeinte(page, parTestId('locate-toggle'))).toBeGreaterThan(0.9)
     await expect.poll(() => partPeinte(page, '.maplibregl-ctrl-zoom-out')).toBeGreaterThan(0.9)
+  })
+})
+
+/*
+  Relevé le 30/12 : la règle qui replie le crédit ne se posait qu'aux
+  mouvements de la feuille. ▶ revient en quittant « Sorties », la feuille
+  n'ayant pas bougé, et poussait « Ma position » sous le crédit déplié.
+*/
+for (const gros of [false, true]) {
+  test.describe(`téléphone à 390 × 664${gros ? ', gros texte' : ''}`, () => {
+    test.use({ viewport: { width: 390, height: 664 }, hasTouch: true })
+
+    test('d’un onglet à l’autre, le crédit ne passe pas sur les commandes', async ({ page }) => {
+      await demarrer(page)
+      if (gros) await activerLeGrosTexte(page, true)
+      await chargerLePilat(page)
+      // Feuille repliée, le crédit se déplie : c'est de là qu'on part.
+      const feuille = page.getByTestId('sidebar')
+      await expect
+        .poll(async () => {
+          if ((await feuille.getAttribute('data-position')) === 'repliee') return true
+          await page.getByTestId('sheet-handle').click()
+          return false
+        })
+        .toBe(true)
+      await expect(page.locator('.maplibregl-compact-show')).toHaveCount(1)
+      for (const onglet of ['sorties', 'progression', 'reglages'] as const) {
+        await ouvrirOnglet(page, onglet)
+        for (const id of ['locate-toggle', ...(onglet === 'sorties' ? [] : ['demarrer-rapide'])]) {
+          await expect
+            .poll(() => partPeinte(page, parTestId(id)), { message: `${id} sous « ${onglet} »` })
+            .toBeGreaterThan(0.9)
+        }
+      }
+
+      // Rouvert au « ⓘ », il se lit : la règle ne le referme pas aussitôt.
+      await page.locator('.maplibregl-ctrl-attrib-button').click()
+      await expect(page.locator('.maplibregl-compact-show')).toHaveCount(1)
+      await page.waitForTimeout(300)
+      await expect(page.locator('.maplibregl-compact-show')).toHaveCount(1)
+    })
+  })
+}
+
+test.describe('le plus petit téléphone, en gros texte', () => {
+  test.use({ viewport: { width: 320, height: 568 }, hasTouch: true })
+
+  test('le nom d’un point d’intérêt se lit en entier', async ({ page }) => {
+    await demarrer(page)
+    await activerLeGrosTexte(page, true)
+    await chargerLePilat(page)
+    await afficherTousLesReseaux(page)
+    await ouvrirLaFicheDuGr7(page, true)
+    const noms = page.getByTestId('detail-poi-list').getByRole('button').locator('span:last-child')
+    await expect(noms.first()).toBeVisible()
+    const coupes = await noms.evaluateAll((tous) =>
+      tous.filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent),
+    )
+    expect(coupes).toEqual([])
+  })
+})
+
+test.describe('la liste des zones en gros texte', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('grandit avec lui (#865)', async ({ page }) => {
+    await demarrer(page)
+    const hauteur = () => page.getByTestId('zone-liste').evaluate((e) => e.clientHeight)
+    const avant = await hauteur()
+    await activerLeGrosTexte(page, false)
+    await expect.poll(hauteur).toBeGreaterThan(avant * 1.2)
   })
 })
 

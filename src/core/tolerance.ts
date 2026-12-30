@@ -59,14 +59,6 @@ export const NIVEAUX_TOLERANCE: readonly Niveau[] = [
   },
 ]
 
-/** Distance en mètres derrière un cran nommé. */
-export function metresDuNiveau(niveau: NiveauTolerance): number {
-  const trouve = NIVEAUX_TOLERANCE.find((n) => n.id === niveau)
-  // Le type garantit l'existence ; ce repli n'existe que pour ne jamais
-  // rendre undefined à un appelant qui calcule avec.
-  return trouve?.metres ?? 50
-}
-
 /**
  * Cran correspondant à une distance, ou null s'il n'y en a pas.
  *

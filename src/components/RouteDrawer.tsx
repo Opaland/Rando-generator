@@ -5,6 +5,7 @@ import { polylineLengthMeters } from '../core/sampling.ts'
 import { formatDenivele, formatKm } from '../lib/format.ts'
 import { AideClavierDuTrace } from './AideClavierDuTrace.tsx'
 import { AvisDuMessage } from './AvisDuMessage.tsx'
+import { ConsigneDuTrace } from './ConsigneDuTrace.tsx'
 import styles from './RouteDrawer.module.css'
 
 /**
@@ -58,10 +59,7 @@ export function RouteDrawer() {
         </button>
       </header>
 
-      <p className={styles.hint}>
-        Posez des étapes sur la carte : le tracé suit les chemins affichés
-        entre elles.
-      </p>
+      <ConsigneDuTrace />
 
       {/* Annoncé : au clavier, le focus est sur la carte quand il change (#758). */}
       <p className={styles.stats} role="status" data-testid="route-drawer-stats">

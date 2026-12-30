@@ -37,7 +37,9 @@
 .listeDesZones {
   display: grid;
   gap: var(--pas-2);
-  max-height: 280px;
+  /* En `rem` : 280 px au texte ordinaire, et autant de zones visibles en gros
+     texte, où la hauteur fixe n'en montrait que la moitié (#865). */
+  max-height: 17.5rem;
   overflow-y: auto;
   /* La barre de défilement ne doit pas recouvrir les boutons : elle prend
      sa propre place plutôt que de flotter par-dessus le texte. */

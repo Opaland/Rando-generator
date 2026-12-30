@@ -21,6 +21,11 @@ describe('largeurLue (#1115)', () => {
     ['<1', null],
     ["3'6\"", null],
     ['80 cm', null],
+    // Deux chiffres, et les deux bornes, comprises.
+    ['12 m', 12],
+    ['0.1', 0.1],
+    ['30', 30],
+    ['30.5', null],
     ['narrow', null],
     // Des centimètres sans unité, et ce qui s'afficherait « 0 m ».
     ['80', null],

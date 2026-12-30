@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { COULEURS } from '../../src/core/balisage.ts'
 import {
-  COULEURS_NOMMEES,
   PEINTURE,
   figureDuBalisage,
 } from '../../src/lib/balisageDisplay.ts'
@@ -128,7 +128,7 @@ describe('ce qu’on refuse de dessiner', () => {
  */
 describe('nommer et peindre couvrent les mêmes couleurs', () => {
   it('chaque couleur nommée sait être peinte', () => {
-    const sansPeinture = Object.keys(COULEURS_NOMMEES).filter(
+    const sansPeinture = Object.keys(COULEURS).filter(
       (nom) => PEINTURE[nom] === undefined,
     )
     expect(
@@ -140,7 +140,7 @@ describe('nommer et peindre couvrent les mêmes couleurs', () => {
 
   it('chaque couleur peinte sait être nommée', () => {
     const sansNom = Object.keys(PEINTURE).filter(
-      (nom) => COULEURS_NOMMEES[nom] === undefined,
+      (nom) => COULEURS[nom] === undefined,
     )
     expect(
       sansNom,

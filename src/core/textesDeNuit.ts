@@ -163,8 +163,8 @@ export function peutDepenser(depense: number | null): boolean {
 
 /**
  * Le nom d'une fonction de texte devient un nom de fichier : rien d'autre
- * que [a-z0-9-], et jamais `journal`, que le journal des dépenses porte
- * (relecture adverse de #794).
+ * que [a-z0-9-], et jamais `journal`, le nom du journal des dépenses : il
+ * est rangé à part, mais deux fichiers du même nom se confondraient (#794).
  */
 export function nomDeFonctionValide(nom: string): boolean {
   return nom !== 'journal' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(nom)

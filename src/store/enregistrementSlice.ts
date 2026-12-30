@@ -14,7 +14,7 @@ import { erreurSansRetour, messagePendantLaSortie, sansSignalPerdu } from '../co
 import type { Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import { creerFileDEcriture } from './fileDEcriture.ts'
-import { direNonRangee, idDeSortie, rangerApresCoup, rangerLInterrompue, resteAExporter, retirerLAvis } from './sortieInterrompue.ts'
+import { MESSAGE_SORTIE_SANS_TRACE, direNonRangee, idDeSortie, rangerApresCoup, rangerLInterrompue, resteAExporter, retirerLAvis } from './sortieInterrompue.ts'
 import { creerTampon } from './tamponDeSortie.ts'
 import type { VeilleGeo } from './veilleGeo.ts'
 
@@ -214,9 +214,10 @@ export function creerTrancheSortie(ports: PortsSortie): TrancheSortie {
         sortieErreur: null,
         disqueRefuse: false,
       })
-      // Une sortie sans le moindre point ne produit rien : il n'y a rien à
-      // apparier, et une trace vide dans l'historique ne dit rien à personne.
+      // Sans deux positions il n'y a rien à apparier. Mais la sortie quitte
+      // l'écran : se taire laissait la chercher dans l'historique.
       if (!trace) {
+        ports.poser({ sortieErreur: MESSAGE_SORTIE_SANS_TRACE })
         await tampon.vider()
         return
       }

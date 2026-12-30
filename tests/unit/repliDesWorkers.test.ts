@@ -102,6 +102,25 @@ describe('le repli quand le Web Worker manque', () => {
     expect(WorkerQuiRepond.construits).toBe(1)
   })
 
+  it('cède au worker une géométrie compacte, sans la recopier (#1126)', async () => {
+    const envois: { requete: MatchRequest; cedes: Transferable[] }[] = []
+    class WorkerQuiNote extends WorkerQuiRepond {
+      override postMessage(requete: MatchRequest, cedes: Transferable[] = []) {
+        envois.push({ requete, cedes })
+        super.postMessage(requete)
+      }
+    }
+    vi.stubGlobal('Worker', WorkerQuiNote)
+    const { computeMatching } = await chargerLeClient()
+    await computeMatching({ ...ENTREE, trackPoints: [[4.5, 45.4], [4.6, 45.5]], coupures: [1] })
+
+    const { requete, cedes } = envois[0] as (typeof envois)[number]
+    expect([...requete.trackPoints]).toEqual([4.5, 45.4, 4.6, 45.5])
+    expect(requete.coupures).toEqual([1])
+    expect(requete).not.toHaveProperty('itineraries')
+    expect(cedes).toEqual([requete.itineraires.coords.buffer, requete.trackPoints.buffer])
+  })
+
   it("ne rejette pas quand une CSP interdit de construire le worker", async () => {
     vi.stubGlobal('Worker', function WorkerInterdit() {
       throw new DOMException('refusé par la politique', 'SecurityError')

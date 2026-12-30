@@ -218,7 +218,9 @@ const PLAFONDS: Record<string, number> = {
   // Relevé de 480 à 515 le 29/12 : un itinéraire importé reste à l'écran
   // quand la place manque (#963) ; un fichier d'un autre sport rejoint les
   // doublons, et plusieurs s'ajoutent d'un geste avec un seul recalcul (#910).
-  'trancheImport.ts': 515,
+  // Relevé à 525 le 30/12 : les fichiers sans position d'une archive tiennent
+  // en un avis ; leur phrase vit dans `core/coordonnees.ts`.
+  'trancheImport.ts': 525,
   // Neuf le 29/12 (#803) : le bilan d'une période, à côté de la progression.
   'bilanDePeriode.ts': 125,
   'baseProtegee.ts': 45,
@@ -236,13 +238,17 @@ const PLAFONDS: Record<string, number> = {
   // pour ne plus lire trois fois le même fichier.
   // Relevé à 240 le même jour (#910) : les fichiers dont le tableau de Strava a
   // déjà dit le sport.
-  'lecture.ts': 240,
+  // Redescendu à 150 le 30/12 : l'ouverture des archives en est sortie, avec
+  // les ZIP que l'export Garmin range dans le sien.
+  'lecture.ts': 150,
+  'archives.ts': 190,
   'veilleGeo.ts': 130,
   // La clé d'API Anthropic de chacun (#673) : 74 lignes le 11/11, dont la
   // moitié dit où elle est gardée et pourquoi. Une clé, deux gestes.
   'cleClaude.ts': 90,
   // Ouvert ou non, et à quelle section (#768).
-  'aPropos.ts': 40,
+  // 47 : le guide rouvert et l'ancre de `pourquoi.html` (#767).
+  'aPropos.ts': 55,
   // 41 lignes dont 28 de commentaire : c'est une règle de quatre lignes et
   // le récit de ses trois copies fausses (#437). Le plafond laisse la place
   // d'une deuxième garde du même genre, pas d'une tranche.

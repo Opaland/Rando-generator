@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { developperArchives } from '../../src/store/lecture.ts'
+import { developperArchives } from '../../src/store/archives.ts'
 import { gzip, buildZip } from '../fixtures/zip.ts'
 
 /** #985 : « le contenu décide », à l'intérieur d'une archive comme dehors. */

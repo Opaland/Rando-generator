@@ -114,6 +114,27 @@ export interface AvancementDuParcours {
   pct: number
 }
 
+type Echantillon = Pick<Sample, 'wayId' | 'done' | 'itineraryIds' | 'metres'>
+
+/**
+ * Les échantillons de chaque chemin. Rangés une fois par calcul : chaque long
+ * parcours relisait sinon tous ceux de la zone (#1127).
+ */
+function rangerParChemin(samples: readonly Echantillon[]): Map<number, Echantillon[]> {
+  const deja = dejaRanges.get(samples)
+  if (deja) return deja
+  const ranges = new Map<number, Echantillon[]>()
+  for (const s of samples) {
+    const seau = ranges.get(s.wayId)
+    if (seau) seau.push(s)
+    else ranges.set(s.wayId, [s])
+  }
+  dejaRanges.set(samples, ranges)
+  return ranges
+}
+
+const dejaRanges = new WeakMap<readonly Echantillon[], Map<number, Echantillon[]>>()
+
 /**
  * Fait et total d'un ensemble de tronçons, un chemin partagé compté une fois.
  *
@@ -126,7 +147,7 @@ export interface AvancementDuParcours {
  */
 export function avancementDuParcours(
   troncons: Itinerary[],
-  samples: readonly Pick<Sample, 'wayId' | 'done' | 'itineraryIds' | 'metres'>[],
+  samples: readonly Echantillon[],
   coches: ReadonlySet<number> = new Set(),
 ): AvancementDuParcours {
   const chemins = new Set<number>()
@@ -141,8 +162,8 @@ export function avancementDuParcours(
   let faits = 0
   let declares = 0
   let vus = 0
-  for (const s of samples) {
-    if (!chemins.has(s.wayId)) continue
+  const ranges = rangerParChemin(samples)
+  for (const s of [...chemins].flatMap((id) => ranges.get(id) ?? [])) {
     const metres = metresDe(s, STEP_METERS)
     vus += metres
     if (s.done) faits += metres

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
 import { parTestId, rendreLeFocusA, rendreLeFocusAuDepart } from '../../src/lib/focusSuivant.ts'
 
 /**
@@ -13,9 +13,58 @@ beforeEach(() => {
   ;(document.activeElement as HTMLElement | null)?.blur()
 })
 
+/*
+  Chaque garde observe le document jusqu'à ce que le focus parte ailleurs, ou
+  sept minutes. Laissées en vie, celles d'un test réagissaient aux mutations du
+  suivant (#822). Donner le focus à une commande neuve les arrête toutes, et
+  le compte le vérifie : une garde qui ne s'arrêterait plus se verrait ici.
+*/
+let enVie = 0
+class ObservateurCompte extends MutationObserver {
+  override observe(...args: Parameters<MutationObserver['observe']>) {
+    enVie += 1
+    super.observe(...args)
+  }
+  override disconnect() {
+    enVie -= 1
+    super.disconnect()
+  }
+}
+beforeEach(() => {
+  enVie = 0
+  vi.stubGlobal('MutationObserver', ObservateurCompte)
+})
+
+afterEach(async () => {
+  document.body.insertAdjacentHTML('beforeend', '<button id="fin-du-test">fin</button>')
+  document.getElementById('fin-du-test')?.focus()
+  document.body.insertAdjacentHTML('beforeend', '<i></i>')
+  await vi.waitFor(() => {
+    expect(enVie, 'gardes de focus encore en vie').toBe(0)
+  })
+  vi.unstubAllGlobals()
+})
+
 const parId = (id: string) => () => document.getElementById(id)
 
 describe('rendreLeFocusA', () => {
+  it('un nouveau geste arrête la garde du précédent, qui ne reprend plus le focus', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<button id="pause">p</button><button id="poignee">h</button>')
+    rendreLeFocusA(parId('pause'), parId('poignee'))
+    await vi.waitFor(() => {
+      expect(document.activeElement?.id).toBe('pause')
+    })
+    // « Pause » activé : son propre geste vise « Reprendre », pas la poignée.
+    rendreLeFocusA(parId('reprendre'))
+    document.getElementById('pause')?.remove()
+    await new Promise((r) => setTimeout(r, 20))
+    expect(document.activeElement).toBe(document.body)
+    document.body.insertAdjacentHTML('beforeend', '<button id="reprendre">r</button>')
+    await vi.waitFor(() => {
+      expect(document.activeElement?.id).toBe('reprendre')
+    })
+  })
+
   it('focalise une cible déjà présente', async () => {
     document.body.insertAdjacentHTML('beforeend', '<button id="cible">c</button>')
     rendreLeFocusA(parId('cible'))
