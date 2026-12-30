@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import {
   ecrireLaRestauration,
+  estInterrompue,
+  resumeDeRestauration,
   type BaseDeRestauration,
 } from '../../src/store/ecrireLaRestauration.ts'
 import type { ParcoursDeclare } from '../../src/core/declaratif.ts'
@@ -41,5 +43,44 @@ describe('ecrireLaRestauration', () => {
 
     expect(ecrit.interrompue).toBe(false)
     expect(base.has(7), 'la déclaration décochée est revenue').toBe(false)
+  })
+})
+
+describe('le compte rendu d’une restauration', () => {
+  const neufs = {
+    traces: [{ id: 'a' }, { id: 'b' }] as unknown as Track[],
+    persos: [],
+    declarations: [],
+  }
+  const traces = { tracks: [], ajoutees: 2, ignorees: 0 }
+  const persos = { itineraries: [], ajoutes: 0, ignores: 0 }
+
+  it('sans base, tout est montré et rien n’est interrompu', async () => {
+    expect(await ecrireLaRestauration(null, neufs)).toEqual({ ...neufs, interrompue: false })
+  })
+
+  it('dit l’arrêt, et ne compte que ce qui est entré', async () => {
+    let ecritures = 0
+    const ecrit = await ecrireLaRestauration(
+      {
+        saveTrack: () => (++ecritures > 1 ? Promise.reject(new Error('plein')) : Promise.resolve()),
+        saveCustomItinerary: () => Promise.resolve(),
+        declarerParcours: () => Promise.resolve(),
+      },
+      neufs,
+    )
+    expect(ecrit.traces.map((t) => t.id)).toEqual(['a'])
+    const resume = resumeDeRestauration(ecrit, traces, persos)
+    expect(estInterrompue(resume)).toBe(true)
+    expect(resume).toMatch(/^Restauration interrompue : .*1 sortie/)
+  })
+
+  it('compte les rattrapés, au singulier et au pluriel', () => {
+    const ecrit = { ...neufs, interrompue: false }
+    const avec = (n: number) => resumeDeRestauration(ecrit, traces, persos, n)
+    expect(avec(0)).not.toMatch(/enregistré/)
+    expect(avec(1)).toMatch(/Un élément .* l’est maintenant/)
+    expect(avec(3)).toMatch(/3 éléments .* le sont maintenant/)
+    expect(estInterrompue(avec(1))).toBe(false)
   })
 })

@@ -50,7 +50,7 @@ async function lireEnSuivant(
  * pas encore produit, fichier illisible, réseau muet. L'appelant interroge
  * alors Overpass, comme il l'a toujours fait.
  */
-export async function lireLExtraitServi(
+async function lireLExtraitServi(
   zoneKey: string,
   onOctets: OnOctets = () => true,
 ): Promise<CachedZone | null> {

@@ -24,7 +24,7 @@ export class DbError extends Error {
   }
 }
 
-export const DB_NAME = 'sentiers'
+const DB_NAME = 'sentiers'
 /**
  * La 6 n'ajoute aucun magasin : les zones s'y rangent compactes (#1126). Sans
  * elle, un onglet resté sur l'ancienne version lirait une zone sans
@@ -209,7 +209,7 @@ export type SettingKey =
  * en même temps, et deux tampons concurrents ne poseraient que des
  * questions sans réponse — lequel reprendre, lequel jeter.
  */
-export const CLEF_ENREGISTREMENT = 'encours'
+const CLEF_ENREGISTREMENT = 'encours'
 
 /** Une zone telle qu'elle est rangée depuis #1126. */
 type ZoneRangee = Omit<CachedZone, 'itineraries'> & { compacts: ItinerairesCompacts }

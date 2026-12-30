@@ -15,7 +15,7 @@ import { create } from 'zustand'
  *   `opaland.github.io` est partagée par tous les sites du compte, qui
  *   peuvent lire le même stockage (apprentissage A1 du dépôt Netatmo).
  */
-export const CLEF_STOCKAGE = 'sentiers.claude.cle'
+const CLEF_STOCKAGE = 'sentiers.claude.cle'
 
 function stockage(): Storage | null {
   try {
