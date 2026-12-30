@@ -138,7 +138,7 @@ const MOTS_D_UN_AUTRE_SPORT = [
 ]
 const SPORTS_ENTIERS = [
   'alpine ski', 'alpine skiing', 'ski alpin', 'downhill skiing', 'resort skiing', 'ski de descente',
-  'inline skate', 'ice skate', 'patin à glace',
+  'inline skate', 'ice skate', 'patin à glace', 'planche à roulettes', 'ski à roulettes',
 ]
 
 /**
@@ -164,25 +164,25 @@ export function sportAutreQuAPied(type: string): boolean {
 }
 
 /**
- * Trie les entrées d'un export : lesquelles garder, et combien d'activités
- * sont écartées pour chaque sport reconnu comme n'étant pas à pied.
+ * Trie les entrées d'un export : le sport de celles à écarter, `null` pour
+ * les autres, et combien sont écartées pour chaque sport reconnu.
  */
 export function ecarterLesAutresSports(
   chemins: string[],
   sports: Map<string, string>,
   racine = '',
-): { gardes: boolean[]; ecartes: Map<string, number> } {
+): { autresSports: (string | null)[]; ecartes: Map<string, number> } {
   const ecartes = new Map<string, number>()
-  const gardes = chemins.map((chemin) => {
+  const autresSports = chemins.map((chemin) => {
     const relatif = chemin.toLowerCase()
     const sport = relatif.startsWith(racine)
       ? sports.get(relatif.slice(racine.length))
       : undefined
-    if (sport === undefined || !sportAutreQuAPied(sport)) return true
+    if (sport === undefined || !sportAutreQuAPied(sport)) return null
     ecartes.set(sport, (ecartes.get(sport) ?? 0) + 1)
-    return false
+    return sport
   })
-  return { gardes, ecartes }
+  return { autresSports, ecartes }
 }
 
 /** La phrase qui dit ce qui n'a pas été importé, ou `null` s'il n'y a rien. */
@@ -261,7 +261,8 @@ export function nommerLesEntrees(
 /** Ce qu'un export Strava dit de ses traces : noms, tri par sport, avis. */
 export interface LectureDeLExport {
   noms: string[]
-  gardes: boolean[]
+  /** Le sport des activités à laisser de côté ; `null` pour celles à garder. */
+  autresSports: (string | null)[]
   /** Le tableau a dit le sport : celui du fichier ne se relit pas. */
   sportDit: boolean[]
   avis: string | null
@@ -279,7 +280,7 @@ export function lireLExportStrava(
   if (csv === null) {
     return {
       noms: nommerLesEntrees(chemins, new Map(), ''),
-      gardes: chemins.map(() => true),
+      autresSports: chemins.map(() => null),
       sportDit: chemins.map(() => false),
       avis: null,
     }
@@ -288,7 +289,7 @@ export function lireLExportStrava(
   const tri = ecarterLesAutresSports(chemins, sports, racine)
   return {
     noms: nommerLesEntrees(chemins, nomsDesActivites(csv), racine),
-    gardes: tri.gardes,
+    autresSports: tri.autresSports,
     sportDit: chemins.map((c) => sports.has(c.toLowerCase().slice(racine.length))),
     avis: phraseDesSportsEcartes(tri.ecartes),
   }

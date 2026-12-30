@@ -24,9 +24,9 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.12.1
+## Depuis la 1.13.1
 
-## 1.12.1 — 30/12
+## 1.13.1 — 30/12
 
 ### Applicatif
 
@@ -36,6 +36,22 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Mise à jour : hors ligne, demander quelque chose à Claude n’annonce plus une version qui n’existe pas, et le message parle du réseau (#1153).
 - Mise à jour : une vérification qui échoue hors ligne recommence dès que le réseau revient (#1154).
 - Trouver une sortie : « pas encore faite » écarte ce que vous avez bouclé ou coché à la main, au lieu de le proposer en premier (#1155).
+
+## 1.13.0 — 30/12
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Import : les activités d’un autre sport laissées de côté dans un export Strava se revoient une à une, pour reprendre une randonnée mal étiquetée (#963).
+- Sauvegarde : vos objectifs y sont, et reviennent quand vous la restaurez (#1150).
+
+#### Bugs corrigés
+
+- Ma position : quand le signal manque, elle dit qu’elle cherche encore et que le point est votre dernière position connue (#954).
+- Sortie : le signal perdu se dit aussi sur la carte, plus seulement sous « Sorties » (#954).
+- Itinéraire tracé : si l’appareil refuse de l’enregistrer, le tracé reste et on le dit (#1151).
+- Import : l’avancement s’affiche pendant l’ouverture de nombreux fichiers `.gz`, et ne compte plus les activités écartées (#985, #963).
 
 ## 1.12.0 — 30/12
 

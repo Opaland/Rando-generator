@@ -75,7 +75,7 @@ function segment(id: number, depart: LonLat): Itinerary {
 }
 
 /** Un banc minimal : l'état du tracé, et rien d'autre du store. */
-function banc(balises: Itinerary[], ficheOuverte = false) {
+function banc(balises: Itinerary[], ficheOuverte = false, refuse = false) {
   let etat: EtatTrace = { ...TRACE_VIDE }
   const enregistres: Itinerary[] = []
   let perso: Itinerary[] = []
@@ -92,6 +92,7 @@ function banc(balises: Itinerary[], ficheOuverte = false) {
       fermetures += 1
     },
     enregistrerLeTrace: (itineraire) => {
+      if (refuse) return Promise.reject(new DOMException('', 'QuotaExceededError'))
       enregistres.push(itineraire)
       perso = [...perso, itineraire]
       etat = { ...TRACE_VIDE }
@@ -262,6 +263,18 @@ describe('enregistrer un tracé', () => {
     expect((b.enregistres[0] as Itinerary).attribution).toEqual(
       gpxAttributionFor('GR'),
     )
+  })
+
+  // #1151 : l'échec remontait jusqu'à un `void`, et l'écran ne disait rien.
+  it('refusé par l’appareil, le tracé reste et on dit pourquoi', async () => {
+    const b = banc([segment(1, [4.5, 45.4])], false, true)
+    b.actions.toggleDrawMode()
+    b.actions.addDrawPoint([4.5, 45.4])
+    b.actions.addDrawPoint([4.503, 45.4])
+    await b.actions.saveDrawnItinerary('Mon tour')
+    expect(b.etat().drawMode).toBe(true)
+    expect(b.etat().drawPath.length).toBeGreaterThan(1)
+    expect(b.etat().drawError).toMatch(/^Itinéraire non enregistré/)
   })
 
   /** Un nom vide ne doit pas produire un itinéraire sans nom dans la liste. */

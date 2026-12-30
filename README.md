@@ -267,7 +267,8 @@ par le CLI Playwright.
    sommeil) sont laissés de côté en une phrase. Dans un export Strava, les
    sorties reprennent le nom que vous leur aviez donné, quand son tableau
    d'activités est reconnu, et les activités d'un autre sport — vélo,
-   natation, ski alpin… — ne sont pas importées : l'import dit combien.
+   natation, ski alpin… — ne sont pas importées : l'import dit combien, et un
+   bouton les montre une à une pour reprendre celle qui était à pied.
    Un type que Sentiers ne reconnaît pas est gardé. Un fichier déposé
    hors de cet export et qui déclare un autre sport est mis de côté : c'est vous qui l'importez
    quand même ou l'écartez (#910). Les sorties sont listées
@@ -405,7 +406,8 @@ par le CLI Playwright.
     carte et recentre dessus au premier relevé. La position est lue par le
     navigateur et **reste dans l'onglet** — ni enregistrée, ni transmise. La
     précision annoncée est affichée, et signalée quand elle est trop mauvaise
-    pour situer quelqu'un sur un sentier.
+    pour situer quelqu'un sur un sentier. Quand le signal manque, elle dit
+    qu'elle cherche encore et que le point est votre dernière position connue.
 11. **Régler le comptage**, dans Réglages : la précision de suivi GPS (tolérance de matching, 25–100 m)
     selon la précision de votre appareil ; tout est recalculé.
 12. **Emporter ou montrer** : chaque itinéraire s'exporte en **GPX** (avec son
@@ -460,9 +462,9 @@ distingue, pas une couleur de plus. Dans la liste, sa ligne le dit, et un GR
 en tronçons annonce ses kilomètres déclarés à côté des mesurés ; ce qui lui
 reste ne les compte plus (#994). Dans « Mes sorties », les déclarations ont
 leur propre section, sous la liste des sorties — pas des lignes mêlées à
-celles-ci. Les déclarations partent dans la
-sauvegarde exportable, et se relisent depuis une sauvegarde antérieure sans
-erreur. Restaurer ajoute sans remplacer, et ne reprend **jamais** les
+celles-ci. Les déclarations et les
+**objectifs** partent dans la sauvegarde exportable, et une sauvegarde
+antérieure se relit sans erreur. Restaurer ajoute sans remplacer, et ne reprend **jamais** les
 réglages : ceux de l'appareil restent en place, et l'écran le dit (#559).
 
 ### L'attribution suit la donnée

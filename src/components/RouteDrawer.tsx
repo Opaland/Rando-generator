@@ -15,7 +15,12 @@ import styles from './RouteDrawer.module.css'
  * cf. core/routing.ts).
  */
 export function RouteDrawer() {
-  const drawMode = useAppStore((s) => s.drawMode)
+  // Le nom vit avec le panneau : il part avec son tracé, et reste tant que
+  // l'appareil le refuse (#1151).
+  return useAppStore((s) => s.drawMode) ? <PanneauDuTrace /> : null
+}
+
+function PanneauDuTrace() {
   const drawPath = useAppStore((s) => s.drawPath)
   const drawWaypoints = useAppStore((s) => s.drawWaypoints)
   const drawError = useAppStore((s) => s.drawError)
@@ -28,8 +33,6 @@ export function RouteDrawer() {
   const drawGainMeters = useAppStore((s) => s.drawGainMeters)
   const drawGainLoading = useAppStore((s) => s.drawGainLoading)
   const [name, setName] = useState('')
-
-  if (!drawMode) return null
 
   const meters = polylineLengthMeters(drawPath)
   const canSave = drawPath.length >= 2
@@ -151,9 +154,7 @@ export function RouteDrawer() {
           data-testid="route-drawer-save"
           disabled={!canSave}
           onClick={() => {
-            void saveDrawnItinerary(name).then(() => {
-              setName('')
-            })
+            void saveDrawnItinerary(name)
           }}
         >
           Enregistrer

@@ -165,6 +165,11 @@ interface DependancesTrace {
   ficheOuverte: () => boolean
 }
 
+const TRACE_NON_ENREGISTRE =
+  'Itinéraire non enregistré : le navigateur a refusé de l’écrire (stockage ' +
+  'plein ou indisponible). Le tracé reste ici ; supprimez des sorties dont ' +
+  'vous avez une copie, puis réessayez.'
+
 export function trancheTrace(deps: DependancesTrace): ActionsTrace {
   /*
     Graphe de routage mémoïsé sur l'identité des tableaux d'itinéraires : le
@@ -350,7 +355,12 @@ export function trancheTrace(deps: DependancesTrace): ActionsTrace {
         fetchedAt: new Date().toISOString(),
         ...(attribution && { attribution }),
       }
-      await deps.enregistrerLeTrace(itineraire)
+      try {
+        await deps.enregistrerLeTrace(itineraire)
+      } catch {
+        // Le tracé n'est vidé qu'une fois écrit : il est encore là (#1151).
+        deps.set({ drawError: TRACE_NON_ENREGISTRE })
+      }
     },
   }
 }

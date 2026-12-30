@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { formatAccuracy } from '../core/geolocation.ts'
+import { formatAccuracy, positionAncienne } from '../core/geolocation.ts'
 import { useAppStore } from '../store/appStore.ts'
 import styles from './ItineraryDetail.module.css'
 
@@ -14,6 +14,7 @@ import styles from './ItineraryDetail.module.css'
  */
 export function PositionACopier() {
   const position = useAppStore((s) => (s.geoWatching ? s.userPosition : null))
+  const ancienne = useAppStore(positionAncienne)
   const [etat, setEtat] = useState<{ texte: string; copie: boolean } | null>(null)
   if (!position) {
     return (
@@ -34,7 +35,7 @@ export function PositionACopier() {
   }
   return (
     <p className={styles.hint} data-testid="position-a-copier">
-      Vous êtes ici&nbsp;: <strong>{texte}</strong> ({formatAccuracy(position.accuracy)}).{' '}
+      {ancienne ? 'Dernière position connue' : 'Vous êtes ici'}&nbsp;: <strong>{texte}</strong> ({formatAccuracy(position.accuracy)}).{' '}
       <button
         type="button"
         className="btn-link"
