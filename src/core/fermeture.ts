@@ -1,4 +1,5 @@
-import type { Fermeture, Itinerary, TrailWay } from './types.ts'
+import { clefDePas } from './routing.ts'
+import type { Fermeture, Itinerary, LonLat, TrailWay } from './types.ts'
 
 /**
  * Ce qu'OpenStreetMap dit d'une fermeture à pied sur un chemin (#1100, #1101).
@@ -84,4 +85,37 @@ export function cheminsFermes(itineraire: Itinerary): CheminFerme[] {
 /** Les mêmes, par identifiant : pour demander si un tronçon proposé en est un. */
 export function idsDesCheminsFermes(itineraire: Itinerary): ReadonlySet<number> {
   return new Set(cheminsFermes(itineraire).map((way) => way.osmWayId))
+}
+
+/**
+ * Les chemins fermés qu'un tracé emprunte (#1121), par identifiant.
+ *
+ * Le routage ne rend que des points : l'information se retrouve en comparant
+ * les pas du tracé à ceux des chemins fermés, par la clé du graphe. Croiser
+ * un chemin fermé n'est pas l'emprunter. On prévient sans contourner :
+ * l'étiquette peut être périmée.
+ */
+export function fermesSurLeTrace(
+  trace: readonly LonLat[],
+  itineraires: readonly Itinerary[],
+): number[] {
+  const pas = new Set<string>()
+  for (let i = 1; i < trace.length; i++) {
+    const a = trace[i - 1] as LonLat
+    const b = trace[i] as LonLat
+    pas.add(clefDePas(a, b)).add(clefDePas(b, a))
+  }
+  const empruntes = itineraires
+    .flatMap(cheminsFermes)
+    .filter(({ coords }) =>
+      coords.some((b, i) => i > 0 && pas.has(clefDePas(coords[i - 1] as LonLat, b))),
+    )
+  return [...new Set(empruntes.map((way) => way.osmWayId))]
+}
+
+/** « 1 tronçon marqué fermé », « 3 tronçons marqués fermés ». */
+export function compteDeFermes(combien: number): string {
+  return combien === 1
+    ? '1 tronçon marqué fermé'
+    : `${String(combien)} tronçons marqués fermés`
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { distanceMeters, distanceToSegmentMeters } from '../../src/core/geo.ts'
 import { buildSamples } from '../../src/core/matching.ts'
-import { portionsRestantes, tronconsRestants } from '../../src/core/objectifs.ts'
+import { fermesDansLeReste, portionsRestantes, tronconsRestants } from '../../src/core/objectifs.ts'
 import { polylineLengthMeters } from '../../src/core/sampling.ts'
 import type { Itinerary, LonLat, Sample } from '../../src/core/types.ts'
 
@@ -163,5 +163,40 @@ describe('portionsRestantes', () => {
     // Le rang 1 du chemin 10 est fait, et à 300 m du premier trou.
     const loin = samples.filter((s) => s.wayId === 10)[1] as Sample
     expect(auPlusPres(loin)).toBeGreaterThan(PAS)
+  })
+})
+
+/** Ce que le fichier emporte de fermé (#1121). */
+describe('fermesDansLeReste', () => {
+  // Douze chemins disjoints : plus que les huit tronçons que la liste montre.
+  const gr = itineraire(
+    Array.from({ length: 12 }, (_, i) => ({
+      id: 10 + i,
+      coords: [est(i * 2000), est(i * 2000 + 1000 - i * 50)],
+    })),
+  )
+  const avecFermes = (...ids: number[]): Itinerary => ({
+    ...gr,
+    ways: gr.ways.map((w) =>
+      ids.includes(w.osmWayId) ? { ...w, fermeture: { motif: 'acces' as const } } : w,
+    ),
+  })
+  const samples = buildSamples([gr], PAS)
+
+  it('voit un chemin fermé que la liste des tronçons ne montre pas', () => {
+    const ferme = avecFermes(21)
+    expect(tronconsRestants(ferme, samples, PAS).some((t) => t.wayIds.includes(21))).toBe(false)
+    expect(fermesDansLeReste(ferme, samples, PAS)).toEqual([21])
+  })
+
+  it('compte un chemin fermé à moitié fait, pas un chemin fermé déjà parcouru', () => {
+    const ferme = avecFermes(10, 11)
+    const tous = Array.from({ length: 20 }, (_, i) => i)
+    const marches = marquer(marquer(samples, 10, tous), 11, [0, 1, 2])
+    expect(fermesDansLeReste(ferme, marches, PAS)).toEqual([11])
+  })
+
+  it('se tait sans chemin fermé', () => {
+    expect(fermesDansLeReste(gr, samples, PAS)).toEqual([])
   })
 })

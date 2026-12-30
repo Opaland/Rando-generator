@@ -26,6 +26,13 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.7.0
 
+### Applicatif
+
+#### Nouveautés — features
+
+- Tracé : dessiner un itinéraire qui emprunte un tronçon marqué fermé dans OpenStreetMap vous prévient (#1121).
+- Objectifs : « Emporter ce qu'il reste » prévient d'un tronçon marqué fermé, à l'écran et dans le GPX (#1121).
+
 ## 1.7.0 — 29/12
 
 ### Applicatif

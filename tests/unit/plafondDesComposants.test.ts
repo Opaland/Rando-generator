@@ -106,7 +106,9 @@ const PLAFONDS: Record<string, number> = {
   'SignalerUnProbleme.tsx': 40,
   'BoutonObjectif.tsx': 45,
   // 43 le 26/12 : sorti d'Objectifs.tsx, qui passait son plafond avec lui (#801).
-  'EmporterLeReste.tsx': 50,
+  // 62 le 30/12 : l'avertissement d'un tronçon fermé, à l'écran et dans le fichier (#1121).
+  'EmporterLeReste.tsx': 75,
+  'ConsigneDuTrace.tsx': 55,
   // 95 le 09/11 (91 après la sortie des PDIPR) : redescendu, comme About.tsx.
   'DonneesEtLicences.tsx': 95,
   // Les PDIPR départementaux, sortis de DonneesEtLicences.tsx le 09/11

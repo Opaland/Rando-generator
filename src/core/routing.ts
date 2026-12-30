@@ -43,6 +43,11 @@ export function nodeKey(lon: number, lat: number): string {
   return `${Math.round(lon / SNAP_PRECISION_DEG)}:${Math.round(lat / SNAP_PRECISION_DEG)}`
 }
 
+/** Clé d'un pas du graphe, orientée : ce qui dit qu'un tracé emprunte un chemin. */
+export function clefDePas(a: LonLat, b: LonLat): string {
+  return `${nodeKey(a[0], a[1])}>${nodeKey(b[0], b[1])}`
+}
+
 /** Tailles du graphe (nœuds, arêtes orientées) — pour les tests et le debug. */
 export function graphSize(graph: RoutingGraph): {
   nodes: number
