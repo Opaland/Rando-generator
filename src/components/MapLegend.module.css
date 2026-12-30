@@ -11,11 +11,41 @@
   la légende qui monte ». Il n'avait été appliqué qu'à une largeur. Une seule
   règle désormais, et plus de palier à tenir d'accord.
 */
+/* La carte entière, ou ce que la fiche en laisse au téléphone : la légende s'y
+   mesure sans rien intercepter. */
+.place {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay-legend);
+  pointer-events: none;
+}
+
+/*
+  Au téléphone, fiche ouverte et texte du navigateur doublé, la légende (164 à
+  202 px) est plus haute que la carte qui reste (118 px à 320 × 568) : elle
+  passait sous la fiche, et sous « Ma position » (#1161). Elle s'efface alors
+  jusqu'à la fermeture ; la fiche nomme elle-même le sol et les fermetures.
+  `10rem` suit la taille du texte, et est tranché au jugement (§2) : à taille
+  ordinaire, une bande de carte de 160 px la garde.
+*/
+@media (max-width: 800px) {
+  :root[data-fiche='ouverte'] .place {
+    bottom: var(--haut-de-la-fiche);
+    container: place-de-la-legende / size;
+  }
+}
+
+@container place-de-la-legende (max-height: 10rem) {
+  .place .legend {
+    display: none;
+  }
+}
+
 .legend {
+  pointer-events: auto;
   position: absolute;
   left: var(--pas-3);
   top: var(--pas-3);
-  z-index: var(--z-overlay-legend);
   display: grid;
   gap: var(--pas-1);
   padding: var(--pas-2) var(--pas-3);

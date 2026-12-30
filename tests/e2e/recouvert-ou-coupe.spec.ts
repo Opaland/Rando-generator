@@ -56,6 +56,7 @@ for (const [width, height] of [
   [810, 1080],
   [834, 1112],
   [1000, 800],
+  [900, 600],
   [1024, 768],
   [1024, 600],
   [1024, 500],
@@ -76,6 +77,10 @@ for (const [width, height] of [
 
         await ouvrirLaFicheDuGr7(page, false)
         await expect.poll(() => pointsPeints(page, COMMANDES), 'fiche').toEqual(touchables)
+        // La légende du sol et des fermetures reste là où elle tient.
+        if (width > 1000) {
+          await expect.poll(async () => (await pointsPeints(page, '[data-testid="map-legend"]'))[0]).toBe(9)
+        }
         // Ni l'une ni l'autre ne déborde sur le panneau.
         const surLePanneau = () =>
           page.locator(COMMANDES).evaluateAll((commandes) => {
@@ -87,6 +92,48 @@ for (const [width, height] of [
     })
   }
 }
+
+test.describe('tablette', () => {
+  test.use({ viewport: { width: 768, height: 1024 }, hasTouch: true })
+
+  test('tournée fiche ouverte, « Ma position » retrouve sa place (#1158)', async ({ page }) => {
+    await chargerLePilat(page)
+    const ecart = () =>
+      page.evaluate(() => {
+        const zoom = document.querySelector('.maplibregl-ctrl-top-right')?.getBoundingClientRect().bottom ?? 0
+        const depart = document.querySelector('[data-testid="demarrer-rapide"]')?.getBoundingClientRect().top ?? 999
+        return Math.round(depart - zoom)
+      })
+    await expect.poll(ecart).toBeLessThan(20)
+    const avant = await ecart()
+    await ouvrirLaFicheDuGr7(page, true)
+    await page.setViewportSize({ width: 900, height: 768 })
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--bas-des-commandes')))
+      .toMatch(/^[34]\d\dpx$/)
+    await page.getByTestId('itinerary-detail-close').click()
+    await page.setViewportSize({ width: 768, height: 1024 })
+    await expect.poll(ecart).toBe(avant)
+  })
+
+  test('une feuille en grand au contenu court couvre la carte (#1159)', async ({ page }) => {
+    await mockExternalNetwork(page)
+    await mockTilesOk(page)
+    await page.goto('/')
+    await fermerLeGuide(page)
+    await ouvrirOnglet(page, 'progression')
+    const feuille = page.getByTestId('sidebar')
+    await expect(feuille).toHaveAttribute('data-position', 'moitie')
+    await page.getByTestId('sheet-handle').click()
+    await expect(feuille).toHaveAttribute('data-position', 'pleine')
+    const carteVisible = () =>
+      page.evaluate(() => {
+        const haut = document.querySelector('[data-testid="layout"]')?.getBoundingClientRect().top ?? 0
+        return (document.querySelector('[data-testid="sidebar"]')?.getBoundingClientRect().top ?? 999) - haut
+      })
+    await expect.poll(carteVisible).toBeLessThanOrEqual(24)
+  })
+})
 
 /** Les arrêts de tabulation dont aucun point n'est peint. */
 async function arretsInvisibles(page: Page): Promise<string[]> {
@@ -188,6 +235,38 @@ test.describe('guide et fiche, au téléphone', () => {
     ).toHaveText('GR 7')
   })
 })
+
+for (const [width, height, double] of [
+  [320, 568, true],
+  [360, 740, true],
+  [390, 844, true],
+  [320, 568, false],
+] as const) {
+  test.describe(`légende et fiche, ${String(width)} × ${String(height)}${double ? ' à 200 %' : ''}`, () => {
+    test.use({ viewport: { width, height }, hasTouch: true })
+
+    test('« Ma position » ne se pose pas sur la légende (#1161)', async ({ page }) => {
+      if (double) await doublerLeTexte(page)
+      await chargerLePilat(page)
+      await expect(page.getByTestId('map-legend')).toBeVisible()
+      await ouvrirLaFicheDuGr7(page, true)
+      const recouvrement = () =>
+        page.evaluate(() => {
+          const boite = (id: string) => document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect()
+          const legende = boite('map-legend')
+          const bouton = boite('locate-toggle')
+          const fiche = boite('itinerary-detail')
+          if (!legende || !bouton || !fiche) return 'absent'
+          if (legende.height === 0) return 'effacée'
+          return legende.bottom <= Math.min(bouton.top, fiche.top) ? 'libre' : 'couverte'
+        })
+      // À taille ordinaire, elle reste : rien n'est effacé sans raison.
+      await expect.poll(recouvrement).toBe(double ? 'effacée' : 'libre')
+      await page.getByTestId('itinerary-detail-close').click()
+      await expect(page.getByTestId('map-legend')).toBeVisible()
+    })
+  })
+}
 
 /** Le texte doublé par le navigateur (WCAG 1.4.4), posé avant le premier rendu. */
 async function doublerLeTexte(page: Page): Promise<void> {

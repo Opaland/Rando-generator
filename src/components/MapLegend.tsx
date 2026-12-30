@@ -52,57 +52,59 @@ export function MapLegend() {
   if (contenu.vide && masques.length === 0) return null
 
   return (
-    <div className={styles.legend} data-testid="map-legend">
-      {contenu.reseaux.length > 0 && <ReseauxDeLaLegende reseaux={contenu.reseaux} />}
-      {contenu.terrains.length > 0 && (
-        /*
-          Le terrain, nommé seulement quand la bande est là.
+    <div className={styles.place}>
+      <div className={styles.legend} data-testid="map-legend">
+        {contenu.reseaux.length > 0 && <ReseauxDeLaLegende reseaux={contenu.reseaux} />}
+        {contenu.terrains.length > 0 && (
+          /*
+            Le terrain, nommé seulement quand la bande est là.
 
-          Elle n'existe que pour l'itinéraire dont la fiche est ouverte, et
-          la règle de ce module ne bouge pas : la légende ne nomme que ce qui
-          est dessiné. Nommer les cinq familles en permanence referait le
-          constat U6.
+            Elle n'existe que pour l'itinéraire dont la fiche est ouverte, et
+            la règle de ce module ne bouge pas : la légende ne nomme que ce qui
+            est dessiné. Nommer les cinq familles en permanence referait le
+            constat U6.
 
-          « Autre » porte le motif tireté, pas seulement sa teinte : la
-          distinction doit tenir sans la couleur, et le témoin de la légende
-          doit ressembler à ce qui est peint sur la carte.
-        */
-        <ul className={styles.terrains} data-testid="legende-terrain">
-          {contenu.terrains.map((famille) => (
-            <li key={famille} className={styles.item} data-famille={famille}>
-              <span
-                className={styles.bande}
-                style={{
-                  background: TERRAIN_TIRETS.includes(famille)
-                    ? `repeating-linear-gradient(90deg, ${String(TERRAIN_COLORS[famille])} 0 4px, transparent 4px 8px)`
-                    : (TERRAIN_COLORS[famille] ?? undefined),
-                }}
-              />
-              {TERRAIN_LABELS[famille]}
-            </li>
-          ))}
-        </ul>
-      )}
-      {contenu.reseauDeFond && <LegendeDuFond />}
-      {contenu.fermetures && (
-        <div className={styles.item} data-testid="legende-fermetures">
-          <span className={styles.barres} />
-          marqué fermé dans OpenStreetMap
-        </div>
-      )}
-      {contenu.etats && (
-        <div className={styles.states} data-testid="legende-etats">
-          <span className={styles.item}>
-            <span className={styles.lineDone} />
-            parcouru
-          </span>
-          <span className={styles.item}>
-            <span className={styles.lineTodo} />
-            restant
-          </span>
-        </div>
-      )}
-      <ReseauxMasques masques={masques} />
+            « Autre » porte le motif tireté, pas seulement sa teinte : la
+            distinction doit tenir sans la couleur, et le témoin de la légende
+            doit ressembler à ce qui est peint sur la carte.
+          */
+          <ul className={styles.terrains} data-testid="legende-terrain">
+            {contenu.terrains.map((famille) => (
+              <li key={famille} className={styles.item} data-famille={famille}>
+                <span
+                  className={styles.bande}
+                  style={{
+                    background: TERRAIN_TIRETS.includes(famille)
+                      ? `repeating-linear-gradient(90deg, ${String(TERRAIN_COLORS[famille])} 0 4px, transparent 4px 8px)`
+                      : (TERRAIN_COLORS[famille] ?? undefined),
+                  }}
+                />
+                {TERRAIN_LABELS[famille]}
+              </li>
+            ))}
+          </ul>
+        )}
+        {contenu.reseauDeFond && <LegendeDuFond />}
+        {contenu.fermetures && (
+          <div className={styles.item} data-testid="legende-fermetures">
+            <span className={styles.barres} />
+            marqué fermé dans OpenStreetMap
+          </div>
+        )}
+        {contenu.etats && (
+          <div className={styles.states} data-testid="legende-etats">
+            <span className={styles.item}>
+              <span className={styles.lineDone} />
+              parcouru
+            </span>
+            <span className={styles.item}>
+              <span className={styles.lineTodo} />
+              restant
+            </span>
+          </div>
+        )}
+        <ReseauxMasques masques={masques} />
+      </div>
     </div>
   )
 }

@@ -349,6 +349,9 @@
     /* Le haut du cadre reste visible : on n'oublie pas qu'il y a une carte
        dessous, et la feuille se referme sans chercher un bouton. */
     max-height: calc(100% - 24px);
+    /* Et une vraie hauteur : un contenu court laissait voir la carte au-dessus,
+       dont les commandes sont masquées en grand (#1159). */
+    min-height: calc(100% - 24px);
   }
 
   /*
@@ -358,6 +361,7 @@
   */
   .sidebar[data-onglet]:not([data-onglet='carte']).pleine {
     max-height: 100%;
+    min-height: 100%;
   }
 
   .replier {
@@ -445,10 +449,16 @@
     max-height: calc(
       100% - 24px - var(--hauteur-onglets) - env(safe-area-inset-bottom, 0px)
     );
+    min-height: calc(
+      100% - 24px - var(--hauteur-onglets) - env(safe-area-inset-bottom, 0px)
+    );
   }
 
   :root[data-maquette='onglets'] .sidebar[data-onglet]:not([data-onglet='carte']).pleine {
     max-height: calc(
+      100% - var(--hauteur-onglets) - env(safe-area-inset-bottom, 0px)
+    );
+    min-height: calc(
       100% - var(--hauteur-onglets) - env(safe-area-inset-bottom, 0px)
     );
   }
@@ -661,13 +671,23 @@
 /*
   Colonne étroite : fiche ou tracé ouvert, il reste de 60 à 340 px de carte
   entre le panneau et lui, et la légende y couvrait le zoom — aucun point peint
-  sur une tablette debout (#1158). Le zoom descend sous elle.
+  sur une tablette debout (#1158). Trois cas, au jugement (§2) :
 
-  40 % est tranché au jugement (§2) : sous la légende en gros texte (219 px à
-  1 024 × 768), au-dessus de « Démarrer une sortie ». Écarté : masquer la
-  légende, qui est la seule à nommer les couleurs.
+  - au-dessus de 1 000 px, la légende se replie à gauche du zoom ;
+  - en dessous, elle n'a plus la place : le zoom descend sous elle. 40 % passe
+    sous la légende en gros texte et au-dessus de « Démarrer une sortie » ;
+  - et sous 700 px de haut, il n'y a pas non plus de place dessous (206 px pour
+    le zoom et la boussole au doigt) : la légende s'efface jusqu'à la
+    fermeture. La fiche nomme elle-même le sol et les fermetures.
 */
-@media (min-width: 801px) and (max-width: 1100px) {
+@media (min-width: 1001px) and (max-width: 1100px) {
+  :root:is([data-fiche='ouverte'], [data-trace='ouvert']) .main :global([data-testid='map-legend']) {
+    /* La fiche, le zoom au doigt (44 px), et les marges entre les trois. */
+    max-width: calc(100% - var(--largeur-fiche) - 44px - 4 * var(--pas-3));
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1000px) {
   :root:is([data-fiche='ouverte'], [data-trace='ouvert'])
     .main
     :global(.maplibregl-ctrl-top-right) {
@@ -675,12 +695,7 @@
   }
 }
 
-/* Fenêtre basse, téléphone couché compris : pas de place entre la légende et
-   « Démarrer une sortie » — à 1 024 × 500, « − » passait dessous. C'est la
-   légende qui s'efface ; elle revient à la fermeture. 700 px est tranché au
-   jugement (§2) : il faut 206 px pour le zoom et la boussole au doigt, sous
-   40 % d'une carte dont le bas porte 170 px de boutons et de crédit. */
-@media (min-width: 801px) and (max-width: 1100px) and (max-height: 700px) {
+@media (min-width: 801px) and (max-width: 1000px) and (max-height: 700px) {
   :root:is([data-fiche='ouverte'], [data-trace='ouvert'])
     .main
     :global(.maplibregl-ctrl-top-right) {

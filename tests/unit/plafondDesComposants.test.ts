@@ -216,7 +216,9 @@ const PLAFONDS: Record<string, number> = {
   // 165 → 170 le 29/12 (#887) : le focus rendu quand le guide s'efface devant
   // l'exemple, sans le reprendre à la sortie.
   // 181 : rouvert avec des données, il tait l'exemple (#767).
-  'EmptyState.tsx': 195,
+  // 200 le 30/12 (#1159, #1160) : le corps qui défile au clavier, et le focus
+  // rendu à la poignée quand la feuille cache le rappel du guide.
+  'EmptyState.tsx': 200,
   // 33 lignes : l'onglet Progression sans zone, une phrase et un bouton (#764).
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
