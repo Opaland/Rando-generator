@@ -51,6 +51,8 @@ interface Backup {
    * appelant n'ait à s'en souvenir.
    */
   parcoursDeclares: ParcoursDeclare[]
+  /** Les itinéraires suivis comme objectifs (#1150). Vide avant la 1.12. */
+  objectifs: number[]
 }
 
 /**
@@ -64,6 +66,7 @@ export function buildBackup(parts: {
   customItineraries: Itinerary[]
   settings: BackupReglages
   parcoursDeclares?: ParcoursDeclare[]
+  objectifs?: number[]
   exportedAt: string
 }): Backup {
   return {
@@ -74,6 +77,7 @@ export function buildBackup(parts: {
     customItineraries: parts.customItineraries,
     settings: parts.settings,
     parcoursDeclares: parts.parcoursDeclares ?? [],
+    objectifs: parts.objectifs ?? [],
   }
 }
 
@@ -349,6 +353,7 @@ export async function lireArchiveBackup(
   const tracks = brut['tracks']
   const persos = brut['customItineraries']
   const declares = brut['parcoursDeclares']
+  const objectifs = brut['objectifs']
   const exportedAt = brut['exportedAt']
 
   return {
@@ -370,6 +375,9 @@ export async function lireArchiveBackup(
           date: typeof d.date === 'string' ? d.date : null,
           declareLe: d.declareLe,
         }))
+      : [],
+    objectifs: Array.isArray(objectifs)
+      ? objectifs.filter((id): id is number => Number.isSafeInteger(id))
       : [],
     settings: {
       ...(nombre('toleranceMeters') !== undefined
@@ -544,6 +552,7 @@ export function resumeFusion(
   // Les déclarations comptent aussi : une sauvegarde qui n'en portait que
   // des nouvelles se disait « rien de nouveau » (revue du 20/10).
   declarationsAjoutees = 0,
+  objectifsAjoutes = 0,
 ): string {
   const morceaux: string[] = []
   if (traces.ajoutees > 0) {
@@ -565,12 +574,46 @@ export function resumeFusion(
         : `${String(declarationsAjoutees)} déclarations ajoutées`,
     )
   }
+  if (objectifsAjoutes > 0) {
+    morceaux.push(
+      objectifsAjoutes === 1 ? '1 objectif ajouté' : `${String(objectifsAjoutes)} objectifs ajoutés`,
+    )
+  }
   const dejaLa = traces.ignorees + itineraires.ignores
   if (dejaLa > 0) {
     morceaux.push(dejaLa === 1 ? '1 déjà présent' : `${dejaLa} déjà présents`)
   }
   if (morceaux.length === 0) return 'Cette sauvegarde ne contenait rien de nouveau.'
   return `${morceaux.join(', ')}.`
+}
+
+/**
+ * Le numéro qu'un itinéraire d'une sauvegarde porte ici, ou `null` si rien
+ * ne le dit. Un numéro d'OpenStreetMap est le même partout ; un numéro perso
+ * suit son itinéraire. Commun aux déclarations et aux objectifs (§4).
+ */
+function numeroIci(
+  id: number,
+  persosVenus: ReadonlySet<number>,
+  renumerotes: ReadonlyMap<number, number>,
+): number | null {
+  if (id >= 0) return id
+  const suivi = persosVenus.has(id) ? renumerotes.get(id) : undefined
+  return suivi === undefined || Number.isNaN(suivi) ? null : suivi
+}
+
+/** Les objectifs d'une sauvegarde qui manquent ici, sous leur numéro d'ici (#1150). */
+export function objectifsAImporter(
+  ici: readonly number[],
+  venus: readonly number[],
+  itinerairesVenus: readonly Itinerary[],
+  renumerotes: ReadonlyMap<number, number>,
+): number[] {
+  const persosVenus = new Set(itinerairesVenus.map((i) => i.osmRelationId))
+  const numeros = venus
+    .map((id) => numeroIci(id, persosVenus, renumerotes))
+    .filter((id) => id !== null)
+  return [...new Set(numeros)].filter((id) => !ici.includes(id))
 }
 
 /**
@@ -596,13 +639,8 @@ export function declarationsAImporter(
   const dejaLa = new Set(ici.map((d) => d.itineraryId))
   const retenues: ParcoursDeclare[] = []
   for (const d of venues) {
-    let id = d.itineraryId
-    if (id < 0) {
-      const suivi = persosVenus.has(id) ? renumerotes.get(id) : undefined
-      if (suivi === undefined || Number.isNaN(suivi)) continue
-      id = suivi
-    }
-    if (dejaLa.has(id)) continue
+    const id = numeroIci(d.itineraryId, persosVenus, renumerotes)
+    if (id === null || dejaLa.has(id)) continue
     dejaLa.add(id)
     retenues.push({ ...d, itineraryId: id })
   }

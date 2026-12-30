@@ -21,6 +21,7 @@ export function Backup() {
   const tracks = useAppStore((s) => s.tracks)
   const customItineraries = useAppStore((s) => s.customItineraries)
   const parcoursDeclares = useAppStore((s) => s.parcoursDeclares)
+  const objectifs = useAppStore((s) => s.objectifs)
   const exporterSauvegarde = useAppStore((s) => s.exporterSauvegarde)
   const importerSauvegarde = useAppStore((s) => s.importerSauvegarde)
   const backupMessage = useAppStore((s) => s.backupMessage)
@@ -45,7 +46,8 @@ export function Backup() {
   const aQuelqueChose =
     tracks.length > 0 ||
     customItineraries.length > 0 ||
-    parcoursDeclares.length > 0
+    parcoursDeclares.length > 0 ||
+    objectifs.length > 0
 
   return (
     <details className={styles.section} data-testid="backup">
@@ -140,8 +142,8 @@ export function Backup() {
 
       {!aQuelqueChose && (
         <p className={styles.hint} data-testid="backup-empty">
-          Rien à sauvegarder pour l’instant : importez une sortie, ou déclarez
-          un itinéraire parcouru.
+          Rien à sauvegarder pour l’instant : importez une sortie, déclarez un
+          itinéraire parcouru ou suivez-en un comme objectif.
         </p>
       )}
 

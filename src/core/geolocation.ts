@@ -16,6 +16,18 @@ export const GEO_OPTIONS: PositionOptions = {
   timeout: 20_000,
 }
 
+const MESSAGE_REFUS =
+  'Localisation refusée. Autorisez l’accès à votre position dans les réglages du navigateur pour ce site.'
+
+/**
+ * Sur la carte, quand la position tarde et que le suivi continue (#954).
+ * « Réessayez à découvert » invitait à toucher le bouton, donc à l'éteindre.
+ * Court exprès : au téléphone, une phrase de plus poussait ce bouton sous la
+ * feuille.
+ */
+const MESSAGE_RECHERCHE =
+  'Position introuvable pour l’instant. La recherche continue.'
+
 /** Codes de GeolocationPositionError (norme W3C). */
 export const GEO_PERMISSION_DENIED = 1
 export const GEO_POSITION_UNAVAILABLE = 2
@@ -55,14 +67,17 @@ const MESSAGE_SIGNAL_PERDU =
  * le disque a refusée — reste jusqu'à ce qu'on y réponde (#954).
  */
 export function sansSignalPerdu(alerte: string | null): string | null {
-  return alerte === MESSAGE_SIGNAL_PERDU ? null : alerte
+  return signalPerdu(alerte) ? null : alerte
+}
+
+/** Le signal manque-t-il à la sortie en cours, d'après son alerte ? */
+export function signalPerdu(alerte: string | null): boolean {
+  return alerte === MESSAGE_SIGNAL_PERDU
 }
 
 /** Ce que l'enregistreur affiche après une erreur, selon qu'elle passe ou non. */
 export function messagePendantLaSortie(code: number): string {
-  return erreurSansRetour(code)
-    ? geolocationErrorMessage(code)
-    : MESSAGE_SIGNAL_PERDU
+  return erreurSansRetour(code) ? MESSAGE_REFUS : MESSAGE_SIGNAL_PERDU
 }
 
 /**
@@ -75,24 +90,21 @@ export function carteApresErreur(code: number): {
   geoWatching?: false
   userPosition?: null
 } {
-  const geoError = geolocationErrorMessage(code)
   return erreurSansRetour(code)
-    ? { geoWatching: false, userPosition: null, geoError }
-    : { geoError }
+    ? { geoWatching: false, userPosition: null, geoError: MESSAGE_REFUS }
+    : { geoError: MESSAGE_RECHERCHE }
 }
 
-/** Message en français expliquant quoi faire, jamais le code brut. */
-export function geolocationErrorMessage(code: number): string {
-  switch (code) {
-    case GEO_PERMISSION_DENIED:
-      return 'Localisation refusée. Autorisez l’accès à votre position dans les réglages du navigateur pour ce site.'
-    case GEO_POSITION_UNAVAILABLE:
-      return 'Position introuvable : le signal GPS est peut-être trop faible (sous couvert forestier, en gorge…).'
-    case GEO_TIMEOUT:
-      return 'La localisation a pris trop de temps. Réessayez à découvert.'
-    default:
-      return 'La localisation a échoué.'
-  }
+/**
+ * La carte cherche encore, et sa dernière position date d'avant (#954) : le
+ * point et ses coordonnées ne disent plus où l'on est. Une position reçue
+ * efface l'erreur, donc l'une et l'autre ne vont ensemble que là.
+ */
+export function positionAncienne(carte: {
+  geoWatching: boolean
+  geoError: string | null
+}): boolean {
+  return carte.geoWatching && carte.geoError !== null
 }
 
 /** « ± 12 m » — arrondi honnête, sans fausse précision. */

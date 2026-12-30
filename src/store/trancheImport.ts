@@ -46,7 +46,7 @@ import type { AllocateurPerso } from '../core/identifiantsPerso.ts'
 import type { Itinerary, Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import { deposerLeResultatDeLImport } from './epilogueDImport.ts'
-import { developperArchives } from './archives.ts'
+import { ajouterArchives, developperArchives } from './archives.ts'
 import { lireItineraires, parseTraceFile } from './lecture.ts'
 import { tracesDuDepot } from './sauvegardeDeposee.ts'
 import {
@@ -90,6 +90,8 @@ export interface EtatImport {
   importErrors: string[]
   importAvis: string[] // laissé de côté exprès, pas une erreur (#910)
   importDoublons: DoublonEnAttente[]
+  /** Les archives dont des activités d'un autre sport attendent d'être vues (#963). */
+  importEcartees: File[]
   /** Avancement d'un import en cours, `null` au repos. */
   importProgress: { done: number; total: number; filename: string } | null
 }
@@ -97,7 +99,7 @@ export interface EtatImport {
 /**
  * L'import au repos.
  *
- * Quatre champs seulement, mais nommés ensemble pour la même raison que
+ * Cinq champs seulement, mais nommés ensemble pour la même raison que
  * `FICHE_FERMEE` : l'état initial du store et la fin de chaque import
  * doivent dire la même chose, et deux listes à garder d'accord finissent
  * toujours par diverger.
@@ -106,6 +108,7 @@ export const IMPORT_AU_REPOS: EtatImport = {
   importErrors: [],
   importAvis: [],
   importDoublons: [],
+  importEcartees: [],
   importProgress: null,
 }
 
@@ -183,7 +186,10 @@ export interface EtatPartage {
 }
 
 export interface ActionsImport {
-  importGpxFiles: (files: Iterable<File>) => Promise<void>
+  /** `ecartees` : ne lire que ce qu'un premier passage a laissé de côté. */
+  importGpxFiles: (files: Iterable<File>, ecartees?: boolean) => Promise<void>
+  /** Met de côté, une à une, les activités écartées d'un export (#963). */
+  revoirLesEcartees: () => Promise<void>
   importCustomGpx: (files: Iterable<File>) => Promise<void>
   removeTrack: (id: string) => Promise<void>
   removeCustomItinerary: (id: number) => Promise<void>
@@ -194,20 +200,30 @@ export interface ActionsImport {
 }
 
 export function trancheImport(deps: DependancesImport): ActionsImport {
-  return {
-    async importGpxFiles(files) {
+  const actions: ActionsImport = {
+    async revoirLesEcartees() {
+      const archives = deps.etat().importEcartees
+      deps.set({ importEcartees: [] })
+      await actions.importGpxFiles(archives, true)
+    },
+
+    async importGpxFiles(files, ecartees = false) {
       const imported: Track[] = []
       const developpement = await developperArchives(
         await tracesDuDepot(files, deps),
         (filename, done, total) => {
           deps.set({ importProgress: { done, total, filename } })
         },
+        ecartees,
       )
       const errors = [...developpement.erreurs]
       const aviser = (avis: string[]) => {
         deps.set((e) => ({ importAvis: [...new Set([...e.importAvis, ...avis])] }))
       }
       aviser(developpement.avis)
+      deps.set((e) => ({
+        importEcartees: ajouterArchives(e.importEcartees, developpement.avecEcartees),
+      }))
       const sansPosition: string[] = []
       const liste = developpement.fichiers
       // La base doit être lue : déposé pendant le démarrage, un fichier déjà
@@ -299,9 +315,9 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
             continue
           }
           knownFingerprints.set(fingerprint, file.name)
-          const autreSport = developpement.sportDit.has(file)
-            ? null
-            : autreSportDe(parsed.sports)
+          const autreSport =
+            developpement.autresSports.get(file) ??
+            (developpement.sportDit.has(file) ? null : autreSportDe(parsed.sports))
           if (autreSport !== null) {
             doublons.push({ id: track.id, filename: file.name, ressembleA: null, autreSport, track })
             continue
@@ -469,7 +485,7 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
     },
 
     clearImportErrors() {
-      deps.set({ importErrors: [], importAvis: [] })
+      deps.set({ importErrors: [], importAvis: [], importEcartees: [] })
     },
 
     async importerDoublon(...ids) {
@@ -513,4 +529,5 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
       deps.set({ importDoublons: [] })
     },
   }
+  return actions
 }

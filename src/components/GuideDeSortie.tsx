@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   OUTILS_DU_GUIDE,
   PROPOSER,
   executerOutilDuGuide,
   propositionsRetenues,
+  type DonneesDuGuide,
   type Proposition,
 } from '../core/guideDeSortie.ts'
 import { CONSIGNE_GUIDE, verdictDuTexte } from '../core/redactionClaude.ts'
@@ -18,17 +19,11 @@ import styles from './RedactionClaude.module.css'
 type Etat =
   | { etape: 'repos' }
   | { etape: 'envoi' }
-  | { etape: 'reponse'; propositions: Proposition[]; texte: string; modele: string; coutDollars: number | null; envoye: object; base: Base }
-  | { etape: 'retenu'; inconnus: number[]; envoye: object; base: Base }
+  | { etape: 'reponse'; propositions: Proposition[]; texte: string; modele: string; coutDollars: number | null; envoye: object; donnees: DonneesDuGuide }
+  | { etape: 'retenu'; inconnus: number[]; envoye: object; donnees: DonneesDuGuide }
   | { etape: 'erreur'; message: string; cleRefusee?: boolean }
 
 const DOLLARS = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD', maximumFractionDigits: 3 })
-
-/** Les données d'une réponse : si l'une change, la réponse est caduque. */
-interface Base {
-  itineraires: unknown
-  resultats: unknown
-}
 
 /** Longueur du champ : une ligne, comme pour les questions (§2, présentation). */
 const LONGUEUR_MAX = 300
@@ -43,15 +38,26 @@ export function GuideDeSortie() {
   const cle = useCleClaude((s) => s.cle)
   const itineraires = useAppStore((s) => s.itineraries)
   const resultats = useAppStore((s) => s.matching?.results)
+  const declares = useAppStore((s) => s.parcoursDeclares)
+  const seuilBoucle = useAppStore((s) => s.completionPct)
   const selectItinerary = useAppStore((s) => s.selectItinerary)
   const focusOn = useAppStore((s) => s.focusOn)
+  // Un objet par état des données : une réponse qui en porte un autre est caduque.
+  const donnees = useMemo<DonneesDuGuide>(
+    () => ({
+      itineraires,
+      resultats: resultats ?? null,
+      seuilBoucle,
+      coches: new Set(declares.map((d) => d.itineraryId)),
+    }),
+    [itineraires, resultats, seuilBoucle, declares],
+  )
   const [demande, setDemande] = useState('')
   const [etat, setEtat] = useState<Etat>({ etape: 'repos' })
 
   if (!cle || !itineraires.some((i) => i.network !== 'PERSO')) return null
   const caduque =
-    (etat.etape === 'reponse' || etat.etape === 'retenu') &&
-    (etat.base.itineraires !== itineraires || etat.base.resultats !== resultats)
+    (etat.etape === 'reponse' || etat.etape === 'retenu') && etat.donnees !== donnees
 
   const chercher = async () => {
     const posee = demande.trim()
@@ -64,8 +70,6 @@ export function GuideDeSortie() {
       setEtat({ etape: 'erreur', message: 'Hors ligne : Claude n’est pas joignable.' })
       return
     }
-    const donnees = { itineraires, resultats: resultats ?? null }
-    const base: Base = { itineraires, resultats }
     try {
       const r = await module.repondre(
         cle,
@@ -80,8 +84,8 @@ export function GuideDeSortie() {
       const verdict = verdictDuTexte([r.texte, ...propositions.map((p) => p.raison)].join('\n'), envoye)
       setEtat(
         verdict.montrable
-          ? { etape: 'reponse', propositions, texte: r.texte, modele: r.modele, coutDollars: r.coutDollars, envoye, base }
-          : { etape: 'retenu', inconnus: verdict.inconnus, envoye, base },
+          ? { etape: 'reponse', propositions, texte: r.texte, modele: r.modele, coutDollars: r.coutDollars, envoye, donnees }
+          : { etape: 'retenu', inconnus: verdict.inconnus, envoye, donnees },
       )
     } catch (erreur) {
       setEtat({
@@ -120,7 +124,7 @@ export function GuideDeSortie() {
       </form>
       <p className={styles.aide}>
         Claude reçoit votre demande, puis les itinéraires publics de la zone
-        qu’il cherche, avec la part que vous en avez parcourue — jamais votre
+        qu’il cherche, avec la part que vous en avez parcourue et ceux déjà faits — jamais votre
         position, le parcours GPS d’une sortie ni vos itinéraires personnels.
       </p>
       {caduque && (

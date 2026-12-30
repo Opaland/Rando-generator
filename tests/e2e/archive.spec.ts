@@ -125,5 +125,19 @@ test.describe('au téléphone (390 × 844, au doigt)', () => {
     // Un choix, pas une panne : pas dans le cadre des erreurs.
     await expect(page.getByTestId('gpx-errors')).toHaveCount(0)
     await page.screenshot({ path: process.env.CAPTURE_910 ?? 'test-results/sport.png' })
+
+    // Étiquetée « Ride » par erreur, une randonnée se reprend (#963).
+    await page.getByTestId('gpx-revoir-ecartees').click()
+    const deCote = page.getByTestId('gpx-doublons')
+    await expect(deCote).toContainText('Boulot')
+    await expect(page.getByTestId('gpx-revoir-ecartees')).toHaveCount(0)
+    await expect(page.getByTestId('gpx-retours-ok')).toBeFocused()
+    await deCote
+      .getByRole('listitem')
+      .filter({ hasText: 'Retour' })
+      .getByRole('button', { name: 'Importer quand même' })
+      .click()
+    await expect(page.getByTestId('tracks-list')).toContainText('Retour')
+    await expect(page.getByTestId('tracks-list')).not.toContainText('Boulot')
   })
 })

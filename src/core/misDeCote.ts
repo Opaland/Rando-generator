@@ -7,10 +7,16 @@ interface MisDeCote {
 }
 
 /** La raison, derrière le nom du fichier. */
-export function raisonDeLaMise({ ressembleA, autreSport }: MisDeCote): string {
-  return autreSport === undefined
-    ? `ressemble à « ${ressembleA ?? ''} »`
-    : `sport déclaré : ${autreSport}`
+export function raisonDeLaMise({
+  filename,
+  ressembleA,
+  autreSport,
+}: MisDeCote & { filename: string }): string {
+  if (autreSport !== undefined) return `sport déclaré : ${autreSport}`
+  // « x.gpx ressemble à « x.gpx » » n'apprenait rien (#985).
+  return ressembleA === filename
+    ? 'ressemble à une sortie du même nom'
+    : `ressemble à « ${ressembleA ?? ''} »`
 }
 
 /** La phrase au-dessus de la liste. */

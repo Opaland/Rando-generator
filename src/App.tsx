@@ -27,6 +27,7 @@ import { ItineraryCard } from './components/ItineraryCard.tsx'
 import { ItineraryDetail } from './components/ItineraryDetail.tsx'
 import { ItineraryList } from './components/ItineraryList.tsx'
 import { LocateButton } from './components/LocateButton.tsx'
+import { SignalPerduSurLaCarte } from './components/SignalPerduSurLaCarte.tsx'
 import { DiscoveryFiltersPanel } from './components/DiscoveryFiltersPanel.tsx'
 import { Objectifs } from './components/Objectifs.tsx'
 import { OfflineBanner } from './components/OfflineBanner.tsx'
@@ -499,6 +500,11 @@ function App() {
     void init()
   }, [init])
 
+  // L'alerte de l'enregistreur est-elle devant les yeux ? Au bureau elle s'amène
+  // d'elle-même ; au téléphone il faut l'onglet « Sorties », et déplié (#954).
+  const panneauOuvert = panneauLarge ? !panneauReplie : position !== 'repliee'
+  const alerteDeSortieEnVue = panneauOuvert && (!filtrage || ongletActif === 'sorties')
+
   const barreOnglets = onglets && (
     <BarreOnglets
       actif={ongletActif}
@@ -858,9 +864,11 @@ function App() {
           <RouteDrawer />
           <LocateButton
             avant={
+              enregistrement.etat !== 'repos' ? (
+                !alerteDeSortieEnVue && <SignalPerduSurLaCarte />
+              ) :
               onglets &&
               ongletActif !== 'sorties' &&
-              enregistrement.etat === 'repos' &&
               // Fiche ouverte au téléphone, la carte n'a plus qu'une bande :
               // ▶ y rencontrait le zoom (« − » recouvert, #584). On y lit un
               // itinéraire ; le départ rapide revient à la fermeture.
