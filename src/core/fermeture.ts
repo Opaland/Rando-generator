@@ -157,8 +157,10 @@ export function estDessine(itineraire: Itinerary): boolean {
 export interface EtatDesFermetures {
   fermes: FermetureEmpruntee[]
   /**
-   * Faux pour un tracé dessiné dont la zone chargée ne porte pas tous les
-   * chemins : on ne sait alors rien du reste, et se taire le cacherait.
+   * Faux pour un tracé dessiné dont une part ne suit aucun chemin
+   * d'OpenStreetMap de la zone ouverte — dessiné ailleurs, ou le long d'un
+   * fichier importé ou d'une boucle locale. On n'en sait rien, et se taire le
+   * cacherait.
    */
   verifie: boolean
 }
@@ -196,13 +198,13 @@ export function etatDesFermetures(
   }
 }
 
-/** Chaque pas du tracé est-il celui d'un chemin de la zone ? */
+/** Chaque pas du tracé est-il celui d'un chemin dont OpenStreetMap dit l'état ? */
 function tousConnus(
   morceaux: readonly (readonly LonLat[])[],
   zone: readonly Itinerary[],
 ): boolean {
   const inconnus = pasDe(morceaux)
-  for (const { ways } of zone) {
+  for (const { ways } of zone.filter(vientDOpenStreetMap)) {
     for (const { coords } of ways) {
       if (inconnus.size === 0) return true
       for (let i = 1; i < coords.length; i++) {
@@ -224,12 +226,18 @@ export function avertissementDeFermeture({
   fermes,
   verifie,
 }: EtatDesFermetures): string | undefined {
+  const phrases: string[] = []
   if (fermes.length > 0) {
-    return `Ce tracé passe par ${compteDeFermes(fermes.length)} dans OpenStreetMap. Renseignez-vous avant de partir : la situation a pu changer.`
+    phrases.push(
+      `Ce tracé passe par ${compteDeFermes(fermes.length)} dans OpenStreetMap. Renseignez-vous avant de partir : la situation a pu changer.`,
+    )
   }
-  return verifie
-    ? undefined
-    : 'Fermetures non vérifiées : la zone ouverte à l’export ne contenait pas tous les chemins de ce tracé.'
+  if (!verifie) {
+    phrases.push(
+      'Fermetures non vérifiées sur une partie du tracé : elle ne suit aucun chemin d’OpenStreetMap dans la zone ouverte à l’export.',
+    )
+  }
+  return phrases.length > 0 ? phrases.join(' ') : undefined
 }
 
 /** « 1 tronçon marqué fermé », « 3 tronçons marqués fermés ». */

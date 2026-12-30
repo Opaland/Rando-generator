@@ -100,7 +100,7 @@ function UnVillage({ village }: { village: Village }) {
 export function AuVillage({ itin }: { itin: Itinerary }) {
   const id = itin.osmRelationId
   const base = useAppStore((s) => s.db)
-  const { itineraryId, releve, garde, ouvrir, poser } = useVillages()
+  const { itineraryId, releve, origine, ouvrir, poser } = useVillages()
   const trouves = itineraryId === id ? releve : null
   const [enCours, setEnCours] = useState(false)
   const [erreur, setErreur] = useState<string | null>(null)
@@ -113,7 +113,7 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
   useEffect(() => {
     base?.lirePoisEmportes(id).then(
       (reserve) => {
-        if (reserve?.villages) poser(id, reserve.villages, true)
+        if (reserve?.villages) poser(id, reserve.villages, 'reserve')
       },
       () => undefined, // Réserve illisible : la recherche reste proposée.
     )
@@ -129,7 +129,7 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
       // Le bouton part avec la réponse : le focus va au titre de la section,
       // sauf si la personne l'a posé ailleurs en attendant.
       if (document.activeElement === bouton.current) titre.current?.focus({ preventScroll: true })
-      poser(id, lus.releve, false)
+      poser(id, lus.releve, lus.garde ? 'recu' : 'non-garde')
     } catch (e) {
       setErreur(
         e instanceof OverpassError ? e.message : 'La recherche des villages n’a pas abouti.',
@@ -144,7 +144,7 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
       <h4 id="village-title" ref={titre} tabIndex={-1} className={`titre-3 ${fiche.sectionTitle}`}>
         Au village
       </h4>
-      {(!trouves || garde) && (
+      {(!trouves || origine !== 'recu') && (
         <button
           ref={bouton}
           type="button"
@@ -157,7 +157,7 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
         >
           {enCours
             ? 'Recherche des villages…'
-            : garde
+            : trouves
               ? 'Chercher à nouveau'
               : 'Chercher commerces et services'}
         </button>
@@ -176,9 +176,15 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
               : `À moins de ${formatDistance(ECART_AU_VILLAGE_METRES)} du tracé, à vol d’oiseau, dans l’ordre du chemin. OpenStreetMap ne sait pas si un commerce est ouvert, surtout hors saison : téléphonez avant de compter dessus.`}
             {trouves.coupes.length > 0 &&
               ` Liste incomplète : trop de réponses pour ${trouves.coupes.map((g) => `« ${TITRES[g].toLowerCase()} »`).join(', ')}.`}
+            {trouves.interrompu && ' Liste incomplète : la recherche s’est arrêtée avant la fin.'}
           </p>
         )}
-        {trouves && garde && (
+        {trouves && origine === 'non-garde' && (
+          <p className={fiche.hint} data-testid="village-non-garde">
+            Ce relevé n’a pas pu être gardé sur cet appareil&nbsp;: il ne sera pas là sans réseau.
+          </p>
+        )}
+        {trouves && origine === 'reserve' && (
           <p className={fiche.hint} data-testid="village-garde">
             {mentionDuReleve(trouves.releveLe, new Date())}
           </p>

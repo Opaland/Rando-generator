@@ -56,7 +56,7 @@ const PLAFONDS: Record<string, number> = {
   'EtapesDeLItineraire.tsx': 180,
   'PoiSection.tsx': 215,
   // Les services des villages, à la demande (#285) : 190 lignes.
-  'AuVillage.tsx': 205,
+  'AuVillage.tsx': 215,
   // L'avis et ses trois voisins (#1098). Relevés du même geste, de quelques
   // lignes chacun : `Avis` demande un mot en gras et un signe, là où un
   // paragraphe ne demandait rien (AvisDInterruption, ZonePicker, Enregistreur,
@@ -65,7 +65,7 @@ const PLAFONDS: Record<string, number> = {
   'Avis.tsx': 80,
   // Les fermetures d'OpenStreetMap, à part de la fiche (#1102) : 92 lignes.
   // 105 → 115 (#1128) : ce qu'on dit d'un tracé qu'on ne peut pas vérifier.
-  'AvisDeFermeture.tsx': 115,
+  'AvisDeFermeture.tsx': 120,
   'AvisDuMessage.tsx': 35,
   'EtatVide.tsx': 55,
   'IconeAvis.tsx': 70,
@@ -157,7 +157,7 @@ const PLAFONDS: Record<string, number> = {
   'CustomItineraries.tsx': 200,
   // 205 → 230 le 30/12 (#1135) : les commerces des villages, et ce qu'on dit
   // de leur attente ou de leur échec.
-  'BoutonEmporter.tsx': 230,
+  'BoutonEmporter.tsx': 240,
   'MapView.tsx': 175,
   'Settings.tsx': 175,
   // Claude, la clé de chacun (#673) : un formulaire et deux états. 75 lignes

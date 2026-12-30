@@ -225,6 +225,19 @@ describe('etatDesFermetures', () => {
     }
   })
 
+  it('dit les deux : ce qui est fermé, et ce qu’on n’a pas pu vérifier', () => {
+    const long = itin('PERSO', [{ osmWayId: -1, coords: [A, B, C, D, [4.54, 45.4]] }])
+    const etat = etatDesFermetures(long, zone)
+    expect(etat.fermes).toHaveLength(1)
+    expect(etat.verifie).toBe(false)
+    expect(avertissementDeFermeture(etat)).toMatch(/1 tronçon marqué fermé.*non vérifiées/)
+  })
+
+  it('ne tient pas pour vérifié ce que suit une boucle locale, qui ne dit rien des fermetures', () => {
+    const locale = [itin('LOCAL', [{ osmWayId: 9, coords: [A, B, C] }])]
+    expect(etatDesFermetures(dessine, locale)).toEqual({ fermes: [], verifie: false })
+  })
+
   it('ne demande pas d’ouvrir une zone pour un fichier déposé', () => {
     expect(etatDesFermetures({ ...dessine, importe: true }, []).verifie).toBe(true)
     expect(etatDesFermetures({ ...dessine, importe: true }, zone).fermes).toHaveLength(1)

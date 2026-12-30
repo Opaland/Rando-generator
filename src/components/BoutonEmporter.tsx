@@ -89,23 +89,24 @@ export function BoutonEmporter({ itin }: { itin: Itinerary }) {
     )
   }
   const emporterLesVillages = async () => {
-    setVillagesEmportes('attente')
     try {
       const { releve, garde } = await releverLesVillages(itin, base)
-      useVillages.getState().poser(itineraryId, releve, false)
+      useVillages.getState().poser(itineraryId, releve, garde ? 'recu' : 'non-garde')
       setVillagesEmportes(garde)
     } catch {
       setVillagesEmportes(false)
     }
   }
 
-  useEffect(
-    () => () => {
+  const ouvert = useRef(false)
+  useEffect(() => {
+    ouvert.current = true
+    return () => {
+      ouvert.current = false
       arreter.current?.()
       arreter.current = null
-    },
-    [],
-  )
+    }
+  }, [])
 
   const adresses = [...ressources.tuiles]
   if (ressources.altimetrie) adresses.push(ressources.altimetrie)
@@ -151,9 +152,12 @@ export function BoutonEmporter({ itin }: { itin: Itinerary }) {
           const poisADemander = progres === null || poisEmportes === false
           const villagesADemander = progres === null || villagesEmportes === false
           // L'un après l'autre : Overpass refuse vite deux requêtes de front.
+          // L'attente est dite dès maintenant, la première comprise.
+          if (villagesADemander) setVillagesEmportes('attente')
           void (async () => {
             if (poisADemander) await emporterLesPoints()
-            if (villagesADemander) await emporterLesVillages()
+            // Fermer la fiche arrête tout, comme l'écran le promet.
+            if (villagesADemander && ouvert.current) await emporterLesVillages()
           })()
           setProgres({
             faites: 0,
@@ -200,7 +204,7 @@ export function BoutonEmporter({ itin }: { itin: Itinerary }) {
       )}
       {fini && villagesEmportes === 'attente' && (
         <p className={styles.aide} role="status">
-          Recherche des commerces des villages… Gardez le réseau encore un instant.
+          Recherche des commerces des villages… Gardez cette fiche ouverte encore un instant.
         </p>
       )}
       {villagesEmportes === false && (

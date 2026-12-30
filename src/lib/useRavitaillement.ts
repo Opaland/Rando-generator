@@ -25,6 +25,11 @@ export function useRavitaillement(
       itineraryCoords(itin),
       interruptionsDuTrace(itin),
       decoupage,
-    ).map((etape) => phraseDeRavitaillement(etape, releve.coupes.includes('ravitaillement')))
+    ).map((etape) =>
+      phraseDeRavitaillement(
+        etape,
+        releve.interrompu === true || releve.coupes.includes('ravitaillement'),
+      ),
+    )
   }, [releve, bornes, itin])
 }

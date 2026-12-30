@@ -15,10 +15,12 @@ const ITIN: Itinerary = {
 }
 const REPONSE = { elements: [{ type: 'node', id: 1, lon: 4, lat: 45, tags: { shop: 'bakery' } }] }
 
+const RIEN = () => Promise.resolve(undefined)
+
 describe('releverLesVillages', () => {
   it('range la réponse sous l’itinéraire, datée', async () => {
     const ecrireVillagesEmportes = vi.fn(() => Promise.resolve())
-    const { releve, garde } = await releverLesVillages(ITIN, { ecrireVillagesEmportes }, () =>
+    const { releve, garde } = await releverLesVillages(ITIN, { ecrireVillagesEmportes, lirePoisEmportes: RIEN }, () =>
       Promise.resolve(REPONSE),
     )
     expect(garde).toBe(true)
@@ -30,13 +32,36 @@ describe('releverLesVillages', () => {
   it('n’écrit rien quand Overpass ne répond pas', async () => {
     const ecrireVillagesEmportes = vi.fn(() => Promise.resolve())
     await expect(
-      releverLesVillages(ITIN, { ecrireVillagesEmportes }, () => Promise.reject(new Error('429'))),
+      releverLesVillages(ITIN, { ecrireVillagesEmportes, lirePoisEmportes: RIEN }, () => Promise.reject(new Error('429'))),
     ).rejects.toThrow('429')
     expect(ecrireVillagesEmportes).not.toHaveBeenCalled()
   })
 
+  it('ne remplace pas une réserve complète par une réponse interrompue', async () => {
+    const ecrireVillagesEmportes = vi.fn(() => Promise.resolve())
+    const demander = () => Promise.resolve({ ...REPONSE, remark: 'Query timed out' })
+    const avec = (interrompu?: true) => ({
+      ecrireVillagesEmportes,
+      lirePoisEmportes: () =>
+        Promise.resolve({
+          itineraryId: 7,
+          pois: [],
+          recuperesLe: 'hier',
+          villages: { villages: [], coupes: [], releveLe: 'hier', ...(interrompu && { interrompu }) },
+        }),
+    })
+    await expect(releverLesVillages(ITIN, avec(), demander)).rejects.toThrow('déjà gardé')
+    expect(ecrireVillagesEmportes).not.toHaveBeenCalled()
+    // Sans réserve, ou sur une moitié, une moitié vaut mieux que rien, dite telle.
+    for (const base of [{ ecrireVillagesEmportes, lirePoisEmportes: RIEN }, avec(true)]) {
+      const { releve, garde } = await releverLesVillages(ITIN, base, demander)
+      expect(garde).toBe(true)
+      expect(releve.interrompu).toBe(true)
+    }
+  })
+
   it('rend la réponse même sans place pour la garder, et le dit', async () => {
-    const plein = { ecrireVillagesEmportes: () => Promise.reject(new Error('quota')) }
+    const plein = { lirePoisEmportes: RIEN, ecrireVillagesEmportes: () => Promise.reject(new Error('quota')) }
     for (const base of [plein, null]) {
       const { releve, garde } = await releverLesVillages(ITIN, base, () => Promise.resolve(REPONSE))
       expect(garde).toBe(false)
@@ -52,20 +77,20 @@ describe('useVillages', () => {
   })
 
   it('ignore la réponse d’une fiche qu’on a quittée', () => {
-    useVillages.getState().poser(8, releve('hier'), false)
+    useVillages.getState().poser(8, releve('hier'), 'recu')
     expect(useVillages.getState().releve).toBeNull()
   })
 
   it('ne recouvre pas une réponse fraîche par une réserve lue en retard', () => {
-    useVillages.getState().poser(7, releve('frais'), false)
-    useVillages.getState().poser(7, releve('garde'), true)
-    expect(useVillages.getState()).toMatchObject({ releve: { releveLe: 'frais' }, garde: false })
-    useVillages.getState().poser(7, releve('plus frais'), false)
+    useVillages.getState().poser(7, releve('frais'), 'recu')
+    useVillages.getState().poser(7, releve('garde'), 'reserve')
+    expect(useVillages.getState()).toMatchObject({ releve: { releveLe: 'frais' }, origine: 'recu' })
+    useVillages.getState().poser(7, releve('plus frais'), 'recu')
     expect(useVillages.getState().releve?.releveLe).toBe('plus frais')
   })
 
   it('oublie la fiche précédente', () => {
-    useVillages.getState().poser(7, releve('frais'), false)
+    useVillages.getState().poser(7, releve('frais'), 'recu')
     useVillages.getState().ouvrir(8)
     expect(useVillages.getState()).toMatchObject({ itineraryId: 8, releve: null })
   })

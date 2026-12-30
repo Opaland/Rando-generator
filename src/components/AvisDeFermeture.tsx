@@ -51,41 +51,43 @@ function LigneDeFermeture({ chemin }: { chemin: FermetureEmpruntee }) {
 export function AvisDeFermeture({ itin }: { itin: Itinerary }) {
   const zone = useAppStore((s) => s.itineraries)
   const { fermes, verifie } = useMemo(() => etatDesFermetures(itin, zone), [itin, zone])
-  if (fermes.length === 0) {
-    return verifie ? null : (
-      <Avis ton="discret" mot="Fermetures non vérifiées." testId="detail-fermeture-inconnue">
-        {' '}
-        La zone ouverte ne contient pas tous les chemins de ce tracé. Ouvrez celle où vous
-        l’avez dessiné pour savoir s’il passe par un tronçon marqué fermé.
-      </Avis>
-    )
-  }
+  const inconnue = !verifie && (
+    <Avis ton="discret" mot="Fermetures non vérifiées" testId="detail-fermeture-inconnue">
+      {' '}
+      sur une partie de ce tracé&nbsp;: elle ne suit aucun chemin d’OpenStreetMap dans la zone
+      ouverte. Si vous l’avez dessiné dans une autre zone, ouvrez-la.
+    </Avis>
+  )
+  if (fermes.length === 0) return inconnue || null
   const metres = fermes.reduce((somme, c) => somme + c.metres, 0)
   const reste = fermes.length - MAX_DETAILLES
   return (
-    <Avis
-      ton="attention"
-      mot={compteDeFermes(fermes.length)}
-      testId="detail-fermeture"
-      suite={
-        <>
-          <ul className={styles.liste}>
-            {fermes.slice(0, MAX_DETAILLES).map((chemin) => (
-              <LigneDeFermeture key={chemin.osmWayId} chemin={chemin} />
-            ))}
-          </ul>
-          {reste > 0 && (
-            <p className={styles.reste}>
-              {reste === 1 ? 'Et un autre, barré' : `Et ${String(reste)} autres, barrés`} sur la carte.
-            </p>
-          )}
-        </>
-      }
-    >
-      {' '}
-      dans OpenStreetMap, soit {longueur(metres)}. Renseignez-vous avant de partir&nbsp;: la
-      situation a pu changer.
-    </Avis>
+    <>
+      <Avis
+        ton="attention"
+        mot={compteDeFermes(fermes.length)}
+        testId="detail-fermeture"
+        suite={
+          <>
+            <ul className={styles.liste}>
+              {fermes.slice(0, MAX_DETAILLES).map((chemin) => (
+                <LigneDeFermeture key={chemin.osmWayId} chemin={chemin} />
+              ))}
+            </ul>
+            {reste > 0 && (
+              <p className={styles.reste}>
+                {reste === 1 ? 'Et un autre, barré' : `Et ${String(reste)} autres, barrés`} sur la carte.
+              </p>
+            )}
+          </>
+        }
+      >
+        {' '}
+        dans OpenStreetMap, soit {longueur(metres)}. Renseignez-vous avant de partir&nbsp;: la
+        situation a pu changer.
+      </Avis>
+      {inconnue}
+    </>
   )
 }
 

@@ -110,6 +110,7 @@ describe('lireLesVillages', () => {
     const loin = Array.from({ length: MAX_SERVICES }, () => point(4.01, 46, { amenity: 'bar' }))
     expect(lire(...loin)).toEqual({ villages: [], coupes: ['repas'] })
     expect(lire(...loin.slice(1)).coupes).toEqual([])
+    expect(lireLesVillages({ elements: [], remark: 'timed out' }, TRACE).interrompu).toBe(true)
   })
 
   it('lit une surface par son centre, et se tait sur une réponse illisible', () => {
@@ -196,7 +197,7 @@ describe('phraseDeRavitaillement', () => {
     [['A'], false, false, 'Ravitaillement : A'],
     [['A', 'B', 'C', 'D'], false, false, 'Ravitaillement : A, B, C et 1 autre'],
     [['A', 'B', 'C', 'D', 'E'], true, true, 'Ravitaillement : A, B, C et 2 autres'],
-    [[], true, false, 'Ravitaillement hors d’un village'],
+    [[], true, false, 'Ravitaillement hors d’un village connu'],
     [[], false, false, 'Aucun ravitaillement connu'],
     [[], false, true, 'Ravitaillement : relevé incomplet'],
   ])('%j, hors village %s, liste coupée %s', (villages, horsVillage, coupee, attendu) => {

@@ -105,6 +105,8 @@ export interface Villages {
   villages: Village[]
   /** Les genres dont la liste a atteint son plafond : il en manque. */
   coupes: GenreDeService[]
+  /** Overpass s'est arrêté en route : ce qui est là est vrai, pas complet. */
+  interrompu?: true
 }
 
 /** Un relevé gardé sur l'appareil pour le jour sans réseau (#1135). */
@@ -308,6 +310,7 @@ export function lireLesVillages(
         a.metresLeLongDuTrace - b.metresLeLongDuTrace,
     ),
     coupes: GENRES_DE_SERVICE.filter((genre) => (recus.get(genre) ?? 0) >= MAX_SERVICES),
+    ...((reponse as { remark?: unknown }).remark !== undefined && { interrompu: true as const }),
   }
 }
 
@@ -381,8 +384,8 @@ export function phraseDeRavitaillement(
     const autres = reste > 0 ? ` et ${String(reste)} ${reste > 1 ? 'autres' : 'autre'}` : ''
     return `Ravitaillement : ${villages.slice(0, VILLAGES_NOMMES).join(', ')}${autres}`
   }
-  if (horsVillage) return 'Ravitaillement hors d’un village'
-  // Une liste au plafond ne permet pas de conclure à l'absence.
+  if (horsVillage) return 'Ravitaillement hors d’un village connu'
+  // Une liste coupée ne permet pas de conclure à l'absence.
   return listeCoupee ? 'Ravitaillement : relevé incomplet' : 'Aucun ravitaillement connu'
 }
 
