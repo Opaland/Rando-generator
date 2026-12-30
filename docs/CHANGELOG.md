@@ -24,9 +24,9 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.12.0
+## Depuis la 1.13.0
 
-## 1.12.0 — 30/12
+## 1.13.0 — 30/12
 
 ### Applicatif
 
@@ -41,6 +41,26 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Sortie : le signal perdu se dit aussi sur la carte, plus seulement sous « Sorties » (#954).
 - Itinéraire tracé : si l’appareil refuse de l’enregistrer, le tracé reste et on le dit (#1151).
 - Import : l’avancement s’affiche pendant l’ouverture de nombreux fichiers `.gz`, et ne compte plus les activités écartées (#985, #963).
+
+## 1.12.0 — 30/12
+
+### Moteur
+
+#### Bugs corrigés
+
+- Au village : le kilomètre annoncé est celui des étapes, sans les trous du tracé (#1135).
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Emporter : les commerces et services des villages viennent avec la randonnée, et se lisent sans réseau avec leur date (#1135).
+- Étapes : chacune dit dans quels villages se ravitailler, une fois les commerces cherchés ou emportés (#1135).
+
+#### Bugs corrigés
+
+- Itinéraire tracé : une fois enregistré, sa fiche et ses fichiers GPX disent encore qu’il passe par un tronçon marqué fermé, et avouent ne pas savoir hors de sa zone (#1128).
+- Export GPX : celui d’un itinéraire balisé et celui de ses étapes portent aussi l’avertissement (#1128).
 
 ## 1.11.1 — 30/12
 

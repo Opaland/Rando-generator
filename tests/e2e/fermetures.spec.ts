@@ -13,11 +13,12 @@ import {
   ouvrirOnglet,
   pilatFerme,
   waitForMapReady,
+  type OverpassMock,
 } from './helpers.ts'
 import bouclesFixture from '../fixtures/boucles/metropole.json' with { type: 'json' }
 
 /** Les fermetures qu'OpenStreetMap déclare : fiche, carte, propositions (#1102 à #1104). */
-async function charger(page: Page, fixture?: unknown, zone = 'pilat'): Promise<void> {
+async function charger(page: Page, fixture?: unknown, zone = 'pilat'): Promise<OverpassMock> {
   const overpass = await mockExternalNetwork(page)
   await mockTilesOk(page)
   await mockElevation(page)
@@ -32,6 +33,7 @@ async function charger(page: Page, fixture?: unknown, zone = 'pilat'): Promise<v
   await page.getByTestId(`zone-${zone}`).click()
   await expect(page.getByTestId('zone-meta')).toContainText('itinéraires', { timeout: 15_000 })
   await afficherTousLesReseaux(page)
+  return overpass
 }
 
 async function ouvrirLaFiche(page: Page, nom: RegExp): Promise<void> {
@@ -180,6 +182,73 @@ for (const { largeur, gros, centre } of [
     await expect(avis).toHaveCount(0)
   })
 }
+
+test('un itinéraire tracé puis enregistré prévient encore, et avoue hors de sa zone (#1128)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 844 })
+  const overpass = await charger(page, pilatFerme())
+  test.skip(!(await hasMap(page)), 'WebGL indisponible dans ce navigateur headless')
+  await page.getByTestId('custom-draw').click()
+  await waitForMapReady(page)
+  await page.evaluate(() => {
+    ;(
+      window as unknown as {
+        __sentiersMap: { jumpTo: (o: { center: number[]; zoom: number }) => void }
+      }
+    ).__sentiersMap.jumpTo({ center: [4.525, 45.375], zoom: 12 })
+  })
+  await clickOnMap(page, 4.52, 45.4)
+  await clickOnMap(page, 4.53, 45.41)
+  await expect(page.getByTestId('route-drawer-ferme')).toBeVisible()
+  await page.getByTestId('route-drawer-save').click()
+
+  const fiche = page.getByTestId('itinerary-detail')
+  const ouvrir = async () => {
+    await expect
+      .poll(async () => {
+        if (await fiche.isVisible()) return true
+        const lien = page.getByTestId('itinerary-card-detail-link')
+        if (await lien.isVisible()) await lien.click()
+        else await page.getByTestId('custom-list').getByRole('button').first().click()
+        return false
+      })
+      .toBe(true)
+  }
+  const exporter = async () => {
+    const telechargement = page.waitForEvent('download')
+    await page.getByTestId('itinerary-detail-export').click()
+    return readFile(await (await telechargement).path(), 'utf-8')
+  }
+  await ouvrir()
+  const avis = page.getByTestId('detail-fermeture')
+  await avis.scrollIntoViewIfNeeded()
+  await expect.poll(() => estAlEcran(page, 'detail-fermeture')).toBe(true)
+  await expect(avis).toContainText('1 tronçon marqué fermé dans OpenStreetMap')
+  await expect(page.getByTestId('detail-fermetures-manquantes')).toHaveCount(1)
+  expect(await exporter()).toMatch(/<desc>[^<]*1 tronçon marqué fermé/)
+
+  // Une autre zone, qui n'a pas ces chemins : on ne sait plus, et on le dit.
+  await page.getByTestId('itinerary-detail-close').click()
+  overpass.setFixture({
+    elements: [
+      {
+        type: 'relation',
+        id: 5001,
+        tags: { type: 'route', route: 'hiking', network: 'lwn', name: 'Ailleurs' },
+        members: [
+          { type: 'way', ref: 5002, role: '', geometry: [{ lat: 45.7, lon: 4.1 }, { lat: 45.71, lon: 4.1 }] },
+        ],
+      },
+    ],
+  })
+  await page.getByTestId('zone-loire').click()
+  await expect(page.getByTestId('zone-meta')).toContainText('1 itinéraire', { timeout: 15_000 })
+  await ouvrir()
+  await expect(avis).toHaveCount(0)
+  const inconnue = page.getByTestId('detail-fermeture-inconnue')
+  await inconnue.scrollIntoViewIfNeeded()
+  await expect.poll(() => estAlEcran(page, 'detail-fermeture-inconnue')).toBe(true)
+  expect(await exporter()).toContain('Fermetures non vérifiées')
+})
 
 test('sans tronçon fermé, rien ne dit que la voie est libre', async ({ page }) => {
   await charger(page)

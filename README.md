@@ -21,7 +21,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   d'extrait récent, la référence cherchée, un rayon autour d'un
   lieu (12 km, puis 25 km si rien n'y est trouvé), et la forme de
   l'itinéraire dont on ouvre la fiche (pour les points d'intérêt à
-  proximité et, à la demande, les commerces et services des villages) ; la Géoplateforme IGN les tuiles regardées, celles du corridor
+  proximité et, quand on les cherche ou qu'on emporte l'itinéraire, les
+  commerces et services des villages) ; la Géoplateforme IGN les tuiles regardées, celles du corridor
   d'un itinéraire emporté, celle du départ d'un itinéraire dont on ouvre la
   fiche (pour savoir si le plan le couvre) et jusqu'à cent points de
   l'itinéraire dont on ouvre le profil ; l'API Adresse le nom de
@@ -397,7 +398,7 @@ par le CLI Playwright.
    **« Au village »** — à la demande, village par village, le ravitaillement,
    où dormir, où manger, la mairie et le dépannage à moins d'un kilomètre du
    tracé, avec l'horaire annoncé, le téléphone et la date du relevé, jamais
-   « ouvert maintenant » —, et
+   « ouvert maintenant » ; chaque étape dit alors où elle ravitaille —, et
    **« Incliner la carte »** — une caméra inclinée sur le tracé, pas un
    relief calculé depuis un modèle numérique de terrain. L'altimétrie et les
    POI sont des bonus : indisponibles, la fiche reste utilisable.
@@ -416,8 +417,8 @@ par le CLI Playwright.
     et des noms d'itinéraires publics, rien d'autre.
 
     D'abord, une randonnée s'**emporte** : c'est le premier bouton de sa
-    fiche. Il garde sur l'appareil le fond de carte et le relief le long du
-    tracé, pour le jour où il n'y aura pas de réseau.
+    fiche. Il garde sur l'appareil le fond de carte, le relief, les points
+    d'intérêt et les commerces des villages le long du tracé, pour le jour où il n'y aura pas de réseau.
 
     Une fiche permet aussi de **suivre l'itinéraire comme objectif**.
     Pour chacun, choisissez une distance à marcher, en aller-retour ou en
@@ -486,7 +487,10 @@ donnant le motif, la longueur et la date, et « Prochaine sortie » comme les
 objectifs préviennent sur la ligne concernée, sans changer leur classement
 (#804). Le pourcentage ne bouge pas. Un tracé dessiné sur la carte et le GPX
 de « ce qu'il reste » préviennent aussi quand ils y passent, sans le
-contourner ; le fichier l'écrit dans sa description (#1121).
+contourner ; le fichier l'écrit dans sa description (#1121). Enregistré, ce
+tracé continue de prévenir, sur sa fiche et dans ses GPX, d'après la zone
+ouverte : une fermeture levée cesse d'être dite, et hors de sa zone la fiche
+avoue ne pas savoir (#1128).
 
 **L'absence d'avertissement ne veut pas dire que le passage est libre**, et
 la fiche l'écrit : beaucoup de fermetures ne sont jamais saisies. La date est
@@ -630,7 +634,9 @@ L'application s'installe et se relance **sans réseau** une fois visitée
   `POST`, que le Cache API ne sait pas ranger, donc ils sont écrits dans
   IndexedDB. Hors connexion la fiche les affiche en disant de quand ils
   datent — une tuile périmée reste juste, un point d'eau peut avoir été
-  supprimé ou tari.
+  supprimé ou tari. Les **commerces et services des villages** sont gardés de
+  la même façon, avec leur date, par « Emporter » ou par une recherche dans
+  « Au village ».
 
 Ne fonctionnent **pas** hors connexion, et ne sont pas présentés comme tels :
 charger une nouvelle zone (Overpass), et le relief ou les points d'intérêt

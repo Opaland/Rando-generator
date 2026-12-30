@@ -257,6 +257,8 @@ const PLAFONDS: Record<string, number> = {
   // Ouvert ou non, et à quelle section (#768).
   // 47 : le guide rouvert et l'ancre de `pourquoi.html` (#767).
   'aPropos.ts': 55,
+  // Le relevé des villages de la fiche ouverte (#1135) : 38 lignes.
+  'villages.ts': 50,
   // 41 lignes dont 28 de commentaire : c'est une règle de quatre lignes et
   // le récit de ses trois copies fausses (#437). Le plafond laisse la place
   // d'une deuxième garde du même genre, pas d'une tranche.

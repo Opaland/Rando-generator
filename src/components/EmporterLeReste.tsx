@@ -1,9 +1,11 @@
-import { compteDeFermes } from '../core/fermeture.ts'
+import { useMemo } from 'react'
+import { avertissementDeFermeture, compteDeFermes } from '../core/fermeture.ts'
 import { attributionDe, gpxDuReste, gpxFilename } from '../core/gpxExport.ts'
 import { fermesDansLeReste, portionsRestantes } from '../core/objectifs.ts'
 import type { Itinerary, Sample } from '../core/types.ts'
 import { downloadTextFile } from '../lib/download.ts'
 import { displayName } from '../lib/format.ts'
+import { useAppStore } from '../store/appStore.ts'
 
 /**
  * « Emporter ce qu'il reste » (#801) : le GPX des portions non parcourues
@@ -22,9 +24,9 @@ export function EmporterLeReste({
 }) {
   const nom = displayName(itineraire)
   const id = itineraire.osmRelationId
-  const fermes = fermesDansLeReste(itineraire, samples).length
-  // Le fichier part sur une montre : il porte l'avertissement avec lui (#1121).
-  const passage = `passe par ${compteDeFermes(fermes)} dans OpenStreetMap`
+  const zone = useAppStore((s) => s.itineraries)
+  const etat = useMemo(() => fermesDansLeReste(itineraire, samples, zone), [itineraire, samples, zone])
+  const fermes = etat.fermes.length
   const bouton = (
     <button
       type="button"
@@ -39,10 +41,8 @@ export function EmporterLeReste({
             portions: portionsRestantes(itineraire, samples),
             attribution: attributionDe(itineraire),
             createdAt: new Date().toISOString(),
-            avertissement:
-              fermes > 0
-                ? `Ce tracé ${passage}. Renseignez-vous avant de partir : la situation a pu changer.`
-                : undefined,
+            // Il part sur une montre : il porte l'avertissement avec lui (#1121).
+            avertissement: avertissementDeFermeture(etat),
           }),
         )
       }}
@@ -54,7 +54,9 @@ export function EmporterLeReste({
   return (
     <>
       <p id={`reste-ferme-${id}`} data-testid={`objectif-reste-ferme-${id}`}>
-        <strong>Ce qu’il reste {passage}.</strong> Le fichier le dit aussi.
+        <strong>
+          Ce qu’il reste passe par {compteDeFermes(fermes)} dans OpenStreetMap.
+        </strong> Le fichier le dit aussi.
       </p>
       {bouton}
     </>
