@@ -980,6 +980,56 @@ describe('jeuPdiprPour', () => {
     expect(reseau.features).toHaveLength(4)
   })
 
+  /* La Drôme, le 30/12 : les chemins inscrits au PDIPR, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone drome avec son crédit', () => {
+    const jeu = jeuPdiprPour('drome')
+    expect(jeu?.fichier).toBe('data/pdipr-drome.json')
+    expect(jeu?.credit.qui).toBe('Département de la Drôme - 10/12/2026')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de drome les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('drome')
+    expect(jeu).not.toBeNull()
+    const extremes = [[4.6964, 44.4233], [5.6816, 44.2692], [5.6412, 44.1627], [5.0154, 45.3081]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [5.1, 44.7]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  /* Le Calvados, le 30/12 : les chemins inscrits au PDIPR, Licence Ouverte 2.0. */
+  it('désigne le jeu de la zone calvados avec son crédit', () => {
+    const jeu = jeuPdiprPour('calvados')
+    expect(jeu?.fichier).toBe('data/pdipr-calvados.json')
+    expect(jeu?.credit.qui).toBe('Département du Calvados - 30/12/2026')
+    expect(jeu?.credit.licence).toBe('Licence Ouverte 2.0')
+  })
+
+  it('garde dans l’emprise de calvados les quatre points extrêmes du jeu', () => {
+    const jeu = jeuPdiprPour('calvados')
+    expect(jeu).not.toBeNull()
+    const extremes = [[-1.1419, 48.8247], [0.4458, 49.015], [-0.8316, 48.7571], [0.222, 49.4234]]
+    const reseau = parseReseauPdipr(
+      { features: extremes.map((p) => ligne([p as [number, number], [-0.3, 49.1]])) },
+      jeu!.emprise,
+    )
+    expect(reseau.features).toHaveLength(4)
+  })
+
+  it.each([
+    ['a supprimer DE LA FONTAINE AUX GUILLOTS', false],
+    ['DIT DU PLAT DOUET A LA FONTAINE DE CRESSEVEUILLE (a désincrire)', false],
+    ['DIT DE LA HAIE DE BAYEUX (IMPRATICABLE)', false],
+    ['LA COUTURE (n\'existe pas au cadastre)', true],
+    ['CHEMIN DES SENTES a revoir c\'est une parcelle', true],
+    ['DIT DU MOULIN', true],
+    [null, true],
+  ])('Calvados : « %s » est embarqué : %s', (texte, garde) => {
+    expect(jeuPdiprPour('calvados')?.retenir?.({ pdipr_tex: texte })).toBe(garde)
+  })
+
   it('ne désigne rien pour une zone qu’aucun PDIPR ne couvre', () => {
     expect(jeuPdiprPour('loire')).toBeNull()
     expect(jeuPdiprPour(null)).toBeNull()
