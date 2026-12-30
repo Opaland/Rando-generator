@@ -2,7 +2,7 @@ import { formatKm } from '../lib/format.ts'
 import { emprise } from './emprise.ts'
 import { distanceMeters } from './geo.ts'
 import { chainWays } from './chainage.ts'
-import { interruptionsDuTrace, itineraryCoords, type Interruption } from './mapdata.ts'
+import { interruptionsDuTrace, itineraryCoords, metresDeChemin, type Interruption } from './mapdata.ts'
 import { metresDe, partFaite } from './sampling.ts'
 import { estUnCouchage } from './couchage.ts'
 import type { GpxWaypoint } from './gpxExport.ts'
@@ -337,13 +337,6 @@ export function couchagesLeLongDuTrace(
   interruptions: Interruption[] = [],
 ): CouchageSitue[] {
   const cumul = distancesCumuleesDuTrace(trace)
-  // Un saut entre deux morceaux n'est pas du chemin, et les étapes ne le
-  // comptent pas : dans la même unité, ou le refuge glisse d'autant (#838).
-  const horsChemin = (metres: number) =>
-    interruptions.reduce(
-      (t, i) => t + Math.max(0, Math.min(metres, i.finMetres) - i.debutMetres),
-      0,
-    )
   const couchages: CouchageSitue[] = []
   for (const poi of pois) {
     if (!estUnCouchage(poi.kind)) continue
@@ -359,7 +352,7 @@ export function couchagesLeLongDuTrace(
     const surLAxe = cumul[meilleurIndex] ?? 0
     couchages.push({
       nom: poi.name ?? COUCHAGE_SANS_NOM,
-      metresLeLongDuTrace: surLAxe - horsChemin(surLAxe),
+      metresLeLongDuTrace: metresDeChemin(surLAxe, interruptions),
       detourMetres: meilleureDistance * 2,
     })
   }

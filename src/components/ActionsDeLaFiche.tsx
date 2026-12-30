@@ -1,4 +1,3 @@
-import { itineraryCoords } from '../core/mapdata.ts'
 import type { Itinerary } from '../core/types.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { BoutonEmporter } from './BoutonEmporter.tsx'
@@ -43,8 +42,7 @@ export function ActionsDeLaFiche({
       {!reseau && (
         <BoutonEmporter
           key={itineraryId}
-          coords={itineraryCoords(itin)}
-          itineraryId={itineraryId}
+          itin={itin}
         />
       )}
       <div className={styles.suivre}>

@@ -1,8 +1,10 @@
+import { avertissementDeFermeture, etatDesFermetures } from '../core/fermeture.ts'
 import { attributionDe, buildGpxDocument, gpxFilename } from '../core/gpxExport.ts'
 import { itineraryCoords } from '../core/mapdata.ts'
 import type { Itinerary } from '../core/types.ts'
 import { downloadTextFile } from '../lib/download.ts'
 import { displayName } from '../lib/format.ts'
+import { useAppStore } from '../store/appStore.ts'
 
 /**
  * « Exporter en GPX » : le tracé d'un itinéraire, crédité à sa source.
@@ -23,6 +25,9 @@ export function BoutonExporterGpx({ itin }: { itin: Itinerary }) {
             coords: itineraryCoords(itin),
             attribution: attributionDe(itin),
             createdAt: new Date().toISOString(),
+            avertissement: avertissementDeFermeture(
+              etatDesFermetures(itin, useAppStore.getState().itineraries),
+            ),
           }),
         )
       }}
