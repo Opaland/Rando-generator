@@ -211,6 +211,8 @@ export function rendreLeFocusA(...cibles: (() => HTMLElement | null)[]): void {
     arreter()
   }, ATTENTE_MAX_MS)
   function arreter() {
+    // Une garde finie reste « la précédente » du geste suivant.
+    if (fini) return
     fini = true
     observateur.disconnect()
     clearTimeout(delai)

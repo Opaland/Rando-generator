@@ -48,6 +48,23 @@ afterEach(async () => {
 const parId = (id: string) => () => document.getElementById(id)
 
 describe('rendreLeFocusA', () => {
+  it('un nouveau geste arrête la garde du précédent, qui ne reprend plus le focus', async () => {
+    document.body.insertAdjacentHTML('beforeend', '<button id="pause">p</button><button id="poignee">h</button>')
+    rendreLeFocusA(parId('pause'), parId('poignee'))
+    await vi.waitFor(() => {
+      expect(document.activeElement?.id).toBe('pause')
+    })
+    // « Pause » activé : son propre geste vise « Reprendre », pas la poignée.
+    rendreLeFocusA(parId('reprendre'))
+    document.getElementById('pause')?.remove()
+    await new Promise((r) => setTimeout(r, 20))
+    expect(document.activeElement).toBe(document.body)
+    document.body.insertAdjacentHTML('beforeend', '<button id="reprendre">r</button>')
+    await vi.waitFor(() => {
+      expect(document.activeElement?.id).toBe('reprendre')
+    })
+  })
+
   it('focalise une cible déjà présente', async () => {
     document.body.insertAdjacentHTML('beforeend', '<button id="cible">c</button>')
     rendreLeFocusA(parId('cible'))
