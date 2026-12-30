@@ -37,10 +37,9 @@ sur les extraits de Savoie, Haut-Rhin, Loire et Rhône : résultats identiques.
 
 ## Ce qui n'a pas bougé
 
-- **Cocher ou décocher un réseau bloque toujours 1,8 s** : les tracés changent
-  vraiment, donc repartent. MapLibre les recopie objet par objet. Lui donner un
-  texte par une adresse `blob:` l'éviterait, mais il faudrait l'ouvrir dans la
-  politique de sécurité (`connect-src`).
+- **Cocher ou décocher un réseau bloque toujours 1,8 s** : tous les tracés
+  repartent, et MapLibre les recopie objet par objet. Réglé depuis, sans
+  toucher à la politique de sécurité : `MESURE_RESEAU_LENT_30_12.md`.
 - **La fluidité du déplacement de la carte** n'est pas mesurable ici : 11 à
   13 images par seconde avant comme après, avec un rendu logiciel, sans carte
   graphique. Il faut un vrai téléphone.

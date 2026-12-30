@@ -24,9 +24,9 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.10.1
+## Depuis la 1.11.2
 
-## 1.10.1 — 30/12
+## 1.11.2 — 30/12
 
 ### Applicatif
 
@@ -36,6 +36,25 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Mise à jour : hors ligne, demander quelque chose à Claude n’annonce plus une version qui n’existe pas, et le message parle du réseau (#1153).
 - Mise à jour : une vérification qui échoue hors ligne recommence dès que le réseau revient (#1154).
 - Trouver une sortie : « pas encore faite » écarte ce que vous avez bouclé ou coché à la main, au lieu de le proposer en premier (#1155).
+
+## 1.11.1 — 30/12
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Première visite : sur un réseau lent, la carte et la zone arrivent bien plus tôt, l’installation hors ligne passe après elles (#1111).
+- Zone : l’attente d’une grosse zone dit quelle part est déjà reçue (#1111).
+- Carte : cocher un réseau ne fige plus une grosse zone deux secondes, sauf s’il en est presque tout (#1111).
+- Emporter : si le mode hors ligne s’installe encore, le bouton le dit et propose de réessayer (#1111).
+
+## 1.11.0 — 30/12
+
+### Moteur
+
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : Saône-et-Loire, avec ses 197 circuits « Balades vertes », et sa zone (#87).
 
 ## 1.10.0 — 30/12
 

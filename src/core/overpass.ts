@@ -172,10 +172,12 @@ const PACA_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
 
 /**
  * Bourgogne-Franche-Comté, département par département — le Doubs (12/12),
- * venu pour les sentiers inscrits à son PDIPR, publiés en ODbL.
+ * venu pour les sentiers inscrits à son PDIPR, publiés en ODbL, et la
+ * Saône-et-Loire (30/12), pour ses circuits « Balades vertes ».
  */
 const BOURGOGNE_FRANCHE_COMTE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
   { id: 'doubs', label: 'Doubs', name: 'Doubs' },
+  { id: 'saone-et-loire', label: 'Saône-et-Loire', name: 'Saône-et-Loire' },
 ]
 
 /**

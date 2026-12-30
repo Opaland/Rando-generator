@@ -72,7 +72,7 @@ function precacheServiceWorker(): Plugin {
         // elle ici, le lien de l'en-tête retomberait sur l'application hors
         // connexion (le secours de navigation, cf. public/sw.js).
         './pourquoi.html',
-        './og-image.png',
+        // Pas `og-image.png` : elle n'est lue que par les réseaux sociaux.
         './manifest.webmanifest',
         './version.json',
         './icon.svg',

@@ -78,3 +78,41 @@ test('un fichier introuvable hors ligne n’annonce pas de nouvelle version', as
   await echouer()
   await expect(page.getByTestId('update-banner')).toBeVisible()
 })
+
+test.describe('l’installation hors ligne passe après l’essentiel (#1111)', () => {
+  test('ni avant la carte, ni pendant qu’une zone arrive', async ({ browser }) => {
+    // Une page neuve : le `beforeEach` attend que celle du fichier soit installée.
+    const contexte = await browser.newContext({ serviceWorkers: 'allow' })
+    const page = await contexte.newPage()
+    await mockExternalNetwork(page)
+    let carte = () => {}
+    let zone = () => {}
+    const carteLibre = new Promise<void>((r) => (carte = r))
+    const zoneLibre = new Promise<void>((r) => (zone = r))
+    await page.route('**/assets/MapView-*.js', async (route) => {
+      await carteLibre
+      await route.continue()
+    })
+    await page.route('**/data/zones/pilat.json', async (route) => {
+      await zoneLibre
+      await route.fulfill({ status: 404 })
+    })
+    const installations = () =>
+      page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)
+
+    await page.goto('/', { waitUntil: 'load' })
+    await page.getByTestId('zone-pilat').click()
+    await expect(page.getByTestId('zone-loading')).toBeVisible()
+    await page.waitForTimeout(500)
+    expect(await installations()).toBe(0)
+
+    carte()
+    await expect(page.locator('.maplibregl-map')).toBeAttached()
+    await page.waitForTimeout(500)
+    expect(await installations()).toBe(0)
+
+    zone()
+    await expect.poll(installations, { timeout: 15_000 }).toBe(1)
+    await contexte.close()
+  })
+})
