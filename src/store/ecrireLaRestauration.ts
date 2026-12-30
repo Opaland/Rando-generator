@@ -92,11 +92,13 @@ export function resumeDeRestauration(
   persos: Parameters<typeof resumeFusion>[1],
   /** Ce qui n'était qu'en mémoire, faute de place, et que la base a reçu. */
   rattrapes = 0,
+  objectifsAjoutes = 0,
 ): string {
   const fusion = resumeFusion(
     { ...traces, ajoutees: ecrit.traces.length },
     { ...persos, ajoutes: ecrit.persos.length },
     ecrit.declarations.length,
+    objectifsAjoutes,
   )
   const resume = rattrapes > 0 ? `${fusion} ${phraseDuRattrapage(rattrapes)}` : fusion
   return ecrit.interrompue

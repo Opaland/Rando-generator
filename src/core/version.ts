@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.12.0'
+export const VERSION = '1.13.0'
 
 export const NOUVEAUTES = [
-  'Emporter une randonnée garde aussi les commerces et services des villages.',
-  'Chaque étape d’un long itinéraire dit où se ravitailler.',
-  'Un itinéraire que vous avez tracé prévient encore s’il passe par un chemin fermé.',
+  'Vos objectifs sont dans la sauvegarde, et reviennent avec elle.',
+  'Signal GPS perdu pendant une sortie : la carte le dit aussi.',
+  'Export Strava : une randonnée étiquetée « vélo » par erreur se reprend.',
 ] as const

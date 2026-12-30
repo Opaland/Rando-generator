@@ -151,11 +151,14 @@ describe('à l’import, un fichier d’un autre sport attend un avis', () => {
 })
 
 describe('ce qu’on en dit', () => {
-  const doublon = { ressembleA: 'a.gpx' }
-  const velo = { ressembleA: null, autreSport: 'Vélo' }
+  const doublon = { filename: 'b.gpx', ressembleA: 'a.gpx' }
+  const velo = { filename: 'v.gpx', ressembleA: null, autreSport: 'Vélo' }
 
   it('nomme la raison de chaque fichier', () => {
     expect(raisonDeLaMise(doublon)).toBe('ressemble à « a.gpx »')
+    expect(raisonDeLaMise({ filename: 'a.gpx', ressembleA: 'a.gpx' })).toBe(
+      'ressemble à une sortie du même nom',
+    )
     expect(raisonDeLaMise(velo)).toBe('sport déclaré : Vélo')
   })
 

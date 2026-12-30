@@ -220,6 +220,8 @@ describe('sportAutreQuAPied', () => {
     'Cyclisme',
     'Nage en eau libre',
     'Kitesurfing',
+    'Planche à roulettes',
+    'Ski à roulettes',
     // « é » décomposé : une lettre et son accent à part.
     'Ve\u0301lo',
   ])('reconnaît « %s » comme un autre sport', (type) => {
@@ -288,7 +290,7 @@ describe('ecarterLesAutresSports', () => {
       ['activities/1.gpx', 'activities/2.gpx', 'Activities/3.GPX', 'activities/4.gpx', 'activities/9.gpx'],
       sports,
     )
-    expect(tri.gardes).toEqual([true, false, false, false, true])
+    expect(tri.autresSports).toEqual([null, 'Ride', 'Ride', 'Swim', null])
     expect([...tri.ecartes]).toEqual([
       ['Ride', 2],
       ['Swim', 1],
@@ -297,7 +299,7 @@ describe('ecarterLesAutresSports', () => {
 
   it('retrouve une entrée sous le dossier racine d’un export rezippé', () => {
     const tri = ecarterLesAutresSports(['export_1/activities/2.gpx'], sports, 'export_1/')
-    expect(tri.gardes).toEqual([false])
+    expect(tri.autresSports).toEqual(['Ride'])
   })
 })
 

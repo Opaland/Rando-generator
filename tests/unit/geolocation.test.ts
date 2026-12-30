@@ -7,27 +7,11 @@ import {
   carteApresErreur,
   erreurSansRetour,
   formatAccuracy,
-  geolocationErrorMessage,
   isAccuracyPoor,
   messagePendantLaSortie,
+  positionAncienne,
   sansSignalPerdu,
 } from '../../src/core/geolocation.ts'
-
-describe('geolocationErrorMessage', () => {
-  it('explique quoi faire pour chaque cause d’échec', () => {
-    expect(geolocationErrorMessage(GEO_PERMISSION_DENIED)).toMatch(/autorisez/i)
-    expect(geolocationErrorMessage(GEO_POSITION_UNAVAILABLE)).toMatch(
-      /signal|GPS/i,
-    )
-    expect(geolocationErrorMessage(GEO_TIMEOUT)).toMatch(/temps|réessayez/i)
-  })
-
-  it('reste en français et sans code technique pour un code inconnu', () => {
-    const message = geolocationErrorMessage(42)
-    expect(message).toMatch(/échoué/i)
-    expect(message).not.toMatch(/42|error|code/i)
-  })
-})
 
 describe('formatAccuracy', () => {
   it('arrondit sans donner de fausse précision', () => {
@@ -73,23 +57,38 @@ describe('une erreur qui passe, une erreur sans retour', () => {
     for (const code of [GEO_POSITION_UNAVAILABLE, GEO_TIMEOUT]) {
       expect(messagePendantLaSortie(code)).toMatch(/L’enregistrement continue/)
     }
-    expect(messagePendantLaSortie(GEO_PERMISSION_DENIED)).toBe(
-      geolocationErrorMessage(GEO_PERMISSION_DENIED),
+    expect(messagePendantLaSortie(GEO_PERMISSION_DENIED)).toMatch(
+      /refusée.*Autorisez/,
     )
   })
 
   it('la carte reste en suivi après une erreur qui passe, et dit laquelle', () => {
-    expect(carteApresErreur(GEO_TIMEOUT)).toEqual({
-      geoError: geolocationErrorMessage(GEO_TIMEOUT),
-    })
+    // Un code inconnu n'éteint rien non plus, et ne s'affiche pas.
+    for (const code of [GEO_TIMEOUT, GEO_POSITION_UNAVAILABLE, 42]) {
+      expect(carteApresErreur(code)).toEqual({
+        geoError: expect.stringMatching(/^Position introuvable.*La recherche continue/) as string,
+      })
+      expect(carteApresErreur(code).geoError).not.toMatch(/Réessayez|42/)
+    }
   })
 
   it('la carte s’éteint et oublie la position après un refus', () => {
     expect(carteApresErreur(GEO_PERMISSION_DENIED)).toEqual({
       geoWatching: false,
       userPosition: null,
-      geoError: geolocationErrorMessage(GEO_PERMISSION_DENIED),
+      geoError: expect.stringMatching(/refusée.*Autorisez/) as string,
     })
+  })
+})
+
+describe('positionAncienne', () => {
+  it.each([
+    [true, 'introuvable', true],
+    [true, null, false],
+    // Suivi éteint par un refus : il n'y a plus de position à dater.
+    [false, 'refusée', false],
+  ])('suivi %s, erreur %s : %s', (geoWatching, geoError, attendu) => {
+    expect(positionAncienne({ geoWatching, geoError })).toBe(attendu)
   })
 })
 

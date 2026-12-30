@@ -78,6 +78,7 @@ function etatInitial(): LectureSauvegarde {
     tracks: [],
     customItineraries: [],
     parcoursDeclares: [],
+    objectifs: [],
     toleranceMeters: 25,
     completionPct: 80,
   }
@@ -151,6 +152,10 @@ function banc(
       ),
     rattraper: () => Promise.resolve(0),
     identifiantsPerso: () => Promise.resolve(new AllocateurPerso()),
+    ajouterObjectifs: (ids) => {
+      courant = { ...courant, objectifs: [...courant.objectifs, ...ids] }
+      return Promise.resolve()
+    },
     recalculer: () => {
       journal.push('recalculer')
       return Promise.resolve()
@@ -194,7 +199,30 @@ beforeEach(() => {
   vi.restoreAllMocks()
 })
 
+describe('des objectifs que l’appareil refuse', () => {
+  it('n’emportent pas le compte rendu du reste, et l’arrêt se dit', async () => {
+    const b = banc(etatInitial(), baseFactice().base)
+    b.deps.ajouterObjectifs = () => Promise.reject(new Error('quota'))
+    const texte = serialiserBackup(
+      buildBackup({ tracks: [TRACE_A], customItineraries: [], settings: {}, objectifs: [7], exportedAt: '' }),
+    )
+    await trancheSauvegarde(b.deps).importerSauvegarde(new File([texte], 's.json'))
+    const message = b.etat().backupMessage ?? ''
+    expect(estInterrompue(message)).toBe(true)
+    expect(message).toContain('1 sortie ajoutée')
+  })
+})
+
 describe('exporterSauvegarde', () => {
+  // #1150 : la seule copie qui vous appartienne les oubliait.
+  it('emporte les objectifs', async () => {
+    const b = banc({ ...etatInitial(), objectifs: [7, -1] })
+    await trancheSauvegarde(b.deps).exporterSauvegarde()
+    const [remis] = b.telechargements
+    const relue = await lireArchiveBackup(await new Response(remis?.contenu).arrayBuffer())
+    expect(relue.objectifs).toEqual([7, -1])
+  })
+
   it('remet un fichier daté de l’instant de l’export', async () => {
     // Le nom du fichier vient de `maintenant()`, injecté pour cette raison :
     // un nom qui change à chaque seconde ne s'asserte pas.

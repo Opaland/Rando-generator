@@ -102,6 +102,11 @@
   padding-left: var(--pas-4);
 }
 
+/* Rien à dire : la zone annoncée reste, sans prendre l'écart de la grille. */
+.retoursVides {
+  position: absolute;
+}
+
 .retours {
   display: grid;
   gap: var(--pas-2);

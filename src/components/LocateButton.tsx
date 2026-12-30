@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useAppStore } from '../store/appStore.ts'
-import { formatAccuracy, isAccuracyPoor } from '../core/geolocation.ts'
+import { formatAccuracy, isAccuracyPoor, positionAncienne } from '../core/geolocation.ts'
 import { AvisDuMessage } from './AvisDuMessage.tsx'
 import styles from './LocateButton.module.css'
 
@@ -18,6 +18,7 @@ export function LocateButton({ avant = null }: { avant?: ReactNode } = {}) {
   const geoWatching = useAppStore((s) => s.geoWatching)
   const userPosition = useAppStore((s) => s.userPosition)
   const geoError = useAppStore((s) => s.geoError)
+  const ancienne = positionAncienne({ geoWatching, geoError })
   const toggleGeolocation = useAppStore((s) => s.toggleGeolocation)
 
   return (
@@ -36,10 +37,13 @@ export function LocateButton({ avant = null }: { avant?: ReactNode } = {}) {
       {geoWatching && userPosition && (
         <p
           className={
-            isAccuracyPoor(userPosition.accuracy) ? styles.poor : styles.accuracy
+            ancienne || isAccuracyPoor(userPosition.accuracy)
+              ? styles.poor
+              : styles.accuracy
           }
           data-testid="geo-accuracy"
         >
+          {ancienne && 'Dernière position connue, '}
           {formatAccuracy(userPosition.accuracy)}
           {isAccuracyPoor(userPosition.accuracy) && ' — position imprécise'}
         </p>
@@ -58,7 +62,7 @@ export function LocateButton({ avant = null }: { avant?: ReactNode } = {}) {
       >
         <span aria-hidden="true">◎</span>
         <span className={styles.label}>
-          {geoWatching ? 'Suivi actif' : 'Ma position'}
+          {ancienne ? 'Recherche…' : geoWatching ? 'Suivi actif' : 'Ma position'}
         </span>
       </button>
     </div>

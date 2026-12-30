@@ -164,6 +164,24 @@ describe('ce que la carte fait d’une position reçue', () => {
     expect(useAppStore.getState().focusTarget).toBeNull()
   })
 
+  // Une erreur qui passe : le navigateur cherche encore (#954).
+  it('garde le suivi et la position sur un signal perdu, et l’oublie au retour', () => {
+    poserUneGeolocalisation()
+    useAppStore.getState().toggleGeolocation()
+    surPosition?.(position(4.8, 45.75))
+
+    surErreur?.({ code: 2, message: 'perdu' } as GeolocationPositionError)
+    expect(useAppStore.getState()).toMatchObject({
+      geoWatching: true,
+      userPosition: { lon: 4.8, lat: 45.75 },
+      geoError: expect.stringContaining('La recherche continue') as string,
+    })
+    expect(suivisArretes).toEqual([])
+
+    surPosition?.(position(4.81, 45.76))
+    expect(useAppStore.getState().geoError).toBeNull()
+  })
+
   it('éteint le suivi et efface la position sur une erreur GPS', () => {
     poserUneGeolocalisation()
     useAppStore.getState().toggleGeolocation()
