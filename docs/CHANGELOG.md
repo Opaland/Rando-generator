@@ -24,7 +24,20 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.11.1
+## Depuis la 1.11.2
+
+## 1.11.2 — 30/12
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Carte : sur une tablette debout ou un téléphone couché, le zoom se touche fiche ou tracé ouvert ; la légende le couvrait (#1158).
+- Carte : sur ces mêmes écrans, « Démarrer une sortie » et « Ma position » ne débordent plus sur le panneau (#1158).
+- Clavier : au téléphone, le focus ne passe plus sur les commandes de la carte cachées par la feuille ouverte en grand (#1159).
+- Guide d’accueil : son texte défile au clavier (#1160).
+- Lecteur d’écran : la fiche d’un itinéraire est un titre de deuxième niveau, sans niveau sauté (#1160).
+- Texte agrandi : le guide ne déborde plus, la poignée de la feuille ne cache plus ce qu’on parcourt au clavier, et la fiche écrit le nom de l’itinéraire en entier (#1161).
 
 ## 1.11.1 — 30/12
 
