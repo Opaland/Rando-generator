@@ -38,7 +38,7 @@ libère beaucoup.
 | | Ce qu'il faut | Ce que ça débloque |
 |---|---|---|
 | **#150** | Un corpus GPS annoté avec la précision (`hdop`) de chaque point réel | Le second test `LIMITE` de #150 (filtrer le bruit de position ±60 m). Le seuil de vitesse, lui, est réglé sans corpus, emprunté au record du monde du 800 m plutôt qu'inventé (CLAUDE.md §2) |
-| **#171 / E2** | Cinq personnes, une séance | La navigation par onglets est en service par défaut depuis le 22/08 **sans** que la séance ait eu lieu. Le pari n'est pas encore validé |
+| **#171 / E2** | Cinq personnes, au printemps (`docs/PROTOCOLE_TEST.md`) | La navigation par onglets est en service par défaut depuis le 22/08 **sans** que la séance ait eu lieu. Le pari n'est pas encore validé |
 | **#173 / E3–E4** | Théo (9 ans) et Jeanine (76 ans) menant chacun une tâche sans aide | L'issue reste ouverte tant que la preuve humaine manque — le code, lui, est fini |
 | **#203** | Un arbitrage : doubler les réglages dans `localStorage` (synchrone) ou accepter la fenêtre | Un réglage changé puis rechargé dans la seconde est perdu. La fenêtre est étroite ; doubler crée deux sources de vérité |
 | **#2** | Un avis juridique sur la balise blanc/rouge | L'identité visuelle repose dessus |
