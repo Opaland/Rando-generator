@@ -21,7 +21,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   d'extrait récent, la référence cherchée, un rayon autour d'un
   lieu (12 km, puis 25 km si rien n'y est trouvé), et la forme de
   l'itinéraire dont on ouvre la fiche (pour les points d'intérêt à
-  proximité) ; la Géoplateforme IGN les tuiles regardées, celles du corridor
+  proximité et, à la demande, les commerces et services des villages) ; la Géoplateforme IGN les tuiles regardées, celles du corridor
   d'un itinéraire emporté, celle du départ d'un itinéraire dont on ouvre la
   fiche (pour savoir si le plan le couvre) et jusqu'à cent points de
   l'itinéraire dont on ouvre le profil ; l'API Adresse le nom de
@@ -376,7 +376,11 @@ par le CLI Playwright.
    min/max) — **survolez-le pour voir où l'on est** sur la carte, à la souris
    comme au clavier —, les **étapes** pour les itinéraires de plus de 30 km
    (découpage régulier calculé par l'application, ce ne sont pas les étapes
-   d'un topo-guide), les **points d'intérêt** à proximité (via Overpass), et
+   d'un topo-guide), les **points d'intérêt** à proximité (via Overpass),
+   **« Au village »** — à la demande, village par village, le ravitaillement,
+   où dormir, où manger, la mairie et le dépannage à moins d'un kilomètre du
+   tracé, avec l'horaire annoncé, le téléphone et la date du relevé, jamais
+   « ouvert maintenant » —, et
    **« Incliner la carte »** — une caméra inclinée sur le tracé, pas un
    relief calculé depuis un modèle numérique de terrain. L'altimétrie et les
    POI sont des bonus : indisponibles, la fiche reste utilisable.
@@ -632,7 +636,7 @@ affiche le pourcentage global —, à mi-hauteur, ou presque plein écran. À la
 toute première visite, le guide de premier lancement est affiché et la
 feuille reste repliée sous lui ; une fois le guide fermé, elle s'ouvre à
 mi-hauteur, quand il n'y a rien à voir sur la carte et tout à faire dans le
-panneau. Elle reste basse au retour, quand la zone vient du cache
+panneau. « À propos » le rouvre à tout moment. Elle reste basse au retour, quand la zone vient du cache
 (`positionInitiale`, `core/maquetteOnglets.ts`). Dans une fenêtre basse, comme
 celle d'un navigateur zoomé à 300 %, il n'y a pas de mi-hauteur : la feuille
 s'ouvre en grand et l'en-tête défile (`positionPeinte`).
