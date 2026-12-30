@@ -557,6 +557,9 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
         paint: {
           'circle-radius': 7,
           'circle-color': POSITION_COLOR,
+          // Creux de couleur quand la position date d'avant une perte de
+          // signal (#954) ; le texte à côté le dit aussi.
+          'circle-opacity': ['case', ['boolean', ['get', 'ancienne'], false], 0.35, 1],
           'circle-stroke-width': 3,
           'circle-stroke-color': BLANC_BALISAGE,
         },

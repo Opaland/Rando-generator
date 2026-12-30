@@ -8,6 +8,7 @@ import {
   tronconsParcourus,
 } from '../../core/mapdata.ts'
 import { traceProvisoire } from '../../core/sortieEnCours.ts'
+import { positionAncienne } from '../../core/geolocation.ts'
 import { useAppStore } from '../../store/appStore.ts'
 import { useReseauxVisibles } from '../../store/reseauxVisibles.ts'
 import { itinerairesVisibles } from '../../core/lisibilite.ts'
@@ -129,6 +130,7 @@ export function useMapSources(
   const enregistrement = useAppStore((s) => s.enregistrement)
   const pois = useAppStore((s) => s.pois)
   const userPosition = useAppStore((s) => s.userPosition)
+  const ancienne = useAppStore(positionAncienne)
   const elevationHover = useAppStore((s) => s.elevationHover)
   const drawPath = useAppStore((s) => s.drawPath)
   const parcoursDeclares = useAppStore((s) => s.parcoursDeclares)
@@ -317,14 +319,14 @@ export function useMapSources(
                   type: 'Point',
                   coordinates: [userPosition.lon, userPosition.lat],
                 },
-                properties: {},
+                properties: { ancienne },
               },
             ]
           : [],
       })
     }
     return appliquerQuandPret(map, SOURCES_POSITION, apply)
-  }, [mapRef, userPosition, ready, styleEpoch])
+  }, [mapRef, userPosition, ancienne, ready, styleEpoch])
 
   // Point survolé sur le profil altimétrique.
   useEffect(() => {

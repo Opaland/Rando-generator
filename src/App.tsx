@@ -27,6 +27,7 @@ import { ItineraryCard } from './components/ItineraryCard.tsx'
 import { ItineraryDetail } from './components/ItineraryDetail.tsx'
 import { ItineraryList } from './components/ItineraryList.tsx'
 import { LocateButton } from './components/LocateButton.tsx'
+import { SignalPerduSurLaCarte } from './components/SignalPerduSurLaCarte.tsx'
 import { DiscoveryFiltersPanel } from './components/DiscoveryFiltersPanel.tsx'
 import { Objectifs } from './components/Objectifs.tsx'
 import { OfflineBanner } from './components/OfflineBanner.tsx'
@@ -856,11 +857,13 @@ function App() {
             avant={
               onglets &&
               ongletActif !== 'sorties' &&
-              enregistrement.etat === 'repos' &&
               // Fiche ouverte au téléphone, la carte n'a plus qu'une bande :
               // ▶ y rencontrait le zoom (« − » recouvert, #584). On y lit un
               // itinéraire ; le départ rapide revient à la fermeture.
-              !(compact && detailOuvert !== null) && (
+              !(compact && detailOuvert !== null) &&
+              (enregistrement.etat !== 'repos' ? (
+                <SignalPerduSurLaCarte />
+              ) : (
                 <DemarrerRapide
                   nomme={!hasZoneData}
                   onDemarrer={() => {
@@ -869,7 +872,7 @@ function App() {
                     changerDOnglet('sorties')
                   }}
                 />
-              )
+              ))
             }
           />
         </main>

@@ -137,6 +137,15 @@
     right: var(--pas-2);
   }
 
+  /* La colonne part du haut : au-dessus du bouton, le message d'erreur le
+     poussait sous la feuille, et l'on ne pouvait plus arrêter le suivi
+     (#954, mesuré à 390 × 844). Le texte passe donc dessous. */
+  .error,
+  .accuracy,
+  .poor {
+    order: 1;
+  }
+
   .label {
     display: none;
   }
