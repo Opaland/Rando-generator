@@ -72,7 +72,10 @@ test('le total fait et restant suit les traces, pas les filtres', async ({ page 
     timeout: 15_000,
   })
 
-  const apres = await avancement.innerText()
+  // `textContent` et non `innerText` : une ligne hors de l'écran n'est pas
+  // rendue (#1127), et `innerText` y rend une chaîne vide.
+  const apres = (await avancement.textContent()) ?? ''
+  expect(apres).not.toBe('')
   await page.getByTestId('list-filter').fill('Pélussin')
   await expect(groupe(page).getByRole('button')).toHaveCount(1)
   await expect(groupe(page).locator('summary')).toContainText('1 sur 4 tronçons chargés')
