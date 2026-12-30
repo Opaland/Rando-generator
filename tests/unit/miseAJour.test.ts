@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DELAI_MINIMAL_MS, ecouterLesNouvellesVersions, surveillerLesMisesAJour } from '../../src/lib/miseAJour.ts'
+import { DELAI_MINIMAL_MS, ecouterLesNouvellesVersions, leSiteRepond, surveillerLesMisesAJour } from '../../src/lib/miseAJour.ts'
 
 /**
  * Une application installée n'est pas rechargée : on la reprend. Le
@@ -49,6 +49,20 @@ describe('surveillerLesMisesAJour', () => {
     expect(m.update).toHaveBeenCalledTimes(1)
   })
 
+  it('redemande au retour du réseau quand la demande d’avant avait échoué hors ligne', async () => {
+    vi.useFakeTimers()
+    const m = monde()
+    m.update.mockRejectedValueOnce(new Error('hors ligne'))
+    surveillerLesMisesAJour(m.conteneur, m.fenetre, m.document)
+    await vi.advanceTimersByTimeAsync(DELAI_MINIMAL_MS)
+    // On reprend l'application en forêt : rien ne répond.
+    m.document.dispatchEvent(new Event('visibilitychange'))
+    await vi.advanceTimersByTimeAsync(60_000)
+    m.fenetre.dispatchEvent(new Event('online'))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(m.update).toHaveBeenCalledTimes(2)
+  })
+
   it('redemande toutes les heures tant que l’application est à l’écran', async () => {
     vi.useFakeTimers()
     const m = monde()
@@ -96,11 +110,37 @@ describe('ecouterLesNouvellesVersions', () => {
     expect(signaler).toHaveBeenCalledTimes(1)
   })
 
-  it('signale aussi un fichier de la version d’avant devenu introuvable', () => {
+  it('signale aussi un fichier de la version d’avant devenu introuvable', async () => {
     const m = monde()
     const signaler = vi.fn()
-    ecouterLesNouvellesVersions(undefined, m.fenetre, signaler)
+    ecouterLesNouvellesVersions(undefined, m.fenetre, signaler, () => Promise.resolve(true))
     m.fenetre.dispatchEvent(new Event('vite:preloadError'))
-    expect(signaler).toHaveBeenCalledTimes(1)
+    await vi.waitFor(() => {
+      expect(signaler).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  it('n’annonce pas une version neuve quand c’est le réseau qui manque', async () => {
+    const m = monde()
+    const signaler = vi.fn()
+    const siteRepond = vi.fn(() => Promise.resolve(false))
+    ecouterLesNouvellesVersions(undefined, m.fenetre, signaler, siteRepond)
+    m.fenetre.dispatchEvent(new Event('vite:preloadError'))
+    await new Promise((r) => setTimeout(r, 0))
+    expect(siteRepond).toHaveBeenCalledTimes(1)
+    expect(signaler).not.toHaveBeenCalled()
+  })
+})
+
+describe('leSiteRepond', () => {
+  it('demande au réseau, sans passer par la copie du service worker', async () => {
+    const chercher = vi.fn(() => Promise.resolve(new Response(null)))
+    expect(await leSiteRepond(chercher)).toBe(true)
+    // `public/sw.js` ne répond qu'aux GET : un HEAD va au réseau.
+    expect(chercher).toHaveBeenCalledWith('./version.json', { method: 'HEAD', cache: 'no-store' })
+  })
+
+  it('un réseau muet n’est pas une réponse', async () => {
+    expect(await leSiteRepond(() => Promise.reject(new TypeError('Failed to fetch')))).toBe(false)
   })
 })

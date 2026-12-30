@@ -36,13 +36,22 @@ export class ErreurClaude extends Error {
   }
 }
 
+/** Hors du précache (#673) : sans réseau, c'est lui qui manque le premier. */
+async function chargerLeSdk() {
+  try {
+    return (await import('@anthropic-ai/sdk')).default
+  } catch {
+    throw new ErreurClaude('Claude n’a pas pu être chargé : êtes-vous en ligne ?')
+  }
+}
+
 export async function rediger(
   cle: string,
   consigne: string,
   message: string,
 ): Promise<Redaction> {
   reserver()
-  const { default: Anthropic } = await import('@anthropic-ai/sdk')
+  const Anthropic = await chargerLeSdk()
   const client = new Anthropic({ apiKey: cle, dangerouslyAllowBrowser: true, maxRetries: 1 })
   let reponse
   try {
@@ -122,7 +131,7 @@ export async function repondre(
   outilFinal?: string,
 ): Promise<Reponse> {
   reserver()
-  const { default: Anthropic } = await import('@anthropic-ai/sdk')
+  const Anthropic = await chargerLeSdk()
   const client = new Anthropic({ apiKey: cle, dangerouslyAllowBrowser: true, maxRetries: 1 })
   type Message = Parameters<typeof client.beta.messages.create>[0]['messages'][number]
   const messages: Message[] = [{ role: 'user', content: question }]

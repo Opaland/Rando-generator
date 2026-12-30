@@ -21,8 +21,10 @@ PW_CHROMIUM_PATH=/opt/pw-browsers/chromium npx playwright test tests/e2e/pwa.spe
   pas le morceau du SDK Anthropic ;
 - `dist/version.json` porte la version de `package.json` et les trois points
   de `src/core/version.ts` : ce sont eux que la bannière montre ;
-- le manifest garde `id`, `scope`, `start_url` relatifs (le site vit dans un
-  sous-dossier sur GitHub Pages).
+- le manifest garde `scope` et `start_url` relatifs (le site vit dans un
+  sous-dossier sur GitHub Pages), et **pas d'`id`** : le navigateur le résout
+  contre l'origine, et « ./ » changeait l'identité des applications déjà
+  installées (30/12).
 
 ## Ce qui ne se vérifie pas ici
 
@@ -48,4 +50,5 @@ comme non vérifié (CLAUDE.md §5, §10) :
   (reprise, retour du réseau, chaque heure).
 - La première prise de contrôle du service worker n'est pas une mise à jour.
 - Après une publication, les morceaux de l'ancienne version ont disparu du
-  serveur : d'où l'écoute de `vite:preloadError`.
+  serveur : d'où l'écoute de `vite:preloadError`. Hors ligne il part aussi
+  (SDK de Claude) : `leSiteRepond` tranche avant d'annoncer.

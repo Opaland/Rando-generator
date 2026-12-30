@@ -24,7 +24,18 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.10.0
+## Depuis la 1.10.1
+
+## 1.10.1 — 30/12
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Installation : l’application déjà installée garde son identité, que la 1.10.0 avait changée (#1152).
+- Mise à jour : hors ligne, demander quelque chose à Claude n’annonce plus une version qui n’existe pas, et le message parle du réseau (#1153).
+- Mise à jour : une vérification qui échoue hors ligne recommence dès que le réseau revient (#1154).
+- Trouver une sortie : « pas encore faite » écarte ce que vous avez bouclé ou coché à la main, au lieu de le proposer en premier (#1155).
 
 ## 1.10.0 — 30/12
 

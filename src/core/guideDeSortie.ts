@@ -1,4 +1,5 @@
 import { ALL_FILTERS, itineraryFacts, matchesFilters, type DiscoveryFilters } from './discovery.ts'
+import { isCompleted } from './milestones.ts'
 import type { CompletionResult, Itinerary } from './types.ts'
 import { displayName, formatDuration } from '../lib/format.ts'
 
@@ -41,7 +42,7 @@ export const OUTILS_DU_GUIDE: readonly Outil[] = [
         maxDeniveleM: NOMBRE('Dénivelé positif maximal en mètres. Un dénivelé inconnu n’est pas écarté.'),
         maxMinutes: NOMBRE('Durée maximale en minutes.'),
         boucle: { type: 'boolean', description: 'true : seulement les boucles.' },
-        nonTermines: { type: 'boolean', description: 'true : seulement ceux pas encore parcourus en entier.' },
+        nonTermines: { type: 'boolean', description: 'true : seulement ceux que la personne n’a pas encore bouclés.' },
         nom: { type: 'string', description: 'Partie du nom ou du numéro.' },
       },
       required: [],
@@ -80,6 +81,10 @@ export interface DonneesDuGuide {
   itineraires: readonly Itinerary[]
   /** `null` tant que l'avancement n'est pas calculé : une mesure qui manque, pas « rien de fait ». */
   resultats: readonly CompletionResult[] | null
+  /** Le seuil « bouclé » choisi dans les réglages, en pourcentage. */
+  seuilBoucle: number
+  /** Les itinéraires cochés à la main : faits, sans mesure. */
+  coches: ReadonlySet<number>
 }
 
 export interface Proposition {
@@ -122,31 +127,42 @@ function chercher(entree: Record<string, unknown>, donnees: DonneesDuGuide) {
   const faits = donnees.resultats === null ? null : new Map(donnees.resultats.map((r) => [r.itineraryId, r]))
   const nom = typeof entree.nom === 'string' ? entree.nom.trim().toLocaleLowerCase('fr') : ''
 
+  // Le même « bouclé » que la liste et la fiche, pas 100 % : une vraie trace n'y arrive presque jamais.
+  const fini = (id: number, r: CompletionResult | undefined): boolean =>
+    donnees.coches.has(id) || isCompleted(r?.pct ?? 0, donnees.seuilBoucle)
+
   const trouves = proposables(donnees.itineraires)
-    .map((i) => ({ i, f: itineraryFacts(i), r: faits?.get(i.osmRelationId) }))
-    .filter(({ i, f, r }) => {
+    .map((i) => {
+      const r = faits?.get(i.osmRelationId)
+      return { i, f: itineraryFacts(i), r, boucle: fini(i.osmRelationId, r) }
+    })
+    .filter(({ i, f, boucle }) => {
       if (!matchesFilters(f, filtres)) return false
-      if (nonTermines && (r?.pct ?? 0) >= 100) return false
+      if (nonTermines && boucle) return false
       return nom === '' || `${i.ref ?? ''} ${i.name ?? ''}`.toLocaleLowerCase('fr').includes(nom)
     })
-    // Les plus avancés d'abord : ce sont ceux qu'on a une raison de finir.
-    .sort((a, b) => (b.r?.pct ?? 0) - (a.r?.pct ?? 0) || a.f.meters - b.f.meters)
+    // Les plus avancés d'abord : ce sont ceux qu'on a une raison de finir. Les bouclés après.
+    .sort((a, b) => Number(a.boucle) - Number(b.boucle) || (b.r?.pct ?? 0) - (a.r?.pct ?? 0) || a.f.meters - b.f.meters)
 
   return {
     trouves: trouves.length,
-    itineraires: trouves.slice(0, MAX_RENDUS).map(({ i, f, r }) => ({
-      id: i.osmRelationId,
-      nom: displayName(i),
-      reseau: i.network,
-      km: unDecimal(f.meters / 1000),
-      deniveleM: f.gainMeters,
-      // En toutes lettres : « 150 » rendu en « 2 h 30 » serait refusé à la vérification.
-      duree: formatDuration(f.minutes),
-      dureeEstimee: f.minutesSource === 'estimated',
-      forme: f.shape === 'loop' ? 'boucle' : f.shape === 'linear' ? 'aller simple' : null,
-      pct: faits === null ? null : unDecimal(r?.pct ?? 0),
-      kmRestants: faits === null ? null : unDecimal(Math.max(0, f.meters - (r?.doneMeters ?? 0)) / 1000),
-    })),
+    itineraires: trouves.slice(0, MAX_RENDUS).map(({ i, f, r }) => {
+      // Coché à la main sans trace : « 0 % » le dirait jamais fait. La mesure manque.
+      const mesure = faits !== null && !(donnees.coches.has(i.osmRelationId) && !r?.doneMeters)
+      return {
+        id: i.osmRelationId,
+        nom: displayName(i),
+        reseau: i.network,
+        km: unDecimal(f.meters / 1000),
+        deniveleM: f.gainMeters,
+        // En toutes lettres : « 150 » rendu en « 2 h 30 » serait refusé à la vérification.
+        duree: formatDuration(f.minutes),
+        dureeEstimee: f.minutesSource === 'estimated',
+        forme: f.shape === 'loop' ? 'boucle' : f.shape === 'linear' ? 'aller simple' : null,
+        pct: mesure ? unDecimal(r?.pct ?? 0) : null,
+        kmRestants: mesure ? unDecimal(Math.max(0, f.meters - (r?.doneMeters ?? 0)) / 1000) : null,
+      }
+    }),
   }
 }
 
