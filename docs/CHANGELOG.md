@@ -24,7 +24,20 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.7.0
+## Depuis la 1.7.1
+
+## 1.7.1 — 30/12
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Carte : au téléphone, le crédit ne se pose plus sur « Ma position » ni sur « Démarrer » d'un onglet à l'autre (#1138).
+- Clavier : le focus suit le geste au lieu de repartir du haut de la page — sortie, déclaration, suppression, recherche d'eau, tracé, choix d'un itinéraire, panneau replié (#1139).
+- Fiche : le nom des points d'intérêt se lit en entier (#1140).
+- Lecteur d'écran : l'attente d'une zone et sa fin se disent aussi feuille repliée ou sur un autre onglet (#989).
+- Lecteur d'écran : le plan des titres ne saute plus de niveau au bilan de saison (#1141).
+- Zones : la liste grandit avec le gros texte (#865).
 
 ## 1.7.0 — 29/12
 

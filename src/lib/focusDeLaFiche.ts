@@ -78,6 +78,13 @@ export function useFocusDeLaFiche(
             `[data-itineraire="${String(avant)}"]`,
           )
         cible?.focus({ preventScroll: true })
+        // Au téléphone, la ligne est dans la feuille repliée, qui refuse le
+        // focus : la poignée la rouvre.
+        if (document.activeElement === document.body) {
+          document
+            .querySelector<HTMLElement>('[data-testid="sheet-handle"]')
+            ?.focus({ preventScroll: true })
+        }
       })
       return () => {
         cancelAnimationFrame(cadre)

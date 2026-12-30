@@ -15,13 +15,13 @@ function chevauche(a: DOMRect, b: DOMRect): boolean {
 }
 
 /**
- * Les commandes de la carte que le crédit déplié peut recouvrir : « Ma
- * position » et le groupe du zoom et de la boussole.
+ * Les commandes de la carte que le crédit déplié peut recouvrir : « Démarrer
+ * une sortie », « Ma position » et le groupe du zoom et de la boussole.
  */
 function recouvreUneCommande(credit: Element): boolean {
   const r = credit.getBoundingClientRect()
   const commandes = document.querySelectorAll(
-    '[data-testid="locate-toggle"], .maplibregl-ctrl-top-right .maplibregl-ctrl-group',
+    '[data-testid="demarrer-rapide"], [data-testid="locate-toggle"], .maplibregl-ctrl-top-right .maplibregl-ctrl-group',
   )
   return Array.from(commandes).some((c) => chevauche(r, c.getBoundingClientRect()))
 }
@@ -48,7 +48,14 @@ function recouvreUneCommande(credit: Element): boolean {
   Et ce que cette règle a replié, elle le redéplie dès que la place revient
   — feuille repliée, gros texte retiré : le crédit est dû partout où il
   tient (`attribution.spec.ts`). L'essai se fait dans la même tâche, mesure
-  comprise : rien n'est peint entre les deux. Ce que l'utilisateur, un
+  comprise : rien n'est peint entre les deux.
+
+  Deux autres changements comptent, que la feuille ne dit pas. ▶ revient en
+  quittant « Sorties » et pousse « Ma position » de 52 px sous le crédit ; et
+  le crédit s'allonge quand la zone chargée ajoute sa source. Mesuré le 30/12 à
+  390 × 664 : « Ma position » entièrement peinte par lui, sans aucun geste sur
+  le « ⓘ ». Ceux-là ne referment pas un crédit que l'utilisateur a rouvert : il
+  est en train de le lire. Ce que l'utilisateur, un
   glisser ou un panneau ont replié, elle n'y touche pas.
 */
 export function useCreditReplie(
@@ -57,6 +64,8 @@ export function useCreditReplie(
   panneauOuvert: boolean,
 ): void {
   const repliePourLaPlace = useRef(false)
+  /** Rouvert au « ⓘ » : à lui de le refermer, jusqu'au prochain mouvement de la feuille. */
+  const rouvertALaMain = useRef(false)
 
   useEffect(() => {
     if (!ready || !panneauOuvert) return
@@ -93,14 +102,40 @@ export function useCreditReplie(
       repliePourLaPlace.current = false
     }
     conteneur?.addEventListener('pointerdown', rendreLaMain, true)
-    const observateur = new MutationObserver(() => requestAnimationFrame(verifier))
+    // `click` et non `pointerdown` : le « ⓘ » s'ouvre aussi au clavier.
+    const noterLeGeste = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest('.maplibregl-ctrl-attrib-button')) {
+        repliePourLaPlace.current = false
+        rouvertALaMain.current = true
+      }
+    }
+    conteneur?.addEventListener('click', noterLeGeste, true)
+    const observateur = new MutationObserver(() => {
+      rouvertALaMain.current = false
+      requestAnimationFrame(verifier)
+    })
     observateur.observe(document.documentElement, {
       attributes: true,
       subtree: true,
       attributeFilter: ['data-position', 'data-gros-texte'],
     })
+    const verifierSansGeste = () => {
+      requestAnimationFrame(() => {
+        if (!rouvertALaMain.current) verifier()
+      })
+    }
+    const texte = conteneur?.querySelector('.maplibregl-ctrl-attrib-inner')
+    const allongement = new MutationObserver(verifierSansGeste)
+    if (texte) allongement.observe(texte, { childList: true })
+    const colonne = document.querySelector('[data-testid="locate-toggle"]')?.parentElement
+    const deplacement =
+      typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(verifierSansGeste)
+    if (colonne) deplacement?.observe(colonne)
     verifier()
     return () => {
+      conteneur?.removeEventListener('click', noterLeGeste, true)
+      allongement.disconnect()
+      deplacement?.disconnect()
       conteneur?.removeEventListener('pointerdown', rendreLaMain, true)
       observateur.disconnect()
     }

@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.7.0'
+export const VERSION = '1.7.1'
 
 export const NOUVEAUTES = [
-  'Le tableau de bord se lit sur une période : cette année, l’année passée ou deux dates.',
-  'La fiche donne la largeur du chemin au plus étroit, quand OpenStreetMap la connaît.',
-  'Un fichier GPX, FIT ou TCX d’un autre sport attend votre avis avant de compter.',
+  'Au téléphone, les commandes de la carte restent visibles d’un onglet à l’autre.',
+  'La fiche écrit en entier le nom des refuges, sources et points de vue.',
+  'Au clavier et au lecteur d’écran, chaque geste mène à ce qu’il vient d’ouvrir.',
 ] as const
