@@ -51,7 +51,7 @@ interface Backup {
    * appelant n'ait à s'en souvenir.
    */
   parcoursDeclares: ParcoursDeclare[]
-  /** Les itinéraires suivis comme objectifs (#1150). Vide avant la 1.11. */
+  /** Les itinéraires suivis comme objectifs (#1150). Vide avant la 1.12. */
   objectifs: number[]
 }
 
