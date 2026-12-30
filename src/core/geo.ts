@@ -72,12 +72,6 @@ export function cellKeyFromIndices(cx: number, cy: number): string {
   return `${cx}:${cy}`
 }
 
-/** Clé de la cellule de hachage spatial contenant le point. */
-export function cellKey(lon: number, lat: number): string {
-  const [cx, cy] = cellIndices(lon, lat)
-  return cellKeyFromIndices(cx, cy)
-}
-
 /** Interpolation linéaire entre deux points (t dans [0, 1]). */
 export function interpolate(a: LonLat, b: LonLat, t: number): LonLat {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]

@@ -47,6 +47,8 @@ describe('motifDeFermeture', () => {
     ['une route interdite', { highway: 'residential', access: 'no' }],
     ['une piste ouverte aux voitures', { highway: 'track', access: 'no', motor_vehicle: 'yes' }],
     ['une voie cyclable', { highway: 'path', access: 'no', bicycle: 'designated' }],
+    ['un couloir de bus', { highway: 'track', access: 'no', psv: 'yes' }],
+    ['une piste cavalière', { highway: 'bridleway', access: 'no', horse: 'designated' }],
     ['un ancien chemin', { 'abandoned:highway': 'path' }],
   ])('écarte %s', (_, tags) => {
     expect(motifDeFermeture(tags)).toBeNull()
@@ -70,7 +72,17 @@ describe('fermetureDuChemin', () => {
     expect(fermetureDuChemin(ferme)).toEqual({ motif: 'acces' })
   })
 
-  it.each(['2026', 'oui', '2026-09-45', '2027-10-01'])('écarte un check_date de « %s »', (check_date) => {
+  it('accepte une vérification du jour même de la modification', () => {
+    expect(fermetureDuChemin({ ...ferme, check_date: ' 2026-10-02 ' }, '2026-10-02T08:00:00Z')).toEqual({
+      motif: 'acces',
+      date: '2026-10-02',
+      source: 'verification',
+    })
+    // Sans horodatage, rien ne contredit la date écrite.
+    expect(fermetureDuChemin({ ...ferme, check_date: '2026-10-02' })?.date).toBe('2026-10-02')
+  })
+
+  it.each(['2026', 'oui', '2026-09-45', '2027-10-01', '2026-09-01 08:00', 'le 2026-09-01'])('écarte un check_date de « %s »', (check_date) => {
     expect(fermetureDuChemin({ ...ferme, check_date }, '2026-10-02T08:00:00Z')?.source).toBe('modification')
   })
 

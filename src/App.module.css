@@ -112,7 +112,7 @@
      aligne sur le bord du défileur sans le savoir : l'alerte ramenée se
      logeait **sous** lui (#739, audit du 02/12, U1). La marge réservée est
      celle de l'élément collant ; `scroll-padding` est lu par
-     `scrollIntoView`, et par lui seul ici. */
+     `scrollIntoView`, et par `App.tsx` quand un onglet défile. */
   scroll-padding-top: 44px;
 }
 

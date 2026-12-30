@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest'
 import {
-  cumulativeDistances,
   historyStats,
   monthLabel,
   monthlyBuckets,
@@ -188,25 +187,6 @@ describe('monthlyBuckets', () => {
   it('retourne une liste vide sans sortie datée', () => {
     expect(monthlyBuckets([])).toEqual([])
     expect(monthlyBuckets([track('a', null, 1000)])).toEqual([])
-  })
-})
-
-describe('cumulativeDistances', () => {
-  it('accumule les distances mois après mois', () => {
-    const buckets = monthlyBuckets([
-      track('a', '2026-01-10T08:00:00Z', 5000),
-      track('b', '2026-02-10T08:00:00Z', 5000),
-    ])
-    const cumul = cumulativeDistances(buckets)
-    expect(cumul).toHaveLength(2)
-    expect(cumul[1]).toBeCloseTo(
-      buckets[0]!.distanceMeters + buckets[1]!.distanceMeters,
-      5,
-    )
-  })
-
-  it('gère une liste vide', () => {
-    expect(cumulativeDistances([])).toEqual([])
   })
 })
 

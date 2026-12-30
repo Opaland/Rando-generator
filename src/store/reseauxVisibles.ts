@@ -83,7 +83,13 @@ export const useReseauxVisibles = create<EtatReseauxVisibles>((set) => ({
   signatureAdaptee: null,
   choixDansLaZone: false,
   adapterALaZone: (zoneKey, itineraires) => {
-    set((etat) => adapterLesReseaux(etat, zoneKey, itineraires))
+    set((etat) => {
+      const adapte = adapterLesReseaux(etat, zoneKey, itineraires)
+      // Le même choix garde le même tableau : un neuf ferait renvoyer tous
+      // les tracés à la carte pour rien (#1125).
+      const memes = adapte.reseauxVisibles?.join() === etat.reseauxVisibles.join()
+      return memes ? { ...adapte, reseauxVisibles: etat.reseauxVisibles } : adapte
+    })
   },
 }))
 

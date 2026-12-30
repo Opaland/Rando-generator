@@ -171,7 +171,7 @@ function contient(contours: ContoursDeZone, selecteur: string, points: LonLat[])
  * « Pilat », et « pilat » retrouvait toutes les sorties du Rhône et de la
  * Loire (relecture adverse du 30/10). Ses parties, elles, sont nommées.
  */
-export function estComposite(zone: ZoneAContour, zones: readonly ZoneAContour[]): boolean {
+function estComposite(zone: ZoneAContour, zones: readonly ZoneAContour[]): boolean {
   return (
     zone.areaSelectors.length > 1 &&
     zone.areaSelectors.every((s) =>

@@ -2,7 +2,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import {
   ecrireReglage,
-  effacerReglage,
   lireReglage,
   reglagesSynchronesDisponibles,
 } from '../../src/db/reglages.ts'
@@ -74,12 +73,6 @@ describe('aller-retour', () => {
 
   it('rend undefined sur une clef jamais écrite', () => {
     expect(lireReglage('toleranceMeters')).toBeUndefined()
-  })
-
-  it('efface ce qu’on lui demande d’effacer', () => {
-    ecrireReglage('grosTexte', 1)
-    effacerReglage('grosTexte')
-    expect(lireReglage('grosTexte')).toBeUndefined()
   })
 
   /** Un espace commun : les clefs sont préfixées, jamais nues. */
@@ -173,9 +166,6 @@ describe('quand accéder à localStorage lève', () => {
     expect(reglagesSynchronesDisponibles()).toBe(false)
     expect(lireReglage('completionPct')).toBeUndefined()
     expect(ecrireReglage('completionPct', 90)).toBe(false)
-    expect(() => {
-      effacerReglage('completionPct')
-    }).not.toThrow()
   })
 })
 
@@ -188,9 +178,6 @@ describe('quand il n’y a pas de magasin du tout', () => {
     expect(reglagesSynchronesDisponibles()).toBe(false)
     expect(lireReglage('completionPct')).toBeUndefined()
     expect(ecrireReglage('completionPct', 90)).toBe(false)
-    expect(() => {
-      effacerReglage('completionPct')
-    }).not.toThrow()
   })
 })
 

@@ -46,7 +46,7 @@ test('une période recompte le tableau de bord, et lui seul', async ({ page }) =
   await deuxAnnees(page)
   const periode = page.getByTestId('bilan-periode')
   const pourcentagesDeLaListe = () =>
-    page.locator('[data-testid="itinerary-list"]').innerText()
+    page.locator('[data-testid="itinerary-list"]').textContent()
   const listeAvant = await pourcentagesDeLaListe()
 
   await periode.selectOption('annee')

@@ -35,6 +35,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Tracé : dessiner un itinéraire qui emprunte un tronçon marqué fermé dans OpenStreetMap vous prévient (#1121).
 - Objectifs : « Emporter ce qu'il reste » prévient d'un tronçon marqué fermé, à l'écran et dans le GPX (#1121).
 
+#### Bugs corrigés
+
+- Grosse zone : la carte ne se fige plus quand la progression arrive, quand on ouvre une fiche ou à chaque point GPS d'une sortie (#1125).
+- Grosse zone : elle s'ouvre et se rouvre nettement plus vite, et changer la tolérance bloque beaucoup moins l'écran (#1126).
+- Liste : taper dans le filtre ou choisir un itinéraire ne redessine plus toutes les lignes (#1127).
+
 ## 1.8.0 — 30/12
 
 ### Moteur
