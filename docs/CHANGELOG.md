@@ -24,9 +24,9 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.11.0
+## Depuis la 1.12.0
 
-## 1.11.0 — 30/12
+## 1.12.0 — 30/12
 
 ### Moteur
 
@@ -45,6 +45,14 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 - Itinéraire tracé : une fois enregistré, sa fiche et ses fichiers GPX disent encore qu’il passe par un tronçon marqué fermé, et avouent ne pas savoir hors de sa zone (#1128).
 - Export GPX : celui d’un itinéraire balisé et celui de ses étapes portent aussi l’avertissement (#1128).
+
+## 1.11.0 — 30/12
+
+### Moteur
+
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : Saône-et-Loire, avec ses 197 circuits « Balades vertes », et sa zone (#87).
 
 ## 1.10.0 — 30/12
 

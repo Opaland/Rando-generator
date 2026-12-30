@@ -3,7 +3,7 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.11.0'
+export const VERSION = '1.12.0'
 
 export const NOUVEAUTES = [
   'Emporter une randonnée garde aussi les commerces et services des villages.',

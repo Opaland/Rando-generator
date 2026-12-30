@@ -87,9 +87,9 @@ export function ReseauxDepartementaux() {
         compter dans le pourcentage de la zone&nbsp;: des chemins ruraux qui peuvent porter des
         circuits, pas un réseau balisé.
       </li>
-      {TRONCONS_SANS_NOM.map(({ ou, credit, reseau }) => (
+      {TRONCONS_SANS_NOM.map(({ ou, credit, reseau, horsDuPlan }) => (
         <li key={credit.qui}>
-          {ou}, le <strong>{reseau ?? 'réseau balisé du Département'}</strong> ({PLAN},{' '}
+          {ou}, le <strong>{reseau ?? 'réseau balisé du Département'}</strong> ({horsDuPlan ? '' : `${PLAN}, `}
           <Producteur credit={credit} />) est dessiné en fond, sans nom et sans compter dans
           le pourcentage de la zone.
         </li>

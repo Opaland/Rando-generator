@@ -261,6 +261,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
     chemins inscrits au plan), avec leur zone (groupe « Nouvelle-Aquitaine ») ;
   - **Loir-et-Cher** — **livré le 29/12**, en réseau de fond (sans les tronçons
     signalés privés ou disparus), avec sa zone (groupe « Centre-Val de Loire ») ;
+  - **Saône-et-Loire** — **livrée le 30/12**, en réseau de fond (les 197
+    circuits « Balades vertes », balisés), avec sa zone (groupe
+    « Bourgogne-Franche-Comté ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.
