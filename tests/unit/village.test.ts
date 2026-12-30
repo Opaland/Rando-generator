@@ -41,6 +41,13 @@ describe('requeteDesVillages', () => {
     expect(requete).toContain('45.00000,13.99950)')
   })
 
+  it('élargit la recherche de ce que l’éclaircie écarte, et des villages de 3 km', () => {
+    // Un jalon tous les 250 m au moins : 1 000 + 125 m autour, puis 3 000 de plus.
+    const requete = requeteDesVillages(TRACE)
+    expect(requete).toMatch(/"shop".*around:1125,/)
+    expect(requete).toMatch(/"place".*around:4125,/)
+  })
+
   it('refuse un tracé vide', () => {
     expect(() => requeteDesVillages([])).toThrow()
   })
