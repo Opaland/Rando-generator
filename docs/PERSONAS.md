@@ -7,6 +7,47 @@ pu être vérifié est signalé comme tel.
 La méthode est celle de l'audit mobile : on suit quelqu'un de précis, on note
 où il s'arrête, et on ne compte comme problème que ce qu'on peut montrer.
 
+## Qui choisir
+
+Trente-deux fiches, relues le 29/12. Ce tableau dit quel angle chacune ouvre,
+et ce qui l'arrête encore ; le détail est dans la fiche. Une issue fermée se
+retire d'ici.
+
+| Persona | L'angle qu'elle ouvre | Ce qui l'arrête encore |
+|---|---|---|
+| Bernard, 62 ans | l'habitué, un PC et un vieux GPS | la surcharge du réseau gris (#675) |
+| Sylvie, 29 ans | débute, téléphone seul, aucune trace | — |
+| Camille, 34 ans | prépare une traversée | deux mesures de distance (#838) |
+| Karim, 41 ans | importe depuis sa montre | aucun export réel mesuré |
+| Marc, 55 ans | connaît le terrain mieux qu'OSM | fermetures (#1100 à #1104) |
+| Léa, 38 ans | publie un PDIPR | départements sans jeu (#87) |
+| Anne-Marie, 58 ans | balisage du Club Vosgien | — |
+| Nadia, 44 ans | fauteuil tout-terrain de sa fille | la largeur (#1115) |
+| Farid | fauteuil, règle la précision | séance E3 |
+| Théo, 9 ans | lit mal de près | séance (#173) |
+| Jeanine, 76 ans | arthrose, jamais eu de smartphone | séance (#173) |
+| Malik, 34 ans | ne sépare pas rouge et vert | — |
+| Ahmed, 51 ans | tablette en paysage | — |
+| Paul, 62 ans | imprime tout | — |
+| Yuki, 27 ans | thème sombre | — |
+| René, 71 ans | vertiges, animations | — |
+| Farida, 38 ans | téléphone saturé | — |
+| Gérard, 71 ans | tremblements | — |
+| Björn, 45 ans | navigateur en anglais | — (périmètre assumé) |
+| Zoé | Nouméa, hors du découpage français | son parcours reste à observer |
+| Thierry, 49 ans | La Réunion | aucune zone d'outre-mer (#1116) |
+| Hugo, 29 ans | arrive par un lien, trente secondes | textes à relire (#914), dire ce qui rate (#1112) |
+| Maëlle, 34 ans | 150 sorties Strava, à Rennes | aucune zone chez elle (#504) |
+| Élodie, 46 ans | un GR par tronçons, GPS en poche | alerte en poche (#913) |
+| Yann, 58 ans | un GR par tronçons, sans GPS | déclarer une portion (#1114) |
+| Solène, 38 ans | dix ans d'archive | un vrai export (#910) |
+| Martine, 61 ans | prépare pour un club | pas de lien vers une fiche (#1113) |
+| Mireille, 67 ans | zoom à 400 %, contraste élevé | #1108, #1109 |
+| Ludovic, 36 ans | commande vocale | #1110 |
+| Aïcha, 42 ans | lecteur d'écran | une vraie personne (#528) |
+| Firmin, 53 ans | réseau lent | l'extrait abandonné (#1111) |
+| Odile, 52 ans | demande qui s'en sert | cinq vraies personnes |
+
 ---
 
 ## Bernard, 62 ans, retraité, Saint-Chamond
@@ -303,6 +344,10 @@ balisage** — la chose qui, en montagne, envoie les gens ailleurs.
 Ce qu'elle ne demande pas : qu'on lui traduise son balisage en GR/GRP/PR.
 Elle demande qu'on ne le traduise pas.
 
+*Relu le 29/12 : `core/balisage.ts` lit ce qui est peint sur l'arbre
+(`osmc:symbol`), et depuis #1095 cette balise passe devant celle du réseau
+quand OpenStreetMap la décrit.*
+
 ## Nadia, 44 ans, Villeurbanne
 
 Sort avec sa fille de onze ans, en fauteuil tout-terrain. Elle ne cherche
@@ -319,6 +364,14 @@ Une promesse fausse lui coûte une journée et une déception à sa fille.
 
 Ce qu'elle ne demande pas : qu'on décide à sa place. Elle demande les
 chiffres, et l'aveu quand ils manquent.
+
+*Relu le 29/12 : la pente maximale est sur la fiche, le sol sur la fiche et dans
+les filtres (#179). **La largeur n'est lue nulle part** (#1115). Et écarter d'un
+coup « plus de 8 % » reste impossible : la pente vient du profil de l'IGN,
+demandé fiche par fiche.*
+
+*Dans #179, `pente.ts` et `detail.spec.ts`, « Nadia et Yann » sont un couple
+avec une poussette : ni cette Nadia, ni le Yann du GR 34 plus bas.*
 
 **Ces deux personas jugent des sprints 2 et 4.** Ils ont été écrits *avant*
 l'exécution, pour ne pas être taillés sur mesure autour de ce qui aura été
@@ -587,6 +640,9 @@ propres sorties.
 
 **Où il s'arrête.** À l'accueil : 113 mots de notice, pas de promesse. Puis à
 l'import : rien ne lui dit comment sortir ses traces de Strava.
+*Corrigé depuis : une phrase et deux boutons à l'accueil (#990), « Je viens de
+Strava » pas à pas (#977), un bouton utile à 0 % (#953). Restent les textes à
+relire (#914) et un moyen de dire ce qui a raté (#1112).*
 
 ### Élodie, 46 ans, fait le GR 70 par tronçons — issues #912 et #913
 
@@ -599,6 +655,10 @@ ses couchages, le rechargement hors ligne.
 **Où elle s'arrête.** Le GR n'existe pas comme objet : dix morceaux nommés
 « Part 1 », deux tronçons absents, aucun total. Et une erreur de position
 passagère met sa sortie en pause sans le lui dire.
+*Corrigé depuis : le GR tient sur une ligne, avec ce qui est fait et ce qui
+reste (#969, #993), ses tronçons portent leurs villes (#1034), une erreur
+passagère ne met plus en pause (#958) et l'écran reste allumé (#981). Restent
+l'essai dehors et l'alerte téléphone en poche (#913).*
 
 ### Solène, 38 ans, dépose dix ans d'archive Strava — issues #910 et #911
 
@@ -610,6 +670,9 @@ la même archive.
 **Où elle s'arrête.** Le vélo entre avec la marche et ne s'écarte qu'une
 sortie à la fois, sur des lignes qui portent un numéro de fichier. Et son
 département lui rend cinq mille itinéraires dont 97 % sans nom.
+*Corrigé depuis : les autres sports sont écartés à l'import et comptés (#964),
+les sorties portent leur nom Strava (#951), et le palmarès ne retient que les
+itinéraires nommés (#911). Reste à confirmer sur un vrai export (#910).*
 
 ### Odile, 52 ans, responsable produit, sans affection pour le projet
 
@@ -621,3 +684,123 @@ retouche des audits, presque aucune n'apporte une nouveauté visible. Une
 trentaine de points attendent Cédric. Aucun utilisateur connu que lui.
 
 **Ce qu'elle demande.** Cinq vraies personnes avant le prochain sprint.
+
+---
+
+# La passe du 29/12 : ceux qu'on avait oubliés, et ceux qui manquaient
+
+Demande de Cédric (29/12) : revoir les personas et compléter la liste. Les
+mesures sont faites sur `main` à 1.3.0, avec la zone de test du Pilat et des
+tuiles factices : les serveurs de cartes et de données étaient injoignables.
+Des parcours simulés, donc, qui ne valent pas une séance (§10).
+
+## Trois personas nommées ailleurs, sans fiche ici
+
+Le même oubli que Théo, Jeanine et Zoé. Rien de neuf dans ces trois fiches :
+elles rassemblent ce que le dépôt disait déjà.
+
+### Farid, mobilité réduite, en fauteuil
+
+Nommé dans #179, dans `core/pente.ts` et dans l'expérience E3 de
+`PROTOCOLE_TEST.md`. Son âge n'est écrit nulle part.
+
+**Ce qu'il cherche.** La pente maximale et le revêtement avant de s'engager.
+Les deux sont sur la fiche.
+
+**Où il s'arrête.** La largeur du chemin, comme Nadia (#1115).
+
+**Sa tâche de validation (E3)** : régler la précision, sans aide.
+
+### Maëlle, 34 ans, Rennes, 150 sorties dans Strava
+
+Jouée le 26/12 (`CAP_26_12.md`). Veut comprendre, trouver des sentiers chez
+elle, puis amener son historique.
+
+**Où elle s'arrêtait.** L'exemple était illisible et le chemin Strava à trois
+gestes : les deux sont repris depuis (#998, #977).
+
+**Où elle s'arrête encore.** Aucune zone de la liste ne couvre
+l'Ille-et-Vilaine : elle doit penser à chercher sa ville (#504).
+
+### Yann, 58 ans, fait le GR 34 par tronçons, sans aucune trace GPS
+
+Joué le 26/12 (`CAP_26_12.md`). Dix ans de marche, topo-guide en main. Sa
+question : « combien du GR 34 ai-je fait ? »
+
+**Ce qui marche depuis.** « GR34 » sans espace se trouve, le GR arrive en
+tronçons, et chacun se déclare (#994).
+
+**Où il s'arrête.** Ses étapes ne tombent pas sur les tronçons
+d'OpenStreetMap, et une portion ne se déclare pas (#1114).
+
+## Six personas neuves
+
+### Mireille, 67 ans, basse vision, PC sous Windows — issues #1108 et #1109
+
+Une DMLA. Elle lit avec le zoom du navigateur à 400 % et un thème de contraste
+élevé. Ce n'est pas le réglage « Gros texte » : elle ne le connaît pas, et
+arrive avec les siens.
+
+**Trouvé, chiffré.** À 400 % sur un écran de 1280 × 1024, toucher un onglet
+montre **11 px** de contenu : l'en-tête, la poignée et la barre prennent 171 px
+sur 256. En contraste élevé, la légende perd toutes ses couleurs, l'onglet
+actif ne se distingue plus, et une barre à 0 % ressemble à une barre à 100 %.
+
+### Ludovic, 36 ans, tétraplégique, commande vocale — issue #1110
+
+Il dit le mot qu'il lit. Prépare les sorties des autres, et suit les siennes en
+fauteuil motorisé.
+
+**Trouvé.** Deux commandes dont le nom ne contient pas le mot affiché : la case
+« GRP », nommée « GR de Pays », et la poignée de la feuille. Le reste des
+commandes relevées passe, sur les quatre onglets et une fiche.
+
+### Aïcha, 42 ans, aveugle, lecteur d'écran — issue #528
+
+Marche en tandem avec une guide. Elle veut son pourcentage et la liste de ce
+qu'il reste, pas la carte.
+
+**Rien de neuf à signaler dans le code** : chaque commande relevée a un nom,
+l'onglet courant est annoncé, et la liste donne les pourcentages sans la carte.
+**Ce qui n'est pas établi** : ce qu'un vrai lecteur d'écran annonce, notamment
+en entrant dans la liste des zones (#528). Aucune mesure d'ici ne le dira.
+
+### Firmin, 53 ans, Lozère, connexion lente — issue #1111
+
+Une barre de réseau au village, un forfait compté.
+
+**Ce qui marche.** À 400 kbit/s, le guide est là en 4,8 s et la carte en 10,8 s.
+
+**Trouvé.** Un extrait de 3 Mo est abandonné au bout de 45 s alors qu'il
+avançait encore ; l'application repart alors sur Overpass, bien plus lourd, et
+ce qui était reçu est perdu.
+
+### Martine, 61 ans, animatrice d'un club de randonnée — issue #1113
+
+Prépare la sortie du jeudi pour douze personnes. Elle reconnaît le parcours,
+puis l'envoie à son groupe.
+
+**Ce qui marche.** L'export GPX et la feuille à imprimer.
+
+**Trouvé.** L'adresse ne change jamais : fiche ouverte ou non, copier le lien
+n'envoie que l'accueil, et recharger ferme la fiche.
+
+**Ce qu'elle ne demande pas** : voir ce que les autres ont marché. La
+comparaison entre personnes reste hors du produit (`FEUILLE_DE_ROUTE.md`).
+
+### Thierry, 49 ans, Saint-Denis de La Réunion — issue #1116
+
+Marche dans les cirques toutes les semaines, sur le GR R1 et le GR R2.
+
+**Trouvé.** Une seule zone sur trente-neuf est hors de la métropole : la
+Nouvelle-Calédonie, ajoutée pour Zoé. Il lui reste la recherche par ville ou
+par numéro.
+
+**Ce qui n'est pas vérifié** : ce que ces deux recherches rendent là-bas.
+
+## Envisagées et écartées
+
+- **Deux personnes sur le même ordinateur.** Leurs sorties se mélangent, mais
+  les séparer mène à des profils : personne ne l'a demandé.
+- **Un cycliste.** Le vélo est écarté à l'import d'un export Strava, et le
+  produit mesure ce qu'on fait à pied.
