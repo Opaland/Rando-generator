@@ -347,4 +347,8 @@ ne s'efface pas (CLAUDE.md §4bis).
 - 2026-12-29 — tous — un script d'insertion repéré sur « la fonction qui
   suit la table » s'est trompé le jour où une autre fonction est venue
   s'intercaler → repérer l'accolade fermante de la table elle-même.
-
+- 2026-12-30 — Saône-et-Loire — le recensement du 16/12 ne l'avait pas
+  retenue : sa fiche data.gouv.fr n'a **aucune ressource**, seulement un lien
+  vers un portail qui a changé d'adresse → une fiche sans fichier n'est pas un
+  jeu absent : suivre le lien de sa description, puis chercher le même titre
+  sur le portail régional.

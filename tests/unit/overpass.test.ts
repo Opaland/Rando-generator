@@ -316,6 +316,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* La Saône-et-Loire, le 30/12. */
+  it('propose la Saône-et-Loire dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'saone-et-loire')
+    expect(zone?.group).toBe('bourgogne-franche-comte')
+    expect(zone?.label).toBe('Saône-et-Loire')
+    const q = buildZoneQuery('saone-et-loire')
+    expect(q).toContain('"name"="Saône-et-Loire"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

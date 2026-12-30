@@ -26,6 +26,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.10.0
 
+### Moteur
+
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : Saône-et-Loire, avec ses 197 circuits « Balades vertes », et sa zone (#87).
+
 ## 1.10.0 — 30/12
 
 ### Moteur

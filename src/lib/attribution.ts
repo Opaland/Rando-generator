@@ -437,6 +437,14 @@ export const DEPARTEMENT_LOIR_ET_CHER: Credit = {
   lien: 'https://data.opendatasoft.com/explore/dataset/pdipr@departement41-centrevaldeloire/',
 }
 
+/** Les circuits « Balades vertes » de Saône-et-Loire (#87, 30/12), balisés en jaune, publiés par le Département sur IDéO BFC, Licence Ouverte 2.0. */
+export const DEPARTEMENT_SAONE_ET_LOIRE: Credit = {
+  quoi: 'Circuits balisés',
+  qui: 'Département de Saône-et-Loire - 06/01/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://ideo.data.arnia-bfc.fr/databfc/dataset/reseau-departemental-de-randonnees-de-saone-et-loire-balades-vertes/informations',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

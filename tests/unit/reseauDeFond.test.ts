@@ -16,6 +16,7 @@ import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
 import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
 import jeuFinistere from '../../public/data/pdipr-finistere.json?raw'
+import jeuSaoneEtLoire from '../../public/data/pdipr-saone-et-loire.json?raw'
 import jeuLoirEtCher from '../../public/data/pdipr-loir-et-cher.json?raw'
 import jeuPasDeCalais from '../../public/data/pdipr-pas-de-calais.json?raw'
 import jeuPyreneesAtlantiques from '../../public/data/pdipr-pyrenees-atlantiques.json?raw'
@@ -1099,5 +1100,30 @@ describe('le jeu embarqué de la zone loir-et-cher', () => {
 
   it('dit d’où il vient et sa licence', () => {
     expect(brut.source).toBe("Conseil départemental du Loir-et-Cher - 10/02/2023 — chemins du PDIPR, Licence Ouverte 2.0")
+  })
+})
+
+describe('le jeu embarqué de la zone saone-et-loire', () => {
+  const brut = JSON.parse(jeuSaoneEtLoire) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('saone-et-loire')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 247 livrées', () => {
+    expect(lire().features).toHaveLength(247)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe('Département de Saône-et-Loire - 06/01/2026 — circuits « Balades vertes », Licence Ouverte 2.0')
   })
 })

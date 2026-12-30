@@ -8,6 +8,7 @@ import {
   DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_PYRENEES_ATLANTIQUES,
   DEPARTEMENT_LOIR_ET_CHER,
+  DEPARTEMENT_SAONE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -110,5 +111,10 @@ export const TRONCONS_SANS_NOM: readonly {
     ou: 'Dans le Loir-et-Cher',
     credit: DEPARTEMENT_LOIR_ET_CHER,
     reseau: 'réseau des chemins que le Département y inscrit',
+  },
+  {
+    ou: 'En Saône-et-Loire',
+    credit: DEPARTEMENT_SAONE_ET_LOIRE,
+    reseau: 'réseau des circuits « Balades vertes » du Département',
   },
 ]
