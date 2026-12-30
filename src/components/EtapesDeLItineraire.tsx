@@ -3,7 +3,7 @@ import { texteDeGrAAfficher } from '../core/faitsDeGr.ts'
 import { attributionDe, buildGpxDocument, gpxFilename } from '../core/gpxExport.ts'
 import { itineraryCoords } from '../core/mapdata.ts'
 import {
-  couchagesLeLongDuTrace,
+  couchagesDeLItineraire,
   DEFAULT_STAGE_METERS,
   etapesCalees,
   waypointsDesEtapes,
@@ -52,7 +52,7 @@ export function EtapesDeLItineraire({
     « calée sur un refuge » aurait été faux à chaque coupure.
   */
   const focusOnBounds = useAppStore((s) => s.focusOnBounds)
-  const couchages = couchagesLeLongDuTrace(poisBruts, itineraryCoords(itin))
+  const couchages = couchagesDeLItineraire(itin, poisBruts)
   const etapes = etapesCalees(itin, samples, couchages, DEFAULT_STAGE_METERS)
   const nombreDeCoupuresCalees = etapes.filter((e) => e.couchage !== null).length
   const textes = useTextesDeNuit('gr-etapes', etapes.length > 0)

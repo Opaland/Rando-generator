@@ -3,10 +3,12 @@ import {
   DEFAULT_STAGE_METERS,
   MIN_STAGED_METERS,
   buildStages,
+  couchagesDeLItineraire,
   etapesCalees,
 } from '../../src/core/stages.ts'
+import { buildSamples } from '../../src/core/matching.ts'
 import { distanceMeters } from '../../src/core/geo.ts'
-import type { Itinerary, LonLat, Sample, TrailWay } from '../../src/core/types.ts'
+import type { Itinerary, LonLat, PointOfInterest, Sample, TrailWay } from '../../src/core/types.ts'
 import { STEP_METERS } from '../../src/core/types.ts'
 
 /** Un degré de longitude ≈ 78 km à cette latitude ; on raisonne en mètres. */
@@ -240,5 +242,45 @@ describe('etapesCalees : un couchage déplace aussi ce qu’on a fait (#834)', (
   it('doneMeters compte les échantillons faits, sans repasser par le pourcentage', () => {
     const [premiere] = etapesCalees(itin, echantillons, [{ nom: 'Refuge', metresLeLongDuTrace: 12_040, detourMetres: 10 }], DEFAULT_STAGE_METERS)
     expect(premiere?.doneMeters).toBe(12_000)
+  })
+})
+
+/**
+ * #838, tranché par Cédric le 30/12 : une étape de 20 km en fait 20. Un GR
+ * d'OpenStreetMap est fait de chemins de 200 m, dont chacun ajoutait jusqu'à
+ * cent mètres : le GR 5 des Vosges annonçait 300 km d'étapes pour 234.
+ */
+describe('les étapes comptent en vrais kilomètres (#838)', () => {
+  const morceler = (depart: number, metres: number, premierId: number) =>
+    Array.from({ length: metres / 125 }, (_, i) => way(premierId + i, depart + i * 125, 125))
+  const refuge = (nord: number): PointOfInterest => ({
+    id: 'node/1', lon: 4.5, lat: LAT + nord * M, kind: 'hut', name: 'Refuge', details: {},
+  } as unknown as PointOfInterest)
+
+  it('une étape de 20 km en fait 20, et la dernière finit au bout', () => {
+    const itin = itinerary(morceler(0, 60_000, 1), 60_000)
+    const etapes = buildStages(itin, buildSamples([itin], STEP_METERS))
+    expect(etapes).toHaveLength(3)
+    for (const [i, e] of etapes.entries()) {
+      expect(Math.abs(e.meters - 20_000)).toBeLessThan(STEP_METERS)
+      expect(Math.abs(e.endMeters - (i + 1) * 20_000)).toBeLessThan(STEP_METERS)
+      // L'arrivée est là où elle est annoncée, pas dix kilomètres avant.
+      expect(Math.abs((e.end[1] - LAT) / M - e.endMeters)).toBeLessThan(2 * STEP_METERS)
+    }
+  })
+
+  it('le refuge se cale à sa place, même après un trou dans le tracé', () => {
+    // 30 km, un trou de 8 km, puis 30 km : le refuge est au km 42 du chemin.
+    const itin = itinerary([...morceler(0, 30_000, 1), ...morceler(38_000, 30_000, 1_000)], 60_000)
+    const etapes = etapesCalees(
+      itin,
+      buildSamples([itin], STEP_METERS),
+      couchagesDeLItineraire(itin, [refuge(50_000)]),
+      DEFAULT_STAGE_METERS,
+    )
+    const calee = etapes.find((e) => e.couchage !== null)
+    expect(calee?.index).toBe(2)
+    expect(calee?.endMeters).toBeCloseTo(42_000, -3)
+    expect(Math.abs((calee?.end[1] ?? 0) - (LAT + 50_000 * M))).toBeLessThan(2 * STEP_METERS * M)
   })
 })

@@ -2,6 +2,7 @@ import { formatKm } from '../lib/format.ts'
 import { emprise } from './emprise.ts'
 import { distanceMeters } from './geo.ts'
 import { chainWays } from './chainage.ts'
+import { interruptionsDuTrace, itineraryCoords, type Interruption } from './mapdata.ts'
 import { metresDe, partFaite } from './sampling.ts'
 import { estUnCouchage } from './couchage.ts'
 import type { GpxWaypoint } from './gpxExport.ts'
@@ -22,10 +23,11 @@ import { STEP_METERS } from './types.ts'
  * découpage — les étapes officielles sont éditoriales et protégées. Celles-ci
  * sont donc calculées, régulières, et présentées comme telles.
  *
- * Le découpage se fait en échantillons de matching (un point tous les
- * STEP_METERS) ; la part faite se pèse en mètres de chemin (`metresDe`),
- * comme le pourcentage de l'itinéraire, donc les deux chiffres ne peuvent
- * pas se contredire.
+ * Le découpage passe entre deux échantillons de matching, et **tout se compte
+ * en mètres de chemin** (`metresDe`) : la longueur d'une étape, ses bornes, la
+ * part faite, la place des couchages. Tranché par Cédric le 30/12 (#838) :
+ * compter cent mètres par échantillon annonçait 300 km d'étapes sur le GR 5
+ * des Vosges, qui en fait 234, et cherchait le refuge au mauvais endroit.
  */
 
 /** Longueur visée d'une étape : une journée de marche soutenue. */
@@ -77,6 +79,32 @@ function orderedSamples(itinerary: Itinerary, samples: Sample[]): Sample[] {
   for (const groupe of parWay.values()) ordonnes.push(...groupe)
   return ordonnes
 }
+
+/**
+ * Les mètres de chemin parcourus **avant** chaque échantillon ; le dernier
+ * nombre est la longueur entière.
+ */
+function metresAvant(ordonnes: Sample[], stepMeters: number): number[] {
+  const cumul = [0]
+  for (const s of ordonnes) cumul.push((cumul.at(-1) ?? 0) + metresDe(s, stepMeters))
+  return cumul
+}
+
+/** Le rang de la coupure la plus proche de `metres`. `cumul` est croissant. */
+function rangDe(cumul: number[], metres: number): number {
+  let bas = 0
+  let haut = cumul.length - 1
+  while (bas < haut) {
+    const milieu = (bas + haut) >> 1
+    if ((cumul[milieu] ?? 0) < metres) bas = milieu + 1
+    else haut = milieu
+  }
+  const avant = metres - (cumul[bas - 1] ?? -Infinity)
+  return avant < (cumul[bas] ?? 0) - metres ? bas - 1 : bas
+}
+
+/** Une somme de flottants ne tombe pas pile sur son seuil. */
+const ARRONDI = 1e-6
 
 function boundsOf(points: Sample[]): [LonLat, LonLat] {
   // La même emprise que celle des traces (#743, §4ter). Une tranche vide
@@ -134,25 +162,32 @@ export function buildStages(
   const minStaged = options.minStagedMeters ?? MIN_STAGED_METERS
 
   const ordonnes = orderedSamples(itinerary, samples)
-  const longueur = ordonnes.length * stepMeters
-  if (longueur < minStaged) return []
+  const cumul = metresAvant(ordonnes, stepMeters)
+  const longueur = cumul.at(-1) ?? 0
+  if (ordonnes.length === 0 || longueur < minStaged - ARRONDI) return []
 
-  const parEtape = Math.max(1, Math.round(stageMeters / stepMeters))
   const etapes: Stage[] = []
-  for (let debut = 0; debut < ordonnes.length; debut += parEtape) {
-    let fin = Math.min(debut + parEtape, ordonnes.length)
+  let debut = 0
+  while (debut < ordonnes.length) {
+    // Visée depuis le départ, pas depuis la coupure d'avant : l'écart au
+    // dernier échantillon ne s'accumule pas d'une étape à l'autre.
+    let fin = Math.max(debut + 1, rangDe(cumul, (etapes.length + 1) * stageMeters))
     // Un reliquat trop court n'est pas une étape : on l'ajoute à celle-ci.
-    if (ordonnes.length - fin < parEtape * MERGE_RATIO) fin = ordonnes.length
+    if (longueur - (cumul[fin] ?? longueur) < stageMeters * MERGE_RATIO - ARRONDI) {
+      fin = ordonnes.length
+    }
+    const startMeters = cumul[debut] ?? 0
+    const endMeters = cumul[fin] ?? longueur
     const mesures = mesuresDeLaTranche(ordonnes.slice(debut, fin), stepMeters)
     if (!mesures) break
     etapes.push({
       index: etapes.length + 1,
-      startMeters: debut * stepMeters,
-      endMeters: fin * stepMeters,
-      meters: (fin - debut) * stepMeters,
+      startMeters,
+      endMeters,
+      meters: endMeters - startMeters,
       ...mesures,
     })
-    debut = fin - parEtape
+    debut = fin
   }
   return etapes
 }
@@ -211,7 +246,7 @@ export function waypointsDesEtapes(stages: Stage[]): GpxWaypoint[] {
 /** Un endroit où dormir, situé le long du tracé. */
 export interface CouchageSitue {
   nom: string
-  /** Distance depuis le départ, mesurée sur le tracé. */
+  /** Mètres de chemin depuis le départ, sauts entre morceaux non comptés. */
   metresLeLongDuTrace: number
   /** Aller-retour depuis le tracé — ce que le détour coûte vraiment. */
   detourMetres: number
@@ -299,8 +334,16 @@ export const COUCHAGE_SANS_NOM = 'Couchage'
 export function couchagesLeLongDuTrace(
   pois: PointOfInterest[],
   trace: LonLat[],
+  interruptions: Interruption[] = [],
 ): CouchageSitue[] {
   const cumul = distancesCumuleesDuTrace(trace)
+  // Un saut entre deux morceaux n'est pas du chemin, et les étapes ne le
+  // comptent pas : dans la même unité, ou le refuge glisse d'autant (#838).
+  const horsChemin = (metres: number) =>
+    interruptions.reduce(
+      (t, i) => t + Math.max(0, Math.min(metres, i.finMetres) - i.debutMetres),
+      0,
+    )
   const couchages: CouchageSitue[] = []
   for (const poi of pois) {
     if (!estUnCouchage(poi.kind)) continue
@@ -313,13 +356,29 @@ export function couchagesLeLongDuTrace(
         meilleurIndex = index
       }
     }
+    const surLAxe = cumul[meilleurIndex] ?? 0
     couchages.push({
       nom: poi.name ?? COUCHAGE_SANS_NOM,
-      metresLeLongDuTrace: cumul[meilleurIndex] ?? 0,
+      metresLeLongDuTrace: surLAxe - horsChemin(surLAxe),
       detourMetres: meilleureDistance * 2,
     })
   }
   return couchages.sort((a, b) => a.metresLeLongDuTrace - b.metresLeLongDuTrace)
+}
+
+/**
+ * Les couchages d'un itinéraire, dans l'unité de ses étapes. La fiche et le
+ * texte de la nuit passent par ici : aucun ne peut oublier les sauts (§4).
+ */
+export function couchagesDeLItineraire(
+  itinerary: Itinerary,
+  pois: PointOfInterest[],
+): CouchageSitue[] {
+  return couchagesLeLongDuTrace(
+    pois,
+    itineraryCoords(itinerary),
+    interruptionsDuTrace(itinerary),
+  )
 }
 
 /** Distance cumulée depuis le départ, point par point. */
@@ -345,9 +404,8 @@ function distancesCumuleesDuTrace(trace: LonLat[]): number[] {
  * du refuge. La fiche appelle cette fonction, et elle seule, pour qu'aucun
  * appelant n'oublie le recalcul (§4).
  *
- * Les bornes calées sont des distances le long du tracé ; les échantillons
- * avancent d'un pas fixe. La tranche est prise au pas le plus proche : les
- * deux mesures ne sont pas encore la même (#838).
+ * Bornes et couchages sont en mètres de chemin (#838) : la tranche est prise
+ * à l'échantillon le plus proche de chaque borne.
  */
 export function etapesCalees(
   itinerary: Itinerary,
@@ -357,6 +415,7 @@ export function etapesCalees(
   stepMeters: number = STEP_METERS,
 ): EtapeCalee[] {
   const ordonnes = orderedSamples(itinerary, samples)
+  const cumul = metresAvant(ordonnes, stepMeters)
   const calees = calerSurCouchages(
     buildStages(itinerary, samples, { stageMeters, stepMeters }),
     couchages,
@@ -366,12 +425,12 @@ export function etapesCalees(
     if (etape.couchage === null && !calees.some((e) => e.index === etape.index - 1 && e.couchage !== null)) {
       return etape
     }
-    // Les bornes arrondies au pas, comme pour la précédente : aucune
+    // Les bornes prises au même endroit, comme pour la précédente : aucune
     // tranche ne partage un échantillon avec sa voisine. Une tranche vide
     // ne garde pas les mesures d'avant — elle n'a rien de fait (relecture
     // de #834, revue de passage du 13/12).
-    const debut = Math.round(etape.startMeters / stepMeters)
-    const fin = Math.min(ordonnes.length, Math.round(etape.endMeters / stepMeters))
+    const debut = rangDe(cumul, etape.startMeters)
+    const fin = rangDe(cumul, etape.endMeters)
     const mesures = mesuresDeLaTranche(ordonnes.slice(debut, fin), stepMeters)
     return mesures ? { ...etape, ...mesures } : { ...etape, pct: 0, doneMeters: 0 }
   })

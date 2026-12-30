@@ -6,7 +6,7 @@ import { MAX_POIS, parsePoiResponse } from './poi.ts'
 import { poisDuChemin, situerPois } from './poiDistance.ts'
 import {
   COUCHAGE_SANS_NOM,
-  couchagesLeLongDuTrace,
+  couchagesDeLItineraire,
   DEFAULT_STAGE_METERS,
   etapesCalees,
 } from './stages.ts'
@@ -42,7 +42,7 @@ export function faitsDeGr(
   const etapes = etapesCalees(
     itineraire,
     buildSamples([itineraire], STEP_METERS),
-    couchagesLeLongDuTrace(pois, trace),
+    couchagesDeLItineraire(itineraire, pois),
     DEFAULT_STAGE_METERS,
   )
   if (etapes.length === 0) return null

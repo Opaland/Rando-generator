@@ -88,27 +88,13 @@ describe('l’axe des distances (#303)', () => {
 
   it('est le même pour les étapes, quel que soit l’ordre des membres', () => {
     /*
-      Les étapes se calent sur les **échantillons** — un relevé tous les
-      `STEP_METERS` le long de chaque way, remis dans l'ordre de la marche.
-      Leur axe n'est donc pas exactement celui du profil, et l'écart n'est
-      pas un défaut mais de l'arithmétique : chaque way est échantillonné
-      depuis zéro, donc arrondi au pas supérieur, **une fois par way**.
+      Les étapes se coupent entre deux échantillons mais se comptent en mètres
+      de chemin (#838) : leur axe est celui de l'itinéraire. Elles comptaient
+      un pas entier par échantillon, soit un arrondi par chemin : 2 109 m de
+      trop sur ces soixante-là, 66 km sur le GR 5 des Vosges.
 
-      Mesuré sur soixante tronçons de 1 565 m avec un pas de 50 m : 96 000 m
-      contre 93 891, soit 2 109 m — soit exactement les soixante arrondis.
-      La borne assertée est donc `nbWays × STEP_METERS`, qui vient de ce
-      calcul et non d'un chiffre choisi pour que le test passe (§2).
-
-      Ce que #303 corrige et que ce test garde, c'est l'autre chose : **cet
-      écart ne dépend plus de l'ordre des membres.** Avant le chaînage, le
-      même itinéraire donné à l'envers déplaçait l'axe du profil de 133 %.
-
-      Reste un écart connu, hors de portée de cette correction : sur une
-      relation **trouée**, les étapes ne comptent que les mètres de sentier,
+      Sur une relation **trouée**, elles ne comptent toujours que le sentier,
       là où le profil compte aussi la ligne droite qui franchit le trou.
-      Trancher lequel des deux a raison change ce qu'est une étape, et le §2
-      interdit de le décider au passage d'une autre correction. C'est écrit
-      dans #303.
     */
     const NB_WAYS = 60
     const fabriquer = (ordre: 'membres' | 'inverse') => {
@@ -125,7 +111,7 @@ describe('l’axe des distances (#303)', () => {
       const etapes = buildStages(itin, buildSamples([itin], STEP_METERS))
       expect(etapes.length, `ordre ${ordre}`).toBeGreaterThan(1)
       const ecart = Math.abs(etapes.at(-1)!.endMeters - axe)
-      expect(ecart, `ordre ${ordre}`).toBeLessThanOrEqual(NB_WAYS * STEP_METERS)
+      expect(ecart, `ordre ${ordre}`).toBeLessThan(1)
       ecarts.push(ecart)
     }
 
