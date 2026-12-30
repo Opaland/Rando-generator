@@ -33,7 +33,7 @@ for (const vue of [
         .click()
       await page.getByTestId('itinerary-card-detail-link').click()
 
-      const nom = page.getByTestId('itinerary-detail').locator('h3').first()
+      const nom = page.getByTestId('itinerary-detail').locator('h2').first()
       await expect(nom).toHaveText('Le Grand tour de Givors')
       await expect
         .poll(() =>

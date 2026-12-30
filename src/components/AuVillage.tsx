@@ -74,7 +74,7 @@ function UnVillage({ village }: { village: Village }) {
       </summary>
       {genres.map(({ genre, services }) => (
         <div key={genre}>
-          <h5 className={`titre-3 ${styles.genre}`}>{TITRES[genre]}</h5>
+          <h4 className={`titre-3 ${styles.genre}`}>{TITRES[genre]}</h4>
           <ul className={styles.services}>
             {services.slice(0, SERVICES_ECRITS).map((service) => (
               <LigneDeService key={service.id} service={service} />
@@ -125,9 +125,9 @@ export function AuVillage({ itin }: { itin: Itinerary }) {
 
   return (
     <section className={fiche.section} aria-labelledby="village-title" data-testid="au-village">
-      <h4 id="village-title" ref={titre} tabIndex={-1} className={`titre-3 ${fiche.sectionTitle}`}>
+      <h3 id="village-title" ref={titre} tabIndex={-1} className={`titre-3 ${fiche.sectionTitle}`}>
         Au village
-      </h4>
+      </h3>
       {!trouves && (
         <button
           ref={bouton}

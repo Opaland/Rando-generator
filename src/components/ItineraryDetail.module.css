@@ -96,6 +96,7 @@
 }
 
 .titleBlock {
+  container: titre / inline-size;
   flex: 1;
   min-width: 0;
 }
@@ -118,6 +119,19 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/*
+  Texte agrandi, par le navigateur ou par l'application : deux lignes n'y
+  tiennent plus « GR 7 — Traversée du Pilat », et rien d'autre n'écrit le nom
+  en entier (#1161, WCAG 1.4.4). 12rem et cinq lignes sont tranchés au
+  jugement (§2) : à 390 px et au bureau, à taille ordinaire, la colonne en
+  fait 14 et garde ses deux lignes.
+*/
+@container titre (max-width: 12rem) {
+  .sub {
+    -webkit-line-clamp: 5;
+  }
 }
 
 .stats {

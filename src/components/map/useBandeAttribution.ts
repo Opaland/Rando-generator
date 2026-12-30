@@ -66,6 +66,7 @@ export function useBandeAttribution(
         'data-fiche',
         'data-maquette',
         'data-onglets',
+        'data-poignee',
       ],
     })
     return () => {

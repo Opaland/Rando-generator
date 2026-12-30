@@ -658,6 +658,58 @@
   }
 }
 
+/*
+  Colonne étroite : fiche ou tracé ouvert, il reste de 60 à 340 px de carte
+  entre le panneau et lui, et la légende y couvrait le zoom — aucun point peint
+  sur une tablette debout (#1158). Le zoom descend sous elle.
+
+  40 % est tranché au jugement (§2) : sous la légende en gros texte (219 px à
+  1 024 × 768), au-dessus de « Démarrer une sortie ». Écarté : masquer la
+  légende, qui est la seule à nommer les couleurs.
+*/
+@media (min-width: 801px) and (max-width: 1100px) {
+  :root:is([data-fiche='ouverte'], [data-trace='ouvert'])
+    .main
+    :global(.maplibregl-ctrl-top-right) {
+    top: 40%;
+  }
+}
+
+/* Fenêtre basse, téléphone couché compris : pas de place entre la légende et
+   « Démarrer une sortie » — à 1 024 × 500, « − » passait dessous. C'est la
+   légende qui s'efface ; elle revient à la fermeture. 700 px est tranché au
+   jugement (§2) : il faut 206 px pour le zoom et la boussole au doigt, sous
+   40 % d'une carte dont le bas porte 170 px de boutons et de crédit. */
+@media (min-width: 801px) and (max-width: 1100px) and (max-height: 700px) {
+  :root:is([data-fiche='ouverte'], [data-trace='ouvert'])
+    .main
+    :global(.maplibregl-ctrl-top-right) {
+    top: 0;
+  }
+
+  :root:is([data-fiche='ouverte'], [data-trace='ouvert']) .main :global([data-testid='map-legend']) {
+    display: none;
+  }
+}
+
+/*
+  Feuille en grand : ce qu'elle couvre quitte le parcours au clavier (#1159,
+  WCAG 2.4.11), comme la fiche (ItineraryDetail.module.css). Huit commandes
+  recevaient le focus sans un pixel visible. `visibility` et non `inert` : la
+  région qui annonce la zone vit au même endroit et doit rester lue, et le
+  guide, écran bas, passe par-dessus la feuille.
+
+  Le canevas reste sous « Carte », où 24 px dépassent.
+*/
+@media (max-width: 800px) {
+  .layout:has(.pleine)
+    .main
+    :global(:is(.maplibregl-control-container, [data-testid='map-legend'], [data-testid='onboarding-rouvrir'], [data-testid='demarrer-rapide'], [data-testid='locate-toggle'])),
+  .layout:has(.pleine:not([data-onglet='carte'])) .main :global(.maplibregl-canvas) {
+    visibility: hidden;
+  }
+}
+
 /* La barre occupe au moins cinquante-six pixels, davantage quand le texte
    grandit (#756), et ils se prennent sur la feuille,
    pas sur la carte. L'audit mobile (constat M1) a rendu la carte dominante

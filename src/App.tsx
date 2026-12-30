@@ -45,6 +45,7 @@ import {
   sectionsVisibles,
 } from './core/affichage.ts'
 import { BarreOnglets } from './components/BarreOnglets.tsx'
+import { useHauteurMesuree } from './components/useHauteurMesuree.ts'
 import {
   ANCRE_AFFICHAGE,
   ancreDeLOnglet,
@@ -195,6 +196,8 @@ function App() {
   const [demandeDAncre, setDemandeDAncre] = useState(0)
   const panneauRef = useRef<HTMLElement>(null)
   const contenuRef = useRef<HTMLDivElement>(null)
+  const poigneeRef = useRef<HTMLButtonElement>(null)
+  useHauteurMesuree(poigneeRef, 'poignee')
   const detailOuvert = useAppStore((s) => s.detailItineraryId)
   const fermerLaFiche = useAppStore((s) => s.closeItineraryDetail)
   // Retour ferme la fiche au lieu de quitter l'application (#568).
@@ -630,6 +633,7 @@ function App() {
             libellé annonce ce qu'il va faire plutôt que l'état courant.
           */}
           <button
+            ref={poigneeRef}
             type="button"
             className={styles.poignee}
             data-testid="sheet-handle"

@@ -50,3 +50,23 @@
     clip-path: inset(50%);
   }
 }
+
+/* Tablette debout, fiche ou tracé ouvert : même palier que LocateButton
+   (#1158). Sans zone aussi : le mot couvrirait le panneau. */
+@media (min-width: 801px) and (max-width: 1000px) {
+  :global(:root:is([data-fiche='ouverte'], [data-trace='ouvert'])) .mot,
+  :global(:root:is([data-fiche='ouverte'], [data-trace='ouvert'])) .suite {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  :global(:root:is([data-fiche='ouverte'], [data-trace='ouvert'])) .bouton {
+    padding: var(--pas-2);
+    min-width: 44px;
+    justify-content: center;
+  }
+}

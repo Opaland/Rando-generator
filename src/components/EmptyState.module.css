@@ -3,6 +3,7 @@
   inset: 0;
   z-index: var(--z-overlay-guide);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: var(--pas-4);
   /*
@@ -38,6 +39,9 @@
   box-shadow: var(--ombre-panneau);
   padding: var(--pas-4) var(--pas-5);
   display: grid;
+  /* Une colonne qui peut rétrécir : à 200 % de texte, le titre et les
+     boutons élargissaient la page à 349 px sur 320 (#1161). */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--pas-3);
   /*
     Trois rangées : le titre, le corps, l'action. **Seul le corps défile.**
@@ -90,6 +94,7 @@
 }
 
 .title {
+  overflow-wrap: anywhere;
   /* Place réservée au bouton : sans quoi un titre long passe dessous. */
   padding-right: var(--pas-7); /* de quoi loger le bouton de 44 px (.btn-icon-close) */
 }

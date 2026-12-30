@@ -8,6 +8,7 @@ import {
   mockTilesOk,
   ouvrirOnglet,
   surChaqueOnglet,
+  estAlEcran,
 } from './helpers.ts'
 
 /**
@@ -319,20 +320,18 @@ test('la carte occupe le cadre, le panneau devient une feuille', async ({
   // La poignée dit le chiffre qu'on est venu chercher.
   await expect(poignee).toContainText('%')
 
-  // Et le bouton « où suis-je » reste atteignable dans les trois positions :
-  // ancré en bas, il passait sous la feuille.
-  for (const attendu of ['moitie', 'pleine', 'repliee']) {
-    await expect(page.getByTestId('locate-toggle')).toBeVisible()
-    const couvert = await page.evaluate(() => {
-      const bouton = document
-        .querySelector('[data-testid="locate-toggle"]')
-        ?.getBoundingClientRect()
-      const dessus =
-        document.querySelector('[data-testid="sidebar"]')?.getBoundingClientRect()
-          .top ?? Infinity
-      return bouton ? bouton.bottom > dessus : true
-    })
-    expect(couvert, `position ${attendu}`).toBe(false)
+  // Le bouton « où suis-je » reste atteignable feuille repliée et à
+  // mi-hauteur : ancré en bas, il passait dessous. En grand, la feuille le
+  // couvre et il quitte le clavier (#1159). Ce test disait « les trois » : il
+  // lisait la feuille avant qu'elle ait fini de monter (§1bis).
+  const bouton = page.getByTestId('locate-toggle')
+  for (const position of ['repliee', 'moitie', 'pleine']) {
+    await expect(feuille).toHaveAttribute('data-position', position)
+    if (position === 'pleine') {
+      await expect(bouton).toBeHidden()
+    } else {
+      await expect.poll(() => estAlEcran(page, 'locate-toggle'), position).toBe(true)
+    }
     await poignee.click()
   }
 })

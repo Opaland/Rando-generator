@@ -153,7 +153,8 @@
 /* Sur téléphone, le panneau de contrôle est une feuille glissante ancrée en
    bas : le bouton « où suis-je » y disparaissait dessous quelle que soit la
    position de la feuille. Il passe donc en haut à droite, sous les commandes
-   de zoom, où il reste atteignable dans les trois positions.
+   de zoom, où il reste atteignable feuille repliée et à mi-hauteur. En grand,
+   elle le couvre, et il s'efface (`App.module.css`, #1159).
 
    Juste dessous, mesuré (`map/useBasDesCommandes.ts`) : la constante de
    224 px laissait 82 px de vide, et « Ma position » finissait sous le crédit
@@ -177,6 +178,22 @@
   }
 
   .wrapper .bouton {
+    padding: var(--pas-2);
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
+/* Même raison, tablette debout : fiche ou tracé ouvert à 834 × 1112, il reste
+   124 px, et « Démarrer une sortie » couvrait la liste du panneau sur autant
+   (#1158). 1 000 px est tranché au jugement (§2) : en gros texte, les mots n'y
+   tiennent plus ; à 1 024 ils tiennent. */
+@media (min-width: 801px) and (max-width: 1000px) {
+  :root:is([data-fiche='ouverte'], [data-trace='ouvert']) .label {
+    display: none;
+  }
+
+  :root:is([data-fiche='ouverte'], [data-trace='ouvert']) .wrapper .bouton {
     padding: var(--pas-2);
     min-width: 44px;
     justify-content: center;

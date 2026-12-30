@@ -23,6 +23,8 @@
   border: 1px solid var(--gris-vert-clair);
   border-radius: var(--rayon);
   font-size: var(--texte-mention);
+  /* Même raison que le crédit (MapView.module.css, #1161). */
+  line-height: max(20px, 1.2em);
   color: var(--encre);
   box-shadow: var(--ombre-flottante);
 }

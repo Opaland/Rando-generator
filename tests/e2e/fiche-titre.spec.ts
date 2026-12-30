@@ -139,7 +139,7 @@ for (const { nom, viewport } of [
       test.skip(!(await ouvrirLaFiche(page)), 'WebGL indisponible')
 
       const titre = await page
-        .locator('[data-testid="itinerary-detail"] header h3')
+        .locator('[data-testid="itinerary-detail"] header h2')
         .boundingBox()
       const bouton = await page.getByTestId('detail-3d-toggle').boundingBox()
       expect(titre).not.toBeNull()

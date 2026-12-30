@@ -267,7 +267,7 @@ export function ItineraryDetail() {
         <div className={styles.identite}>
           <BaliseReseau network={itin.network} tag={itin.osmcSymbol} testId="balise-fiche" />
           <div className={styles.titleBlock}>
-            <h3 className={`titre-1 ${styles.name}`}>{displayName(itin)}</h3>
+            <h2 className={`titre-1 ${styles.name}`}>{displayName(itin)}</h2>
             {itin.ref && itin.name && <p className={styles.sub}>{itin.name}</p>}
             {/*
               Ce qui est peint sur l'arbre (#286).
@@ -361,9 +361,9 @@ export function ItineraryDetail() {
           aria-labelledby="local-title"
           data-testid="detail-local-info"
         >
-          <h4 id="local-title" className={`titre-3 ${styles.sectionTitle}`}>
+          <h3 id="local-title" className={`titre-3 ${styles.sectionTitle}`}>
             Infos pratiques
-          </h4>
+          </h3>
           <p className={styles.localMeta}>
             {[
               itin.details.commune && `Départ : ${itin.details.commune}`,
@@ -436,7 +436,7 @@ export function ItineraryDetail() {
 
       {partsTerrain.length > 0 && (
         <section className={styles.section} data-testid="detail-sol">
-          <h4 className={`titre-3 ${styles.sectionTitle}`}>Sous les pieds</h4>
+          <h3 className={`titre-3 ${styles.sectionTitle}`}>Sous les pieds</h3>
           {solDecritParLaSource ? (
             <>
               <ul className={styles.quality}>
@@ -482,7 +482,7 @@ export function ItineraryDetail() {
 
       {(qualite.warnings.length > 0 || solDecritParLaSource || recouvrement) && (
         <section className={styles.section} data-testid="detail-quality">
-          <h4 className={`titre-3 ${styles.sectionTitle}`}>Qualité de la donnée</h4>
+          <h3 className={`titre-3 ${styles.sectionTitle}`}>Qualité de la donnée</h3>
           <ul className={styles.quality}>
             {qualite.warnings.map((avertissement) => (
               <li key={avertissement}>{avertissement}</li>
@@ -552,9 +552,9 @@ export function ItineraryDetail() {
         />
 
         <section className={styles.section} aria-labelledby="elevation-title">
-          <h4 id="elevation-title" className={`titre-3 ${styles.sectionTitle}`}>
+          <h3 id="elevation-title" className={`titre-3 ${styles.sectionTitle}`}>
             Profil altimétrique
-          </h4>
+          </h3>
           {elevationLoading && (
             <Avis ton="attente" mot="Calcul du relief…" role="status" />
           )}
