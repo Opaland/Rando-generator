@@ -182,21 +182,45 @@ describe('fermesDansLeReste', () => {
     ),
   })
   const samples = buildSamples([gr], PAS)
+  const ids = (itin: Itinerary, ech: typeof samples, zone: Itinerary[] = []) =>
+    fermesDansLeReste(itin, ech, zone, PAS).fermes.map((f) => f.osmWayId)
+
+  // Un itinéraire tracé est un seul chemin perso : tout se lit dans ses pas (#1128).
+  it('retrouve, dans le reste d’un tracé dessiné, les chemins fermés de la zone', () => {
+    const zone = itineraire([
+      { id: 1, coords: [est(0), est(1000)] },
+      { id: 2, coords: [est(1000), est(3000)] },
+      { id: 3, coords: [est(3000), est(4000)] },
+    ])
+    zone.ways[1] = { ...zone.ways[1]!, fermeture: { motif: 'pied' } }
+    const dessine: Itinerary = {
+      ...itineraire([{ id: -5, coords: [est(0), est(1000), est(3000), est(4000)] }]),
+      network: 'PERSO',
+    }
+    const ech = buildSamples([dessine], PAS)
+    expect(ids(dessine, ech, [zone])).toEqual([2])
+    // Marché jusqu'à mi-chemin : le reste coupe le chemin fermé, et l'emprunte.
+    const rangs = (jusqua: number) => Array.from({ length: jusqua / PAS + 1 }, (_, i) => i)
+    expect(ids(dessine, marquer(ech, -5, rangs(2000)), [zone])).toEqual([2])
+    // Passé : le reste ne l'emprunte plus.
+    expect(ids(dessine, marquer(ech, -5, rangs(3200)), [zone])).toEqual([])
+    expect(fermesDansLeReste(dessine, ech, [], PAS)).toEqual({ fermes: [], verifie: false })
+  })
 
   it('voit un chemin fermé que la liste des tronçons ne montre pas', () => {
     const ferme = avecFermes(21)
     expect(tronconsRestants(ferme, samples, PAS).some((t) => t.wayIds.includes(21))).toBe(false)
-    expect(fermesDansLeReste(ferme, samples, PAS)).toEqual([21])
+    expect(ids(ferme, samples)).toEqual([21])
   })
 
   it('compte un chemin fermé à moitié fait, pas un chemin fermé déjà parcouru', () => {
     const ferme = avecFermes(10, 11)
     const tous = Array.from({ length: 20 }, (_, i) => i)
     const marches = marquer(marquer(samples, 10, tous), 11, [0, 1, 2])
-    expect(fermesDansLeReste(ferme, marches, PAS)).toEqual([11])
+    expect(ids(ferme, marches)).toEqual([11])
   })
 
   it('se tait sans chemin fermé', () => {
-    expect(fermesDansLeReste(gr, samples, PAS)).toEqual([])
+    expect(ids(gr, samples)).toEqual([])
   })
 })

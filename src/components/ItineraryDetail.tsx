@@ -19,6 +19,7 @@ import {
   seSignale,
   PHRASE_RESEAU_DE_SENTIERS,
 } from '../core/network.ts'
+import { estDessine } from '../core/fermeture.ts'
 import { decrireBalisage } from '../core/balisage.ts'
 import { BaliseReseau } from './BaliseReseau.tsx'
 import { largeurDeLItineraire, phraseDeLargeur } from '../core/largeur.ts'
@@ -117,6 +118,7 @@ export function ItineraryDetail() {
     vues. Posée une fois, ici, plutôt que deux fois plus bas.
   */
   const solDecritParLaSource = vientDOpenStreetMap(itin)
+  const suitOpenStreetMap = solDecritParLaSource || estDessine(itin)
   const lienDuProducteur = lienSortant(itin.details?.lienWeb)
   const ecart =
     userPosition === null
@@ -480,14 +482,14 @@ export function ItineraryDetail() {
         </section>
       )}
 
-      {(qualite.warnings.length > 0 || solDecritParLaSource || recouvrement) && (
+      {(qualite.warnings.length > 0 || suitOpenStreetMap || recouvrement) && (
         <section className={styles.section} data-testid="detail-quality">
           <h3 className={`titre-3 ${styles.sectionTitle}`}>Qualité de la donnée</h3>
           <ul className={styles.quality}>
             {qualite.warnings.map((avertissement) => (
               <li key={avertissement}>{avertissement}</li>
             ))}
-            {solDecritParLaSource && <FermeturesManquantes />}
+            {suitOpenStreetMap && <FermeturesManquantes />}
             {itin.osmUpdatedAt && (
               <li data-testid="detail-osm-updated">
                 Tracé modifié dans OpenStreetMap le{' '}

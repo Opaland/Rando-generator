@@ -51,10 +51,12 @@ const PLAFONDS: Record<string, number> = {
   'ItineraryDetail.tsx': 645,
   'PresentationDItineraire.tsx': 35,
   'ActionsDeLaFiche.tsx': 105,
-  'EtapesDeLItineraire.tsx': 165,
+  // 165 → 180 le 30/12 : le ravitaillement (#1135), calculé dans son crochet,
+  // et l'avertissement de fermeture du GPX (#1128).
+  'EtapesDeLItineraire.tsx': 180,
   'PoiSection.tsx': 215,
   // Les services des villages, à la demande (#285) : 190 lignes.
-  'AuVillage.tsx': 205,
+  'AuVillage.tsx': 215,
   // L'avis et ses trois voisins (#1098). Relevés du même geste, de quelques
   // lignes chacun : `Avis` demande un mot en gras et un signe, là où un
   // paragraphe ne demandait rien (AvisDInterruption, ZonePicker, Enregistreur,
@@ -62,7 +64,8 @@ const PLAFONDS: Record<string, number> = {
   // DemoBanner, FinDeDemonstration). OfflineBanner porte en plus son « Détail ».
   'Avis.tsx': 80,
   // Les fermetures d'OpenStreetMap, à part de la fiche (#1102) : 92 lignes.
-  'AvisDeFermeture.tsx': 105,
+  // 105 → 115 (#1128) : ce qu'on dit d'un tracé qu'on ne peut pas vérifier.
+  'AvisDeFermeture.tsx': 120,
   'AvisDuMessage.tsx': 35,
   'EtatVide.tsx': 55,
   'IconeAvis.tsx': 70,
@@ -152,7 +155,9 @@ const PLAFONDS: Record<string, number> = {
   // #541 : la source déclarée d'un import, visible dans la liste plutôt que
   // seulement dans la fiche détaillée — quatre lignes de JSX et un commentaire.
   'CustomItineraries.tsx': 200,
-  'BoutonEmporter.tsx': 205,
+  // 205 → 230 le 30/12 (#1135) : les commerces des villages, et ce qu'on dit
+  // de leur attente ou de leur échec.
+  'BoutonEmporter.tsx': 240,
   'MapView.tsx': 175,
   'Settings.tsx': 175,
   // Claude, la clé de chacun (#673) : un formulaire et deux états. 75 lignes

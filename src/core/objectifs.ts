@@ -1,6 +1,7 @@
 import { chainWays } from './chainage.ts'
 import { groupesQuiSeTouchent } from './connected.ts'
-import { idsDesCheminsFermes } from './fermeture.ts'
+import { etatDesFermetures, fermeturesEmpruntees, type EtatDesFermetures } from './fermeture.ts'
+import { distanceMeters } from './geo.ts'
 import { metresDe, partFaite, slicePolyline } from './sampling.ts'
 import type { Itinerary, LonLat, Sample } from './types.ts'
 import { STEP_METERS } from './types.ts'
@@ -227,18 +228,50 @@ export function portionsRestantes(
 }
 
 /**
- * Les chemins fermés que `portionsRestantes` emporte (#1121), par identifiant.
- * Tous, comme le fichier : la liste des objectifs s'arrête aux plus longs.
+ * Les fermetures que `portionsRestantes` emporte (#1121).
+ * Toutes, comme le fichier : la liste des objectifs s'arrête aux plus longs.
  */
 export function fermesDansLeReste(
   itinerary: Itinerary,
   samples: Sample[],
+  zone: readonly Itinerary[] = [],
   stepMeters: number = STEP_METERS,
-): number[] {
-  const fermes = idsDesCheminsFermes(itinerary)
-  if (fermes.size === 0) return []
-  const restants = new Set(tronconsSitues(itinerary, samples, stepMeters).map((t) => t.wayId))
-  return [...fermes].filter((id) => restants.has(id))
+): EtatDesFermetures {
+  const etat = etatDesFermetures(itinerary, zone)
+  if (etat.fermes.length === 0) return etat
+  const troncons = tronconsSitues(itinerary, samples, stepMeters)
+  if (itinerary.network === 'PERSO') {
+    // Un seul chemin perso pour tout le tracé : ce sont les pas du reste qui
+    // disent quels chemins d'OpenStreetMap il emprunte encore (#1128).
+    const chemins = new Map(itinerary.ways.map((way) => [way.osmWayId, way.coords]))
+    const pas = troncons.flatMap((t) =>
+      pasEntre(
+        chemins.get(t.wayId) ?? [],
+        (t.rangDebut - 1) * stepMeters,
+        (t.rangFin + 1) * stepMeters,
+      ),
+    )
+    return { ...etat, fermes: fermeturesEmpruntees(pas, zone) }
+  }
+  const restants = new Set(troncons.map((t) => t.wayId))
+  return { ...etat, fermes: etat.fermes.filter((f) => restants.has(f.osmWayId)) }
+}
+
+/**
+ * Les pas **entiers** que touche une portion du chemin. `slicePolyline` coupe
+ * le premier et le dernier, et un pas coupé ne se reconnaît plus.
+ */
+function pasEntre(coords: LonLat[], debut: number, fin: number): [LonLat, LonLat][] {
+  const pas: [LonLat, LonLat][] = []
+  let cumul = 0
+  for (let i = 1; i < coords.length; i++) {
+    const a = coords[i - 1] as LonLat
+    const b = coords[i] as LonLat
+    const suite = cumul + distanceMeters(a, b)
+    if (cumul < fin && suite > debut) pas.push([a, b])
+    cumul = suite
+  }
+  return pas
 }
 
 /** Ce qu'il reste sur un objectif : des mètres, un pourcentage, des tronçons. */

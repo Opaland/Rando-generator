@@ -9,6 +9,7 @@ import type { Itinerary, Track } from '../core/types.ts'
 import type { PointBrut } from '../core/recorder.ts'
 import type { EnteteEnregistrement } from '../core/reprise.ts'
 import type { PoisEmportes } from '../core/poisEmportes.ts'
+import type { ReleveDesVillages } from '../core/village.ts'
 import type { ParcoursDeclare } from '../core/declaratif.ts'
 import {
   ecrireReglage,
@@ -305,6 +306,8 @@ export interface SentiersDb {
   effacerEnregistrement(): Promise<void>
   /** Range les points d'intérêt emportés avec une randonnée (issue #153). */
   ecrirePoisEmportes(pois: PoisEmportes): Promise<void>
+  /** Range le relevé des villages à côté, sans toucher aux points (#1135). */
+  ecrireVillagesEmportes(itineraryId: number, villages: ReleveDesVillages): Promise<void>
   /** Ce qu'on avait emporté pour cet itinéraire, ou `undefined`. */
   lirePoisEmportes(itineraryId: number): Promise<PoisEmportes | undefined>
   /** Oublie ce qu'on avait emporté — quand l'itinéraire disparaît. */
@@ -531,7 +534,18 @@ export async function openSentiersDb(
       return raw.getAll('enregistrementPoints')
     },
     async ecrirePoisEmportes(pois) {
-      await raw.put('poisEmportes', pois)
+      // Lu et réécrit dans la même transaction : les deux demandes finissent
+      // chacune de son côté, et l'une effacerait ce que l'autre vient d'écrire.
+      const tx = raw.transaction('poisEmportes', 'readwrite')
+      const villages = pois.villages ?? (await tx.store.get(pois.itineraryId))?.villages
+      await tx.store.put(villages ? { ...pois, villages } : pois)
+      await tx.done
+    },
+    async ecrireVillagesEmportes(itineraryId, villages) {
+      const tx = raw.transaction('poisEmportes', 'readwrite')
+      const avant = await tx.store.get(itineraryId)
+      await tx.store.put({ itineraryId, pois: [], recuperesLe: villages.releveLe, ...avant, villages })
+      await tx.done
     },
     lirePoisEmportes(itineraryId) {
       return raw.get('poisEmportes', itineraryId)
