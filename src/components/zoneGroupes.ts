@@ -32,6 +32,7 @@ export const GROUPES: { id: ZoneGroup; titre: string }[] = [
   { id: 'nouvelle-aquitaine', titre: 'Nouvelle-Aquitaine, par département' },
   { id: 'bretagne', titre: 'Bretagne, par département' },
   { id: 'pays-de-la-loire', titre: 'Pays de la Loire, par département' },
+  { id: 'normandie', titre: 'Normandie, par département' },
   { id: 'hauts-de-france', titre: 'Hauts-de-France, par département' },
   { id: 'corse', titre: 'Corse' },
   { id: 'outre-mer', titre: 'Outre-mer' },

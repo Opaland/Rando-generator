@@ -28,7 +28,7 @@ export const PIRE_ATTENTE_OVERPASS_MS =
 const DELAI_SERVEUR_S = OVERPASS_TIMEOUT_MS / 1000
 
 /** Regroupement des zones dans l'UI. */
-export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'pays-de-la-loire' | 'hauts-de-france' | 'corse' | 'outre-mer'
+export type ZoneGroup = 'proche' | 'aura' | 'vosges' | 'occitanie' | 'centre-val-de-loire' | 'paca' | 'bourgogne-franche-comte' | 'ile-de-france' | 'nouvelle-aquitaine' | 'bretagne' | 'pays-de-la-loire' | 'normandie' | 'hauts-de-france' | 'corse' | 'outre-mer'
 
 interface OverpassZone {
   id: string
@@ -226,6 +226,14 @@ const PAYS_DE_LA_LOIRE_DEPARTEMENTS: { id: string; label: string; name: string }
   { id: 'maine-et-loire', label: 'Maine-et-Loire', name: 'Maine-et-Loire' },
 ]
 
+/**
+ * La Normandie, département par département — le Calvados (30/12), venu pour
+ * son PDIPR en Licence Ouverte 2.0.
+ */
+const NORMANDIE_DEPARTEMENTS: { id: string; label: string; name: string }[] = [
+  { id: 'calvados', label: 'Calvados', name: 'Calvados' },
+]
+
 /** Sélecteur d'une région, ou d'un département d'outre-mer, par nom OSM. */
 function regionSelector(name: string): string {
   return `area["boundary"="administrative"]["admin_level"="4"]["name"="${name}"]`
@@ -331,6 +339,12 @@ export const ZONES: OverpassZone[] = [
     label: dept.label,
     areaSelectors: [departementSelector(dept.name)],
     group: 'bretagne' as const,
+  })),
+  ...NORMANDIE_DEPARTEMENTS.map((dept) => ({
+    id: dept.id,
+    label: dept.label,
+    areaSelectors: [departementSelector(dept.name)],
+    group: 'normandie' as const,
   })),
   ...HAUTS_DE_FRANCE_DEPARTEMENTS.map((dept) => ({
     id: dept.id,

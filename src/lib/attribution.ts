@@ -445,6 +445,22 @@ export const DEPARTEMENT_SAONE_ET_LOIRE: Credit = {
   lien: 'https://ideo.data.arnia-bfc.fr/databfc/dataset/reseau-departemental-de-randonnees-de-saone-et-loire-balades-vertes/informations',
 }
 
+/** Le PDIPR de la Drôme (#87, 30/12) : les chemins inscrits au plan, publiés par le Département, Licence Ouverte 2.0 ; la date est celle de la fiche. */
+export const DEPARTEMENT_DROME: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département de la Drôme - 10/12/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/plan-departemental-des-itineraires-de-promenade-et-de-randonnee-de-la-drome',
+}
+
+/** Le PDIPR du Calvados (#87, 30/12) : les chemins inscrits au plan, publiés par le Département, Licence Ouverte 2.0 ; la date est celle du fichier servi. */
+export const DEPARTEMENT_CALVADOS: Credit = {
+  quoi: 'Chemins inscrits',
+  qui: 'Département du Calvados - 30/12/2026',
+  licence: 'Licence Ouverte 2.0',
+  lien: 'https://www.data.gouv.fr/datasets/plan-departemental-des-itineraires-de-promenade-et-de-randonnee-pdipr-departement-du-calvados',
+}
+
 /** Le fond **et** les itinéraires, quand le miroir OSM remplace l'IGN. */
 export const OSM_FOND_ET_TRACES: Credit = {
   ...OSM,

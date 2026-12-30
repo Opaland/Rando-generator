@@ -16,6 +16,8 @@ import jeuHautsDeSeine from '../../public/data/pdipr-hauts-de-seine.json?raw'
 import jeuDordogne from '../../public/data/pdipr-dordogne.json?raw'
 import jeuCotesDArmor from '../../public/data/pdipr-cotes-d-armor.json?raw'
 import jeuFinistere from '../../public/data/pdipr-finistere.json?raw'
+import jeuDrome from '../../public/data/pdipr-drome.json?raw'
+import jeuCalvados from '../../public/data/pdipr-calvados.json?raw'
 import jeuSaoneEtLoire from '../../public/data/pdipr-saone-et-loire.json?raw'
 import jeuLoirEtCher from '../../public/data/pdipr-loir-et-cher.json?raw'
 import jeuPasDeCalais from '../../public/data/pdipr-pas-de-calais.json?raw'
@@ -1125,5 +1127,55 @@ describe('le jeu embarqué de la zone saone-et-loire', () => {
 
   it('dit d’où il vient et sa licence', () => {
     expect(brut.source).toBe('Département de Saône-et-Loire - 06/01/2026 — circuits « Balades vertes », Licence Ouverte 2.0')
+  })
+})
+
+describe('le jeu embarqué de la zone drome', () => {
+  const brut = JSON.parse(jeuDrome) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('drome')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 3734 livrées', () => {
+    expect(lire().features).toHaveLength(3734)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe('Département de la Drôme - 10/12/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0')
+  })
+})
+
+describe('le jeu embarqué de la zone calvados', () => {
+  const brut = JSON.parse(jeuCalvados) as {
+    source?: string
+    features: { geometry: { coordinates: unknown[] } }[]
+  }
+  const lire = () => {
+    const jeu = jeuPdiprPour('calvados')
+    expect(jeu, 'la zone ne désigne plus de jeu PDIPR').not.toBeNull()
+    return parseReseauPdipr(brut, jeu!.emprise)
+  }
+
+  it('se lit en lignes : les 40381 livrées', () => {
+    expect(lire().features).toHaveLength(40381)
+  })
+
+  it('n’embarque aucune ligne que la lecture écarterait', () => {
+    const lignesLivrees = brut.features.reduce((t, f) => t + f.geometry.coordinates.length, 0)
+    expect(lire().features).toHaveLength(lignesLivrees)
+  })
+
+  it('dit d’où il vient et sa licence', () => {
+    expect(brut.source).toBe('Département du Calvados - 30/12/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0')
   })
 })

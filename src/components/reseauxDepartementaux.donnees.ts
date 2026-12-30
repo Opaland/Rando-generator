@@ -9,6 +9,8 @@ import {
   DEPARTEMENT_PYRENEES_ATLANTIQUES,
   DEPARTEMENT_LOIR_ET_CHER,
   DEPARTEMENT_SAONE_ET_LOIRE,
+  DEPARTEMENT_DROME,
+  DEPARTEMENT_CALVADOS,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_GARD,
   DEPARTEMENT_GERS,
@@ -121,5 +123,15 @@ export const TRONCONS_SANS_NOM: readonly {
     credit: DEPARTEMENT_SAONE_ET_LOIRE,
     reseau: 'réseau des circuits « Balades vertes » du Département',
     horsDuPlan: true,
+  },
+  {
+    ou: 'Dans la Drôme',
+    credit: DEPARTEMENT_DROME,
+    reseau: 'réseau des chemins que le Département y inscrit',
+  },
+  {
+    ou: 'Dans le Calvados',
+    credit: DEPARTEMENT_CALVADOS,
+    reseau: 'réseau des chemins que le Département y inscrit',
   },
 ]

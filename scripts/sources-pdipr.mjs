@@ -328,6 +328,28 @@ export const SOURCES_PDIPR = {
     source: "Département de Saône-et-Loire - 06/01/2026 — circuits « Balades vertes », Licence Ouverte 2.0",
     nom: "Saône-et-Loire",
   },
+  /*
+    La Drôme, le 30/12 : le WFS du Département (`geoflux.ladrome.fr`), en
+    WGS84, `lov2` sur sa fiche data.gouv.fr. Injoignable depuis le conteneur de
+    la routine ; répond depuis un poste ordinaire.
+  */
+  drome: {
+    url:
+      "https://geoflux.ladrome.fr/geoserver/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature" +
+      "&TYPENAMES=departement_26:v_pdipr&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+    source: "Département de la Drôme - 10/12/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0",
+    nom: "Drôme",
+  },
+  /*
+    Le Calvados, le 30/12 : le GeoJSON du Département, en WGS84, `lov2` sur sa
+    fiche data.gouv.fr. Même remarque ; la racine de `data.calvados.fr` rend
+    403, le fichier non.
+  */
+  calvados: {
+    url: "https://data.calvados.fr/environnement/pdipr.geojson",
+    source: "Département du Calvados - 30/12/2026 — chemins inscrits au PDIPR, Licence Ouverte 2.0",
+    nom: "Calvados",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

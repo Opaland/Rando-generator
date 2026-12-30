@@ -51,6 +51,9 @@
     npm run pdipr -- saone-et-loire chemin/l_axe_rando_71.shp
                              (depuis le 30/12 : le .shp du zip publié sur
                              IDéO BFC)
+    npm run pdipr -- drome   (depuis le 30/12 : le WFS du Département)
+    npm run pdipr -- calvados
+                             (depuis le 30/12 : le GeoJSON du Département)
     npm run pdipr -- loir-et-cher
                              (depuis le 29/12)
     npm run pdipr -- pyrenees-atlantiques

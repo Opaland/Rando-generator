@@ -264,6 +264,9 @@ Revérifié le 18/10 contre GitHub : **#160 est close** (#259, le lien
   - **Saône-et-Loire** — **livrée le 30/12**, en réseau de fond (les 197
     circuits « Balades vertes », balisés), avec sa zone (groupe
     « Bourgogne-Franche-Comté ») ;
+  - **Drôme** et **Calvados** — **livrés le 30/12**, en réseau de fond (les
+    chemins inscrits au plan) ; le Calvados arrive avec sa zone (groupe
+    « Normandie ») ;
   - les autres départements de la file avancent un par jour : leur état
     est dans `docs/routine-pdipr/ETAT.md`, pas ici ;
 - **#88 — l'API Geotrek du Parc du Pilat**, ~200 circuits balisés.

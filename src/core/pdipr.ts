@@ -14,6 +14,8 @@ import {
   DEPARTEMENT_MAINE_ET_LOIRE,
   DEPARTEMENT_PYRENEES_ATLANTIQUES,
   DEPARTEMENT_LOIR_ET_CHER,
+  DEPARTEMENT_DROME,
+  DEPARTEMENT_CALVADOS,
   DEPARTEMENT_SAONE_ET_LOIRE,
   DEPARTEMENT_FINISTERE,
   DEPARTEMENT_LOIRE_ATLANTIQUE,
@@ -320,6 +322,18 @@ const EMPRISE_LOIR_ET_CHER: Emprise = { ouest: 0.51, est: 2.31, sud: 47.14, nord
 const EMPRISE_SAONE_ET_LOIRE: Emprise = { ouest: 3.62, est: 5.1, sud: 46.16, nord: 46.99 }
 
 /**
+ * L'emprise de la zone Drôme, à environ 5 km près, mesurée le 30/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_DROME: Emprise = { ouest: 4.63, est: 5.75, sud: 44.11, nord: 45.36 }
+
+/**
+ * L'emprise de la zone Calvados, à environ 5 km près, mesurée le 30/12 sur le jeu
+ * lui-même. Garde, pas filtre.
+ */
+const EMPRISE_CALVADOS: Emprise = { ouest: -1.21, est: 0.52, sud: 48.71, nord: 49.47 }
+
+/**
  * Ce que le producteur dit d'un objet, quand il le dit : les propriétés
  * brutes de l'export, que seul le script de préparation voit.
  */
@@ -354,6 +368,14 @@ const SIGNALE_LOIR_ET_CHER =
   /priv|disparu|int[ée]rrompu|supprimer|non inscrit|inexistant|clôtur|grillage|impossible|appartient désormais|à faire adopter|échangeur/i
 
 /**
+ * Ce que le Calvados écrit dans le nom d'un chemin (`pdipr_tex`) qui n'est
+ * plus marchable ou doit quitter le plan : la règle de #960. « désincrire »
+ * est la graphie du jeu. « a revoir » et « n'existe pas au cadastre » parlent
+ * du statut foncier, pas du chemin : ils restent.
+ */
+const SIGNALE_CALVADOS = /supprimer|d[ée]sins?crire|impraticable/i
+
+/**
  * L'Isère depuis le 18/10 ; l'Ain depuis le 21/10, quand data.gouv.fr a de
  * nouveau répondu (il coupait les connexions le 18 — on n'embarque pas un
  * jeu qu'on n'a pas lu) ; le Rhône depuis le 09/11 ; le Puy-de-Dôme depuis le
@@ -366,7 +388,7 @@ const SIGNALE_LOIR_ET_CHER =
  * depuis le 22/12 ; le Finistère depuis le 25/12 ; la Loire-Atlantique depuis
  * le 27/12 ; la Charente, l'Hérault, l'Indre-et-Loire et le Maine-et-Loire
  * depuis le 28/12 ; les Pyrénées-Atlantiques et le Loir-et-Cher depuis le
- * 29/12 ; la Saône-et-Loire depuis le 30/12.
+ * 29/12 ; la Saône-et-Loire, la Drôme et le Calvados depuis le 30/12.
  *
  * L'Ain publie des **boucles nommées**, pas des tronçons, et elles
  * pourraient devenir des itinéraires comme celles de la Métropole. Elles
@@ -713,6 +735,29 @@ const JEUX_PAR_ZONE: Readonly<Record<string, JeuPdipr>> = {
     fichier: 'data/pdipr-saone-et-loire.json',
     emprise: EMPRISE_SAONE_ET_LOIRE,
     credit: DEPARTEMENT_SAONE_ET_LOIRE,
+  },
+  /*
+    La Drôme depuis le 30/12 : les 3 252 objets inscrits au plan, tous à l'état
+    « Actif ». Des chemins ruraux surtout, et depuis 2019 des voies publiques et
+    des parcelles privées inscrites à la demande des communes, dit la fiche ;
+    28 sont des accès à une via ferrata ou à un site de spéléologie. Aucun champ
+    de diffusion, donc pas de règle `retenir`. Pas un réseau balisé.
+  */
+  drome: { fichier: 'data/pdipr-drome.json', emprise: EMPRISE_DROME, credit: DEPARTEMENT_DROME },
+  /*
+    Le Calvados depuis le 30/12 : 11 388 chemins inscrits, dont 1 566 km de
+    voies communales (`pdipr_class` en VC) que le Département inscrit avec le
+    reste. Écartés, les quatre que leur nom dit à supprimer, à désinscrire ou
+    impraticables. Pas un réseau balisé.
+  */
+  calvados: {
+    fichier: 'data/pdipr-calvados.json',
+    emprise: EMPRISE_CALVADOS,
+    credit: DEPARTEMENT_CALVADOS,
+    retenir: (proprietes) => {
+      const texte = proprietes?.['pdipr_tex']
+      return typeof texte !== 'string' || !SIGNALE_CALVADOS.test(texte)
+    },
   },
 }
 
