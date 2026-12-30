@@ -46,9 +46,9 @@ export function PoiSection({
 }: PoiSectionProps) {
   return (
     <section className={styles.section} aria-labelledby="poi-title">
-      <h4 id="poi-title" className={`titre-3 ${styles.sectionTitle}`}>
+      <h3 id="poi-title" className={`titre-3 ${styles.sectionTitle}`}>
         Points d’intérêt
-      </h4>
+      </h3>
       {poisLoading && (
         <Avis ton="attente" mot="Recherche autour du tracé…" role="status" />
       )}

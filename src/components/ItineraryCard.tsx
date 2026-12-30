@@ -45,7 +45,7 @@ export function ItineraryCard() {
     >
       <header className={styles.header}>
         <BaliseReseau network={itin.network} tag={itin.osmcSymbol} />
-        <h3 className={`titre-2 ${styles.name}`}>{displayName(itin)}</h3>
+        <h2 className={`titre-2 ${styles.name}`}>{displayName(itin)}</h2>
         <button
           type="button"
           className="btn-icon-close"

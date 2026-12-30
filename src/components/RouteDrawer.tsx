@@ -50,7 +50,7 @@ function PanneauDuTrace() {
       }}
     >
       <header className={styles.header}>
-        <h3 className={`titre-1 ${styles.title}`}>Tracer un itinéraire</h3>
+        <h2 className={`titre-1 ${styles.title}`}>Tracer un itinéraire</h2>
         <button
           type="button"
           className="btn-icon-close"

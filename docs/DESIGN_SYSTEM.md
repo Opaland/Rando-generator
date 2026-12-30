@@ -322,13 +322,14 @@ Des seuils et des hauteurs partagés entre plusieurs feuilles, pas des espaces.
 | `--cible-mini` | `32px` | Hauteur minimale d’une commande ; 44 px au doigt (WCAG 2.5.5) |
 | `--hauteur-onglets-mini` | `56px` | Barre d’onglets, sans la marge du système |
 | `--hauteur-onglets` | `var(--hauteur-onglets-mini)` | Barre d’onglets |
-| `--hauteur-poignee` | `52px` | Feuille repliée |
+| `--hauteur-poignee-mini` | `52px` | Feuille repliée, à taille ordinaire |
+| `--hauteur-poignee` | `var(--hauteur-poignee-mini)` | Feuille repliée |
 | `--hauteur-feuille-moitie` | `48vh` | Feuille à mi-hauteur |
 | `--largeur-fiche` | `380px` | Fiche, au bureau |
-| `--hauteur-fiche` | `min(50vh, 480px)` | Fiche, au téléphone |
+| `--hauteur-fiche` | `calc( min(50vh, 480px) + var(--hauteur-poignee) - var(--hauteur-poignee-mini) )` | Fiche, au téléphone |
 | `--haut-de-la-fiche` | `calc( var(--hauteur-fiche) + env(safe-area-inset-bottom, 0px) )` | La même, marge du système comprise |
 | `--largeur-trace` | `340px` | Panneau de tracé, au bureau |
-| `--hauteur-trace` | `min(60vh, 460px)` | Panneau de tracé, au téléphone |
+| `--hauteur-trace` | `min( 60vh, 460px, max(216px, 100vh - var(--hauteur-poignee) - var(--hauteur-onglets) - 80px) )` | Panneau de tracé, au téléphone |
 | `--bas-des-commandes` | `214px` | Où finissent les commandes de la carte |
 | `--bande-attribution` | `calc( 64px + var(--hauteur-onglets) + var(--hauteur-poignee) )` | Ce que le crédit réserve en bas de la carte |
 

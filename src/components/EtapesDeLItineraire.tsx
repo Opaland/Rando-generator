@@ -71,9 +71,9 @@ export function EtapesDeLItineraire({
 
   return (
     <section className={styles.section} aria-labelledby="stages-title">
-              <h4 id="stages-title" className={`titre-3 ${styles.sectionTitle}`}>
+              <h3 id="stages-title" className={`titre-3 ${styles.sectionTitle}`}>
                 Étapes
-              </h4>
+              </h3>
               <p className={styles.hint} data-testid="etapes-explication">
                 {nombreDeCoupuresCalees > 0
                   ? `Découpage calculé en tranches d’environ ${String(

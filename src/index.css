@@ -397,7 +397,11 @@
      vieillira. Les deux sont repris tels quels dans
      `ItineraryDetail.module.css`. */
   --largeur-fiche: 380px;
-  --hauteur-fiche: min(50vh, 480px);
+  /* Une poignée plus haute que son plancher — texte agrandi — pousse la fiche
+     d'autant : elle ne perd rien à la compter (#1161). */
+  --hauteur-fiche: calc(
+    min(50vh, 480px) + var(--hauteur-poignee) - var(--hauteur-poignee-mini)
+  );
   /* Le haut de la fiche, mesuré du bas du cadre : elle se pose au-dessus de
      la poignée et des onglets, mais sa hauteur les compte déjà (empreinte de
      #80). Ce qui s'écarte d'elle part de ce bord-ci : le crédit relevé, et
@@ -412,13 +416,24 @@
      de la carte s'écartent de lui en dérivant de ces nombres-ci, repris
      tels quels par `RouteDrawer.module.css`. */
   --largeur-trace: 340px;
-  --hauteur-trace: min(60vh, 460px);
+  /* Bornée pour que « Ma position », posée au-dessus, reste à l'écran quand la
+     poignée et les onglets grandissent : 80 px sont le bouton à 200 % et sa
+     marge. Le plancher de 216 px garde le panneau d'avant sur un écran bas de
+     360 px ; il est tranché au jugement (§2). */
+  --hauteur-trace: min(
+    60vh,
+    460px,
+    max(216px, 100vh - var(--hauteur-poignee) - var(--hauteur-onglets) - 80px)
+  );
   /* Hauteur de la feuille repliée : juste sa poignée. Posée ici parce que
      deux choses en dépendent — la feuille elle-même, et les commandes de la
      carte qui doivent rester au-dessus d'elle pour ne pas cacher
      l'attribution (AUDIT_UX.md, constat U4). Deux nombres séparés dérivent
-     en silence : c'est déjà arrivé à `--hauteur-onglets`. */
-  --hauteur-poignee: 52px;
+     en silence : c'est déjà arrivé à `--hauteur-onglets`.
+     Valeur de départ : `useHauteurMesuree.ts` la remesure au téléphone. À
+     200 % de texte, la poignée fait 112 px (#1161). */
+  --hauteur-poignee-mini: 52px;
+  --hauteur-poignee: var(--hauteur-poignee-mini);
   /* Hauteur de la feuille à mi-course, écrite une seule fois.
      Trois choses en dépendent : la feuille elle-même, la même sous la
      disposition à onglets (qui lui retranche la barre), et les commandes de

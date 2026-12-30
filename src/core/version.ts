@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.13.1'
+export const VERSION = '1.13.2'
 
 export const NOUVEAUTES = [
-  'Installée sur votre téléphone, l’application continue d’être reconnue comme la même.',
-  'Hors ligne, plus de fausse annonce ; le réseau revenu, la vraie arrive aussitôt.',
-  'Claude ne propose plus comme « pas encore faite » une sortie que vous avez bouclée.',
+  'Sur une tablette ou un téléphone couché, le zoom se touche même fiche ouverte.',
+  'Avec un texte agrandi, la fiche écrit le nom de l’itinéraire en entier.',
+  'Au clavier, on ne passe plus sur des boutons cachés par le panneau.',
 ] as const

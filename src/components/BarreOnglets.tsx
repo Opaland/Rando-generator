@@ -63,7 +63,7 @@ export function BarreOnglets({
   // différentes.
   const vientDeBalayer = useRef(false)
   const barre = useRef<HTMLElement>(null)
-  useHauteurMesuree(barre)
+  useHauteurMesuree(barre, 'onglets')
 
   const indexActif = ONGLETS.findIndex((o) => o.cle === actif)
 

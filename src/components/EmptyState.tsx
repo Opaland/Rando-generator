@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
 import { useAPropos } from '../store/aPropos.ts'
 import { parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
+import { useDeborde } from '../lib/deborde.ts'
 import styles from './EmptyState.module.css'
 
 /**
@@ -31,6 +32,7 @@ export function EmptyState({
   }
   const [prepare, setPrepare] = useState(false)
   const carte = useRef<HTMLDivElement>(null)
+  const [poserLeCorps, deborde] = useDeborde()
 
   /*
     Au premier lancement, le guide prend le focus (#751) : sans cela, dix
@@ -57,7 +59,11 @@ export function EmptyState({
   const fermer = () => {
     // Le guide part avec ce qui le ferme : le focus va au rappel qui le
     // rouvre (#752) — « À propos », quand des données ont remplacé ce rappel.
-    rendreLeFocusA(parTestId(avecExemple ? 'onboarding-rouvrir' : 'about-open'))
+    // Écran bas, la feuille s'ouvre en grand et cache ce rappel : la poignée.
+    rendreLeFocusA(
+      parTestId(avecExemple ? 'onboarding-rouvrir' : 'about-open'),
+      parTestId('sheet-handle'),
+    )
     void fermerGuide()
   }
 
@@ -102,7 +108,16 @@ export function EmptyState({
           au premier lancement) et U4 (l'attribution jamais recouverte) sur
           un 360 × 640.
         */}
-        <div className={`${styles.corps} ombres-defilement`} data-testid="guide-corps">
+        <div
+          ref={poserLeCorps}
+          className={`${styles.corps} ombres-defilement`}
+          data-testid="guide-corps"
+          /* Comme la fiche : un arrêt au clavier seulement quand il y a à
+             faire défiler (WCAG 2.1.1, #1160). */
+          role={deborde ? 'group' : undefined}
+          aria-labelledby={deborde ? 'guide-titre' : undefined}
+          tabIndex={deborde ? 0 : undefined}
+        >
           {/* Ce qu'on obtient, avant comment on s'y prend (#914). */}
           <p className={styles.promesse} data-testid="guide-promesse">
             Voyez quels sentiers balisés vous avez déjà parcourus, et ce qu’il

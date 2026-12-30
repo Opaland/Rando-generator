@@ -34,8 +34,14 @@ export function useBasDesCommandes(
     mesurer()
     const observateur = new ResizeObserver(mesurer)
     observateur.observe(coin)
+    observateur.observe(conteneur)
+    // Fiche ou tracé ouvert, le coin descend sans changer de taille (#1158) :
+    // tablette tournée, la mesure gardait l'ancienne place.
+    const deplacements = new MutationObserver(mesurer)
+    deplacements.observe(racine, { attributeFilter: ['data-fiche', 'data-trace'] })
     return () => {
       observateur.disconnect()
+      deplacements.disconnect()
       racine.style.removeProperty('--bas-des-commandes')
     }
   }, [containerRef, ready])

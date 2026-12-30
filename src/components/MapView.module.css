@@ -12,6 +12,9 @@
   /* En rem : l'attribution doit grossir avec le reste quand on a du mal à
      lire, sans quoi le seul texte de la carte reste illisible. */
   font-size: var(--texte-mention);
+  /* MapLibre fige l'interligne à 20 px : à 200 %, les lignes se montaient
+     dessus (#1161). */
+  line-height: max(20px, 1.2em);
   background: rgba(var(--papier-rvb), 0.85);
 }
 
