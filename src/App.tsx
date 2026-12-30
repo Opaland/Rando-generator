@@ -39,6 +39,7 @@ import { InstallButton } from './components/InstallButton.tsx'
 import { ModeSwitch } from './components/ModeSwitch.tsx'
 import {
   guideDemarrageVisible,
+  guideDisponible,
   rappelGuideVisible,
   sectionsVisibles,
 } from './core/affichage.ts'
@@ -272,6 +273,7 @@ function App() {
     else delete racine.dataset['trace']
   }, [traceOuvert])
   const ouvrirAPropos = useAPropos((s) => s.ouvrir)
+  const guideDemande = useAPropos((s) => s.guideDemande)
   /**
    * null = personne n'a touché la poignée, la position se déduit de l'état
    * (voir `positionInitiale`, qui porte les raisons). Dès qu'on la touche,
@@ -282,7 +284,7 @@ function App() {
   const positionVoulue =
     feuille ??
     positionInitiale({
-      guideAffiche: guideDemarrageVisible(donnees, guideFerme),
+      guideAffiche: guideDemarrageVisible(donnees, guideFerme, guideDemande),
       zoneRestauree: zoneRestoredAtStartup,
     })
   const position = positionPeinte(positionVoulue, ecranBas)
@@ -374,6 +376,20 @@ function App() {
     )
     changerDOnglet('sorties', 'traces')
   }
+
+  // Rouvert depuis « À propos » (#767), le guide est peint sur la carte : au
+  // téléphone, la feuille s'efface. Une zone choisie le referme, sinon il
+  // couvrirait ce qu'il vient de faire charger.
+  useEffect(
+    () =>
+      useAPropos.subscribe((etat, precedent) => {
+        if (etat.guideDemande && !precedent.guideDemande) setFeuille('repliee')
+      }),
+    [],
+  )
+  useEffect(() => {
+    if (zoneLoading) useAPropos.getState().oublierLeGuide()
+  }, [zoneLoading])
 
   // « Réglages, section Claude » : un renvoi posé dans une fiche de sortie,
   // loin d'ici, et qui doit pourtant changer d'onglet (#762).
@@ -787,10 +803,13 @@ function App() {
           >
             <MapView />
           </Suspense>
-          {guideDemarrageVisible(donnees, guideFerme) && (
-            <EmptyState onAjouterDesSorties={allerImporter} />
+          {guideDemarrageVisible(donnees, guideFerme, guideDemande) && (
+            <EmptyState
+              onAjouterDesSorties={allerImporter}
+              avecExemple={guideDisponible(donnees)}
+            />
           )}
-          {rappelGuideVisible(donnees, guideFerme) && (
+          {rappelGuideVisible(donnees, guideFerme, guideDemande) && (
             <button
               type="button"
               className={`btn-carte ${styles.rappelGuide}`}

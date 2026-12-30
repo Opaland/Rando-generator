@@ -32,6 +32,7 @@ const feuilles: Record<string, string> = import.meta.glob('../../src/**/*.module
 /** « fichier balise » → pourquoi ce titre n'a pas de rang. */
 const SANS_RANG: Readonly<Record<string, string>> = {
   'App.tsx h1': 'la marque, dans l’en-tête : un logotype, pas un titre de contenu',
+  'AuVillage.tsx summary': 'une ligne de liste qu’on déplie, au corps du texte (#285)',
   'RedactionClaude.tsx summary': 'dépli dans une phrase, au corps du texte',
   'QuestionsClaude.tsx summary': 'dépli dans une phrase, au corps du texte',
   'VenirDeStrava.tsx summary': 'dépli sous la phrase d’import, à sa taille',

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAppStore } from '../store/appStore.ts'
+import { useAPropos } from '../store/aPropos.ts'
 import { parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
 import styles from './EmptyState.module.css'
 
@@ -9,15 +10,25 @@ import styles from './EmptyState.module.css'
  */
 let dejaMonte = false
 
-/** Guide de premier lancement, affiché tant qu'aucune donnée n'est chargée. */
+/**
+ * Guide de premier lancement, affiché tant qu'aucune donnée n'est chargée, ou
+ * rouvert depuis « À propos » (#767).
+ */
 export function EmptyState({
   onAjouterDesSorties,
+  avecExemple,
 }: {
   onAjouterDesSorties: () => void
+  /** Faux quand des données sont là : l'exemple prendrait leur place à l'écran. */
+  avecExemple: boolean
 }) {
   const demarrerDemonstration = useAppStore((s) => s.demarrerDemonstration)
   const setGuideFerme = useAppStore((s) => s.setGuideFerme)
-  const fermerGuide = () => setGuideFerme(true)
+  const oublierLeGuide = useAPropos((s) => s.oublierLeGuide)
+  const fermerGuide = () => {
+    oublierLeGuide()
+    return setGuideFerme(true)
+  }
   const [prepare, setPrepare] = useState(false)
   const carte = useRef<HTMLDivElement>(null)
 
@@ -45,8 +56,8 @@ export function EmptyState({
 
   const fermer = () => {
     // Le guide part avec ce qui le ferme : le focus va au rappel qui le
-    // rouvre (#752).
-    rendreLeFocusA(parTestId('onboarding-rouvrir'))
+    // rouvre (#752) — « À propos », quand des données ont remplacé ce rappel.
+    rendreLeFocusA(parTestId(avecExemple ? 'onboarding-rouvrir' : 'about-open'))
     void fermerGuide()
   }
 
@@ -102,22 +113,25 @@ export function EmptyState({
                 Un premier essai de mise en page l'avait réduite à zéro
                 pixel sans qu'aucun test ne s'en aperçoive. */}
             <li data-testid="guide-etape-1">
-              <strong>Choisissez une zone</strong>, ou un numéro
-              d’itinéraire comme «&nbsp;GR&nbsp;20&nbsp;».
+              Dans l’onglet Carte, <strong>choisissez une zone</strong> ou un
+              numéro comme «&nbsp;GR&nbsp;20&nbsp;».
             </li>
             <li>
-              <strong>Ajoutez vos sorties</strong> (fichiers GPX, export
-              Strava) ou enregistrez-les ici en marchant.
+              Dans <strong>Sorties › Mes sorties</strong>, ajoutez vos fichiers
+              GPX ou votre export Strava. «&nbsp;Enregistrer une sortie&nbsp;»
+              la note en marchant.
             </li>
             <li>
-              <strong>Lisez votre progression</strong> sur la carte, en
-              kilomètres et en pourcentage.
+              Dans l’onglet Progression, <strong>lisez ce que vous avez
+              parcouru</strong>, en kilomètres et en pourcentage.
             </li>
           </ol>
-          <p className={styles.demoAide}>
-            L’exemple montre de vraies boucles autour de Lyon et trois sorties
-            fictives. Rien n’est enregistré.
-          </p>
+          {avecExemple && (
+            <p className={styles.demoAide}>
+              L’exemple montre de vraies boucles autour de Lyon et trois sorties
+              fictives. Rien n’est enregistré.
+            </p>
+          )}
           <p className={styles.privacy}>
             Vos sorties restent dans votre navigateur : leurs points GPS ne
             partent nulle part. Le fond de carte, lui, vient de l’IGN —
@@ -125,28 +139,30 @@ export function EmptyState({
           </p>
         </div>
         <div className={styles.actions}>
-          <button
-            type="button"
-            className={`btn-primary ${styles.demo}`}
-            data-testid="voir-un-exemple"
-            disabled={prepare}
-            onClick={() => {
-              setPrepare(true)
-              void demarrerDemonstration().finally(() => {
-                setPrepare(false)
-                // Le guide part avec le bouton, le focus restait sur BODY (#887).
-                // Exemple raté, il revient au bouton. Et plus rien une fois
-                // l'exemple quitté : `DemoBanner` rend alors le focus lui-même.
-                const enCours = useAppStore.getState().demonstration
-                const vers = (id: string) => () =>
-                  useAppStore.getState().demonstration === enCours ? parTestId(id)() : null
-                if (enCours) rendreLeFocusA(vers('demo-quitter'), vers('sheet-handle'))
-                else rendreLeFocusA(vers('voir-un-exemple'))
-              })
-            }}
-          >
-            {prepare ? 'Préparation…' : 'Voir un exemple'}
-          </button>
+          {avecExemple && (
+            <button
+              type="button"
+              className={`btn-primary ${styles.demo}`}
+              data-testid="voir-un-exemple"
+              disabled={prepare}
+              onClick={() => {
+                setPrepare(true)
+                void demarrerDemonstration().finally(() => {
+                  setPrepare(false)
+                  // Le guide part avec le bouton, le focus restait sur BODY (#887).
+                  // Exemple raté, il revient au bouton. Et plus rien une fois
+                  // l'exemple quitté : `DemoBanner` rend alors le focus lui-même.
+                  const enCours = useAppStore.getState().demonstration
+                  const vers = (id: string) => () =>
+                    useAppStore.getState().demonstration === enCours ? parTestId(id)() : null
+                  if (enCours) rendreLeFocusA(vers('demo-quitter'), vers('sheet-handle'))
+                  else rendreLeFocusA(vers('voir-un-exemple'))
+                })
+              }}
+            >
+              {prepare ? 'Préparation…' : 'Voir un exemple'}
+            </button>
+          )}
           <button
             type="button"
             className="btn-secondary"

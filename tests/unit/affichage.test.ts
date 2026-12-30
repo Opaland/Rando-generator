@@ -127,6 +127,13 @@ describe('guide de démarrage', () => {
     expect(guideDemarrageVisible(rien, false)).toBe(true)
   })
 
+  it('rouvert depuis « À propos », il s’affiche malgré des données et une fermeture (#767)', () => {
+    for (const donnees of [rien, { ...rien, traces: true }]) {
+      expect(guideDemarrageVisible(donnees, true, true)).toBe(true)
+      expect(rappelGuideVisible(donnees, true, true)).toBe(false)
+    }
+  })
+
   /**
    * La seule règle qui compte vraiment : fermer ne doit pas faire disparaître
    * le moyen de rouvrir. Les deux conditions sont exclusives et couvrent

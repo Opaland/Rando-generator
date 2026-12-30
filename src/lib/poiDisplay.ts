@@ -1,3 +1,4 @@
+import { dateDeReleve, declareQuelqueChose } from '../core/releveOsm.ts'
 import type { PoiDetails, PoiKind } from '../core/types.ts'
 
 /** Libellés et couleurs des catégories de POI, partagés entre la carte et la fiche détail. */
@@ -121,4 +122,32 @@ export function mentionEau(details: PoiDetails): string | null {
   else if (details.spring) morceaux.push('potabilité non renseignée')
   if (details.seasonal) morceaux.push('saisonnière')
   return morceaux.length > 0 ? morceaux.join(' · ') : null
+}
+
+/**
+ * Ce qu'OpenStreetMap annonce d'un point, pour la fiche et pour les villages
+ * (#285) : une seule écriture, que les deux listes lisent (§4ter).
+ *
+ * « ouvert Mo-Sa 08:00-19:00 » affirmait l'état du monde à partir d'une
+ * déclaration : `opening_hours` est ce qu'un contributeur a saisi un jour, pas
+ * ce que la porte fait aujourd'hui. En montagne la fermeture saisonnière est la
+ * règle et n'y figure presque jamais. Se fier à ce mot, c'est arriver devant
+ * une supérette fermée avec un sac vide. « annoncé » remet la phrase à qui la
+ * tient.
+ *
+ * La date de relevé suit, et seulement quand le point déclare quelque chose à
+ * juger : c'est elle qui décide qu'on téléphone avant de descendre au village.
+ * Sur un point qui n'annonce rien, elle deviendrait le bruit qui empêche de la
+ * voir là où elle sert.
+ */
+export function faitsAnnonces(details: PoiDetails): string[] {
+  const { capacity, openingHours, elevation, operator, phone, osmUpdatedAt } = details
+  return [
+    capacity && `${capacity} places`,
+    openingHours && `annoncé ouvert ${openingHours}`,
+    elevation && `${elevation} m`,
+    operator,
+    phone,
+    declareQuelqueChose(details) ? dateDeReleve(osmUpdatedAt) : null,
+  ].filter((fait): fait is string => Boolean(fait))
 }
