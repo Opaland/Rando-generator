@@ -97,7 +97,7 @@ supposé.
 
 **Non-but, définitif** : un compte et une synchronisation serveur.
 
-**Une exception voulue à « rien ne sort »** : Claude (#673, #794). À la demande et avec la clé de chacun, partent une question ou une demande de sortie, des totaux (part parcourue comprise) et des noms publics — jamais une trace ni une position ; la nuit, avec la clé du dépôt, seulement des faits publics.
+**Une exception voulue à « rien ne sort »** : Claude (#673, #794). À la demande et avec la clé de chacun, partent une question ou une demande de sortie, des totaux (part parcourue et itinéraires déjà faits compris) et des noms publics — jamais une trace ni une position ; la nuit, avec la clé du dépôt, seulement des faits publics.
 
 ---
 

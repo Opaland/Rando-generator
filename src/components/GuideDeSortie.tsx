@@ -124,7 +124,7 @@ export function GuideDeSortie() {
       </form>
       <p className={styles.aide}>
         Claude reçoit votre demande, puis les itinéraires publics de la zone
-        qu’il cherche, avec la part que vous en avez parcourue — jamais votre
+        qu’il cherche, avec la part que vous en avez parcourue et ceux déjà faits — jamais votre
         position, le parcours GPS d’une sortie ni vos itinéraires personnels.
       </p>
       {caduque && (

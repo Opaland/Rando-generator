@@ -85,9 +85,23 @@ describe('chercher_itineraires', () => {
     const coche = { ...donnees, coches: new Set([2]) }
     expect(chercher({ nonTermines: true }, coche).itineraires.map((i) => i.id)).toEqual([1])
     expect(chercher({}, coche).itineraires.find((i) => i.id === 2)).toMatchObject({
+      dejaFait: true,
       pct: null,
       kmRestants: null,
     })
+    // Coché et effleuré par une autre sortie : la part se dit, pas un reste à faire.
+    expect(chercher({}, { ...donnees, coches: new Set([1]) }).itineraires.find((i) => i.id === 1)).toMatchObject({
+      dejaFait: true,
+      pct: 25,
+      kmRestants: null,
+    })
+  })
+
+  it('dit ce qui est déjà fait, et se tait tant que ce n’est pas calculé', () => {
+    const faits = (d: typeof donnees) =>
+      Object.fromEntries(chercher({}, d).itineraires.map((i) => [String(i.id), i.dejaFait]))
+    expect(faits(donnees)).toEqual({ 1: false, 2: false, 4: true })
+    expect(faits({ ...donnees, resultats: null as never, coches: new Set([2]) })).toEqual({ 1: null, 2: true, 4: null })
   })
 
   it('sans appariement, ne prétend pas savoir ce qui est parcouru', () => {

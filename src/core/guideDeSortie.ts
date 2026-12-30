@@ -8,8 +8,8 @@ import { displayName, formatDuration } from '../lib/format.ts'
  * **publics** de la zone chargée, avec deux outils qui s'exécutent ici.
  *
  * Il ne reçoit ni position, ni coordonnée, ni itinéraire du réseau `PERSO`,
- * ni rien des traces au-delà de la part parcourue de chaque itinéraire. Il
- * ne change rien dans l'application : il propose, et c'est la personne qui
+ * ni rien des traces au-delà de la part parcourue de chaque itinéraire, et
+ * s'il est déjà fait. Il ne change rien dans l'application : il propose, et c'est la personne qui
  * ouvre une fiche.
  */
 
@@ -33,7 +33,7 @@ export const OUTILS_DU_GUIDE: readonly Outil[] = [
   {
     name: CHERCHER,
     description:
-      'Cherche parmi les itinéraires balisés publics de la zone chargée. Rend au plus quinze itinéraires avec longueur, dénivelé publié (souvent absent), durée, forme et part déjà parcourue, plus le nombre total trouvé. Tous les critères sont facultatifs.',
+      'Cherche parmi les itinéraires balisés publics de la zone chargée. Rend au plus quinze itinéraires avec longueur, dénivelé publié (souvent absent), durée, forme, part déjà parcourue et dejaFait (bouclé, ou déclaré fait par la personne), plus le nombre total trouvé. Tous les critères sont facultatifs.',
     input_schema: {
       type: 'object',
       properties: {
@@ -146,9 +146,10 @@ function chercher(entree: Record<string, unknown>, donnees: DonneesDuGuide) {
 
   return {
     trouves: trouves.length,
-    itineraires: trouves.slice(0, MAX_RENDUS).map(({ i, f, r }) => {
-      // Coché à la main sans trace : « 0 % » le dirait jamais fait. La mesure manque.
-      const mesure = faits !== null && !(donnees.coches.has(i.osmRelationId) && !r?.doneMeters)
+    itineraires: trouves.slice(0, MAX_RENDUS).map(({ i, f, r, boucle }) => {
+      const coche = donnees.coches.has(i.osmRelationId)
+      // Coché sans trace : « 0 % » le dirait jamais fait. La mesure manque.
+      const mesure = faits !== null && !(coche && !r?.doneMeters)
       return {
         id: i.osmRelationId,
         nom: displayName(i),
@@ -159,8 +160,9 @@ function chercher(entree: Record<string, unknown>, donnees: DonneesDuGuide) {
         duree: formatDuration(f.minutes),
         dureeEstimee: f.minutesSource === 'estimated',
         forme: f.shape === 'loop' ? 'boucle' : f.shape === 'linear' ? 'aller simple' : null,
+        dejaFait: faits === null && !coche ? null : boucle,
         pct: mesure ? unDecimal(r?.pct ?? 0) : null,
-        kmRestants: mesure ? unDecimal(Math.max(0, f.meters - (r?.doneMeters ?? 0)) / 1000) : null,
+        kmRestants: mesure && !coche ? unDecimal(Math.max(0, f.meters - (r?.doneMeters ?? 0)) / 1000) : null,
       }
     }),
   }
