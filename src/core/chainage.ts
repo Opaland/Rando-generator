@@ -73,7 +73,21 @@ interface Maillon {
  * puis on enchaîne de proche en proche ; ce qui reste (relation trouée ou
  * ramifiée) est ajouté dans l'ordre donné, pour ne perdre aucun kilomètre.
  */
-export function chainWays(ways: TrailWay[]): Maillon[] {
+export function chainWays(ways: TrailWay[]): readonly Maillon[] {
+  let chaine = dejaChaines.get(ways)
+  if (!chaine) dejaChaines.set(ways, (chaine = chainer(ways)))
+  return chaine
+}
+
+/**
+ * La liste, la fiche, les étapes et le profil chaînent chacun le même
+ * itinéraire (#1127). Les tronçons d'un itinéraire ne changent jamais une
+ * fois lus : la liste qui les porte suffit à reconnaître le calcul, et il
+ * s'oublie avec elle.
+ */
+const dejaChaines = new WeakMap<TrailWay[], readonly Maillon[]>()
+
+function chainer(ways: TrailWay[]): Maillon[] {
   const utilisables = ways.filter((w) => w.coords.length >= 2)
   if (utilisables.length === 0) return []
 
@@ -122,15 +136,17 @@ export function chainWays(ways: TrailWay[]): Maillon[] {
     return reversed ? premier : dernier
   }
 
+  // `utilise` ne fait que grandir : la recherche du prochain tronçon libre
+  // reprend où elle s'était arrêtée, au lieu de repartir du premier.
+  let libre = 0
   let fin = ajouter(depart, departInverse, true)
   while (utilise.size < utilisables.length) {
     const candidats = parNoeud.get(nodeKey(fin)) ?? []
     const suivant = candidats.find((i) => !utilise.has(i))
     if (suivant === undefined) {
       // Trou dans la relation : on reprend au premier tronçon non utilisé.
-      const reste = utilisables.findIndex((_, i) => !utilise.has(i))
-      if (reste < 0) break
-      fin = ajouter(reste, false, true)
+      while (utilise.has(libre)) libre += 1
+      fin = ajouter(libre, false, true)
       continue
     }
     const way = utilisables[suivant] as TrailWay

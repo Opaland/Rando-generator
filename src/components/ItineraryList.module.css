@@ -82,6 +82,24 @@
   gap: var(--pas-2);
 }
 
+/*
+  Une ligne hors de l'écran n'est ni mise en page ni peinte (#1127) : la
+  Savoie en a 535. La hauteur annoncée ne sert qu'à la barre de défilement,
+  tant que la ligne n'a pas été vue ; 90 px est celle d'une ligne ordinaire.
+
+  Ce confinement coupe ce qui dépasse du `li`. Le retrait, repris par la
+  marge, laisse sa place à l'anneau du focus : 3 px à 2 px du bord, soit 5
+  (`:focus-visible` dans `src/index.css`). Celui de la sélection en fait 1.
+*/
+@media screen {
+  .list > li {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 90px;
+    padding: var(--pas-2);
+    margin: calc(-1 * var(--pas-2));
+  }
+}
+
 /* Un long parcours et ses tronçons (#912) : un cadre, pour qu'on voie où il
    finit. Le résumé porte `.acc-summary` — chevron et plancher de cible. */
 .parcours {
