@@ -17,17 +17,19 @@ autrement.
 
 ### État vérifié du code
 
-Vérifié le 21/08/2026, et à revérifier avant toute décision qui s'y appuie :
+Vérifié le 30/12/2026 (version 1.13.2), et à revérifier avant toute décision qui
+s'y appuie :
 
 - aucune occurrence d'`analytics`, `telemetry`, `Sentry`, `Plausible`,
   `PostHog`, `gtag`, `Matomo`, `Mixpanel`, `Amplitude` ou `Hotjar` dans
   `src/`, `public/` ou `index.html` ;
-- cinq dépendances de production en tout : `idb`, `maplibre-gl`, `react`,
-  `react-dom`, `zustand`. Aucune ne parle au réseau pour notre compte.
+- six dépendances de production : `idb`, `maplibre-gl`, `react`, `react-dom`,
+  `zustand` et `@anthropic-ai/sdk`. La dernière n'écrit à Claude que si la
+  personne a collé sa propre clé et demandé un texte. Aucune ne mesure l'usage.
 
-Les seules requêtes sortantes sont celles qu'« À propos » énumère (issue
-#168) : Overpass, les tuiles IGN, les tuiles OSM en repli, l'altimétrie IGN,
-l'API Adresse, et l'hébergeur qui sert la page.
+Les requêtes sortantes sont celles qu'« À propos » énumère
+(`src/components/CeQuiSort.tsx`, issue #168) : c'est cette liste qui fait foi,
+pas une copie ici.
 
 ---
 
@@ -37,6 +39,12 @@ l'API Adresse, et l'hébergeur qui sert la page.
 
 Cinq personnes par persona critique, en observation directe. Deux prototypes ;
 chaque participant voit **une seule** version.
+
+**Pour les premières séances (préparées le 30/12), c'est cinq personnes en
+tout**, une par profil, et toutes sur l'application en service. Cinq personnes
+réparties sur deux versions ne départageraient rien : la première série dit où
+ça casse, pas laquelle des deux dispositions est la meilleure. La comparaison
+d'E2 reste possible ensuite.
 
 On mesure quatre choses :
 
@@ -92,6 +100,13 @@ chose.
 
 ## Les cinq expériences
 
+Aucune n'a encore eu lieu au 30/12/2026 ; Cédric les a placées au printemps
+(#937). Les numéros de sprint d'origine sont retirés : ils sont passés. Les
+écrans de départ d'E1 à E4 ont été ouverts ce jour-là sur la 1.13.2, au format
+390 × 844 tactile, avec des données d'essai ; « À propos » (E5) a été relu dans
+le code. Cela vérifie que la tâche peut être posée, **pas** que quelqu'un y
+arrive (CLAUDE.md §10).
+
 Chaque critère de réussite est **binaire et écrit ici, avant la session**.
 Aucun seuil de succès n'est fixé d'avance : « B fait mieux que A » se constate,
 ne se prédit pas.
@@ -100,37 +115,56 @@ ne se prédit pas.
 
 - **Hypothèse.** Voir un tableau de bord rempli avant d'avoir un fichier
   suffit à comprendre à quoi sert le produit.
+- **Départ.** Première ouverture, guide affiché. Le lien ne s'envoie pas
+  d'avance : son aperçu dit déjà ce que fait l'application.
 - **Tâche.** « Dites-moi ce que fait cette application. » Rien de plus.
 - **Réussite (binaire).** La personne énonce, sans aide, que l'application
   mesure la part d'itinéraires qu'elle a parcourue.
-- **Sprint.** 5.
+- **À noter.** Le guide porte cette phrase depuis #990 : dire si la personne la
+  récite ou parle avec ses mots, et si elle a ouvert l'exemple. Sans cela, une
+  réussite ne dit rien de l'hypothèse, qui porte sur l'exemple.
 
 ### E2 — Karim, Sylvie · menu bas contre accordéons (#171)
 
 - **Hypothèse.** Quatre destinations nommées se parcourent plus vite que dix
   sections repliables.
+- **Départ.** Guide **fermé**, onglet Carte. Le guide porte un bouton
+  « Ajouter mes sorties » qui mène droit à l'import dans les deux
+  dispositions : le laisser ouvert ne mesure plus la navigation.
 - **Tâche.** « Ajoutez la sortie que vous avez faite dimanche. »
 - **Réussite (binaire).** Le sélecteur de fichier s'ouvre sans que
   l'observateur ait prononcé un mot.
-- **Sprint.** 5. **Bloquant pour #171.**
+- **À observer aussi (#171), sans réussite ni échec** : où la personne va pour
+  changer de zone, et où elle va pour ajouter un parcours à suivre. Noter le
+  premier onglet touché.
+- **État.** Les onglets sont en service depuis le 22/08, sur décision de Cédric.
+  L'autre disposition reste servie par `?maquette=accordeons` ; son guide y parle
+  encore d'« onglets » qu'elle n'a pas, une raison de plus de le fermer avant.
 
 ### E3 — Jeanine, Farid · trois choix nommés contre curseur (#174)
 
-- **Hypothèse.** « Strict / Normal / Tolérant » se règle, là où « 25–100 m »
+- **Hypothèse.** « Précis / Normal / Souple » se règle, là où « 25–100 m »
   ne se règle pas.
+- **Départ.** Mode **complet**, une zone et une sortie chargées. En mode simple,
+  la section « Comptage » n'existe pas ; sans données, elle est repliée.
 - **Tâche.** « Votre montre est imprécise sous les arbres et vos sorties ne
   comptent pas. Réglez ça. »
-- **Réussite (binaire).** La tolérance est modifiée dans le bon sens, sans
-  explication de l'observateur.
-- **Sprint.** 3.
+- **Réussite (binaire).** « Souple » est choisi, sans explication de
+  l'observateur.
 
 ### E4 — Théo, Jeanine · mode simple (#173)
 
 - **Hypothèse.** Un mode réduit permet une tâche complète en autonomie à un
   enfant de neuf ans et à une personne âgée.
+- **Départ.** Mode simple et gros texte réglés d'avance, la zone et **sa propre
+  balade** déjà chargées, l'application rouverte. Pas l'exemple : ses sorties
+  sont fictives, et la question n'aurait pas de réponse vraie.
 - **Tâche.** « Montre-moi où tu as marché. »
-- **Réussite (binaire).** La trace apparaît colorée sur la carte, sans aide.
-- **Sprint.** 3.
+- **Réussite (binaire).** La personne pose le doigt sur le tracé de sa balade,
+  sans aide.
+- **Critère changé le 30/12, avant toute séance.** L'ancien, « la trace apparaît
+  colorée sur la carte », était rempli dès l'ouverture, sans que personne touche
+  l'écran : il ne pouvait pas échouer (CLAUDE.md §1).
 
 ### E5 — Tous · confidentialité mise en scène (#178)
 
@@ -139,7 +173,6 @@ ne se prédit pas.
 - **Tâche.** Lecture d'« À propos », puis : « Que sait-on de vous ici ? »
 - **Réussite (binaire).** La personne distingue spontanément ses traces (qui
   ne partent pas) des fonds de carte (qui viennent de l'IGN).
-- **Sprint.** 6.
 
 ---
 
@@ -158,13 +191,15 @@ ne se prédit pas.
 
 ---
 
-## Le préalable, et il est ferme
+## Le préalable, et ce qu'il est devenu
 
-**#171 (menu bas) ne doit pas être industrialisé avant E2.**
+Ce document exigeait que #171 (menu bas) **ne soit pas industrialisé avant E2** :
+la refonte la plus lourde du backlog reposait sur un jugement de conception, pas
+sur une mesure. Cédric a choisi de ne pas attendre, et les onglets sont la
+disposition par défaut depuis le 22/08.
 
-C'est la refonte la plus lourde du backlog, et elle repose sur un jugement de
-conception, pas sur une mesure. La valider coûte cinq sessions ; la corriger
-après coup coûterait le lot entier.
+L'hypothèse est donc adoptée, pas validée. E2 garde son objet : si les personnes
+ne trouvent pas où ajouter une sortie, on replanifie.
 
 Un plan qui ne prévoit pas d'avoir tort n'est pas un plan.
 
@@ -172,10 +207,8 @@ Un plan qui ne prévoit pas d'avoir tort n'est pas un plan.
 
 ## Ce que ce document ne dit pas
 
-Il ne dit pas comment recruter les participants, ni combien cela prend de
-temps, ni qui observe. Ces questions se posent au moment de conduire E3 et E4
-(sprint 3) — les trancher maintenant serait inventer des contraintes qu'on
-n'a pas encore rencontrées.
+L'invitation, le déroulé et la grille d'observation sont hors
+du dépôt, dans un document que Cédric tient. Le dépôt est public : **aucun
+prénom, aucun trajet, aucune note brute n'y entre**, seulement ce qu'on conclut.
 
-Il ne fixe pas non plus de calendrier : les sessions se placent dans les
-sprints indiqués, et l'épique #180 arbitre le reste.
+Qui invite, qui observe et quand : Cédric.
