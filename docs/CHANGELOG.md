@@ -26,6 +26,20 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.10.0
 
+### Applicatif
+
+#### Nouveautés — features
+
+- Import : les activités d’un autre sport laissées de côté dans un export Strava se revoient une à une, pour reprendre une randonnée mal étiquetée (#963).
+- Sauvegarde : vos objectifs y sont, et reviennent quand vous la restaurez (#1150).
+
+#### Bugs corrigés
+
+- Ma position : quand le signal manque, elle dit qu’elle cherche encore et que le point est votre dernière position connue (#954).
+- Sortie : le signal perdu se dit aussi sur la carte, plus seulement sous « Sorties » (#954).
+- Itinéraire tracé : si l’appareil refuse de l’enregistrer, le tracé reste et on le dit (#1151).
+- Import : l’avancement s’affiche pendant l’ouverture de nombreux fichiers `.gz`, et ne compte plus les activités écartées (#985, #963).
+
 ## 1.10.0 — 30/12
 
 ### Moteur

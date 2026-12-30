@@ -48,6 +48,10 @@ export interface Developpement {
   avis: string[]
   /** Ceux dont `activities.csv` a dit le sport : il l'emporte sur le fichier. */
   sportDit: Set<File>
+  /** Relus d'un export après avoir été écartés, avec leur sport (#963). */
+  autresSports: Map<File, string>
+  /** Les archives déposées dont on a laissé des activités de côté. */
+  avecEcartees: File[]
   /** Ceux qui sortent d'une archive : personne ne les a choisis un par un. */
   extraits: Set<File>
 }
@@ -60,19 +64,25 @@ export interface Developpement {
  * n'est pas une trace — CSV de profil, photos, métadonnées macOS — est
  * ignoré sans être compté comme une erreur : ce sont des fichiers qui ne
  * nous concernent pas, pas des fichiers ratés.
+ *
+ * `ecartees` ne rend que l'inverse : les activités d'un autre sport laissées de
+ * côté au premier passage, pour que la personne tranche (#963).
  */
 export async function developperArchives(
   fichiers: File[],
   avancement: Avancement,
+  ecartees = false,
 ): Promise<Developpement> {
   const sortie: Developpement = {
     fichiers: [],
     erreurs: [],
     avis: [],
     sportDit: new Set(),
+    autresSports: new Map(),
+    avecEcartees: [],
     extraits: new Set(),
   }
-  for (const depose of fichiers) {
+  for (const [rang, depose] of fichiers.entries()) {
     let fichier = depose
     let buffer: ArrayBuffer
     try {
@@ -85,6 +95,10 @@ export async function developperArchives(
     }
     // Un `export.zip.gz` est une archive : le test ZIP se fait après (#985).
     if (looksLikeGzip(buffer)) {
+      // Un dossier de `.gpx.gz` se décompresse en entier avant la première
+      // lecture : sans avancement, l'écran semblait figé (#985).
+      avancement(depose.name, rang, fichiers.length)
+      await pauseRendu()
       try {
         fichier = await sansGzip(fichier, buffer)
         buffer = await fichier.arrayBuffer()
@@ -99,7 +113,14 @@ export async function developperArchives(
       continue
     }
     try {
-      if (!(await ouvrir(fichier.name, buffer, sortie, avancement, true))) {
+      const avis = sortie.avis.length
+      const trouve = await ouvrir(fichier.name, buffer, sortie, avancement, {
+        descendre: true,
+        ecartees,
+      })
+      // Un avis d'archive ne dit que cela : des activités laissées de côté.
+      if (sortie.avis.length > avis) sortie.avecEcartees.push(depose)
+      if (!trouve) {
         sortie.erreurs.push(
           `${fichier.name} : aucun fichier GPX, FIT ou TCX dans cette archive.`,
         )
@@ -109,6 +130,12 @@ export async function developperArchives(
     }
   }
   return sortie
+}
+
+/** Les archives à revoir, sans la même deux fois quand elle est redéposée. */
+export function ajouterArchives(deja: File[], neuves: File[]): File[] {
+  const neuve = (a: File) => neuves.some((b) => b.name === a.name && b.size === a.size)
+  return [...deja.filter((a) => !neuve(a)), ...neuves]
 }
 
 function refus(nom: string, error: unknown, sinon: string): string {
@@ -127,7 +154,7 @@ async function ouvrir(
   buffer: ArrayBuffer,
   sortie: Developpement,
   avancement: Avancement,
-  descendre: boolean,
+  { descendre, ecartees }: { descendre: boolean; ecartees: boolean },
 ): Promise<boolean> {
   const entrees = listZipEntries(buffer)
   const traces = entreesDeTrace(entrees)
@@ -137,19 +164,24 @@ async function ouvrir(
       'cette archive est protégée par un mot de passe. Extrayez-la, puis déposez les fichiers.',
     )
   }
-  const { noms, gardes, sportDit, avis } = await lireLExport(buffer, entrees, traces)
-  if (avis !== null) sortie.avis.push(`${archive} : ${avis}`)
-  for (const [index, entree] of traces.entries()) {
-    if (gardes[index] === false) continue
-    const nom = noms[index] ?? entree.name
-    avancement(nom, index, traces.length)
+  const { noms, autresSports, sportDit, avis } = await lireLExport(buffer, entrees, traces)
+  if (avis !== null && !ecartees) sortie.avis.push(`${archive} : ${avis}`)
+  // Triées avant la boucle : l'avancement comptait les écartées (#963).
+  const aLire = traces.flatMap((entree, index) => {
+    const sport = autresSports[index] ?? null
+    if ((sport !== null) !== ecartees) return []
+    return [{ entree, nom: noms[index] ?? entree.name, sport, dit: sportDit[index] === true }]
+  })
+  for (const [index, { entree, nom, sport, dit }] of aLire.entries()) {
+    avancement(nom, index, aLire.length)
     await pauseRendu()
     try {
       const contenu = await readZipEntry(buffer, entree)
       const extrait = new File([contenu as BlobPart], nom)
       sortie.fichiers.push(extrait)
       sortie.extraits.add(extrait)
-      if (sportDit[index]) sortie.sportDit.add(extrait)
+      if (dit) sortie.sportDit.add(extrait)
+      if (sport !== null) sortie.autresSports.set(extrait, sport)
     } catch (error) {
       sortie.erreurs.push(refus(nom, error, 'extraction impossible.'))
     }
@@ -165,7 +197,7 @@ async function ouvrir(
         tailleMax: plafondDUnGzip(buffer.byteLength),
       })
       const dedans = new Uint8Array(contenu).buffer
-      if (await ouvrir(entree.name, dedans, sortie, avancement, false)) trouve = true
+      if (await ouvrir(entree.name, dedans, sortie, avancement, { descendre: false, ecartees })) trouve = true
     } catch (error) {
       sortie.erreurs.push(refus(entree.name, error, 'archive illisible.'))
       trouve = true // l'erreur ci-dessus dit déjà pourquoi il n'y a rien

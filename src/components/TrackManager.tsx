@@ -47,6 +47,7 @@ export function TrackManager({
   const parcoursDeclares = useAppStore((s) => s.parcoursDeclares)
   const retirerParcoursDeclare = useAppStore((s) => s.retirerParcoursDeclare)
   const importGpxFiles = useAppStore((s) => s.importGpxFiles)
+  const revoirLesEcartees = useAppStore((s) => s.revoirLesEcartees)
   const importProgress = useAppStore((s) => s.importProgress)
   const outingDetail = useAppStore((s) => s.outingDetail)
   const toggleOutingDetail = useAppStore((s) => s.toggleOutingDetail)
@@ -209,7 +210,15 @@ export function TrackManager({
         />
       )}
 
-      <RetoursDImport />
+      <RetoursDImport
+        occupe={importing}
+        onRevoir={() => {
+          setImporting(true)
+          void revoirLesEcartees().finally(() => {
+            setImporting(false)
+          })
+        }}
+      />
 
       <FichiersDeCote />
 

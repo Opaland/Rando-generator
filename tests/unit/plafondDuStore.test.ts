@@ -199,7 +199,8 @@ const PLAFONDS: Record<string, number> = {
   // Relevé de 270 à 290 le 29/12 (#989) : deux fichiers déposés d'affilée se
   // restaurent l'un après l'autre. L'ordre se tient là où l'action commence ;
   // le rattrapage de la base, lui, vit dans `baseEtMemoire.ts`.
-  'trancheSauvegarde.ts': 290,
+  // +20 le 30/12 (#1150) : les objectifs, qui n'y étaient pas.
+  'trancheSauvegarde.ts': 310,
   // Sorti de trancheSauvegarde le 20/10 (#559, point 5) : ce que la base a
   // reçu d'une restauration interrompue. Le correctif portait la tranche à
   // 301 lignes pour un plafond de 270. Relevé de 90 à 110 le même jour :
@@ -220,7 +221,9 @@ const PLAFONDS: Record<string, number> = {
   // doublons, et plusieurs s'ajoutent d'un geste avec un seul recalcul (#910).
   // Relevé à 525 le 30/12 : les fichiers sans position d'une archive tiennent
   // en un avis ; leur phrase vit dans `core/coordonnees.ts`.
-  'trancheImport.ts': 525,
+  // Relevé à 540 le 30/12 (#963) : revoir les activités écartées repasse par
+  // le même import ; le tri lui-même vit dans `archives.ts`.
+  'trancheImport.ts': 540,
   // Neuf le 29/12 (#803) : le bilan d'une période, à côté de la progression.
   'bilanDePeriode.ts': 125,
   'baseProtegee.ts': 45,
@@ -231,7 +234,8 @@ const PLAFONDS: Record<string, number> = {
   'fileDEcriture.ts': 65,
   'sortieInterrompue.ts': 110,
   'tamponDeSortie.ts': 160,
-  'trancheTrace.ts': 360,
+  // +15 le 30/12 (#1151) : un tracé que l'appareil refuse se dit.
+  'trancheTrace.ts': 375,
   'trancheFiche.ts': 260,
   // 224 le 28/12 : un gzip se reconnaît avant le test ZIP (#985).
   // Relevé de 224 à 230 le 29/12 (#1038) : l'analyse part d'un contenu déjà lu,
@@ -241,7 +245,9 @@ const PLAFONDS: Record<string, number> = {
   // Redescendu à 150 le 30/12 : l'ouverture des archives en est sortie, avec
   // les ZIP que l'export Garmin range dans le sien.
   'lecture.ts': 150,
-  'archives.ts': 190,
+  // +25 le 30/12 (#963, #985) : ne rendre que les écartées, et l'avancement
+  // des `.gz` déposés ensemble.
+  'archives.ts': 215,
   'veilleGeo.ts': 130,
   // La clé d'API Anthropic de chacun (#673) : 74 lignes le 11/11, dont la
   // moitié dit où elle est gardée et pourquoi. Une clé, deux gestes.

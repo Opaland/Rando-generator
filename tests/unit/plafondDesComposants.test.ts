@@ -133,7 +133,10 @@ const PLAFONDS: Record<string, number> = {
   // 22 lignes : la région d'annonce de la zone, hors de la feuille (#989).
   'AnnonceDeZone.tsx': 35,
   'BilanDImport.tsx': 50,
-  'RetoursDImport.tsx': 60,
+  // +30 le 30/12 (#963) : revoir les activités écartées d'un export.
+  'RetoursDImport.tsx': 90,
+  // 28 lignes : le signal perdu, dit aussi sur la carte (#954).
+  'SignalPerduSurLaCarte.tsx': 40,
   'VenirDeStrava.tsx': 55,
   'Dashboard.tsx': 295,
   // Neufs le 29/12 (#803) : le choix de la période, et le palmarès sorti du
@@ -228,7 +231,8 @@ const PLAFONDS: Record<string, number> = {
   'BaliseReseau.tsx': 75,
   'ModeSwitch.tsx': 80,
   'ConfirmDeleteButton.tsx': 75,
-  'LocateButton.tsx': 70,
+  // +5 le 30/12 (#954) : une position d'avant la perte du signal se dit.
+  'LocateButton.tsx': 75,
   'ProgressBalise.tsx': 60,
   'DemoBanner.tsx': 65,
   // L'avis de fin sorti de DemoBanner.tsx (#657) : ramené dans le champ au
