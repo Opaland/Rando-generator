@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { texteDeGrAAfficher } from '../core/faitsDeGr.ts'
 import { attributionDe, buildGpxDocument, gpxFilename } from '../core/gpxExport.ts'
+import { avertissementDeFermeture, etatDesFermetures } from '../core/fermeture.ts'
 import { itineraryCoords } from '../core/mapdata.ts'
 import {
   couchagesDeLItineraire,
@@ -12,6 +13,7 @@ import type { SourcePois } from '../core/poisEmportes.ts'
 import type { Itinerary, PointOfInterest, Sample } from '../core/types.ts'
 import { downloadTextFile } from '../lib/download.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
+import { useRavitaillement } from '../lib/useRavitaillement.ts'
 import { useTextesDeNuit } from '../lib/useTextesDeNuit.ts'
 import { TexteDeLaNuit } from './TexteDeLaNuit.tsx'
 import { useAppStore } from '../store/appStore.ts'
@@ -64,6 +66,7 @@ export function EtapesDeLItineraire({
     () => (pret ? texteDeGrAAfficher(textes, itin, poisBruts) : null),
     [pret, textes, itin, poisBruts],
   )
+  const ravitaillement = useRavitaillement(itin, etapes)
   if (etapes.length === 0) return null
 
   return (
@@ -88,6 +91,11 @@ export function EtapesDeLItineraire({
                         Math.round(DEFAULT_STAGE_METERS / 1_000),
                       )} km — ce ne sont pas les étapes d’un topo-guide. Aucun couchage connu près des coupures : elles tombent au kilomètre.`}
               </p>
+              <p className={styles.hint} data-testid="etapes-ravitaillement">
+                {ravitaillement
+                  ? 'Ravitaillement : les commerces à moins d’un kilomètre de l’étape, à vol d’oiseau. OpenStreetMap ne les connaît pas tous, et ne sait pas s’ils sont ouverts.'
+                  : 'Pour savoir quelle étape ravitaille, cherchez les commerces dans « Au village », plus bas.'}
+              </p>
               {/*
                 Le plan sort de l'application (issue #161). Un seul fichier, à
                 waypoints : une montre en avale un, le tracé reste entier, et les
@@ -108,6 +116,9 @@ export function EtapesDeLItineraire({
                       attribution: attributionDe(itin),
                       createdAt: new Date().toISOString(),
                       waypoints: waypointsDesEtapes(etapes),
+                      avertissement: avertissementDeFermeture(
+                        etatDesFermetures(itin, useAppStore.getState().itineraries),
+                      ),
                     }),
                   )
                 }}
@@ -115,7 +126,7 @@ export function EtapesDeLItineraire({
                 Exporter le découpage en GPX
               </button>
               <ol className={styles.stages} data-testid="detail-stages">
-                {etapes.map((etape) => (
+                {etapes.map((etape, rang) => (
                   <li key={etape.index}>
                     <button
                       type="button"
@@ -132,6 +143,12 @@ export function EtapesDeLItineraire({
                           {formatKm(etape.endMeters)}
                           {etape.couchage && ` · ${etape.couchage.nom}`}
                         </span>
+                        {ravitaillement?.[rang] && (
+                          <span className={styles.stageRavitaillement} data-testid="etape-ravitaillement">
+                            {' '}
+                            {ravitaillement[rang]}
+                          </span>
+                        )}
                       </span>
                       <ProgressBalise
                         pct={etape.pct}

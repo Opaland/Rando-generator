@@ -24,9 +24,9 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.11.2
+## Depuis la 1.12.1
 
-## 1.11.2 — 30/12
+## 1.12.1 — 30/12
 
 ### Applicatif
 
@@ -36,6 +36,26 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Mise à jour : hors ligne, demander quelque chose à Claude n’annonce plus une version qui n’existe pas, et le message parle du réseau (#1153).
 - Mise à jour : une vérification qui échoue hors ligne recommence dès que le réseau revient (#1154).
 - Trouver une sortie : « pas encore faite » écarte ce que vous avez bouclé ou coché à la main, au lieu de le proposer en premier (#1155).
+
+## 1.12.0 — 30/12
+
+### Moteur
+
+#### Bugs corrigés
+
+- Au village : le kilomètre annoncé est celui des étapes, sans les trous du tracé (#1135).
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Emporter : les commerces et services des villages viennent avec la randonnée, et se lisent sans réseau avec leur date (#1135).
+- Étapes : chacune dit dans quels villages se ravitailler, une fois les commerces cherchés ou emportés (#1135).
+
+#### Bugs corrigés
+
+- Itinéraire tracé : une fois enregistré, sa fiche et ses fichiers GPX disent encore qu’il passe par un tronçon marqué fermé, et avouent ne pas savoir hors de sa zone (#1128).
+- Export GPX : celui d’un itinéraire balisé et celui de ses étapes portent aussi l’avertissement (#1128).
 
 ## 1.11.1 — 30/12
 

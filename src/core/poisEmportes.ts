@@ -1,5 +1,6 @@
 import { formatAnciennete } from '../lib/format.ts'
 import type { PointOfInterest } from './types.ts'
+import type { ReleveDesVillages } from './village.ts'
 
 /**
  * Les points d'intérêt emportés (issue #153, quatrième pierre).
@@ -25,6 +26,12 @@ export interface PoisEmportes {
   pois: PointOfInterest[]
   /** Instant ISO du téléchargement. */
   recuperesLe: string
+  /**
+   * Les commerces et services des villages (#1135), avec leur propre date : ils
+   * se demandent aussi seuls, depuis « Au village ». `pois` est alors vide, ce
+   * que `choisirPois` lit comme « rien d'emporté » et non « rien ici ».
+   */
+  villages?: ReleveDesVillages
 }
 
 export type SourcePois = 'reseau' | 'emporte' | 'aucune'

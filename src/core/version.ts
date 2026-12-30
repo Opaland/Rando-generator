@@ -3,7 +3,7 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.11.2'
+export const VERSION = '1.12.1'
 
 export const NOUVEAUTES = [
   'Installée sur votre téléphone, l’application continue d’être reconnue comme la même.',

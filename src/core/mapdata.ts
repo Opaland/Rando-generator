@@ -140,6 +140,17 @@ export function interruptionsDuTrace(itinerary: Itinerary): Interruption[] {
   return chainerLeTrace(itinerary).interruptions
 }
 
+/**
+ * Une distance de l'axe, sans les sauts qui la précèdent : l'unité des étapes
+ * (#838). Refuges et villages passent par ici, ou ils glisseraient d'autant.
+ */
+export function metresDeChemin(metres: number, interruptions: readonly Interruption[]): number {
+  return interruptions.reduce(
+    (reste, i) => reste - Math.max(0, Math.min(metres, i.finMetres) - i.debutMetres),
+    metres,
+  )
+}
+
 /** GeoJSON minimal — évite une dépendance de types externe dans core. */
 interface LineStringGeometry {
   type: 'LineString'

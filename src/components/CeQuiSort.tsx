@@ -32,8 +32,8 @@ export function CeQuiSort() {
           Overpass reçoit aussi, en plusieurs boîtes qui suivent le
           tracé, la <strong>forme de l’itinéraire dont vous ouvrez la
           fiche</strong> — pour y chercher les points d’intérêt à
-          proximité, et à votre demande les commerces et services des
-          villages. Cela vaut aussi pour un itinéraire que vous avez{' '}
+          proximité, et les commerces et services des villages quand vous
+          les cherchez ou <strong>emportez</strong> l’itinéraire. Cela vaut aussi pour un itinéraire que vous avez{' '}
           <strong>importé</strong>.
         </li>
         <li>
