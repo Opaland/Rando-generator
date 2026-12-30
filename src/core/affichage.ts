@@ -82,12 +82,18 @@ export function guideDisponible(donnees: EtatDonnees): boolean {
   )
 }
 
-/** Le guide s'affiche-t-il en pleine surcouche ? */
+/**
+ * Le guide s'affiche-t-il en pleine surcouche ?
+ *
+ * `demande` : rouvert depuis « À propos » (#767). Il s'affiche alors quelles
+ * que soient les données, fermé ou non auparavant.
+ */
 export function guideDemarrageVisible(
   donnees: EtatDonnees,
   ferme: boolean,
+  demande = false,
 ): boolean {
-  return guideDisponible(donnees) && !ferme
+  return demande || (guideDisponible(donnees) && !ferme)
 }
 
 /**
@@ -99,8 +105,9 @@ export function guideDemarrageVisible(
 export function rappelGuideVisible(
   donnees: EtatDonnees,
   ferme: boolean,
+  demande = false,
 ): boolean {
-  return guideDisponible(donnees) && ferme
+  return guideDisponible(donnees) && ferme && !demande
 }
 
 /** Ce que chaque mode laisse voir. */

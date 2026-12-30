@@ -164,6 +164,7 @@ const FICHE = [
   'src/components/DeclarerParcouru.tsx',
   'src/components/EtapesDeLItineraire.tsx',
   'src/components/PoiSection.tsx',
+  'src/components/AuVillage.tsx',
 ]
 
 const sourceFiche = FICHE.map((fichier) => readFileSync(fichier, 'utf8')).join(
@@ -210,6 +211,7 @@ const MOT_ATTENDU_FICHE = {
   'itinerary-detail-export': 'exporte',
   'itinerary-detail-imprimer': 'imprime',
   'etapes-export': 'étapes',
+  'village-chercher': 'village',
 }
 
 const perdusFiche = Object.keys(MOT_ATTENDU_FICHE).filter(
