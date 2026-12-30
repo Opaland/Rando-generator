@@ -92,6 +92,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Guide de démarrage : « À propos » le rouvre à tout moment ; il nomme les onglets et l'endroit où ajouter ses sorties (#767).
 - « À propos » et la page « Pourquoi » se lient dans les deux sens (#767).
 
+### Moteur
+
+#### Nouveautés — features
+
+- Réseau PDIPR du Loir-et-Cher en fond, avec sa zone (#1148).
+
 ## 1.7.0 — 29/12
 
 ### Applicatif

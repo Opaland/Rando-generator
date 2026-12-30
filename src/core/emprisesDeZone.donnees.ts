@@ -1,4 +1,4 @@
-// Fichier généré par scripts/emprises-de-zone.mjs le 2026-12-29 — ne pas
+// Fichier généré par scripts/emprises-de-zone.mjs le 2026-12-30 — ne pas
 // éditer à la main. Boîtes englobantes des limites OSM de chaque zone
 // prédéfinie — hors celles que le script laisse sans emprise, et dit pourquoi —
 // en [ouest, sud, est, nord], arrondies à 1e-4 degré (~10 m).
@@ -61,6 +61,8 @@ export const EMPRISES_DE_ZONE: Readonly<Record<string, Emprise>> = {
   'eure-et-loir': [0.7557, 47.954, 1.9945, 48.941],
   // relation 7408
   'indre-et-loire': [0.0528, 46.7367, 1.3659, 47.7098],
+  // relation 7399
+  'loir-et-cher': [0.5806, 47.1862, 2.248, 48.1334],
   // relation 7380
   'alpes-de-haute-provence': [5.4964, 43.6682, 6.9691, 44.6599],
   // relation 7462
