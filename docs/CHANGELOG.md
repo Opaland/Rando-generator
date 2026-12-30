@@ -26,6 +26,14 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.8.0
 
+### Applicatif
+
+#### Bugs corrigés
+
+- Grosse zone : la carte ne se fige plus quand la progression arrive, quand on ouvre une fiche ou à chaque point GPS d'une sortie (#1125).
+- Grosse zone : elle s'ouvre et se rouvre nettement plus vite, et changer la tolérance bloque beaucoup moins l'écran (#1126).
+- Liste : taper dans le filtre ou choisir un itinéraire ne redessine plus toutes les lignes (#1127).
+
 ## 1.8.0 — 30/12
 
 ### Moteur
@@ -42,14 +50,6 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Fiche : « Au village » cherche, à votre demande, les commerces, les lits, les tables, la mairie et le dépannage à moins d'un kilomètre du tracé, village par village (#285).
 - Guide de démarrage : « À propos » le rouvre à tout moment ; il nomme les onglets et l'endroit où ajouter ses sorties (#767).
 - « À propos » et la page « Pourquoi » se lient dans les deux sens (#767).
-
-### Applicatif
-
-#### Bugs corrigés
-
-- Grosse zone : la carte ne se fige plus quand la progression arrive, quand on ouvre une fiche ou à chaque point GPS d'une sortie (#1125).
-- Grosse zone : elle s'ouvre et se rouvre nettement plus vite, et changer la tolérance bloque beaucoup moins l'écran (#1126).
-- Liste : taper dans le filtre ou choisir un itinéraire ne redessine plus toutes les lignes (#1127).
 
 ## 1.7.0 — 29/12
 
