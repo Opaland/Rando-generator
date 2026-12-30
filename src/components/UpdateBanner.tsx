@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { VERSION } from '../core/version.ts'
+import { versionPubliee, type VersionPubliee } from '../core/versionPubliee.ts'
+import { ecouterLesNouvellesVersions, surveillerLesMisesAJour } from '../lib/miseAJour.ts'
 import { conteneurServiceWorker } from '../lib/serviceWorker.ts'
 import { Avis } from './Avis.tsx'
 import styles from './UpdateBanner.module.css'
@@ -15,6 +18,10 @@ import styles from './UpdateBanner.module.css'
  * semaines sur une version périmée sans que rien ne le dise — signalé en
  * usage réel le 29/09, en pleine randonnée.
  *
+ * La page demande elle-même s'il y a du neuf (`lib/miseAJour.ts`), et le
+ * bandeau dit ce que la version apporte quand son numéro a changé
+ * (`version.json`, écrit à la construction).
+ *
  * Recharger est **laissé au geste**, jamais automatique : la même page peut
  * avoir un enregistrement en cours, et le couper sans demander serait le
  * genre de surprise que ce produit évite partout ailleurs. Rien n'est perdu
@@ -23,27 +30,25 @@ import styles from './UpdateBanner.module.css'
  */
 export function UpdateBanner() {
   const [disponible, setDisponible] = useState(false)
+  const [neuf, setNeuf] = useState<VersionPubliee | null>(null)
 
   useEffect(() => {
     const conteneur = conteneurServiceWorker()
-    if (!conteneur) return
-
-    /*
-      `controllerchange` se déclenche aussi à la toute première activation
-      d'un service worker — le passage de `null` à un contrôleur, sur une
-      page qui vient de s'ouvrir. Ce n'est pas une mise à jour : seul un
-      changement qui **succède** à un contrôleur déjà présent au montage en
-      est une. Sans cette garde, le bandeau s'afficherait à chaque premier
-      chargement.
-    */
-    const avaitDejaUnControleur = conteneur.controller !== null
-
-    const surChangement = () => {
-      if (avaitDejaUnControleur) setDisponible(true)
-    }
-    conteneur.addEventListener('controllerchange', surChangement)
+    const arreter = conteneur ? surveillerLesMisesAJour(conteneur, window, document) : undefined
+    const oublier = ecouterLesNouvellesVersions(conteneur, window, () => {
+      setDisponible(true)
+      // Sans réponse, le bandeau reste : seul le détail manque.
+      void fetch('./version.json', { cache: 'no-store' })
+        .then((reponse) => (reponse.ok ? (reponse.json() as Promise<unknown>) : null))
+        .then((brut) => {
+          const publiee = versionPubliee(brut)
+          if (publiee && publiee.version !== VERSION) setNeuf(publiee)
+        })
+        .catch(() => undefined)
+    })
     return () => {
-      conteneur.removeEventListener('controllerchange', surChangement)
+      arreter?.()
+      oublier()
     }
   }, [])
 
@@ -53,13 +58,20 @@ export function UpdateBanner() {
     <Avis
       ton="attention"
       signe="info"
-      mot="Nouvelle version disponible."
+      mot={`Nouvelle version${neuf ? ` ${neuf.version}` : ''} disponible.`}
       className={styles.bandeau}
       role="status"
       testId="update-banner"
     >
       {' '}
       Vos données restent intactes, y compris un enregistrement en cours.
+      {neuf && (
+        <ul className={styles.nouveautes} data-testid="update-nouveautes">
+          {neuf.nouveautes.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
       <button
         type="button"
         className={styles.recharger}

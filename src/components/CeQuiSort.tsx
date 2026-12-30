@@ -77,7 +77,10 @@ export function CeQuiSort() {
           <strong>longueur, son dénivelé, son mois</strong>, les zones
           prédéfinies traversées et les itinéraires balisés publics qu’elle a
           fait avancer — jamais ceux
-          que vous avez créés ou importés. Pour un bilan, il reçoit les{' '}
+          que vous avez créés ou importés. Pour le guide de sortie, il reçoit
+          votre demande, puis les itinéraires balisés publics qu’il cherche
+          (nom, longueur, dénivelé, durée, forme, part déjà parcourue),
+          montrés avec la réponse. Pour un bilan, il reçoit les{' '}
           <strong>totaux de l’année</strong> —
           sorties, kilomètres, dénivelé, mois, noms des zones prédéfinies
           que vos sorties traversent (départements, Parc du Pilat…) —,

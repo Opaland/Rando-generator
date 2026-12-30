@@ -27,6 +27,12 @@ describe('une seule source pour les paramètres des appels (§4ter)', () => {
     expect(controle).not.toMatch(/betas:|fallbacks:|output_config:|max_tokens:|model:/)
   })
 
+  it('éprouve le guide de sortie avec ses outils et sa consigne, pas une copie', () => {
+    const code = sansCommentaires(controle)
+    expect(code).toMatch(/system: CONSIGNE_GUIDE,/)
+    expect(code).toMatch(/tools: OUTILS_DU_GUIDE,/)
+  })
+
   it('demande le modèle dont le tarif est connu', () => {
     const p = parametresClaude()
     expect(p.model).toBe(MODELE_CLAUDE)

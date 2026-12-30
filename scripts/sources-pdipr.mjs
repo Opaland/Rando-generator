@@ -306,6 +306,13 @@ export const SOURCES_PDIPR = {
     source: "Département des Pyrénées-Atlantiques - 21/08/2020 — chemins inscrits au PDIPR, Licence Ouverte 2.0",
     nom: "Pyrénées-Atlantiques",
   },
+  "loir-et-cher": {
+    url:
+      "https://data.opendatasoft.com/api/explore/v2.1/catalog/datasets/" +
+      "pdipr@departement41-centrevaldeloire/exports/geojson",
+    source: "Conseil départemental du Loir-et-Cher - 10/02/2023 — chemins du PDIPR, Licence Ouverte 2.0",
+    nom: "Loir-et-Cher",
+  },
 };
 
 /** Des lignes WGS84 en FeatureCollection, sans propriétés : ce qu'un shapefile ou un KML devient. */

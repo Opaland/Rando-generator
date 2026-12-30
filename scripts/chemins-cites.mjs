@@ -108,6 +108,10 @@ const ABSENTS_ASSUMES = new Map([
     'le même fichier fantôme, nommé sans son dossier.',
   ],
   [
+    'version.json',
+    'écrit dans `dist/` à la construction (vite.config.ts), jamais versionné.',
+  ],
+  [
     'transformers.js',
     "une bibliothèque npm, pas un fichier d'ici : `docs/IA_LOCALE.md` la " +
       'nomme pour dire ce qu\'elle pèserait.',

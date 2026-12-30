@@ -120,6 +120,8 @@ function tracesDans(textes: Texte[]): string[] {
 const RENVOI =
   /(?<!\p{L})(?:activez|touchez|ouvrez|cliquez|appuyez|choisissez|utilisez|dans|sous|avec|section|bouton|lien)(?:\s+(?:sur|dans))?\s*«\s*([^»]+?)\s*»/giu
 const HORS_DE_L_APPLICATION = 'src/components/VenirDeStrava.tsx'
+/** Un bouton de Safari, pas de Sentiers : la marche à suivre sur iPhone. */
+const BOUTON_DU_NAVIGATEUR = { fichier: 'src/components/InstallButton.tsx', cite: 'Partager' }
 
 function renvoisSansCible(textes: Texte[]): string[] {
   const libelles = textes.map((t) => lisse(t.texte))
@@ -128,6 +130,10 @@ function renvoisSansCible(textes: Texte[]): string[] {
     .flatMap((t) =>
       [...lisse(t.texte).matchAll(RENVOI)]
         .map((m) => m[1] ?? '')
+        .filter(
+          (cite) =>
+            t.fichier !== BOUTON_DU_NAVIGATEUR.fichier || cite !== BOUTON_DU_NAVIGATEUR.cite,
+        )
         // « Signaler un problème » cite le début de « Signaler un problème sur… ».
         .filter((cite) => !libelles.some((l) => l === cite || l.startsWith(`${cite} `)))
         .map((cite) => `${t.fichier}:${String(t.ligne)} « ${cite} »`),

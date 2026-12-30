@@ -9,7 +9,8 @@
   qu'une API simulée : si Anthropic renomme une bêta ou retire un paramètre,
   ils restent verts et chaque personne voit un échec avec **sa** clé. Ce
   contrôle fait un appel minuscule par usage de `src/lib/claude.ts` —
-  rédiger, puis répondre avec un outil — avec **les mêmes paramètres**, lus
+  rédiger, répondre avec un outil, puis le guide de sortie avec ses deux
+  outils stricts réels — avec **les mêmes paramètres**, lus
   dans `parametresClaude()` et non recopiés (§4ter).
 
   Lancé par `.github/workflows/claude-reel.yml`, sur `main` seulement, la
@@ -18,7 +19,8 @@
 */
 import { appendFileSync, writeFileSync } from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
-import { coutEnDollars, parametresClaude } from "../src/core/redactionClaude.ts";
+import { OUTILS_DU_GUIDE } from "../src/core/guideDeSortie.ts";
+import { CONSIGNE_GUIDE, coutEnDollars, parametresClaude } from "../src/core/redactionClaude.ts";
 import { coutDuPassage, etatGlobal, masquerLaCle, verdictDe } from "./claude-reel/verdict.ts";
 
 const i = process.argv.indexOf("--rapport");
@@ -58,6 +60,17 @@ const USAGES = [
       system: "Tu réponds aux questions sur les sorties en appelant les outils.",
       tools: [OUTIL],
       messages: [{ role: "user", content: "Combien ai-je de sorties ?" }],
+    },
+  },
+  {
+    // Les outils et la consigne de l'application eux-mêmes : c'est leur
+    // schéma strict que l'API doit accepter.
+    nom: "guider (sortie proposée, avec outils)",
+    arretsAttendus: ["tool_use", "end_turn", "pause_turn"],
+    requete: {
+      system: CONSIGNE_GUIDE,
+      tools: OUTILS_DU_GUIDE,
+      messages: [{ role: "user", content: "Une boucle de 10 km." }],
     },
   },
 ];

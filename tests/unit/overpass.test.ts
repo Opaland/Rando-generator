@@ -306,6 +306,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Loir-et-Cher, le 29/12. */
+  it('propose Loir-et-Cher dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'loir-et-cher')
+    expect(zone?.group).toBe('centre-val-de-loire')
+    expect(zone?.label).toBe('Loir-et-Cher')
+    const q = buildZoneQuery('loir-et-cher')
+    expect(q).toContain('"name"="Loir-et-Cher"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

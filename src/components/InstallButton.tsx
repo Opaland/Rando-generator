@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { estAppareilIOS } from '../core/stockage.ts'
 import { Avis } from './Avis.tsx'
 import styles from './InstallButton.module.css'
 
@@ -10,9 +11,11 @@ import styles from './InstallButton.module.css'
  * qu'un onglet — est sans commune mesure avec le coût.
  *
  * Le bouton n'apparaît que si le navigateur a effectivement proposé
- * l'installation. Pas de mode d'emploi inventé pour les navigateurs qui
- * n'émettent pas l'événement : mieux vaut ne rien dire que d'expliquer un
- * geste qu'on n'a pas pu vérifier.
+ * l'installation. Une seule exception : iPhone et iPad, qui n'émettent
+ * jamais l'événement et où l'installation passe par « Partager » puis « Sur
+ * l'écran d'accueil » — le geste documenté par Apple, et ce qui met les
+ * traces à l'abri de l'effacement de Safari. Partout ailleurs, pas de mode
+ * d'emploi inventé.
  *
  * Retour terrain de Cédric, 04/09 (issue #506) : « j'ai eu une pop-up pour
  * l'installer mais je n'ai rien installé sur mon téléphone ». Trois issues
@@ -35,6 +38,12 @@ import styles from './InstallButton.module.css'
 interface EvenementInstallation extends Event {
   prompt: () => Promise<void>
   userChoice?: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
+/** Ouverte depuis son icône : rien à proposer. */
+function dejaInstallee(): boolean {
+  if ((navigator as { standalone?: boolean }).standalone === true) return true
+  return typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches
 }
 
 type Issue = 'attente' | 'installee' | 'refusee' | 'echec'
@@ -143,6 +152,20 @@ export function InstallButton() {
         {' '}
         Vous pourrez réessayer si votre navigateur propose à nouveau
         l’installation.
+      </Avis>
+    )
+  }
+
+  if (estAppareilIOS(navigator.userAgent, navigator.maxTouchPoints) && !dejaInstallee()) {
+    return (
+      <Avis
+        ton="discret"
+        mot="Pour installer Sentiers :"
+        className={styles.issue}
+        testId="installation-ios"
+      >
+        {' '}
+        touchez « Partager », puis « Sur l’écran d’accueil ».
       </Avis>
     )
   }

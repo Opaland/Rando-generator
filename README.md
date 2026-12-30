@@ -29,10 +29,15 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   problème » d'une fiche ouvre Suricate, à qui Sentiers n'envoie rien. « À propos » le
   détaille dans l'application (issue #168).
 - **La version**, affichée au bas du panneau : un clic dit en trois
-  points ce qu'elle apporte.
+  points ce qu'elle apporte. Quand une plus récente est publiée, un bandeau
+  le dit, avec ses trois points, et propose de recharger ; l'application
+  installée le vérifie à chaque reprise. Sur iPhone, où le navigateur ne
+  propose rien, la marche à suivre pour l'installer est écrite à l'écran.
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
   propre clé d'API Anthropic dans Réglages, section « Claude », et Claude écrit le bilan de votre
-  saison dans « Historique », raconte une sortie depuis sa fiche, ou répond
+  saison dans « Historique », raconte une sortie depuis sa fiche, propose une
+  sortie parmi les itinéraires de la zone (« une boucle de 10 km pas encore
+  faite »), ou répond
   à une question sur vos sorties (« mon plus gros mois en 2026 ? »). Pour
   une question, partent la question elle-même et les seuls totaux que Claude
   demande à des fonctions calculées sur l'appareil, montrés avec la réponse. Pour
@@ -41,7 +46,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   fait avancer ; pour un bilan, que les totaux de l'année
   (sorties, kilomètres, dénivelé, mois, noms des zones prédéfinies
   traversées : départements, Parc du Pilat…), montrés
-  avant l'envoi ; jamais le parcours GPS d'une sortie, une position ni le nom d'un fichier. Le
+  avant l'envoi ; pour le guide de sortie, votre demande puis les itinéraires
+  balisés publics qu'il cherche (nom, longueur, dénivelé, durée, forme, part
+  déjà parcourue), montrés avec la réponse ; jamais le parcours GPS d'une sortie, une position ni le nom d'un fichier. Le
   code calcule chaque nombre, Claude n'écrit que le texte, et un texte qui
   porterait un nombre absent de vos sorties n'est pas affiché. La clé reste
   en mémoire pour l'onglet, ou sur l'appareil si vous le demandez ; elle
@@ -87,7 +94,8 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   Département de Maine-et-Loire - 08/06/2023 (Licence Ouverte 2.0) et
   itinéraires inscrits du Pas-de-Calais © Département du Pas-de-Calais (copie
   2021) - 18/10/2021 (Licence Ouverte 1.0) et chemins inscrits des Pyrénées-Atlantiques ©
-  Département des Pyrénées-Atlantiques - 21/08/2020 (Licence Ouverte 2.0),
+  Département des Pyrénées-Atlantiques - 21/08/2020 (Licence Ouverte 2.0) et chemins inscrits du Loir-et-Cher © Conseil
+  départemental du Loir-et-Cher - 10/02/2023 (Licence Ouverte 2.0),
   dessinés en fond sans
   être comptés — le crédit de la carte nomme le Département de la zone
   chargée, et lui seul (#668) ; fond de carte Plan IGN v2 (licence
@@ -138,7 +146,8 @@ par le CLI Playwright.
    vosgien département par département (Meurthe-et-Moselle comprise, pour
    son plan départemental de randonnée ouvert), la **Haute-Garonne**, le
    **Gers**, le **Gard** et l’**Hérault** (en Occitanie), le **Loiret**,
-   l'**Eure-et-Loir** et l’**Indre-et-Loire** (en Centre-Val de Loire), les
+   l'**Eure-et-Loir**, l’**Indre-et-Loire** et le **Loir-et-Cher** (en
+   Centre-Val de Loire), les
    **Hauts-de-Seine** (en Île-de-France), les **Alpes-de-Haute-Provence** (en
    Provence-Alpes-Côte d'Azur), le **Doubs** (en Bourgogne-Franche-Comté), la
    **Dordogne**, la **Charente** et les **Pyrénées-Atlantiques** (en
@@ -189,7 +198,8 @@ par le CLI Playwright.
    sans leur nom ; en **Indre-et-Loire**, les chemins inscrits au plan (pas un
    réseau balisé), et en **Maine-et-Loire**, les tronçons inscrits au plan, GR
    compris ; dans le **Pas-de-Calais**, en tronçons sans nom ; dans les
-   **Pyrénées-Atlantiques**, les chemins inscrits au plan. Partout
+   **Pyrénées-Atlantiques** et dans le **Loir-et-Cher**, les chemins inscrits
+   au plan. Partout
    où un tel réseau est dessiné, ce que vos sorties en ont parcouru se
    **compte à part** : une ligne « Réseau du Département » au tableau de bord
    (kilomètres parcourus, total, pourcentage), et un trait foncé sur la carte
@@ -672,7 +682,7 @@ src/
 │  ├─ poi.ts       # POI le long d'un tracé (Overpass, bbox découpées)
 │  ├─ boucles.ts   # boucles communales open data (Métropole de Lyon, LO 2.0)
 │  ├─ grNord.ts    # GR Nord open data (Province Nord, Nouvelle-Calédonie, LO 2.0)
-│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault, Indre-et-Loire, Maine-et-Loire, Pas-de-Calais, Pyrénées-Atlantiques en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
+│  ├─ pdipr.ts     # réseau de fond PDIPR (Isère, Ain, Rhône, Puy-de-Dôme, Haute-Savoie, Savoie, Allier, Haute-Garonne, Gers, Loiret, Alpes-de-Haute-Provence, Eure-et-Loir, Hauts-de-Seine, Gard, Dordogne, Côtes-d'Armor, Finistère, Loire-Atlantique, Charente, Hérault, Indre-et-Loire, Maine-et-Loire, Pas-de-Calais, Pyrénées-Atlantiques, Loir-et-Cher en LO ; Doubs en ODbL) : montrés, et comptés à part (`reseauParcouru.ts`)
 │  ├─ routing.ts   # graphe des sentiers, accroche d'un clic, Dijkstra
 │  ├─ history.ts   # sorties par mois, totaux, cumuls
 │  ├─ discovery.ts # durées et dénivelés publiés, forme du tracé, filtres
@@ -935,7 +945,7 @@ aucun ne recopie les autres.
 | [`docs/BRIEF.md`](./docs/BRIEF.md)                   | Quel problème, pour qui, contre qui — et **ce qu'on ne fera pas**                                                                                           |
 | [`docs/PRD.md`](./docs/PRD.md)                       | Dans quel ordre, et à quoi voit-on qu'un sujet est fini                                                                                                     |
 | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)     | Quelles décisions structurent le code, et **pourquoi**                                                                                                      |
-| [`docs/PERSONAS.md`](./docs/PERSONAS.md)             | 23 personnes suivies pas à pas, et l'endroit exact où elles s'arrêtent                                                                                     |
+| [`docs/PERSONAS.md`](./docs/PERSONAS.md)             | 32 personnes suivies pas à pas, et l'endroit exact où elles s'arrêtent                                                                                     |
 | [`docs/REVUE_STRATEGIQUE_26_12.md`](./docs/REVUE_STRATEGIQUE_26_12.md) | Faut-il un virage ? Ce que de vraies traces et quatre regards neufs ont montré, le plan de marche, et la proposition de design du même jour |
 | [`docs/PRODUCT_AUDIT.md`](./docs/PRODUCT_AUDIT.md)   | Le constat critique daté du 19/08, avec l'état de chaque point                                                                                              |
 | [`docs/AUDIT_MOBILE.md`](./docs/AUDIT_MOBILE.md)     | L'audit téléphone M0–M8, mesures avant/après                                                                                                                |
