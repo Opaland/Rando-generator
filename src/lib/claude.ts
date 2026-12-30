@@ -92,6 +92,8 @@ const TOURS_MAX = 6
 interface Reponse extends Redaction {
   /** Ce que les outils ont rendu, dans l'ordre : ce qui est parti, et les faits de la vérification. */
   resultats: unknown[]
+  /** L'entrée de l'outil final, quand c'est lui qui a conclu. */
+  finale?: unknown
 }
 
 /**
@@ -100,6 +102,11 @@ interface Reponse extends Redaction {
  * par `executer`, et seul son résultat — des totaux — repart. La boucle est
  * écrite à la main : elle est courte, et chaque résultat doit être gardé
  * pour la vérification des nombres.
+ *
+ * `outilFinal` nomme l'outil dont l'appel **est** la réponse (le guide de
+ * sortie) : accepté, il conclut sans tour de plus. Son résultat n'entre pas
+ * dans `resultats` — sinon ses propres nombres se vérifieraient eux-mêmes.
+ * Refusé (`{ erreur }`), il repart à Claude comme les autres.
  */
 export async function repondre(
   cle: string,
@@ -112,6 +119,7 @@ export async function repondre(
     strict: true
   }[],
   executer: (nom: string, entree: unknown) => unknown,
+  outilFinal?: string,
 ): Promise<Reponse> {
   reserver()
   const { default: Anthropic } = await import('@anthropic-ai/sdk')
@@ -158,14 +166,16 @@ export async function repondre(
     // Le contenu entier repart, blocs de réflexion compris : l'API les
     // attend inchangés d'un tour à l'autre.
     messages.push({ role: 'assistant', content: reponse.content })
-    messages.push({
-      role: 'user',
-      content: appels.map((appel) => {
-        const resultat = executer(appel.name, appel.input)
-        resultats.push(resultat)
-        return { type: 'tool_result' as const, tool_use_id: appel.id, content: JSON.stringify(resultat) }
-      }),
+    let finale: { entree: unknown } | null = null
+    const retours = appels.map((appel) => {
+      const resultat = executer(appel.name, appel.input)
+      if (appel.name !== outilFinal) resultats.push(resultat)
+      else if (!estUneErreur(resultat)) finale = { entree: appel.input }
+      return { type: 'tool_result' as const, tool_use_id: appel.id, content: JSON.stringify(resultat) }
     })
+    const conclu = finale as { entree: unknown } | null
+    if (conclu) return { texte: '', modele: reponse.model, coutDollars: cout, resultats, finale: conclu.entree }
+    messages.push({ role: 'user', content: retours })
   }
   throw new ErreurClaude('Claude n’a pas conclu après plusieurs allers-retours. Reformulez la question.')
 }
@@ -175,6 +185,10 @@ const CLE_REFUSEE = 'Anthropic refuse cette clé. Vérifiez-la dans Réglages, s
 function erreurClaude(...args: Parameters<typeof messageDErreur>): ErreurClaude {
   const message = messageDErreur(...args)
   return new ErreurClaude(message, message === CLE_REFUSEE)
+}
+
+function estUneErreur(resultat: unknown): boolean {
+  return resultat !== null && typeof resultat === 'object' && 'erreur' in resultat
 }
 
 function messageDErreur(

@@ -35,6 +35,7 @@ const SANS_RANG: Readonly<Record<string, string>> = {
   'AuVillage.tsx summary': 'une ligne de liste qu’on déplie, au corps du texte (#285)',
   'RedactionClaude.tsx summary': 'dépli dans une phrase, au corps du texte',
   'QuestionsClaude.tsx summary': 'dépli dans une phrase, au corps du texte',
+  'GuideDeSortie.tsx summary': 'dépli dans une phrase, au corps du texte',
   'VenirDeStrava.tsx summary': 'dépli sous la phrase d’import, à sa taille',
 }
 

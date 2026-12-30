@@ -2,6 +2,11 @@
   font-size: var(--texte-mention);
 }
 
+.nouveautes {
+  margin: 0;
+  padding-left: var(--pas-4);
+}
+
 .recharger {
   display: block;
   margin-top: var(--pas-2);

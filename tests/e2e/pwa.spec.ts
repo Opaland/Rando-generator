@@ -1,0 +1,57 @@
+import { test, expect } from '@playwright/test'
+import { mockExternalNetwork } from './helpers.ts'
+
+/**
+ * La distribution en application installée, jugée par le navigateur lui-même
+ * plutôt que par la relecture du manifeste.
+ *
+ * Ne couvre pas un vrai téléphone : ni l'invite d'Android, ni « Sur l'écran
+ * d'accueil » d'iOS ne se jouent ici (CLAUDE.md §10).
+ */
+test.use({ serviceWorkers: 'allow' })
+
+test.beforeEach(async ({ page }) => {
+  await mockExternalNetwork(page)
+  await page.goto('/')
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, {
+    timeout: 15_000,
+  })
+})
+
+test('Chrome juge l’application installable, sans erreur de manifeste', async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page)
+  const manifeste = await cdp.send('Page.getAppManifest')
+  expect(manifeste.errors).toEqual([])
+  const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors')
+  // Un contexte de test est privé : Chrome le signale, ce n'est pas un défaut.
+  expect(installabilityErrors.map((e) => e.errorId).filter((id) => id !== 'in-incognito')).toEqual([])
+})
+
+test('les icônes annoncées existent et ont la taille qu’elles disent', async ({ page }) => {
+  const resultat = await page.evaluate(async () => {
+    const manifeste = (await (await fetch('manifest.webmanifest')).json()) as {
+      id?: string
+      scope?: string
+      icons: { src: string; sizes: string }[]
+    }
+    const fausses: string[] = []
+    for (const icone of manifeste.icons.filter((i) => i.sizes !== 'any')) {
+      const image = new Image()
+      image.src = icone.src
+      await image.decode()
+      if (`${String(image.naturalWidth)}x${String(image.naturalHeight)}` !== icone.sizes) fausses.push(icone.src)
+    }
+    const pomme = document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') ?? ''
+    return { fausses, id: manifeste.id, scope: manifeste.scope, pomme: (await fetch(pomme)).ok && pomme !== '' }
+  })
+  expect(resultat).toEqual({ fausses: [], id: './', scope: './', pomme: true })
+})
+
+test('la version servie et ses nouveautés sont précachées', async ({ page }) => {
+  const version = await page.evaluate(async () => {
+    const copie = await caches.match('./version.json', { ignoreVary: true })
+    return copie ? ((await copie.json()) as { version: string; nouveautes: string[] }) : null
+  })
+  expect(version?.version).toMatch(/^\d+\.\d+\.\d+$/)
+  expect(version?.nouveautes.length).toBeGreaterThan(0)
+})

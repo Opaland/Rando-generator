@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.9.2'
+export const VERSION = '1.10.0'
 
 export const NOUVEAUTES = [
-  'Une étape de 20 km en fait vraiment 20, et les refuges tombent à la bonne étape.',
-  'Au téléphone, les commandes de la carte restent visibles d’un onglet à l’autre.',
-  'Au clavier et au lecteur d’écran, chaque geste mène à ce qu’il vient d’ouvrir.',
+  'Avec votre clé, Claude vous propose une sortie parmi les itinéraires de la zone.',
+  'Une nouvelle version s’annonce toute seule, et dit ce qu’elle apporte.',
+  'Le Loir-et-Cher se choisit dans la liste, avec les chemins de son Département.',
 ] as const

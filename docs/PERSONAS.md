@@ -9,7 +9,7 @@ où il s'arrête, et on ne compte comme problème que ce qu'on peut montrer.
 
 ## Qui choisir
 
-Trente-deux fiches, relues le 29/12. Ce tableau dit quel angle chacune ouvre,
+Trente-deux fiches, relues le 29/12 ; ce qui les arrête, revu le 30/12. Ce tableau dit quel angle chacune ouvre,
 et ce qui l'arrête encore ; le détail est dans la fiche. Une issue fermée se
 retire d'ici.
 
@@ -17,12 +17,12 @@ retire d'ici.
 |---|---|---|
 | Bernard, 62 ans | l'habitué, un PC et un vieux GPS | la surcharge du réseau gris (#675) |
 | Sylvie, 29 ans | débute, téléphone seul, aucune trace | — |
-| Camille, 34 ans | prépare une traversée | deux mesures de distance (#838) |
+| Camille, 34 ans | prépare une traversée | — |
 | Karim, 41 ans | importe depuis sa montre | aucun export réel mesuré |
-| Marc, 55 ans | connaît le terrain mieux qu'OSM | fermetures (#1100 à #1104) |
+| Marc, 55 ans | connaît le terrain mieux qu'OSM | — |
 | Léa, 38 ans | publie un PDIPR | départements sans jeu (#87) |
 | Anne-Marie, 58 ans | balisage du Club Vosgien | — |
-| Nadia, 44 ans | fauteuil tout-terrain de sa fille | la largeur (#1115) |
+| Nadia, 44 ans | fauteuil tout-terrain de sa fille | écarter « plus de 8 % » d'un coup |
 | Farid | fauteuil, règle la précision | séance E3 |
 | Théo, 9 ans | lit mal de près | séance (#173) |
 | Jeanine, 76 ans | arthrose, jamais eu de smartphone | séance (#173) |
@@ -35,17 +35,17 @@ retire d'ici.
 | Gérard, 71 ans | tremblements | — |
 | Björn, 45 ans | navigateur en anglais | — (périmètre assumé) |
 | Zoé | Nouméa, hors du découpage français | son parcours reste à observer |
-| Thierry, 49 ans | La Réunion | aucune zone d'outre-mer (#1116) |
+| Thierry, 49 ans | La Réunion | ce que rendent les recherches là-bas |
 | Hugo, 29 ans | arrive par un lien, trente secondes | textes à relire (#914), dire ce qui rate (#1112) |
 | Maëlle, 34 ans | 150 sorties Strava, à Rennes | aucune zone chez elle (#504) |
 | Élodie, 46 ans | un GR par tronçons, GPS en poche | alerte en poche (#913) |
 | Yann, 58 ans | un GR par tronçons, sans GPS | déclarer une portion (#1114) |
 | Solène, 38 ans | dix ans d'archive | un vrai export (#910) |
 | Martine, 61 ans | prépare pour un club | pas de lien vers une fiche (#1113) |
-| Mireille, 67 ans | zoom à 400 %, contraste élevé | #1108, #1109 |
-| Ludovic, 36 ans | commande vocale | #1110 |
+| Mireille, 67 ans | zoom à 400 %, contraste élevé | — |
+| Ludovic, 36 ans | commande vocale | — |
 | Aïcha, 42 ans | lecteur d'écran | une vraie personne (#528) |
-| Firmin, 53 ans | réseau lent | l'extrait abandonné (#1111) |
+| Firmin, 53 ans | réseau lent | — |
 | Odile, 52 ans | demande qui s'en sert | cinq vraies personnes |
 
 ---
@@ -365,8 +365,9 @@ Une promesse fausse lui coûte une journée et une déception à sa fille.
 Ce qu'elle ne demande pas : qu'on décide à sa place. Elle demande les
 chiffres, et l'aveu quand ils manquent.
 
-*Relu le 29/12 : la pente maximale est sur la fiche, le sol sur la fiche et dans
-les filtres (#179). **La largeur n'est lue nulle part** (#1115). Et écarter d'un
+*Relu le 30/12 : la pente maximale est sur la fiche, le sol sur la fiche et dans
+les filtres (#179), la largeur au plus étroit sur la fiche quand OpenStreetMap la
+connaît (#1115). Mais écarter d'un
 coup « plus de 8 % » reste impossible : la pente vient du profil de l'IGN,
 demandé fiche par fiche.*
 
@@ -707,7 +708,8 @@ Nommé dans #179, dans `core/pente.ts` et dans l'expérience E3 de
 **Ce qu'il cherche.** La pente maximale et le revêtement avant de s'engager.
 Les deux sont sur la fiche.
 
-**Où il s'arrête.** La largeur du chemin, comme Nadia (#1115).
+**Où il s'arrêtait.** La largeur du chemin, comme Nadia : elle est sur la fiche
+quand OpenStreetMap la connaît (#1115).
 
 **Sa tâche de validation (E3)** : régler la précision, sans aide.
 
@@ -745,6 +747,7 @@ arrive avec les siens.
 montre **11 px** de contenu : l'en-tête, la poignée et la barre prennent 171 px
 sur 256. En contraste élevé, la légende perd toutes ses couleurs, l'onglet
 actif ne se distingue plus, et une barre à 0 % ressemble à une barre à 100 %.
+Corrigé le 29/12 (#1108, #1109).
 
 ### Ludovic, 36 ans, tétraplégique, commande vocale — issue #1110
 
@@ -753,7 +756,7 @@ fauteuil motorisé.
 
 **Trouvé.** Deux commandes dont le nom ne contient pas le mot affiché : la case
 « GRP », nommée « GR de Pays », et la poignée de la feuille. Le reste des
-commandes relevées passe, sur les quatre onglets et une fiche.
+commandes relevées passe, sur les quatre onglets et une fiche. Corrigé (#1110).
 
 ### Aïcha, 42 ans, aveugle, lecteur d'écran — issue #528
 
@@ -773,7 +776,7 @@ Une barre de réseau au village, un forfait compté.
 
 **Trouvé.** Un extrait de 3 Mo est abandonné au bout de 45 s alors qu'il
 avançait encore ; l'application repart alors sur Overpass, bien plus lourd, et
-ce qui était reçu est perdu.
+ce qui était reçu est perdu. Corrigé (#1111).
 
 ### Martine, 61 ans, animatrice d'un club de randonnée — issue #1113
 
@@ -793,10 +796,11 @@ comparaison entre personnes reste hors du produit (`FEUILLE_DE_ROUTE.md`).
 Marche dans les cirques toutes les semaines, sur le GR R1 et le GR R2.
 
 **Trouvé.** Une seule zone sur trente-neuf est hors de la métropole : la
-Nouvelle-Calédonie, ajoutée pour Zoé. Il lui reste la recherche par ville ou
-par numéro.
+Nouvelle-Calédonie, ajoutée pour Zoé. Depuis, La Réunion se choisit dans la
+liste (#1116).
 
-**Ce qui n'est pas vérifié** : ce que ces deux recherches rendent là-bas.
+**Ce qui n'est pas vérifié** : ce que rendent là-bas la recherche par ville et
+celle par numéro.
 
 ## Envisagées et écartées
 

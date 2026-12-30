@@ -8,6 +8,7 @@ import react from '@vitejs/plugin-react'
 import { poserLaPolitique } from './src/lib/baliseDePolitique.ts'
 import { viderLaSortie } from './src/lib/viderLaSortie.ts'
 import { atteintsStatiquement, estLeSdkClaude } from './src/lib/horsPrecache.ts'
+import { NOUVEAUTES, VERSION } from './src/core/version.ts'
 
 /**
  * Inscrit la liste des fichiers construits dans public/sw.js, dont les noms
@@ -58,6 +59,12 @@ function precacheServiceWorker(): Plugin {
       const swPath = path.join(dist, 'sw.js')
       const assets = await readdir(path.join(dist, 'assets')).catch(() => [])
       const ecartes = await blocsHorsPrecache(dist, assets)
+      // Ce que le bandeau de mise à jour annonce : lu sur la version
+      // **servie**, que la page encore ouverte ne connaît pas.
+      await writeFile(
+        path.join(dist, 'version.json'),
+        JSON.stringify({ version: VERSION, nouveautes: NOUVEAUTES }),
+      )
       const fichiers = [
         './',
         './index.html',
@@ -67,6 +74,7 @@ function precacheServiceWorker(): Plugin {
         './pourquoi.html',
         './og-image.png',
         './manifest.webmanifest',
+        './version.json',
         './icon.svg',
         './icon-192.png',
         './icon-512.png',

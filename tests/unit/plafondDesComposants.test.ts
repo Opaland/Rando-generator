@@ -106,7 +106,8 @@ const PLAFONDS: Record<string, number> = {
   'Version.tsx': 70,
   // La liste nominative des tiers, sortie d'About.tsx le 11/11 : 88 lignes.
   // Une entrée par tiers, et chacun coûte une dizaine de lignes.
-  'CeQuiSort.tsx': 110,
+  // 115 le 30/12 : le guide de sortie, un usage de Claude de plus à dire.
+  'CeQuiSort.tsx': 115,
   // Le lien Suricate, à part de la fiche (#800) : 29 lignes le 27/12.
   'SignalerUnProbleme.tsx': 40,
   'BoutonObjectif.tsx': 45,
@@ -188,7 +189,8 @@ const PLAFONDS: Record<string, number> = {
   'Backup.tsx': 185,
   'ReponseAmenee.tsx': 40,
   'Objectifs.tsx': 160,
-  'InstallButton.tsx': 155,
+  // 28/12 : le mode d'emploi iPhone/iPad, qui n'émet pas l'invite.
+  'InstallButton.tsx': 175,
   'History.tsx': 150,
   'DeclarerParcouru.tsx': 135,
   'SortiesReseau.tsx': 135,
@@ -204,6 +206,8 @@ const PLAFONDS: Record<string, number> = {
   'Definitions.tsx': 35,
   'OfflineBanner.tsx': 135,
   'NextOuting.tsx': 115,
+  // 28/12 : le guide de sortie ; ses outils sont dans core/guideDeSortie.ts.
+  'GuideDeSortie.tsx': 205,
   // 130 le 27/12 : neuf, la sortie qui fait le plus avancer un objectif (#802).
   'SortieQuiAvance.tsx': 130,
   // Relevé de 105 à 150 le 23/12 (#751) : le guide est devenu un dialogue —
@@ -217,7 +221,9 @@ const PLAFONDS: Record<string, number> = {
   'ProgressionSansZone.tsx': 45,
   'BarreOnglets.tsx': 155,
   'IconeOnglet.tsx': 70,
-  'UpdateBanner.tsx': 80,
+  // 28/12 : le bandeau annonce les nouveautés de la version servie ; la
+  // surveillance elle-même est dans lib/miseAJour.ts.
+  'UpdateBanner.tsx': 100,
   'BalisePeinte.tsx': 80,
   'BaliseReseau.tsx': 75,
   'ModeSwitch.tsx': 80,

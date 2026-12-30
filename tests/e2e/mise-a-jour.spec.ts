@@ -67,4 +67,29 @@ test.describe('service worker', () => {
       page.getByRole('heading', { name: 'Sentiers', exact: true }),
     ).toBeVisible({ timeout: 15_000 })
   })
+
+  test('quand le numéro a changé, le bandeau dit ce que la version apporte', async ({ page }) => {
+    await mockExternalNetwork(page)
+    await page.goto('/')
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null, undefined, {
+      timeout: 15_000,
+    })
+    await page.reload()
+    await expect(page.getByRole('heading', { name: 'Sentiers', exact: true })).toBeVisible()
+
+    // La version « publiée » est substituée dans la page : `page.route` ne
+    // voit pas les requêtes qu'un service worker sert.
+    await page.evaluate(() => {
+      const vrai = window.fetch.bind(window)
+      window.fetch = (entree, init) =>
+        entree === './version.json'
+          ? Promise.resolve(
+              new Response(JSON.stringify({ version: '99.0.0', nouveautes: ['Une chose neuve.'] })),
+            )
+          : vrai(entree, init)
+      navigator.serviceWorker.dispatchEvent(new Event('controllerchange'))
+    })
+    await expect(page.getByTestId('update-banner')).toContainText('Nouvelle version 99.0.0')
+    await expect(page.getByTestId('update-nouveautes')).toContainText('Une chose neuve.')
+  })
 })

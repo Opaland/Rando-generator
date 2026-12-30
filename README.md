@@ -29,10 +29,15 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   problème » d'une fiche ouvre Suricate, à qui Sentiers n'envoie rien. « À propos » le
   détaille dans l'application (issue #168).
 - **La version**, affichée au bas du panneau : un clic dit en trois
-  points ce qu'elle apporte.
+  points ce qu'elle apporte. Quand une plus récente est publiée, un bandeau
+  le dit, avec ses trois points, et propose de recharger ; l'application
+  installée le vérifie à chaque reprise. Sur iPhone, où le navigateur ne
+  propose rien, la marche à suivre pour l'installer est écrite à l'écran.
 - **Claude, avec votre clé, si vous le voulez** (issue #673) : collez votre
   propre clé d'API Anthropic dans Réglages, section « Claude », et Claude écrit le bilan de votre
-  saison dans « Historique », raconte une sortie depuis sa fiche, ou répond
+  saison dans « Historique », raconte une sortie depuis sa fiche, propose une
+  sortie parmi les itinéraires de la zone (« une boucle de 10 km pas encore
+  faite »), ou répond
   à une question sur vos sorties (« mon plus gros mois en 2026 ? »). Pour
   une question, partent la question elle-même et les seuls totaux que Claude
   demande à des fonctions calculées sur l'appareil, montrés avec la réponse. Pour
@@ -41,7 +46,9 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   fait avancer ; pour un bilan, que les totaux de l'année
   (sorties, kilomètres, dénivelé, mois, noms des zones prédéfinies
   traversées : départements, Parc du Pilat…), montrés
-  avant l'envoi ; jamais le parcours GPS d'une sortie, une position ni le nom d'un fichier. Le
+  avant l'envoi ; pour le guide de sortie, votre demande puis les itinéraires
+  balisés publics qu'il cherche (nom, longueur, dénivelé, durée, forme, part
+  déjà parcourue), montrés avec la réponse ; jamais le parcours GPS d'une sortie, une position ni le nom d'un fichier. Le
   code calcule chaque nombre, Claude n'écrit que le texte, et un texte qui
   porterait un nombre absent de vos sorties n'est pas affiché. La clé reste
   en mémoire pour l'onglet, ou sur l'appareil si vous le demandez ; elle

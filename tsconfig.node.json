@@ -28,6 +28,7 @@
     "src/lib/baliseDePolitique.ts",
     "src/lib/viderLaSortie.ts",
     "src/lib/horsPrecache.ts",
+    "src/core/version.ts",
     "tests/unit/viderLaSortie.test.ts",
     "tests/unit/horsPrecache.test.ts",
     "tests/e2e",

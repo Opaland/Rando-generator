@@ -24,7 +24,36 @@ comprises), `x.Y.0` pour une nouveauté visible, `x.y.Z` pour des corrections.
 La section « Depuis » prend alors le numéro et la date, et les trois points
 montrés dans l'application sont réécrits (`src/core/version.ts`).
 
-## Depuis la 1.9.2
+## Depuis la 1.10.0
+
+## 1.10.0 — 30/12
+
+### Moteur
+
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : Loir-et-Cher, sans ceux qu’il signale privés, disparus ou interrompus, avec sa zone (#1148).
+
+#### Nouveautés — enablers
+
+- Claude peut conclure par un outil, dont l’appel est sa réponse (#1092).
+
+### Applicatif
+
+#### Nouveautés — features
+
+- Trouver une sortie : demandez à Claude, avec votre clé ; il cherche parmi les itinéraires publics de la zone et en propose jusqu’à trois (#1092).
+- Mise à jour : le bandeau dit ce que la nouvelle version apporte (#1092).
+- Installation : sur iPhone, la marche à suivre est écrite à l’écran (#1092).
+
+#### Bugs corrigés
+
+- Mise à jour : l’application installée cherche une nouvelle version quand on la reprend (#1092).
+
+#### Nouveautés — technical enablers
+
+- Personas : neuf fiches de plus et un tableau qui dit laquelle choisir (#1117).
+- Deux skills : audit de la PWA et ajout d’un outil Claude ; le contrôle réel éprouve aussi le guide (#1092).
 
 ## 1.9.2 — 30/12
 
@@ -91,12 +120,6 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Fiche : « Au village » cherche, à votre demande, les commerces, les lits, les tables, la mairie et le dépannage à moins d'un kilomètre du tracé, village par village (#285).
 - Guide de démarrage : « À propos » le rouvre à tout moment ; il nomme les onglets et l'endroit où ajouter ses sorties (#767).
 - « À propos » et la page « Pourquoi » se lient dans les deux sens (#767).
-
-### Moteur
-
-#### Nouveautés — features
-
-- Réseau PDIPR du Loir-et-Cher en fond, avec sa zone (#1148).
 
 ## 1.7.0 — 29/12
 

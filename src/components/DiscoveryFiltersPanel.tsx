@@ -20,6 +20,7 @@ import {
   unFiltreEstActif,
   useFiltresDeSortie,
 } from '../store/filtresDeSortie.ts'
+import { GuideDeSortie } from './GuideDeSortie.tsx'
 import { NextOuting } from './NextOuting.tsx'
 import styles from './ItineraryList.module.css'
 
@@ -79,6 +80,7 @@ export function DiscoveryFiltersPanel() {
         </h2>
       </summary>
       <NextOuting />
+      <GuideDeSortie />
       <h3 className={`titre-3 ${styles.filtrer}`}>Filtrer les itinéraires</h3>
       {/*
         La question en toutes lettres (pierre 0 de `docs/IA_LOCALE.md`).
