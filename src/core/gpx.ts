@@ -1,7 +1,7 @@
 import { estDansLeMonde } from './coordonnees.ts'
 import { verifierDomaine } from './domaine.ts'
 import { elevationStats, HYSTERESIS_ALTIMETRIQUE_METRES } from './elevation.ts'
-import { instantDe, nombreLu } from './valeurLue.ts'
+import { dateDeReleve, instantDe, nombreLu } from './valeurLue.ts'
 import { tranchesDe } from './segmentsDeTrace.ts'
 import type { LonLat, SourceItineraire } from './types.ts'
 
@@ -22,7 +22,11 @@ export interface ParsedGpx {
   points: LonLat[]
   /** Altitudes alignées sur les points (null quand le trkpt n'a pas de <ele>). */
   elevations: (number | null)[]
-  /** Date de la trace (métadonnées, sinon premier point horodaté), sinon null. */
+  /**
+   * Date de la trace : son premier point horodaté, sinon les métadonnées,
+   * sinon null. Dans cet ordre : `<metadata><time>` date le **fichier**, et
+   * BaseCamp y écrit l'heure de l'export.
+   */
   date: string | null
   /** Nombre de points écartés parce qu'ils tombaient hors du monde (issue #167). */
   pointsHorsLimites: number
@@ -59,7 +63,7 @@ export interface ParsedGpx {
    * Où commence chaque `<trkseg>` (ou `<trk>`), en indice de `points` (#560).
    * Le schéma GPX 1.1 dit qu'un segment est une suite continue de points :
    * une montre en ouvre un nouveau après une pause ou une perte de signal.
-   * Absent pour les formats qui ne le portent pas (FIT, TCX).
+   * Un TCX le dit par ses `<Track>`, un FIT par l'arrêt du chronomètre.
    */
   debutsDeSegment?: number[]
   /**
@@ -162,10 +166,7 @@ export function parseGpx(xmlText: string, parser: XmlParser): ParsedGpx {
     sports: sportsDe(doc),
     // Une date illisible ne vaut pas mieux qu'une date absente : elle
     // s'affichait « Invalid Date » (#567).
-    date:
-      metadataTime && instantDe(metadataTime) !== null
-        ? metadataTime
-        : firstPointDate,
+    date: firstPointDate ?? dateDeReleve(metadataTime),
     pointsHorsLimites,
   }
 }
@@ -243,7 +244,7 @@ function extractPoints(doc: Document, tagName: 'trkpt' | 'rtept'): ExtractedPoin
     // décalerait toute vitesse calculée à partir de lui.
     const instant = instantDe(time)
     times.push(instant)
-    if (firstPointDate === null && time && instant !== null) firstPointDate = time
+    firstPointDate ??= dateDeReleve(time)
 
     hdops.push(nombreLu(pt.getElementsByTagName('hdop')[0]?.textContent))
   }

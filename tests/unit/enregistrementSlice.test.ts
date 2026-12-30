@@ -407,6 +407,18 @@ describe('terminer', () => {
   })
 })
 
+describe('terminer une sortie que rien n’a située', () => {
+  it.each([0, 1])('%i position : rien n’est rangé, et l’écran le dit', async (n) => {
+    tranche.actions.demarrerSortie()
+    if (n === 1) tranche.surPosition(position(0))
+    await tranche.actions.terminerSortie()
+    await tranche.ecrituresTerminees()
+    expect(rangees).toEqual([])
+    expect(etat.sortieErreur).toMatch(/au moins deux positions/)
+    expect(await base.compterPointsEnregistres()).toBe(0)
+  })
+})
+
 describe('terminer, quand la trace ne peut pas être écrite (#560)', () => {
   /*
     Le tampon était vidé **avant** de ranger la trace, et l'échec du

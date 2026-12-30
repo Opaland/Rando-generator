@@ -26,6 +26,24 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.9.0
 
+### Moteur
+
+#### Bugs corrigés
+
+- Import : le trajet fait pendant une pause n'est plus compté dans un TCX ou un FIT, ni relié dans un itinéraire importé (#1130).
+- Import : une sortie GPX porte la date de la marche, pas celle de l'export du fichier, et plus jamais 1970 (#1131).
+- Import : un GPX en UTF-16 se lit, et les noms d'un ZIP fait sous Windows gardent leurs accents (#1132).
+
+### Applicatif
+
+#### Bugs corrigés
+
+- Import : l'export de compte Garmin se dépose tel quel, avec les archives qu'il contient ; ses fichiers sans position tiennent en une phrase (#1129).
+- Import : une archive protégée par un mot de passe le dit, avec quoi faire (#1132).
+- Sortie : terminée sans position reçue, elle dit que rien n'a été enregistré ; une seule position ne range plus une sortie de 0 km (#1133).
+- Import : toucher deux fois un doublon ne l'ajoute plus deux fois (#1134).
+- Sauvegarde : faite pendant le démarrage, elle attend toutes vos sorties ; restaurée incomplète, elle le dit (#1134).
+
 ## 1.9.0 — 30/12
 
 ### Applicatif

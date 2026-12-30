@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { GpxError } from '../../src/core/gpx.ts'
-import { developperArchives, lireItineraires } from '../../src/store/lecture.ts'
+import { developperArchives } from '../../src/store/archives.ts'
+import { lireItineraires } from '../../src/store/lecture.ts'
 import { plafondDUnGzip, sansGzip } from '../../src/store/gzipSeul.ts'
 import { gzip } from '../fixtures/zip.ts'
 

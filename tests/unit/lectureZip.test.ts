@@ -115,12 +115,12 @@ describe('les refus, avec la phrase qui dit pourquoi', () => {
     method: 0,
     compressedSize: 1,
     uncompressedSize: 1,
-    localHeaderOffset: 0,
+    localHeaderOffset: 0, chiffree: false,
   }
 
   it.each([
-    ['une entrée qui pointe hors de l’archive', { localHeaderOffset: 10_000 }, 'Archive ZIP incomplète : « a.gpx » manque.'],
-    ['une entrée dont l’en-tête local est abîmé', { localHeaderOffset: 1 }, 'Archive ZIP illisible à l’entrée « a.gpx ».'],
+    ['une entrée qui pointe hors de l’archive', { localHeaderOffset: 10_000, chiffree: false }, 'Archive ZIP incomplète : « a.gpx » manque.'],
+    ['une entrée dont l’en-tête local est abîmé', { localHeaderOffset: 1, chiffree: false }, 'Archive ZIP illisible à l’entrée « a.gpx ».'],
     ['une entrée plus longue que l’archive', { compressedSize: 10_000 }, 'Archive ZIP incomplète : « a.gpx » est tronqué.'],
     ['une compression inconnue', { method: 12 }, '« a.gpx » utilise une compression non prise en charge.'],
   ])('%s', async (_cas, ecart, message) => {
@@ -164,7 +164,7 @@ describe('entreesDeTrace', () => {
     method: 8,
     compressedSize: 1,
     uncompressedSize: 1,
-    localHeaderOffset: 0,
+    localHeaderOffset: 0, chiffree: false,
   })
 
   it('écarte les métadonnées de macOS, même sans « ._ »', () => {

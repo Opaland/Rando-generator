@@ -6,7 +6,7 @@ import {
   sportAutreQuAPied,
   sportsDesActivites,
 } from '../../src/core/activitesStrava.ts'
-import { developperArchives } from '../../src/store/lecture.ts'
+import { developperArchives } from '../../src/store/archives.ts'
 import { buildZip } from '../fixtures/zip.ts'
 
 /**

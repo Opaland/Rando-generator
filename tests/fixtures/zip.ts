@@ -22,6 +22,10 @@ export interface EntreeZip {
   commentaire?: string
   /** Taille décompressée annoncée, quand elle doit mentir. */
   tailleAnnoncee?: number
+  /** Le nom tel qu'écrit par Windows : octets bruts, sans le drapeau UTF-8. */
+  nomBrut?: number[]
+  /** Pose le drapeau « protégée par un mot de passe ». */
+  chiffree?: boolean
 }
 
 export interface OptionsZip {
@@ -84,7 +88,10 @@ async function assembler(
   entree: EntreeZip,
   offset: number,
 ): Promise<Assemblee> {
-  const nom = new TextEncoder().encode(entree.nom)
+  const nom = entree.nomBrut
+    ? Uint8Array.from(entree.nomBrut)
+    : new TextEncoder().encode(entree.nom)
+  const drapeaux = (entree.nomBrut ? 0 : 0x0800) | (entree.chiffree ? 1 : 0)
   const brut = octets(entree.contenu)
   const methode = entree.methode ?? 8
   const donnees = methode === 8 ? await comprimer(brut) : brut
@@ -98,7 +105,7 @@ async function assembler(
   )
   local.setUint32(0, 0x04034b50, true)
   local.setUint16(4, 20, true) // version minimale
-  local.setUint16(6, 0x0800, true) // noms en UTF-8
+  local.setUint16(6, drapeaux, true) // 0x0800 : noms en UTF-8
   local.setUint16(8, methode, true)
   local.setUint32(14, 0, true) // CRC laissé à zéro : le lecteur ne s'en sert pas
   local.setUint32(18, donnees.length, true)
@@ -116,7 +123,7 @@ async function assembler(
   central.setUint32(0, 0x02014b50, true)
   central.setUint16(4, 20, true)
   central.setUint16(6, 20, true)
-  central.setUint16(8, 0x0800, true)
+  central.setUint16(8, drapeaux, true)
   central.setUint16(10, methode, true)
   central.setUint32(16, 0, true)
   central.setUint32(20, donnees.length, true)

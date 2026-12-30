@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { developperArchives } from '../../src/store/lecture.ts'
+import { developperArchives } from '../../src/store/archives.ts'
 import { buildZip, buildZipTropGrand } from '../fixtures/zip.ts'
 import { listZipEntries } from '../../src/core/zip.ts'
 
