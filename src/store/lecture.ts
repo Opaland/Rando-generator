@@ -10,21 +10,13 @@ import {
   type GeoJsonTrail,
 } from '../core/geojson.ts'
 import type { SourceItineraire } from '../core/types.ts'
-import {
-  ZipError,
-  entreesDeTrace,
-  listZipEntries,
-  looksLikeZip,
-  looksLikeGzip,
-  readZipEntry,
-  racineDUnExportStrava,
-  type ZipEntry,
-} from '../core/zip.ts'
+import { segmentsDe } from '../core/segmentsDeTrace.ts'
+import { texteDuFichier } from '../core/encodageDuTexte.ts'
 import { sansGzip } from './gzipSeul.ts'
-import { lireLExportStrava, type LectureDeLExport } from '../core/activitesStrava.ts'
 
 /**
- * Lire ce qu'on dépose : archives, traces, couches d'itinéraires.
+ * Lire ce qu'on dépose : traces, couches d'itinéraires. Les archives sont
+ * ouvertes par `archives.ts`.
  *
  * Sorti d'`appStore.ts` à la revue globale du 23/08, où la dette de ce
  * fichier a été mesurée à **+48 %** depuis l'ouverture de #155 — 2 316 lignes
@@ -37,11 +29,6 @@ import { lireLExportStrava, type LectureDeLExport } from '../core/activitesStrav
  * Ce qui reste dans le magasin est ce qui a besoin de l'état : les actions
  * d'import elles-mêmes, qui orchestrent ces lectures.
  */
-
-/** Rend la main au navigateur le temps d'un rendu. */
-async function pauseRendu(): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, 0))
-}
 
 /**
  * Lit un fichier de trace, GPX ou FIT. Le format est reconnu à la signature
@@ -64,128 +51,18 @@ function analyserTrace(buffer: ArrayBuffer): ParsedGpx {
       hdops: fit.hdops,
       sports: fit.sports,
       precisionsMetres: fit.precisionsMetres,
+      debutsDeSegment: fit.debutsDeSegment,
     }
   }
   // Le format est reconnu au contenu, pas à l'extension : un fichier renommé
   // reste lisible, et un fichier mal nommé ne fait pas échouer l'import.
-  const texte = new TextDecoder().decode(buffer)
+  const texte = texteDuFichier(buffer)
   if (looksLikeTcx(texte)) return parseTcx(texte, new DOMParser())
   // Ni FIT ni TCX : le lecteur GPX ne doit recevoir que ce qui ressemble à
   // du XML, sans quoi son message parle d'un export GPX à un ZIP vide (#567).
   const illisible = pourquoiIllisible(buffer, texte)
   if (illisible) throw new GpxError(illisible)
   return parseGpx(texte, new DOMParser())
-}
-
-/**
- * Ce qu'un export Strava dit de ses traces (#910) : leur nom, et celles
- * d'un autre sport à laisser de côté. Un `activities.csv` absent ou
- * illisible ne coûte rien : tout est gardé, sous son nom de fichier.
- */
-async function lireLExport(
-  buffer: ArrayBuffer,
-  entrees: ZipEntry[],
-  traces: ZipEntry[],
-): Promise<LectureDeLExport> {
-  const chemins = traces.map((e) => e.name)
-  const racine = racineDUnExportStrava(entrees)
-  const csv = entrees.find((e) => e.name.toLowerCase() === `${racine}activities.csv`)
-  if (racine === null || !csv) return lireLExportStrava(null, chemins)
-  try {
-    const texte = new TextDecoder().decode(await readZipEntry(buffer, csv))
-    return lireLExportStrava(texte, chemins, racine)
-  } catch {
-    return lireLExportStrava(null, chemins)
-  }
-}
-
-/**
- * Remplace chaque archive déposée par les traces qu'elle contient.
- *
- * C'est ce qui tient lieu de connecteur Strava ou Garmin : l'utilisateur
- * exporte ses données chez eux et dépose l'archive ici (issue #89). Ce qui
- * n'est pas une trace — CSV de profil, photos, métadonnées macOS — est
- * ignoré sans être compté comme une erreur : ce sont des fichiers qui ne
- * nous concernent pas, pas des fichiers ratés.
- */
-export async function developperArchives(
-  fichiers: File[],
-  avancement: (nom: string, faits: number, total: number) => void,
-): Promise<{
-  fichiers: File[]
-  erreurs: string[]
-  avis: string[]
-  /** Ceux dont `activities.csv` a dit le sport : il l'emporte sur le fichier. */
-  sportDit: Set<File>
-}> {
-  const sortie: File[] = []
-  const erreurs: string[] = []
-  const lesAvis: string[] = []
-  const dejaTries = new Set<File>()
-  for (const depose of fichiers) {
-    let fichier = depose
-    let buffer: ArrayBuffer
-    try {
-      buffer = await fichier.arrayBuffer()
-    } catch {
-      erreurs.push(
-        `${fichier.name} : lecture impossible. Si le fichier est très lourd, essayez depuis un ordinateur.`,
-      )
-      continue
-    }
-    // Un `export.zip.gz` est une archive : le test ZIP se fait après (#985).
-    if (looksLikeGzip(buffer)) {
-      try {
-        fichier = await sansGzip(fichier, buffer)
-        buffer = await fichier.arrayBuffer()
-      } catch (error) {
-        const dit = error instanceof GpxError ? error.message : 'lecture impossible.'
-        erreurs.push(`${depose.name} : ${dit}`)
-        continue
-      }
-    }
-    if (!looksLikeZip(buffer)) {
-      sortie.push(fichier)
-      continue
-    }
-    try {
-      const entrees = listZipEntries(buffer)
-      const traces = entreesDeTrace(entrees)
-      if (traces.length === 0) {
-        erreurs.push(
-          `${fichier.name} : aucun fichier GPX, FIT ou TCX dans cette archive.`,
-        )
-        continue
-      }
-      const { noms, gardes, sportDit, avis } = await lireLExport(buffer, entrees, traces)
-      if (avis !== null) lesAvis.push(`${fichier.name} : ${avis}`)
-      for (const [index, entree] of traces.entries()) {
-        if (gardes[index] === false) continue
-        const nom = noms[index] ?? entree.name
-        avancement(nom, index, traces.length)
-        await pauseRendu()
-        try {
-          const contenu = await readZipEntry(buffer, entree)
-          const extrait = new File([contenu as BlobPart], nom)
-          sortie.push(extrait)
-          if (sportDit[index]) dejaTries.add(extrait)
-        } catch (error) {
-          erreurs.push(
-            error instanceof ZipError
-              ? `${nom} : ${error.message}`
-              : `${nom} : extraction impossible.`,
-          )
-        }
-      }
-    } catch (error) {
-      erreurs.push(
-        error instanceof ZipError
-          ? `${fichier.name} : ${error.message}`
-          : `${fichier.name} : archive illisible.`,
-      )
-    }
-  }
-  return { fichiers: sortie, erreurs, avis: lesAvis, sportDit: dejaTries }
 }
 
 /**
@@ -210,7 +87,7 @@ export async function lireItineraires(depose: File): Promise<{
   const file = await sansGzip(depose, recu)
   const buffer = file === depose ? recu : await file.arrayBuffer()
   if (!looksLikeFit(buffer)) {
-    const texte = new TextDecoder().decode(buffer)
+    const texte = texteDuFichier(buffer)
     if (looksLikeGeoJson(texte)) {
       let donnees: unknown
       try {
@@ -232,7 +109,9 @@ export async function lireItineraires(depose: File): Promise<{
   // cartoguide ou un Visorando, et pour un export de Sentiers qui porte
   // l'ODbL.
   return {
-    trails: [{ name: null, lines: [trace.points] }],
+    // Un chemin par tronçon : reliés, le trait entre deux se dessinait et se
+    // comptait — sur le « reste à parcourir » exporté d'ici, des kilomètres.
+    trails: [{ name: null, lines: segmentsDe(trace) }],
     pointsHorsLimites: trace.pointsHorsLimites,
     source: trace.source ?? null,
   }

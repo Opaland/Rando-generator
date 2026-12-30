@@ -46,14 +46,12 @@ import type { AllocateurPerso } from '../core/identifiantsPerso.ts'
 import type { Itinerary, Track } from '../core/types.ts'
 import type { SentiersDb } from '../db/database.ts'
 import { deposerLeResultatDeLImport } from './epilogueDImport.ts'
-import {
-  developperArchives,
-  lireItineraires,
-  parseTraceFile,
-} from './lecture.ts'
+import { developperArchives } from './archives.ts'
+import { lireItineraires, parseTraceFile } from './lecture.ts'
 import { tracesDuDepot } from './sauvegardeDeposee.ts'
 import {
   messagePointsHorsLimites,
+  messageSansPosition,
   messageTropEspacee,
 } from '../core/coordonnees.ts'
 
@@ -206,7 +204,11 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
         },
       )
       const errors = [...developpement.erreurs]
-      deps.set((e) => ({ importAvis: [...new Set([...e.importAvis, ...developpement.avis])] }))
+      const aviser = (avis: string[]) => {
+        deps.set((e) => ({ importAvis: [...new Set([...e.importAvis, ...avis])] }))
+      }
+      aviser(developpement.avis)
+      const sansPosition: string[] = []
       const liste = developpement.fichiers
       // La base doit être lue : déposé pendant le démarrage, un fichier déjà
       // rangé entrait une seconde fois au lieu d'être proposé en doublon.
@@ -236,6 +238,10 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
           // doit dire ce qu'elle a perdu en chemin (issue #167).
           const horsLimites = messagePointsHorsLimites(parsed.pointsHorsLimites)
           if (horsLimites) errors.push(`${file.name} : ${horsLimites}`)
+          else if (parsed.points.length === 0 && developpement.extraits.has(file)) {
+            sansPosition.push(file.name)
+            continue
+          }
           // Une trace trop espacée ne peut pas être située : le dire à
           // l'import vaut mieux qu'un chiffre muet que l'utilisateur ne peut
           // pas comprendre (issue #148).
@@ -328,6 +334,8 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
       await deposerLeResultatDeLImport(deps, imported, errors, (a, etat) => ({
         tracks: ajouterLesNeufs(etat.tracks, a, 0, (t) => t.id), // déjà relues au démarrage (#1014)
       }))
+      const laisses = messageSansPosition(sansPosition)
+      if (laisses !== null) aviser([laisses])
       if (doublons.length > 0) {
         deps.set((state) => ({
           importDoublons: [...state.importDoublons, ...doublons],
@@ -487,7 +495,8 @@ export function trancheImport(deps: DependancesImport): ActionsImport {
       if (ajoutes.length === 0) return
       deps.set((state) => ({
         importDoublons: state.importDoublons.filter((d) => !ajoutes.includes(d.track)),
-        tracks: [...state.tracks, ...ajoutes],
+        // Deux touchers rapides l'écrivent deux fois, sous le même numéro.
+        tracks: ajouterLesNeufs(state.tracks, ajoutes, 0, (t) => t.id),
       }))
       await deps.recompute()
     },

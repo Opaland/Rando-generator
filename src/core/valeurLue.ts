@@ -46,6 +46,21 @@ export function instantDe(date: unknown): number | null {
   return Number.isFinite(instant) ? instant : null
 }
 
+/** Le début du temps GPS, 6 janvier 1980 : aucun relevé ne peut dater d'avant. */
+const DEBUT_DU_GPS = Date.UTC(1980, 0, 6)
+
+/**
+ * La date écrite dans un fichier de trace, ou `null` si elle est illisible ou
+ * d'avant le GPS. Un logiciel qui n'a pas d'heure écrit la sienne, vide :
+ * `0001-01-01` ou `1970-01-01`, et la sortie s'affichait « 01/01/1970 ».
+ *
+ * Pour les fichiers seulement : une marche *déclarée* peut dater de 1975.
+ */
+export function dateDeReleve(date: string | null | undefined): string | null {
+  const instant = instantDe(date)
+  return date != null && instant !== null && instant >= DEBUT_DU_GPS ? date : null
+}
+
 /** « 15/06/2026 », ou `null` plutôt que « Invalid Date ». */
 export function dateAffichee(date: unknown): string | null {
   const instant = instantDe(date)

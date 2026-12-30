@@ -192,7 +192,8 @@ export function chiffresDeLaSortie(
 export function versTrace(e: Enregistrement, id: string): Track | null {
   const { demarreA, termineA } = e
   if (e.etat !== 'termine') return null
-  if (e.points.length === 0) return null
+  // Un point seul ne trace rien : même règle qu'à l'import (#567).
+  if (e.points.length < 2) return null
   // Les deux instants sont posés par `demarrer` et `terminer` ; la structure
   // les autorise pourtant à manquer, et une trace datée d'une date inventée
   // est pire qu'une trace absente — elle irait se ranger dans l'historique

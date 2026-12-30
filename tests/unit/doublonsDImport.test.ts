@@ -89,6 +89,13 @@ describe('un second fichier qui ressemble à un déjà importé', () => {
     ).toEqual([second!.id])
   })
 
+  it('touché deux fois d’affilée, il n’entre qu’une fois', async () => {
+    const { etat, actions } = await deuxFoisLeMemeTrace()
+    const id = etat().importDoublons[0]!.id
+    await Promise.all([actions.importerDoublon(id), actions.importerDoublon(id)])
+    expect(etat().tracks.filter((t) => t.id === id)).toHaveLength(1)
+  })
+
   it('ignorerDoublon le retire seul, sans l’ajouter aux traces', async () => {
     const { etat, actions } = await deuxDoublonsDistincts()
     const [premier, second] = etat().importDoublons

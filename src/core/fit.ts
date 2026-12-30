@@ -48,6 +48,8 @@ interface ParsedFit {
   hdops: null
   /** Précision GPS en mètres, alignée sur `points`. */
   precisionsMetres: (number | null)[]
+  /** Où la trace reprend après une pause du chronomètre, en indice de `points`. */
+  debutsDeSegment: number[]
   /** Le sport de chaque séance (#910), nommé par `sportDuFichier.ts`. */
   sports: string[]
 }
@@ -64,6 +66,26 @@ const RECORD_MESSAGE = 20
  * de `fitdecode`.
  */
 const CHAMP_DU_SPORT: Record<number, number> = { 18: 5, 12: 0 }
+
+/**
+ * Le message « event » (21) : `event` (champ 0) vaut 0 pour le chronomètre, et
+ * `event_type` (champ 1) dit s'il part ou s'arrête. C'est ainsi qu'une montre
+ * marque une pause — la documentation du SDK s'en sert pour couper une courbe.
+ */
+const EVENT_MESSAGE = 21
+const EVENT_TIMER = 0
+const CHRONO_PART = 0
+/** stop, stop_all, stop_disable, stop_disable_all. */
+const CHRONO_ARRETE = [1, 4, 8, 9]
+
+/**
+ * L'heure d'un en-tête compressé : les cinq bits de poids faible de la
+ * dernière heure entière, qui repassent par zéro toutes les 32 secondes.
+ */
+function heureCompressee(derniere: number, decalage: number): number {
+  const bas = derniere % 32
+  return derniere - bas + decalage + (decalage < bas ? 32 : 0)
+}
 
 /** Numéros de champ utiles dans un message « record ». */
 const FIELD_POSITION_LAT = 0
@@ -254,6 +276,21 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
   const elevations: (number | null)[] = []
   let date: string | null = null
   const sports = new Set<number>()
+  const debutsDeSegment: number[] = []
+  let chrono: 'marche' | 'arrete' | 'relance' = 'marche'
+  /** La dernière heure entière lue, tous messages confondus, en secondes FIT. */
+  let derniereHeure: number | null = null
+  const rendre = () =>
+    finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports, debutsDeSegment)
+  const daterDe = (secondes: number): number | null => {
+    // Un horodatage déclaré `float64` peut valoir 1e308 : hors de ce
+    // qu'une date sait dire, `toISOString` levait un `RangeError`
+    // non nommé (fuzz, #670). Un instant illisible n'en est pas un.
+    const instant = (secondes + FIT_EPOCH_SECONDS) * 1_000
+    if (!Number.isFinite(new Date(instant).getTime())) return null
+    date ??= new Date(instant).toISOString()
+    return instant
+  }
 
   let offset = headerSize
   while (offset < fin) {
@@ -274,7 +311,7 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
       offset += 5
       const fields: FieldDefinition[] = []
       for (let i = 0; i < fieldCount; i++) {
-        if (offset + 3 > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports)
+        if (offset + 3 > fin) return rendre()
         fields.push({
           number: view.getUint8(offset),
           size: view.getUint8(offset + 1),
@@ -290,7 +327,7 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
         const devCount = view.getUint8(offset)
         offset += 1
         for (let i = 0; i < devCount; i++) {
-          if (offset + 3 > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports)
+          if (offset + 3 > fin) return rendre()
           developerBytes += view.getUint8(offset + 1)
           offset += 3
         }
@@ -317,21 +354,33 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
     let altitude: number | null = null
     let horodatage: number | null = null
     let precision: number | null = null
+    let evenement: number | null = null
+    let typeDEvenement: number | null = null
+    if (compresse && derniereHeure !== null) {
+      derniereHeure = heureCompressee(derniereHeure, header & 0x1f)
+      if (def.globalNumber === RECORD_MESSAGE) horodatage = daterDe(derniereHeure)
+    }
     let champOffset = offset
     for (const field of def.fields) {
-      if (champOffset + field.size > fin) return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports)
-      if (CHAMP_DU_SPORT[def.globalNumber] === field.number) {
-        const sport = readNumber(view, champOffset, field.baseType, def.littleEndian)
-        if (sport !== null) sports.add(sport)
+      if (champOffset + field.size > fin) return rendre()
+      const taille = BASE_TYPE_SIZES[field.baseType & 0x1f] ?? field.size
+      // Un champ peut contenir un tableau : on ne lit que la première
+      // valeur, la taille déclarée fait foi pour l'avancement.
+      const valeur =
+        field.size >= taille
+          ? readNumber(view, champOffset, field.baseType, def.littleEndian)
+          : null
+      if (valeur !== null && CHAMP_DU_SPORT[def.globalNumber] === field.number) {
+        sports.add(valeur)
+      }
+      if (valeur !== null && field.number === FIELD_TIMESTAMP && Number.isInteger(valeur)) {
+        derniereHeure = valeur
+      }
+      if (def.globalNumber === EVENT_MESSAGE) {
+        if (field.number === 0) evenement = valeur
+        else if (field.number === 1) typeDEvenement = valeur
       }
       if (def.globalNumber === RECORD_MESSAGE) {
-        const taille = BASE_TYPE_SIZES[field.baseType & 0x1f] ?? field.size
-        // Un champ peut contenir un tableau : on ne lit que la première
-        // valeur, la taille déclarée fait foi pour l'avancement.
-        const valeur =
-          field.size >= taille
-            ? readNumber(view, champOffset, field.baseType, def.littleEndian)
-            : null
         if (valeur !== null) {
           if (field.number === FIELD_POSITION_LAT) lat = valeur
           else if (field.number === FIELD_POSITION_LONG) lon = valeur
@@ -340,14 +389,7 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
           } else if (field.number === FIELD_ENHANCED_ALTITUDE) {
             altitude = altitudeFrom(valeur)
           } else if (field.number === FIELD_TIMESTAMP) {
-            // Un horodatage déclaré `float64` peut valoir 1e308 : hors de ce
-            // qu'une date sait dire, `toISOString` levait un `RangeError`
-            // non nommé (fuzz, #670). Un instant illisible n'en est pas un.
-            const instant = (valeur + FIT_EPOCH_SECONDS) * 1_000
-            if (Number.isFinite(new Date(instant).getTime())) {
-              horodatage = instant
-              date ??= new Date(instant).toISOString()
-            }
+            horodatage = daterDe(valeur) ?? horodatage
           } else if (field.number === FIELD_GPS_ACCURACY) {
             precision = valeur === UINT8_ABSENT ? null : valeur
           }
@@ -356,6 +398,11 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
       champOffset += field.size
     }
     offset = champOffset + def.developerBytes
+
+    if (evenement === EVENT_TIMER && typeDEvenement !== null) {
+      if (CHRONO_ARRETE.includes(typeDEvenement)) chrono = 'arrete'
+      else if (typeDEvenement === CHRONO_PART && chrono === 'arrete') chrono = 'relance'
+    }
 
     if (
       def.globalNumber === RECORD_MESSAGE &&
@@ -371,6 +418,12 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
       const latDeg = lat * SEMICIRCLE_TO_DEGREES
       const lonDeg = lon * SEMICIRCLE_TO_DEGREES
       if (estDansLeMonde(lonDeg, latDeg)) {
+        // Au premier point gardé après la relance : le trajet fait
+        // chronomètre arrêté n'a pas été relevé.
+        if (chrono === 'relance') {
+          if (points.length > 0) debutsDeSegment.push(points.length)
+          chrono = 'marche'
+        }
         points.push([lonDeg, latDeg])
         elevations.push(altitude)
         // Les quatre tableaux avancent ensemble : un enregistrement sans fix
@@ -385,7 +438,7 @@ export function parseFit(buffer: ArrayBuffer): ParsedFit {
     }
   }
 
-  return finish(points, elevations, date, pointsHorsLimites, times, precisionsMetres, sports)
+  return rendre()
 }
 
 function finish(
@@ -396,6 +449,7 @@ function finish(
   times: (number | null)[],
   precisionsMetres: (number | null)[],
   sports: Set<number>,
+  debutsDeSegment: number[],
 ): ParsedFit {
   // Troisième lecteur, même règle, même fonction nommée (issue #170,
   // CLAUDE.md §4). C'est celui qu'on oublie : il ne partage ni son format ni
@@ -414,6 +468,7 @@ function finish(
     // croire que la mesure existe et manque (#149).
     hdops: null,
     precisionsMetres,
+    debutsDeSegment,
     sports: [...sports].map(nomDuSportFit),
   }
 }

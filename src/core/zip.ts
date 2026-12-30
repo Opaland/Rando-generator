@@ -54,6 +54,29 @@ export interface ZipEntry {
   compressedSize: number
   uncompressedSize: number
   localHeaderOffset: number
+  /** Protégée par un mot de passe : son contenu ne se lit pas ici. */
+  chiffree: boolean
+}
+
+/**
+ * Les 128 caractères du haut de la page de codes 850, celle de l'Europe de
+ * l'Ouest sous Windows. La norme ZIP dit 437, mais l'Explorateur écrit la page
+ * du système ; les minuscules accentuées sont les mêmes dans les deux, et
+ * « À », « È » ou « Ê » n'existent que dans celle-ci.
+ */
+const PAGE_850 =
+  'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐' +
+  '└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u00AD±‗¾¶§÷¸°¨·¹³²■\u00A0'
+
+/** Le nom d'une entrée : en UTF-8 si l'archive le dit ou s'il s'y lit. */
+function nomDEntree(octets: Uint8Array, drapeaux: number): string {
+  try {
+    return new TextDecoder('utf-8', { fatal: (drapeaux & 0x0800) === 0 }).decode(octets)
+  } catch {
+    return Array.from(octets, (o) =>
+      o < 128 ? String.fromCharCode(o) : PAGE_850.charAt(o - 128),
+    ).join('')
+  }
 }
 
 /** Vrai si les quatre premiers octets sont la signature d'un en-tête local. */
@@ -103,10 +126,10 @@ export function listZipEntries(buffer: ArrayBuffer): ZipEntry[] {
     const tailleNom = vue.getUint16(position + 28, true)
     const tailleExtra = vue.getUint16(position + 30, true)
     const tailleCommentaire = vue.getUint16(position + 32, true)
+    const drapeaux = vue.getUint16(position + 8, true)
     entrees.push({
-      name: new TextDecoder().decode(
-        new Uint8Array(buffer, position + 46, tailleNom),
-      ),
+      name: nomDEntree(new Uint8Array(buffer, position + 46, tailleNom), drapeaux),
+      chiffree: (drapeaux & 1) !== 0,
       method: vue.getUint16(position + 10, true),
       compressedSize: vue.getUint32(position + 20, true),
       uncompressedSize: vue.getUint32(position + 24, true),
@@ -269,6 +292,22 @@ export async function ouvrirUnGzip(
 
 const EXTENSIONS_TRACE = ['.gpx', '.fit', '.tcx', '.gpx.gz', '.tcx.gz', '.fit.gz']
 
+/** Un dossier, ou les métadonnées que macOS glisse dans ses archives. */
+function estUnDecor(nom: string): boolean {
+  return nom.endsWith('/') || nom.startsWith('__macosx/') || nom.includes('/._')
+}
+
+/**
+ * Les archives rangées dans l'archive : l'export de compte Garmin met ses
+ * `.fit` dans des ZIP, à l'intérieur du sien.
+ */
+export function archivesInterieures(entries: ZipEntry[]): ZipEntry[] {
+  return entries.filter(({ name }) => {
+    const nom = name.toLowerCase()
+    return nom.endsWith('.zip') && !estUnDecor(nom)
+  })
+}
+
 /**
  * Ne garde que ce qui peut contenir une trace.
  *
@@ -280,8 +319,7 @@ export function entreesDeTrace(entries: ZipEntry[]): ZipEntry[] {
   const racine = racineDUnExportStrava(entries)
   return entries.filter((entry) => {
     const nom = entry.name.toLowerCase()
-    if (nom.endsWith('/')) return false
-    if (nom.startsWith('__macosx/') || nom.includes('/._')) return false
+    if (estUnDecor(nom)) return false
     if (racine !== null && nom.startsWith(`${racine}routes/`)) return false
     return EXTENSIONS_TRACE.some((extension) => nom.endsWith(extension))
   })

@@ -250,6 +250,9 @@ export function trancheSauvegarde(
       await deps.quitterLaDemonstration()
       deps.set({ sauvegardeErreur: null })
       try {
+        // La base d'abord : exportée pendant l'ouverture, la copie n'aurait
+        // contenu que ce qu'on venait d'importer.
+        await deps.identifiantsPerso()
         const etat = deps.lire()
         const backup = buildBackup({
           tracks: etat.tracks,

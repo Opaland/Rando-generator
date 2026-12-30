@@ -297,9 +297,18 @@ export async function lireArchiveBackup(
   } else {
     const octets =
       source instanceof Uint8Array ? source : new Uint8Array(source)
-    texte = estGzip(octets)
-      ? await degzipper(octets)
-      : new TextDecoder().decode(octets)
+    try {
+      texte = estGzip(octets)
+        ? await degzipper(octets)
+        : new TextDecoder().decode(octets)
+    } catch (error) {
+      // Un manque de mémoire n'est pas un fichier abîmé.
+      if (error instanceof RangeError) throw error
+      throw new BackupError(
+        'Cette sauvegarde est endommagée ou incomplète : son téléchargement a ' +
+          'peut-être été coupé. Copiez-la de nouveau, puis réessayez.',
+      )
+    }
   }
 
   let donnees: unknown
