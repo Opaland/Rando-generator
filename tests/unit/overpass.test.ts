@@ -326,6 +326,16 @@ describe('buildZoneQuery', () => {
     expect(q).toContain('"admin_level"="6"')
   })
 
+  /* Le Calvados, le 30/12 : première zone de Normandie. */
+  it('propose le Calvados dans son groupe de région', () => {
+    const zone = ZONES.find((z) => z.id === 'calvados')
+    expect(zone?.group).toBe('normandie')
+    expect(zone?.label).toBe('Calvados')
+    const q = buildZoneQuery('calvados')
+    expect(q).toContain('"name"="Calvados"')
+    expect(q).toContain('"admin_level"="6"')
+  })
+
   it('les identifiants de zone sont uniques', () => {
     const ids = ZONES.map((z) => z.id)
     expect(new Set(ids).size).toBe(ids.length)

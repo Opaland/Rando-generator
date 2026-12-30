@@ -26,6 +26,12 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## Depuis la 1.13.2
 
+### Applicatif
+
+#### Nouveautés — features
+
+- Chemins du Département sur la carte : la Drôme, et le Calvados avec sa zone (#87).
+
 ## 1.13.2 — 30/12
 
 ### Applicatif

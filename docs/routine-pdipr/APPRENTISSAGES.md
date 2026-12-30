@@ -352,3 +352,8 @@ ne s'efface pas (CLAUDE.md §4bis).
   vers un portail qui a changé d'adresse → une fiche sans fichier n'est pas un
   jeu absent : suivre le lien de sa description, puis chercher le même titre
   sur le portail régional.
+- 2026-12-30 — Drôme, Calvados — injoignables depuis le conteneur pendant près
+  d'un mois, ils ont répondu du premier coup depuis le PC de Cédric → pour un
+  hôte qui refuse le conteneur, demander un passage depuis un poste ordinaire
+  plutôt que de retester chaque soir ; et tester l'adresse du **fichier**, pas
+  la racine du site, qui peut rendre 403 à côté d'un fichier public.
