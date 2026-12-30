@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { garderLeFocusDeLaDeclaration } from '../lib/focusSuivant.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { ConfirmDeleteButton } from './ConfirmDeleteButton.tsx'
 import styles from './DeclarerParcouru.module.css'
@@ -38,7 +39,7 @@ export function DeclarerParcouru({ itineraryId }: { itineraryId: number }) {
   if (declaration) {
     const quand = dateAffichee(declaration.date)
     return (
-      <div className={styles.bloc} data-testid="declare-etat">
+      <div className={styles.bloc} data-testid="declare-etat" onClickCapture={garderLeFocusDeLaDeclaration}>
         <p className={styles.fait}>
           <strong>Vous avez déclaré avoir fait cet itinéraire</strong>
           {quand ? ` le ${quand}` : ''}.
@@ -54,6 +55,7 @@ export function DeclarerParcouru({ itineraryId }: { itineraryId: number }) {
           label="Retirer cette déclaration"
           texte="Retirer cette déclaration"
           testId="declare-retirer"
+          focusTenu
           onConfirm={() => {
             void retirer(itineraryId)
           }}
@@ -64,7 +66,7 @@ export function DeclarerParcouru({ itineraryId }: { itineraryId: number }) {
 
   if (!saisieOuverte) {
     return (
-      <div className={styles.bloc} data-testid="declare-bloc">
+      <div className={styles.bloc} data-testid="declare-bloc" onClickCapture={garderLeFocusDeLaDeclaration}>
         <button
           type="button"
           className="btn-secondary"
@@ -83,7 +85,7 @@ export function DeclarerParcouru({ itineraryId }: { itineraryId: number }) {
   }
 
   return (
-    <div className={styles.bloc}>
+    <div className={styles.bloc} onClickCapture={garderLeFocusDeLaDeclaration}>
       <label className={styles.champ} htmlFor="declare-date">
         Quand, à peu près ? (facultatif)
       </label>

@@ -129,6 +129,8 @@ const PLAFONDS: Record<string, number> = {
   'ChiffresDuBilan.tsx': 75,
   // 40 lignes : une annonce et son bouton (#1089).
   'AnnonceDuCalcul.tsx': 50,
+  // 22 lignes : la région d'annonce de la zone, hors de la feuille (#989).
+  'AnnonceDeZone.tsx': 35,
   'BilanDImport.tsx': 50,
   'RetoursDImport.tsx': 60,
   'VenirDeStrava.tsx': 55,

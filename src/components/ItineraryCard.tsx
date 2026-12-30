@@ -2,6 +2,7 @@ import { appariementDe } from '../core/appariementDe.ts'
 import { useAppStore } from '../store/appStore.ts'
 import { longueursDeLItineraire } from '../core/longueurAffichee.ts'
 import { phraseDeJalon } from '../core/milestones.ts'
+import { parSelecteur, parTestId, rendreLeFocusA } from '../lib/focusSuivant.ts'
 import { displayName, formatKm, formatPct } from '../lib/format.ts'
 import { BaliseReseau } from './BaliseReseau.tsx'
 import { BoutonObjectif } from './BoutonObjectif.tsx'
@@ -51,6 +52,12 @@ export function ItineraryCard() {
           aria-label="Fermer la fiche"
           data-testid="itinerary-card-close"
           onClick={() => {
+            // La carte part avec sa croix : retour à la ligne de la liste, ou
+            // au téléphone à la poignée de la feuille qui la cache.
+            rendreLeFocusA(
+              parSelecteur(`[data-itineraire="${String(itin.osmRelationId)}"]`),
+              parTestId('sheet-handle'),
+            )
             selectItinerary(null)
           }}
         >

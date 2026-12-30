@@ -3,10 +3,10 @@
  * quelqu'un qui randonne. Réécrits à chaque release ; `version.test.ts`
  * tient le numéro d'accord avec `package.json`.
  */
-export const VERSION = '1.9.0'
+export const VERSION = '1.9.1'
 
 export const NOUVEAUTES = [
-  'La fiche cherche les commerces, les lits et la mairie des villages traversés, à votre demande.',
-  'Tracer un itinéraire par un tronçon marqué fermé dans OpenStreetMap vous prévient.',
-  'Le fichier de ce qu’il reste à marcher prévient des tronçons marqués fermés.',
+  'Au téléphone, les commandes de la carte restent visibles d’un onglet à l’autre.',
+  'L’export de votre compte Garmin se dépose tel quel.',
+  'Au clavier et au lecteur d’écran, chaque geste mène à ce qu’il vient d’ouvrir.',
 ] as const

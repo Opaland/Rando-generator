@@ -8,6 +8,7 @@ import {
   type DiscoveryFilters,
 } from '../core/discovery.ts'
 import { DETOURS_PROPOSES } from '../core/poisDeZone.ts'
+import { parTestId, rendreLeFocusAuDepart } from '../lib/focusSuivant.ts'
 import { useAppStore } from '../store/appStore.ts'
 import {
   filtresPoses,
@@ -303,7 +304,11 @@ export function DiscoveryFiltersPanel() {
             className={`btn-secondary ${styles.reset}`}
             data-testid="list-charger-pois"
             disabled={poisZoneLoading}
-            onClick={() => void chargerPoisDeLaZone()}
+            onClick={() => {
+              // Désactivé pendant la recherche, puis remplacé par le filtre.
+              rendreLeFocusAuDepart(parTestId('list-eau'))
+              void chargerPoisDeLaZone()
+            }}
           >
             {poisZoneLoading
               ? 'Recherche des points d’eau…'

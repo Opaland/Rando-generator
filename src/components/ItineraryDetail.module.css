@@ -250,9 +250,10 @@
 .poiName {
   font-size: var(--texte-courant);
   font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* À la ligne plutôt que coupé : à 320 px en gros texte, « Refuge du Pilat »
+     perdait sa fin, et le nom entier ne se lisait nulle part. */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 801px) {

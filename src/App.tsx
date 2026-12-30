@@ -10,6 +10,7 @@ import { parSelecteur, parTestId, rendreLeFocusA } from './lib/focusSuivant.ts'
 import { useRetourFermeLaFiche } from './lib/retourFermeLaFiche.ts'
 import { About } from './components/About.tsx'
 import { Version } from './components/Version.tsx'
+import { AnnonceDeZone } from './components/AnnonceDeZone.tsx'
 import { Avis } from './components/Avis.tsx'
 import { AvisDuMessage } from './components/AvisDuMessage.tsx'
 import { Backup } from './components/Backup.tsx'
@@ -59,7 +60,7 @@ import {
   type SectionApp,
 } from './core/maquetteOnglets.ts'
 import { ZonePicker } from './components/ZonePicker.tsx'
-import { useEcranBas, useEcranCompact } from './lib/ecran.ts'
+import { REQUETE_COMPACTE, useEcranBas, useEcranCompact } from './lib/ecran.ts'
 import { pourcentageMesurable } from './core/milestones.ts'
 import { useAppStore } from './store/appStore.ts'
 import { useAPropos } from './store/aPropos.ts'
@@ -440,6 +441,18 @@ function App() {
     ancreVisee.current = null
   }, [demandeDAncre, panneauLarge, panneauReplie])
 
+  /**
+   * La feuille se replie sur ce qu'on vient d'y activer : au clavier, le
+   * focus partait avec elle. Il suit le geste, vers ce qu'il a ouvert. Au
+   * téléphone seulement — au bureau rien ne se replie, et le focus reste
+   * dans la liste.
+   */
+  const suivreAuDehors = (cible: () => HTMLElement | null) => {
+    if (!window.matchMedia(REQUETE_COMPACTE).matches) return
+    if (!contenuRef.current?.contains(document.activeElement)) return
+    rendreLeFocusA(cible, parTestId('sheet-handle'))
+  }
+
   // Choisir un itinéraire dans la liste, c'est demander à le voir sur la
   // carte. La feuille se replie donc : sinon la fiche résumé qui s'ouvre en
   // surimpression se retrouve dessous, hors d'atteinte. On s'abonne au store
@@ -451,6 +464,7 @@ function App() {
           etat.selectedItineraryId !== null &&
           etat.selectedItineraryId !== precedent.selectedItineraryId
         ) {
+          suivreAuDehors(parTestId('itinerary-card-detail-link'))
           setFeuille('repliee')
         }
         // Retoucher sur la carte le tracé déjà choisi rouvre sa fiche, dont
@@ -461,7 +475,10 @@ function App() {
         }
         // Même geste pour le tracé (#546) : on trace sur la carte, la
         // feuille à mi-course recouvrait le panneau de tracé tout entier.
-        if (etat.drawMode && !precedent.drawMode) setFeuille('repliee')
+        if (etat.drawMode && !precedent.drawMode) {
+          suivreAuDehors(parSelecteur('.maplibregl-canvas'))
+          setFeuille('repliee')
+        }
         // L'application s'est arrêtée en pleine marche et la sortie attend,
         // en pause. Dite sous « Sorties » seulement, on rangeait le
         // téléphone en croyant qu'elle enregistrait (#1002).
@@ -600,6 +617,7 @@ function App() {
               aria-controls="panneau-de-controle"
               aria-expanded={true}
               onClick={() => {
+                rendreLeFocusA(parTestId('panneau-rendre'))
                 void setPanneauReplie(true)
               }}
             >
@@ -769,6 +787,7 @@ function App() {
             aria-controls="panneau-de-controle"
             aria-expanded={false}
             onClick={() => {
+              rendreLeFocusA(parTestId('panneau-replier'))
               void setPanneauReplie(false)
             }}
           >
@@ -796,6 +815,13 @@ function App() {
           </button>
         )}
         <main className={styles.main}>
+          <AnnonceDeZone
+            choixHorsDAtteinte={
+              contenuHorsDAtteinte(position, compact) ||
+              (panneauLarge && panneauReplie) ||
+              !visible('zone')
+            }
+          />
           <Suspense
             fallback={
               <Avis ton="attente" mot="Chargement de la carte…" className={styles.mapLoading} />
@@ -838,6 +864,8 @@ function App() {
                 <DemarrerRapide
                   nomme={!hasZoneData}
                   onDemarrer={() => {
+                    // ▶ s'efface dès que la sortie court (#1002).
+                    rendreLeFocusA(parTestId('sortie-pause'), parTestId('sheet-handle'))
                     changerDOnglet('sorties')
                   }}
                 />

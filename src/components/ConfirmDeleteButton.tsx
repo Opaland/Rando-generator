@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { prolongeUnDoubleClic } from '../lib/doubleClic.ts'
+import { rendreLeFocusAuVoisin } from '../lib/focusSuivant.ts'
 import styles from './ConfirmDeleteButton.module.css'
 
 const CONFIRM_TIMEOUT_MS = 4000
@@ -11,6 +12,8 @@ interface Props {
   testId?: string
   /** Texte visible du premier temps ; « Supprimer » par défaut. */
   texte?: string
+  /** Le conteneur sait déjà où va le focus ; sinon, à la ligne voisine. */
+  focusTenu?: boolean
 }
 
 export function ConfirmDeleteButton({
@@ -18,6 +21,7 @@ export function ConfirmDeleteButton({
   onConfirm,
   testId,
   texte = 'Supprimer',
+  focusTenu = false,
 }: Props) {
   const [confirming, setConfirming] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -39,6 +43,7 @@ export function ConfirmDeleteButton({
         onClick={(event) => {
           if (prolongeUnDoubleClic(event)) return
           if (timer.current) clearTimeout(timer.current)
+          if (!focusTenu) rendreLeFocusAuVoisin(event.currentTarget)
           setConfirming(false)
           onConfirm()
         }}

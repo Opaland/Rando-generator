@@ -6,6 +6,7 @@ import {
   profilDeSortie,
 } from '../core/sortieEnCours.ts'
 import { formatChrono, formatDistance } from '../lib/format.ts'
+import { garderLeFocusDeLaSortie } from '../lib/focusSuivant.ts'
 import { useHorloge } from '../lib/useHorloge.ts'
 import { AlerteDeSortie } from './AlerteDeSortie.tsx'
 import { AvisDInterruption } from './AvisDInterruption.tsx'
@@ -69,7 +70,7 @@ export function Enregistreur() {
   const profil = profilDeSortie(enregistrement)
 
   return (
-    <section className={styles.section} data-testid="enregistreur">
+    <section className={styles.section} data-testid="enregistreur" onClickCapture={garderLeFocusDeLaSortie}>
       <h2 className="titre-2">Enregistrer une sortie</h2>
 
       <AlerteDeSortie />
@@ -201,6 +202,7 @@ export function Enregistreur() {
               label="Abandonner la sortie, sans la garder"
               texte="Abandonner"
               testId="sortie-abandonner"
+              focusTenu
               onConfirm={() => {
                 void abandonnerSortie()
               }}
