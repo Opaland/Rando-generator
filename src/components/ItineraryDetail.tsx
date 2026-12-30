@@ -43,6 +43,7 @@ import { EtapesDeLItineraire } from './EtapesDeLItineraire.tsx'
 import { ElevationChart } from './ElevationChart.tsx'
 import { PoiSection } from './PoiSection.tsx'
 import { AuVillage } from './AuVillage.tsx'
+import { PresentationDItineraire } from './PresentationDItineraire.tsx'
 import { ProgressBalise } from './ProgressBalise.tsx'
 import { SeulTenant } from './SeulTenant.tsx'
 import { Avis } from './Avis.tsx'
@@ -347,6 +348,8 @@ export function ItineraryDetail() {
           {reseau ? PHRASE_RESEAU_DE_SENTIERS : libelleEffort(itineraryFacts(itin))}
         </p>
       </div>
+
+      <PresentationDItineraire itin={itin} />
 
       <AvisDeFermeture itin={itin} />
 

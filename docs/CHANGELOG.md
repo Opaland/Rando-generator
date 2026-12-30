@@ -28,6 +28,13 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 
 ## 1.8.0 — 30/12
 
+### Moteur
+
+#### Nouveautés — features
+
+- Itinéraire : la nuit, Claude présente les GR et GR de Pays des zones
+  publiées, à partir de ce qu'OpenStreetMap en dit (#795).
+
 ### Applicatif
 
 #### Nouveautés — features

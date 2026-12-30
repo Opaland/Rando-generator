@@ -866,7 +866,9 @@ fait faute d'un corpus réel pour poser un seuil sans l'inventer.
   GR 70,
   affiché sous les étapes de sa fiche, marqué comme écrit par une IA. Deuxième
   fonction (#797) : la présentation de chaque zone qui a un extrait publié avec
-  le site, affichée sous son nom tant que ses comptes n'ont pas changé. Des couchages coupés par la
+  le site, affichée sous son nom tant que ses comptes n'ont pas changé. Troisième
+  fonction (#795) : la présentation des GR et GR de Pays de ces mêmes extraits,
+  sur leur fiche, après les deux autres dans le budget du jour. Des couchages coupés par la
   requête bloquent l'écriture ; les autres points coupés taisent seulement le
   nombre de points d'eau. Un texte refusé est mémorisé, pour ne pas être repayé chaque
   nuit. Les textes et le journal des dépenses vivent sur la branche

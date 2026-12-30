@@ -47,7 +47,9 @@ const PLAFONDS: Record<string, number> = {
   // 26/12 : la section « Étapes » sortie avec le texte de la nuit (#796).
   // 27/12 : les actions sorties dans ActionsDeLaFiche.tsx (#735), plafond
   // redescendu de 700.
-  'ItineraryDetail.tsx': 640,
+  // 641 : la présentation de l'itinéraire (#795), un import et une ligne.
+  'ItineraryDetail.tsx': 645,
+  'PresentationDItineraire.tsx': 35,
   'ActionsDeLaFiche.tsx': 105,
   'EtapesDeLItineraire.tsx': 165,
   'PoiSection.tsx': 215,
