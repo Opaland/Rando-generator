@@ -2,11 +2,12 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { relireLExtrait } from '../../src/core/extraitDeZone.ts'
 import { candidatDeGr } from '../../src/core/faitsDeGr.ts'
+import { candidatsDItineraires } from '../../src/core/faitsDItineraire.ts'
 import { candidatDeZone } from '../../src/core/faitsDeZone.ts'
 import { itineraryCoords } from '../../src/core/mapdata.ts'
 import { buildRelationQuery, fetchOverpass, parseOverpassResponse, ZONES } from '../../src/core/overpass.ts'
 import { buildPoiQuery } from '../../src/core/poi.ts'
-import { CONSIGNE_GR, CONSIGNE_ZONE } from '../../src/core/redactionClaude.ts'
+import { CONSIGNE_GR, CONSIGNE_ITINERAIRE, CONSIGNE_ZONE } from '../../src/core/redactionClaude.ts'
 import type { Candidat } from '../../src/core/textesDeNuit.ts'
 
 /**
@@ -109,6 +110,26 @@ export function candidatsDesZones(dossier = process.env.EXTRAITS_DE_ZONE): Promi
   return Promise.resolve(candidats)
 }
 
+/**
+ * Les GR et GR de Pays présentés sur leur fiche (#795), lus dans les mêmes
+ * extraits, une zone à la fois : environ 650, écrits sur plusieurs nuits. Sans
+ * extrait, la liste est vide et le passage garde les textes publiés.
+ */
+export function candidatsDesItineraires(dossier = process.env.EXTRAITS_DE_ZONE): Promise<Candidat[]> {
+  if (!dossier) {
+    console.warn('::warning::EXTRAITS_DE_ZONE absent : aucun itinéraire à présenter.')
+    return Promise.resolve([])
+  }
+  function* zones() {
+    for (const { id } of ZONES) {
+      const chemin = join(dossier as string, `${id}.json`)
+      const zone = existsSync(chemin) ? relireLExtrait(readFileSync(chemin, 'utf8'), id) : null
+      if (zone) yield zone.itineraries
+    }
+  }
+  return Promise.resolve(candidatsDItineraires(zones()))
+}
+
 export const REGISTRE: readonly FonctionDeTexte[] = [
   {
     nom: 'gr-etapes',
@@ -123,5 +144,12 @@ export const REGISTRE: readonly FonctionDeTexte[] = [
     consigne: CONSIGNE_ZONE,
     candidats: () => candidatsDesZones(),
     cles: ZONES.map((z) => z.id),
+  },
+  // En dernier : le budget du jour va d'abord aux étapes et aux zones.
+  {
+    nom: 'itineraires',
+    version: 1,
+    consigne: CONSIGNE_ITINERAIRE,
+    candidats: () => candidatsDesItineraires(),
   },
 ]
