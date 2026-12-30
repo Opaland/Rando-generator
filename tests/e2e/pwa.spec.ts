@@ -44,7 +44,7 @@ test('les icônes annoncées existent et ont la taille qu’elles disent', async
     const pomme = document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') ?? ''
     return { fausses, id: manifeste.id, scope: manifeste.scope, pomme: (await fetch(pomme)).ok && pomme !== '' }
   })
-  expect(resultat).toEqual({ fausses: [], id: './', scope: './', pomme: true })
+  expect(resultat).toEqual({ fausses: [], id: undefined, scope: './', pomme: true })
 })
 
 test('la version servie et ses nouveautés sont précachées', async ({ page }) => {
@@ -54,6 +54,29 @@ test('la version servie et ses nouveautés sont précachées', async ({ page }) 
   })
   expect(version?.version).toMatch(/^\d+\.\d+\.\d+$/)
   expect(version?.nouveautes.length).toBeGreaterThan(0)
+})
+
+/*
+  Le SDK de Claude n'est pas dans le précache : son chargement échoue hors
+  ligne. `vite:preloadError` partait alors, et le bandeau annonçait une
+  version qui n'existe pas. `page.route` ne voit pas ce qu'un service worker
+  sert, donc l'échec est provoqué, et le réseau coupé pour la page (le HEAD
+  ne passe pas par le service worker).
+*/
+test('un fichier introuvable hors ligne n’annonce pas de nouvelle version', async ({ page, context }) => {
+  const echouer = () =>
+    page.evaluate(() => {
+      window.dispatchEvent(new Event('vite:preloadError'))
+    })
+  await context.setOffline(true)
+  const echec = page.waitForEvent('requestfailed', (r) => r.method() === 'HEAD')
+  await echouer()
+  await echec
+  await expect(page.getByTestId('update-banner')).toHaveCount(0)
+
+  await context.setOffline(false)
+  await echouer()
+  await expect(page.getByTestId('update-banner')).toBeVisible()
 })
 
 test.describe('l’installation hors ligne passe après l’essentiel (#1111)', () => {

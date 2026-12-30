@@ -49,7 +49,7 @@ parcouru 34 % du GR 7, 61 % des sentiers du Pilat ».
   traversées : départements, Parc du Pilat…), montrés
   avant l'envoi ; pour le guide de sortie, votre demande puis les itinéraires
   balisés publics qu'il cherche (nom, longueur, dénivelé, durée, forme, part
-  déjà parcourue), montrés avec la réponse ; jamais le parcours GPS d'une sortie, une position ni le nom d'un fichier. Le
+  déjà parcourue, déjà fait ou non), montrés avec la réponse ; jamais le parcours GPS d'une sortie, une position ni le nom d'un fichier. Le
   code calcule chaque nombre, Claude n'écrit que le texte, et un texte qui
   porterait un nombre absent de vos sorties n'est pas affiché. La clé reste
   en mémoire pour l'onglet, ou sur l'appareil si vous le demandez ; elle
