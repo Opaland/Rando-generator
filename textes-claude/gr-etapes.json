@@ -157,14 +157,7 @@
     },
     {
      "etape": 9,
-     "km": 24.1,
-     "couchage": {
-      "nom": null
-     }
-    },
-    {
-     "etape": 10,
-     "km": 12.7,
+     "km": 27.3,
      "couchage": null
     }
    ]
@@ -172,10 +165,10 @@
   "sources": [
    "© les contributeurs d’OpenStreetMap (ODbL)"
   ],
-  "texte": "Le GR 20 Principale, long de 183,6 km, est ici découpé en étapes calculées automatiquement, qui ne correspondent pas à celles d'un topo-guide. Pour la nuit, les fins d'étape successives se trouvent près du Refuge de Carozzu, du Refuge de Puscaghia, des Bergeries de Vaccaghia, du Refuge de l'Onda, du Refuge d'E Capanelle, du Relais San Petru di Verde et des Gîtes « Le Paradis ». À la fin des étapes 8 et 9, vous trouverez à chaque fois un abri. Les étapes les plus longues sont la 5, avec 24,2 km, et la 9, avec 24,1 km, tandis que la 6 et la 10 sont plus courtes, avec 12,9 et 12,7 km.",
+  "texte": "Le GR 20 Principale s'étire sur 183,6 km, que ce découpage calculé, distinct de celui d'un topo-guide, répartit en 9 étapes. Pour la nuit, vous trouverez en fin d'étape, dans l'ordre, le Refuge de Carozzu, le Refuge de Puscaghia, les Bergeries de Vaccaghia, le Refuge de l'Onda, le Refuge d'E Capanelle, le Relais San Petru di Verde puis les Gîtes « Le Paradis ». Au terme de l'étape 8, on trouve un abri. Les étapes les plus longues sont l'étape 9, avec 27,3 km, et l'étape 5, avec 24,2 km, tandis que l'étape 6 se limite à 12,9 km.",
   "modele": "claude-opus-5-5",
-  "cout": 0.025004,
-  "date": "2026-12-26T12:57:04.953Z",
+  "cout": 0.021052,
+  "date": "2026-12-30T10:57:54.328Z",
   "version": 1
  }
 }
