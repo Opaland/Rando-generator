@@ -65,6 +65,7 @@ function carteFactice() {
       setData.has(id) ? ({ setData: setData.get(id) } as unknown as GeoJSONSource) : undefined,
     on: vi.fn(),
     off: vi.fn(),
+    once: vi.fn(),
   } as unknown as MaplibreMap
   return { map, setData }
 }
