@@ -152,7 +152,8 @@ export function RouteDrawer() {
           disabled={!canSave}
           onClick={() => {
             void saveDrawnItinerary(name).then(() => {
-              setName('')
+              // Refusé, le panneau reste ouvert : le nom aussi (#1151).
+              if (!useAppStore.getState().drawMode) setName('')
             })
           }}
         >
