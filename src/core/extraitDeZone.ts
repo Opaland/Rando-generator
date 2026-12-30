@@ -88,6 +88,26 @@ export function ecrireLExtrait({ itineraries, ...zone }: CachedZone): string {
   return JSON.stringify(extrait)
 }
 
+const TAILLE = /^\{"taille":(\d+),/
+
+/**
+ * Écrit en tête le nombre d'octets du fichier, pour que l'attente dise où elle
+ * en est : le navigateur ne donne que le poids compressé, et compte ce qu'il
+ * a décompressé. Un extrait déjà annoncé l'est de nouveau, pas deux fois.
+ */
+export function annoncerLaTaille(texte: string): string {
+  const nu = texte.replace(TAILLE, '{')
+  const octets = new TextEncoder().encode(nu).byteLength
+  const entete = (n: number) => `"taille":${String(n)},`
+  return `{${entete(octets + entete(octets).length)}${nu.slice(1)}`
+}
+
+/** La taille annoncée au début du fichier, ou `null` s'il n'en dit rien. */
+export function tailleAnnoncee(debut: string): number | null {
+  const lue = TAILLE.exec(debut)
+  return lue ? Number(lue[1]) : null
+}
+
 /**
  * `null` pour tout ce qui n'est pas un extrait de cette zone, dans ce
  * format : un fichier absent est servi comme une page par certains serveurs,

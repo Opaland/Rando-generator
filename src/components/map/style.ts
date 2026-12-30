@@ -181,7 +181,8 @@ export function baseStyle(tiles: string, attribution: string): StyleSpecificatio
       },
       pdipr: { type: 'geojson', data: emptyCollection() },
       'pdipr-parcouru': { type: 'geojson', data: emptyCollection() },
-      trails: { type: 'geojson', data: emptyCollection() },
+      // Chaque chemin a son nom : la carte peut n'en changer que quelques-uns.
+      trails: { type: 'geojson', data: emptyCollection(), promoteId: 'wayId' },
       'trails-done': { type: 'geojson', data: emptyCollection() },
       'trails-declares': { type: 'geojson', data: emptyCollection() },
       'trails-revetement': { type: 'geojson', data: emptyCollection() },

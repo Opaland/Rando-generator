@@ -78,6 +78,7 @@ interface EtatZone {
   zoneDemandee: string | null
   zoneLoadStage: ZoneLoadStage
   zoneLoadBytes: number
+  zoneLoadTotal: number | null
   poisZone: PointOfInterest[]
   poisZoneLoading: boolean
   poisZoneTronque: boolean
@@ -203,8 +204,8 @@ export function trancheZone(deps: DependancesZone): ActionsZone {
       zoneLoadBytes: 0,
     })
     // Rend `false` quand on est parti : l'extrait s'arrête, Overpass continue.
-    const montrerLesOctets = (octets: number) => {
-      if (isCurrent()) deps.set({ zoneLoadBytes: octets })
+    const montrerLesOctets = (octets: number, total: number | null = null) => {
+      if (isCurrent()) deps.set({ zoneLoadBytes: octets, zoneLoadTotal: total })
       return isCurrent()
     }
     const attente = { relance: false }

@@ -128,7 +128,9 @@ const PLAFONDS: Record<string, number> = {
   // L'extrait de zone servi par le site, et quand il l'emporte (#915).
   // +21 le 29/12 (#1111) : le corps se lit morceau par morceau, pour ne
   // renoncer qu'au silence du réseau.
-  'extraitServi.ts': 116,
+  // +6 le 30/12 (#1111) : la taille annoncée se lit sur le premier morceau, le
+  // seul endroit qui le voit passer. Sa forme vit dans `extraitDeZone.ts`.
+  'extraitServi.ts': 122,
   /*
     Sorti de `trancheZone.ts` le 16/09 en écrivant le GR Nord : 85 lignes.
     Le plafond laissait la place d'une troisième source (Ain, Isère — #87)
