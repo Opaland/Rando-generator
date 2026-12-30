@@ -97,7 +97,7 @@ test('les surfaces publiques disent que Sentiers enregistre une sortie', async (
 
   await page.goto('/')
   await expect(page.getByTestId('onboarding')).toContainText(
-    /enregistrez-les ici/i,
+    /enregistrer une sortie\s»\s+la note en marchant/i,
   )
 })
 

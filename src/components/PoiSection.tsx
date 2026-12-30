@@ -1,6 +1,5 @@
 import { formatDetour } from '../lib/format.ts'
-import { POI_COLORS, POI_LABELS, mentionEau } from '../lib/poiDisplay.ts'
-import { dateDeReleve, declareQuelqueChose } from '../core/releveOsm.ts'
+import { POI_COLORS, POI_LABELS, faitsAnnonces, mentionEau } from '../lib/poiDisplay.ts'
 import { lienSortant } from '../core/lienSortant.ts'
 import { DETOUR_MAX_METRES, type PoiSitue } from '../core/poiDistance.ts'
 import type { SourcePois } from '../core/poisEmportes.ts'
@@ -92,50 +91,11 @@ export function PoiSection({
       {pois.length > 0 && (
         <ul className={styles.poiList} data-testid="detail-poi-list">
           {poisAffiches.map((poi) => {
-            const {
-              phone,
-              website,
-              capacity,
-              openingHours,
-              operator,
-              elevation,
-              osmUpdatedAt,
-            } = poi.details
+            const { website } = poi.details
             const facts = [
               `${formatDetour(poi.detourMeters)} de détour`,
               mentionEau(poi.details),
-              capacity && `${capacity} places`,
-              // « ouvert Mo-Sa 08:00-19:00 » affirmait l'état du monde à
-              // partir d'une déclaration : `opening_hours` est ce qu'un
-              // contributeur a saisi un jour, pas ce que la porte fait
-              // aujourd'hui. En montagne la fermeture saisonnière est la
-              // règle et n'y figure presque jamais. Se fier à ce mot, c'est
-              // arriver devant une supérette fermée avec un sac vide.
-              //
-              // « annoncé » remet la phrase à qui la tient (CLAUDE.md §4bis :
-              // une justification est une affirmation, et celle-ci était
-              // fausse dès qu'un horaire vieillissait).
-              openingHours && `annoncé ouvert ${openingHours}`,
-              elevation && `${elevation} m`,
-              operator,
-              phone,
-              /*
-                La date de relevé (issue #285), et seulement quand le point
-                déclare quelque chose à juger.
-
-                « annoncé ouvert Mo-Sa 08:00-19:00 » ne veut pas la même
-                chose selon qu'il a été relevé le mois dernier ou en 2019 :
-                c'est elle qui rend le doute proportionné, et qui décide
-                qu'on téléphone avant de descendre au village.
-
-                Pas sur un point qui n'annonce rien : « 250 m de détour —
-                relevé le 12/03/2019 » n'apprend rien à personne, et la
-                date deviendrait le bruit qui empêche de la voir là où
-                elle sert.
-              */
-              declareQuelqueChose(poi.details)
-                ? dateDeReleve(osmUpdatedAt)
-                : null,
+              ...faitsAnnonces(poi.details),
             ].filter(Boolean)
             return (
               <li key={poi.id} className={styles.poiEntry}>
