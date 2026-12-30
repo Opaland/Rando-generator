@@ -1,11 +1,16 @@
 /// <reference lib="webworker" />
 import { runMatching, type MatchResult } from '../core/matching.ts'
-import type { Itinerary, LonLat } from '../core/types.ts'
+import {
+  decompacter,
+  relireLesPoints,
+  type ItinerairesCompacts,
+} from '../core/geometrieCompacte.ts'
 
 export interface MatchRequest {
   requestId: number
-  itineraries: Itinerary[]
-  trackPoints: LonLat[]
+  /** Compacts : recopier chaque point figeait l'écran (#1126). */
+  itineraires: ItinerairesCompacts
+  trackPoints: Float64Array
   /** Même longueur et même ordre que `trackPoints` (issue #150). */
   trackTimes?: (number | null)[] | undefined
   /** Voir `MatchOptions.coupures` (#560). */
@@ -25,7 +30,7 @@ const scope = self as unknown as DedicatedWorkerGlobalScope
 scope.onmessage = (event: MessageEvent<MatchRequest>) => {
   const {
     requestId,
-    itineraries,
+    itineraires,
     trackPoints,
     trackTimes,
     coupures,
@@ -33,7 +38,7 @@ scope.onmessage = (event: MessageEvent<MatchRequest>) => {
     stepMeters,
     computedAt,
   } = event.data
-  const result = runMatching(itineraries, trackPoints, {
+  const result = runMatching(decompacter(itineraires), relireLesPoints(trackPoints), {
     toleranceMeters,
     stepMeters,
     computedAt,

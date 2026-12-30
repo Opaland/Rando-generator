@@ -39,6 +39,14 @@ montrés dans l'application sont réécrits (`src/core/version.ts`).
 - Lecteur d'écran : le plan des titres ne saute plus de niveau au bilan de saison (#1141).
 - Zones : la liste grandit avec le gros texte (#865).
 
+### Applicatif
+
+#### Bugs corrigés
+
+- Grosse zone : la carte ne se fige plus quand la progression arrive, quand on ouvre une fiche ou à chaque point GPS d'une sortie (#1125).
+- Grosse zone : elle s'ouvre et se rouvre nettement plus vite, et changer la tolérance bloque beaucoup moins l'écran (#1126).
+- Liste : taper dans le filtre ou choisir un itinéraire ne redessine plus toutes les lignes (#1127).
+
 ## 1.8.0 — 30/12
 
 ### Moteur

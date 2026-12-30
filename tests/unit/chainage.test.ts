@@ -57,6 +57,13 @@ describe('chainWays', () => {
     expect(new Set(chaine.map((m) => m.wayId))).toEqual(new Set([1, 2, 3]))
   })
 
+  it('ne chaîne qu’une fois les tronçons d’un même itinéraire (#1127)', () => {
+    const ways = [way(1, ligne(4.5)), way(2, ligne(4.52))]
+    expect(chainWays(ways)).toBe(chainWays(ways))
+    // Une autre liste est un autre calcul, même de même longueur.
+    expect(chainWays([way(3, ligne(4.5)), way(4, ligne(4.52))]).map((m) => m.wayId)).toEqual([3, 4])
+  })
+
   it('signale chaque reprise par un nouveau morceau', () => {
     const chaine = chainWays([
       way(1, ligne(4.5)),

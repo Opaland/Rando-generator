@@ -203,6 +203,8 @@ function App() {
   const zoneKey = useAppStore((s) => s.zoneKey)
   const adapterALaZone = useReseauxVisibles((s) => s.adapterALaZone)
   // Chaque zone repart de son propre défaut : l'unique GR y est montré (#594).
+  // `setItineraries` l'a déjà posé ; ici, c'est ce qui s'ajoute après coup
+  // (boucles locales, démonstration).
   useEffect(() => {
     if (zoneKey !== null) adapterALaZone(zoneKey, itineraires)
   }, [zoneKey, itineraires, adapterALaZone])

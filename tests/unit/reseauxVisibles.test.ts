@@ -1,4 +1,6 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import pilat from '../fixtures/overpass/pilat.json' with { type: 'json' }
+import { useAppStore } from '../../src/store/appStore.ts'
 import { useReseauxVisibles } from '../../src/store/reseauxVisibles.ts'
 import { reseauxVisiblesParDefaut } from '../../src/core/lisibilite.ts'
 import { RESEAUX_FILTRABLES } from '../../src/core/reseaux.ts'
@@ -110,6 +112,18 @@ describe('adapterALaZone', () => {
     expect(useReseauxVisibles.getState().reseauxVisibles).toContain('GR')
   })
 
+  it('garde le même tableau quand le choix ne change pas (#1125)', () => {
+    // La carte suit l'identité du tableau : un neuf lui renvoie tous les tracés.
+    useReseauxVisibles.getState().adapterALaZone('nouvelle-caledonie', nc1)
+    const avant = useReseauxVisibles.getState().reseauxVisibles
+    useReseauxVisibles.getState().adapterALaZone('ailleurs', [
+      ...nc1,
+      { network: 'PR' as const, ref: null, osmRelationId: 3 },
+    ])
+    expect(useReseauxVisibles.getState().zoneAdaptee).toBe('ailleurs')
+    expect(useReseauxVisibles.getState().reseauxVisibles).toBe(avant)
+  })
+
   it('ne défait pas un choix fait dans la même zone', () => {
     useReseauxVisibles.getState().adapterALaZone('nouvelle-caledonie', nc1)
     useReseauxVisibles.getState().basculerReseau('GR')
@@ -187,3 +201,24 @@ describe('adapterALaZone', () => {
   })
 })
 
+
+describe('la zone arrive avec ses réseaux déjà choisis (#1125)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('pose le défaut avant les itinéraires, pour ne les peindre qu’une fois', async () => {
+    useReseauxVisibles.setState({ zoneAdaptee: null, signatureAdaptee: null, choixDansLaZone: false })
+    vi.stubGlobal('fetch', () => Promise.resolve(new Response(JSON.stringify(pilat))))
+    const vus: (string | null)[] = []
+    const arreter = useAppStore.subscribe((etat, avant) => {
+      if (etat.itineraries !== avant.itineraries) {
+        vus.push(useReseauxVisibles.getState().zoneAdaptee)
+      }
+    })
+    await useAppStore.getState().loadRef('GR 7')
+    arreter()
+    expect(useAppStore.getState().itineraries.length).toBeGreaterThan(0)
+    expect(vus).toEqual(['ref:GR 7'])
+  })
+})

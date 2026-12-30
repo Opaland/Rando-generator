@@ -204,17 +204,21 @@ interface TrailGeoJSON {
   done: LineCollection<TrailProperties>
 }
 
+/** Les chemins d'un ensemble d'itinéraires, chacun une fois. */
+interface CheminsDeCarte {
+  /** Chemin → propriétés (réseau prioritaire parmi ceux qui le partagent). */
+  wayProps: Map<number, TrailProperties>
+  wayCoords: Map<number, LonLat[]>
+}
+
 /**
- * Construit les couches carte : chaque way une fois (réseau le plus « fort »
- * s'il est partagé), et les tronçons parcourus regroupés par suites
- * d'échantillons faits consécutifs.
+ * Chaque chemin une fois, au réseau le plus « fort » s'il est partagé.
+ *
+ * À part des tronçons parcourus parce que les deux ne changent pas ensemble :
+ * les tracés d'une zone restent les mêmes quand la progression arrive, et les
+ * renvoyer à la carte fige l'écran sur une grosse zone (#1125).
  */
-export function buildTrailGeoJSON(
-  itineraries: Itinerary[],
-  samples: Sample[],
-  stepMeters: number = STEP_METERS,
-): TrailGeoJSON {
-  // Way → propriétés (réseau prioritaire parmi les itinéraires le partageant).
+export function cheminsDeCarte(itineraries: Itinerary[]): CheminsDeCarte {
   const wayProps = new Map<number, TrailProperties>()
   const wayCoords = new Map<number, LonLat[]>()
   for (const itin of itineraries) {
@@ -246,12 +250,28 @@ export function buildTrailGeoJSON(
     }
   }
 
+  return { wayProps, wayCoords }
+}
+
+/** Tous les chemins, en géométrie précise : le tracé « non parcouru ». */
+export function tracesDeBase({
+  wayProps,
+  wayCoords,
+}: CheminsDeCarte): LineCollection<TrailProperties> {
   const base: LineFeature<TrailProperties>[] = []
   for (const [wayId, coords] of wayCoords) {
     if (coords.length < 2) continue
     base.push(lineFeature(coords, wayProps.get(wayId) as TrailProperties))
   }
+  return { type: 'FeatureCollection', features: base }
+}
 
+/** Les tronçons parcourus, par suites d'échantillons faits consécutifs. */
+export function tronconsParcourus(
+  { wayProps, wayCoords }: CheminsDeCarte,
+  samples: Sample[],
+  stepMeters: number = STEP_METERS,
+): LineCollection<TrailProperties> {
   // Tronçons parcourus : suites d'échantillons faits consécutifs par way.
   //
   // La portion colorée suit la **géométrie réelle du chemin** entre le
@@ -295,9 +315,19 @@ export function buildTrailGeoJSON(
   }
   flush()
 
+  return { type: 'FeatureCollection', features: done }
+}
+
+/** Les deux couches d'un coup, pour qui n'a pas à les séparer. */
+export function buildTrailGeoJSON(
+  itineraries: Itinerary[],
+  samples: Sample[],
+  stepMeters: number = STEP_METERS,
+): TrailGeoJSON {
+  const chemins = cheminsDeCarte(itineraries)
   return {
-    base: { type: 'FeatureCollection', features: base },
-    done: { type: 'FeatureCollection', features: done },
+    base: tracesDeBase(chemins),
+    done: tronconsParcourus(chemins, samples, stepMeters),
   }
 }
 
