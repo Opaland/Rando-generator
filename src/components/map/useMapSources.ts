@@ -1,9 +1,11 @@
-import { useEffect, type RefObject } from 'react'
+import { useEffect, useMemo, type RefObject } from 'react'
 import type { GeoJSONSource, Map as MaplibreMap } from 'maplibre-gl'
 import {
   buildDeclaresGeoJSON,
-  buildTrailGeoJSON,
   buildTracksGeoJSON,
+  cheminsDeCarte,
+  tracesDeBase,
+  tronconsParcourus,
 } from '../../core/mapdata.ts'
 import { traceProvisoire } from '../../core/sortieEnCours.ts'
 import { useAppStore } from '../../store/appStore.ts'
@@ -82,18 +84,37 @@ export function appliquerQuandPret(
  * liste en désaccord avec les `setData` qui suivent produirait soit une
  * attente inutile, soit une écriture silencieusement perdue.
  */
-const SOURCES_DONNEES = [
-  'trails',
-  'trails-done',
-  'trails-declares',
-  'trails-revetement',
-  'tracks',
-  'pois',
-] as const
+const SOURCES_TRACES = ['trails'] as const
+const SOURCES_FAITS = ['trails-done'] as const
+const SOURCES_DECLARES = ['trails-declares'] as const
+const SOURCES_TERRAIN = ['trails-revetement'] as const
+const SOURCES_SORTIES = ['tracks'] as const
+const SOURCES_POIS = ['pois'] as const
 const SOURCES_DESSIN = ['draw', 'draw-points'] as const
 const SOURCES_POSITION = ['user-position'] as const
 const SOURCES_REPERE = ['elevation-hover'] as const
 const SOURCES_FOND = ['pdipr', 'pdipr-parcouru'] as const
+
+/** Ce qui a été remis à la carte, pour les tests e2e : aucun ne lit le pixel. */
+interface TemoinDeCarte {
+  base: number
+  done: number
+  /**
+   * La source `tracks` porte les traces importées **et** la sortie en cours :
+   * c'est le seul moyen, sans WebGL, de vérifier qu'on la dessine pendant
+   * qu'on la marche.
+   */
+  traces: number
+  /** Le déclaratif ne se lit pas au pixel non plus (#158). */
+  declares: number
+  /** La génération de style des derniers tracés (repli du fond de carte). */
+  styleEpoch: number
+}
+
+function temoigner(vu: Partial<TemoinDeCarte>): void {
+  const fenetre = window as { __sentiersTrailStats?: Partial<TemoinDeCarte> }
+  fenetre.__sentiersTrailStats = { ...fenetre.__sentiersTrailStats, ...vu }
+}
 
 export function useMapSources(
   mapRef: RefObject<MaplibreMap | null>,
@@ -131,27 +152,29 @@ export function useMapSources(
   */
   const reseauxVisibles = useReseauxVisibles((s) => s.reseauxVisibles)
 
-  // Mise à jour des couches quand les données changent.
+  /*
+    Une source, un effet (#1125). Réunies, elles repartaient toutes dès que
+    l'une changeait, et les tracés de la zone avec elles : sur la Savoie,
+    25 000 lignes recopiées sur le fil principal à la fin du calcul, à
+    l'ouverture d'une fiche, à chaque point GPS d'une sortie enregistrée.
+  */
+  const montres = useMemo(
+    () => itinerairesVisibles(itineraries, new Set(reseauxVisibles)),
+    [itineraries, reseauxVisibles],
+  )
+  const chemins = useMemo(() => cheminsDeCarte(montres), [montres])
+  const cheminsPerso = useMemo(
+    () => cheminsDeCarte(customItineraries),
+    [customItineraries],
+  )
+
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
     const apply = () => {
-      const montres = itinerairesVisibles(
-        itineraries,
-        new Set(reseauxVisibles),
-      )
-      const { base, done } = buildTrailGeoJSON(
-        montres,
-        matching?.samples ?? [],
-      )
-      // Les itinéraires persos ont leur propre matching : on fusionne leurs
-      // features dans les mêmes couches.
-      const custom = buildTrailGeoJSON(
-        customItineraries,
-        customMatching?.samples ?? [],
-      )
-      base.features.push(...custom.base.features)
-      done.features.push(...custom.done.features)
+      // Les itinéraires persos partagent les mêmes couches que la zone.
+      const base = tracesDeBase(chemins)
+      base.features.push(...tracesDeBase(cheminsPerso).features)
       // Le crédit suit ce qui est peint (#676) : une boucle de la Métropole
       // repliée par son filtre ne crédite plus la Métropole.
       poserUneSourceCreditee(
@@ -160,87 +183,94 @@ export function useMapSources(
         base,
         creditDesTracesPeints([...montres, ...customItineraries]),
       )
+      temoigner({ base: base.features.length, styleEpoch })
+    }
+    // Après un setStyle (repli OSM), les sources se rechargent : on ré-applique.
+    return appliquerQuandPret(map, SOURCES_TRACES, apply)
+  }, [mapRef, chemins, cheminsPerso, montres, customItineraries, ready, styleEpoch])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const apply = () => {
+      const done = tronconsParcourus(chemins, matching?.samples ?? [])
+      // Les persos ont leur propre matching.
+      done.features.push(
+        ...tronconsParcourus(cheminsPerso, customMatching?.samples ?? []).features,
+      )
       void map.getSource<GeoJSONSource>('trails-done')?.setData(done)
-      // Le déclaratif (issue #158) : sa propre source, et rien de commun avec
-      // les échantillons du matching.
+      temoigner({ done: done.features.length })
+    }
+    return appliquerQuandPret(map, SOURCES_FAITS, apply)
+  }, [mapRef, chemins, cheminsPerso, matching, customMatching, ready, styleEpoch])
+
+  // Le déclaratif (issue #158) : sa propre source, et rien de commun avec
+  // les échantillons du matching.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const apply = () => {
       const declares = buildDeclaresGeoJSON(
         [...montres, ...customItineraries],
         parcoursDeclares,
       )
       void map.getSource<GeoJSONSource>('trails-declares')?.setData(declares)
+      temoigner({ declares: declares.features.length })
+    }
+    return appliquerQuandPret(map, SOURCES_DECLARES, apply)
+  }, [mapRef, montres, customItineraries, parcoursDeclares, ready, styleEpoch])
 
-      /*
-        Le terrain, seulement pour l'itinéraire qu'on regarde.
+  /*
+    Le terrain, seulement pour l'itinéraire qu'on regarde.
 
-        Peindre le revêtement de tous les itinéraires de la zone couvrirait
-        la carte de bandes parallèles et rendrait le balisage illisible — on
-        aurait échangé une information contre du bruit. La bande accompagne
-        donc la fiche ouverte, comme le profil altimétrique qu'elle prolonge.
+    Peindre le revêtement de tous les itinéraires de la zone couvrirait
+    la carte de bandes parallèles et rendrait le balisage illisible — on
+    aurait échangé une information contre du bruit. La bande accompagne
+    donc la fiche ouverte, comme le profil altimétrique qu'elle prolonge.
 
-        Sans fiche ouverte, la source est vidée plutôt que laissée en place :
-        une couche qui garde ses données après la fermeture peint le terrain
-        d'un itinéraire qu'on ne regarde plus.
-      */
+    Sans fiche ouverte, la source est vidée plutôt que laissée en place :
+    une couche qui garde ses données après la fermeture peint le terrain
+    d'un itinéraire qu'on ne regarde plus.
+  */
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const apply = () => {
       const regarde = [...itineraries, ...customItineraries].filter(
         (i) => i.osmRelationId === detailItineraryId,
       )
       void map
         .getSource<GeoJSONSource>('trails-revetement')
         ?.setData(revetementToGeoJSON(regarde))
-      // La sortie en cours passe par la même source que les traces
-      // importées : une seule couche, un seul style. Sans elle, on marche
-      // deux heures en regardant une carte vide.
+    }
+    return appliquerQuandPret(map, SOURCES_TERRAIN, apply)
+  }, [mapRef, itineraries, customItineraries, detailItineraryId, ready, styleEpoch])
+
+  // La sortie en cours passe par la même source que les traces importées :
+  // une seule source, deux couches. Sans elle, on marche deux heures en
+  // regardant une carte vide.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const apply = () => {
       const provisoire = traceProvisoire(enregistrement)
       const tracesDessinees = buildTracksGeoJSON(
         provisoire ? [...tracks, provisoire] : tracks,
       )
       void map.getSource<GeoJSONSource>('tracks')?.setData(tracesDessinees)
-      void map.getSource<GeoJSONSource>('pois')?.setData(poisToGeoJSON(pois))
-      // Témoin pour les tests e2e : quelles données ont été appliquées, et
-      // sur quelle génération de style (permet de vérifier la ré-application
-      // après le repli de fond de carte).
-      ;(
-        window as {
-          __sentiersTrailStats?: {
-            base: number
-            done: number
-            traces: number
-            declares: number
-            styleEpoch: number
-          }
-        }
-      ).__sentiersTrailStats = {
-        base: base.features.length,
-        done: done.features.length,
-        // La source `tracks` porte les traces importées **et** la sortie en
-        // cours : c'est le seul moyen, sans WebGL, de vérifier qu'on la
-        // dessine pendant qu'on la marche.
-        traces: tracesDessinees.features.length,
-        // Le déclaratif ne se lit pas au pixel : sans ce témoin, aucun test
-        // ne peut dire s'il est dessiné (issue #158).
-        declares: declares.features.length,
-        styleEpoch,
-      }
+      temoigner({ traces: tracesDessinees.features.length })
     }
-    // Après un setStyle (repli OSM), les sources se rechargent : on ré-applique.
-    return appliquerQuandPret(map, SOURCES_DONNEES, apply)
-  }, [
-    mapRef,
-    itineraries,
-    customItineraries,
-    parcoursDeclares,
-    detailItineraryId,
-    matching,
-    customMatching,
-    tracks,
-    enregistrement,
-    pois,
-    ready,
-    styleEpoch,
-    // Sans lui, replier un réseau ne redessinerait rien avant le prochain
-    // changement de données — c'est-à-dire, le plus souvent, jamais.
-    reseauxVisibles,
-  ])
+    return appliquerQuandPret(map, SOURCES_SORTIES, apply)
+  }, [mapRef, tracks, enregistrement, ready, styleEpoch])
+
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !ready) return
+    const apply = () => {
+      void map.getSource<GeoJSONSource>('pois')?.setData(poisToGeoJSON(pois))
+    }
+    return appliquerQuandPret(map, SOURCES_POIS, apply)
+  }, [mapRef, pois, ready, styleEpoch])
 
   // Tracé en cours : ligne calculée + étapes posées.
   useEffect(() => {
