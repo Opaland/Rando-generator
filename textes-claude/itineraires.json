@@ -85,6 +85,150 @@
   "date": "2026-12-30T11:01:05.813Z",
   "version": 1
  },
+ "405650": {
+  "cle": "405650",
+  "faits": {
+   "ref": null,
+   "nom": "Pfälzerwald Roter Balken",
+   "km": 137.8,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Long-distance trail Donnersberg-Donon"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 19,
+    "sentiersEtCheminsPietons": 20,
+    "pistesAgricolesOuForestieres": 61
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Westpfalz-Wanderweg Grünes W (Wasgau-Wanderweg)",
+     "km": 6.9
+    },
+    {
+     "itineraire": "Felsenland Sagenweg",
+     "km": 4.2
+    },
+    {
+     "itineraire": "PWP",
+     "km": 2.5
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le Pfälzerwald Roter Balken est un itinéraire de 137.8 km qui fait partie du Long-distance trail Donnersberg-Donon. Il emprunte surtout des pistes agricoles ou forestières (61 %), puis des sentiers et chemins piétons (20 %) et des routes et rues (19 %). Il partage notamment ses chemins avec le Westpfalz-Wanderweg Grünes W (Wasgau-Wanderweg) sur 6.9 km, le Felsenland Sagenweg sur 4.2 km et le PWP sur 2.5 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.015372,
+  "date": "2026-12-31T11:19:48.022Z",
+  "version": 1
+ },
+ "1738444": {
+  "cle": "1738444",
+  "faits": {
+   "ref": "GR 56",
+   "nom": "Tour de l'Ubaye — tronçons sans nom",
+   "km": 155.9,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Tour de l'Ubaye"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 66,
+    "routesEtRues": 8,
+    "pistesAgricolesOuForestieres": 26
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 6",
+     "km": 50.9
+    },
+    {
+     "itineraire": "Briançon – Saint-Étienne-de-Tinée",
+     "km": 37
+    },
+    {
+     "itineraire": "Grande Traversée des Alpes",
+     "km": 37
+    },
+    {
+     "itineraire": "Tours du Haut Verdon",
+     "km": 25.2
+    },
+    {
+     "itineraire": "VA-D53",
+     "km": 19.7
+    }
+   ],
+   "croise": [
+    "GR 56B"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 56 « Tour de l'Ubaye — tronçons sans nom » s'étend sur 155,9 km et fait partie du Tour de l'Ubaye. Il emprunte surtout des sentiers et chemins piétons (66 % de sa longueur), puis des pistes agricoles ou forestières (26 %). Il partage notamment ses chemins avec le GR 6 sur 50,9 km, ainsi qu'avec Briançon – Saint-Étienne-de-Tinée et la Grande Traversée des Alpes sur 37 km chacun, et croise notamment le GR 56B.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012848,
+  "date": "2026-12-31T11:19:17.617Z",
+  "version": 1
+ },
+ "1750445": {
+  "cle": "1750445",
+  "faits": {
+   "ref": "GR 509",
+   "nom": "Grande Traversée du Jura — tronçons sans nom",
+   "km": 126.2,
+   "depart": "Mandeure",
+   "arrivee": "Culoz",
+   "tronconDe": [
+    "Grande Traversée du Jura"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 20,
+    "pistesAgricolesOuForestieres": 47,
+    "sentiersEtCheminsPietons": 33
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 9",
+     "km": 85.2
+    },
+    {
+     "itineraire": "Combe du P'tit Louis – Culoz",
+     "km": 66.7
+    },
+    {
+     "itineraire": "GTV",
+     "km": 36.1
+    },
+    {
+     "itineraire": "Les Cressonnières – La Vieille Faucille",
+     "km": 18.2
+    },
+    {
+     "itineraire": "Balcon du Valromey",
+     "km": 16.6
+    }
+   ],
+   "croise": [
+    "GR 5 France — tronçons sans nom",
+    "GR 59"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 509, « Grande Traversée du Jura — tronçons sans nom », relie Mandeure à Culoz sur 126,2 km et fait partie de la Grande Traversée du Jura. Il emprunte surtout des pistes agricoles ou forestières (47 %) ainsi que des sentiers et chemins piétons (33 %). Il partage notamment ses chemins avec le GR 9 sur 85,2 km, l'itinéraire Combe du P'tit Louis – Culoz sur 66,7 km et la GTV sur 36,1 km, et croise notamment le GR 5 France — tronçons sans nom et le GR 59.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.017264,
+  "date": "2026-12-31T11:20:19.164Z",
+  "version": 1
+ },
  "1782102": {
   "cle": "1782102",
   "faits": {
@@ -116,6 +260,76 @@
   "modele": "claude-opus-5-5",
   "cout": 0.009252,
   "date": "2026-12-30T11:00:21.776Z",
+  "version": 1
+ },
+ "1796889": {
+  "cle": "1796889",
+  "faits": {
+   "ref": "GR NC1",
+   "nom": null,
+   "km": 126.2,
+   "depart": "Prony",
+   "arrivee": "Dumbéa",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 72,
+    "pistesAgricolesOuForestieres": 25,
+    "voiesCyclables": 3
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR NC1 relie Prony à Dumbéa sur 126,2 km. Il emprunte surtout des sentiers et chemins piétons, qui représentent 72 % de sa longueur, et des pistes pour 25 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011324,
+  "date": "2026-12-31T11:20:13.301Z",
+  "version": 1
+ },
+ "1904106": {
+  "cle": "1904106",
+  "faits": {
+   "ref": "GR 570",
+   "nom": "Le Sentier des Trois Frontières",
+   "km": 111,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 16,
+    "pistesAgricolesOuForestieres": 56,
+    "routesEtRues": 27,
+    "voiesCyclables": 1
+   },
+   "suitAussi": [
+    {
+     "itineraire": "SMN",
+     "km": 17.6
+    },
+    {
+     "itineraire": "GB",
+     "km": 8.2
+    },
+    {
+     "itineraire": "SduS",
+     "km": 5.7
+    },
+    {
+     "itineraire": "GRP 162",
+     "km": 3.2
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 570, « Le Sentier des Trois Frontières », s’étend sur 111 km. Il emprunte surtout des pistes agricoles ou forestières, pour 56 % de sa longueur, ainsi que des routes et rues pour 27 %. Il partage notamment ses chemins avec SMN sur 17,6 km, GB sur 8,2 km et SduS sur 5,7 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.013148,
+  "date": "2026-12-31T11:21:41.120Z",
   "version": 1
  },
  "1956165": {
@@ -579,6 +793,214 @@
   "date": "2026-12-30T10:59:15.820Z",
   "version": 1
  },
+ "3718229": {
+  "cle": "3718229",
+  "faits": {
+   "ref": null,
+   "nom": "De Néris-les-Bains à Chabanne",
+   "km": 145.7,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Grande Traversée du Sud de l'Allier"
+   ],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 46,
+    "routesEtRues": 45,
+    "sentiersEtCheminsPietons": 8
+   },
+   "suitAussi": [],
+   "croise": [
+    "GR 3",
+    "GR 3A"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « De Néris-les-Bains à Chabanne », long de 145,7 km, est un tronçon de la Grande Traversée du Sud de l’Allier. Il emprunte pour 46 % de sa longueur des pistes agricoles ou forestières et pour 45 % des routes et des rues. En chemin, il croise notamment le GR 3 et le GR 3A.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010808,
+  "date": "2026-12-31T11:19:38.393Z",
+  "version": 1
+ },
+ "5183682": {
+  "cle": "5183682",
+  "faits": {
+   "ref": null,
+   "nom": "Balcon du Léman — tronçons sans nom",
+   "km": 126.2,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Balcon du Léman"
+   ],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 35,
+    "routesEtRues": 27,
+    "sentiersEtCheminsPietons": 38
+   },
+   "suitAussi": [
+    {
+     "itineraire": "E2",
+     "km": 126.2
+    },
+    {
+     "itineraire": "GR 5 France — tronçons sans nom",
+     "km": 126.2
+    }
+   ],
+   "croise": [
+    "GR 509",
+    "GR 9"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "« Balcon du Léman — tronçons sans nom » est un itinéraire de 126,2 km qui fait partie du Balcon du Léman. Il emprunte surtout des sentiers et chemins piétons (38 %) ainsi que des pistes agricoles ou forestières (35 %). Il suit notamment l'E2 et « GR 5 France — tronçons sans nom » sur 126,2 km, et croise notamment le GR 509 et le GR 9.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012812,
+  "date": "2026-12-31T11:20:24.412Z",
+  "version": 1
+ },
+ "6062350": {
+  "cle": "6062350",
+  "faits": {
+   "ref": "GR 406",
+   "nom": "Route Napoléon à pied — tronçons sans nom",
+   "km": 164.9,
+   "depart": "Grasse",
+   "arrivee": "Sisteron",
+   "tronconDe": [
+    "Route Napoléon à pied"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 32,
+    "pistesAgricolesOuForestieres": 33,
+    "routesEtRues": 35
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 510",
+     "km": 17.4
+    },
+    {
+     "itineraire": "Digne-les-Bains – La Clappe",
+     "km": 14.7
+    },
+    {
+     "itineraire": "Le Chaffaut – Digne-les-Bains",
+     "km": 12
+    },
+    {
+     "itineraire": "GR 4",
+     "km": 5.7
+    },
+    {
+     "itineraire": "Monjustin – Cipières",
+     "km": 5.7
+    }
+   ],
+   "croise": [
+    "GR 6"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 406, « Route Napoléon à pied — tronçons sans nom », relie Grasse à Sisteron sur 164,9 km et constitue un tronçon de la Route Napoléon à pied. Il emprunte surtout des routes et rues, pour 35 % de sa longueur, et des pistes agricoles ou forestières, pour 33 %. Il partage notamment ses chemins avec le GR 510 sur 17,4 km, avec Digne-les-Bains – La Clappe sur 14,7 km et avec Le Chaffaut – Digne-les-Bains sur 12 km, et croise notamment le GR 6.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.016276,
+  "date": "2026-12-31T11:18:48.592Z",
+  "version": 1
+ },
+ "6197308": {
+  "cle": "6197308",
+  "faits": {
+   "ref": "GR 96",
+   "nom": "GR 96",
+   "km": 178.3,
+   "depart": "Samoëns",
+   "arrivee": "Aix-les-Bains",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 15,
+    "pistesAgricolesOuForestieres": 33,
+    "sentiersEtCheminsPietons": 52
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GRP TLA",
+     "km": 20.9
+    },
+    {
+     "itineraire": "Tour des Bauges — tronçons sans nom",
+     "km": 18
+    },
+    {
+     "itineraire": "GRV",
+     "km": 1.2
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 96 relie Samoëns à Aix-les-Bains sur 178,3 km. Il emprunte surtout des sentiers et chemins piétons, pour 52 % de sa longueur, et des pistes agricoles ou forestières, pour 33 %. Il partage notamment ses chemins avec le GRP TLA sur 20,9 km, avec le Tour des Bauges — tronçons sans nom sur 18 km et avec le GRV sur 1,2 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01164,
+  "date": "2026-12-31T11:18:20.629Z",
+  "version": 1
+ },
+ "6423545": {
+  "cle": "6423545",
+  "faits": {
+   "ref": "GR 71",
+   "nom": "De l'Espérou (Gard) au col de Fontfroide (Hérault)",
+   "km": 165,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 18,
+    "pistesAgricolesOuForestieres": 57,
+    "sentiersEtCheminsPietons": 25
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 7",
+     "km": 10.5
+    },
+    {
+     "itineraire": "GR 66",
+     "km": 9.4
+    },
+    {
+     "itineraire": "GR 60",
+     "km": 2
+    },
+    {
+     "itineraire": "CSG 09A : Déviation",
+     "km": 1.9
+    },
+    {
+     "itineraire": "CSG09",
+     "km": 1.2
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 71, intitulé « De l'Espérou (Gard) au col de Fontfroide (Hérault) », parcourt 165 km. Il emprunte surtout des pistes agricoles ou forestières (57 % de sa longueur), puis des sentiers et chemins piétons (25 %). Il partage notamment ses chemins avec le GR 7 sur 10,5 km, le GR 66 sur 9,4 km et le GR 60 sur 2 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012552,
+  "date": "2026-12-31T11:18:42.080Z",
+  "version": 1
+ },
  "6870086": {
   "cle": "6870086",
   "faits": {
@@ -629,6 +1051,46 @@
   "modele": "claude-opus-5-5",
   "cout": 0.016016,
   "date": "2026-12-30T11:00:18.625Z",
+  "version": 1
+ },
+ "7235528": {
+  "cle": "7235528",
+  "faits": {
+   "ref": "GR 861",
+   "nom": "Via Garona",
+   "km": 163.7,
+   "depart": "Toulouse",
+   "arrivee": "Saint-Bertrand-de-Comminges",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 53,
+    "sentiersEtCheminsPietons": 24,
+    "voiesCyclables": 5,
+    "pistesAgricolesOuForestieres": 18
+   },
+   "suitAussi": [
+    {
+     "itineraire": "De Gourdan à Saint-Pé-d'Ardet",
+     "km": 9.7
+    },
+    {
+     "itineraire": "19",
+     "km": 1.6
+    },
+    {
+     "itineraire": "Aran Pirineos. Camino de Santiago",
+     "km": 1.4
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 861, dit Via Garona, relie Toulouse à Saint-Bertrand-de-Comminges sur 163,7 km. Il emprunte surtout des routes et des rues (53 % de sa longueur), ainsi que des sentiers et chemins piétons (24 %). Il partage notamment ses chemins avec « De Gourdan à Saint-Pé-d'Ardet » sur 9,7 km, l'itinéraire « 19 » sur 1,6 km et « Aran Pirineos. Camino de Santiago » sur 1,4 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012248,
+  "date": "2026-12-31T11:18:56.027Z",
   "version": 1
  },
  "7457566": {
@@ -730,6 +1192,55 @@
   "modele": "claude-opus-5-5",
   "cout": 0.012736,
   "date": "2026-12-30T10:59:51.300Z",
+  "version": 1
+ },
+ "8308066": {
+  "cle": "8308066",
+  "faits": {
+   "ref": "GR 714",
+   "nom": "De Bar-le-Duc au Haut-de-Suède",
+   "km": 159.9,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 36,
+    "sentiersEtCheminsPietons": 16,
+    "pistesAgricolesOuForestieres": 48
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Toul – Langres",
+     "km": 21.6
+    },
+    {
+     "itineraire": "De Domrémy-la-Pucelle à Gondrecourt-le-Château",
+     "km": 19.4
+    },
+    {
+     "itineraire": "Tour de l’Ouest des Vosges",
+     "km": 12.7
+    },
+    {
+     "itineraire": "Au Pays de Jeanne d'Arc",
+     "km": 6.8
+    },
+    {
+     "itineraire": "GR 507",
+     "km": 2.2
+    }
+   ],
+   "croise": [
+    "GR 7"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 714, « De Bar-le-Duc au Haut-de-Suède », s’étend sur 159,9 km. Il emprunte surtout des pistes agricoles ou forestières (48 %) et des routes et rues (36 %). Il partage notamment ses chemins avec « Toul – Langres » sur 21,6 km, « De Domrémy-la-Pucelle à Gondrecourt-le-Château » sur 19,4 km et le « Tour de l’Ouest des Vosges » sur 12,7 km, et croise notamment le GR 7.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012216,
+  "date": "2026-12-31T11:19:10.143Z",
   "version": 1
  },
  "8373372": {
@@ -874,6 +1385,112 @@
   "date": "2026-12-30T10:58:02.689Z",
   "version": 1
  },
+ "9958216": {
+  "cle": "9958216",
+  "faits": {
+   "ref": "GR 7",
+   "nom": "Des Vosges aux Pyrénées 05, Prat Peyrot - Boussagues",
+   "km": 116.7,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Chemin de randonnée Européen E4, partie française",
+    "Des Vosges aux Pyrénées",
+    "European long distance path E7 - France"
+   ],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 40,
+    "routesEtRues": 31,
+    "sentiersEtCheminsPietons": 29
+   },
+   "suitAussi": [
+    {
+     "itineraire": "CSG10",
+     "km": 33
+    },
+    {
+     "itineraire": "Tour du Larzac Méridional",
+     "km": 22.5
+    },
+    {
+     "itineraire": "CSG09",
+     "km": 15.9
+    },
+    {
+     "itineraire": "GR 71",
+     "km": 10.5
+    },
+    {
+     "itineraire": "Tour du pays Viganais",
+     "km": 10.4
+    }
+   ],
+   "croise": [
+    "GR 6",
+    "GR 60A"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 7 « Des Vosges aux Pyrénées 05, Prat Peyrot - Boussagues » s'étend sur 116,7 km et fait partie des parcours « Chemin de randonnée Européen E4, partie française », « Des Vosges aux Pyrénées » et « European long distance path E7 - France ». Il emprunte surtout des pistes, pour 40 % de sa longueur, puis des routes et rues, pour 31 %. Il partage notamment ses chemins avec le CSG10 sur 33 km, le Tour du Larzac Méridional sur 22,5 km et le CSG09 sur 15,9 km, et croise notamment le GR 6 et le GR 60A.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.016136,
+  "date": "2026-12-31T11:21:13.305Z",
+  "version": 1
+ },
+ "10670467": {
+  "cle": "10670467",
+  "faits": {
+   "ref": "GR 9",
+   "nom": "Du Jura à la Méditerranée — tronçons sans nom",
+   "km": 126.8,
+   "depart": "Saint-Amour",
+   "arrivee": "Saint-Pons-les-Mûres",
+   "tronconDe": [
+    "Du Jura à la Méditerranée"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 18,
+    "sentiersEtCheminsPietons": 37,
+    "pistesAgricolesOuForestieres": 45
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 509",
+     "km": 85.2
+    },
+    {
+     "itineraire": "Combe du P'tit Louis – Culoz",
+     "km": 66.7
+    },
+    {
+     "itineraire": "Culoz – Yenne",
+     "km": 25.9
+    },
+    {
+     "itineraire": "GTV",
+     "km": 24.9
+    },
+    {
+     "itineraire": "Clennaz – Yenne",
+     "km": 22.4
+    }
+   ],
+   "croise": [
+    "GR 5 France — tronçons sans nom",
+    "GR 59"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 9 « Du Jura à la Méditerranée — tronçons sans nom », tronçon du parcours Du Jura à la Méditerranée, relie Saint-Amour à Saint-Pons-les-Mûres sur 126,8 km, principalement par des pistes agricoles ou forestières (45 %) et des sentiers et chemins piétons (37 %). Il partage notamment ses chemins avec le GR 509 sur 85,2 km, avec Combe du P'tit Louis – Culoz sur 66,7 km et avec Culoz – Yenne sur 25,9 km. Il croise notamment le GR 5 France — tronçons sans nom et le GR 59.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.019296,
+  "date": "2026-12-31T11:20:05.623Z",
+  "version": 1
+ },
  "10688544": {
   "cle": "10688544",
   "faits": {
@@ -941,6 +1558,55 @@
   "modele": "claude-opus-5-5",
   "cout": 0.011904,
   "date": "2026-12-30T11:01:00.239Z",
+  "version": 1
+ },
+ "10752254": {
+  "cle": "10752254",
+  "faits": {
+   "ref": "GR 67",
+   "nom": "Tour en Pays Cévenol",
+   "km": 125.4,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 26,
+    "pistesAgricolesOuForestieres": 48,
+    "sentiersEtCheminsPietons": 26
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 6",
+     "km": 44.5
+    },
+    {
+     "itineraire": "Prat-Peyrot – Petit Lubéron",
+     "km": 44.5
+    },
+    {
+     "itineraire": "GR 7",
+     "km": 39.5
+    },
+    {
+     "itineraire": "GR 44B",
+     "km": 13.2
+    },
+    {
+     "itineraire": "GR 61",
+     "km": 12.2
+    }
+   ],
+   "croise": [
+    "GR 70"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 67, « Tour en Pays Cévenol », est un itinéraire de 125,4 km qui emprunte pour 48 % de sa longueur des pistes agricoles ou forestières. Il partage notamment ses chemins avec le GR 6 sur 44,5 km, avec l’itinéraire Prat-Peyrot – Petit Lubéron sur 44,5 km et avec le GR 7 sur 39,5 km. Il croise notamment le GR 70.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011888,
+  "date": "2026-12-31T11:20:30.293Z",
   "version": 1
  },
  "11097196": {
@@ -1018,6 +1684,187 @@
   "date": "2026-12-30T10:59:21.834Z",
   "version": 1
  },
+ "11173067": {
+  "cle": "11173067",
+  "faits": {
+   "ref": null,
+   "nom": "Prairie de Beauregard – Fontaines des buis",
+   "km": 127.8,
+   "depart": "Prairie de Beauregard",
+   "arrivee": "Fontaines des buis",
+   "tronconDe": [
+    "Chemin de randonnée Européen E4, partie française"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 44,
+    "pistesAgricolesOuForestieres": 34,
+    "routesEtRues": 22
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 9",
+     "km": 127.8
+    },
+    {
+     "itineraire": "GTV",
+     "km": 43.3
+    },
+    {
+     "itineraire": "Grand Échaillon – Plan de Baix",
+     "km": 12.4
+    },
+    {
+     "itineraire": "Tour des Monts du Matin",
+     "km": 7
+    },
+    {
+     "itineraire": "Au Fil de la Bourne",
+     "km": 4.8
+    }
+   ],
+   "croise": [
+    "GR 91",
+    "GR 93"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L'itinéraire « Prairie de Beauregard – Fontaines des buis » relie, sur 127,8 km, la Prairie de Beauregard aux Fontaines des buis et constitue un tronçon du Chemin de randonnée Européen E4, partie française. Il emprunte surtout des sentiers et chemins piétons (44 %) ainsi que des pistes agricoles ou forestières (34 %). Il partage notamment ses chemins avec le GR 9 sur 127,8 km, la GTV sur 43,3 km et l'itinéraire « Grand Échaillon – Plan de Baix » sur 12,4 km, et croise notamment le GR 91 et le GR 93.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014236,
+  "date": "2026-12-31T11:19:58.373Z",
+  "version": 1
+ },
+ "11173068": {
+  "cle": "11173068",
+  "faits": {
+   "ref": null,
+   "nom": "Yenne – Grenoble",
+   "km": 124.5,
+   "depart": "Yenne",
+   "arrivee": "Grenoble",
+   "tronconDe": [
+    "Chemin de randonnée Européen E4, partie française"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 24,
+    "pistesAgricolesOuForestieres": 25,
+    "sentiersEtCheminsPietons": 51
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 9",
+     "km": 124.5
+    },
+    {
+     "itineraire": "GRP TC",
+     "km": 45.9
+    },
+    {
+     "itineraire": "Chemin d'Assise, Cluny - Montcenis",
+     "km": 41.1
+    },
+    {
+     "itineraire": "Traversée de la Chartreuse",
+     "km": 36
+    },
+    {
+     "itineraire": "Via Gebennensis",
+     "km": 16
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Yenne – Grenoble », long de 124,5 km, relie Yenne à Grenoble et constitue un tronçon du Chemin de randonnée Européen E4, partie française. Il emprunte pour 51 % de sa longueur des sentiers et chemins piétons, et pour 25 % des pistes agricoles ou forestières. Il partage notamment ses chemins avec le GR 9 sur 124,5 km, le GRP TC sur 45,9 km et le Chemin d’Assise, Cluny - Montcenis sur 41,1 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.013012,
+  "date": "2026-12-31T11:20:36.615Z",
+  "version": 1
+ },
+ "11206372": {
+  "cle": "11206372",
+  "faits": {
+   "ref": "GR 63",
+   "nom": null,
+   "km": 149.8,
+   "depart": "Avignon",
+   "arrivee": "Col de la Cabane-Vieille",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 19,
+    "routesEtRues": 45,
+    "pistesAgricolesOuForestieres": 36
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 6",
+     "km": 9.1
+    },
+    {
+     "itineraire": "Prat-Peyrot – Petit Lubéron",
+     "km": 9.1
+    },
+    {
+     "itineraire": "GR 42",
+     "km": 8.3
+    },
+    {
+     "itineraire": "Chemin de Régordane, Russan - La Calmette",
+     "km": 7.9
+    },
+    {
+     "itineraire": "GR 67",
+     "km": 7.6
+    }
+   ],
+   "croise": [
+    "GR 61"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 63 relie Avignon au Col de la Cabane-Vieille sur 149,8 km, empruntant surtout des routes et rues (45 %) et des pistes agricoles ou forestières (36 %). Il partage notamment ses chemins avec le GR 6 et l’itinéraire Prat-Peyrot – Petit Lubéron sur 9,1 km chacun, ainsi qu’avec le GR 42 sur 8,3 km. Il croise notamment le GR 61.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.009964,
+  "date": "2026-12-31T11:19:33.466Z",
+  "version": 1
+ },
+ "11801635": {
+  "cle": "11801635",
+  "faits": {
+   "ref": null,
+   "nom": "Cahuzac - Toulouse",
+   "km": 112.9,
+   "depart": "Cahuzac-sur-Vère",
+   "arrivee": "Toulouse",
+   "tronconDe": [
+    "De Tours à Toulouse",
+    "Le Chemin de Conques à Toulouse"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 57,
+    "pistesAgricolesOuForestieres": 30,
+    "sentiersEtCheminsPietons": 13
+   },
+   "suitAussi": [],
+   "croise": [
+    "GR 861"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Cahuzac - Toulouse » relie Cahuzac-sur-Vère à Toulouse sur 112,9 km et constitue un tronçon des parcours « De Tours à Toulouse » et « Le Chemin de Conques à Toulouse ». Il emprunte pour 57 % de sa longueur des routes et des rues, et pour 30 % des pistes agricoles ou forestières. En chemin, il croise notamment le GR 861.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.00988,
+  "date": "2026-12-31T11:21:26.163Z",
+  "version": 1
+ },
  "11841099": {
   "cle": "11841099",
   "faits": {
@@ -1063,6 +1910,35 @@
   "modele": "claude-opus-5-5",
   "cout": 0.015888,
   "date": "2026-12-30T10:59:00.741Z",
+  "version": 1
+ },
+ "11859830": {
+  "cle": "11859830",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, Pointe du Raz - Concarneau",
+   "km": 174,
+   "depart": "Pointe du Raz",
+   "arrivee": "Concarneau",
+   "tronconDe": [
+    "Chemin des Douaniers"
+   ],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 5,
+    "sentiersEtCheminsPietons": 63,
+    "routesEtRues": 30,
+    "voiesCyclables": 1
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le Chemin des Douaniers, Pointe du Raz - Concarneau, relie la Pointe du Raz à Concarneau sur 174 km et constitue un tronçon du Chemin des Douaniers. Il emprunte surtout des sentiers et chemins piétons, pour 63 % de sa longueur, ainsi que des routes et rues, pour 30 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008872,
+  "date": "2026-12-31T11:18:23.605Z",
   "version": 1
  },
  "11866082": {
@@ -1264,6 +2140,143 @@
   "date": "2026-12-30T10:58:43.470Z",
   "version": 1
  },
+ "12121159": {
+  "cle": "12121159",
+  "faits": {
+   "ref": null,
+   "nom": "De la Manche aux Pyrénées 15, Puymoyen - Champcevinel",
+   "km": 114.3,
+   "depart": "Puymoyen",
+   "arrivee": "Périgueux",
+   "tronconDe": [
+    "De la Manche aux Pyrénées"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 47,
+    "pistesAgricolesOuForestieres": 40,
+    "sentiersEtCheminsPietons": 12
+   },
+   "suitAussi": [],
+   "croise": [
+    "GR 4"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « De la Manche aux Pyrénées 15, Puymoyen - Champcevinel », tronçon du parcours « De la Manche aux Pyrénées », relie Puymoyen à Périgueux sur 114,3 km. Il emprunte pour 47 % de sa longueur des routes et rues, et pour 40 % des pistes agricoles ou forestières. En chemin, il croise notamment le GR 4.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010332,
+  "date": "2026-12-31T11:21:17.953Z",
+  "version": 1
+ },
+ "12124787": {
+  "cle": "12124787",
+  "faits": {
+   "ref": null,
+   "nom": "De la Manche aux Pyrénées 17, Les Eyzies-de-Tayac - Cahors",
+   "km": 153.3,
+   "depart": "Les Eyzies-de-Tayac",
+   "arrivee": "Cahors",
+   "tronconDe": [
+    "De la Manche aux Pyrénées"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 46,
+    "pistesAgricolesOuForestieres": 42,
+    "sentiersEtCheminsPietons": 12
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Étape 17 • Chemin d'Amadour",
+     "km": 4.8
+    },
+    {
+     "itineraire": "Étape 16 • Chemin d'Amadour",
+     "km": 2.1
+    }
+   ],
+   "croise": [
+    "GR 6",
+    "GR 64"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Ce tronçon de l’itinéraire De la Manche aux Pyrénées, intitulé « De la Manche aux Pyrénées 17, Les Eyzies-de-Tayac - Cahors », relie Les Eyzies-de-Tayac à Cahors sur 153,3 km. Il emprunte surtout des routes et rues (46 %) et des pistes agricoles ou forestières (42 %). Il partage notamment ses chemins avec l’Étape 17 • Chemin d’Amadour sur 4,8 km et l’Étape 16 • Chemin d’Amadour sur 2,1 km, et croise notamment le GR 6 et le GR 64.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.016764,
+  "date": "2026-12-31T11:19:24.412Z",
+  "version": 1
+ },
+ "12432165": {
+  "cle": "12432165",
+  "faits": {
+   "ref": "GR 965",
+   "nom": null,
+   "km": 112.8,
+   "depart": "Chambéry",
+   "arrivee": "Genève",
+   "tronconDe": [
+    "Sur les pas des Huguenots en France"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 34,
+    "routesEtRues": 38,
+    "pistesAgricolesOuForestieres": 27,
+    "voiesCyclables": 1
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Clennaz – Yenne",
+     "km": 7.1
+    },
+    {
+     "itineraire": "Via Gebennensis",
+     "km": 7.1
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 965, tronçon de l’itinéraire « Sur les pas des Huguenots en France », relie Chambéry à Genève sur 112,8 km. Il emprunte surtout des routes et rues (38 %) ainsi que des sentiers et chemins piétons (34 %). Il partage notamment ses chemins avec le Clennaz – Yenne et la Via Gebennensis, sur 7,1 km pour chacun.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011116,
+  "date": "2026-12-31T11:21:35.990Z",
+  "version": 1
+ },
+ "12488053": {
+  "cle": "12488053",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, Keriec - Morlaix",
+   "km": 166.5,
+   "depart": "Keriec",
+   "arrivee": "Morlaix",
+   "tronconDe": [
+    "Chemin des Douaniers"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 31,
+    "sentiersEtCheminsPietons": 62,
+    "pistesAgricolesOuForestieres": 6,
+    "voiesCyclables": 1
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le « Chemin des Douaniers, Keriec - Morlaix » relie Keriec à Morlaix sur 166,5 km et constitue un tronçon du Chemin des Douaniers. Il emprunte surtout des sentiers et chemins piétons, pour 62 % de sa longueur, ainsi que des routes et rues, pour 31 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008888,
+  "date": "2026-12-31T11:18:35.955Z",
+  "version": 1
+ },
  "12492650": {
   "cle": "12492650",
   "faits": {
@@ -1299,6 +2312,46 @@
   "modele": "claude-opus-5-5",
   "cout": 0.010428,
   "date": "2026-12-30T11:00:49.438Z",
+  "version": 1
+ },
+ "12771761": {
+  "cle": "12771761",
+  "faits": {
+   "ref": null,
+   "nom": "de Versailles à Verneuil",
+   "km": 166.7,
+   "depart": "Versailles",
+   "arrivee": "Verneuil",
+   "tronconDe": [
+    "Chemin de Paris",
+    "Chemin de randonnée Européen E5, France",
+    "De Paris au Mont-Saint-Michel"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 14,
+    "pistesAgricolesOuForestieres": 55,
+    "routesEtRues": 30,
+    "voiesCyclables": 1
+   },
+   "suitAussi": [
+    {
+     "itineraire": "De Anet à Montreuil",
+     "km": 18.5
+    },
+    {
+     "itineraire": "Route des Anglais",
+     "km": 1.2
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « de Versailles à Verneuil » relie Versailles à Verneuil sur 166.7 km et fait partie du Chemin de Paris, du Chemin de randonnée Européen E5, France et de De Paris au Mont-Saint-Michel. Il emprunte surtout des pistes agricoles ou forestières (55 %) et des routes et rues (30 %). Il partage notamment ses chemins avec De Anet à Montreuil sur 18.5 km et avec la Route des Anglais sur 1.2 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01488,
+  "date": "2026-12-31T11:18:29.673Z",
   "version": 1
  },
  "12774885": {
@@ -1345,6 +2398,45 @@
   "date": "2026-12-30T10:59:55.348Z",
   "version": 1
  },
+ "12789977": {
+  "cle": "12789977",
+  "faits": {
+   "ref": null,
+   "nom": "Du Gâtinais au Morvan, Fontainebleau - Montbouy",
+   "km": 120.3,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Du Gâtinais au Morvan",
+    "European long distance path E3 - part France"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 23,
+    "pistesAgricolesOuForestieres": 41,
+    "routesEtRues": 26,
+    "voiesCyclables": 10
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Tour du Gâtinais-Puisaye",
+     "km": 1.9
+    },
+    {
+     "itineraire": "GR 132",
+     "km": 1.2
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Du Gâtinais au Morvan, Fontainebleau - Montbouy » s’étend sur 120,3 km et fait partie des parcours « Du Gâtinais au Morvan » et « European long distance path E3 - part France ». Il emprunte surtout des pistes agricoles ou forestières, pour 41 % de sa longueur, et des routes et rues, pour 26 %. Il partage notamment ses chemins avec le Tour du Gâtinais-Puisaye sur 1,9 km et avec le GR 132 sur 1,2 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01246,
+  "date": "2026-12-31T11:20:54.995Z",
+  "version": 1
+ },
  "12845151": {
   "cle": "12845151",
   "faits": {
@@ -1383,6 +2475,212 @@
   "modele": "claude-opus-5-5",
   "cout": 0.012992,
   "date": "2026-12-30T10:58:54.542Z",
+  "version": 1
+ },
+ "12856864": {
+  "cle": "12856864",
+  "faits": {
+   "ref": "3F",
+   "nom": "De Lafarre à Apinac",
+   "km": 129.7,
+   "depart": "Lafarre",
+   "arrivee": "Apinac",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 35,
+    "pistesAgricolesOuForestieres": 43,
+    "sentiersEtCheminsPietons": 19,
+    "voiesCyclables": 3
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 3",
+     "km": 3.7
+    },
+    {
+     "itineraire": "Signal-de-Mont – Le Puy",
+     "km": 3.7
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire 3F, « De Lafarre à Apinac », relie Lafarre à Apinac sur 129,7 km. Il emprunte surtout des pistes agricoles ou forestières (43 %) et des routes et rues (35 %). Il partage notamment ses chemins avec le GR 3 sur 3,7 km et avec l’itinéraire Signal-de-Mont – Le Puy sur 3,7 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010656,
+  "date": "2026-12-31T11:19:53.712Z",
+  "version": 1
+ },
+ "12927078": {
+  "cle": "12927078",
+  "faits": {
+   "ref": null,
+   "nom": "Carhaix – Le Faou",
+   "km": 112.8,
+   "depart": "Carhaix",
+   "arrivee": "Le Faou",
+   "tronconDe": [
+    "Chemin de randonnée Européen E5, France"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 34,
+    "sentiersEtCheminsPietons": 27,
+    "pistesAgricolesOuForestieres": 39
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 37",
+     "km": 112.8
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Carhaix – Le Faou » relie Carhaix au Faou sur 112,8 km et constitue un tronçon du Chemin de randonnée Européen E5, France. Il emprunte surtout des pistes agricoles ou forestières (39 %) et des routes et rues (34 %). Il partage ses chemins avec d’autres itinéraires, notamment le GR 37 sur 112,8 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.013808,
+  "date": "2026-12-31T11:21:31.078Z",
+  "version": 1
+ },
+ "12979541": {
+  "cle": "12979541",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, Brehec - Keriec",
+   "km": 120.6,
+   "depart": "Brehec",
+   "arrivee": "Keriec",
+   "tronconDe": [
+    "Chemin des Douaniers"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 50,
+    "routesEtRues": 38,
+    "pistesAgricolesOuForestieres": 12
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Chemin des Douaniers, Brehec - Keriec » relie Brehec à Keriec sur 120.6 km et forme un tronçon du Chemin des Douaniers. Il emprunte pour 50 % de sa longueur des sentiers et chemins piétons, et pour 38 % des routes et rues.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008704,
+  "date": "2026-12-31T11:20:49.808Z",
+  "version": 1
+ },
+ "12981337": {
+  "cle": "12981337",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, Concarneau - Le Magouëro",
+   "km": 182.9,
+   "depart": "Concarneau",
+   "arrivee": "Le Magouëro",
+   "tronconDe": [
+    "Chemin des Douaniers"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 22,
+    "sentiersEtCheminsPietons": 70,
+    "pistesAgricolesOuForestieres": 6,
+    "voiesCyclables": 2
+   },
+   "suitAussi": [],
+   "croise": [
+    "GR 34I"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le Chemin des Douaniers, Concarneau - Le Magouëro relie Concarneau au Magouëro sur 182,9 km et constitue un tronçon du Chemin des Douaniers. Il emprunte surtout des sentiers et chemins piétons, pour 70 % de sa longueur, et des routes et rues pour 22 %. En chemin, il croise notamment le GR 34I.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008784,
+  "date": "2026-12-31T11:18:16.701Z",
+  "version": 1
+ },
+ "12981381": {
+  "cle": "12981381",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, La Rance - Erquy",
+   "km": 113.6,
+   "depart": "La Rance",
+   "arrivee": "Erquy",
+   "tronconDe": [
+    "Chemin des Douaniers"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 76,
+    "routesEtRues": 18,
+    "pistesAgricolesOuForestieres": 6
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le « Chemin des Douaniers, La Rance - Erquy » relie La Rance à Erquy sur 113.6 km et constitue un tronçon du Chemin des Douaniers. Il emprunte pour 76 % de sa longueur des sentiers et chemins piétons, et pour 18 % des routes et rues.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008024,
+  "date": "2026-12-31T11:21:20.864Z",
+  "version": 1
+ },
+ "13054417": {
+  "cle": "13054417",
+  "faits": {
+   "ref": "GR 3C",
+   "nom": "De Gien à Chambord",
+   "km": 150.9,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 9,
+    "routesEtRues": 25,
+    "voiesCyclables": 2,
+    "pistesAgricolesOuForestieres": 63
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Boucle 5",
+     "km": 40
+    },
+    {
+     "itineraire": "Boucle 3",
+     "km": 20
+    },
+    {
+     "itineraire": "Boucle 1",
+     "km": 14.7
+    },
+    {
+     "itineraire": "Boucle 4",
+     "km": 11
+    },
+    {
+     "itineraire": "St-Denis-de-l'hôtel – Bonny-sur-Loire",
+     "km": 7.5
+    }
+   ],
+   "croise": [
+    "GR 3"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 3C, « De Gien à Chambord », s’étend sur 150,9 km et emprunte surtout des pistes agricoles ou forestières (63 %), ainsi que des routes et rues (25 %). Il partage notamment ses chemins avec la Boucle 5 sur 40 km, la Boucle 3 sur 20 km et la Boucle 1 sur 14,7 km, et croise notamment le GR 3.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.015032,
+  "date": "2026-12-31T11:19:30.094Z",
   "version": 1
  },
  "13588124": {
@@ -1424,6 +2722,41 @@
   "modele": "claude-opus-5-5",
   "cout": 0.00986,
   "date": "2026-12-30T11:00:06.795Z",
+  "version": 1
+ },
+ "13916397": {
+  "cle": "13916397",
+  "faits": {
+   "ref": "GR 94",
+   "nom": "De Vaunières au Col des Praux",
+   "km": 120.9,
+   "depart": "Vaunières",
+   "arrivee": "Le Col des Praux",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 43,
+    "routesEtRues": 16,
+    "sentiersEtCheminsPietons": 41
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Tour des Baronnies provençales",
+     "km": 19.6
+    }
+   ],
+   "croise": [
+    "GR 91",
+    "GR 93",
+    "GR 95"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 94 « De Vaunières au Col des Praux » relie Vaunières au Col des Praux sur 120.9 km, empruntant surtout des pistes agricoles ou forestières (43 %) et des sentiers et chemins piétons (41 %). Il partage notamment ses chemins avec le Tour des Baronnies provençales sur 19.6 km et croise notamment le GR 91, le GR 93 et le GR 95.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.009556,
+  "date": "2026-12-31T11:20:46.768Z",
   "version": 1
  },
  "14316345": {
@@ -1473,6 +2806,54 @@
   "modele": "claude-opus-5-5",
   "cout": 0.010564,
   "date": "2026-12-30T11:01:13.218Z",
+  "version": 1
+ },
+ "14694661": {
+  "cle": "14694661",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin de Chartres",
+   "km": 122.5,
+   "depart": "Chartres",
+   "arrivee": "Mont-Saint-Michel",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 49,
+    "sentiersEtCheminsPietons": 13,
+    "voiesCyclables": 2,
+    "pistesAgricolesOuForestieres": 36
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 655 Ouest",
+     "km": 43.6
+    },
+    {
+     "itineraire": "Illiers-Combray – Blainville",
+     "km": 28.9
+    },
+    {
+     "itineraire": "De Maintenon à Fontenay",
+     "km": 18.2
+    },
+    {
+     "itineraire": "Massy – Vouvray",
+     "km": 5.9
+    },
+    {
+     "itineraire": "Chartres – Châteaudun",
+     "km": 4
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le Chemin de Chartres relie Chartres au Mont-Saint-Michel sur 122,5 km, en empruntant surtout des routes et des rues (49 %) et des pistes agricoles ou forestières (36 %). Il partage notamment ses chemins avec le GR 655 Ouest sur 43,6 km, avec l'itinéraire Illiers-Combray – Blainville sur 28,9 km et avec De Maintenon à Fontenay sur 18,2 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.015816,
+  "date": "2026-12-31T11:20:42.734Z",
   "version": 1
  },
  "14953097": {
@@ -1526,6 +2907,43 @@
   "date": "2026-12-30T11:00:45.782Z",
   "version": 1
  },
+ "15925422": {
+  "cle": "15925422",
+  "faits": {
+   "ref": null,
+   "nom": "Châlus – Bergerac",
+   "km": 140.1,
+   "depart": "Châlus",
+   "arrivee": "Bergerac",
+   "tronconDe": [
+    "Voie de Vézelay"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 10,
+    "routesEtRues": 55,
+    "pistesAgricolesOuForestieres": 35
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Limoges – Périgueux",
+     "km": 64.5
+    },
+    {
+     "itineraire": "De la Manche aux Pyrénées 16, Champcevinel - Les Eyzies-de-Taillac",
+     "km": 5.3
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Châlus – Bergerac », tronçon de la Voie de Vézelay, relie Châlus à Bergerac sur 140,1 km. Il emprunte surtout des routes et des rues, pour 55 % de sa longueur, et des pistes agricoles ou forestières, pour 35 %. Il partage notamment ses chemins avec « Limoges – Périgueux » sur 64,5 km et avec « De la Manche aux Pyrénées 16, Champcevinel - Les Eyzies-de-Taillac » sur 5,3 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011184,
+  "date": "2026-12-31T11:19:42.442Z",
+  "version": 1
+ },
  "16226932": {
   "cle": "16226932",
   "faits": {
@@ -1559,6 +2977,43 @@
   "cout": 0.01596,
   "date": "2026-12-30T11:00:56.017Z",
   "version": 1
+ },
+ "16234316": {
+  "cle": "16234316",
+  "faits": {
+   "ref": null,
+   "nom": "Arc-et-Senans - Perrigny",
+   "km": 118.5,
+   "depart": "Arc-et-Senans",
+   "arrivee": "Perrigny",
+   "tronconDe": [
+    "Du Ballon d'Alsace à Culoz",
+    "L'Echappée Jurassienne"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 25,
+    "sentiersEtCheminsPietons": 25,
+    "pistesAgricolesOuForestieres": 50,
+    "voiesCyclables": 1
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Via Cluny variante Dole Etape 2",
+     "km": 21.5
+    }
+   ],
+   "croise": [
+    "GR 59A"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "modele": "claude-opus-5-5",
+  "cout": 0.015544,
+  "date": "2026-12-31T11:21:01.167Z",
+  "version": 1,
+  "refuse": true
  },
  "16348575": {
   "cle": "16348575",
@@ -1647,6 +3102,110 @@
   "modele": "claude-opus-5-5",
   "cout": 0.0144,
   "date": "2026-12-30T10:58:49.901Z",
+  "version": 1
+ },
+ "20623404": {
+  "cle": "20623404",
+  "faits": {
+   "ref": null,
+   "nom": "Briançon – Saint-Étienne-de-Tinée",
+   "km": 117.1,
+   "depart": "Briançon",
+   "arrivee": "Saint-Étienne-de-Tinée",
+   "tronconDe": [
+    "European long distance path E2 - part France",
+    "GR 5 France"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 19,
+    "sentiersEtCheminsPietons": 62,
+    "pistesAgricolesOuForestieres": 19
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Grande Traversée des Alpes",
+     "km": 117.1
+    },
+    {
+     "itineraire": "GR 56",
+     "km": 37
+    },
+    {
+     "itineraire": "VA-D53",
+     "km": 20.5
+    },
+    {
+     "itineraire": "GRP TFS",
+     "km": 14.6
+    },
+    {
+     "itineraire": "Tour du Sautron",
+     "km": 13.5
+    }
+   ],
+   "croise": [
+    "GR 6"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Cet itinéraire de 117,1 km relie Briançon à Saint-Étienne-de-Tinée et constitue un tronçon de l’« European long distance path E2 - part France » et du « GR 5 France ». Il emprunte surtout des sentiers et chemins piétons, qui représentent 62 % de sa longueur. Il partage notamment ses chemins avec la Grande Traversée des Alpes sur 117,1 km, le GR 56 sur 37 km et le VA-D53 sur 20,5 km, et croise notamment le GR 6.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.013384,
+  "date": "2026-12-31T11:21:06.404Z",
+  "version": 1
+ },
+ "20623405": {
+  "cle": "20623405",
+  "faits": {
+   "ref": null,
+   "nom": "Tignes – Briançon",
+   "km": 163.4,
+   "depart": "Tignes",
+   "arrivee": "Briançon",
+   "tronconDe": [
+    "European long distance path E2 - part France",
+    "GR 5 France"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 59,
+    "pistesAgricolesOuForestieres": 34,
+    "routesEtRues": 7
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Grande Traversée des Alpes — tronçons sans nom",
+     "km": 163.4
+    },
+    {
+     "itineraire": "VA-R125",
+     "km": 19.3
+    },
+    {
+     "itineraire": "Refuge de Vallonbrun – Refuge porte de Plan du Lac",
+     "km": 16.4
+    },
+    {
+     "itineraire": "Refuge de l’Arpont – Refuges de Plan d’Amont",
+     "km": 16.1
+    },
+    {
+     "itineraire": "GRV",
+     "km": 14.2
+    }
+   ],
+   "croise": [
+    "GR 5 Variante Modane Gare"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Tignes – Briançon » relie Tignes à Briançon sur 163,4 km et constitue un tronçon de l’« European long distance path E2 - part France » et du « GR 5 France ». Il emprunte surtout des sentiers et chemins piétons (59 %), puis des pistes agricoles ou forestières (34 %). Il suit notamment la « Grande Traversée des Alpes — tronçons sans nom » sur 163,4 km, le « VA-R125 » sur 19,3 km et « Refuge de Vallonbrun – Refuge porte de Plan du Lac » sur 16,4 km, et croise notamment le « GR 5 Variante Modane Gare ».",
+  "modele": "claude-opus-5-5",
+  "cout": 0.017188,
+  "date": "2026-12-31T11:19:02.584Z",
   "version": 1
  }
 }

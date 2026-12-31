@@ -224,15 +224,15 @@
     "GR 429",
     "GR 965"
    ],
-   "reseauDuDepartementMontre": false
+   "reseauDuDepartementMontre": true
   },
   "sources": [
    "© les contributeurs d’OpenStreetMap (ODbL)"
   ],
-  "texte": "OpenStreetMap décrit 94 itinéraires balisés du côté de la Drôme, sans que ce relevé prétende tous les recenser. On y trouve 5 itinéraires internationaux, 15 tracés de GR, 15 tracés de GR de Pays et 54 PR. Parmi les GR qui passent autour de la Drôme figurent notamment le GR 4, le GR 9, le GR 91, le GR 93 et le GR 94.",
+  "texte": "Du côté de la Drôme, OpenStreetMap décrit 94 itinéraires balisés, sans que ce décompte prétende recenser tous ceux qui existent : on y trouve 5 tracés internationaux, 15 tracés de GR, 15 tracés de GR de Pays et 54 tracés de PR. Parmi les GR dont le numéro est connu figurent notamment le GR 4, le GR 9, le GR 91, le GR 93 et le GR 94. Sentiers montre aussi le réseau publié par le Département, à part de ce décompte.",
   "modele": "claude-opus-5-5",
-  "cout": 0.01046,
-  "date": "2026-12-29T17:52:10.792Z",
+  "cout": 0.01702,
+  "date": "2026-12-31T11:18:10.852Z",
   "version": 1
  },
  "isere": {
