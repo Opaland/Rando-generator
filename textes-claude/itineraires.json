@@ -126,6 +126,132 @@
   "date": "2026-12-31T11:19:48.022Z",
   "version": 1
  },
+ "947696": {
+  "cle": "947696",
+  "faits": {
+   "ref": "HW 7b",
+   "nom": "Odenwald-Vogesen-Weg Teil 2",
+   "km": 104.3,
+   "depart": "Heidelberg",
+   "arrivee": "Lauterbourg",
+   "tronconDe": [
+    "Odenwald-Vogesen-Weg"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 24,
+    "sentiersEtCheminsPietons": 17,
+    "pistesAgricolesOuForestieres": 55,
+    "voiesCyclables": 3
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire HW 7b, « Odenwald-Vogesen-Weg Teil 2 », relie Heidelberg à Lauterbourg sur 104,3 km et constitue un tronçon de l’Odenwald-Vogesen-Weg. Il emprunte surtout des pistes agricoles ou forestières, pour 55 % de sa longueur, et des routes et rues, pour 24 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.0081,
+  "date": "2027-01-01T11:29:15.152Z",
+  "version": 1
+ },
+ "1107413": {
+  "cle": "1107413",
+  "faits": {
+   "ref": null,
+   "nom": "Auch – Maubourguet",
+   "km": 74.9,
+   "depart": "Auch",
+   "arrivee": "Maubourguet",
+   "tronconDe": [
+    "La voie d'Arles",
+    "Voie d'Arles"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 10,
+    "routesEtRues": 57,
+    "pistesAgricolesOuForestieres": 33
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Auch – Maubourguet » relie Auch à Maubourguet sur 74,9 km et forme un tronçon de « La voie d'Arles », également nommée « Voie d'Arles ». Il emprunte surtout des routes et des rues, pour 57 % de sa longueur, ainsi que des pistes agricoles ou forestières, pour 33 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.009288,
+  "date": "2027-01-01T11:31:29.644Z",
+  "version": 1
+ },
+ "1623140": {
+  "cle": "1623140",
+  "faits": {
+   "ref": "GR 49",
+   "nom": "De Saint-Raphaël à Rougon",
+   "km": 104.6,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 24,
+    "pistesAgricolesOuForestieres": 41,
+    "sentiersEtCheminsPietons": 35
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 510",
+     "km": 2.7
+    },
+    {
+     "itineraire": "GR 4",
+     "km": 1.3
+    },
+    {
+     "itineraire": "Monjustin – Cipières",
+     "km": 1.3
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 49, intitulé « De Saint-Raphaël à Rougon », s’étend sur 104,6 km. Il emprunte surtout des pistes agricoles ou forestières, pour 41 % de sa longueur, et des sentiers et chemins piétons, pour 35 %. Il partage notamment ses chemins avec le GR 510 sur 2,7 km, ainsi qu’avec le GR 4 et l’itinéraire Monjustin – Cipières sur 1,3 km chacun.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011704,
+  "date": "2027-01-01T11:29:11.347Z",
+  "version": 1
+ },
+ "1693889": {
+  "cle": "1693889",
+  "faits": {
+   "ref": null,
+   "nom": "Pibrac – Auch",
+   "km": 81.9,
+   "depart": "Pibrac",
+   "arrivee": "Auch",
+   "tronconDe": [
+    "La voie d'Arles",
+    "Voie d'Arles"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 22,
+    "routesEtRues": 41,
+    "pistesAgricolesOuForestieres": 37
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire Pibrac – Auch relie Pibrac à Auch sur 81.9 km et constitue un tronçon de La voie d'Arles, également désignée Voie d'Arles. Son parcours emprunte surtout des routes et des rues (41 %) ainsi que des pistes agricoles ou forestières (37 %).",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01366,
+  "date": "2027-01-01T11:31:11.382Z",
+  "version": 1
+ },
  "1738444": {
   "cle": "1738444",
   "faits": {
@@ -288,6 +414,41 @@
   "date": "2026-12-31T11:20:13.301Z",
   "version": 1
  },
+ "1901460": {
+  "cle": "1901460",
+  "faits": {
+   "ref": "SduS",
+   "nom": "Sentier du Sud 2 (Rodange - Hellange)",
+   "km": 71.3,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 25,
+    "pistesAgricolesOuForestieres": 56,
+    "sentiersEtCheminsPietons": 19
+   },
+   "suitAussi": [
+    {
+     "itineraire": "SMN",
+     "km": 8.1
+    },
+    {
+     "itineraire": "GR 570",
+     "km": 5.7
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le Sentier du Sud 2 (Rodange - Hellange), balisé SduS, s’étend sur 71,3 km. Il emprunte surtout des pistes agricoles ou forestières, pour 56 % de sa longueur, et pour 25 % des routes et des rues. Il partage notamment ses chemins avec le SMN sur 8,1 km et avec le GR 570 sur 5,7 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011384,
+  "date": "2027-01-01T11:32:09.006Z",
+  "version": 1
+ },
  "1904106": {
   "cle": "1904106",
   "faits": {
@@ -381,6 +542,42 @@
   "modele": "claude-opus-5-5",
   "cout": 0.0127,
   "date": "2026-12-30T11:00:03.244Z",
+  "version": 1
+ },
+ "2171970": {
+  "cle": "2171970",
+  "faits": {
+   "ref": null,
+   "nom": "Arènes d'Arles – Montpellier",
+   "km": 94.1,
+   "depart": "Arènes d'Arles",
+   "arrivee": "Montpellier",
+   "tronconDe": [
+    "European long distance path E12 - part France",
+    "La voie d'Arles",
+    "Voie d'Arles"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 63,
+    "sentiersEtCheminsPietons": 7,
+    "voiesCyclables": 5,
+    "pistesAgricolesOuForestieres": 26
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 42",
+     "km": 4.4
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Arènes d’Arles – Montpellier » relie sur 94,1 km les Arènes d’Arles à Montpellier et fait partie des parcours European long distance path E12 - part France, La voie d’Arles et Voie d’Arles. Il emprunte surtout des routes et rues (63 %) ainsi que des pistes agricoles ou forestières (26 %). Il partage notamment ses chemins avec le GR 42 sur 4,4 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010792,
+  "date": "2027-01-01T11:29:54.599Z",
   "version": 1
  },
  "2366584": {
@@ -604,6 +801,57 @@
   "date": "2026-12-30T10:58:11.541Z",
   "version": 1
  },
+ "2785104": {
+  "cle": "2785104",
+  "faits": {
+   "ref": "GR 60",
+   "nom": "Chemin du signal de Mailhebiau à Saint-Mathieu-de-Tréviers - Tracé principal",
+   "km": 110.6,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 25,
+    "pistesAgricolesOuForestieres": 40,
+    "sentiersEtCheminsPietons": 35
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 7",
+     "km": 7.7
+    },
+    {
+     "itineraire": "GR 66",
+     "km": 5.1
+    },
+    {
+     "itineraire": "CSG09",
+     "km": 2.2
+    },
+    {
+     "itineraire": "GR 71",
+     "km": 2
+    },
+    {
+     "itineraire": "CSG 09A : Déviation",
+     "km": 1.3
+    }
+   ],
+   "croise": [
+    "GR 6",
+    "GR 60A",
+    "GR 62C"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 60, « Chemin du signal de Mailhebiau à Saint-Mathieu-de-Tréviers - Tracé principal », s’étend sur 110,6 km, principalement sur des pistes agricoles ou forestières (40 %) et des sentiers et chemins piétons (35 %). Il partage notamment ses chemins avec le GR 7 sur 7,7 km, le GR 66 sur 5,1 km et le CSG09 sur 2,2 km, et croise notamment le GR 6, le GR 60A et le GR 62C.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012592,
+  "date": "2027-01-01T11:28:52.512Z",
+  "version": 1
+ },
  "2785107": {
   "cle": "2785107",
   "faits": {
@@ -654,6 +902,53 @@
   "date": "2026-12-30T10:59:59.254Z",
   "version": 1
  },
+ "2785117": {
+  "cle": "2785117",
+  "faits": {
+   "ref": "GR 66",
+   "nom": "Tour du Mont Aigoual",
+   "km": 83,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 26,
+    "pistesAgricolesOuForestieres": 59,
+    "routesEtRues": 15
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 6",
+     "km": 16.8
+    },
+    {
+     "itineraire": "GR 7",
+     "km": 15.4
+    },
+    {
+     "itineraire": "CSG08",
+     "km": 10.9
+    },
+    {
+     "itineraire": "Prat-Peyrot – Petit Lubéron",
+     "km": 9.6
+    },
+    {
+     "itineraire": "GR 71",
+     "km": 9.4
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 66, « Tour du Mont Aigoual », s’étend sur 83 km. Il emprunte surtout des pistes agricoles ou forestières (59 %) et, pour 26 %, des sentiers et chemins piétons. Il partage notamment ses chemins avec le GR 6 sur 16,8 km, le GR 7 sur 15,4 km et le CSG08 sur 10,9 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014048,
+  "date": "2027-01-01T11:31:01.011Z",
+  "version": 1
+ },
  "2909096": {
   "cle": "2909096",
   "faits": {
@@ -688,6 +983,40 @@
   "modele": "claude-opus-5-5",
   "cout": 0.010572,
   "date": "2026-12-30T11:01:09.454Z",
+  "version": 1
+ },
+ "2949457": {
+  "cle": "2949457",
+  "faits": {
+   "ref": "GR 3B",
+   "nom": "Forêt d'Orléans",
+   "km": 110.4,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 17,
+    "routesEtRues": 12,
+    "pistesAgricolesOuForestieres": 70
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Massy – Vouvray",
+     "km": 2
+    }
+   ],
+   "croise": [
+    "GR 3",
+    "GR 655 Est"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 3B « Forêt d'Orléans » s'étend sur environ 110 km, principalement sur des pistes agricoles ou forestières (70 %), et pour 17 % sur des sentiers et chemins piétons. Il emprunte notamment les mêmes chemins que l'itinéraire Massy – Vouvray sur 2 km, et croise notamment le GR 3 et le GR 655 Est.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011196,
+  "date": "2027-01-01T11:28:56.200Z",
   "version": 1
  },
  "2952375": {
@@ -822,6 +1151,47 @@
   "modele": "claude-opus-5-5",
   "cout": 0.010808,
   "date": "2026-12-31T11:19:38.393Z",
+  "version": 1
+ },
+ "4559960": {
+  "cle": "4559960",
+  "faits": {
+   "ref": "GR 59",
+   "nom": "Saulnot - Besançon",
+   "km": 92.1,
+   "depart": "Saulnot",
+   "arrivee": "Besançon",
+   "tronconDe": [
+    "Du Ballon d'Alsace à Culoz"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 27,
+    "pistesAgricolesOuForestieres": 41,
+    "sentiersEtCheminsPietons": 32
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Tour des 7 Rivières",
+     "km": 5.8
+    },
+    {
+     "itineraire": "Chemin des Hongrois",
+     "km": 2
+    },
+    {
+     "itineraire": "Sentier des Ducs",
+     "km": 2
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 59 « Saulnot - Besançon » relie Saulnot à Besançon sur 92,1 km et forme un tronçon de l’itinéraire « Du Ballon d'Alsace à Culoz ». Il emprunte surtout des pistes agricoles ou forestières (41 %) et des sentiers et chemins piétons (32 %). Il partage notamment ses chemins avec le Tour des 7 Rivières sur 5,8 km, ainsi qu’avec le Chemin des Hongrois et le Sentier des Ducs sur 2 km chacun.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.015708,
+  "date": "2027-01-01T11:30:17.481Z",
   "version": 1
  },
  "5183682": {
@@ -1093,6 +1463,67 @@
   "date": "2026-12-31T11:18:56.027Z",
   "version": 1
  },
+ "7411267": {
+  "cle": "7411267",
+  "faits": {
+   "ref": "GR 10",
+   "nom": "La traversée des Pyrénées - sec.5",
+   "km": 104.9,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "La traversée des Pyrénées"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 67,
+    "routesEtRues": 16,
+    "pistesAgricolesOuForestieres": 17
+   },
+   "suitAussi": [
+    {
+     "itineraire": "De Saint-Pé-d'Ardet à Bagnères-de-Luchon",
+     "km": 7.7
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 10, « La traversée des Pyrénées - sec.5 », est un tronçon de 104.9 km de l’itinéraire « La traversée des Pyrénées ». Il emprunte surtout des sentiers et chemins piétons, pour 67 % de sa longueur, ainsi que des pistes agricoles ou forestières pour 17 %. Il partage notamment ses chemins avec « De Saint-Pé-d'Ardet à Bagnères-de-Luchon » sur 7.7 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01042,
+  "date": "2027-01-01T11:29:06.766Z",
+  "version": 1
+ },
+ "7411268": {
+  "cle": "7411268",
+  "faits": {
+   "ref": "GR 10",
+   "nom": "La traversée des Pyrénées - sec.4",
+   "km": 106.2,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "La traversée des Pyrénées"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 78,
+    "routesEtRues": 15,
+    "pistesAgricolesOuForestieres": 8
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 10, « La traversée des Pyrénées - sec.4 », est un tronçon de 106,2 km de l’itinéraire « La traversée des Pyrénées ». Il emprunte surtout des sentiers et chemins piétons, pour 78 % de sa longueur, ainsi que des routes et rues sur 15 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008796,
+  "date": "2027-01-01T11:29:02.801Z",
+  "version": 1
+ },
  "7457566": {
   "cle": "7457566",
   "faits": {
@@ -1334,6 +1765,85 @@
   "date": "2026-12-30T10:58:23.073Z",
   "version": 1
  },
+ "9173493": {
+  "cle": "9173493",
+  "faits": {
+   "ref": null,
+   "nom": "De Villeneuve à La Romieu",
+   "km": 94.2,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Voie de Rocamadour"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 44,
+    "sentiersEtCheminsPietons": 21,
+    "pistesAgricolesOuForestieres": 35,
+    "voiesCyclables": 1
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Tour du Cœur de Gascogne",
+     "km": 2.6
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L'itinéraire « De Villeneuve à La Romieu », long de 94,2 km, est un tronçon de la Voie de Rocamadour. Il emprunte surtout des routes et rues, pour 44 % de sa longueur, ainsi que des pistes agricoles ou forestières, pour 35 %. Il partage notamment ses chemins avec le Tour du Cœur de Gascogne sur 2,6 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010148,
+  "date": "2027-01-01T11:29:47.851Z",
+  "version": 1
+ },
+ "9409140": {
+  "cle": "9409140",
+  "faits": {
+   "ref": "GR 59",
+   "nom": "Ballon d'Alsace - Saulnot",
+   "km": 70.1,
+   "depart": "Ballon d'Alsace",
+   "arrivee": "Saulnot",
+   "tronconDe": [
+    "Du Ballon d'Alsace à Culoz"
+   ],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 55,
+    "routesEtRues": 22,
+    "sentiersEtCheminsPietons": 23
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Sentier des Ducs",
+     "km": 25.4
+    },
+    {
+     "itineraire": "GR 501",
+     "km": 6.2
+    },
+    {
+     "itineraire": "GR 7",
+     "km": 6.2
+    },
+    {
+     "itineraire": "GR 533",
+     "km": 2.8
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 59 « Ballon d'Alsace - Saulnot » relie Ballon d'Alsace à Saulnot sur 70,1 km et constitue un tronçon du parcours « Du Ballon d'Alsace à Culoz ». Il emprunte pour 55 % de sa longueur des pistes agricoles ou forestières, et pour 23 % des sentiers et chemins piétons. Il partage notamment ses chemins avec le Sentier des Ducs sur 25,4 km, ainsi qu'avec le GR 501 et le GR 7 sur 6,2 km chacun.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012736,
+  "date": "2027-01-01T11:32:13.689Z",
+  "version": 1
+ },
  "9870817": {
   "cle": "9870817",
   "faits": {
@@ -1529,6 +2039,51 @@
   "date": "2026-12-30T11:00:34.086Z",
   "version": 1
  },
+ "10688545": {
+  "cle": "10688545",
+  "faits": {
+   "ref": null,
+   "nom": "Bergerac – Clairac",
+   "km": 103.7,
+   "depart": "Bergerac",
+   "arrivee": "Clairac",
+   "tronconDe": [
+    "Voie de Vézelay"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 53,
+    "pistesAgricolesOuForestieres": 35,
+    "sentiersEtCheminsPietons": 11
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Jonction Eymet - Bergerac • Chemin d'Amadour",
+     "km": 8.7
+    },
+    {
+     "itineraire": "Jonction Bergerac - Issigeac • Chemin d'Amadour",
+     "km": 6.3
+    },
+    {
+     "itineraire": "GR 6",
+     "km": 3.2
+    },
+    {
+     "itineraire": "Étape 13 • Chemin d'Amadour",
+     "km": 1.7
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire Bergerac – Clairac relie Bergerac à Clairac sur 103,7 km et constitue un tronçon de la Voie de Vézelay. Il emprunte surtout des routes et des rues (53 %) ainsi que des pistes agricoles ou forestières (35 %). Il partage notamment ses chemins avec la Jonction Eymet - Bergerac • Chemin d'Amadour sur 8,7 km, la Jonction Bergerac - Issigeac • Chemin d'Amadour sur 6,3 km et le GR 6 sur 3,2 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011384,
+  "date": "2027-01-01T11:29:20.497Z",
+  "version": 1
+ },
  "10699408": {
   "cle": "10699408",
   "faits": {
@@ -1607,6 +2162,37 @@
   "modele": "claude-opus-5-5",
   "cout": 0.011888,
   "date": "2026-12-31T11:20:30.293Z",
+  "version": 1
+ },
+ "10969697": {
+  "cle": "10969697",
+  "faits": {
+   "ref": null,
+   "nom": "De Néal au barrage de la Rance, tracé principal",
+   "km": 66.9,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Chemin de randonnée Européen E5, France",
+    "De Néal au barrage de la Rance"
+   ],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 21,
+    "sentiersEtCheminsPietons": 59,
+    "routesEtRues": 19
+   },
+   "suitAussi": [],
+   "croise": [
+    "GR 37"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « De Néal au barrage de la Rance, tracé principal » s’étend sur 66,9 km et fait partie du Chemin de randonnée Européen E5, France, ainsi que du parcours « De Néal au barrage de la Rance ». Il emprunte surtout des sentiers et chemins piétons, pour 59 % de sa longueur, et des pistes agricoles ou forestières pour 21 %. Il croise notamment le GR 37.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011188,
+  "date": "2027-01-01T11:32:22.405Z",
   "version": 1
  },
  "11097196": {
@@ -1785,6 +2371,54 @@
   "date": "2026-12-31T11:20:36.615Z",
   "version": 1
  },
+ "11173069": {
+  "cle": "11173069",
+  "faits": {
+   "ref": null,
+   "nom": "Combe du P'tit Louis – Culoz",
+   "km": 66.7,
+   "depart": "Combe du P'tit Louis",
+   "arrivee": "Culoz",
+   "tronconDe": [
+    "Chemin de randonnée Européen E4, partie française"
+   ],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 53,
+    "sentiersEtCheminsPietons": 34,
+    "routesEtRues": 13
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 509",
+     "km": 66.7
+    },
+    {
+     "itineraire": "GR 9",
+     "km": 66.7
+    },
+    {
+     "itineraire": "GTV",
+     "km": 24.9
+    },
+    {
+     "itineraire": "Balcon du Valromey",
+     "km": 16.6
+    }
+   ],
+   "croise": [
+    "GR 5 France — tronçons sans nom",
+    "GR 59"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Cet itinéraire de 66,7 km relie la Combe du P'tit Louis à Culoz et constitue un tronçon du Chemin de randonnée Européen E4, partie française. Il emprunte pour 53 % de sa longueur des pistes agricoles ou forestières et pour 34 % des sentiers et chemins piétons. Il partage notamment ses chemins avec le GR 509 et le GR 9 sur 66,7 km ainsi qu'avec l'itinéraire GTV sur 24,9 km, et croise notamment le GR 5 France — tronçons sans nom et le GR 59.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.019004,
+  "date": "2027-01-01T11:32:30.023Z",
+  "version": 1
+ },
  "11206372": {
   "cle": "11206372",
   "faits": {
@@ -1832,6 +2466,57 @@
   "modele": "claude-opus-5-5",
   "cout": 0.009964,
   "date": "2026-12-31T11:19:33.466Z",
+  "version": 1
+ },
+ "11506002": {
+  "cle": "11506002",
+  "faits": {
+   "ref": null,
+   "nom": "Obersteinbach – Saverne",
+   "km": 74.2,
+   "depart": "Obersteinbach",
+   "arrivee": "Saverne",
+   "tronconDe": [
+    "De Wissembourg au col de l'Engin",
+    "Long-distance trail Donnersberg-Donon",
+    "Traversée du Massif des Vosges"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 16,
+    "pistesAgricolesOuForestieres": 39,
+    "sentiersEtCheminsPietons": 45
+   },
+   "suitAussi": [
+    {
+     "itineraire": "CCFA",
+     "km": 42.5
+    },
+    {
+     "itineraire": "Tres Tabernae trail",
+     "km": 11.3
+    },
+    {
+     "itineraire": "GR 532",
+     "km": 3.8
+    },
+    {
+     "itineraire": "GR 531",
+     "km": 2.4
+    },
+    {
+     "itineraire": "LM",
+     "km": 1.9
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Obersteinbach – Saverne » relie Obersteinbach à Saverne sur 74,2 km et fait partie des parcours « De Wissembourg au col de l'Engin », « Long-distance trail Donnersberg-Donon » et « Traversée du Massif des Vosges ». Il emprunte surtout des sentiers et chemins piétons (45 %) et des pistes agricoles ou forestières (39 %). Il partage notamment ses chemins avec le CCFA sur 42,5 km, le Tres Tabernae trail sur 11,3 km et le GR 532 sur 3,8 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012364,
+  "date": "2027-01-01T11:31:54.044Z",
   "version": 1
  },
  "11801635": {
@@ -1939,6 +2624,81 @@
   "modele": "claude-opus-5-5",
   "cout": 0.008872,
   "date": "2026-12-31T11:18:23.605Z",
+  "version": 1
+ },
+ "11859831": {
+  "cle": "11859831",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, Portsall - Brest",
+   "km": 93.2,
+   "depart": "Portsall",
+   "arrivee": "Brest",
+   "tronconDe": [
+    "Chemin des Douaniers"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 19,
+    "pistesAgricolesOuForestieres": 3,
+    "sentiersEtCheminsPietons": 77
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Pointe Saint-Mathieu – Sainte-Anne du Portzic",
+     "km": 25.7
+    },
+    {
+     "itineraire": "Sainte-Anne du Portzic – Plougastel-Daoulas",
+     "km": 7.2
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le « Chemin des Douaniers, Portsall - Brest » relie Portsall à Brest sur 93.2 km et constitue un tronçon du Chemin des Douaniers. Il emprunte surtout des sentiers et chemins piétons, pour 77 % de sa longueur, ainsi que des routes et rues pour 19 %. Il partage notamment ses chemins avec l'itinéraire « Pointe Saint-Mathieu – Sainte-Anne du Portzic » sur 25.7 km et avec « Sainte-Anne du Portzic – Plougastel-Daoulas » sur 7.2 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010356,
+  "date": "2027-01-01T11:30:05.451Z",
+  "version": 1
+ },
+ "11859879": {
+  "cle": "11859879",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, Pentrez - Pointe du Raz",
+   "km": 74.6,
+   "depart": "Pentrez",
+   "arrivee": "Pointe du Raz",
+   "tronconDe": [
+    "Chemin de randonnée Européen E5, France",
+    "Chemin des Douaniers"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 11,
+    "sentiersEtCheminsPietons": 85,
+    "pistesAgricolesOuForestieres": 4
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 38",
+     "km": 4.7
+    },
+    {
+     "itineraire": "Voie de Pont-Croix",
+     "km": 2.5
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le Chemin des Douaniers relie Pentrez à la Pointe du Raz sur 74.6 km et fait partie du Chemin de randonnée Européen E5, France, ainsi que du Chemin des Douaniers. Il passe pour 85 % de sa longueur sur des sentiers et chemins piétons, et pour 11 % sur des routes et rues. Il partage notamment ses chemins avec le GR 38 sur 4.7 km et avec la Voie de Pont-Croix sur 2.5 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010376,
+  "date": "2027-01-01T11:31:41.425Z",
   "version": 1
  },
  "11866082": {
@@ -2095,6 +2855,39 @@
   "date": "2026-12-30T10:59:35.394Z",
   "version": 1
  },
+ "11894631": {
+  "cle": "11894631",
+  "faits": {
+   "ref": null,
+   "nom": "GR 5G",
+   "km": 78.4,
+   "depart": "Metz",
+   "arrivee": "Cocheren",
+   "tronconDe": [
+    "Via Regia"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 40,
+    "sentiersEtCheminsPietons": 23,
+    "voiesCyclables": 3,
+    "pistesAgricolesOuForestieres": 33
+   },
+   "suitAussi": [],
+   "croise": [
+    "GR 5",
+    "GR 5G Nord",
+    "GR 5G Sud"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 5G relie Metz à Cocheren sur 78.4 km et fait partie de la Via Regia. Il emprunte surtout des routes et rues (40 %) et des pistes agricoles ou forestières (33 %). En chemin, il croise notamment le GR 5, le GR 5G Nord et le GR 5G Sud.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008504,
+  "date": "2027-01-01T11:31:23.688Z",
+  "version": 1
+ },
  "12035546": {
   "cle": "12035546",
   "faits": {
@@ -2210,6 +3003,47 @@
   "date": "2026-12-31T11:19:24.412Z",
   "version": 1
  },
+ "12124788": {
+  "cle": "12124788",
+  "faits": {
+   "ref": null,
+   "nom": "De la Manche aux Pyrénées 16, Champcevinel - Les Eyzies-de-Taillac",
+   "km": 102.1,
+   "depart": "Champcevinel",
+   "arrivee": "Les Eyzies-de-Taillac",
+   "tronconDe": [
+    "De la Manche aux Pyrénées"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 43,
+    "pistesAgricolesOuForestieres": 47,
+    "sentiersEtCheminsPietons": 10
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Châlus – Bergerac",
+     "km": 5.3
+    },
+    {
+     "itineraire": "GR 6",
+     "km": 1.2
+    },
+    {
+     "itineraire": "Limoges – Périgueux",
+     "km": 1.1
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « De la Manche aux Pyrénées 16, Champcevinel - Les Eyzies-de-Taillac », tronçon du parcours De la Manche aux Pyrénées, relie Champcevinel aux Eyzies-de-Taillac sur 102,1 km. Il emprunte surtout des pistes agricoles ou forestières (47 %) et des routes et rues (43 %). En chemin, il partage notamment ses chemins avec Châlus – Bergerac sur 5,3 km, le GR 6 sur 1,2 km et Limoges – Périgueux sur 1,1 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01204,
+  "date": "2027-01-01T11:29:27.046Z",
+  "version": 1
+ },
  "12432165": {
   "cle": "12432165",
   "faits": {
@@ -2246,6 +3080,34 @@
   "modele": "claude-opus-5-5",
   "cout": 0.011116,
   "date": "2026-12-31T11:21:35.990Z",
+  "version": 1
+ },
+ "12484378": {
+  "cle": "12484378",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, Erquy - Brehec",
+   "km": 98.7,
+   "depart": "Erquy",
+   "arrivee": "Brehec",
+   "tronconDe": [
+    "Chemin des Douaniers"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 76,
+    "routesEtRues": 22,
+    "pistesAgricolesOuForestieres": 2
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le Chemin des Douaniers, Erquy - Brehec relie Erquy à Brehec sur 98,7 km et forme un tronçon du Chemin des Douaniers. Il emprunte pour 76 % de sa longueur des sentiers et chemins piétons, et pour 22 % des routes et rues.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008004,
+  "date": "2027-01-01T11:29:34.507Z",
   "version": 1
  },
  "12488053": {
@@ -2314,6 +3176,77 @@
   "date": "2026-12-30T11:00:49.438Z",
   "version": 1
  },
+ "12505383": {
+  "cle": "12505383",
+  "faits": {
+   "ref": null,
+   "nom": "Chemin des Douaniers, Lanvéoc - Pentrez",
+   "km": 95.9,
+   "depart": "Lanvéoc",
+   "arrivee": "Pentrez",
+   "tronconDe": [
+    "Chemin des Douaniers",
+    "Tour de la Presqu'île de Crozon"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 66,
+    "routesEtRues": 23,
+    "pistesAgricolesOuForestieres": 12
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le Chemin des Douaniers, Lanvéoc - Pentrez relie Lanvéoc à Pentrez sur 95,9 km et fait partie des parcours plus longs « Chemin des Douaniers » et « Tour de la Presqu'île de Crozon ». Il emprunte surtout des sentiers et chemins piétons, pour 66 % de sa longueur, et des routes et rues pour 23 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.009256,
+  "date": "2027-01-01T11:29:39.607Z",
+  "version": 1
+ },
+ "12754714": {
+  "cle": "12754714",
+  "faits": {
+   "ref": "GR 95",
+   "nom": "De Saillans à Lus-la-Croix-Haute",
+   "km": 82.1,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 21,
+    "sentiersEtCheminsPietons": 41,
+    "pistesAgricolesOuForestieres": 38
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 965",
+     "km": 52.4
+    },
+    {
+     "itineraire": "GTV",
+     "km": 17.5
+    },
+    {
+     "itineraire": "GR 91",
+     "km": 1.2
+    }
+   ],
+   "croise": [
+    "GR 9",
+    "GR 94"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 95, intitulé « De Saillans à Lus-la-Croix-Haute », s’étend sur 82,1 km, surtout par des sentiers et chemins piétons (41 %) et des pistes agricoles ou forestières (38 %). Il partage notamment ses chemins avec le GR 965 sur 52,4 km, la GTV sur 17,5 km et le GR 91 sur 1,2 km, et croise notamment le GR 9 et le GR 94.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011792,
+  "date": "2027-01-01T11:31:06.043Z",
+  "version": 1
+ },
  "12771761": {
   "cle": "12771761",
   "faits": {
@@ -2353,6 +3286,40 @@
   "cout": 0.01488,
   "date": "2026-12-31T11:18:29.673Z",
   "version": 1
+ },
+ "12774884": {
+  "cle": "12774884",
+  "faits": {
+   "ref": null,
+   "nom": "Gien – La Charité-sur-Loire",
+   "km": 86.3,
+   "depart": "Gien",
+   "arrivee": "La Charité-sur-Loire",
+   "tronconDe": [
+    "European long distance path E5, France, south variant"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 14,
+    "routesEtRues": 50,
+    "voiesCyclables": 6,
+    "pistesAgricolesOuForestieres": 30
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 3",
+     "km": 86.3
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "modele": "claude-opus-5-5",
+  "cout": 0.012104,
+  "date": "2027-01-01T11:30:51.827Z",
+  "version": 1,
+  "refuse": true
  },
  "12774885": {
   "cle": "12774885",
@@ -2437,6 +3404,35 @@
   "date": "2026-12-31T11:20:54.995Z",
   "version": 1
  },
+ "12798219": {
+  "cle": "12798219",
+  "faits": {
+   "ref": null,
+   "nom": "Du Gâtinais au Morvan, Montbouy - Auxerre",
+   "km": 79.8,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "Du Gâtinais au Morvan",
+    "European long distance path E3 - part France"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 36,
+    "pistesAgricolesOuForestieres": 54,
+    "sentiersEtCheminsPietons": 10
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Du Gâtinais au Morvan, Montbouy - Auxerre » s’étend sur 79,8 km et fait partie des parcours « Du Gâtinais au Morvan » et « European long distance path E3 - part France ». Il emprunte surtout des pistes agricoles ou forestières, pour 54 % de sa longueur, ainsi que des routes et rues, pour 36 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011444,
+  "date": "2027-01-01T11:31:17.986Z",
+  "version": 1
+ },
  "12845151": {
   "cle": "12845151",
   "faits": {
@@ -2511,6 +3507,47 @@
   "modele": "claude-opus-5-5",
   "cout": 0.010656,
   "date": "2026-12-31T11:19:53.712Z",
+  "version": 1
+ },
+ "12923390": {
+  "cle": "12923390",
+  "faits": {
+   "ref": null,
+   "nom": "Mûr de Bretagne – Carhaix",
+   "km": 74,
+   "depart": "Mûr de Bretagne",
+   "arrivee": "Carhaix",
+   "tronconDe": [
+    "Chemin de randonnée Européen E5, France"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 24,
+    "pistesAgricolesOuForestieres": 7,
+    "sentiersEtCheminsPietons": 70
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 37",
+     "km": 74
+    },
+    {
+     "itineraire": "CNB",
+     "km": 19.4
+    },
+    {
+     "itineraire": "De Lanester au Lac de Guerlédan, Mûr de Bretagne - Lac de Guerlédan",
+     "km": 1.1
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Mûr de Bretagne – Carhaix » relie Mûr de Bretagne à Carhaix sur 74 km et fait partie du Chemin de randonnée Européen E5, France. Il emprunte pour 70 % de sa longueur des sentiers et chemins piétons, et pour 24 % des routes et rues. Il suit notamment le GR 37 sur 74 km, le CNB sur 19,4 km et l’itinéraire « De Lanester au Lac de Guerlédan, Mûr de Bretagne - Lac de Guerlédan » sur 1,1 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012596,
+  "date": "2027-01-01T11:31:58.728Z",
   "version": 1
  },
  "12927078": {
@@ -2633,6 +3670,45 @@
   "date": "2026-12-31T11:21:20.864Z",
   "version": 1
  },
+ "13048526": {
+  "cle": "13048526",
+  "faits": {
+   "ref": null,
+   "nom": "Saint-Martin-d'Ardèche – Abri du Contrat",
+   "km": 93.8,
+   "depart": "Saint-Martin-d'Ardèche",
+   "arrivee": "Abri du Contrat",
+   "tronconDe": [
+    "Chemin de randonnée Européen E4, partie française"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 50,
+    "pistesAgricolesOuForestieres": 25,
+    "sentiersEtCheminsPietons": 24
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 4",
+     "km": 93.8
+    },
+    {
+     "itineraire": "Tour du Massif d'Uchaux",
+     "km": 2.7
+    }
+   ],
+   "croise": [
+    "GR 91"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "modele": "claude-opus-5-5",
+  "cout": 0.011984,
+  "date": "2027-01-01T11:29:59.049Z",
+  "version": 1,
+  "refuse": true
+ },
  "13054417": {
   "cle": "13054417",
   "faits": {
@@ -2683,6 +3759,47 @@
   "date": "2026-12-31T11:19:30.094Z",
   "version": 1
  },
+ "13058041": {
+  "cle": "13058041",
+  "faits": {
+   "ref": null,
+   "nom": "Orléans – Gien",
+   "km": 87.6,
+   "depart": "Orléans",
+   "arrivee": "Gien",
+   "tronconDe": [
+    "European long distance path E5, France, south variant"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 22,
+    "voiesCyclables": 9,
+    "routesEtRues": 34,
+    "pistesAgricolesOuForestieres": 35
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 3",
+     "km": 87.6
+    },
+    {
+     "itineraire": "GR 655 Est",
+     "km": 10.1
+    }
+   ],
+   "croise": [
+    "GR 3B",
+    "GR 3C"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire Orléans – Gien relie Orléans à Gien sur 87.6 km et constitue un tronçon de l’« European long distance path E5, France, south variant ». Il emprunte surtout des pistes agricoles ou forestières (35 %) et des routes et rues (34 %). Il suit notamment le GR 3 sur 87.6 km et le GR 655 Est sur 10.1 km, et croise notamment le GR 3B et le GR 3C.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014084,
+  "date": "2027-01-01T11:30:38.797Z",
+  "version": 1
+ },
  "13588124": {
   "cle": "13588124",
   "faits": {
@@ -2724,6 +3841,81 @@
   "date": "2026-12-30T11:00:06.795Z",
   "version": 1
  },
+ "13668383": {
+  "cle": "13668383",
+  "faits": {
+   "ref": "GR 965",
+   "nom": "Sur les pas des Huguenots",
+   "km": 87.3,
+   "depart": "Grenoble",
+   "arrivee": "Chambéry",
+   "tronconDe": [
+    "Sur les pas des Huguenots en France"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 47,
+    "routesEtRues": 29,
+    "pistesAgricolesOuForestieres": 24
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Traversée de la Chartreuse",
+     "km": 5.5
+    },
+    {
+     "itineraire": "Tour des Petites Roches",
+     "km": 4.2
+    },
+    {
+     "itineraire": "GR 9",
+     "km": 3.3
+    },
+    {
+     "itineraire": "Yenne – Grenoble",
+     "km": 3.3
+    },
+    {
+     "itineraire": "Chemin d'Assise, Cluny - Montcenis",
+     "km": 1.3
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 965 « Sur les pas des Huguenots » relie Grenoble à Chambéry sur 87,3 km et fait partie du parcours « Sur les pas des Huguenots en France ». Il emprunte surtout des sentiers et chemins piétons, pour 47 % de sa longueur, puis des routes et rues, pour 29 %. Il partage notamment ses chemins avec la Traversée de la Chartreuse sur 5,5 km, le Tour des Petites Roches sur 4,2 km et le GR 9 sur 3,3 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014228,
+  "date": "2027-01-01T11:30:46.703Z",
+  "version": 1
+ },
+ "13873395": {
+  "cle": "13873395",
+  "faits": {
+   "ref": "GR 44B",
+   "nom": "Des Vans à Mialet",
+   "km": 90.1,
+   "depart": "Les Vans",
+   "arrivee": "Mialet",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 29,
+    "sentiersEtCheminsPietons": 21,
+    "pistesAgricolesOuForestieres": 50
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "modele": "claude-opus-5-5",
+  "cout": 0.00796,
+  "date": "2027-01-01T11:30:26.139Z",
+  "version": 1,
+  "refuse": true
+ },
  "13916397": {
   "cle": "13916397",
   "faits": {
@@ -2757,6 +3949,76 @@
   "modele": "claude-opus-5-5",
   "cout": 0.009556,
   "date": "2026-12-31T11:20:46.768Z",
+  "version": 1
+ },
+ "14310467": {
+  "cle": "14310467",
+  "faits": {
+   "ref": "GR 76D",
+   "nom": "GR 76D",
+   "km": 92.9,
+   "depart": "Le Creusot TGV",
+   "arrivee": "Macon TGV",
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 45,
+    "sentiersEtCheminsPietons": 4,
+    "pistesAgricolesOuForestieres": 51
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 76",
+     "km": 36.5
+    },
+    {
+     "itineraire": "GR 76A",
+     "km": 20.3
+    }
+   ],
+   "croise": [
+    "GR 7"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 76D relie Le Creusot TGV à Macon TGV sur 92.9 km, en empruntant surtout des pistes agricoles ou forestières (51 %) et des routes et rues (45 %). Il partage notamment ses chemins avec le GR 76 sur 36.5 km et avec le GR 76A sur 20.3 km, et croise notamment le GR 7.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.01256,
+  "date": "2027-01-01T11:30:11.272Z",
+  "version": 1
+ },
+ "14313152": {
+  "cle": "14313152",
+  "faits": {
+   "ref": "GR 76A",
+   "nom": "GR 76A",
+   "km": 77.6,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "routesEtRues": 31,
+    "pistesAgricolesOuForestieres": 57,
+    "sentiersEtCheminsPietons": 11
+   },
+   "suitAussi": [
+    {
+     "itineraire": "GR 76D",
+     "km": 20.3
+    }
+   ],
+   "croise": [
+    "GR 76"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 76A est un itinéraire de randonnée de 77,6 km, qui emprunte surtout des pistes agricoles ou forestières (57 % de sa longueur) ainsi que des routes et rues (31 %). Il partage notamment ses chemins avec le GR 76D sur 20,3 km et croise notamment le GR 76.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.008284,
+  "date": "2027-01-01T11:31:26.281Z",
   "version": 1
  },
  "14316345": {
@@ -2907,6 +4169,234 @@
   "date": "2026-12-30T11:00:45.782Z",
   "version": 1
  },
+ "14989447": {
+  "cle": "14989447",
+  "faits": {
+   "ref": null,
+   "nom": "Castres – Naurouze",
+   "km": 74.7,
+   "depart": "Castres",
+   "arrivee": "Naurouze",
+   "tronconDe": [
+    "La voie d'Arles",
+    "Voie d'Arles"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 43,
+    "sentiersEtCheminsPietons": 5,
+    "voiesCyclables": 9,
+    "pistesAgricolesOuForestieres": 42
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire Castres – Naurouze relie Castres à Naurouze sur 74.7 km et constitue un tronçon de La voie d'Arles, également référencée comme Voie d'Arles. Il emprunte principalement des routes et rues, pour 43 % de sa longueur, ainsi que des pistes agricoles ou forestières, pour 42 %.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.014016,
+  "date": "2027-01-01T11:31:37.084Z",
+  "version": 1
+ },
+ "15024157": {
+  "cle": "15024157",
+  "faits": {
+   "ref": null,
+   "nom": "Bellegarde-Poussieu – Montfaucon-en-Velay",
+   "km": 94.7,
+   "depart": "Bellegarde-Poussieu",
+   "arrivee": "Montfaucon-en-Velay",
+   "tronconDe": [
+    "Chemin de Saint-Jacques via Le Puy"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 39,
+    "pistesAgricolesOuForestieres": 46,
+    "sentiersEtCheminsPietons": 10,
+    "voiesCyclables": 6
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Via Gebennensis",
+     "km": 94.7
+    },
+    {
+     "itineraire": "GR 422",
+     "km": 8.2
+    }
+   ],
+   "croise": [
+    "GR 7"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire Bellegarde-Poussieu – Montfaucon-en-Velay relie, sur 94.7 km, Bellegarde-Poussieu à Montfaucon-en-Velay et constitue un tronçon du Chemin de Saint-Jacques via Le Puy. Il emprunte surtout des pistes agricoles ou forestières (46 %) et des routes et rues (39 %). Il partage notamment ses chemins avec la Via Gebennensis sur 94.7 km et avec le GR 422 sur 8.2 km, et croise notamment le GR 7.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.012428,
+  "date": "2027-01-01T11:29:44.074Z",
+  "version": 1
+ },
+ "15037782": {
+  "cle": "15037782",
+  "faits": {
+   "ref": null,
+   "nom": "De Sainte-Foy à Aurignac",
+   "km": 73.7,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "De Toulouse à Bagnères-de-Luchon"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 47,
+    "sentiersEtCheminsPietons": 3,
+    "pistesAgricolesOuForestieres": 50
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « De Sainte-Foy à Aurignac » s’étend sur 73,7 km et fait partie du parcours plus long « De Toulouse à Bagnères-de-Luchon ». Il emprunte pour 50 % de sa longueur des pistes agricoles ou forestières et pour 47 % des routes et des rues.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010608,
+  "date": "2027-01-01T11:32:02.314Z",
+  "version": 1
+ },
+ "15052285": {
+  "cle": "15052285",
+  "faits": {
+   "ref": null,
+   "nom": "D'Aurignac à Gourdan",
+   "km": 69.5,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "De Toulouse à Bagnères-de-Luchon"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 40,
+    "sentiersEtCheminsPietons": 10,
+    "pistesAgricolesOuForestieres": 50
+   },
+   "suitAussi": [],
+   "croise": [
+    "GR 861"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « D’Aurignac à Gourdan », long de 69,5 km, est un tronçon du parcours « De Toulouse à Bagnères-de-Luchon ». Il emprunte pour 50 % de sa longueur des pistes agricoles ou forestières et pour 40 % des routes et des rues. En chemin, il croise notamment le GR 861.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.010648,
+  "date": "2027-01-01T11:32:17.941Z",
+  "version": 1
+ },
+ "15349271": {
+  "cle": "15349271",
+  "faits": {
+   "ref": null,
+   "nom": "Clairac – Montréal-du-Gers",
+   "km": 79.9,
+   "depart": "Clairac",
+   "arrivee": "Montréal-du-Gers",
+   "tronconDe": [
+    "Voie de Vézelay"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 15,
+    "routesEtRues": 50,
+    "pistesAgricolesOuForestieres": 33,
+    "voiesCyclables": 2
+   },
+   "suitAussi": [],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Cet itinéraire de 79,9 km relie Clairac à Montréal-du-Gers et constitue un tronçon de la Voie de Vézelay. Il emprunte pour 50 % de sa longueur des routes et des rues, et pour 33 % des pistes agricoles ou forestières.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.00626,
+  "date": "2027-01-01T11:31:13.851Z",
+  "version": 1
+ },
+ "15706672": {
+  "cle": "15706672",
+  "faits": {
+   "ref": null,
+   "nom": "Le Bourbonnais, de Boussac à Epineuil-le-Fleuriel",
+   "km": 74.3,
+   "depart": "Boussac",
+   "arrivee": "Epineuil-le-Fleuriel",
+   "tronconDe": [
+    "À travers le Bourbonnais"
+   ],
+   "voiesPourcent": {
+    "pistesAgricolesOuForestieres": 60,
+    "routesEtRues": 30,
+    "sentiersEtCheminsPietons": 10
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Chemin de Szombathely, Montluçon - Tournon-Saint-Martin",
+     "km": 3.3
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Le Bourbonnais, de Boussac à Epineuil-le-Fleuriel » relie Boussac à Epineuil-le-Fleuriel sur 74.3 km et forme un tronçon du parcours « À travers le Bourbonnais ». Il emprunte surtout des pistes agricoles ou d’exploitation, pour 60 % de sa longueur, puis des routes et rues pour 30 %. Il partage notamment ses chemins avec le « Chemin de Szombathely, Montluçon - Tournon-Saint-Martin » sur 3.3 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.015216,
+  "date": "2027-01-01T11:31:48.594Z",
+  "version": 1
+ },
+ "15706751": {
+  "cle": "15706751",
+  "faits": {
+   "ref": null,
+   "nom": "Le Cher, de Montluçon à La Celle",
+   "km": 99.9,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [
+    "La Vallée du Cher"
+   ],
+   "voiesPourcent": {
+    "voiesCyclables": 1,
+    "pistesAgricolesOuForestieres": 38,
+    "sentiersEtCheminsPietons": 11,
+    "routesEtRues": 51
+   },
+   "suitAussi": [
+    {
+     "itineraire": "D'Evaux-les-Bains à Néris-les-Bains",
+     "km": 7
+    },
+    {
+     "itineraire": "Chemin de Szombathely, Charroux - Montluçon",
+     "km": 2.3
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Long de 99,9 km, l’itinéraire « Le Cher, de Montluçon à La Celle » est un tronçon de La Vallée du Cher. Il emprunte surtout des routes et rues, pour 51 % de sa longueur, et des pistes agricoles ou forestières, pour 38 %. Il partage notamment ses chemins avec « D'Evaux-les-Bains à Néris-les-Bains » sur 7 km et avec le « Chemin de Szombathely, Charroux - Montluçon » sur 2,3 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011748,
+  "date": "2027-01-01T11:29:30.981Z",
+  "version": 1
+ },
  "15925422": {
   "cle": "15925422",
   "faits": {
@@ -2942,6 +4432,82 @@
   "modele": "claude-opus-5-5",
   "cout": 0.011184,
   "date": "2026-12-31T11:19:42.442Z",
+  "version": 1
+ },
+ "15966595": {
+  "cle": "15966595",
+  "faits": {
+   "ref": "GR 99",
+   "nom": null,
+   "km": 78.5,
+   "depart": "Saint-Julien",
+   "arrivee": "La Palud",
+   "tronconDe": [
+    "De Revest-les-Eaux à Trigance"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 17,
+    "pistesAgricolesOuForestieres": 35,
+    "sentiersEtCheminsPietons": 48
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Tour du lac d'Esparron",
+     "km": 15.3
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 99 relie Saint-Julien à La Palud sur 78,5 km et fait partie du parcours « De Revest-les-Eaux à Trigance ». Il emprunte surtout des sentiers et chemins piétons, pour 48 % de sa longueur, ainsi que des pistes agricoles ou forestières, pour 35 %. Il partage notamment ses chemins avec le Tour du lac d'Esparron sur 15,3 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.009916,
+  "date": "2027-01-01T11:31:21.207Z",
+  "version": 1
+ },
+ "16101643": {
+  "cle": "16101643",
+  "faits": {
+   "ref": "GR 57",
+   "nom": "Tour de la Haute vallée de la Clarée",
+   "km": 85.5,
+   "depart": null,
+   "arrivee": null,
+   "tronconDe": [],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 81,
+    "pistesAgricolesOuForestieres": 17,
+    "routesEtRues": 2
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Grande Traversée des Alpes — tronçons sans nom",
+     "km": 10.8
+    },
+    {
+     "itineraire": "Tignes – Briançon",
+     "km": 10.8
+    },
+    {
+     "itineraire": "Tour du Mont Thabor",
+     "km": 7.6
+    },
+    {
+     "itineraire": "VA-R125",
+     "km": 5.6
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Le GR 57, « Tour de la Haute vallée de la Clarée », s’étend sur 85,5 km et emprunte surtout des sentiers et chemins piétons (81 %), ainsi que des pistes agricoles ou forestières (17 %). Il partage notamment ses chemins avec « Grande Traversée des Alpes — tronçons sans nom » sur 10,8 km, avec « Tignes – Briançon » sur 10,8 km également et avec le « Tour du Mont Thabor » sur 7,6 km.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011664,
+  "date": "2027-01-01T11:30:55.540Z",
   "version": 1
  },
  "16226932": {
@@ -3206,6 +4772,109 @@
   "modele": "claude-opus-5-5",
   "cout": 0.017188,
   "date": "2026-12-31T11:19:02.584Z",
+  "version": 1
+ },
+ "20623406": {
+  "cle": "20623406",
+  "faits": {
+   "ref": null,
+   "nom": "Les Houches – Tignes",
+   "km": 92,
+   "depart": "Les Houches",
+   "arrivee": "Tignes",
+   "tronconDe": [
+    "European long distance path E2 - part France",
+    "GR 5 France"
+   ],
+   "voiesPourcent": {
+    "routesEtRues": 12,
+    "sentiersEtCheminsPietons": 49,
+    "pistesAgricolesOuForestieres": 38,
+    "voiesCyclables": 1
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Grande Traversée des Alpes — tronçons sans nom",
+     "km": 92
+    },
+    {
+     "itineraire": "AT",
+     "km": 30.3
+    },
+    {
+     "itineraire": "TMB-IP",
+     "km": 30.3
+    },
+    {
+     "itineraire": "Tour du Beaufortain",
+     "km": 15.4
+    },
+    {
+     "itineraire": "Les Contamines – Les Chapieux",
+     "km": 13
+    }
+   ],
+   "croise": [
+    "GR 5"
+   ]
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "L’itinéraire « Les Houches – Tignes » relie Les Houches à Tignes sur 92 km et fait partie des parcours « European long distance path E2 - part France » et « GR 5 France ». Il emprunte surtout des sentiers et chemins piétons (49 %) et des pistes agricoles ou forestières (38 %). Il suit notamment la « Grande Traversée des Alpes — tronçons sans nom » sur 92 km, ainsi que l’AT et le TMB-IP sur 30,3 km chacun, et croise notamment le GR 5.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011916,
+  "date": "2027-01-01T11:30:22.518Z",
+  "version": 1
+ },
+ "20623407": {
+  "cle": "20623407",
+  "faits": {
+   "ref": null,
+   "nom": "La Montagne de Neuteu Sud – Les Houches",
+   "km": 90,
+   "depart": "La Montagne de Neuteu Sud",
+   "arrivee": "Les Houches",
+   "tronconDe": [
+    "European long distance path E2 - part France",
+    "GR 5 France"
+   ],
+   "voiesPourcent": {
+    "sentiersEtCheminsPietons": 56,
+    "pistesAgricolesOuForestieres": 34,
+    "routesEtRues": 11
+   },
+   "suitAussi": [
+    {
+     "itineraire": "Grande Traversée des Alpes",
+     "km": 90
+    },
+    {
+     "itineraire": "AT",
+     "km": 11
+    },
+    {
+     "itineraire": "TMB-IP",
+     "km": 11
+    },
+    {
+     "itineraire": "Refuge La Flégère – Les Houches",
+     "km": 10.4
+    },
+    {
+     "itineraire": "GR 96",
+     "km": 10.2
+    }
+   ],
+   "croise": []
+  },
+  "sources": [
+   "© les contributeurs d’OpenStreetMap (ODbL)"
+  ],
+  "texte": "Cet itinéraire de 90 km relie La Montagne de Neuteu Sud aux Houches et fait partie de l'« European long distance path E2 - part France » et du « GR 5 France ». Il emprunte surtout des sentiers et chemins piétons (56 %), puis des pistes agricoles ou forestières (34 %). Il partage notamment ses chemins avec la Grande Traversée des Alpes sur 90 km, ainsi qu'avec l'AT et le TMB-IP sur 11 km chacun.",
+  "modele": "claude-opus-5-5",
+  "cout": 0.011708,
+  "date": "2027-01-01T11:30:30.308Z",
   "version": 1
  }
 }
